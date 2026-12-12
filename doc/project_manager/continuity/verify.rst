@@ -48,3 +48,47 @@ Herramientas
 No ejecutar el publicador completo para probar el ZIP. La prueba auxiliar
 verifica la identidad del bloque de empaquetado y utiliza datos sintéticos.
 Conservar el registro histórico de M-02 separado del resultado de T01.
+
+Contratos de XPR-EXEC-01
+-------------------------
+
+El verificador ejecuta en procesos independientes las pruebas del puente,
+ventanas HLS, catálogo y renovación, OTA, subtítulos, sondeo, audio,
+instalador, versiones incorporadas, correspondencia de artefactos,
+ensamblados y reglas de Git. Para las comparaciones históricas hace falta
+el historial completo de la rama. El ZIP de prueba se crea fuera del
+checkout. Los ejecutables distribuidos sólo se leen como datos.
+
+Además de las herramientas base se requieren FFprobe y FFmpeg con libx264,
+el SDK 8.0.428 de Microsoft con dotnet en PATH y los módulos de análisis
+de metadatos descritos en :doc:`../../channel/assembly`. Desde la raíz,
+con el SDK disponible, una ejecución aislada se prepara así::
+
+   deps=$(mktemp -d)
+   python3 -m pip install --target "$deps" dnfile==0.17.0 pefile==2024.8.26 dncil==1.0.2
+   out=$(mktemp -d)
+   PYTHONPATH="$deps" python3 research/verify.py "$out/checks"
+   cat "$out/checks/status.json" "$out/checks/outcomes.json"
+
+El archivo status.json conserva los códigos de salida. En outcomes.json,
+cada prueba tiene un resultado independiente.
+
+* **passed** indica salida cero según el contrato de la prueba. Una
+  caracterización puede pasar al reproducir una diferencia histórica.
+* **different** indica que el comparador informó contenido distinto del
+  ZIP Manguangua. Conserva el código 1. Verificar las rutas en compare.log.
+* **blocked** identifica requisitos ausentes antes del arranque. La
+  bitácora enumera los faltantes. Instalar o restaurar la dependencia.
+* **failed** identifica un proceso con salida no satisfactoria. Revisar
+  su bitácora para separar fallas de compilación, datos o expectativas.
+* **error** identifica una falla de ejecución o el vencimiento del plazo
+  de 120 segundos del proceso. No acredita una regresión del producto.
+
+Toda categoría distinta de passed conserva el resultado global 1.
+Los bloqueos y errores sin código de salida quedan como null en status.json.
+
+El lote también compara los índices de estructura y transporte y ejecuta
+los ensayos de plazo y compilación cruzada. Preparar XPR_NET48 según
+:doc:`../../channel/deadline` antes de ejecutar el lote. Las versiones de
+SDK y referencias forman parte de la evidencia. No sustituir los EXE
+históricos por las salidas temporales de Roslyn.

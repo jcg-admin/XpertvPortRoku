@@ -20,3 +20,18 @@ declarada Float para una altura entera. La prueba usa metadatos decimales
 y verifica el truncamiento. Este límite del ensayo deja abierta T04.
 En futuras correcciones, comprobar los scripts importados y conservar una
 prueba de salida independiente de la validación estática.
+
+L03 · Pruebas de recuperación
+-------------------------------
+
+Una respuesta tardía sólo debe modificar el estado de la operación que
+la solicitó. En catálogo y subtítulos verificar primero el nodo de origen.
+En el puente, cancelar la sesión y comprobar que un callback antiguo no
+pueda terminar el proceso nuevo. Simular las dos órdenes de respuesta y
+la cancelación durante la espera. Conservar la prueba de la revisión
+anterior junto al resultado corregido.
+
+Para trabajos paralelos asignar cada archivo a un responsable o acordar
+los métodos compartidos. Antes de publicar, probar el árbol que se va a
+enviar y repetir el conjunto tras conciliar los lotes. Mantener separados
+los códigos de diferencias históricas, bloqueos y regresiones.

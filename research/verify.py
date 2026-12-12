@@ -1,6 +1,9 @@
 """Ejecuta verificaciones independientes y registra códigos sin ocultar diferencias."""
+import importlib.util
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -44,29 +47,74 @@ def verify(dest):
     dest.mkdir(parents=True, exist_ok=False)
     codes = {}
 
-    def run(name, args, cwd=ROOT):
+    outcomes = {}
+
+    def run(name, args, cwd=ROOT, tools=(), modules=(), files=()):
+        missing = [str(t) for t in (args[0], *tools) if not shutil.which(str(t))]
+        missing.extend(m for m in modules if not importlib.util.find_spec(m))
+        missing.extend(str(f) for f in files if not f.is_file())
         with (dest / (name + ".log")).open("w") as log:
+            if missing:
+                print("Faltan requisitos:", ", ".join(missing), file=log)
+                outcomes[name] = "blocked"
+                codes[name] = None
+                print(name, "blocked", *missing)
+                return
             try:
                 codes[name] = subprocess.run(args, cwd=cwd, stdout=log, stderr=subprocess.STDOUT,
                                              timeout=120).returncode
+                outcomes[name] = "passed" if codes[name] == 0 else "failed"
+                if name == "compare" and codes[name] == 1:
+                    log.flush()
+                    try:
+                        report = json.loads(Path(log.name).read_text())
+                        if report["references"]["XuperTV-vManguangua-fixed.zip"]["differences"]:
+                            outcomes[name] = "different"
+                    except (ValueError, KeyError, TypeError):
+                        pass
             except (OSError, subprocess.TimeoutExpired) as exc:
+                outcomes[name] = "error"
                 print(exc, file=log)
                 codes[name] = None
-        print(name, codes[name])
+        print(name, outcomes[name], codes[name])
 
     with tempfile.TemporaryDirectory() as tmp:
         archive = Path(tmp, "candidate.zip")
         py = sys.executable
         run("static", [TOOLS / "node_modules/.bin/bsc", "--createPackage", "false",
-                       "--copyToStaging", "false"], APP)
+                       "--copyToStaging", "false"], APP, tools=("node",))
         for mode in ("xml", "structure", "resources"):
-            run(mode, [py, __file__, "--check", mode])
+            run(mode, [py, __file__, "--check", mode], tools=("ffmpeg",) if mode == "resources" else ())
         for mode in ("build", "compare", "auxiliary"):
-            run(mode, [py, "research/packages.py", mode] + ([] if mode == "auxiliary" else [archive]))
-        run("regression", [py, "research/quality.py"])
+            run(mode, [py, "research/packages.py", mode] + ([] if mode == "auxiliary" else [archive]),
+                files=(archive,) if mode == "compare" else ())
+        brs = ROOT.parent / ".xpr/node_modules/.bin/brs"
+        for script in ("quality", "bridge", "windows_hls", "catalog", "ota", "subtitles", "probe", "audio"):
+            interpreter = (shutil.which("brs") or brs) if script in ("quality", "catalog", "ota") else brs
+            extra = ("ffmpeg", "ffprobe") if script == "audio" else ()
+            run("regression" if script == "quality" else script, [py, f"research/{script}.py"],
+                tools=("git", "node", interpreter, *extra))
+
+        runtime = shutil.which("dotnet")
+        compiler = (Path(runtime).resolve().parent / "sdk/8.0.428/Roslyn/bincore/csc.dll"
+                    if runtime else None)
+        for mode, flags in [("installer", []), ("installer_versions", ["--versions"])]:
+            run(mode, [py, "research/installer.py", *flags], tools=("dotnet",),
+                files=(compiler,) if compiler else ())
+        run("deadline", [py, "research/deadline.py"], tools=("dotnet",),
+            files=(compiler,) if compiler else ())
+        package = Path(os.environ.get("XPR_NET48", "/tmp/xpr-net48.nupkg"))
+        run("crossbuild", [py, "-B", "research/crossbuild.py"], tools=("dotnet",),
+            modules=("dnfile",), files=(package, compiler) if compiler else (package,))
+        run("inventory", [py, "research/structure.py", "--check", "--metrics"])
+        run("transports", [py, "research/transports.py", "--check"])
+        run("desktop_check", [py, "research/desktop_check.py"], tools=("git",), modules=("dnfile", "pefile"))
+        run("assembly", [py, "research/assembly.py"], tools=("git",), modules=("dnfile", "pefile", "dncil"))
+        run("git_gate", [py, "-B", "-m", "unittest", "research/test_git_gate.py"])
         run("docs", [TOOLS / "venv/bin/sphinx-build", "-W", "-n", "-E", "-b", "html",
                      "doc", Path(tmp, "html")])
     (dest / "status.json").write_text(json.dumps(codes, indent=2) + "\n")
+    (dest / "outcomes.json").write_text(json.dumps(outcomes, indent=2) + "\n")
     return int(any(value != 0 for value in codes.values()))
 
 

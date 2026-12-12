@@ -1,0 +1,276 @@
+{
+  "candidate": {
+    "bytes": 1481466,
+    "directories": [],
+    "files": 72,
+    "sha256": "66f156ccf9106e1a25d4d2da379cd6daa5fe0283041830c88c4e6f88dde31389"
+  },
+  "references": {
+    "XuperTV-v3-fixed.zip": {
+      "bytes": 1473212,
+      "differences": {
+        "components/17c82.brs": {
+          "candidate": [
+            179550,
+            "92812c2cfd1ceac4b76adf8aeeaa8191a7fdde3e2306f6123af699447c81d9cf"
+          ],
+          "reference": [
+            176846,
+            "416881280ebad3aa44b07f997961d727a0739fe0e1a0ab328a8d20eccd9925cb"
+          ]
+        },
+        "components/29bd4.brs": {
+          "candidate": [
+            9593,
+            "c61253554abe747c05c0e7cd5b74b436452872777b3264e363e1149da7e5cb13"
+          ],
+          "reference": [
+            9415,
+            "d4906f575b504ebd84897a1adc3fde64aa4c2fbe6f5c9453e1dad8a1cf5d82f2"
+          ]
+        },
+        "components/5ac93.brs": {
+          "candidate": [
+            89357,
+            "874f26437b287edfe7d000e88d7f101b14c839f38a963968f70c2915b336f4e3"
+          ],
+          "reference": [
+            56150,
+            "ec65cf8195f7b6d195855d7c03c877b814a52dba0907b95ebebbf37c64f80e3e"
+          ]
+        },
+        "components/DebugScreen.xml": {
+          "candidate": [
+            2667,
+            "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57"
+          ],
+          "reference": [
+            2667,
+            "e256d21ffcf63232ad0aad9268625821137af7f021048a71b06b7abeef5c5f06"
+          ]
+        },
+        "components/HomeScreen.xml": {
+          "candidate": [
+            14152,
+            "aa5bec3c6e408af2b9fbb9914201db58111bea2d576960c458bcdd6cf338674c"
+          ],
+          "reference": [
+            13669,
+            "aaa4ab0bad681cd11614704a81ac36a49a248af8b64fd7d2c01c31b612cf786f"
+          ]
+        },
+        "components/SettingsScreen.xml": {
+          "candidate": [
+            4601,
+            "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41"
+          ],
+          "reference": [
+            4601,
+            "14ad37b784e7d75166162a6cd655b07b9251580ef0de5a53c59bddb78eada180"
+          ]
+        },
+        "components/SetupScreen.xml": {
+          "candidate": [
+            1060,
+            "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc"
+          ],
+          "reference": [
+            1060,
+            "8100f070841644c5598fa80f0c81144b9636351689a71465a39b9359483015cd"
+          ]
+        },
+        "components/Tasks/68d2f.brs": {
+          "candidate": [
+            9137,
+            "6fe6ac695e1559aec188c27635ef8d28c97fcab18faf2bbd7da879612773b7fc"
+          ],
+          "reference": [
+            7434,
+            "18ffc139a059c380dca627e1811fc3dc765ee89274ad7f4e217a850cf6226953"
+          ]
+        },
+        "components/Tasks/8f036.brs": {
+          "candidate": [
+            4578,
+            "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206"
+          ],
+          "reference": [
+            4515,
+            "a4f4e8c7d775d0d4c1f89e65232d9622881f99c96b8bb0b0466d2ef6e1e76108"
+          ]
+        },
+        "components/Tasks/BridgeTask.brs": {
+          "candidate": [
+            4273,
+            "84a3404e67ff2270c48830a55102f5b50fc76da0be78afd1525426e1f93f408c"
+          ],
+          "reference": [
+            3435,
+            "4a7f5e9500f0d3322545443fdb49f3bfc7604ca88ae4e386ba34ad9c0030450c"
+          ]
+        },
+        "components/Tasks/CodecProbeTask.brs": {
+          "candidate": [
+            13804,
+            "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd"
+          ],
+          "reference": [
+            13728,
+            "b7c2cb292831ff089439aea794966d629c29d2ecb78d41548210e3b13430951f"
+          ]
+        },
+        "components/VideoPlayer.xml": {
+          "candidate": [
+            8720,
+            "c610021ce23595ab5d0e967709d2c13cd52e52fdb978a76d5d69fa37739bec0c"
+          ],
+          "reference": [
+            7249,
+            "617bab348f27fe86a15f389e5c8cd029cedea84d3d34f3b804451e3b4f88eeee"
+          ]
+        },
+        "manifest": {
+          "candidate": [
+            456,
+            "81ae37c8097107cc4c6b0f79f677e4beb0c8fb3ef47cecaa8549edfb9600c782"
+          ],
+          "reference": [
+            456,
+            "94cb885c92af77e32322d43ca7ed22240e46a9e0234f07e99209fd050290c3da"
+          ]
+        },
+        "rsc/4d91.dat": {
+          "candidate": [
+            23872,
+            "b8f6f0a7ad0019a934e4021a9540dfe0b8d6a3c4896530ed0f9895f1b6a7629c"
+          ],
+          "reference": [
+            23872,
+            "e10c31a1847ace4af2655a32e3465c44ad5530e9fdb595f1bea582501e8e1cf8"
+          ]
+        },
+        "source/a7f19.brs": {
+          "candidate": [
+            5631,
+            "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+          ],
+          "reference": [
+            5507,
+            "4821364f41a70591c15116427d51bdc1eb17a15a3452d8a620ee469feacf0f27"
+          ]
+        },
+        "source/b540f.brs": {
+          "candidate": [
+            2835,
+            "ec61ac2dfc7e8cdd498d800ef9a5d04bedf26204c5d6659803975ad33de6b759"
+          ],
+          "reference": [
+            2610,
+            "8e6b42fa458ebb029700e17e5a74930af50cf3575033195f29c3d754500087d7"
+          ]
+        }
+      },
+      "directories": [],
+      "files": 72,
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94"
+    },
+    "XuperTV-vManguangua-fixed.zip": {
+      "bytes": 1480538,
+      "differences": {
+        "components/17c82.brs": {
+          "candidate": [
+            179550,
+            "92812c2cfd1ceac4b76adf8aeeaa8191a7fdde3e2306f6123af699447c81d9cf"
+          ],
+          "reference": [
+            178343,
+            "d4fb7a2eec6c56a0bbfa8094e3e908c1c56594865c01222639fb114553178f7f"
+          ]
+        },
+        "components/29bd4.brs": {
+          "candidate": [
+            9593,
+            "c61253554abe747c05c0e7cd5b74b436452872777b3264e363e1149da7e5cb13"
+          ],
+          "reference": [
+            9415,
+            "d4906f575b504ebd84897a1adc3fde64aa4c2fbe6f5c9453e1dad8a1cf5d82f2"
+          ]
+        },
+        "components/5ac93.brs": {
+          "candidate": [
+            89357,
+            "874f26437b287edfe7d000e88d7f101b14c839f38a963968f70c2915b336f4e3"
+          ],
+          "reference": [
+            88873,
+            "7fa2543903d33b8f5d0d702d5bf77d9ee078622cfbe134b45989f367fbe34c49"
+          ]
+        },
+        "components/HomeScreen.xml": {
+          "candidate": [
+            14152,
+            "aa5bec3c6e408af2b9fbb9914201db58111bea2d576960c458bcdd6cf338674c"
+          ],
+          "reference": [
+            14089,
+            "97a94bbeb7353fc69d2b6902e4592c02d633f7296ca4684c7919ef55d75fe783"
+          ]
+        },
+        "components/Tasks/68d2f.brs": {
+          "candidate": [
+            9137,
+            "6fe6ac695e1559aec188c27635ef8d28c97fcab18faf2bbd7da879612773b7fc"
+          ],
+          "reference": [
+            7434,
+            "18ffc139a059c380dca627e1811fc3dc765ee89274ad7f4e217a850cf6226953"
+          ]
+        },
+        "components/Tasks/8f036.brs": {
+          "candidate": [
+            4578,
+            "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206"
+          ],
+          "reference": [
+            4515,
+            "a4f4e8c7d775d0d4c1f89e65232d9622881f99c96b8bb0b0466d2ef6e1e76108"
+          ]
+        },
+        "components/Tasks/BridgeTask.brs": {
+          "candidate": [
+            4273,
+            "84a3404e67ff2270c48830a55102f5b50fc76da0be78afd1525426e1f93f408c"
+          ],
+          "reference": [
+            3435,
+            "4a7f5e9500f0d3322545443fdb49f3bfc7604ca88ae4e386ba34ad9c0030450c"
+          ]
+        },
+        "components/Tasks/CodecProbeTask.brs": {
+          "candidate": [
+            13804,
+            "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd"
+          ],
+          "reference": [
+            13728,
+            "b7c2cb292831ff089439aea794966d629c29d2ecb78d41548210e3b13430951f"
+          ]
+        },
+        "source/a7f19.brs": {
+          "candidate": [
+            5631,
+            "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+          ],
+          "reference": [
+            5507,
+            "4821364f41a70591c15116427d51bdc1eb17a15a3452d8a620ee469feacf0f27"
+          ]
+        }
+      },
+      "directories": [],
+      "files": 72,
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64"
+    }
+  }
+}

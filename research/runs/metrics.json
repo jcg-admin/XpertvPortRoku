@@ -1,0 +1,36 @@
+{
+  "relations": {
+    "assembly-use": 28,
+    "call": 2192,
+    "callback": 107,
+    "class": 4,
+    "component": 13,
+    "config": 15,
+    "constant": 3,
+    "create": 131,
+    "duplicate": 4,
+    "entry": 20,
+    "event": 17,
+    "external-or-unknown": 668,
+    "field": 79,
+    "file": 75,
+    "imports": 57,
+    "instantiate": 40,
+    "interface": 5,
+    "member": 59,
+    "module": 4,
+    "no-static-caller": 29,
+    "node": 156,
+    "resource": 35,
+    "routine": 586,
+    "state": 3371,
+    "task": 7,
+    "timer": 14,
+    "worker": 1
+  },
+  "routines": {
+    ".brs": 516,
+    ".cs": 66,
+    ".py": 4
+  }
+}

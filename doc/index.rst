@@ -21,3 +21,5 @@ XpertvPortRoku
    channel/probe
    channel/installer
    channel/deadline
+   channel/structure
+   channel/transports

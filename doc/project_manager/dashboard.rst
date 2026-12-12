@@ -91,3 +91,31 @@ XPR-EXEC-01 · Investigación transversal
 * T13 · O2 · :doc:`../channel/deadline`. D-05 reproducido y corregido
   en simulación. Compilación cruzada de los dos formularios exitosa.
   Probar carga real, sustitución y parada con Windows y Roku.
+* T14 · WS01, WS02, WS03, WS04, WS13, WS14 y WS15. Índices
+  :doc:`../channel/structure` y :doc:`../channel/transports`
+  reproducibles. Incluyen los 75 archivos del canal y auxiliares, 586
+  rutinas y 367 sitios de transporte, tiempos o recursos. Revisar las
+  29 rutinas sin llamador estático antes de retirar código.
+* T15 · WS16. Verificación conjunta según :doc:`continuity/verify`.
+  Los resultados históricos en runs/current pertenecen al trabajo
+  inicial. La nueva captura está en research/runs/exec01.
+
+Cobertura por flujo
+-------------------
+
+La numeración de :doc:`../channel/flows` preserva la línea base. Los
+identificadores corresponden a recorridos, no a pruebas de extremo a extremo.
+
+* R01 y R02. Inicialización y registro caracterizados por inspección.
+  Falta encendido en frío, cierre, reanudación y persistencia entre reinicios.
+* R03, R04, R05 y R07. Casos aislados de renovación, actualización,
+  categorías y paginación con tareas simuladas. Falta sincronía real.
+* R06, R09 y R10. Navegación, búsqueda y favoritos caracterizados por
+  inspección. Verificar foco e historial en televisor.
+* R08 y R11. Cobertura parcial de sondeo, variantes, pistas, recuperación,
+  manifiestos y cierre. No se probaron los decodificadores físicos.
+
+Se ejercitaron partes de seis de once recorridos. Los seis contratos C01
+a C06 de transporte distinguen creación, error y cierre. Ninguno acredita
+disponibilidad de un servicio de terceros. B-02 permanece abierto pese a
+la compilación cruzada. Ninguna prueba acredita una fuga de memoria real.
