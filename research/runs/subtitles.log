@@ -1,0 +1,34 @@
+69f16dbf8b92c69e951904a8552827864980c98d
+FAIL release
+FAIL stale-first
+OK current
+FAIL stale-last
+FAIL hide-old
+FAIL cached
+FAIL same-url
+FAIL off
+FAIL retry
+FAIL stop
+:-:0
+read:primary:0
+missing:backup:0
+fallback:backup:0
+empty:-:0
+invalid:-:0
+Actual
+OK release
+OK stale-first
+OK current
+OK stale-last
+OK hide-old
+OK cached
+OK same-url
+OK off
+OK retry
+OK stop
+:-:0
+read:primary:1
+missing:backup:1
+fallback:backup:1
+empty:-:1
+invalid:-:1

@@ -73,3 +73,8 @@ XPR-EXEC-01 · Investigación transversal
 * T05 · WS05. Las 23 ventanas locales pasan tras conservar marcas por
   segmento y contabilizar las transiciones que salen de la ventana.
   Evidencia histórica hls.log y nueva hls_green.log en research/runs.
+* T05 · WS07 y WS13. :doc:`../channel/subtitles` corrige M-01 y
+  M-03 en simulación. Comprobar el borrado durante interrupción física.
+* T11 · WS06. :doc:`../channel/audio` corrige A-01 y A-02 en el canal.
+  Se reprodujo D-03 con dos órdenes de pistas y seis segmentos. Separar
+  el comportamiento del código C# de la versión distribuida.

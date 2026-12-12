@@ -210,6 +210,7 @@ sub OnVodContentSet(event as Object)
     contentId = event.GetData()
     if contentId = "" then return
     ClosePlayerMenu()
+    ResetSubContent()
     m.vodGen = m.vodGen + 1
     SetVodPlaybackState("PLAYBACK_LOADING")
     ClearPlaybackError()
@@ -497,7 +498,7 @@ end function
 function AudioTokenPenalty(tok as String) as Integer
     t = LCase(tok).Trim()
     if t = "" then return 1000
-    if Instr(1, t, "latino") > 0 or Instr(1, t, "latam") > 0 or Instr(1, t, "419") > 0 or Instr(1, t, "america") > 0 then return 0
+    if Instr(1, t, "latino") > 0 or Instr(1, t, "latam") > 0 or Instr(1, t, "419") > 0 or Instr(1, t, "latin america") > 0 then return 0
     if Instr(1, t, "castellano") > 0 or Instr(1, t, "espana") > 0 or Instr(1, t, "españa") > 0 or Instr(1, t, "es-es") > 0 then return 200
     if t = "es" or t = "spa" or t = "esp" or Instr(1, t, "espa") > 0 or Instr(1, t, "spanish") > 0 or Instr(1, t, "espanol") > 0 then return 50
     if t = "en" or t = "eng" or Instr(1, t, "english") > 0 or Instr(1, t, "ingles") > 0 or Instr(1, t, "inglés") > 0 then return 800
@@ -845,6 +846,7 @@ sub OnChannelCodeSet(event as Object)
     channelCode = event.GetData()
     if channelCode = "" then return
     ClosePlayerMenu()
+    ResetSubContent()
     m.pendingVodSeek = 0
     m.preserveSubsOnPlay = false
     m.autoAudioPicked = false
@@ -1312,7 +1314,18 @@ sub CycleSub()
         LoadSub(SafeStr(sub_.url))
     end if
 end sub
+sub ResetSubContent()
+    SubOff()
+    m.subLangIdx = -1
+    m.subCache = {}
+    m.vodSubs = []
+end sub
 sub SubOff()
+    if m.srtTask <> invalid
+        m.srtTask.UnobserveField("cues")
+        m.srtTask.control = "STOP"
+        m.srtTask = invalid
+    end if
     m.subCues = []
     m.subCueIdx = 0
     m.subLabel.text = ""
@@ -1320,10 +1333,8 @@ sub SubOff()
     m.subGroup.visible = false
 end sub
 sub LoadSub(url as String)
+    SubOff()
     if url = "" then return
-    m.subCueIdx = 0
-    m.subLabel.text = ""
-    m.subShadow.text = ""
     cached = m.subCache[url]
     if cached <> invalid
         m.subCues = cached
@@ -1331,16 +1342,21 @@ sub LoadSub(url as String)
         RenderSubAt(CurPos())
         return
     end if
-    m.subPendingUrl = url
     m.srtTask = CreateObject("roSGNode", "SrtTask")
     m.srtTask.ObserveField("cues", "OnSrtParsed")
     m.srtTask.url = url
     m.srtTask.control = "RUN"
 end sub
 sub OnSrtParsed(event as Object)
+    if m.srtTask = invalid then return
+    src = event.GetRoSGNode()
+    if src = invalid then return
+    if not src.isSameNode(m.srtTask) then return
+    src.UnobserveField("cues")
+    m.srtTask = invalid
     cues = event.GetData()
     if cues = invalid then cues = []
-    if m.subPendingUrl <> invalid then m.subCache[m.subPendingUrl] = cues
+    if cues.Count() > 0 then m.subCache[src.url] = cues
     m.subCues = cues
     m.subCueIdx = 0
     if cues.Count() = 0
@@ -1517,10 +1533,8 @@ sub AutoSelectSpanishAudio()
     if m.video = invalid then return
     at = m.video.availableAudioTracks
     if at = invalid or at.Count() = 0 then return
-    if at.Count() = 1
-        m.autoAudioPicked = true
-        return
-    end if
+    ' La lista puede crecer después del primer aviso.
+    if at.Count() = 1 then return
     bestTid = ""
     bestRank = 999
     curTid = GetActiveAudioTrackId()
@@ -1539,8 +1553,9 @@ sub AutoSelectSpanishAudio()
             bestTid = tid
         end if
     end for
+    if bestTid = "" then return
     m.autoAudioPicked = true
-    if bestTid <> "" and bestTid <> curTid
+    if bestTid <> curTid
         m.video.audioTrack = bestTid
         print "[XuperAudio] Auto-seleccionado Español track="; bestTid
     end if
@@ -1590,8 +1605,7 @@ sub OnControlChanged(event as Object)
         m.vodIgnoreTerminal = false
         m.video.control = "stop"
         m.video.content = invalid
-        SubOff()
-        m.subLangIdx = -1
+        ResetSubContent()
         m.nativeSubTrack = ""
         if m.bridgeUsed
             m.bridgeUsed = false

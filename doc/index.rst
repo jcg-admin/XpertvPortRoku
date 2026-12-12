@@ -15,3 +15,5 @@ XpertvPortRoku
    channel/bridge
    channel/catalog
    channel/ota
+   channel/audio
+   channel/subtitles

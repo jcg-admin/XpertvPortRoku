@@ -14,7 +14,10 @@ sub RunSrt()
     xfer.SetUrl(url)
     ok = xfer.GetToFile(tmp)
     ba = CreateObject("roByteArray")
-    if ok = 200 and ba.ReadFile(tmp)
+    loaded = false
+    if ok = 200 then loaded = ba.ReadFile(tmp)
+    DeleteFile(tmp)
+    if loaded
         text = BytesToUtf8(ba)
     else
         text = xfer.GetToString()
