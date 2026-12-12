@@ -1,0 +1,21 @@
+{
+  "id": "R01",
+  "state": "partially_verified",
+  "flow": [
+    "StartLive",
+    "ManifestProxy.RunProxy",
+    "ServeOne",
+    "AccumulateAndBuild",
+    "IngestManifest",
+    "AddSeg",
+    "VideoPlayer"
+  ],
+  "new_evidence": "test_hls_observational_equivalence; independent model, same observations with distinct latent producer identities",
+  "historical": "doc/channel/epochs.rst; 46 windows per profile from prior evidence, not rerun",
+  "decision": "no source change; no arbitrary threshold",
+  "open": [
+    "brs regression",
+    "producer-side identity or explicitly bounded recovery policy",
+    "physical event delivery"
+  ]
+}

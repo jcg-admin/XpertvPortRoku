@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+participant VideoPlayer as V
+participant ManifestProxy as H
+participant BridgeTask as B
+participant "Puente PC" as P
+participant TsAudioProxy as T
+participant VodDurTask as D
+V -> H : StartLive / generación local
+H -> H : FetchManifest / IngestManifest / AddSeg
+H --> V : ventana acumulada
+V -> B : session / generación + host
+B -> P : POST /session
+alt SID disponible
+ P --> B : SID + playUrl
+ B --> V : resultado / nodo + generación
+ V -> B : stop / SID + host
+ B -> P : POST /stop dirigido
+else retirar antes de SID
+ V -> B : STOP local
+ note over P : Productor remoto puede seguir activo
+end
+V -> T : RUN / generación
+T --> V : ready, tracks, error
+V -> D : RUN / generación
+D --> V : duración estimada
+V -> T : stopReq + STOP
+V -> D : cancelled + STOP
+@enduml

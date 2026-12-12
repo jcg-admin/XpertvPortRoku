@@ -78,3 +78,12 @@ El arnés no emula la planificación del sistema operativo.
 
 .. literalinclude:: ../../research/runs/exec04/epochs.log
    :language: text
+
+Incremento Worker-01
+--------------------
+
+La secuencia observable de URL, segmento 90/91, silencio y segmento 1/2
+admite dos historias latentes: reinicio y respuesta atrasada. Una decisión
+basada exclusivamente en ese prefijo es idéntica en ambas historias.
+El control independiente no sustituye las 46 ventanas históricas; no se
+incorporó ningún umbral ni modificación del ensamblador.

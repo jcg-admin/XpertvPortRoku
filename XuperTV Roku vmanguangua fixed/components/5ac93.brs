@@ -2031,7 +2031,12 @@ sub OnControlChanged(event as Object)
         if m.bridgeUsed
             m.bridgeUsed = false
             m.playingBridge = false
-            StopPcBridge()
+            ' Sin SID, la solicitud pendiente no identifica al productor remoto.
+            if SafeStr(m.bridgeSid) <> ""
+                StopPcBridge()
+            else
+                m.bridgeSessionHost = ""
+            end if
         end if
         if m.proxyTask <> invalid
             m.proxyTask.control = "STOP"

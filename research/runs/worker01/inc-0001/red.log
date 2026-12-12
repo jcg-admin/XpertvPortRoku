@@ -1,0 +1,22 @@
+test_equal_size_is_not_entity_identity (__main__.Contracts.test_equal_size_is_not_entity_identity) ... ok
+test_hls_observational_equivalence (__main__.Contracts.test_hls_observational_equivalence) ... ok
+test_late_bridge_event_is_guarded (__main__.Contracts.test_late_bridge_event_is_guarded) ... ok
+test_native_audio_guard_does_not_prove_generation (__main__.Contracts.test_native_audio_guard_does_not_prove_generation) ... ok
+test_proxy_existing_guards (__main__.Contracts.test_proxy_existing_guards) ... ok
+test_retirement_preserves_targeted_stop (__main__.Contracts.test_retirement_preserves_targeted_stop) ... ok
+test_stop_requires_sid_in_player (__main__.Contracts.test_stop_requires_sid_in_player) ... FAIL
+test_vod_and_proxy_event_guards (__main__.Contracts.test_vod_and_proxy_event_guards) ... ok
+
+======================================================================
+FAIL: test_stop_requires_sid_in_player (__main__.Contracts.test_stop_requires_sid_in_player)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/worktree/research/worker01/test_contracts.py", line 19, in test_stop_requires_sid_in_player
+    self.assertRegex(body, r'if SafeStr\(m\.bridgeSid\) <> ""\s+StopPcBridge\(\)')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Regex didn't match: 'if SafeStr\\(m\\.bridgeSid\\) <> ""\\s+StopPcBridge\\(\\)' not found in 'sub OnControlChanged(event as Object)\n    if event.GetData() = "stop"\n        ClosePlayerMenu()\n        m.pendingVodSeek = 0\n        m.preserveSubsOnPlay = false\n        m.vodGen = m.vodGen + 1\n        m.liveGen = m.liveGen + 1\n        m.acceptLiveVideoEvents = false\n        if m.vodPlaybackState <> "PLAYBACK_FAILED" then SetVodPlaybackState("PLAYBACK_CANCELLED")\n        if m.slbTask <> invalid then m.slbTask.control = "STOP"\n        if m.licTask <> invalid then m.licTask.control = "STOP"\n        if m.probeTask <> invalid then m.probeTask.control = "STOP"\n        if m.bridgeTask <> invalid then m.bridgeTask.control = "STOP"\n        StopTsProxy()\n        StopVodDurTask()\n        if m.vodFallbackTimer <> invalid then m.vodFallbackTimer.control = "stop"\n        m.slbTask = invalid\n        m.licTask = invalid\n        m.probeTask = invalid\n        m.bridgeTask = invalid\n        m.vodFallbackTimer = invalid\n        m.vodIgnoreTerminal = false\n        m.video.control = "stop"\n        m.video.content = invalid\n        ResetSubContent()\n        m.nativeSubTrack = ""\n        if m.bridgeUsed\n            m.bridgeUsed = false\n            m.playingBridge = false\n            StopPcBridge()\n        end if\n        if m.proxyTask <> invalid\n            m.proxyTask.control = "STOP"\n            m.proxyTask = invalid\n        end if\n    end if\nend sub'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.009s
+
+FAILED (failures=1)

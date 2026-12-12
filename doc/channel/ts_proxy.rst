@@ -83,3 +83,14 @@ roByteArray por un arreglo y los sockets por dobles. Lecturas de 189 y 190
 bytes, escrituras de hasta 17, descarte de siete y cola de tres reprodujeron
 exactamente la salida esperada. También se contrastan rutas vigentes y
 obsoletas. Esto no mide rendimiento, latencia ni reproducción física.
+
+Incremento Worker-01: límites de evidencia
+-----------------------------------------
+
+La inspección del código conserva el bind de loopback, cierre de intentos
+fallidos, ruta de solicitud vigente y cabeceras limitadas a la autoridad
+original. Se generó un nuevo medio de dos tonos AAC y FFprobe identificó
+los PID 256 y 257 (eng y spa). Es una comprobación del fixture, no del
+proxy. Faltan ensayos del ciclo de vida de sockets, temporización de STOP,
+lectura y escritura parcial, errores HTTP y cierre con reemplazo simultáneo.
+El arnés de regresión integrado no se ejecutó por falta de brs.

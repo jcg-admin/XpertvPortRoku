@@ -1,0 +1,60 @@
+{
+  "baseline": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "results": [
+    {
+      "command": "python -B research/worker01/test_contracts.py",
+      "phase": "RED",
+      "exit": 1,
+      "tests": 8,
+      "failures": 1,
+      "log": "red.log",
+      "level": "static and independent models"
+    },
+    {
+      "command": "python -B research/worker01/test_contracts.py",
+      "phase": "GREEN",
+      "exit": 0,
+      "tests": 8,
+      "failures": 0,
+      "log": "green.log",
+      "level": "static and independent models"
+    },
+    {
+      "command": "python -B research/worker01/fixture_probe.py",
+      "exit": 0,
+      "log": "fixture-probe.json",
+      "level": "independent media fixture"
+    },
+    {
+      "command": "python -B -m unittest research/test_git_gate.py",
+      "exit": 0,
+      "tests": 7,
+      "log": "git-gate-tests.log"
+    },
+    {
+      "command": "XML ElementTree.parse",
+      "files": 5,
+      "exit": 0,
+      "log": "xml-interfaces.json"
+    },
+    {
+      "command": "python -B research/worker01/bridge_runtime.py",
+      "exit": 1,
+      "state": "blocked_missing_brs",
+      "log": "bridge-runtime-blocked.log"
+    }
+  ],
+  "not_run": [
+    "research/restart.py",
+    "research/windows_hls.py",
+    "research/epochs.py",
+    "research/session_stop.py",
+    "research/ts_proxy.py",
+    "research/duration.py",
+    "research/player_integration.py",
+    "research/selector.py",
+    "Sphinx/PlantUML build",
+    "physical Roku"
+  ],
+  "note": "No historical counts included in new tests."
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "source inspection; not measured resource release",
+  "resources": [
+    {
+      "resource": "ManifestProxy listener",
+      "owner": "RunProxy",
+      "acquisition": "roStreamSocket/Listen",
+      "release": "STOP task; no explicit cooperative exit in RunProxy",
+      "boundary": "runtime release unverified"
+    },
+    {
+      "resource": "ManifestProxy accepted socket",
+      "owner": "ServeOne",
+      "release": "c.Close() normal path",
+      "boundary": "forced STOP not verified"
+    },
+    {
+      "resource": "BridgeTask transfer",
+      "owner": "RunBridgeTask",
+      "acquisition": "roUrlTransfer",
+      "release": "AsyncCancel on timeout; node STOP externally",
+      "boundary": "remote producer lifecycle separate"
+    },
+    {
+      "resource": "remote producer",
+      "owner": "PC bridge",
+      "release": "SID-directed stop; pre-SID unresolved",
+      "dependency": "Worker-02"
+    },
+    {
+      "resource": "TS listener",
+      "owner": "RunTsProxy",
+      "release": "Close after failed listen or cooperative stop",
+      "boundary": "forced STOP/DNS not verified"
+    },
+    {
+      "resource": "TS accepted client",
+      "owner": "RunTsProxy/ PendingProxyClient",
+      "release": "c.Close after ServeClient; invalid candidate nc.Close",
+      "boundary": "handoff/cancel scheduling not verified"
+    },
+    {
+      "resource": "TS upstream",
+      "owner": "ServeClient",
+      "release": "Close on redirect, read/write failure or completion",
+      "boundary": "Connect blocking and forced STOP"
+    },
+    {
+      "resource": "VOD temporary",
+      "owner": "FetchVodRange",
+      "release": "DeleteFile after ReadVodRange",
+      "boundary": "forced STOP may bypass cleanup"
+    },
+    {
+      "resource": "VOD range transfer",
+      "owner": "ReadVodRange",
+      "release": "AsyncCancel after timeout/cancel",
+      "boundary": "200 may transfer full object before event"
+    },
+    {
+      "resource": "SceneGraph observers/timers",
+      "owner": "VideoPlayer",
+      "release": "StopTsProxy, StopVodDurTask, RetireVodSelection, OnControlChanged",
+      "boundary": "queued callbacks; node/generation guards"
+    }
+  ]
+}

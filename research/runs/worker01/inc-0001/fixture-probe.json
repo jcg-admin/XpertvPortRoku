@@ -1,0 +1,18 @@
+{
+  "scope": "fixture only; proxy not executed",
+  "sha256": "ef1e736c0642685fc2149a3b5b49f19a34d90ffdc813554f972a5cbed8566366",
+  "bytes": 11468,
+  "packets": 61,
+  "tracks": [
+    {
+      "id": "0x100",
+      "language": "eng",
+      "codec": "aac"
+    },
+    {
+      "id": "0x101",
+      "language": "spa",
+      "codec": "aac"
+    }
+  ]
+}

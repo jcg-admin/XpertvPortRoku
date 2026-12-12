@@ -46,3 +46,16 @@ Se comprueban por separado otro nodo de la misma generación y una
 generación anterior. Ambos conservan los 15 segundos iniciales.
 Sólo el evento vigente los cambia a 150. Esta prueba protege el estado
 del reproductor aun cuando la cancelación del transporte tarde.
+
+Incremento Worker-01: identidad de entidad
+----------------------------------------
+
+Dos respuestas 206 de objetos distintos pueden compartir tamaño y PID.
+Una muestra con PTS 90000 y otra con PTS 8190000 produce 90 segundos aun
+si las entidades son distintas. El contraejemplo independiente no ejecuta
+VodDurTask. Se propone usar un ETag fuerte y condicionar la segunda
+petición mediante If-Range, contrastar el validador y descartar cualquier
+respuesta incompatible. Si no hay validador fuerte, la estimación queda
+sin identidad demostrada; no se afirma duración exacta. Los límites de
+transferencia, limpieza de temporales y cancelación física siguen abiertos.
+No se modificó el algoritmo sin poder ejecutar las pruebas BrightScript.

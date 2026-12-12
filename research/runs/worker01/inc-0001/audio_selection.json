@@ -1,0 +1,27 @@
+{
+  "id": "R05",
+  "state": "partially_verified",
+  "flow": [
+    "LaunchVodStream",
+    "StartTsAudioProxy",
+    "OnTsProxyReady",
+    "OnTsProxyTracks",
+    "OnTsProxyError",
+    "PlayUrl",
+    "OnAvailableAudioTracks",
+    "AutoSelectSpanishAudio",
+    "GetAudioChoices",
+    "ApplyAudioChoice",
+    "SwitchVodVariantByIndex"
+  ],
+  "verified": "static node/generation guards for proxy; native callback checks nonempty current content but lacks prior content identity",
+  "open": [
+    "old native tracks after content replacement",
+    "manual selection across variant changes",
+    "SceneGraph scheduling",
+    "audible continuity",
+    "AV sync",
+    "brs regression"
+  ],
+  "change": "none; no arbitrary track limit"
+}

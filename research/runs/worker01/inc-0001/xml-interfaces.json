@@ -1,0 +1,288 @@
+[
+  {
+    "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+    "component": "VideoPlayer",
+    "fields": [
+      {
+        "id": "columnId",
+        "type": "integer"
+      },
+      {
+        "id": "channelCode",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "channelName",
+        "type": "string"
+      },
+      {
+        "id": "channelLogo",
+        "type": "string"
+      },
+      {
+        "id": "vodPosterUrls",
+        "type": "stringarray"
+      },
+      {
+        "id": "channelCategory",
+        "type": "string"
+      },
+      {
+        "id": "channelNumber",
+        "type": "string"
+      },
+      {
+        "id": "isFavorite",
+        "type": "boolean",
+        "value": "false",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "vodUrl",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "vodTitle",
+        "type": "string"
+      },
+      {
+        "id": "vodSeriesContentId",
+        "type": "string"
+      },
+      {
+        "id": "vodContentId",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "state",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "control",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "poke",
+        "type": "boolean",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "transport",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "displayMode",
+        "type": "string",
+        "value": "fullscreen",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "detectedVideoFormat",
+        "type": "string"
+      },
+      {
+        "id": "detectedVideoCodec",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "detectedAudioFormat",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "requestGeneration",
+        "type": "integer"
+      },
+      {
+        "id": "stateGeneration",
+        "type": "integer"
+      },
+      {
+        "id": "statusMessage",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "lastErrorCode",
+        "type": "integer"
+      },
+      {
+        "id": "lastErrorMessage",
+        "type": "string"
+      },
+      {
+        "id": "lastErrorDetail",
+        "type": "string"
+      },
+      {
+        "id": "vodPlaybackState",
+        "type": "string"
+      },
+      {
+        "id": "menuOpen",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "id": "menuAction",
+        "type": "string",
+        "alwaysNotify": "true"
+      }
+    ]
+  },
+  {
+    "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+    "component": "ManifestProxy",
+    "fields": [
+      {
+        "id": "generation",
+        "type": "integer"
+      },
+      {
+        "id": "srcUrl",
+        "type": "string"
+      },
+      {
+        "id": "headers",
+        "type": "assocarray"
+      },
+      {
+        "id": "fallbackUrls",
+        "type": "array"
+      },
+      {
+        "id": "fallbackHeaders",
+        "type": "array"
+      },
+      {
+        "id": "ready",
+        "type": "boolean",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "error",
+        "type": "string",
+        "alwaysNotify": "true"
+      }
+    ]
+  },
+  {
+    "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+    "component": "BridgeTask",
+    "fields": [
+      {
+        "id": "generation",
+        "type": "integer"
+      },
+      {
+        "id": "action",
+        "type": "string"
+      },
+      {
+        "id": "bridgeHost",
+        "type": "string"
+      },
+      {
+        "id": "payload",
+        "type": "assocarray"
+      },
+      {
+        "id": "result",
+        "type": "assocarray",
+        "alwaysNotify": "true"
+      }
+    ]
+  },
+  {
+    "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+    "component": "TsAudioProxy",
+    "fields": [
+      {
+        "id": "generation",
+        "type": "integer"
+      },
+      {
+        "id": "srcUrl",
+        "type": "string"
+      },
+      {
+        "id": "headers",
+        "type": "assocarray"
+      },
+      {
+        "id": "audioInfo",
+        "type": "string"
+      },
+      {
+        "id": "targetAudioIdx",
+        "type": "integer",
+        "value": "-1"
+      },
+      {
+        "id": "stopReq",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "id": "ready",
+        "type": "boolean",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "proxyUrl",
+        "type": "string"
+      },
+      {
+        "id": "detectedTracksJson",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      {
+        "id": "selectedAudioIdx",
+        "type": "integer",
+        "value": "-1"
+      },
+      {
+        "id": "error",
+        "type": "string",
+        "alwaysNotify": "true"
+      }
+    ]
+  },
+  {
+    "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+    "component": "VodDurTask",
+    "fields": [
+      {
+        "id": "generation",
+        "type": "integer"
+      },
+      {
+        "id": "cancelled",
+        "type": "boolean",
+        "value": "false"
+      },
+      {
+        "id": "url",
+        "type": "string"
+      },
+      {
+        "id": "headers",
+        "type": "assocarray"
+      },
+      {
+        "id": "duration",
+        "type": "integer",
+        "value": "0",
+        "alwaysNotify": "true"
+      }
+    ]
+  }
+]

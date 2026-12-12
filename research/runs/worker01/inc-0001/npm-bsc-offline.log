@@ -1,0 +1,3 @@
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-12T21_46_53_994Z-debug-0.log

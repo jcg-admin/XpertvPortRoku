@@ -60,3 +60,23 @@ Sustituye la reproducción, la creación de tareas y la interfaz gráfica.
 Quedan por validar en SceneGraph el descubrimiento real de pistas, la
 continuidad audible al cambiar índice y el momento efectivo de cierre
 de sockets. La simulación no acredita N5.
+
+Incremento Worker-01: parada sin SID
+------------------------------------
+
+``OnControlChanged`` retiraba la tarea local y llamaba a ``StopPcBridge``
+si ``bridgeUsed`` era verdadero. Sin SID, la solicitud POST /stop carecía
+de la cabecera X-XuperTV-Sid; podía afectar un productor que no fuera el
+retirado. Se conserva la llamada dirigida cuando existe SID y se elimina
+la llamada global desde esta ruta pendiente. El host local se limpia si
+no hay identidad remota. No se altera el contrato histórico de StopPcBridge
+ni las fuentes del puente. Una solicitud ya aceptada sin SID puede seguir
+activa: cancelar el nodo local no cancela necesariamente el productor.
+
+Se requiere un contrato de cancelación por identidad de solicitud y host,
+con idempotencia y resolución de carreras en el servidor. La propuesta
+no está integrada. Los controles estáticos de Worker-01 fallaron antes
+del cambio y pasan después. El arnés BrightScript queda pendiente por
+falta del simulador. El comportamiento real de la entrega de eventos de
+SceneGraph no se verificó. El aviso nativo de pistas tampoco transporta
+una identidad del ContentNode anterior; comprobar esa frontera en Roku.

@@ -1,0 +1,28 @@
+{
+  "id": "R03",
+  "state": "partially_verified",
+  "flow": [
+    "RunTsProxy",
+    "PendingProxyClient",
+    "ServeClient",
+    "ReadClientHeaders",
+    "ConnectUpstream",
+    "ReadUpstreamHeaders",
+    "StreamAndPatch",
+    "SendBytesNonBlocking",
+    "ScanAndPatchChunk"
+  ],
+  "verified": "static guard inspection; FFmpeg/FFprobe independent two-track fixture",
+  "fixture": "fixture-probe.json",
+  "historical": "research/runs/exec05/ts_proxy.json",
+  "open": [
+    "DNS and Connect interruption",
+    "STOP cleanup",
+    "listener Accept race",
+    "short/partial I/O under backpressure",
+    "HTTP Content-Range end/total and error body handling",
+    "redirect authority and credential leakage in runtime",
+    "PAT/PMT continuity and real playback"
+  ],
+  "change": "none; existing controls preserved"
+}

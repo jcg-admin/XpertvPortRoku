@@ -1,0 +1,38 @@
+{
+  "id": "R04",
+  "state": "partially_verified",
+  "flow": [
+    "StartVodDurTask",
+    "RunVodDur",
+    "FetchVodRange",
+    "ReadVodRange",
+    "VodRangeTotal",
+    "ExtractPtsFromTs",
+    "VodPtsSeconds",
+    "OnVodDurDone",
+    "StopVodDurTask"
+  ],
+  "counterexample": {
+    "head": {
+      "total": 1024,
+      "pid": 256,
+      "pts": 90000,
+      "etag": "a"
+    },
+    "tail": {
+      "total": 1024,
+      "pid": 256,
+      "pts": 8190000,
+      "etag": "b"
+    },
+    "computed_seconds": 90
+  },
+  "proposal": "strong ETag from head; If-Range on tail; reject mismatch or 200; when absent retain explicit uncertainty; no change without runtime verification",
+  "open": [
+    "entity validator semantics",
+    "transfer/disk bound on 200",
+    "forced STOP temporary cleanup",
+    "discontinuity between samples",
+    "brs regression"
+  ]
+}

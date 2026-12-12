@@ -1,0 +1,13 @@
+test_equal_size_is_not_entity_identity (__main__.Contracts.test_equal_size_is_not_entity_identity) ... ok
+test_hls_observational_equivalence (__main__.Contracts.test_hls_observational_equivalence) ... ok
+test_late_bridge_event_is_guarded (__main__.Contracts.test_late_bridge_event_is_guarded) ... ok
+test_native_audio_guard_does_not_prove_generation (__main__.Contracts.test_native_audio_guard_does_not_prove_generation) ... ok
+test_proxy_existing_guards (__main__.Contracts.test_proxy_existing_guards) ... ok
+test_retirement_preserves_targeted_stop (__main__.Contracts.test_retirement_preserves_targeted_stop) ... ok
+test_stop_requires_sid_in_player (__main__.Contracts.test_stop_requires_sid_in_player) ... ok
+test_vod_and_proxy_event_guards (__main__.Contracts.test_vod_and_proxy_event_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.008s
+
+OK

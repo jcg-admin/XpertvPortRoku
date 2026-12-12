@@ -1,0 +1,3806 @@
+{
+  "scope": "lexical references, not resolved calls or functional coverage",
+  "routines": [
+    {
+      "kind": "sub",
+      "name": "init",
+      "line": 1,
+      "signature": "sub init()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 144,
+      "lexical_routine_references": [
+        "ApplyScreenFormat",
+        "ApplySubSize",
+        "LoadPlayerPrefInt"
+      ],
+      "observations": [
+        "ObserveField(\"fire\", \"UpdateClock\")",
+        "ObserveField(\"state\", \"OnVideoState\")",
+        "ObserveField(\"position\", \"OnPosition\")",
+        "ObserveField(\"videoFormat\", \"OnVideoFormat\")",
+        "ObserveField(\"audioFormat\", \"OnAudioFormat\")",
+        "ObserveField(\"availableAudioTracks\", \"OnAvailableAudioTracks\")",
+        "ObserveField(\"channelCode\",  \"OnChannelCodeSet\")",
+        "ObserveField(\"channelLogo\",  \"OnChannelLogoChanged\")",
+        "ObserveField(\"vodPosterUrls\",\"OnVodPosterUrlsChanged\")",
+        "ObserveField(\"loadStatus\", \"OnVodCoverStatus\")",
+        "ObserveField(\"vodContentId\", \"OnVodContentSet\")",
+        "ObserveField(\"vodUrl\",       \"OnVodUrlSet\")",
+        "ObserveField(\"control\",      \"OnControlChanged\")",
+        "ObserveField(\"poke\",         \"OnPoke\")",
+        "ObserveField(\"transport\",    \"OnTransport\")",
+        "ObserveField(\"displayMode\",  \"OnDisplayMode\")",
+        "ObserveField(\"statusMessage\", \"OnStatusMessage\")",
+        "ObserveField(\"isFavorite\", \"OnFavoriteChanged\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "acceptLiveVideoEvents",
+        "autoAudioPicked",
+        "avInfo",
+        "bestBridgeVariant",
+        "bridgeSessionHost",
+        "bridgeSid",
+        "bridgeStopTask",
+        "bridgeTask",
+        "bridgeUsed",
+        "clockTimer",
+        "directoBadge",
+        "directoLbl",
+        "hardwareInfo",
+        "lastDirectUrl",
+        "licTask",
+        "liveAddr",
+        "liveBackupHeaders",
+        "liveBackupUrls",
+        "liveBadge",
+        "liveBadgeLbl",
+        "liveChannelCode",
+        "liveColumnId",
+        "liveGen",
+        "liveLicAttempt",
+        "liveOsd",
+        "liveOsdCategory",
+        "liveOsdFavGroup",
+        "liveOsdLogo",
+        "liveOsdTitle",
+        "liveStatus",
+        "liveStatusLabel",
+        "manualAudioSet",
+        "menuCursor",
+        "menuMode",
+        "menuOpen",
+        "menuRows",
+        "menuSubCursor",
+        "menuSubItems",
+        "menuSubMode",
+        "nativeSubTrack",
+        "osd",
+        "osdCategory",
+        "osdChNumber",
+        "osdClock",
+        "osdLogo",
+        "osdMode",
+        "osdProgram",
+        "osdTitle",
+        "pendingVodSeek",
+        "playGeneration",
+        "playStartedAt",
+        "playerBg",
+        "playerMenu",
+        "playingBridge",
+        "playingVod",
+        "preserveSubsOnPlay",
+        "previousVideoState",
+        "probeTask",
+        "progressFill",
+        "progressKnob",
+        "progressKnobHalo",
+        "proxyTask",
+        "screenModeIdx",
+        "slbCacheAt",
+        "slbCacheData",
+        "slbData",
+        "slbDataVod",
+        "slbTask",
+        "spinner",
+        "srtTask",
+        "streamHeaders",
+        "streamTask",
+        "subCache",
+        "subCueIdx",
+        "subCues",
+        "subGroup",
+        "subLabel",
+        "subLangIdx",
+        "subOffset",
+        "subShadow",
+        "subSizeIdx",
+        "subTracks",
+        "top",
+        "tsActiveAudioIdx",
+        "tsAudioTracks",
+        "tsProxyTask",
+        "uiPaused",
+        "video",
+        "videoFrame",
+        "vodAudioPillLbl",
+        "vodCoverIdx",
+        "vodCoverPoster",
+        "vodCoverUrls",
+        "vodDirectHeaders",
+        "vodDirectUrl",
+        "vodDurTask",
+        "vodDuration",
+        "vodElapsedLbl",
+        "vodFallbackTimer",
+        "vodGen",
+        "vodIgnoreTerminal",
+        "vodLicense",
+        "vodMediaCode",
+        "vodPauseIcon",
+        "vodPlayIcon",
+        "vodPlaybackState",
+        "vodProbeAttempt",
+        "vodSubs",
+        "vodTargetAudioIdx",
+        "vodTopQualLbl",
+        "vodTotalLbl",
+        "vodUrlIdx",
+        "vodUrls",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnFavoriteChanged",
+      "line": 145,
+      "signature": "sub OnFavoriteChanged(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 155,
+      "lexical_routine_references": [
+        "RenderPlayerMenu"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveOsdCategory",
+        "liveOsdFavGroup",
+        "menuOpen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnStatusMessage",
+      "line": 156,
+      "signature": "sub OnStatusMessage(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 160,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveStatus",
+        "liveStatusLabel",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVideoFormat",
+      "line": 161,
+      "signature": "sub OnVideoFormat(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 166,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "bridgeUsed",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnAudioFormat",
+      "line": 167,
+      "signature": "sub OnAudioFormat(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 170,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnDisplayMode",
+      "line": 171,
+      "signature": "sub OnDisplayMode(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 195,
+      "lexical_routine_references": [
+        "ApplyScreenFormat",
+        "ClosePlayerMenu"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveOsd",
+        "liveStatus",
+        "osd",
+        "playerBg",
+        "spinner",
+        "top",
+        "video",
+        "videoFrame"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnTransport",
+      "line": 196,
+      "signature": "sub OnTransport(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 220,
+      "lexical_routine_references": [
+        "CycleSub",
+        "FlashAV",
+        "NudgeSub",
+        "SeekBy",
+        "ShowOSD"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "menuOpen",
+        "uiPaused",
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "NudgeSub",
+      "line": 221,
+      "signature": "sub NudgeSub(delta as Float)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 227,
+      "lexical_routine_references": [
+        "CurPos",
+        "FlashAV",
+        "RenderSubAt"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "subOffset"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "SeekBy",
+      "line": 228,
+      "signature": "sub SeekBy(secs as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 238,
+      "lexical_routine_references": [
+        "FlashAV",
+        "SyncVodDurationFromVideo",
+        "UpdateVodProgress"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "video",
+        "vodDuration"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnChannelLogoChanged",
+      "line": 239,
+      "signature": "sub OnChannelLogoChanged(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 247,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "osdLogo",
+        "vodCoverPoster",
+        "vodCoverUrls"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodPosterUrlsChanged",
+      "line": 248,
+      "signature": "sub OnVodPosterUrlsChanged(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 250,
+      "lexical_routine_references": [
+        "ApplyVodCoverUrls"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ApplyVodCoverUrls",
+      "line": 251,
+      "signature": "sub ApplyVodCoverUrls(urls as Dynamic)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 264,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top",
+        "vodCoverIdx",
+        "vodCoverPoster",
+        "vodCoverUrls"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodCoverStatus",
+      "line": 265,
+      "signature": "sub OnVodCoverStatus(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 277,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "vodCoverIdx",
+        "vodCoverPoster",
+        "vodCoverUrls"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodContentSet",
+      "line": 278,
+      "signature": "sub OnVodContentSet(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 383,
+      "lexical_routine_references": [
+        "ApplyVodCoverUrls",
+        "ClearPlaybackError",
+        "ClosePlayerMenu",
+        "GetCachedSlb",
+        "ResetSubContent",
+        "RetireVodSelection",
+        "SetVodPlaybackState"
+      ],
+      "observations": [
+        "ObserveField(\"rawResp\", \"OnVodSlbResp\")",
+        "ObserveField(\"error\",   \"OnVodStreamError\")",
+        "ObserveField(\"rawResp\", \"OnVodLicResp\")",
+        "ObserveField(\"error\",   \"OnVodStreamError\")"
+      ],
+      "resource_constructors": [],
+      "state_fields": [
+        "acceptLiveVideoEvents",
+        "autoAudioPicked",
+        "bestBridgeVariant",
+        "bridgeSessionHost",
+        "bridgeSid",
+        "bridgeUsed",
+        "directoBadge",
+        "directoLbl",
+        "licTask",
+        "liveBadge",
+        "liveBadgeLbl",
+        "liveOsd",
+        "manualAudioSet",
+        "nativeSubTrack",
+        "osdCategory",
+        "osdChNumber",
+        "osdLogo",
+        "osdMode",
+        "osdProgram",
+        "osdTitle",
+        "pendingVodSeek",
+        "playingBridge",
+        "preserveSubsOnPlay",
+        "progressFill",
+        "progressKnob",
+        "progressKnobHalo",
+        "slbDataVod",
+        "slbTask",
+        "spinner",
+        "top",
+        "tsActiveAudioIdx",
+        "tsAudioTracks",
+        "uiPaused",
+        "video",
+        "vodDirectHeaders",
+        "vodDirectUrl",
+        "vodDuration",
+        "vodElapsedLbl",
+        "vodGen",
+        "vodLicense",
+        "vodTargetAudioIdx",
+        "vodTotalLbl",
+        "vodUrlHeaders",
+        "vodUrls",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "GetCachedSlb",
+      "line": 384,
+      "signature": "function GetCachedSlb() as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 392,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roDateTime"
+      ],
+      "state_fields": [
+        "slbCacheAt",
+        "slbCacheData"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "SaveCachedSlb",
+      "line": 393,
+      "signature": "sub SaveCachedSlb(data as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 397,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roDateTime"
+      ],
+      "state_fields": [
+        "slbCacheAt",
+        "slbCacheData"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodSlbResp",
+      "line": 398,
+      "signature": "sub OnVodSlbResp(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 410,
+      "lexical_routine_references": [
+        "SaveCachedSlb",
+        "TryStartVod"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "slbCacheData",
+        "slbDataVod",
+        "top",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodLicResp",
+      "line": 411,
+      "signature": "sub OnVodLicResp(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 424,
+      "lexical_routine_references": [
+        "ExtractVodLicense",
+        "TryStartVod"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top",
+        "vodDuration",
+        "vodGen",
+        "vodLicense",
+        "vodSubs",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ExtractVodLicense",
+      "line": 425,
+      "signature": "function ExtractVodLicense(data as Object) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 481,
+      "lexical_routine_references": [
+        "VodDurationOf",
+        "VodFirstStr",
+        "VodTrackBitrate",
+        "VodTrackHeight",
+        "VodTrackNumber"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodFirstStr",
+      "line": 482,
+      "signature": "function VodFirstStr(mv as Object, tm as Object, ep as Object, keys as Object) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 492,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodTrackNumber",
+      "line": 493,
+      "signature": "function VodTrackNumber(src as Object, keys as Object) as Float",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 503,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodTrackBitrate",
+      "line": 504,
+      "signature": "function VodTrackBitrate(mv as Object) as Float",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 519,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodTrackHeight",
+      "line": 520,
+      "signature": "function VodTrackHeight(mv as Object, tm as Object, qText as String) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 533,
+      "lexical_routine_references": [
+        "VodTrackNumber"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodDurationOf",
+      "line": 534,
+      "signature": "function VodDurationOf(mv as Object, ep as Object) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 562,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodCollectCdns",
+      "line": 563,
+      "signature": "function VodCollectCdns(slbData as Object) as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 599,
+      "lexical_routine_references": [
+        "HostOf"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "AudioTokenPenalty",
+      "line": 600,
+      "signature": "function AudioTokenPenalty(tok as String) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 609,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodVariantAudioTokens",
+      "line": 610,
+      "signature": "function VodVariantAudioTokens() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 622,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "osdMode",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodAudioPenalty",
+      "line": 623,
+      "signature": "function VodAudioPenalty(audioText as String) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 635,
+      "lexical_routine_references": [
+        "AudioTokenPenalty"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodVariantScore",
+      "line": 636,
+      "signature": "function VodVariantScore(v as Object, hw as Object, containerPenalty as Integer) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 684,
+      "lexical_routine_references": [
+        "VodAudioPenalty"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "TryStartVod",
+      "line": 685,
+      "signature": "sub TryStartVod()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 768,
+      "lexical_routine_references": [
+        "PlayVodUrl",
+        "StreamFormatForUrl",
+        "StreamHeaders",
+        "TryStartVodViaBridge",
+        "VodCollectCdns",
+        "VodVariantScore"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "bestBridgeVariant",
+        "hardwareInfo",
+        "slbCacheData",
+        "slbDataVod",
+        "top",
+        "vodLicense",
+        "vodUrlIdx",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "RetireVodSelection",
+      "line": 769,
+      "signature": "sub RetireVodSelection()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 786,
+      "lexical_routine_references": [
+        "StopPcBridge",
+        "StopTsProxy",
+        "StopVodDurTask"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "bridgeSid",
+        "bridgeTask",
+        "bridgeUsed",
+        "playingBridge",
+        "probeTask",
+        "tsAudioTracks",
+        "tsSelectable",
+        "vodDirectHeaders",
+        "vodDirectUrl",
+        "vodFallbackTimer",
+        "vodTargetAudioIdx"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "TryStartVodViaBridge",
+      "line": 787,
+      "signature": "sub TryStartVodViaBridge(variant as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 823,
+      "lexical_routine_references": [
+        "FlashAV",
+        "RetireVodSelection",
+        "SetVodPlaybackState"
+      ],
+      "observations": [
+        "ObserveField(\"result\", \"OnBridgeSessionResult\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "bridgeSessionHost",
+        "bridgeSid",
+        "bridgeTask",
+        "bridgeUsed",
+        "pendingVodSeek",
+        "playingBridge",
+        "playingVod",
+        "spinner",
+        "top",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnBridgeSessionResult",
+      "line": 824,
+      "signature": "sub OnBridgeSessionResult(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 847,
+      "lexical_routine_references": [
+        "FlashAV",
+        "PlayUrl",
+        "SetVodPlaybackState"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "bridgeSessionHost",
+        "bridgeSid",
+        "bridgeTask",
+        "playingBridge",
+        "spinner",
+        "top",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "StopPcBridge",
+      "line": 848,
+      "signature": "sub StopPcBridge()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 862,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "bridgeSessionHost",
+        "bridgeSid",
+        "bridgeStopTask",
+        "bridgeTask"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "StreamFormatForUrl",
+      "line": 863,
+      "signature": "function StreamFormatForUrl(url as String) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 874,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "PlayVodUrl",
+      "line": 875,
+      "signature": "sub PlayVodUrl()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 896,
+      "lexical_routine_references": [],
+      "observations": [
+        "ObserveField(\"okUrl\", \"OnVodHostPicked\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "probeTask",
+        "top",
+        "vodDuration",
+        "vodGen",
+        "vodHeaders",
+        "vodProbeAttempt",
+        "vodUrlHeaders",
+        "vodUrls",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodHostPicked",
+      "line": 897,
+      "signature": "sub OnVodHostPicked(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 919,
+      "lexical_routine_references": [
+        "LaunchVodStream"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "playingVod",
+        "probeTask",
+        "spinner",
+        "top",
+        "vodGen",
+        "vodHeaders",
+        "vodProbeAttempt",
+        "vodUrlHeaders",
+        "vodUrlIdx",
+        "vodUrls",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "PlayVodUrlAt",
+      "line": 920,
+      "signature": "sub PlayVodUrlAt(idx as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 931,
+      "lexical_routine_references": [
+        "LaunchVodStream"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "playingVod",
+        "top",
+        "vodHeaders",
+        "vodUrlHeaders",
+        "vodUrls",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "LaunchVodStream",
+      "line": 932,
+      "signature": "sub LaunchVodStream(url as String, headers as Dynamic, fmt as String)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 969,
+      "lexical_routine_references": [
+        "AudioTokenPenalty",
+        "PlayUrl",
+        "StartTsAudioProxy",
+        "StartVodDurTask",
+        "StopTsProxy",
+        "StopVodDurTask",
+        "VodAudioPenalty",
+        "VodVariantAudioTokens"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "tsActiveAudioIdx",
+        "tsAudioTracks",
+        "tsSelectable",
+        "vodDirectHeaders",
+        "vodDirectUrl",
+        "vodDuration",
+        "vodTargetAudioIdx",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "StartVodDurTask",
+      "line": 970,
+      "signature": "sub StartVodDurTask(url as String, headers as Dynamic)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 980,
+      "lexical_routine_references": [
+        "StopVodDurTask"
+      ],
+      "observations": [
+        "ObserveField(\"duration\", \"OnVodDurDone\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "vodDurTask",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "StopVodDurTask",
+      "line": 981,
+      "signature": "sub StopVodDurTask()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 988,
+      "lexical_routine_references": [],
+      "observations": [
+        "UnobserveField(\"duration\")"
+      ],
+      "resource_constructors": [],
+      "state_fields": [
+        "vodDurTask"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodDurDone",
+      "line": 989,
+      "signature": "sub OnVodDurDone(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1002,
+      "lexical_routine_references": [
+        "CurPos",
+        "UpdateVodOsdMeta",
+        "UpdateVodProgress"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "osdMode",
+        "vodDurTask",
+        "vodDuration",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "StartTsAudioProxy",
+      "line": 1003,
+      "signature": "sub StartTsAudioProxy(url as String, headers as Dynamic, audioInfo as String, targetIdx as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1020,
+      "lexical_routine_references": [
+        "PlayUrl",
+        "StopTsProxy"
+      ],
+      "observations": [
+        "ObserveField(\"ready\", \"OnTsProxyReady\")",
+        "ObserveField(\"error\", \"OnTsProxyError\")",
+        "ObserveField(\"detectedTracksJson\", \"OnTsProxyTracks\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "tsProxyTask",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "StopTsProxy",
+      "line": 1021,
+      "signature": "sub StopTsProxy()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1030,
+      "lexical_routine_references": [],
+      "observations": [
+        "UnobserveField(\"ready\")",
+        "UnobserveField(\"error\")",
+        "UnobserveField(\"detectedTracksJson\")"
+      ],
+      "resource_constructors": [],
+      "state_fields": [
+        "tsProxyTask"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnTsProxyReady",
+      "line": 1031,
+      "signature": "sub OnTsProxyReady(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1040,
+      "lexical_routine_references": [
+        "PlayUrl"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "tsProxyTask",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnTsProxyError",
+      "line": 1041,
+      "signature": "sub OnTsProxyError(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1053,
+      "lexical_routine_references": [
+        "PlayUrl",
+        "StopTsProxy"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "manualAudioSet",
+        "tsActiveAudioIdx",
+        "tsAudioTracks",
+        "tsProxyTask",
+        "vodDirectHeaders",
+        "vodDirectUrl",
+        "vodGen",
+        "vodTargetAudioIdx"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnTsProxyTracks",
+      "line": 1054,
+      "signature": "sub OnTsProxyTracks(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1067,
+      "lexical_routine_references": [
+        "RenderPlayerMenu"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "menuOpen",
+        "tsActiveAudioIdx",
+        "tsAudioTracks",
+        "tsProxyTask",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "TryNextVodVariant",
+      "line": 1068,
+      "signature": "function TryNextVodVariant(reason as String) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1092,
+      "lexical_routine_references": [
+        "RetireVodSelection",
+        "SetVodPlaybackState",
+        "TryStartVodViaBridge"
+      ],
+      "observations": [
+        "ObserveField(\"fire\", \"OnVodFallbackTimer\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "bestBridgeVariant",
+        "bridgeUsed",
+        "playingVod",
+        "spinner",
+        "vodFallbackTimer",
+        "vodIgnoreTerminal",
+        "vodUrlIdx",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodFallbackTimer",
+      "line": 1093,
+      "signature": "sub OnVodFallbackTimer(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1099,
+      "lexical_routine_references": [
+        "PlayVodUrl"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "vodFallbackTimer"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "SingleLangName",
+      "line": 1100,
+      "signature": "function SingleLangName(code as String) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1111,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "LangName",
+      "line": 1112,
+      "signature": "function LangName(code as String) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1129,
+      "lexical_routine_references": [
+        "SingleLangName"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnChannelCodeSet",
+      "line": 1130,
+      "signature": "sub OnChannelCodeSet(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1202,
+      "lexical_routine_references": [
+        "ClosePlayerMenu",
+        "GetCachedSlb",
+        "ResetSubContent",
+        "RetireVodSelection"
+      ],
+      "observations": [
+        "ObserveField(\"rawResp\", \"OnSlbResp\")",
+        "ObserveField(\"error\",   \"OnStreamError\")",
+        "ObserveField(\"rawResp\", \"OnLicResp\")",
+        "ObserveField(\"error\",   \"OnStreamError\")"
+      ],
+      "resource_constructors": [
+        "roDateTime"
+      ],
+      "state_fields": [
+        "acceptLiveVideoEvents",
+        "autoAudioPicked",
+        "directoBadge",
+        "directoLbl",
+        "licTask",
+        "liveAddr",
+        "liveBadge",
+        "liveBadgeLbl",
+        "liveChannelCode",
+        "liveColumnId",
+        "liveGen",
+        "liveLicAttempt",
+        "liveOsdCategory",
+        "liveOsdLogo",
+        "liveOsdTitle",
+        "manualAudioSet",
+        "nativeSubTrack",
+        "osd",
+        "osdCategory",
+        "osdChNumber",
+        "osdLogo",
+        "osdMode",
+        "osdTitle",
+        "pendingVodSeek",
+        "playGeneration",
+        "playStartedAt",
+        "preserveSubsOnPlay",
+        "progressFill",
+        "slbData",
+        "slbTask",
+        "spinner",
+        "top",
+        "video",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "RetryLiveLicenseFallback",
+      "line": 1203,
+      "signature": "function RetryLiveLicenseFallback() as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1216,
+      "lexical_routine_references": [],
+      "observations": [
+        "ObserveField(\"rawResp\", \"OnLicResp\")",
+        "ObserveField(\"error\",   \"OnStreamError\")"
+      ],
+      "resource_constructors": [],
+      "state_fields": [
+        "licTask",
+        "liveChannelCode",
+        "liveColumnId",
+        "liveGen",
+        "liveLicAttempt"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "IsFormatError",
+      "line": 1217,
+      "signature": "function IsFormatError() as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1222,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnStreamError",
+      "line": 1223,
+      "signature": "sub OnStreamError(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1231,
+      "lexical_routine_references": [
+        "RetryLiveLicenseFallback"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "licTask",
+        "liveGen",
+        "spinner",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodStreamError",
+      "line": 1232,
+      "signature": "sub OnVodStreamError(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1238,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "playingVod",
+        "spinner",
+        "top",
+        "vodGen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnSlbResp",
+      "line": 1239,
+      "signature": "sub OnSlbResp(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1253,
+      "lexical_routine_references": [
+        "SaveCachedSlb",
+        "TryStartPlayback"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveGen",
+        "slbCacheData",
+        "slbData",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnLicResp",
+      "line": 1254,
+      "signature": "sub OnLicResp(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1275,
+      "lexical_routine_references": [
+        "RetryLiveLicenseFallback",
+        "TryStartPlayback"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveAddr",
+        "liveGen",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "TryStartPlayback",
+      "line": 1276,
+      "signature": "sub TryStartPlayback()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1295,
+      "lexical_routine_references": [
+        "BuildStreamRequests",
+        "StartLive"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveAddr",
+        "liveBackupHeaders",
+        "liveBackupUrls",
+        "liveGen",
+        "slbCacheData",
+        "slbData",
+        "spinner",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "StartLive",
+      "line": 1296,
+      "signature": "sub StartLive(url as String, headers as Object, fbUrls = invalid as Dynamic, fbHeaders = invalid as Dynamic)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1309,
+      "lexical_routine_references": [],
+      "observations": [
+        "ObserveField(\"ready\", \"OnProxyReady\")",
+        "ObserveField(\"error\", \"OnProxyError\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "lastDirectUrl",
+        "liveGen",
+        "proxyTask",
+        "streamHeaders"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnProxyReady",
+      "line": 1310,
+      "signature": "sub OnProxyReady(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1319,
+      "lexical_routine_references": [
+        "PlayUrl"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveGen",
+        "proxyTask",
+        "streamHeaders"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnProxyError",
+      "line": 1320,
+      "signature": "sub OnProxyError(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1329,
+      "lexical_routine_references": [
+        "PlayUrl"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "lastDirectUrl",
+        "liveGen",
+        "proxyTask",
+        "streamHeaders"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "BuildStreamRequests",
+      "line": 1330,
+      "signature": "function BuildStreamRequests(slbData as Object, liveAddr as Object) as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1390,
+      "lexical_routine_references": [
+        "HostOf",
+        "SignLiveAuthO3",
+        "StreamHeaders"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "SignLiveAuthO3",
+      "line": 1391,
+      "signature": "function SignLiveAuthO3(authBase as String) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1402,
+      "lexical_routine_references": [
+        "LiveSignO3"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roRegex",
+        "roDateTime"
+      ],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "LivePairAdd",
+      "line": 1403,
+      "signature": "function LivePairAdd(a as Object, b as Object) as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1407,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "LiveRotl",
+      "line": 1408,
+      "signature": "function LiveRotl(a as Object, s as Integer, pow2 as Object) as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1421,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "LiveBitXor",
+      "line": 1422,
+      "signature": "function LiveBitXor(a as Integer, b as Integer) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1424,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "LiveSignO3",
+      "line": 1425,
+      "signature": "function LiveSignO3(token as String, tsMs as String) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1503,
+      "lexical_routine_references": [
+        "LiveBitXor",
+        "LivePairAdd",
+        "LiveRotl"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roByteArray"
+      ],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "StreamHeaders",
+      "line": 1504,
+      "signature": "function StreamHeaders(k as Object, contentAuth as String, license as String) as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1514,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "HostOf",
+      "line": 1515,
+      "signature": "function HostOf(mainAddr as String) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1520,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVodUrlSet",
+      "line": 1521,
+      "signature": "sub OnVodUrlSet(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1543,
+      "lexical_routine_references": [
+        "ClearPlaybackError",
+        "ClosePlayerMenu",
+        "PlayUrl",
+        "RetireVodSelection",
+        "SetVodPlaybackState"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "autoAudioPicked",
+        "liveBadge",
+        "liveBadgeLbl",
+        "liveOsd",
+        "manualAudioSet",
+        "osdCategory",
+        "osdChNumber",
+        "osdMode",
+        "osdProgram",
+        "osdTitle",
+        "top",
+        "vodCoverPoster",
+        "vodGen",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "PlayUrl",
+      "line": 1544,
+      "signature": "sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolean, fmt = \"hls\" as String)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1585,
+      "lexical_routine_references": [
+        "ApplyScreenFormat",
+        "ShowOSD",
+        "SubOff",
+        "UpdateVodProgress"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roHttpAgent",
+        "roSGNode"
+      ],
+      "state_fields": [
+        "acceptLiveVideoEvents",
+        "audioIdx",
+        "autoAudioPicked",
+        "menuOpen",
+        "preserveSubsOnPlay",
+        "progressFill",
+        "subLangIdx",
+        "top",
+        "video",
+        "vodDuration"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "CycleSub",
+      "line": 1586,
+      "signature": "sub CycleSub()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1604,
+      "lexical_routine_references": [
+        "FlashAV",
+        "LangName",
+        "LoadSub",
+        "SubOff"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "subLangIdx",
+        "vodSubs"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ResetSubContent",
+      "line": 1605,
+      "signature": "sub ResetSubContent()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1610,
+      "lexical_routine_references": [
+        "SubOff"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "subCache",
+        "subLangIdx",
+        "vodSubs"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "SubOff",
+      "line": 1611,
+      "signature": "sub SubOff()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1622,
+      "lexical_routine_references": [],
+      "observations": [
+        "UnobserveField(\"cues\")"
+      ],
+      "resource_constructors": [],
+      "state_fields": [
+        "srtTask",
+        "subCueIdx",
+        "subCues",
+        "subGroup",
+        "subLabel",
+        "subShadow"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "LoadSub",
+      "line": 1623,
+      "signature": "sub LoadSub(url as String)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1637,
+      "lexical_routine_references": [
+        "CurPos",
+        "RenderSubAt",
+        "SubOff"
+      ],
+      "observations": [
+        "ObserveField(\"cues\", \"OnSrtParsed\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "srtTask",
+        "subCache",
+        "subCues",
+        "subGroup"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnSrtParsed",
+      "line": 1638,
+      "signature": "sub OnSrtParsed(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1657,
+      "lexical_routine_references": [
+        "CurPos",
+        "FlashAV",
+        "RenderSubAt"
+      ],
+      "observations": [
+        "UnobserveField(\"cues\")"
+      ],
+      "resource_constructors": [],
+      "state_fields": [
+        "srtTask",
+        "subCache",
+        "subCueIdx",
+        "subCues",
+        "subGroup"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "CurPos",
+      "line": 1658,
+      "signature": "function CurPos() as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1662,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "RenderSubAt",
+      "line": 1663,
+      "signature": "sub RenderSubAt(posn as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1686,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "subCueIdx",
+        "subCues",
+        "subLabel",
+        "subLangIdx",
+        "subOffset",
+        "subShadow"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "FlashAV",
+      "line": 1687,
+      "signature": "sub FlashAV(msg as String)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1696,
+      "lexical_routine_references": [
+        "ShowOSD"
+      ],
+      "observations": [
+        "ObserveField(\"fire\", \"HideAV\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "avInfo",
+        "avTimer"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "HideAV",
+      "line": 1697,
+      "signature": "sub HideAV(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1699,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "avInfo"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ShowOSD",
+      "line": 1700,
+      "signature": "sub ShowOSD()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1728,
+      "lexical_routine_references": [
+        "CurPos",
+        "UpdateClock",
+        "UpdateVodOsdMeta",
+        "UpdateVodProgress"
+      ],
+      "observations": [
+        "ObserveField(\"fire\", \"HideOSD\")"
+      ],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "liveOsd",
+        "osd",
+        "osdMode",
+        "osdTimer",
+        "top",
+        "video",
+        "vodCoverPoster",
+        "vodDuration"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "UpdateClock",
+      "line": 1729,
+      "signature": "sub UpdateClock(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1733,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roDateTime"
+      ],
+      "state_fields": [
+        "osdClock"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "SyncVodDurationFromVideo",
+      "line": 1734,
+      "signature": "sub SyncVodDurationFromVideo()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1740,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "osdMode",
+        "video",
+        "vodDuration"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "UpdateVodOsdMeta",
+      "line": 1741,
+      "signature": "sub UpdateVodOsdMeta()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1792,
+      "lexical_routine_references": [
+        "ActiveLabelOf",
+        "ApplyVodCoverUrls",
+        "GetAudioChoices",
+        "LangName",
+        "SingleLangName",
+        "SyncVodDurationFromVideo"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "osdCategory",
+        "osdProgram",
+        "top",
+        "tsActiveAudioIdx",
+        "tsAudioTracks",
+        "vodAudioPillLbl",
+        "vodCoverPoster",
+        "vodDuration",
+        "vodTopQualLbl",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "UpdateVodProgress",
+      "line": 1793,
+      "signature": "sub UpdateVodProgress(posn as Dynamic)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1834,
+      "lexical_routine_references": [
+        "FmtTime",
+        "SyncVodDurationFromVideo"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "osdMode",
+        "progressFill",
+        "progressKnob",
+        "progressKnobHalo",
+        "uiPaused",
+        "video",
+        "vodDuration",
+        "vodElapsedLbl",
+        "vodPauseIcon",
+        "vodPlayIcon",
+        "vodTotalLbl"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "HideOSD",
+      "line": 1835,
+      "signature": "sub HideOSD(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1838,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveOsd",
+        "osd"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnVideoState",
+      "line": 1839,
+      "signature": "sub OnVideoState(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1935,
+      "lexical_routine_references": [
+        "AutoSelectSpanishAudio",
+        "CapturePlaybackError",
+        "CurPos",
+        "IsFormatError",
+        "PlayUrl",
+        "PlayVodUrlAt",
+        "RenderPlayerMenu",
+        "SetVodPlaybackState",
+        "ShowOSD",
+        "TryNextVodVariant",
+        "UpdateVodOsdMeta",
+        "UpdateVodProgress"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roDateTime"
+      ],
+      "state_fields": [
+        "acceptLiveVideoEvents",
+        "liveBackupHeaders",
+        "liveBackupUrls",
+        "liveGen",
+        "menuOpen",
+        "osd",
+        "osdMode",
+        "osdTimer",
+        "pendingVodSeek",
+        "playStartedAt",
+        "playingVod",
+        "previousVideoState",
+        "spinner",
+        "streamHeaders",
+        "top",
+        "uiPaused",
+        "video",
+        "vodGen",
+        "vodIgnoreTerminal",
+        "vodPlaybackState",
+        "vodUrlIdx",
+        "vodUrls"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnAvailableAudioTracks",
+      "line": 1936,
+      "signature": "sub OnAvailableAudioTracks(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1941,
+      "lexical_routine_references": [
+        "AutoSelectSpanishAudio",
+        "RenderPlayerMenu"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "menuOpen",
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "AutoSelectSpanishAudio",
+      "line": 1942,
+      "signature": "sub AutoSelectSpanishAudio()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1983,
+      "lexical_routine_references": [
+        "AudioTokenPenalty",
+        "GetActiveAudioTrackId",
+        "VodVariantAudioTokens"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "autoAudioPicked",
+        "manualAudioSet",
+        "video",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnPosition",
+      "line": 1984,
+      "signature": "sub OnPosition(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 1993,
+      "lexical_routine_references": [
+        "AutoSelectSpanishAudio",
+        "RenderSubAt",
+        "UpdateVodProgress"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "autoAudioPicked",
+        "manualAudioSet",
+        "osd",
+        "osdMode"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "FmtTime",
+      "line": 1994,
+      "signature": "function FmtTime(s as Integer) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2004,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnControlChanged",
+      "line": 2005,
+      "signature": "sub OnControlChanged(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2041,
+      "lexical_routine_references": [
+        "ClosePlayerMenu",
+        "ResetSubContent",
+        "SetVodPlaybackState",
+        "StopPcBridge",
+        "StopTsProxy",
+        "StopVodDurTask"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "acceptLiveVideoEvents",
+        "bridgeTask",
+        "bridgeUsed",
+        "licTask",
+        "liveGen",
+        "nativeSubTrack",
+        "pendingVodSeek",
+        "playingBridge",
+        "preserveSubsOnPlay",
+        "probeTask",
+        "proxyTask",
+        "slbTask",
+        "video",
+        "vodFallbackTimer",
+        "vodGen",
+        "vodIgnoreTerminal",
+        "vodPlaybackState"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "SetVodPlaybackState",
+      "line": 2042,
+      "signature": "sub SetVodPlaybackState(value as String)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2045,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top",
+        "vodPlaybackState"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ClearPlaybackError",
+      "line": 2046,
+      "signature": "sub ClearPlaybackError()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2050,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "CapturePlaybackError",
+      "line": 2051,
+      "signature": "sub CapturePlaybackError()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2058,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top",
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "OnPoke",
+      "line": 2059,
+      "signature": "sub OnPoke(event as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2061,
+      "lexical_routine_references": [
+        "ShowOSD"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "menuOpen"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "LoadPlayerPrefInt",
+      "line": 2063,
+      "signature": "function LoadPlayerPrefInt(key as String, defVal as Integer, minVal as Integer, maxVal as Integer) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2070,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roRegistrySection"
+      ],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "SavePlayerPrefInt",
+      "line": 2072,
+      "signature": "sub SavePlayerPrefInt(key as String, value as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2076,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roRegistrySection"
+      ],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ScreenFormats",
+      "line": 2078,
+      "signature": "function ScreenFormats() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2086,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ApplyScreenFormat",
+      "line": 2088,
+      "signature": "sub ApplyScreenFormat()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2098,
+      "lexical_routine_references": [
+        "ScreenFormats"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "screenModeIdx",
+        "top",
+        "video",
+        "videoFrame"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "SubSizeConfigs",
+      "line": 2100,
+      "signature": "function SubSizeConfigs() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2106,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ApplySubSize",
+      "line": 2108,
+      "signature": "sub ApplySubSize()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2118,
+      "lexical_routine_references": [
+        "SubSizeConfigs"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [
+        "subLabel",
+        "subShadow",
+        "subSizeIdx"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "OpenPlayerMenu",
+      "line": 2120,
+      "signature": "function OpenPlayerMenu(mode = \"\" as String) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2137,
+      "lexical_routine_references": [
+        "RenderPlayerMenu"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "liveOsd",
+        "menuCursor",
+        "menuMode",
+        "menuOpen",
+        "menuSubCursor",
+        "menuSubMode",
+        "osd",
+        "osdMode",
+        "osdTimer",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ClosePlayerMenu",
+      "line": 2139,
+      "signature": "function ClosePlayerMenu(dummy = \"\" as Dynamic) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2148,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "menuOpen",
+        "menuSubMode",
+        "playerMenu",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "FormatMenuText",
+      "line": 2150,
+      "signature": "function FormatMenuText(s as String, px as Integer, bold as Boolean) as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2155,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roSGNode"
+      ],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "GetActiveAudioTrackId",
+      "line": 2157,
+      "signature": "function GetActiveAudioTrackId() as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2175,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodQualityShort",
+      "line": 2177,
+      "signature": "function VodQualityShort(v as Object) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2190,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodQualityOptionLabel",
+      "line": 2192,
+      "signature": "function VodQualityOptionLabel(v as Object, includeAudio = false as Boolean) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2206,
+      "lexical_routine_references": [
+        "LangName",
+        "VodQualityShort"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodVariantLabel",
+      "line": 2208,
+      "signature": "function VodVariantLabel(v as Object) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2227,
+      "lexical_routine_references": [
+        "LangName"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "GetAudioChoices",
+      "line": 2229,
+      "signature": "function GetAudioChoices() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2328,
+      "lexical_routine_references": [
+        "GetActiveAudioTrackId",
+        "LangName",
+        "SingleLangName",
+        "VodVariantAudioTokens",
+        "VodVariantLabel"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "osdMode",
+        "playingBridge",
+        "tsActiveAudioIdx",
+        "tsAudioTracks",
+        "tsSelectable",
+        "video",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "GetSubChoices",
+      "line": 2330,
+      "signature": "function GetSubChoices() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2374,
+      "lexical_routine_references": [
+        "LangName"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "nativeSubTrack",
+        "subLangIdx",
+        "video",
+        "vodSubs"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "GetQualityChoices",
+      "line": 2376,
+      "signature": "function GetQualityChoices() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2441,
+      "lexical_routine_references": [
+        "VodQualityOptionLabel",
+        "VodQualityShort"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "osdMode",
+        "video",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "GetSubCfgChoices",
+      "line": 2443,
+      "signature": "function GetSubCfgChoices() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2464,
+      "lexical_routine_references": [
+        "SubSizeConfigs"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "subOffset",
+        "subSizeIdx"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "GetSubListForMode",
+      "line": 2466,
+      "signature": "function GetSubListForMode(subMode as String) as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2480,
+      "lexical_routine_references": [
+        "GetAudioChoices",
+        "GetQualityChoices",
+        "GetSubCfgChoices",
+        "GetSubChoices",
+        "ScreenFormats"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "screenModeIdx"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ActiveLabelOf",
+      "line": 2482,
+      "signature": "function ActiveLabelOf(items as Object, fallback as String) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2487,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "BuildPlayerMenuRows",
+      "line": 2489,
+      "signature": "function BuildPlayerMenuRows() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2536,
+      "lexical_routine_references": [
+        "ActiveLabelOf",
+        "GetAudioChoices",
+        "GetQualityChoices",
+        "GetSubChoices",
+        "ScreenFormats",
+        "SubSizeConfigs"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "menuMode",
+        "nativeSubTrack",
+        "screenModeIdx",
+        "subLangIdx",
+        "subOffset",
+        "subSizeIdx",
+        "top",
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "SwitchVodVariantByIndex",
+      "line": 2538,
+      "signature": "sub SwitchVodVariantByIndex(targetIdx as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2561,
+      "lexical_routine_references": [
+        "CurPos",
+        "PlayVodUrl",
+        "RetireVodSelection",
+        "SetVodPlaybackState",
+        "TryStartVodViaBridge",
+        "UpdateVodOsdMeta"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "hardwareInfo",
+        "pendingVodSeek",
+        "playingVod",
+        "preserveSubsOnPlay",
+        "spinner",
+        "subLangIdx",
+        "top",
+        "video",
+        "vodIgnoreTerminal",
+        "vodUrlIdx",
+        "vodVariantIdx",
+        "vodVariants"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ApplyAudioChoice",
+      "line": 2563,
+      "signature": "sub ApplyAudioChoice(it as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2584,
+      "lexical_routine_references": [
+        "CurPos",
+        "FlashAV",
+        "PlayVodUrlAt",
+        "SwitchVodVariantByIndex"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "manualAudioSet",
+        "pendingVodSeek",
+        "preserveSubsOnPlay",
+        "tsSelectable",
+        "video",
+        "vodTargetAudioIdx",
+        "vodUrlIdx"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ApplySubChoice",
+      "line": 2586,
+      "signature": "sub ApplySubChoice(it as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2609,
+      "lexical_routine_references": [
+        "FlashAV",
+        "LoadSub",
+        "SubOff"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "nativeSubTrack",
+        "subLangIdx",
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ApplySubItemChoice",
+      "line": 2611,
+      "signature": "sub ApplySubItemChoice(subMode as String, it as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2644,
+      "lexical_routine_references": [
+        "ApplyAudioChoice",
+        "ApplyScreenFormat",
+        "ApplySubChoice",
+        "ApplySubSize",
+        "CurPos",
+        "FlashAV",
+        "NudgeSub",
+        "RenderSubAt",
+        "SavePlayerPrefInt",
+        "SubSizeConfigs",
+        "SwitchVodVariantByIndex"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "screenModeIdx",
+        "subOffset",
+        "subSizeIdx"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "QuickCycleRow",
+      "line": 2646,
+      "signature": "sub QuickCycleRow(rowId as String, stepDir as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2668,
+      "lexical_routine_references": [
+        "ActiveLabelOf",
+        "ApplyScreenFormat",
+        "ApplySubItemChoice",
+        "FlashAV",
+        "GetSubListForMode",
+        "NudgeSub",
+        "SavePlayerPrefInt",
+        "ScreenFormats"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "screenModeIdx"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "HandleMenuKey",
+      "line": 2670,
+      "signature": "function HandleMenuKey(key as String) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2770,
+      "lexical_routine_references": [
+        "ApplySubItemChoice",
+        "BuildPlayerMenuRows",
+        "ClosePlayerMenu",
+        "GetSubListForMode",
+        "QuickCycleRow",
+        "RenderPlayerMenu"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "menuCursor",
+        "menuOpen",
+        "menuRows",
+        "menuSubCursor",
+        "menuSubItems",
+        "menuSubMode",
+        "osdMode",
+        "top",
+        "video"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "RenderPlayerMenu",
+      "line": 2772,
+      "signature": "sub RenderPlayerMenu()",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344",
+      "end_line": 2948,
+      "lexical_routine_references": [
+        "BuildPlayerMenuRows",
+        "FormatMenuText",
+        "GetSubListForMode"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "menuCursor",
+        "menuOpen",
+        "menuRows",
+        "menuSubCursor",
+        "menuSubItems",
+        "menuSubMode",
+        "playerMenu",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "init",
+      "line": 1,
+      "signature": "sub init()",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 3,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "RunProxy",
+      "line": 4,
+      "signature": "sub RunProxy()",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 68,
+      "lexical_routine_references": [
+        "ServeOne"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roMessagePort",
+        "roStreamSocket",
+        "roSocketAddress",
+        "roByteArray"
+      ],
+      "state_fields": [
+        "buf",
+        "candHeaders",
+        "candIdx",
+        "candUrls",
+        "discBefore",
+        "discNext",
+        "emitDiscSeq",
+        "headerTpl",
+        "headers",
+        "hiNum",
+        "hits",
+        "idxOf",
+        "lastSourceDisc",
+        "lastSourceSeq",
+        "nextIdx",
+        "segBlk",
+        "segKeys",
+        "segmentOrigin",
+        "srcUrl",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ServeOne",
+      "line": 69,
+      "signature": "sub ServeOne(c as Object)",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 89,
+      "lexical_routine_references": [
+        "AccumulateAndBuild",
+        "SendManifest"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "buf",
+        "hits"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "AccumulateAndBuild",
+      "line": 90,
+      "signature": "function AccumulateAndBuild() as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 141,
+      "lexical_routine_references": [
+        "FetchManifest",
+        "IngestManifest"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "candHeaders",
+        "candIdx",
+        "candUrls",
+        "discBefore",
+        "emitDiscSeq",
+        "headerTpl",
+        "headers",
+        "idxOf",
+        "segBlk",
+        "segKeys",
+        "servedN",
+        "servedSeq",
+        "srcUrl"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "IngestManifest",
+      "line": 142,
+      "signature": "sub IngestManifest(body as String, origin as String)",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 197,
+      "lexical_routine_references": [
+        "AddSeg",
+        "IsSegmentLine",
+        "SegKey"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "emitDiscSeq",
+        "headerTpl",
+        "hiNum",
+        "lastSourceDisc",
+        "lastSourceSeq",
+        "nextIdx",
+        "segmentOrigin"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "IsSegmentLine",
+      "line": 198,
+      "signature": "function IsSegmentLine(ln as String) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 209,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "AddSeg",
+      "line": 210,
+      "signature": "sub AddSeg(key as String, block as String, transition as Boolean, sourceSeq as Integer, sourceDisc as Integer, switching as Boolean)",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 238,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "discBefore",
+        "discNext",
+        "emitDiscSeq",
+        "hiNum",
+        "idxOf",
+        "lastSourceDisc",
+        "lastSourceSeq",
+        "nextIdx",
+        "segBlk",
+        "segKeys"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "SegKey",
+      "line": 239,
+      "signature": "function SegKey(urlLine as String) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 253,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "FetchManifest",
+      "line": 254,
+      "signature": "function FetchManifest(url as String, headers as Object) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 270,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roUrlTransfer"
+      ],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "SendManifest",
+      "line": 271,
+      "signature": "sub SendManifest(c as Object, body as String)",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "end_line": 292,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roByteArray"
+      ],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "init",
+      "line": 1,
+      "signature": "sub init()",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "baseline_blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+      "end_line": 3,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "RunBridgeTask",
+      "line": 5,
+      "signature": "sub RunBridgeTask()",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "baseline_blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+      "end_line": 130,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roUrlTransfer",
+        "roMessagePort"
+      ],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "init",
+      "line": 1,
+      "signature": "sub init()",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 3,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "RunTsProxy",
+      "line": 5,
+      "signature": "sub RunTsProxy()",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 87,
+      "lexical_routine_references": [
+        "BuildMpeg2CrcTable",
+        "ParseAudioInfoTokens",
+        "ProxyWait",
+        "ServeClient"
+      ],
+      "observations": [
+        "ObserveField(\"stopReq\", mp)"
+      ],
+      "resource_constructors": [
+        "roMessagePort",
+        "roStreamSocket",
+        "roSocketAddress",
+        "roDeviceInfo"
+      ],
+      "state_fields": [
+        "crcTable",
+        "headers",
+        "listener",
+        "mp",
+        "pendingRequest",
+        "pmtPid",
+        "reportedPmt",
+        "requestPath",
+        "srcUrl",
+        "stopFlag",
+        "targetAudioIdx",
+        "top",
+        "varTokens"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ProxyWait",
+      "line": 89,
+      "signature": "sub ProxyWait(ms as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 97,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "mp",
+        "stopFlag",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ValidProxyRequest",
+      "line": 99,
+      "signature": "function ValidProxyRequest(req as String) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 106,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "requestPath"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "PendingProxyClient",
+      "line": 109,
+      "signature": "function PendingProxyClient() as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 122,
+      "lexical_routine_references": [
+        "ReadClientHeaders",
+        "ValidProxyRequest"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "listener",
+        "mp",
+        "pendingRequest",
+        "stopFlag"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ServeClient",
+      "line": 124,
+      "signature": "function ServeClient(c as Object) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 258,
+      "lexical_routine_references": [
+        "BuildClientResponseHeaders",
+        "ConnectUpstream",
+        "IsDigitsOnly",
+        "LongToInt",
+        "LongToStr",
+        "ParseHttpUrl",
+        "ParseLong",
+        "ReadClientHeaders",
+        "ReadUpstreamHeaders",
+        "SendStringAll",
+        "StreamAndPatch",
+        "ValidProxyRequest"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "headers",
+        "pendingRequest",
+        "srcUrl",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ReadClientHeaders",
+      "line": 260,
+      "signature": "function ReadClientHeaders(c as Object) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 289,
+      "lexical_routine_references": [
+        "ProxyWait"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roByteArray",
+        "roTimespan"
+      ],
+      "state_fields": [
+        "stopFlag",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ConnectUpstream",
+      "line": 291,
+      "signature": "function ConnectUpstream(host as String, port as Integer) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 311,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [
+        "roSocketAddress",
+        "roStreamSocket"
+      ],
+      "state_fields": [
+        "mp"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ReadUpstreamHeaders",
+      "line": 313,
+      "signature": "function ReadUpstreamHeaders(s as Object) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 406,
+      "lexical_routine_references": [
+        "IsDigitsOnly",
+        "ParseLong",
+        "ProxyWait"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roByteArray",
+        "roTimespan",
+        "roByteArray"
+      ],
+      "state_fields": [
+        "stopFlag",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "BuildClientResponseHeaders",
+      "line": 408,
+      "signature": "function BuildClientResponseHeaders(rawHdr as String, skipBytes as Integer, reqStart as LongInteger, hasRange as Boolean) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 452,
+      "lexical_routine_references": [
+        "IsDigitsOnly",
+        "LongToStr",
+        "ParseLong"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "StreamAndPatch",
+      "line": 454,
+      "signature": "function StreamAndPatch(c as Object, upSock as Object, initBytes as Object, initLen as Integer, skipBytes as Integer) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 531,
+      "lexical_routine_references": [
+        "PendingProxyClient",
+        "ProxyWait",
+        "ScanAndPatchChunk",
+        "SendBytesNonBlocking"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roByteArray",
+        "roTimespan"
+      ],
+      "state_fields": [
+        "listener",
+        "sendFailed",
+        "stopFlag",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "SendBytesNonBlocking",
+      "line": 533,
+      "signature": "function SendBytesNonBlocking(c as Object, buf as Object, offset as Integer, length as Integer) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 562,
+      "lexical_routine_references": [
+        "PendingProxyClient",
+        "ProxyWait"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roTimespan"
+      ],
+      "state_fields": [
+        "listener",
+        "sendFailed",
+        "stopFlag",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "SendStringAll",
+      "line": 564,
+      "signature": "function SendStringAll(s as Object, text as String) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 586,
+      "lexical_routine_references": [
+        "ProxyWait"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roByteArray",
+        "roTimespan"
+      ],
+      "state_fields": [
+        "stopFlag",
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "ScanAndPatchChunk",
+      "line": 588,
+      "signature": "sub ScanAndPatchChunk(buf as Object, fullLen as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 609,
+      "lexical_routine_references": [
+        "ParsePatPmtPid",
+        "PatchPmtPacket"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "pmtPid"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ParsePatPmtPid",
+      "line": 611,
+      "signature": "function ParsePatPmtPid(buf as Object, pktOff as Integer) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 637,
+      "lexical_routine_references": [
+        "ComputeMpeg2Crc32"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "PatchPmtPacket",
+      "line": 639,
+      "signature": "sub PatchPmtPacket(buf as Object, pktOff as Integer)",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 751,
+      "lexical_routine_references": [
+        "ComputeMpeg2Crc32",
+        "ExtractIso639Lang",
+        "IsAudioEs",
+        "LongToInt",
+        "ProxyAudioPenalty",
+        "ValidDescriptors"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "reportedPmt",
+        "targetAudioIdx",
+        "top",
+        "varTokens"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ValidDescriptors",
+      "line": 753,
+      "signature": "function ValidDescriptors(buf as Object, cursor as Integer, limit as Integer) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 760,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "IsAudioEs",
+      "line": 762,
+      "signature": "function IsAudioEs(stype as Integer, buf as Object, descOff as Integer, descLen as Integer) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 777,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ExtractIso639Lang",
+      "line": 779,
+      "signature": "function ExtractIso639Lang(buf as Object, descOff as Integer, descLen as Integer) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 793,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ProxyAudioPenalty",
+      "line": 795,
+      "signature": "function ProxyAudioPenalty(tok as String) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 804,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ParseAudioInfoTokens",
+      "line": 806,
+      "signature": "function ParseAudioInfoTokens(audioInfo as String) as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 816,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "BuildMpeg2CrcTable",
+      "line": 818,
+      "signature": "function BuildMpeg2CrcTable() as Object",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 837,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ComputeMpeg2Crc32",
+      "line": 839,
+      "signature": "function ComputeMpeg2Crc32(buf as Object, off as Integer, length as Integer) as LongInteger",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 853,
+      "lexical_routine_references": [
+        "LongToInt"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "crcTable"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ParseHttpUrl",
+      "line": 855,
+      "signature": "function ParseHttpUrl(u as String) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 876,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "IsDigitsOnly",
+      "line": 878,
+      "signature": "function IsDigitsOnly(s as String) as Boolean",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 885,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ParseLong",
+      "line": 887,
+      "signature": "function ParseLong(s as String) as LongInteger",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 896,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "LongToInt",
+      "line": 898,
+      "signature": "function LongToInt(x as LongInteger) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 900,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "LongToStr",
+      "line": 902,
+      "signature": "function LongToStr(x as LongInteger) as String",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_blob": "1a505054b65a4e67c19e14666f023f4d1615f015",
+      "end_line": 904,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "init",
+      "line": 1,
+      "signature": "sub init()",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a",
+      "end_line": 3,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "sub",
+      "name": "RunVodDur",
+      "line": 5,
+      "signature": "sub RunVodDur()",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a",
+      "end_line": 23,
+      "lexical_routine_references": [
+        "ExtractPtsFromTs",
+        "FetchVodRange",
+        "VodPtsSeconds"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "FetchVodRange",
+      "line": 25,
+      "signature": "function FetchVodRange(url as String, headers as Dynamic, lo as LongInteger, hi as LongInteger) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a",
+      "end_line": 46,
+      "lexical_routine_references": [
+        "ReadVodRange"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roUrlTransfer",
+        "roMessagePort"
+      ],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ReadVodRange",
+      "line": 48,
+      "signature": "function ReadVodRange(ut as Object, port as Object, outPath as String, lo as LongInteger, hi as LongInteger) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a",
+      "end_line": 75,
+      "lexical_routine_references": [
+        "VodRangeTotal"
+      ],
+      "observations": [],
+      "resource_constructors": [
+        "roFileSystem",
+        "roByteArray"
+      ],
+      "state_fields": [
+        "top"
+      ],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodRangeTotal",
+      "line": 77,
+      "signature": "function VodRangeTotal(code as Integer, header as String, lo as LongInteger, hi as LongInteger, size as Integer) as LongInteger",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a",
+      "end_line": 94,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodPtsSeconds",
+      "line": 96,
+      "signature": "function VodPtsSeconds(first as LongInteger, last as LongInteger) as Integer",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a",
+      "end_line": 102,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "ExtractPtsFromTs",
+      "line": 104,
+      "signature": "function ExtractPtsFromTs(ba as Object, wantFirst as Boolean, selected as Integer) as Dynamic",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a",
+      "end_line": 134,
+      "lexical_routine_references": [
+        "VodVideoPts"
+      ],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    },
+    {
+      "kind": "function",
+      "name": "VodVideoPts",
+      "line": 136,
+      "signature": "function VodVideoPts(ba as Object, p as Integer) as LongInteger",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a",
+      "end_line": 151,
+      "lexical_routine_references": [],
+      "observations": [],
+      "resource_constructors": [],
+      "state_fields": [],
+      "status": "lexical_only"
+    }
+  ]
+}

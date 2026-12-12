@@ -1,0 +1,37 @@
+{
+  "id": "R02",
+  "state": "partially_verified",
+  "flow": [
+    "TryStartVodViaBridge",
+    "BridgeTask.RunBridgeTask",
+    "POST /session",
+    "OnBridgeSessionResult",
+    "RetireVodSelection",
+    "OnControlChanged",
+    "StopPcBridge"
+  ],
+  "defect": "explicit stop issued global /stop with empty SID when bridgeUsed=true",
+  "change": "OnControlChanged requires nonempty SID; otherwise clears bridgeSessionHost; StopPcBridge and C# unchanged",
+  "red": "red.log: one static failure",
+  "green": "green.log: eight static/model controls pass",
+  "boundary": "guard does not cancel pending server-side producer; callback runtime probe blocked",
+  "dependency": {
+    "owner": "XPR-WORKER-02 via coordinator",
+    "proposal": "request identity bound to host and client instance; idempotent cancel(request_id) both before and after SID; atomically associate or reject cancelled request; ensure late cancel cannot affect replacement; legacy global stop remains for explicitly authorized consumers",
+    "cases": [
+      "cancel before accepted",
+      "accepted before response",
+      "late response",
+      "host changed",
+      "replacement on same host",
+      "duplicate cancel",
+      "cancel after SID",
+      "server expiry"
+    ]
+  },
+  "open": [
+    "brs callback runtime",
+    "server contract and integration",
+    "physical task cancellation"
+  ]
+}
