@@ -1,0 +1,20 @@
+[12:28:56:328 AM] No bsconfig.json file found, using default options
+[12:28:56:330 AM] Loading 0 plugins for cwd "/tmp/tmp.TlYjx8Zqy3/XuperTV Roku vmanguangua fixed" []
+[12:28:56:336 AM] Parsing files
+[12:28:56:862 AM] Parsing files finished. (525.150ms)
+[12:28:56:862 AM] Validating project
+[12:28:56:959 AM] Validating project finished. (96.603ms)
+
+components/5ac93.brs:423:5 - error BS1104: Declaring a local variable with same name as scoped function can result in unexpected behavior
+
+ 423      q = LCase(qText)
+          ~
+
+
+components/5ac93.brs:1732:5 - error BS1104: Declaring a local variable with same name as scoped function can result in unexpected behavior
+
+ 1732      q = SafeStr(v.quality).Trim()
+           ~
+
+[12:28:56:962 AM] Found 2 errors
+exit=1

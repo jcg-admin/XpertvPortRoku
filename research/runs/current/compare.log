@@ -1,0 +1,136 @@
+{
+  "candidate": {
+    "bytes": 1480551,
+    "directories": [],
+    "files": 72,
+    "sha256": "d09a9f7c6a9161c19fc143a0cea46f8dd5d1b66fed43c49c24426ad219b16378"
+  },
+  "references": {
+    "XuperTV-v3-fixed.zip": {
+      "bytes": 1473212,
+      "differences": {
+        "components/17c82.brs": {
+          "candidate": [
+            178343,
+            "d4fb7a2eec6c56a0bbfa8094e3e908c1c56594865c01222639fb114553178f7f"
+          ],
+          "reference": [
+            176846,
+            "416881280ebad3aa44b07f997961d727a0739fe0e1a0ab328a8d20eccd9925cb"
+          ]
+        },
+        "components/5ac93.brs": {
+          "candidate": [
+            89013,
+            "0861847fbe071c27ceeb7b86a89565b0b339cfa93d317d4986f114ae453e33a1"
+          ],
+          "reference": [
+            56150,
+            "ec65cf8195f7b6d195855d7c03c877b814a52dba0907b95ebebbf37c64f80e3e"
+          ]
+        },
+        "components/DebugScreen.xml": {
+          "candidate": [
+            2667,
+            "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57"
+          ],
+          "reference": [
+            2667,
+            "e256d21ffcf63232ad0aad9268625821137af7f021048a71b06b7abeef5c5f06"
+          ]
+        },
+        "components/HomeScreen.xml": {
+          "candidate": [
+            14089,
+            "97a94bbeb7353fc69d2b6902e4592c02d633f7296ca4684c7919ef55d75fe783"
+          ],
+          "reference": [
+            13669,
+            "aaa4ab0bad681cd11614704a81ac36a49a248af8b64fd7d2c01c31b612cf786f"
+          ]
+        },
+        "components/SettingsScreen.xml": {
+          "candidate": [
+            4601,
+            "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41"
+          ],
+          "reference": [
+            4601,
+            "14ad37b784e7d75166162a6cd655b07b9251580ef0de5a53c59bddb78eada180"
+          ]
+        },
+        "components/SetupScreen.xml": {
+          "candidate": [
+            1060,
+            "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc"
+          ],
+          "reference": [
+            1060,
+            "8100f070841644c5598fa80f0c81144b9636351689a71465a39b9359483015cd"
+          ]
+        },
+        "components/VideoPlayer.xml": {
+          "candidate": [
+            8720,
+            "c610021ce23595ab5d0e967709d2c13cd52e52fdb978a76d5d69fa37739bec0c"
+          ],
+          "reference": [
+            7249,
+            "617bab348f27fe86a15f389e5c8cd029cedea84d3d34f3b804451e3b4f88eeee"
+          ]
+        },
+        "manifest": {
+          "candidate": [
+            456,
+            "81ae37c8097107cc4c6b0f79f677e4beb0c8fb3ef47cecaa8549edfb9600c782"
+          ],
+          "reference": [
+            456,
+            "94cb885c92af77e32322d43ca7ed22240e46a9e0234f07e99209fd050290c3da"
+          ]
+        },
+        "rsc/4d91.dat": {
+          "candidate": [
+            23872,
+            "b8f6f0a7ad0019a934e4021a9540dfe0b8d6a3c4896530ed0f9895f1b6a7629c"
+          ],
+          "reference": [
+            23872,
+            "e10c31a1847ace4af2655a32e3465c44ad5530e9fdb595f1bea582501e8e1cf8"
+          ]
+        },
+        "source/b540f.brs": {
+          "candidate": [
+            2835,
+            "ec61ac2dfc7e8cdd498d800ef9a5d04bedf26204c5d6659803975ad33de6b759"
+          ],
+          "reference": [
+            2610,
+            "8e6b42fa458ebb029700e17e5a74930af50cf3575033195f29c3d754500087d7"
+          ]
+        }
+      },
+      "directories": [],
+      "files": 72,
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94"
+    },
+    "XuperTV-vManguangua-fixed.zip": {
+      "bytes": 1480538,
+      "differences": {
+        "components/5ac93.brs": {
+          "candidate": [
+            89013,
+            "0861847fbe071c27ceeb7b86a89565b0b339cfa93d317d4986f114ae453e33a1"
+          ],
+          "reference": [
+            88873,
+            "7fa2543903d33b8f5d0d702d5bf77d9ee078622cfbe134b45989f367fbe34c49"
+          ]
+        }
+      },
+      "directories": [],
+      "files": 72,
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64"
+    }
+  }
+}

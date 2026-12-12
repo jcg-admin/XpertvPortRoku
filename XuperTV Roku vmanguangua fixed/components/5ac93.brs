@@ -420,12 +420,12 @@ function VodTrackHeight(mv as Object, tm as Object, qText as String) as Integer
     if h > 0 then return h
     h = Int(VodTrackNumber(tm, ["videoHeight", "height", "pixelHeight"]))
     if h > 0 then return h
-    q = LCase(qText)
-    if Instr(1, q, "2160") > 0 or Instr(1, q, "4k") > 0 or Instr(1, q, "uhd") > 0 then return 2160
-    if Instr(1, q, "1440") > 0 then return 1440
-    if Instr(1, q, "1080") > 0 or Instr(1, q, "fhd") > 0 then return 1080
-    if Instr(1, q, "720") > 0 or Instr(1, q, "hd") > 0 then return 720
-    if Instr(1, q, "480") > 0 or Instr(1, q, "sd") > 0 then return 480
+    qualityText = LCase(qText)
+    if Instr(1, qualityText, "2160") > 0 or Instr(1, qualityText, "4k") > 0 or Instr(1, qualityText, "uhd") > 0 then return 2160
+    if Instr(1, qualityText, "1440") > 0 then return 1440
+    if Instr(1, qualityText, "1080") > 0 or Instr(1, qualityText, "fhd") > 0 then return 1080
+    if Instr(1, qualityText, "720") > 0 or Instr(1, qualityText, "hd") > 0 then return 720
+    if Instr(1, qualityText, "480") > 0 or Instr(1, qualityText, "sd") > 0 then return 480
     return 0
 end function
 function VodDurationOf(mv as Object, ep as Object) as Integer
@@ -1729,9 +1729,9 @@ function VodVariantLabel(v as Object) as String
     parts = []
     aud = SafeStr(v.audioInfo).Trim()
     if aud <> "" then parts.Push(LangName(aud))
-    q = SafeStr(v.quality).Trim()
-    if q <> ""
-        parts.Push(q)
+    qualityText = SafeStr(v.quality).Trim()
+    if qualityText <> ""
+        parts.Push(qualityText)
     else if v.height <> invalid and v.height > 0
         parts.Push(v.height.ToStr() + "p")
     end if

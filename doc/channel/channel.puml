@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+skinparam componentStyle rectangle
+node Roku {
+ [MainScene] --> [HomeScreen]
+ [HomeScreen] --> [VideoPlayer]
+ [MainScene] --> [OtaKitTask]
+ [MainScene] --> [XuperTask]
+ [HomeScreen] --> [XuperTask]
+ [VideoPlayer] --> [ManifestProxy]
+ [VideoPlayer] --> [BridgeTask]
+ [MainScene] <--> [Registro]
+ [HomeScreen] <--> [Registro]
+}
+node Windows {
+ [Instalador]
+ [Puente] --> [FFmpeg]
+}
+[Instalador] --> [MainScene] : instalación y arranque
+[BridgeTask] --> [Puente] : control HTTP
+[Puente] --> [VideoPlayer] : HLS
+[XuperTask] --> [Portal]
+[OtaKitTask] --> [Actualizaciones]
+[Instalador] --> [Actualizaciones]
+[ManifestProxy] --> [Origen] : listas
+[VideoPlayer] --> [Origen] : segmentos
+[FFmpeg] --> [Origen]
+@enduml
