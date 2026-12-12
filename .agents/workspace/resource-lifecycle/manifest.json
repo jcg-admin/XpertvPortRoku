@@ -134,18 +134,95 @@
       "location": "research/runs/exec03/pipes_encoder_after.log",
       "recovery": "git show HEAD:research/runs/exec03/pipes_encoder_after.log",
       "access": "public"
+    },
+    {
+      "id": "resource-lifecycle/research/session_race.py",
+      "path": "research/session_race.py",
+      "location": "research/session_race.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 7184,
+      "sha256": "56410e7ea26e8a429b06ae044e33a875cdbc61fdddef148c125945d5d7d6539e",
+      "type": "py",
+      "recovery": "git show HEAD:research/session_race.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/session_stop.py",
+      "path": "research/session_stop.py",
+      "location": "research/session_stop.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 4891,
+      "sha256": "261d00ae52bc9970ab01267a7ef078d19ff83838be84b6d63b9c4952c57027b9",
+      "type": "py",
+      "recovery": "git show HEAD:research/session_stop.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec04/session.log",
+      "path": "research/runs/exec04/session.log",
+      "location": "research/runs/exec04/session.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 1004,
+      "sha256": "67e94ae1419ce292ddacf1c081f13178fe9e38f678ecd8ddc7b5ea2e68db724d",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/session.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec04/session_stop.log",
+      "path": "research/runs/exec04/session_stop.log",
+      "location": "research/runs/exec04/session_stop.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 490,
+      "sha256": "0eb74f4494990dcb0ebf1c751ee4554ab347df8cb19214ca755e3280e2570878",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/session_stop.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+      "path": ".agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+      "location": ".agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 270,
+      "sha256": "7f63bea132387a12a277b73558b2492b7c3a73d8e8bb9ba09e2e321768b7465c",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/pipes_encoder_after.log",
-    ".agents/workspace/resource-lifecycle/findings/result.md"
+    ".agents/workspace/resource-lifecycle/findings/result.md",
+    ".agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md"
   ],
   "target_authorities": [
-    "doc/channel/pipes.rst"
+    "doc/channel/pipes.rst",
+    "doc/channel/session_race.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
   },
   "reproduction": "python3 -B research/pipes_encoder.py",
   "limitations": "Comprobar Windows y aceleradores físicos.",

@@ -1,0 +1,26 @@
+A B C · absent indica método ausente, sin ejecución de ese método
+1 lang null absent | lang null und | lang null und
+2 lang  absent | lang  und | lang  und
+3 lang spa absent | lang spa spa | lang spa spa
+4 lang eng absent | lang eng eng | lang eng eng
+5 lang FRE absent | lang FRE fre | lang FRE fra
+6 lang es-MX absent | lang es-MX esm | lang es-MX spa
+7 lang pt_BR absent | lang pt_BR ptb | lang pt_BR por
+8 lang de absent | lang de deu | lang de deu
+9 lang jp absent | lang jp jp | lang jp jpn
+10 lang en absent | lang en eng | lang en eng
+11 lang latino absent | lang latino lat | lang latino spa
+12 lang ES absent | lang ES spa | lang ES spa
+13 lang fra absent | lang fra fra | lang fra fra
+14 lang qaa absent | lang qaa qaa | lang qaa qaa
+15 lang 12 absent | lang 12 und | lang 12 und
+16 lang español absent | lang español esp | lang español spa
+17 xml [] | xml [] | xml []
+18 xml [] | xml [] | xml []
+19 xml [A] | xml [A] | xml [A]
+20 xml [A] | xml [A] | xml [A]
+21 summary 0 | summary 0 | summary 0
+22 summary 5 plain | summary 5 plain | summary 5 plain
+23 summary 1 A | summary 1 A | summary 1 A
+24 summary 3 A B | summary 3 A B | summary 3 A B
+25 summary 250 long | summary 250 long | summary 250 long

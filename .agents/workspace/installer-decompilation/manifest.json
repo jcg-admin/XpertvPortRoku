@@ -209,18 +209,110 @@
       "location": "research/runs/managed.json",
       "recovery": "git show HEAD:research/runs/managed.json",
       "access": "public"
+    },
+    {
+      "id": "installer-decompilation/research/installer_roles.py",
+      "path": "research/installer_roles.py",
+      "location": "research/installer_roles.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 12443,
+      "sha256": "55bc8062cee0a48b6ba204053bc167029a985fba68a543f4316cc410a065d0d9",
+      "type": "py",
+      "recovery": "git show HEAD:research/installer_roles.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/research/rebuild.py",
+      "path": "research/rebuild.py",
+      "location": "research/rebuild.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 6018,
+      "sha256": "ff5e7130cc5bc933001e2fa8062bd634ca53c76d36128c72a02eb0e9fcdea7fa",
+      "type": "py",
+      "recovery": "git show HEAD:research/rebuild.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/research/differential.py",
+      "path": "research/differential.py",
+      "location": "research/differential.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 4533,
+      "sha256": "788112b5cb3a2de61c10b4bf8aa9387ee8c5d69f66c44d1b01bbc6d5b0d46806",
+      "type": "py",
+      "recovery": "git show HEAD:research/differential.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/research/runs/exec04/differential.log",
+      "path": "research/runs/exec04/differential.log",
+      "location": "research/runs/exec04/differential.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 1219,
+      "sha256": "d91e6e6e6868c4f3b9e6eeba21ca8e84c7c3cf8b344f87223d4edd3ba8f245cd",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/differential.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/research/runs/exec04/rebuild.json",
+      "path": "research/runs/exec04/rebuild.json",
+      "location": "research/runs/exec04/rebuild.json",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 132939,
+      "sha256": "f33f3d670c4457310f98b46206aaa2de304452fb7df1e48ee75c397dcae011e5",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec04/rebuild.json",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+      "path": ".agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+      "location": ".agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 271,
+      "sha256": "7744b048778eccee356b896ba8f91ae2df1d40112b7f3d9817fe33fe746cf933",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/managed.json",
-    ".agents/workspace/installer-decompilation/findings/result.md"
+    ".agents/workspace/installer-decompilation/findings/result.md",
+    ".agents/workspace/installer-decompilation/findings/semantic-reconstruction.md"
   ],
   "target_authorities": [
-    "doc/channel/decompilation.rst"
+    "doc/channel/decompilation.rst",
+    "doc/channel/installer_flow.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
   },
   "reproduction": "bash .agents/workspace/installer-decompilation/scripts/regenerate.sh",
   "limitations": "Revisar los cierres generados y la semántica de errores en Windows.",

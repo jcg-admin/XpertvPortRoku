@@ -194,19 +194,66 @@
       "location": ".agents/workspace/hls-characterization/findings/revalidation.md",
       "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/revalidation.md",
       "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/epochs.py",
+      "path": "research/epochs.py",
+      "location": "research/epochs.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 7943,
+      "sha256": "e90a8811d501ad80d18e41efeedfbfbd97d02f89a5e407b263c3c9682c5a7e34",
+      "type": "py",
+      "recovery": "git show HEAD:research/epochs.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec04/epochs.log",
+      "path": "research/runs/exec04/epochs.log",
+      "location": "research/runs/exec04/epochs.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 2058,
+      "sha256": "b149642cbb8da3c1babfa673f5d27cf220de172aefd40a55b4dc011a5ab5ad69",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/epochs.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+      "path": ".agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+      "location": ".agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 250,
+      "sha256": "786bb021e82f70aab599756f5525488d28e35ac6dbed525e2387ec74cc4b4d21",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/restart.log",
     ".agents/workspace/hls-characterization/findings/result.md",
-    ".agents/workspace/hls-characterization/findings/revalidation.md"
+    ".agents/workspace/hls-characterization/findings/revalidation.md",
+    ".agents/workspace/hls-characterization/findings/semantic-reconstruction.md"
   ],
   "target_authorities": [
-    "doc/channel/reach.rst"
+    "doc/channel/reach.rst",
+    "doc/channel/epochs.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
   },
   "reproduction": "python3 -B research/restart.py",
   "limitations": "Distinguir reinicio y retraso en el mismo origen.",

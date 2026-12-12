@@ -144,3 +144,32 @@ research/packages.py. No se importa el workspace durante la construcción.
 
 .. literalinclude:: ../../research/runs/exec03/isolation.log
    :language: text
+
+Revalidación con identidad de sesión
+-------------------------------------
+
+XPR-EXEC-04. Para recuperar los dos perfiles y comprobar el resultado
+desde un clon que contenga los nuevos manifiestos::
+
+   source build/env.sh
+   rev=8d59c27ed385af220010ad872e6efe502d9154a1
+   bash build/recover.sh "$rev" optimized
+   bash build/recover.sh "$rev" diagnostic
+
+Usar la carpeta informada para cada perfil. En dist/experimental se
+puede omitir --folder si ya se generó el candidato en la ruta normal::
+
+   python3 -B research/qualification.py --profile optimized --folder "$optimizado"
+   python3 -B research/qualification.py --profile diagnostic --folder "$diagnostico"
+
+Dos clones independientes produjeron nueve archivos idénticos por perfil.
+Las comparaciones de los cinco entregables figuran en optimized.json y
+diagnostic.json bajo research/runs/exec04. N4 se mantiene para canal,
+alias y ambos PE en Linux. N5 sigue parcial. La prueba del canal ejecuta
+el módulo del ZIP en brs. La del instalador usa el recurso de cada PE en
+un arnés. El puente se ensayó por métodos con sesiones concurrentes y
+productores locales. Faltan los formularios en Windows y el reproductor
+de Roku. Las versiones experimentales 2.0.50 se distinguen por SHA y perfil.
+
+.. literalinclude:: ../../research/runs/exec04/qualification.log
+   :language: text

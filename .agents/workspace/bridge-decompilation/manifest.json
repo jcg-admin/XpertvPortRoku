@@ -209,18 +209,110 @@
       "location": "research/runs/managed.json",
       "recovery": "git show HEAD:research/runs/managed.json",
       "access": "public"
+    },
+    {
+      "id": "bridge-decompilation/research/bridge_roles.py",
+      "path": "research/bridge_roles.py",
+      "location": "research/bridge_roles.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 12874,
+      "sha256": "a8d093bf93ed9e980492f772265fcbbb6437f608d9acbf3af2cc4cc471cee99f",
+      "type": "py",
+      "recovery": "git show HEAD:research/bridge_roles.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/research/semantics.py",
+      "path": "research/semantics.py",
+      "location": "research/semantics.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 5812,
+      "sha256": "9aed9ae8af462d477ec0341df7cd9468467059945d9cff99f83fb27f07a87f5f",
+      "type": "py",
+      "recovery": "git show HEAD:research/semantics.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/research/runs/exec04/semantics.json",
+      "path": "research/runs/exec04/semantics.json",
+      "location": "research/runs/exec04/semantics.json",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 413423,
+      "sha256": "999cd438da680d60a1fa2130f0a8a39be233b5257d442464301e54f88daf5c80",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec04/semantics.json",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/research/runs/exec04/baseline.json",
+      "path": "research/runs/exec04/baseline.json",
+      "location": "research/runs/exec04/baseline.json",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 67340,
+      "sha256": "fc9705af2ad4b9e9e8285c5f1d37ba47047e47592b2a512869b03d81470dde7f",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec04/baseline.json",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/research/runs/exec04/current.json",
+      "path": "research/runs/exec04/current.json",
+      "location": "research/runs/exec04/current.json",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 68388,
+      "sha256": "f8a84a708c16c189635084b03ab9cb2c3e595642d636f50bab73306e47315379",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec04/current.json",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+      "path": ".agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+      "location": ".agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 246,
+      "sha256": "48fc60832964cd47c46486bca56e0ccff94f5ec9f94395830c4b2ba863be782d",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/managed.json",
-    ".agents/workspace/bridge-decompilation/findings/result.md"
+    ".agents/workspace/bridge-decompilation/findings/result.md",
+    ".agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md"
   ],
   "target_authorities": [
-    "doc/channel/decompilation.rst"
+    "doc/channel/decompilation.rst",
+    "doc/channel/bridge_flow.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
   },
   "reproduction": "bash .agents/workspace/bridge-decompilation/scripts/regenerate.sh",
   "limitations": "Revisar los cierres generados y la semántica de errores en Windows.",

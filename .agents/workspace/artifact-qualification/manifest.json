@@ -239,19 +239,125 @@
       "location": ".agents/workspace/artifact-qualification/findings/revalidation.md",
       "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/revalidation.md",
       "access": "public"
+    },
+    {
+      "id": "artifact-qualification/research/qualification.py",
+      "path": "research/qualification.py",
+      "location": "research/qualification.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 1377,
+      "sha256": "187c422ef995105fdee5e5587c2582f4a3073548c867c67aeadbd87b39fe5e8c",
+      "type": "py",
+      "recovery": "git show HEAD:research/qualification.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/qualification.log",
+      "path": "research/runs/exec04/qualification.log",
+      "location": "research/runs/exec04/qualification.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 431,
+      "sha256": "c6486e22064a549baffe1c4f5ed72207644ba102c92ee899f27cdc64235f7e7f",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/qualification.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/optimized.json",
+      "path": "research/runs/exec04/optimized.json",
+      "location": "research/runs/exec04/optimized.json",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 961,
+      "sha256": "f29b0bcda491142325f9741a7a94f3eddff816d7a2b4c1a5b3264f9c2aede460",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec04/optimized.json",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/diagnostic.json",
+      "path": "research/runs/exec04/diagnostic.json",
+      "location": "research/runs/exec04/diagnostic.json",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 962,
+      "sha256": "4a7ec8c3d5a3a972c8bfc7cee67f867424fb0cd9feeb2418ce55ce1c89486d44",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec04/diagnostic.json",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/status.json",
+      "path": "research/runs/exec04/status.json",
+      "location": "research/runs/exec04/status.json",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 805,
+      "sha256": "6dcfb9db0667cc9cd21dd0c956b67d951520767a32222dab77d39564dca941df",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec04/status.json",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/outcomes.json",
+      "path": "research/runs/exec04/outcomes.json",
+      "location": "research/runs/exec04/outcomes.json",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 1130,
+      "sha256": "d7c5757cb72a15b3d1c78fac92ed45db7cc808e2ba1911bd57f4a4431265b4b5",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec04/outcomes.json",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+      "path": ".agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+      "location": ".agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 240,
+      "sha256": "d032b705711dabcc9a28f294afcf6d1fff05c938494bc47eabe8a16a1a563989",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/isolation.log",
     ".agents/workspace/artifact-qualification/findings/result.md",
-    ".agents/workspace/artifact-qualification/findings/revalidation.md"
+    ".agents/workspace/artifact-qualification/findings/revalidation.md",
+    ".agents/workspace/artifact-qualification/findings/semantic-reconstruction.md"
   ],
   "target_authorities": [
     "doc/channel/build.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
   },
   "reproduction": "python3 -B build/isolation.py",
   "limitations": "Ensayar los formularios completos en Windows.",

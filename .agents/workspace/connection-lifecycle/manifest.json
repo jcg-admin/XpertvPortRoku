@@ -89,18 +89,125 @@
       "location": "research/runs/exec03/installer.log",
       "recovery": "git show HEAD:research/runs/exec03/installer.log",
       "access": "public"
+    },
+    {
+      "id": "connection-lifecycle/research/partial_read.py",
+      "path": "research/partial_read.py",
+      "location": "research/partial_read.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 3148,
+      "sha256": "6901b6cd24f2fa0645b13aaef06453f2288d16dcf2b1df42cc7c32ac0bcbfd7f",
+      "type": "py",
+      "recovery": "git show HEAD:research/partial_read.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/research/selection_order.py",
+      "path": "research/selection_order.py",
+      "location": "research/selection_order.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 4093,
+      "sha256": "c99ccadcf3a0fd22c6fc49de951db8a838b55a7dc23ead26913d4aacddec493c",
+      "type": "py",
+      "recovery": "git show HEAD:research/selection_order.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/research/device_order.py",
+      "path": "research/device_order.py",
+      "location": "research/device_order.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 2982,
+      "sha256": "1fb742e7c922f5dfc0441445dd67a395ee6281a73ccd487ad907d231401293c2",
+      "type": "py",
+      "recovery": "git show HEAD:research/device_order.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/research/runs/exec04/partial.log",
+      "path": "research/runs/exec04/partial.log",
+      "location": "research/runs/exec04/partial.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 984,
+      "sha256": "23a14dd89dc47e8f63808b78c0885667081ced85bbefde8b86cffe371202845c",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/partial.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/research/runs/exec04/selection.log",
+      "path": "research/runs/exec04/selection.log",
+      "location": "research/runs/exec04/selection.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 1008,
+      "sha256": "1c2d39569eabeed0c0e3828e4c9514f792892a1fd50e10354a1b1fc2f7c87237",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/selection.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/research/runs/exec04/device.log",
+      "path": "research/runs/exec04/device.log",
+      "location": "research/runs/exec04/device.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 641,
+      "sha256": "e7813214be421934392505b587ea9702945a1c5b6d852dc36fd647c45d4f9f14",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/device.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+      "path": ".agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+      "location": ".agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 274,
+      "sha256": "17f7da3d8c869390731944872a282ca3615fce70b7357a221acd52babae54374",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/installer.log",
-    ".agents/workspace/connection-lifecycle/findings/result.md"
+    ".agents/workspace/connection-lifecycle/findings/result.md",
+    ".agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md"
   ],
   "target_authorities": [
-    "doc/channel/installer_contracts.rst"
+    "doc/channel/installer_contracts.rst",
+    "doc/channel/session_race.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
   },
   "reproduction": "python3 -B research/installer_contracts.py",
   "limitations": "Recuperar el candidato según build.rst y medir transporte Windows.",

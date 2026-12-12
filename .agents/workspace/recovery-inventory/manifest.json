@@ -89,18 +89,50 @@
       "location": "research/runs/exec03/recovery.tsv",
       "recovery": "git show HEAD:research/runs/exec03/recovery.tsv",
       "access": "public"
+    },
+    {
+      "id": "recovery-inventory/research/runs/exec04/epochs.log",
+      "path": "research/runs/exec04/epochs.log",
+      "location": "research/runs/exec04/epochs.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 2058,
+      "sha256": "b149642cbb8da3c1babfa673f5d27cf220de172aefd40a55b4dc011a5ab5ad69",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/epochs.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+      "path": ".agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+      "location": ".agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 248,
+      "sha256": "a64d4e050a57121a7e93db8e4967d3b55ed300df978792956b3b235cd1bb41dd",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/recovery.tsv",
-    ".agents/workspace/recovery-inventory/findings/result.md"
+    ".agents/workspace/recovery-inventory/findings/result.md",
+    ".agents/workspace/recovery-inventory/findings/semantic-reconstruction.md"
   ],
   "target_authorities": [
-    "doc/channel/recovery.rst"
+    "doc/channel/recovery.rst",
+    "doc/channel/epochs.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
   },
   "reproduction": "python3 -B research/recovery.py --check",
   "limitations": "Localizar procedencia de la captura HLS temporal.",

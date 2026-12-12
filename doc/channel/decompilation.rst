@@ -83,3 +83,60 @@ las adiciones al índice y rechaza rutas privadas. Las dos únicas fuentes
 C# auxiliares aprobadas se fijan por huella. El control de rutas requiere
 revisión humana adicional de contenidos. El estado remoto se comprueba
 por separado. Véanse :doc:`recovery` y :doc:`build`.
+
+Reconstrucción semántica de XPR-EXEC-04
+-----------------------------------------
+
+Con build/env.sh activo, desde la raíz::
+
+   python3 -B research/semantics.py --method Bridge 06000010
+   python3 -B research/semantics.py --method Installer 0600004d
+   python3 -B research/semantics.py | cmp - research/runs/exec04/semantics.json
+
+Cada fila se vincula con ensamblado, huella y token. La firma indica
+entradas y retorno. Se cruzan consumidores, llamadas y cargas de delegado
+con campos leídos, escritos y tomados por dirección. Tomar la dirección
+no demuestra escritura. Las condiciones indican ramas CIL y las regiones
+de excepción usan índices de instrucción. resource_calls apunta a
+posiciones de calls por familia del tipo. La referencia por sí sola no
+acredita adquisición ni liberación. :doc:`bridge_flow` y
+:doc:`installer_flow` explican propiedad y contexto de los 77 miembros
+generados. Una lambda se cuenta sólo una vez.
+
+En research/runs/exec04, baseline.json compara 69e04d3, los PE originales
+y 1d46b10, cuyas fuentes se conservaron en 5650277. current.json actualiza
+C a 8d59c27. Ambas matrices se generan con build/reconcile.py y la carpeta
+del perfil optimizado correspondiente. AB y BC corresponden al primer
+contraste. current_BC corresponde al nuevo. delta_8d59c27 señala cambios
+seleccionados. Su ausencia no acredita igualdad. En el puente coinciden
+12 cuerpos normalizados y cambian 27. En el instalador coinciden 21 y
+cambian 31. Las 37 y 36 firmas históricas sin pareja exacta se estudiaron
+por responsabilidad.
+
+.. csv-table:: Nivel máximo acreditado
+   :header: Componente, L4 caracterizado, L5 conciliado, L6 contrato comprobado, Total
+
+   Puente, 15, 52, 9, 76
+   Instalador, 34, 46, 8, 88
+
+L1 a L3 se sustentan en identidad, representación y análisis. L4 conserva
+diferencias abiertas. L5 incluye diferencias deliberadas explicadas.
+L6 exige además evidencia en contract_C de al menos un contrato en la
+implementación mantenible. No implica equivalencia integral ni ejecución
+del PE. Varias filas pueden compartir una prueba.
+
+* Puente pendiente de conciliación adicional, RID 1, 3, 4, 27–29, 41,
+  51–53, 60–62, 74 y 76. Contrastar interfaz, entorno y tipos anónimos.
+* Instalador pendiente, RID 20–24, 35–36, 39, 42, 46–49, 57, 59, 61,
+  63–64, 66, 68–74, 76, 78–79, 82, 84–87. Priorizar resultados
+  de trabajos concurrentes y cierre de la ventana.
+
+Con las extracciones privadas ejecutar python3 -B research/differential.py.
+El arnés acepta tres cuerpos revisados de B mediante huellas y sólo
+compila las transformaciones aisladas en custodia con datos sintéticos.
+A carece del normalizador. Los nueve casos XML y de resumen coinciden
+en A, B y C. Seis de 16 etiquetas lingüísticas difieren entre B y C.
+Se conserva spa para es-MX y por para pt_BR.
+
+.. literalinclude:: ../../research/runs/exec04/differential.log
+   :language: text

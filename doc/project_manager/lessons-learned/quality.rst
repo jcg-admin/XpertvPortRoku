@@ -57,3 +57,13 @@ La recuperación de métodos requiere conservar el conjunto de referencias.
 Comprobar el mismo token junto con la identidad de ensamblado, firma y
 huella del cuerpo. Para detectar la pérdida de una actividad comparar con
 un ancestro además de comprobar los manifiestos presentes.
+
+Propiedad en operaciones diferidas
+------------------------------------
+
+Validar al aplicar el resultado, además de validar al iniciar la tarea.
+Una generación puede seguir vigente aunque cambie el nodo. Tras una
+lectura bloqueante volver a cotejar identificador y propietario sin
+mantener el monitor durante el envío. Ensayar dos entregas invertidas
+de la misma versión y una elección manual entre ambas. Conservar un
+control positivo para evitar resolver la carrera descartando toda salida.

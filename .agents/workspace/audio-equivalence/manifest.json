@@ -89,18 +89,65 @@
       "location": "research/runs/exec03/groups.log",
       "recovery": "git show HEAD:research/runs/exec03/groups.log",
       "access": "public"
+    },
+    {
+      "id": "audio-equivalence/research/selector.py",
+      "path": "research/selector.py",
+      "location": "research/selector.py",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 5036,
+      "sha256": "07bee650785e7f20d476e10bcbd1209138192208166d6f12c6cfe92d1a8a180e",
+      "type": "py",
+      "recovery": "git show HEAD:research/selector.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "audio-equivalence/research/runs/exec04/selector.log",
+      "path": "research/runs/exec04/selector.log",
+      "location": "research/runs/exec04/selector.log",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 1817,
+      "sha256": "3565f29c2cb6d1017ced15137b3c28c3e355d640647b4f32c9135ef7281c5998",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/selector.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+      "path": ".agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+      "location": ".agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+      "role": "contraste funcional",
+      "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "size": 275,
+      "sha256": "8cfb6b0a0a115cc6d022fce066dc74114bff9ac3c0c8a291cbbf4e0a434af1e7",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/groups.log",
-    ".agents/workspace/audio-equivalence/findings/result.md"
+    ".agents/workspace/audio-equivalence/findings/result.md",
+    ".agents/workspace/audio-equivalence/findings/semantic-reconstruction.md"
   ],
   "target_authorities": [
-    "doc/channel/groups.rst"
+    "doc/channel/groups.rst",
+    "doc/channel/selector.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
   },
   "reproduction": "python3 -B research/groups.py",
   "limitations": "Validar el selector del cliente.",

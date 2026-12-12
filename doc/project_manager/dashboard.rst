@@ -240,3 +240,14 @@ XPR-EXEC-04 · Reconstrucción semántica
   seleccionables. :doc:`../channel/installer_flow` separa la selección
   vigente de la respuesta anterior. Pendientes la UI nativa y el
   descubrimiento de pistas en hardware.
+* T34 · CC16. Los 77 miembros generados tienen una disposición y una
+  relación con el documento completo en :doc:`../channel/bridge_flow`
+  y :doc:`../channel/installer_flow`. Pendiente equivalencia funcional
+  de varios cierres. CC18 permanece parcial con 115 de 164 métodos en
+  L5 o L6 y 49 en L4. Consultar :doc:`../channel/decompilation`.
+* T35 · CC34. La máquina disponible es Linux. No se identificó una VM
+  Windows nativa autorizada. :doc:`../channel/build` registra el nuevo
+  N4 de 8d59c27 y los límites de N5. En un clon limpio de esa revisión
+  pasaron 45 controles de 46. compare devolvió 1 por las diferencias
+  históricas previstas. Evidencia en research/runs/exec04/outcomes.json.
+  Mantener pendientes CC19 y CC34 hasta ensayar las fronteras nativas.
