@@ -1,0 +1,23 @@
+test_approval_must_cover_bytes (test_batches.BatchTests.test_approval_must_cover_bytes) ... ok
+test_approved (test_batches.BatchTests.test_approved) ... ok
+test_changed_lock (test_batches.BatchTests.test_changed_lock) ... ok
+test_duplicate (test_batches.BatchTests.test_duplicate) ... ok
+test_global_incomplete (test_batches.BatchTests.test_global_incomplete) ... ok
+test_independent (test_batches.BatchTests.test_independent) ... ok
+test_missing_coverage (test_batches.BatchTests.test_missing_coverage) ... ok
+test_node_commands_offline (test_batches.BatchTests.test_node_commands_offline) ... ok
+test_parent_symlink (test_batches.BatchTests.test_parent_symlink) ... ok
+test_unknown (test_batches.BatchTests.test_unknown) ... ok
+test_wrong_bytes (test_batches.BatchTests.test_wrong_bytes) ... ok
+test_dotnet_empty_payload (test_entrypoints.EntryTests.test_dotnet_empty_payload) ... ok
+test_invalid_mode (test_entrypoints.EntryTests.test_invalid_mode) ... ok
+test_node_empty_payload (test_entrypoints.EntryTests.test_node_empty_payload) ... ok
+test_real_npm_install (test_install_paths.InstallPaths.test_real_npm_install) ...
+added 1 package in 245ms
+fixture 1.0.0
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.901s
+
+OK

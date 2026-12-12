@@ -1,0 +1,250 @@
+{
+  "revision": {
+    "id": "xpr-integrated-0002",
+    "status": "provisional_active_not_canonical",
+    "checkpoint": "coord-0004",
+    "parent_coordination": "coord-0003",
+    "previous_integrated_head": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+    "historical_baseline": "xpr-base-0001",
+    "historical_head": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+    "head": "4612f3669c70389d9882700cbe1bcce791d219bb",
+    "tree": "97e5d33ab44c8bfe1e372489c39016e10bef4133",
+    "ref": "refs/heads/coord-0004-provisional",
+    "parents": [
+      "3799b58fdb0f28b5a1c3f99cf37ef86a7435e8fe"
+    ],
+    "worker_merge": "3799b58fdb0f28b5a1c3f99cf37ef86a7435e8fe",
+    "worker_local_heads": {
+      "W01": "9e32d76fd7450ff9d2c4984c82024a476f03f70f",
+      "W02": "86e0111e86b90697dc68064cba1d69e8da3dd822",
+      "W03": "reported_not_recovered"
+    },
+    "bundle": {
+      "path": "coord-0004-integrated.bundle",
+      "sha256": "34af1ac0547e5e92440da2d7b256fab585db71f705898ec22663b77128ececbd",
+      "prerequisite": "1c03939ffd9e06398843fd80c1218ef7a98b277f"
+    },
+    "canonical_promoted": false,
+    "limits": [
+      "X01 binding candidate adjudicated; runtime RED and worker acknowledgment pending",
+      "X02 real tool payloads and W03 delta absent",
+      "No N5 or native platform qualification"
+    ]
+  },
+  "contract_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "finding_dispositions": {
+    "F01": "stable identity; order immutable metadata; exact retry only",
+    "F02": "one exclusive producer per actual Bridge instance; same key for owner, reservation and fence; no implicit cross-client replacement",
+    "F03": "server-issued epoch-bound ticket; retain issuance/retirement ledger for epoch independent of deadline; rotate only after drain with old epoch rejected, fail closed at capacity",
+    "F04": "authorize order before admission: authenticated client intent sequence and server-issued monotonic fence; reject stale intent issue and stale reservation/publication; no arrival-only fence"
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "case": "cancel before accepted",
+      "oracle": "late acceptance cannot allocate producer",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S02",
+      "case": "accepted before response",
+      "oracle": "cancel by request retires only matching producer even when response lost; child and directory disposition observed",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S03",
+      "case": "late response",
+      "oracle": "retired node/generation/request cannot bind SID; targeted cancellation only",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S04",
+      "case": "host changed",
+      "oracle": "new host is unaffected by old-host cancellation; origin binding and authorization enforced",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S05",
+      "case": "replacement on same host",
+      "oracle": "successor survives delayed predecessor stop and delayed predecessor acceptance",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S06",
+      "case": "duplicate cancel",
+      "oracle": "idempotent result, no repeated resource side effects and no cross-client effect",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S07",
+      "case": "cancel after SID",
+      "oracle": "SID and request resolve to same owner; mismatched identity cannot stop successor",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S08",
+      "case": "server expiry",
+      "oracle": "producer release and tombstone/fence protection across retry and restart; bounded retention justified",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S09",
+      "finding": "F01",
+      "case": "Cancel I at order a; attempt start I at order b or changed deadline while tombstone exists",
+      "oracle": "Reject conflicting metadata; no producer/SID allocation; tombstone unchanged",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S10",
+      "finding": "F01",
+      "case": "Repeat active I with same payload and original metadata, then vary order, deadline or payload",
+      "oracle": "Identical replay returns original disposition/SID; mutations rejected; same producer remains",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S11",
+      "finding": "F01",
+      "case": "Expire I; retry with later deadline/order, repeat across server restart and epoch rotation",
+      "oracle": "Reject retired identity or old authenticated epoch; no reallocation; retained protection bounded and justified; no invented TTL",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S12",
+      "finding": "F02",
+      "case": "Client B starts in same exclusive producer domain while A is pending or active without replacement authority",
+      "oracle": "Proposed conservative policy: reject without modifying A, fence, SID or resources; exact status pending",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S13",
+      "finding": "F02",
+      "case": "B attempts authorized handoff in same domain; compare delayed accept/publish/stop from A",
+      "oracle": "Only if explicit authority and policy permit: atomic transfer, monotonic domain fence; predecessor cannot publish or retire successor; observe release exactly once",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S14",
+      "finding": "F02",
+      "case": "A and B start concurrently in one exclusive domain with barriers around reservation/publication",
+      "oracle": "At most one authorized owner; deterministic linearization, no orphan; loser cannot invalidate winner; test both interleavings",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S15",
+      "finding": "F01/F02",
+      "case": "Foreign or altered cancellation uses same opaque id/order or SID; include cancel-before-accept and forged client",
+      "oracle": "Reject unauthorized/mismatched fields without touching other domain, fence or owner; valid owner cancellation idempotent",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S16",
+      "finding": "F02",
+      "case": "Independent hosts/server instances or explicitly independent resource domains, concurrent starts and late cancels",
+      "oracle": "No cross-domain replacement; domain keys for active owner and fencing coincide; verify canonical endpoint/instance and authority",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S17",
+      "finding": "F04",
+      "case": "older intent arrives at issue after successor intent",
+      "oracle": "409, unchanged high-water/owner/producer; reject stale sequence before server fence issuance",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S18",
+      "finding": "F03",
+      "case": "epoch ledger full after retired entries",
+      "oracle": "503 for new identity, no eviction; retired identity remains rejected",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S19",
+      "finding": "OBS02",
+      "case": "drop HTTP response/connection without targeted cancel; then explicit cancel or lease expires",
+      "oracle": "disconnect alone no cancellation; observe owner and resources unchanged until authorized cancel/defined expiry; exactly one retirement",
+      "execution": "not_run_runtime_blocked"
+    },
+    {
+      "id": "S20",
+      "finding": "F02/F03",
+      "case": "unauthorized lease renewal, then expiry",
+      "oracle": "403, lease unchanged; retire only matching producer on expiry",
+      "execution": "not_run_runtime_blocked"
+    }
+  ],
+  "harnesses": [
+    {
+      "path": "research/worker01/bridge_runtime.py",
+      "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/restart.py",
+      "sha256": "bea67ebc3d817e628acc65f8569227d12c7431f567dfbc1bd4d84f3aae0981b9",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/windows_hls.py",
+      "sha256": "d7653f51329b7f8ead6ce2a0ebe4c7c8355e36a19611e3d03ca8d958cff94917",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/epochs.py",
+      "sha256": "e90a8811d501ad80d18e41efeedfbfbd97d02f89a5e407b263c3c9682c5a7e34",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/session_stop.py",
+      "sha256": "261d00ae52bc9970ab01267a7ef078d19ff83838be84b6d63b9c4952c57027b9",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/ts_proxy.py",
+      "sha256": "065349f69bd5d140c60c7c84417c6e09824bca2205e940e42f53ca9291e36d9e",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/duration.py",
+      "sha256": "7402c84adae27efa30085559f86bcd915fb7aeb9be603fc6a900e8f682e24340",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/player_integration.py",
+      "sha256": "086a6b3f5c928332c1ac560125daf6dc00fc6925bfe84bbc79560f80fc38a388",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/selector.py",
+      "sha256": "07bee650785e7f20d476e10bcbd1209138192208166d6f12c6cfe92d1a8a180e",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/worker01/inc-0003/prepare_runtime.py",
+      "sha256": "6ee589de5dfd3fe9833d3af09ec23608459c377f8e9c2e6ba2597d2aba803974",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/worker02/inc-0002/prepare_bridge_probe.py",
+      "sha256": "c183a97954a720760b60cc5e6190afeb894af02877db5d360513175dfde31858",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    },
+    {
+      "path": "research/worker02/inc-0002/run_bridge_probe.py",
+      "sha256": "fec10e600bd277c8324ad4ec53464d4c915bc676c16a65d0a2e54c65ad02e3d8",
+      "syntax": "pass",
+      "runtime": "blocked_not_run"
+    }
+  ],
+  "limits": "No model reexecution or native qualification; W02 existing lost-response probe not discriminating RED without directed cancel; see coord-0004 harness-disposition."
+}

@@ -1,0 +1,9 @@
+test_real_npm_install (test_install_paths.InstallPaths.test_real_npm_install) ...
+added 1 package in 284ms
+fixture 1.0.0
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.124s
+
+OK

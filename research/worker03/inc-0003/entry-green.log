@@ -1,0 +1,8 @@
+test_dotnet_empty_payload (test_entrypoints.EntryTests.test_dotnet_empty_payload) ... ok
+test_invalid_mode (test_entrypoints.EntryTests.test_invalid_mode) ... ok
+test_node_empty_payload (test_entrypoints.EntryTests.test_node_empty_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.007s
+
+OK

@@ -1,0 +1,17 @@
+E
+======================================================================
+ERROR: test_batches (unittest.loader._FailedTest.test_batches)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_batches
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/mnt/data/xpr-w03/repo/research/worker03/inc-0003/test_batches.py", line 8, in <module>
+    from provisioning import select, receive, approve, check_tags, install_node
+ModuleNotFoundError: No module named 'provisioning'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

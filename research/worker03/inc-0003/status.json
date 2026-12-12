@@ -1,0 +1,18 @@
+{
+  "checkpoint": "worker-03-inc-0003",
+  "X02-F01": "receipt_by_batch_verified_synthetic_and_inventory_coverage",
+  "X02-F02": "entrypoints_and_npm_fixture_verified_uv_registry_fixture_verified_sdk_path_not_executed",
+  "X02-F03": "historical_host_versions_recovered_actual_originals_and_abi_adjudication_pending",
+  "required_originals": 287,
+  "acquired": 0,
+  "bytes_verified": 0,
+  "license_disposition": "pending",
+  "installed": 0,
+  "smoke_verified": 0,
+  "consumer_verified": 0,
+  "independent_recovery_verified": 0,
+  "blocked": true,
+  "runtime_scenarios_executed": 0,
+  "historical_executables_reproduced_new": 0,
+  "limitations": ["Synthetic fixtures not actual toolchain", "SDK and wheel tags on CPython 3.12 not executed", "ILSpy and PlantUML installer integration pending", "Host originals and redistribution rights unadjudicated", "No runtime or N5 qualification"]
+}

@@ -1,0 +1,15 @@
+test_approval_must_cover_bytes (test_batches.BatchTests.test_approval_must_cover_bytes) ... ok
+test_approved (test_batches.BatchTests.test_approved) ... ok
+test_duplicate (test_batches.BatchTests.test_duplicate) ... ok
+test_global_incomplete (test_batches.BatchTests.test_global_incomplete) ... ok
+test_independent (test_batches.BatchTests.test_independent) ... ok
+test_missing_coverage (test_batches.BatchTests.test_missing_coverage) ... ok
+test_node_commands_offline (test_batches.BatchTests.test_node_commands_offline) ... ok
+test_parent_symlink (test_batches.BatchTests.test_parent_symlink) ... ok
+test_unknown (test_batches.BatchTests.test_unknown) ... ok
+test_wrong_bytes (test_batches.BatchTests.test_wrong_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.008s
+
+OK
