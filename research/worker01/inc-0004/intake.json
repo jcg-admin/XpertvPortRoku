@@ -1,0 +1,36 @@
+{
+  "recovery": {
+    "status": "pass",
+    "archive_sha256": "961cbf29deb8b7c1059a2e7e6a166b5724154fcd950a5e79ff53788052c0a27f",
+    "parent_archive_sha256": "b4ff6eabdc899b4f495ecd7eee74e5e5cd28e8a31b278a7ed76050c99a393ab8",
+    "members": 50,
+    "checksums_verified": 49,
+    "manifest_entries_verified": 48,
+    "files_verified": 584,
+    "head": "4612f3669c70389d9882700cbe1bcce791d219bb",
+    "tree": "97e5d33ab44c8bfe1e372489c39016e10bef4133",
+    "canonical_unchanged": true,
+    "recovered_clean": true
+  },
+  "contract_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "dispatch_sha256": "2c3421505e13fa131a8c0841df1597b82a61f629abf9e3e1210cadec9171130f",
+  "parent_archive_sha256": "5e81873d0205e86bfe119ef9569640f9b08e80c8a35739906a38e83a5ccafd32",
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "tools": {
+    "brs": null,
+    "bsc": null,
+    "python3.12": null,
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+    "dotnet": null,
+    "sphinx-build": null,
+    "plantuml": null
+  },
+  "x02": "No original W03 archive or verified tool distributions located in Library/Roku/workers. No repeated installation.",
+  "coordinator_abstract_scenarios": 20,
+  "coordinator_mutation_tests": 5,
+  "coordinator_results_reused_not_reexecuted": true,
+  "actual_brightscript_runs": 0,
+  "probe_exit": 77
+}

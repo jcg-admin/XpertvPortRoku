@@ -1,0 +1,146 @@
+{
+  "contract_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "scope": "mapping only; no scenario executed in product",
+  "scenarios": [
+    {
+      "id": "S01",
+      "case": "cancel before accepted",
+      "oracle": "late acceptance cannot allocate producer",
+      "client_verification": "Supresión antes de issue; ticket tardío: cancel en endpoint capturado. Requiere cliente v1 y W02.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S02",
+      "case": "accepted before response",
+      "oracle": "cancel by request retires only matching producer even when response lost; child and directory disposition observed",
+      "client_verification": "Barrera antes de respuesta; cancel dirigido a ticket aceptado, observar recursos W02.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S03",
+      "case": "late response",
+      "oracle": "retired node/generation/request cannot bind SID; targeted cancellation only",
+      "client_verification": "Arnés callback: wrong-request, wrong-epoch, wrong-version, missing-sid, old-node, old-generation, after-stop. Falta cleanup dirigido.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S04",
+      "case": "host changed",
+      "oracle": "new host is unaffected by old-host cancellation; origin binding and authorization enforced",
+      "client_verification": "Arnés after-replacement verifica no adopción del evento; falta prueba credenciales y cancel en host capturado.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S05",
+      "case": "replacement on same host",
+      "oracle": "successor survives delayed predecessor stop and delayed predecessor acceptance",
+      "client_verification": "Arnés after-replacement; falta secuencia autenticada antes de issue y fence al reservar/publicar W02.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S06",
+      "case": "duplicate cancel",
+      "oracle": "idempotent result, no repeated resource side effects and no cross-client effect",
+      "client_verification": "Repetir cancel exacto, observar respuesta y retiro único W02.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S07",
+      "case": "cancel after SID",
+      "oracle": "SID and request resolve to same owner; mismatched identity cannot stop successor",
+      "client_verification": "Correlación ticket/SID; caso SID ajeno, no tocar sucesor; W02 y cliente v1.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S08",
+      "case": "server expiry",
+      "oracle": "producer release and tombstone/fence protection across retry and restart; bounded retention justified",
+      "client_verification": "Expiración aceptación y lease separadas; no reemitir viejo intent, cleanup W02.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S09",
+      "case": "Cancel I at order a; attempt start I at order b or changed deadline while tombstone exists",
+      "oracle": "Reject conflicting metadata; no producer/SID allocation; tombstone unchanged",
+      "client_verification": "Replay de identidad con metadata alterada; preservar F01 y ejecutar binding real.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S10",
+      "case": "Repeat active I with same payload and original metadata, then vary order, deadline or payload",
+      "oracle": "Identical replay returns original disposition/SID; mutations rejected; same producer remains",
+      "client_verification": "Replay exacto conserva identidad y resultado; payload mutado rechazado.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S11",
+      "case": "Expire I; retry with later deadline/order, repeat across server restart and epoch rotation",
+      "oracle": "Reject retired identity or old authenticated epoch; no reallocation; retained protection bounded and justified; no invented TTL",
+      "client_verification": "Cambio epoch invalida identidad; no renovación o reemisión implícita.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S12",
+      "case": "Client B starts in same exclusive producer domain while A is pending or active without replacement authority",
+      "oracle": "Proposed conservative policy: reject without modifying A, fence, SID or resources; exact status pending",
+      "client_verification": "403 para cliente extranjero; no fallback stop ni sustitución.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S13",
+      "case": "B attempts authorized handoff in same domain; compare delayed accept/publish/stop from A",
+      "oracle": "Only if explicit authority and policy permit: atomic transfer, monotonic domain fence; predecessor cannot publish or retire successor; observe release exactly once",
+      "client_verification": "Transferencia autorizada exclusivamente operador; credenciales anteriores revocadas.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S14",
+      "case": "A and B start concurrently in one exclusive domain with barriers around reservation/publication",
+      "oracle": "At most one authorized owner; deterministic linearization, no orphan; loser cannot invalidate winner; test both interleavings",
+      "client_verification": "Barreras de reserva/publicación, owner exclusivo y sucesor; W02.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S15",
+      "case": "Foreign or altered cancellation uses same opaque id/order or SID; include cancel-before-accept and forged client",
+      "oracle": "Reject unauthorized/mismatched fields without touching other domain, fence or owner; valid owner cancellation idempotent",
+      "client_verification": "Credencial/ticket/SID alterados: sin efectos; no registrar secretos.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S16",
+      "case": "Independent hosts/server instances or explicitly independent resource domains, concurrent starts and late cancels",
+      "oracle": "No cross-domain replacement; domain keys for active owner and fencing coincide; verify canonical endpoint/instance and authority",
+      "client_verification": "Endpoints independientes; captura de identidad real del servidor, no Host.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S17",
+      "case": "older intent arrives at issue after successor intent",
+      "oracle": "409, unchanged high-water/owner/producer; reject stale sequence before server fence issuance",
+      "client_verification": "Despachar intención A antes de B; entregar B primero; A 409 sin emisión de fence.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S18",
+      "case": "epoch ledger full after retired entries",
+      "oracle": "503 for new identity, no eviction; retired identity remains rejected",
+      "client_verification": "503 ledger lleno, no mutar/reemitir identidad retirada; W02.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S19",
+      "case": "drop HTTP response/connection without targeted cancel; then explicit cancel or lease expires",
+      "oracle": "disconnect alone no cancellation; observe owner and resources unchanged until authorized cancel/defined expiry; exactly one retirement",
+      "client_verification": "Desconexión no cancela; esperar cancel dirigido o expiración.",
+      "state": "blocked_or_pending_runtime_integration"
+    },
+    {
+      "id": "S20",
+      "case": "unauthorized lease renewal, then expiry",
+      "oracle": "403, lease unchanged; retire only matching producer on expiry",
+      "client_verification": "Renew ajeno 403 sin extender lease; retirar únicamente dueño al expirar.",
+      "state": "blocked_or_pending_runtime_integration"
+    }
+  ]
+}
