@@ -232,3 +232,11 @@ XPR-EXEC-04 · Reconstrucción semántica
   vistas completas compilan sin editar. El análisis se limita a los
   artefactos privados. Contrastar la semántica antes de atribuir una
   divergencia al compilador.
+* T32 · CC08. :doc:`../channel/epochs` reproduce los 10901 bytes de
+  la captura por dos arneses. No se identifica de forma única la
+  invocación original. Los siete eventos retirados ya no causan acciones.
+* T33 · CC19. :doc:`../channel/session_race` distingue propiedad durante
+  lectura y al detener. :doc:`../channel/selector` conserva pistas
+  seleccionables. :doc:`../channel/installer_flow` separa la selección
+  vigente de la respuesta anterior. Pendientes la UI nativa y el
+  descubrimiento de pistas en hardware.

@@ -3526,6 +3526,8 @@ end sub
 sub OnRecoveryWatch(event as Object)
     t = event.GetRoSGNode()
     if t = invalid then return
+    if m.watchTimer = invalid then return
+    if not t.isSameNode(m.watchTimer) then return
     if t.generation <> m.recoveryGeneration then return
     if m.recoveryState <> "LOADING" and m.recoveryState <> "PLAYING" then return
     RecoveryQueue("timeout_" + SafeStr(t.kind))
@@ -3568,6 +3570,8 @@ end sub
 sub OnRecoveryTransition(event as Object)
     t = event.GetRoSGNode()
     if t = invalid then return
+    if m.recoveryTimer = invalid then return
+    if not t.isSameNode(m.recoveryTimer) then return
     if t.generation <> m.recoveryGeneration or m.recoveryState <> "RECOVERING" then return
     current = m.gridIdx
     if m.recoveryWasPlaying and not m.recoveryRetryUsed

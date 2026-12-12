@@ -1,0 +1,14 @@
+5650277f8bdb12a88536b7eaa0b4b86912c12211
+ok guardado=True presentado=True válido=True
+ip guardado=True presentado=True válido=False
+user guardado=True presentado=True válido=False
+field guardado=True presentado=True válido=False
+absent guardado=False presentado=False válido=True
+denied guardado=False presentado=True válido=True
+Actual
+ok guardado=True presentado=True válido=True
+ip guardado=False presentado=False válido=True
+user guardado=False presentado=False válido=True
+field guardado=False presentado=False válido=True
+absent guardado=False presentado=False válido=True
+denied guardado=False presentado=True válido=True

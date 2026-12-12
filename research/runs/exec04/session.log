@@ -1,0 +1,18 @@
+5650277f8bdb12a88536b7eaa0b4b86912c12211 b36591e2f91b2680ae5ea98472958e1a604615e65d1f96946321fb7bab837b22
+lista vacía HTTP 200
+s0 seis respuestas HTTP 200 retiro y reemplazo correctos
+s1 seis respuestas HTTP 200 retiro y reemplazo correctos
+s2 seis respuestas HTTP 200 retiro y reemplazo correctos
+s3 seis respuestas HTTP 200 retiro y reemplazo correctos
+s4 seis respuestas HTTP 200 retiro y reemplazo correctos
+s5 seis respuestas HTTP 200 retiro y reemplazo correctos
+EOF 49 hijos retirados 7 directorios retirados 7
+actual 3e7447bab7baa65ef7b616a68de299ccbd5f0e6f8d06e4a210d4a9c175894771
+lista vacía HTTP 503
+s0 seis respuestas HTTP 200 retiro y reemplazo correctos
+s1 seis respuestas HTTP 404 retiro y reemplazo correctos
+s2 seis respuestas HTTP 200 retiro y reemplazo correctos
+s3 seis respuestas HTTP 404 retiro y reemplazo correctos
+s4 seis respuestas HTTP 200 retiro y reemplazo correctos
+s5 seis respuestas HTTP 404 retiro y reemplazo correctos
+EOF 49 hijos retirados 7 directorios retirados 7

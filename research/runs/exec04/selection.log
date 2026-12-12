@@ -1,0 +1,16 @@
+5650277f8bdb12a88536b7eaa0b4b86912c12211
+selección posterior resultado=False abiertas=0 pendientes=0 ok=False
+volver al integrado resultado=False abiertas=0 pendientes=0 ok=False
+orden inverso resultado=False abiertas=0 pendientes=0 ok=False
+misma versión pendiente resultado=False abiertas=0 pendientes=0 ok=False
+misma versión final resultado=True abiertas=0 pendientes=0 ok=True
+instantánea de instalación resultado=False abiertas=0 pendientes=0 ok=False
+aviso obsoleto resultado=False abiertas=0 pendientes=0 ok=False
+Actual
+selección posterior resultado=True abiertas=0 pendientes=0 ok=True
+volver al integrado resultado=True abiertas=0 pendientes=0 ok=True
+orden inverso resultado=True abiertas=0 pendientes=0 ok=True
+misma versión pendiente resultado=True abiertas=0 pendientes=0 ok=True
+misma versión final resultado=True abiertas=0 pendientes=0 ok=True
+instantánea de instalación resultado=True abiertas=0 pendientes=0 ok=True
+aviso obsoleto resultado=True abiertas=0 pendientes=0 ok=True

@@ -108,7 +108,9 @@ def verify(dest):
         package = Path(os.environ.get("XPR_NET48", "/tmp/xpr-net48.nupkg"))
         run("crossbuild", [py, "-B", "research/crossbuild.py"], tools=("dotnet",),
             modules=("dnfile",), files=(package, compiler) if compiler else (package,))
-        for script in ("languages", "lab", "restart", "reach", "managed", "provenance"):
+        for script in ("languages", "lab", "restart", "reach", "managed", "provenance",
+                       "partial_read", "selection_order", "device_order", "epochs", "selector",
+                       "session_race", "session_stop"):
             run(script, [py, "-B", f"research/{script}.py"])
         run("workspace", [py, "-B", "research/workspace.py", "--baseline", "HEAD"], tools=("git",))
         run("workspace_tests", [py, "-B", "-m", "unittest", "research/test_workspace.py"])

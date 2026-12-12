@@ -1,0 +1,59 @@
+@startuml
+title Instalador · tareas, retornos y propiedad
+hide footbox
+actor Operador
+participant "Ventana" as UI
+participant "ThreadPool" as Worker
+participant "Servicio simulado" as Net
+database "Paquete y preferencias" as Disk
+UI -> Disk : R28 restaurar dirección y usuario
+UI -> Worker : R52 y R33 consultar al mostrar
+par Comprobación en segundo plano
+ Worker -> Net : R60 consultar versión
+ opt Superior y descarga aceptada
+  Worker -> UI : R65 ofrecer paquete
+  alt Generación vigente en la revisión corregida
+   UI -> Disk : guardar archivo temporal propio
+   UI -> UI : actualizar selección
+  else Selección sustituida o ventana cerrada
+   UI -> UI : descartar resultado obsoleto
+  end
+ end
+else Selección manual
+ Operador -> UI : R32 elegir o R56 restaurar origen
+ UI -> UI : invalidar consulta anterior
+end
+Operador -> UI : R34 buscar
+UI -> Worker : R57 descubrir
+Worker -> Net : R35 y R37 identificar equipos
+Worker -> UI : R69 lista o ausencia
+UI -> UI : R53 proyectar selección
+opt Prueba previa
+ UI -> Worker : R40 copiar entradas
+ Worker -> Net : R75 consultar identidad y estado
+ Worker -> UI : R77 estado o error
+end
+Operador -> UI : R41 solicitar instalación
+UI -> Disk : R31 leer bytes y R29 guardar preferencias
+UI -> Worker : R79 entregar instantánea
+Worker -> Net : validar equipo y disponibilidad
+alt Impedimento o excepción
+ Worker -> UI : R42 y R86 liberar interfaz y avisar
+else Transferencia
+ Worker -> UI : R83 avance 35 y R80 avance 65
+ Worker -> Net : R46 entregar paquete
+ Worker -> UI : R81 avance 100
+ alt Rechazo
+  Worker -> UI : R42 y R86 informar error
+ else Respuesta interpretable
+  Worker -> UI : R84 resultado o advertencia
+ end
+end
+opt Apertura independiente
+ UI -> Worker : R43 destino
+ Worker -> Net : R88 solicitar apertura
+ Worker -> UI : R25 registrar acuse o error
+end
+Operador -> UI : cerrar
+UI -> Disk : intentar retirar temporal propio
+@enduml

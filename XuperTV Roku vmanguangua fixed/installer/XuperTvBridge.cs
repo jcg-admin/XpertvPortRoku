@@ -446,7 +446,13 @@ namespace XuperTvBridge
 
                     if (method == "POST" && path == "/stop")
                     {
-                        KillActiveStream();
+                        string expectedSid;
+                        hdrs.TryGetValue("X-XuperTV-Sid", out expectedSid);
+                        if (KillActiveStream(null, expectedSid) < 0)
+                        {
+                            SendJson(ns, 409, "{\"ok\":false,\"error\":\"session_expired\"}");
+                            return;
+                        }
                         SetStreamLabel("Transmisión activa: en espera de conexión desde el Roku");
                         SendJson(ns, 200, "{\"ok\":true}");
                         return;
@@ -732,36 +738,56 @@ namespace XuperTvBridge
                 return;
             }
 
-            if (file.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase))
+            bool playlist = file.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase);
+            string body = "";
+            byte[] data = null;
+            if (playlist)
             {
-                string body = "";
                 for (int k = 0; k < 8; k++)
                 {
                     body = ReadSharedText(full);
                     if (!string.IsNullOrEmpty(body)) break;
                     Thread.Sleep(30);
                 }
-                SendText(ns, 200, "application/vnd.apple.mpegurl", body, "Cache-Control: no-cache\r\n");
             }
             else
             {
-                byte[] data = ReadSharedBytes(full);
-                if (data == null || data.Length == 0)
-                {
-                    SendText(ns, 503, "text/plain", "Segment busy");
-                    return;
-                }
+                data = ReadSharedBytes(full);
+            }
+
+            // A replacement may have completed during disk I/O. Never hold
+            // procLock across a network write to a potentially slow client.
+            lock (procLock)
+            {
+                expired = activeSid != sid || activeDir != dirNow;
+            }
+            if (expired)
+            {
+                SendText(ns, 404, "text/plain", "Session expired");
+            }
+            else if (playlist && !string.IsNullOrEmpty(body))
+            {
+                SendText(ns, 200, "application/vnd.apple.mpegurl", body, "Cache-Control: no-cache\r\n");
+            }
+            else if (!playlist && data != null && data.Length > 0)
+            {
                 SendBytes(ns, 200, "video/mp2t", data, "Cache-Control: public, max-age=3600\r\n");
+            }
+            else
+            {
+                SendText(ns, 503, "text/plain", playlist ? "Playlist busy" : "Segment busy");
             }
         }
 
-        private long KillActiveStream(long? owner = null)
+        private long KillActiveStream(long? owner = null, string expectedSid = null)
         {
             long epoch;
             Process pToKill = null;
             string dirToClean = null;
             lock (procLock)
             {
+                // A late stop must not detach the replacement. Legacy stops have no SID.
+                if (expectedSid != null && expectedSid != activeSid) return -1;
                 if (owner.HasValue && owner.Value != sessionEpoch) return sessionEpoch;
                 if (!owner.HasValue) sessionEpoch++;
                 epoch = sessionEpoch;
@@ -866,6 +892,7 @@ namespace XuperTvBridge
                 }
             }
 
+            if (match != 4) return false;
             string headText = Encoding.ASCII.GetString(headerBuf.ToArray());
             string[] lines = headText.Split(new[] { "\r\n" }, StringSplitOptions.RemoveEmptyEntries);
             if (lines.Length == 0) return false;
@@ -885,19 +912,21 @@ namespace XuperTvBridge
                     headers[k] = v;
                     if (k.Equals("Content-Length", StringComparison.OrdinalIgnoreCase))
                     {
-                        int.TryParse(v, out contentLen);
+                        if (!int.TryParse(v, System.Globalization.NumberStyles.None,
+                            System.Globalization.CultureInfo.InvariantCulture, out contentLen)
+                            || contentLen >= 2097152) return false;
                     }
                 }
             }
 
-            if (contentLen > 0 && contentLen < 2097152)
+            if (contentLen > 0)
             {
                 body = new byte[contentLen];
                 int off = 0;
                 while (off < contentLen)
                 {
                     int n = ns.Read(body, off, contentLen - off);
-                    if (n <= 0) break;
+                    if (n <= 0) return false;
                     off += n;
                 }
             }

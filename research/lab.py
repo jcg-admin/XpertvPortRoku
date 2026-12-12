@@ -149,7 +149,7 @@ def main():
     if methods[1].count(marker) != 1:
         raise ValueError("Revisar instrumentación de HandleHlsFile")
     methods[1] = methods[1].replace(marker, "waiting.Set(); " + marker)
-    setup = FIXTURE.split("// METHODS")[0].replace("void KillActiveStream() { activeSid=null; activeDir=null; }", "")
+    setup = FIXTURE.split("// STOP STUB")[0] + FIXTURE.split("// END STOP STUB")[1].split("// METHODS")[0]
     code = "using System.Diagnostics; using System.Linq;\n" + setup + "\n".join(methods) + LAB
     print("WS23", BASE if historical else "actual", hashlib.sha256(code.encode()).hexdigest(), flush=True)
     sdk = Path(shutil.which("dotnet") or "/tmp/xpr-csharp/dotnet").resolve()

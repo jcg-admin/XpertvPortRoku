@@ -53,6 +53,10 @@ sub RunBridgeTask()
     if act = "stop"
         req.SetUrl(baseUrl + "/stop")
         req.AddHeader("Content-Type", "application/json")
+        if m.top.payload <> invalid
+            sid = SafeStr(m.top.payload.sid)
+            if sid <> "" then req.AddHeader("X-XuperTV-Sid", sid)
+        end if
         if not req.AsyncPostFromString("{}")
             m.top.result = { ok: false, generation: gen, error: "async_fallo" }
             return

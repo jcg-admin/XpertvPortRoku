@@ -36,3 +36,8 @@ XpertvPortRoku
    channel/installer_contracts
    channel/decompilation
    channel/rebuild
+   channel/bridge_flow
+   channel/installer_flow
+   channel/epochs
+   channel/selector
+   channel/session_race

@@ -1,0 +1,58 @@
+@startuml
+title Puente · propiedad de escucha, sesión y proceso
+hide footbox
+actor Operador
+participant "Formulario" as UI
+participant "Aceptación" as Tcp
+participant "BridgeTask" as Task
+participant "Trabajador HTTP" as Web
+participant "Estado y procLock" as Owner
+participant "FFmpeg" as F
+participant "Video Roku" as V
+Operador -> UI : Load (34)
+UI -> Web : preparar (38)
+Web --> UI : dirección y codificador (39)
+alt sin FFmpeg
+ UI -> UI : avisar y omitir inicio automático
+else disponible
+ UI -> Tcp : iniciar escucha y aceptar (6, 9)
+ Task -> Tcp : POST /session
+ Tcp -> Web : entregar cliente (43, 44)
+ Web -> Web : leer y validar (10, 22, 11)
+ Web -> Owner : C retira sesión y obtiene generación
+ loop origen disponible sin éxito previo
+  Web -> F : sondear (14)
+  F --> Web : stderr y fin (67)
+  Web -> Web : clasificar y ordenar (65, 40)
+  loop codificador mientras haya presupuesto y no haya éxito
+   Web -> Owner : publicar proceso, SID y directorio (15)
+   Web -> F : transcodificar
+   alt lista y segmento válidos
+    Web --> Task : 200 con SID y playUrl
+    Task --> V : contenido HLS
+    V -> Tcp : GET por archivo
+    Tcp -> Web : otro cliente (44)
+    Web -> Owner : resolver SID (16)
+    Web --> V : lista o segmento, 404 o 503
+   else falla
+    Web -> Owner : retirar intento si conserva generación
+   end
+  end
+ end
+ opt intentos agotados con dueño vigente
+  Web --> Task : 502
+ end
+ alt corte o sustitución
+  Task -> Tcp : POST /stop o nueva sesión
+  Tcp -> Web : nuevo trabajador
+  Web -> Owner : desvincular proceso y directorio (17)
+  Owner -> F : terminar y esperar fuera del cerrojo
+  Owner -> Web : diferir limpieza de ruta previa (72)
+ else cierre de formulario
+  UI -> Tcp : detener escucha (35, 8)
+  UI -> Owner : retirar sesión
+ end
+ F --> Owner : Exited (70)
+ note over Owner : C ignora salidas de procesos sustituidos.\nB publica el resultado sin esa comprobación.
+end
+@enduml

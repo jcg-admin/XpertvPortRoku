@@ -28,7 +28,13 @@ class LocalBridge {
     bool running=true, activeExited=false;
     object procLock=new object();
     void SetStreamLabel(string value) {}
-    void KillActiveStream() { activeSid=null; activeDir=null; }
+    // STOP STUB
+    long KillActiveStream(long? owner=null, string expectedSid=null) {
+        if(expectedSid!=null && expectedSid!=activeSid) return -1;
+        activeSid=null; activeDir=null;
+        return 0;
+    }
+    // END STOP STUB
     void HandleSession(NetworkStream ns,string payload,string host) {
         if(payload!="{\"test\":true}") throw new Exception("cuerpo");
         activeSid="fixture";

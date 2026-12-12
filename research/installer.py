@@ -153,6 +153,11 @@ def main():
             raise ValueError("Versión fija en el formulario")
     for signature in ("void CheckGitHubUpdate", "string GetDigestChallenge", "bool TestDigestAuth"):
         start = source.index("        private " + signature + "(")
+        if signature == "void CheckGitHubUpdate" and "private long packageEpoch" in source:
+            start = source.index("        private long packageEpoch")
+            end = source.index("\n        }", source.index("        private void CheckGitHubUpdate(")) + 10
+            methods += source[start:end] + "\n"
+            continue
         methods += source[start:source.index("\n        }", start) + 10] + "\n"
     with tempfile.TemporaryDirectory() as directory:
         folder = Path(directory)

@@ -82,6 +82,7 @@ namespace XuperTvInstaller
             try { ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072 | SecurityProtocolType.Tls; } catch { }
             InitializeUi();
             LoadSavedConfig();
+            this.FormClosed += (s, e) => { packageEpoch++; RetireDownload(); };
             this.Shown += (s, e) => CheckGitHubUpdate(false);
         }
 
@@ -255,6 +256,7 @@ namespace XuperTvInstaller
             btnUseBuiltIn.Visible = HasEmbeddedZip();
             btnUseBuiltIn.Click += (s, e) =>
             {
+                packageEpoch++;
                 customZipPath = null;
                 lblZipInfo.Text = "Paquete integrado: " + BuildLabel + " · Manguangua";
                 lblZipInfo.ForeColor = SuccessGreen;
@@ -469,11 +471,36 @@ namespace XuperTvInstaller
                 dlg.Title = "Selecciona el archivo .zip de la aplicación Roku";
                 if (dlg.ShowDialog() == DialogResult.OK)
                 {
+                    packageEpoch++;
                     customZipPath = dlg.FileName;
                     lblZipInfo.Text = "Paquete externo: " + Path.GetFileName(customZipPath);
                     lblZipInfo.ForeColor = AccentBlue;
                 }
             }
+        }
+
+        private long packageEpoch;
+        private string downloadedZip;
+
+        private void RetireDownload()
+        {
+            if (downloadedZip == null) return;
+            try { File.Delete(downloadedZip); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+            downloadedZip = null;
+        }
+
+        private void PostPackage(long request, Action apply)
+        {
+            try
+            {
+                BeginInvoke(new Action(() =>
+                {
+                    if (request == packageEpoch) apply();
+                }));
+            }
+            catch (InvalidOperationException) { } // El formulario ya no admite mensajes.
         }
 
         private void CheckGitHubUpdate(bool manual)
@@ -484,6 +511,7 @@ namespace XuperTvInstaller
                 return;
             }
             if (manual) Log("Buscando actualización en GitHub (XpertvPortRoku)...");
+            long request = ++packageEpoch;
             ThreadPool.QueueUserWorkItem(_ =>
             {
                 try
@@ -531,10 +559,18 @@ namespace XuperTvInstaller
                         }
                         if (zipBytes != null)
                         {
-                            string outZip = Path.Combine(Path.GetTempPath(), "XuperTV-GitHub-v" + remoteBuild + ".zip");
-                            File.WriteAllBytes(outZip, zipBytes);
-                            this.BeginInvoke(new Action(() =>
+                            PostPackage(request, new Action(() =>
                             {
+                                string outZip = Path.Combine(Path.GetTempPath(), "XuperTV-GitHub-v" + remoteBuild + "-" + Guid.NewGuid().ToString("N") + ".zip");
+                                try { File.WriteAllBytes(outZip, zipBytes); }
+                                catch (Exception error)
+                                {
+                                    try { File.Delete(outZip); } catch (IOException) { }
+                                    Log("No se pudo guardar el paquete: " + error.Message);
+                                    return;
+                                }
+                                RetireDownload();
+                                downloadedZip = outZip;
                                 customZipPath = outZip;
                                 lblZipInfo.Text = string.Format("GitHub OTA listo: v{0} (actualizado desde GitHub)", remoteBuild);
                                 lblZipInfo.ForeColor = SuccessGreen;
@@ -544,14 +580,14 @@ namespace XuperTvInstaller
                         }
                         if (manual)
                         {
-                            this.BeginInvoke(new Action(() =>
+                            PostPackage(request, new Action(() =>
                                 Log("No se pudo descargar la actualización v" + remoteBuild + ". Se conserva el paquete seleccionado.")));
                         }
                         return;
                     }
                     if (manual)
                     {
-                        this.BeginInvoke(new Action(() =>
+                        PostPackage(request, new Action(() =>
                         {
                             Log(remoteBuild > 0
                                 ? string.Format("Tu paquete ya está al día (local v{0}, GitHub v{1}).", EmbeddedBuildVersion, remoteBuild)
@@ -565,7 +601,7 @@ namespace XuperTvInstaller
                     if (webError != null && webError.Response != null) webError.Response.Dispose();
                     if (manual)
                     {
-                        this.BeginInvoke(new Action(() => Log("Error consultando GitHub OTA: " + ex.Message)));
+                        PostPackage(request, new Action(() => Log("Error consultando GitHub OTA: " + ex.Message)));
                     }
                 }
             });
@@ -796,6 +832,12 @@ namespace XuperTvInstaller
                 }
                 this.BeginInvoke(new Action(() =>
                 {
+                    if (txtIp.Text.Trim() != ip || txtUser.Text.Trim() != user || txtPass.Text != pass)
+                    {
+                        Log("La configuración cambió durante la prueba. Se descarta el resultado.");
+                        SetBusy(false, 0);
+                        return;
+                    }
                     if (dev == null)
                     {
                         lblDeviceStatus.Text = "✕ No se pudo conectar a " + ip + ". Revisa la IP y que estés en el mismo Wi-Fi.";
@@ -841,6 +883,7 @@ namespace XuperTvInstaller
                 MessageBox.Show("Ingresa la contraseña de desarrollador del Roku.", "Falta contraseña", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            packageEpoch++;
             string pkgName;
             byte[] pkgBytes = GetPackageBytes(out pkgName);
             if (pkgBytes == null)

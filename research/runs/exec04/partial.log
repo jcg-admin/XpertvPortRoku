@@ -1,0 +1,18 @@
+5650277f8bdb12a88536b7eaa0b4b86912c12211
+fragmentada esperado=True recibido=True válido=True
+sin cuerpo esperado=True recibido=True válido=True
+corte parcial esperado=False recibido=True válido=False
+corte inicial esperado=False recibido=True válido=False
+longitud inválida esperado=False recibido=True válido=False
+longitud negativa esperado=False recibido=True válido=False
+fuera del límite esperado=False recibido=True válido=False
+cabecera sin terminar esperado=False recibido=True válido=False
+Actual
+fragmentada esperado=True recibido=True válido=True
+sin cuerpo esperado=True recibido=True válido=True
+corte parcial esperado=False recibido=False válido=True
+corte inicial esperado=False recibido=False válido=True
+longitud inválida esperado=False recibido=False válido=True
+longitud negativa esperado=False recibido=False válido=True
+fuera del límite esperado=False recibido=False válido=True
+cabecera sin terminar esperado=False recibido=False válido=True

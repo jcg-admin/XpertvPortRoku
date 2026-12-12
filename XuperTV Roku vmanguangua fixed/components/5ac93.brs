@@ -110,6 +110,8 @@ sub init()
     m.liveBackupHeaders = []
     m.bridgeTask = invalid
     m.bridgeStopTask = invalid
+    m.bridgeSid = ""
+    m.bridgeSessionHost = ""
     m.bridgeUsed = false
     m.playingBridge = false
     m.bestBridgeVariant = invalid
@@ -240,6 +242,8 @@ sub OnVodContentSet(event as Object)
     m.slbDataVod        = invalid
     m.vodLicense        = invalid
     m.bridgeUsed        = false
+    m.bridgeSid = ""
+    m.bridgeSessionHost = ""
     m.playingBridge     = false
     m.bestBridgeVariant = invalid
     if m.bridgeTask <> invalid then m.bridgeTask.control = "STOP"
@@ -659,6 +663,8 @@ sub TryStartVodViaBridge(variant as Object)
         return
     end if
     m.bridgeUsed = true
+    m.bridgeSid = ""
+    m.bridgeSessionHost = host
     m.playingVod = false
     m.playingBridge = false
     m.spinner.visible = true
@@ -687,9 +693,12 @@ sub TryStartVodViaBridge(variant as Object)
     t.control = "RUN"
 end sub
 sub OnBridgeSessionResult(event as Object)
+    if m.bridgeTask = invalid or not m.bridgeTask.IsSameNode(event.GetRoSGNode()) then return
     res = event.GetData()
     if res = invalid or res.generation <> m.vodGen then return
     if res.ok = true and SafeStr(res.playUrl) <> ""
+        m.bridgeSid = SafeStr(res.sid)
+        m.bridgeSessionHost = m.bridgeTask.bridgeHost
         m.spinner.visible = false
         m.playingBridge = true
         enc = SafeStr(res.encoder)
@@ -708,11 +717,17 @@ sub OnBridgeSessionResult(event as Object)
     m.top.state = "nocodec"
 end sub
 sub StopPcBridge()
-    host = PcBridge_LoadHost()
+    host = SafeStr(m.bridgeSessionHost)
+    sid = SafeStr(m.bridgeSid)
+    m.bridgeTask = invalid
+    m.bridgeSessionHost = ""
+    m.bridgeSid = ""
+    if host = "" then host = PcBridge_LoadHost()
     if host = "" then return
     t = CreateObject("roSGNode", "BridgeTask")
     t.action = "stop"
     t.bridgeHost = host
+    if sid <> "" then t.payload = { sid: sid }
     m.bridgeStopTask = t
     t.control = "RUN"
 end sub
@@ -1032,6 +1047,8 @@ end sub
 sub OnProxyReady(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return
+    if m.proxyTask = invalid then return
+    if not src.isSameNode(m.proxyTask) then return
     if src.generation <> m.liveGen then return
     if event.GetData() <> true then return
     url = "http://127.0.0.1:" + PROXY_PORT().ToStr() + "/live.m3u8"
@@ -1040,6 +1057,8 @@ end sub
 sub OnProxyError(event as Object)
     src = event.GetRoSGNode()
     if src = invalid then return
+    if m.proxyTask = invalid then return
+    if not src.isSameNode(m.proxyTask) then return
     if src.generation <> m.liveGen then return
     if m.lastDirectUrl <> invalid and m.lastDirectUrl <> ""
         PlayUrl(m.lastDirectUrl, m.streamHeaders)
@@ -1525,6 +1544,8 @@ sub OnVideoState(event as Object)
     end if
 end sub
 sub OnAvailableAudioTracks(event as Object)
+    ' Una notificación en cola puede llegar después de retirar el contenido.
+    if m.video = invalid or m.video.content = invalid then return
     AutoSelectSpanishAudio()
     if m.menuOpen then RenderPlayerMenu()
 end sub
@@ -1767,28 +1788,31 @@ function GetAudioChoices() as Object
     curTrack = GetActiveAudioTrackId()
     if at <> invalid and at.Count() > 0
         matchedAny = false
-        for each t in at
-            tid = SafeStr(t.Track)
-            if tid = "" then tid = SafeStr(t.TrackName)
-            if tid <> "" and tid = curTrack then matchedAny = true
-        end for
         idx = 0
         for each t in at
             tid = SafeStr(t.Track)
             if tid = "" then tid = SafeStr(t.TrackName)
-            lang = SafeStr(t.Language)
-            tName = SafeStr(t.Name)
-            lbl = ""
-            if lang <> "" then lbl = LangName(lang)
-            if tName <> "" and LCase(tName) <> LCase(lbl)
-                if lbl <> "" then lbl = lbl + " (" + tName + ")" else lbl = tName
+            ' El ciclo rápido debe avanzar a una identidad distinta y seleccionable.
+            duplicate = false
+            for each choice in items
+                if choice.trackId = tid then duplicate = true : exit for
+            end for
+            if tid <> "" and not duplicate
+                lang = SafeStr(t.Language)
+                tName = SafeStr(t.Name)
+                lbl = ""
+                if lang <> "" then lbl = LangName(lang)
+                if tName <> "" and LCase(tName) <> LCase(lbl)
+                    if lbl <> "" then lbl = lbl + " (" + tName + ")" else lbl = tName
+                end if
+                if lbl = "" then lbl = "Audio " + (idx + 1).ToStr()
+                isAct = (tid <> "" and tid = curTrack)
+                if isAct then matchedAny = true
+                items.Push({ kind: "native", trackId: tid, label: lbl, active: isAct })
+                idx = idx + 1
             end if
-            if lbl = "" then lbl = "Audio " + (idx + 1).ToStr()
-            isAct = (tid <> "" and tid = curTrack)
-            if not matchedAny and idx = 0 then isAct = true
-            items.Push({ kind: "native", trackId: tid, label: lbl, active: isAct })
-            idx = idx + 1
         end for
+        if not matchedAny and items.Count() > 0 then items[0].active = true
     end if
     if items.Count() <= 1 and m.osdMode = "vod" and m.vodVariants <> invalid and m.vodVariants.Count() > 1
         seenMc = {}
