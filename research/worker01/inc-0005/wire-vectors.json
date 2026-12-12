@@ -1,0 +1,449 @@
+{
+  "source_annex_sha256": "629b3f641491623f4c6a990c01e452add02d3d3b4d138d0177b84d42ed02b05e",
+  "scope": "Candidate shared synthetic fixtures for joint confirmation; not a binding or runtime test. Lexical 1.0 / 1e0 acceptance remains to be decided separately.",
+  "canonicalization": [
+    {
+      "id": "V01",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":0}",
+      "canonical_utf8_hex": "7b22617564696f496e666f223a2265732d4d58222c226865616465724c697374223a5b7b22582d41223a2231222c22582d42223a2232227d2c7b7d5d2c2268656164657273223a7b22582d41223a2231222c22582d42223a2232227d2c227374617274536563223a302c227469746c65223a22436166c3a920f09f98805c6e5c75303030665c225c5c2f222c2275726c73223a5b2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f61222c2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f62225d7d",
+      "sha256": "50fc3f20851c28817df8c1785586835e419dc7e4f647a2a7031f818c2d660dbf"
+    },
+    {
+      "id": "V02",
+      "domain": "payload",
+      "raw_json": "{\"startSec\":0,\"audioInfo\":\"es-MX\",\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"headers\":{\"X-A\":\"1\",\"X-B\":\"2\"},\"headerList\":[{\"X-A\":\"1\",\"X-B\":\"2\"},{}],\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"]}",
+      "canonical_utf8_hex": "7b22617564696f496e666f223a2265732d4d58222c226865616465724c697374223a5b7b22582d41223a2231222c22582d42223a2232227d2c7b7d5d2c2268656164657273223a7b22582d41223a2231222c22582d42223a2232227d2c227374617274536563223a302c227469746c65223a22436166c3a920f09f98805c6e5c75303030665c225c5c2f222c2275726c73223a5b2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f61222c2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f62225d7d",
+      "sha256": "50fc3f20851c28817df8c1785586835e419dc7e4f647a2a7031f818c2d660dbf"
+    },
+    {
+      "id": "V03",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/b\",\"https://media.example.invalid/a\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":0}",
+      "canonical_utf8_hex": "7b22617564696f496e666f223a2265732d4d58222c226865616465724c697374223a5b7b22582d41223a2231222c22582d42223a2232227d2c7b7d5d2c2268656164657273223a7b22582d41223a2231222c22582d42223a2232227d2c227374617274536563223a302c227469746c65223a22436166c3a920f09f98805c6e5c75303030665c225c5c2f222c2275726c73223a5b2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f62222c2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f61225d7d",
+      "sha256": "2e34ef8e458b8bf5207e2e6e0b2706c20f54cc465db42d0a3c59bf5bf3eae518"
+    },
+    {
+      "id": "V04",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":0}",
+      "canonical_utf8_hex": "7b22617564696f496e666f223a2265732d4d58222c226865616465724c697374223a5b7b22582d41223a2231222c22582d42223a2232227d2c7b7d5d2c2268656164657273223a7b22582d41223a2231222c22582d42223a2232227d2c227374617274536563223a302c227469746c65223a2243616665cc8120f09f98805c6e5c75303030665c225c5c2f222c2275726c73223a5b2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f61222c2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f62225d7d",
+      "sha256": "ddce959a35fd6c7c97b175c7ee1029d4c0cc1cd2d91cf3c718baddbbe04fb8c1"
+    },
+    {
+      "id": "V05",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":2147483647}",
+      "canonical_utf8_hex": "7b22617564696f496e666f223a2265732d4d58222c226865616465724c697374223a5b7b22582d41223a2231222c22582d42223a2232227d2c7b7d5d2c2268656164657273223a7b22582d41223a2231222c22582d42223a2232227d2c227374617274536563223a323134373438333634372c227469746c65223a22436166c3a920f09f98805c6e5c75303030665c225c5c2f222c2275726c73223a5b2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f61222c2268747470733a2f2f6d656469612e6578616d706c652e696e76616c69642f62225d7d",
+      "sha256": "7036066121bad83bd64cd2ce920ac2900f19682bafdd26221e0bdd5ae0d720ff"
+    },
+    {
+      "id": "V06",
+      "domain": "serialization_primitive",
+      "raw_json": "{\"\":\"bmp\",\"😀\":\"supplementary\",\"10\":\"ten\",\"2\":\"two\"}",
+      "canonical_utf8_hex": "7b223130223a2274656e222c2232223a2274776f222c22f09f9880223a22737570706c656d656e74617279222c22ee8080223a22626d70227d",
+      "sha256": "adeb155445d432485490a52eba6e435c4e1af466c79b0d6cc02d2b0a9e6b4884"
+    },
+    {
+      "id": "V07",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":0,\"startSec\":2}",
+      "reject": "duplicate_key"
+    },
+    {
+      "id": "V08",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-Test\":\"a\",\"x-test\":\"b\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":0}",
+      "reject": "header_collision"
+    },
+    {
+      "id": "V09",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":1.5}",
+      "reject": "start_sec"
+    },
+    {
+      "id": "V10",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":2147483648}",
+      "reject": "start_sec"
+    },
+    {
+      "id": "V11",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":-1}",
+      "reject": "start_sec"
+    },
+    {
+      "id": "V12",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"startSec\":0}",
+      "reject": "payload_fields"
+    },
+    {
+      "id": "V13",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":0,\"extra\":\"x\"}",
+      "reject": "payload_fields"
+    },
+    {
+      "id": "V14",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-Test\":42},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"es-MX\",\"startSec\":0}",
+      "reject": "header_types"
+    },
+    {
+      "id": "V15",
+      "domain": "payload",
+      "raw_json": "{\"urls\":[\"https://media.example.invalid/a\",\"https://media.example.invalid/b\"],\"headerList\":[{\"X-B\":\"2\",\"X-A\":\"1\"},{}],\"headers\":{\"X-B\":\"2\",\"X-A\":\"1\"},\"title\":\"Café 😀\\n\\u000f\\\"\\\\/\",\"audioInfo\":\"\\ud800\",\"startSec\":0}",
+      "reject": "malformed_unicode"
+    }
+  ],
+  "relations": [
+    {
+      "left": "V01",
+      "right": "V02",
+      "equal": true
+    },
+    {
+      "left": "V01",
+      "right": "V03",
+      "equal": false
+    },
+    {
+      "left": "V01",
+      "right": "V04",
+      "equal": false
+    }
+  ],
+  "status_expectations": [
+    {
+      "route": "GET /ping",
+      "http": 200,
+      "expected": "capabilities (existing legacy fields may remain; v1 requires authenticated context)",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/intent",
+      "http": 200,
+      "expected": "issued (including identical replay)",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/intent",
+      "http": 400,
+      "expected": "invalid_request",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/intent",
+      "http": 403,
+      "expected": "unauthorized",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/intent",
+      "http": 409,
+      "expected": "conflict",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/intent",
+      "http": 503,
+      "expected": "unavailable",
+      "conditional": false
+    },
+    {
+      "route": "POST /session",
+      "http": 200,
+      "expected": "accepted",
+      "conditional": false
+    },
+    {
+      "route": "POST /session",
+      "http": 202,
+      "expected": "pending",
+      "conditional": false
+    },
+    {
+      "route": "POST /session",
+      "http": 400,
+      "expected": "invalid_request",
+      "conditional": false
+    },
+    {
+      "route": "POST /session",
+      "http": 403,
+      "expected": "unauthorized",
+      "conditional": false
+    },
+    {
+      "route": "POST /session",
+      "http": 409,
+      "expected": "conflict",
+      "conditional": false
+    },
+    {
+      "route": "POST /session",
+      "http": 502,
+      "expected": "transcode_failed",
+      "conditional": false
+    },
+    {
+      "route": "POST /session",
+      "http": 503,
+      "expected": "unavailable",
+      "conditional": false
+    },
+    {
+      "route": "POST /cancel",
+      "http": 200,
+      "expected": "cancelled (idempotent)",
+      "conditional": false
+    },
+    {
+      "route": "POST /cancel",
+      "http": 400,
+      "expected": "invalid_request",
+      "conditional": false
+    },
+    {
+      "route": "POST /cancel",
+      "http": 403,
+      "expected": "unauthorized",
+      "conditional": false
+    },
+    {
+      "route": "POST /cancel",
+      "http": 409,
+      "expected": "conflict",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/renew",
+      "http": 200,
+      "expected": "renewed",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/renew",
+      "http": 400,
+      "expected": "invalid_request",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/renew",
+      "http": 403,
+      "expected": "unauthorized",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/renew",
+      "http": 409,
+      "expected": "conflict",
+      "conditional": false
+    },
+    {
+      "route": "POST /x01/renew",
+      "http": 503,
+      "expected": "unavailable only if explicitly confirmed as temporary; never extend lease on 503",
+      "conditional": true
+    }
+  ],
+  "response_cases": [
+    {
+      "id": "W01",
+      "route": "POST /session",
+      "http": 200,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "accepted",
+        "sid": "sid-fixture",
+        "playUrl": "https://bridge.example.invalid/hls/sid-fixture/index.m3u8",
+        "encoder": "H.264"
+      },
+      "expected_client_disposition": "accept only with current authenticated captured context and protected playUrl"
+    },
+    {
+      "id": "W02",
+      "route": "POST /session",
+      "http": 202,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "pending"
+      },
+      "expected_client_disposition": "never play; retry exact request only while admissible",
+      "confirmation_needed": "W02 confirm omitted vs empty sid/playUrl/encoder"
+    },
+    {
+      "id": "W03",
+      "route": "POST /session",
+      "http": 200,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "pending",
+        "sid": "sid-fixture",
+        "playUrl": "https://bridge.example.invalid/hls/sid-fixture/index.m3u8",
+        "encoder": "H.264"
+      },
+      "expected_client_disposition": "protocol_error_no_playback"
+    },
+    {
+      "id": "W04",
+      "route": "POST /session",
+      "http": 202,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "accepted",
+        "sid": "sid-fixture",
+        "playUrl": "https://bridge.example.invalid/hls/sid-fixture/index.m3u8",
+        "encoder": "H.264"
+      },
+      "expected_client_disposition": "protocol_error_no_playback"
+    },
+    {
+      "id": "W05",
+      "route": "POST /session",
+      "http": 200,
+      "body": {
+        "ok": true,
+        "sid": "sid-fixture",
+        "playUrl": "https://bridge.example.invalid/hls/sid-fixture/index.m3u8"
+      },
+      "expected_client_disposition": "legacy_body_not_v1_no_playback"
+    },
+    {
+      "id": "W06",
+      "route": "POST /session",
+      "http": 200,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "retired-fixture",
+        "status": "accepted",
+        "sid": "sid-fixture",
+        "playUrl": "https://bridge.example.invalid/hls/sid-fixture/index.m3u8",
+        "encoder": "H.264"
+      },
+      "expected_client_disposition": "reject_no_successor_mutation"
+    },
+    {
+      "id": "W07",
+      "route": "POST /session",
+      "http": 200,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "other-fixture",
+        "requestId": "request-fixture",
+        "status": "accepted",
+        "sid": "sid-fixture",
+        "playUrl": "https://bridge.example.invalid/hls/sid-fixture/index.m3u8",
+        "encoder": "H.264"
+      },
+      "expected_client_disposition": "reject_no_successor_mutation"
+    },
+    {
+      "id": "W08",
+      "route": "POST /session",
+      "http": 200,
+      "body": {
+        "protocolVersion": 2,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "accepted",
+        "sid": "sid-fixture",
+        "playUrl": "https://bridge.example.invalid/hls/sid-fixture/index.m3u8",
+        "encoder": "H.264"
+      },
+      "expected_client_disposition": "reject_no_playback"
+    },
+    {
+      "id": "W09",
+      "route": "POST /session",
+      "http": 200,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "accepted",
+        "sid": "",
+        "playUrl": "https://bridge.example.invalid/hls/sid-fixture/index.m3u8",
+        "encoder": "H.264"
+      },
+      "expected_client_disposition": "reject_no_playback"
+    },
+    {
+      "id": "W10",
+      "route": "POST /session",
+      "http": 200,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "accepted",
+        "sid": "sid-fixture",
+        "playUrl": "http://bridge.example.invalid/hls/sid-fixture/index.m3u8",
+        "encoder": "H.264"
+      },
+      "expected_client_disposition": "reject_downgrade_no_playback"
+    },
+    {
+      "id": "W11",
+      "route": "POST /x01/renew",
+      "http": 200,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "renewed",
+        "leaseRemainingSeconds": 90
+      },
+      "expected_client_disposition": "renew_current_only_conservative_elapsed_bound"
+    },
+    {
+      "id": "W12",
+      "route": "POST /x01/renew",
+      "http": 503,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "unavailable"
+      },
+      "expected_client_disposition": "no_extension; bounded_retry_if_authorized",
+      "confirmation_needed": "503 meaning explicitly pending joint confirmation"
+    },
+    {
+      "id": "W13",
+      "route": "POST /x01/renew",
+      "http": 409,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "conflict"
+      },
+      "expected_client_disposition": "retire_local_context_no_successor_mutation"
+    },
+    {
+      "id": "W14",
+      "route": "POST /cancel",
+      "http": 200,
+      "body": {
+        "protocolVersion": 1,
+        "serverEpoch": "epoch-fixture",
+        "requestId": "request-fixture",
+        "status": "cancelled"
+      },
+      "expected_client_disposition": "idempotent_ack_for_matching_context_only"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "local_parent": "worker-01-inc-0004",
+  "local_head": "8a5bce23d9a1fb98276b274bc3dfc783de8bb22a",
+  "integrated_reference": {
+    "id": "xpr-integrated-0004",
+    "head": "a0e0cc9c87aba697d024638c61a0802d67e37430",
+    "tree": "f3bc265abb145d0db2a825befc18c954d6a252e3",
+    "manifest_sha256": "f875fc54ed85614bcfd7a7650503948525867a7b9359f3c3cb2b5e1ed50a39ec",
+    "manifest_entries": 661,
+    "verified_source_paths": 7,
+    "full_recovery": false,
+    "reason": "coord-0006 archive not visible in /Roku; selected local blobs match separately recovered manifest only"
+  },
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "binding_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "annex_sha256": "629b3f641491623f4c6a990c01e452add02d3d3b4d138d0177b84d42ed02b05e",
+  "w02_prior_concurrence_sha256": "c92defb959e712bf971d67757660388b76c18f4bf4e9d8d78cf0d6d051a7c17e",
+  "w02_latest_annex_confirmation": "not received; manual handoff required",
+  "preimages": {
+    "XuperTV Roku vmanguangua fixed/source/19d6e.brs": {
+      "mode": "100644",
+      "blob": "0cee6bb20cc919ccd49c3f71c9d263051d72dbdc",
+      "size_bytes": 11507,
+      "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    },
+    "XuperTV Roku vmanguangua fixed/components/41e70.brs": {
+      "mode": "100644",
+      "blob": "666cf0ee4e9f6ac34ce00f5e67d343a3a50d187d",
+      "size_bytes": 13852,
+      "sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36"
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "mode": "100644",
+      "blob": "528b5ae66a56d21efb7719a5237c580043d48768",
+      "size_bytes": 112119,
+      "sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": {
+      "mode": "100644",
+      "blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+      "size_bytes": 4435,
+      "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml": {
+      "mode": "100644",
+      "blob": "ff9e95359717d7c0d253fb0cbd9535441ef1f636",
+      "size_bytes": 523,
+      "sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33"
+    },
+    "XuperTV Roku vmanguangua fixed/source/8ce21.brs": {
+      "mode": "100644",
+      "blob": "f6b24f96988e3894bd9229436d66c023916589f2",
+      "size_bytes": 398,
+      "sha256": "a7bb40117ca105f1c4a06180f15458d9f06c734419ca7329143d9d8615957f4c"
+    },
+    "XuperTV Roku vmanguangua fixed/source/e4b72.brs": {
+      "mode": "100644",
+      "blob": "319dc4e6afcb3468ade6933cf00e5ab0657d6f35",
+      "size_bytes": 5187,
+      "sha256": "0c6418edc62730b0d595f5da6fe135b85762ef3886351ccd8d63307e6e75723d"
+    }
+  },
+  "x02": {
+    "qualified_brs": false,
+    "qualified_bsc": false,
+    "originals_folder": "/Roku/toolchain/x02",
+    "folder_visible": false,
+    "acquisition_kit_sha256": "bb8620b37f426c7770ff0031cefd2a09a955e640c4f7c55c238c687d020a2943",
+    "kit_only_not_originals": true,
+    "runtime_cases_executed": 0,
+    "install_attempts_repeated": 0
+  }
+}
