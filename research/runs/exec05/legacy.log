@@ -1,0 +1,4 @@
+{'played': 'old', 'sid': '', 'url': 'http://changed/stop'}
+{'played': 'new', 'sid': 's1', 'url': 'http://producer/stop'}
+components/Tasks/68d2f.brs 77cd70d76da29a80cf6243556b95b8f858a91bc7
+components/Tasks/BridgeTask.brs 03d8cd818c4c59f35f099e60c9d91b8ffcd486f1
