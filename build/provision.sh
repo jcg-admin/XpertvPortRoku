@@ -4,8 +4,17 @@ set -euo pipefail
 [[ $(uname -sm) = 'Linux x86_64' ]] || { echo "Se requiere Linux x86-64" >&2; exit 1; }
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 locks="$here/toolchain"
+root=$(cd "$here/.." && pwd)
+parent=$(dirname "$root")
+for tool in uv cmp curl tar gzip sha256sum sha512sum npm node ffmpeg ffprobe java dot strace ss objdump git; do
+    command -v "$tool" >/dev/null || { echo "Falta $tool" >&2; exit 1; }
+done
 source "$here/env.sh"
 [[ "$XPR_TOOLS" = /* ]] || { echo "XPR_TOOLS debe ser absoluto" >&2; exit 1; }
+[[ "$XPR_CACHE" = /* ]] || { echo "XPR_CACHE debe ser absoluto" >&2; exit 1; }
+[[ $(node --version) = v24.* && $(npm --version) = 11.* ]] || { echo "Se requieren Node 24 y npm 11" >&2; exit 1; }
+ffmpeg -hide_banner -encoders | grep -w libx264
+ffprobe -version | sed -n 1p
 mkdir -p "$XPR_TOOLS"/{downloads,home}
 cd "$XPR_TOOLS/downloads"
 fetch() {
@@ -28,23 +37,46 @@ if [[ ! -d "$DOTNET_ROOT" ]]; then
     mv -T "$stage" "$DOTNET_ROOT"
 fi
 (cd "$DOTNET_ROOT" && sha256sum -c "$locks/compiler.sha256")
-if [[ ! -d "$XPR_TOOLS/analysis" ]]; then
-    stage=$(mktemp -d "$XPR_TOOLS/python.XXXXXXXX")
-    python3 -I -m pip --isolated install --no-cache-dir --disable-pip-version-check \
-        --require-hashes --only-binary=:all: --no-compile --target "$stage" -r "$locks/analysis.lock"
-    mv -T "$stage" "$XPR_TOOLS/analysis"
+cd "$root"
+[[ $(dotnet --version) == 8.0.428 ]] || { echo "SDK incompatible" >&2; exit 1; }
+dotnet "$DOTNET_ROOT/sdk/8.0.428/Roslyn/bincore/csc.dll" -version
+unset PYTHONPATH PYTHONHOME VIRTUAL_ENV
+uv sync --locked --no-build
+source "$here/env.sh"
+uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+node_root="$XPR_TOOLS/node"
+if [[ ! -d "$node_root" ]]; then
+    stage=$(mktemp -d "$XPR_TOOLS/node.XXXXXXXX")
+    bash "$here/node-tools.sh" "$stage/node"
+    mv -T "$stage/node" "$node_root"
+    rmdir "$stage"
 fi
-# Evitar que otro SDK o lector del sistema pase la comprobación por accidente.
-python3 -s - <<'PY'
-from importlib import import_module
-from importlib.metadata import version
-from pathlib import Path
-import os
-root = Path(os.environ['XPR_TOOLS']) / 'analysis'
-for name, expected in [('dncil', '1.0.2'), ('dnfile', '0.17.0'), ('pefile', '2024.8.26')]:
-    if version(name) != expected or not Path(import_module(name).__file__).is_relative_to(root):
-        raise SystemExit('Instalación incompatible de ' + name)
-    print(name, expected)
-PY
-"$DOTNET_ROOT/dotnet" "$DOTNET_ROOT/sdk/8.0.428/Roslyn/bincore/csc.dll" -version
+for item in bsc:.roku-tools brs:.xpr; do
+    folder="$node_root/${item#*:}"
+    for file in package.json package-lock.json; do
+        cmp "$locks/${item%:*}/$file" "$folder/$file"
+    done
+    (cd "$folder" && npm ls --all --json --cache "$XPR_CACHE/npm" | cmp installed.json -)
+    "$folder/node_modules/.bin/${item%:*}" --version
+    target="$parent/${item#*:}"
+    if [[ ! -e "$target" ]]; then
+        ln -sT "$folder" "$target"
+    elif [[ ! "$target" -ef "$folder" ]]; then
+        echo "Se conserva $target previo. Para aislamiento completo usar un directorio padre nuevo." >&2
+    fi
+done
+docs="$node_root/.roku-tools"
+[[ -e "$docs/venv" ]] || ln -sT "$UV_PROJECT_ENVIRONMENT" "$docs/venv"
+[[ "$docs/venv" -ef "$UV_PROJECT_ENVIRONMENT" ]]
+jar=plantuml-1.2025.4.jar
+digest=$(awk -v file="$jar" '$2 == file {print $1}' "$locks/support.sha256")
+if [[ ! -e "$docs/plantuml.jar" ]]; then
+    part=$(mktemp "$docs/jar.XXXXXXXX")
+    curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/$jar" -o "$part"
+    echo "$digest  $part" | sha256sum -c -
+    mv "$part" "$docs/plantuml.jar"
+fi
+echo "$digest  $docs/plantuml.jar" | sha256sum -c -
+java -jar "$docs/plantuml.jar" -testdot
+uv run --locked --no-build python -I -B build/toolchain/verify.py
 echo "Activar con source build/env.sh"
