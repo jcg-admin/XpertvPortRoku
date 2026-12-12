@@ -1,0 +1,3621 @@
+{
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "disposition_sha256": "4e40b7c9f557f2302a618854281eee46f7814377d7fbec66ae69c9292b065514",
+  "counts": {
+    "remaining_L5": 103,
+    "priority_L5": 27,
+    "preserve_L6": 34
+  },
+  "priority": [
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000002",
+      "signature": "XuperTvBridge.BridgeForm::.ctor()->void instance",
+      "cil_sha256": "4bf4c389e6743c9ba86764265edbbd8a7a973d47608c4ae4f498e66183e3950b",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N01,N02",
+      "discriminating_plan": "STA: constructor, Load y FormClosing; cerrar durante BeginSetup; UI intacta o retiro.",
+      "historical_source_owner": null,
+      "historical_call_count": 10,
+      "historical_calls": [
+        [
+          "call",
+          "System.Windows.Forms.Form::.ctor()->void instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Form::add_FormClosing(System.Windows.Forms.FormClosingEventHandler)->void instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Form::add_Load(System.EventHandler)->void instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::InitializeUi()->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvBridge.BridgeForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvBridge.BridgeForm::<.ctor>b__1(object,System.Windows.Forms.FormClosingEventArgs)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Collections.Generic.Dictionary`2<string,string>::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.EventHandler::.ctor(object,native-int)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Object::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Windows.Forms.FormClosingEventHandler::.ctor(object,native-int)->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000006",
+      "signature": "XuperTvBridge.BridgeForm::StartServer()->void instance",
+      "cil_sha256": "6ff455ca775f9aee25fd49206f19fad654b0560e53c8616396b4bafce64f531c",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D01",
+      "promotion": false,
+      "case_ids": "N03",
+      "discriminating_plan": "Arranque, bind fallido y arranque duplicado; comprobar único listener y estado visible.",
+      "historical_source_owner": null,
+      "historical_call_count": 17,
+      "historical_calls": [
+        [
+          "call",
+          "System.Drawing.Color::FromArgb(i4,i4,i4)->System.Drawing.Color",
+          1
+        ],
+        [
+          "call",
+          "System.String::Concat(object,object)->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Concat(object[])->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Format(string,object,object)->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Format(string,object,object,object)->string",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::Log(string)->void instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Exception::get_Message()->string instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Net.Sockets.TcpListener::Start(i4)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Threading.Thread::Start()->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Threading.Thread::set_IsBackground(bool)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_BackColor(System.Drawing.Color)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_ForeColor(System.Drawing.Color)->void instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Text(string)->void instance",
+          3
+        ],
+        [
+          "ldftn",
+          "XuperTvBridge.BridgeForm::AcceptLoop()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Net.Sockets.TcpListener::.ctor(System.Net.IPAddress,i4)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Threading.Thread::.ctor(System.Threading.ThreadStart)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Threading.ThreadStart::.ctor(object,native-int)->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000007",
+      "signature": "XuperTvBridge.BridgeForm::StopServer()->void instance",
+      "cil_sha256": "398634958ceccebf87d5ada03aae75e518a91550d412c87d2a6ce582268f9bbd",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D01",
+      "promotion": false,
+      "case_ids": "N03,X01-05",
+      "discriminating_plan": "Detener/reiniciar con AcceptLoop anterior bloqueado; verificar retiro de productor y listener.",
+      "historical_source_owner": null,
+      "historical_call_count": 7,
+      "historical_calls": [
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::KillActiveStream()->void instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::Log(string)->void instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::SetStreamLabel(string)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Net.Sockets.TcpListener::Stop()->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_BackColor(System.Drawing.Color)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_ForeColor(System.Drawing.Color)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Text(string)->void instance",
+          2
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000008",
+      "signature": "XuperTvBridge.BridgeForm::ShutdownAll()->void instance",
+      "cil_sha256": "c69372b9e04bf9f456777ff8e34bccf530b3a598a365e029bdc6831b0ff3d66e",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D01",
+      "promotion": false,
+      "case_ids": "N01,N03",
+      "discriminating_plan": "Cerrar con sesión pendiente; hilos, socket y directorio retirados.",
+      "historical_source_owner": null,
+      "historical_call_count": 2,
+      "historical_calls": [
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::KillActiveStream()->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Net.Sockets.TcpListener::Stop()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000009",
+      "signature": "XuperTvBridge.BridgeForm::AcceptLoop()->void instance",
+      "cil_sha256": "069ff745663417de49723c6ee90e37ab82b55e85b2708929298179c12b370df4",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D01",
+      "promotion": false,
+      "case_ids": "N03",
+      "discriminating_plan": "Intercalar StopServer/StartServer con AcceptTcpClient; no consumir listener sucesor desde ciclo viejo.",
+      "historical_source_owner": null,
+      "historical_call_count": 5,
+      "historical_calls": [
+        [
+          "call",
+          "System.Threading.ThreadPool::QueueUserWorkItem(System.Threading.WaitCallback)->bool",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Net.Sockets.TcpListener::AcceptTcpClient()->System.Net.Sockets.TcpClient instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Threading.WaitCallback::.ctor(object,native-int)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600000b",
+      "signature": "XuperTvBridge.BridgeForm::HandleSession(System.Net.Sockets.NetworkStream,string,string)->void instance",
+      "cil_sha256": "a07f4291006c7430d91457d46ea05007fdf0beb1294e4bbaad2251b4dd97c4f7",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D01",
+      "promotion": false,
+      "case_ids": "X01-01..10",
+      "discriminating_plan": "Barrera antes de SendJson; cliente pierde respuesta; comprobar SID/epoch/recursos; no usar stop global.",
+      "historical_source_owner": null,
+      "historical_call_count": 50,
+      "historical_calls": [
+        [
+          "call",
+          "System.Guid::NewGuid()->System.Guid",
+          1
+        ],
+        [
+          "call",
+          "System.Guid::ToString(string)->string instance",
+          1
+        ],
+        [
+          "call",
+          "System.IO.Directory::CreateDirectory(string)->System.IO.DirectoryInfo",
+          1
+        ],
+        [
+          "call",
+          "System.IO.Path::Combine(string,string)->string",
+          1
+        ],
+        [
+          "call",
+          "System.Int32::TryParse(string,i4&)->bool",
+          1
+        ],
+        [
+          "call",
+          "System.Math::Min(i4,i4)->i4",
+          1
+        ],
+        [
+          "call",
+          "System.String::Concat(object,object,object)->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Concat(string,string)->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Concat(string[])->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Format(string,object)->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Format(string,object,object)->string",
+          3
+        ],
+        [
+          "call",
+          "System.String::IsNullOrEmpty(string)->bool",
+          1
+        ],
+        [
+          "call",
+          "System.String::IsNullOrWhiteSpace(string)->bool",
+          2
+        ],
+        [
+          "call",
+          "System.String::op_Equality(string,string)->bool",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::GetBridgeTempRoot()->string",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::KillActiveStream()->void instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::LaunchTranscode(string,string,string,string,System.Collections.Generic.Dictionary`2<string,string>,string,i4,System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>,bool)->bool instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::Log(string)->void instance",
+          3
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::ProbeAudioTracks(string,System.Collections.Generic.Dictionary`2<string,string>,string)->System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo> instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::SendJson(System.Net.Sockets.NetworkStream,i4,string)->void",
+          5
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::SetStreamLabel(string)->void instance",
+          3
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::ToStrDict(object)->System.Collections.Generic.Dictionary`2<string,string>",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Collections.ArrayList::GetEnumerator()->System.Collections.IEnumerator instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.Dictionary`2<string,object>::ContainsKey(!0)->bool instance",
+          7
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.Dictionary`2<string,object>::get_Item(!0)->!1 instance",
+          13
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.Dictionary`2<string,string>::get_Count()->i4 instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<System.Collections.Generic.Dictionary`2<string,string>>::Add(!0)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<System.Collections.Generic.Dictionary`2<string,string>>::get_Count()->i4 instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<System.Collections.Generic.Dictionary`2<string,string>>::get_Item(i4)->!0 instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>::get_Count()->i4 instance",
+          4
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>::get_Item(i4)->!0 instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<string>::Add(!0)->void instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<string>::get_Count()->i4 instance",
+          4
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<string>::get_Item(i4)->!0 instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Collections.IEnumerator::MoveNext()->bool instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Collections.IEnumerator::get_Current()->object instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.IDisposable::Dispose()->void instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Object::ToString()->string instance",
+          7
+        ],
+        [
+          "callvirt",
+          "System.String::Substring(i4,i4)->string instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.String::Trim()->string instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Text.StringBuilder::Append(i4)->System.Text.StringBuilder instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Text.StringBuilder::Append(string)->System.Text.StringBuilder instance",
+          3
+        ],
+        [
+          "callvirt",
+          "System.Web.Script.Serialization.JavaScriptSerializer::Deserialize@1(string)->!!0 instancegeneric<System.Collections.Generic.Dictionary`2<string,object>>",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Web.Script.Serialization.JavaScriptSerializer::Serialize(object)->string instance",
+          1
+        ],
+        [
+          "newobj",
+          "<>f__AnonymousType1`5<bool,string,string,string,i4>::.ctor(!0,!1,!2,!3,!4)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Collections.Generic.Dictionary`2<string,string>::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Collections.Generic.List`1<System.Collections.Generic.Dictionary`2<string,string>>::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Collections.Generic.List`1<string>::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Text.StringBuilder::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Web.Script.Serialization.JavaScriptSerializer::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false,
+      "new_evidence": [
+        "x01-red.log",
+        "x01-green.log",
+        "bridge-probe-generation.json"
+      ]
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600000d",
+      "signature": "XuperTvBridge.BridgeForm::ClassifyAudioTrack(string,string,i4,string&,string&,i4&)->void",
+      "cil_sha256": "eb2e72f86eb5a3207a601a8f8b11b37e5b84d2c9ac7a9dd43b498a75c4f27938",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D02",
+      "promotion": false,
+      "case_ids": "A01",
+      "discriminating_plan": "Ejecutar clasificación histórica y actual con tags conflictivos, es-MX, es-ES, und y pistas sin etiqueta.",
+      "historical_source_owner": null,
+      "historical_call_count": 9,
+      "historical_calls": [
+        [
+          "call",
+          "System.String::Concat(object,object)->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Concat(string,string,string)->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::op_Equality(string,string)->bool",
+          9
+        ],
+        [
+          "call",
+          "System.Text.RegularExpressions.Regex::IsMatch(string,string)->bool",
+          3
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::SanitizeIsoLang(string)->string",
+          1
+        ],
+        [
+          "callvirt",
+          "System.String::Contains(string)->bool instance",
+          23
+        ],
+        [
+          "callvirt",
+          "System.String::ToLowerInvariant()->string instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.String::ToUpperInvariant()->string instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.String::Trim()->string instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600001a",
+      "signature": "XuperTvBridge.BridgeForm::ToStrDict(object)->System.Collections.Generic.Dictionary`2<string,string>",
+      "cil_sha256": "67fcb969d17ad6d5f59053d2af82f78b0cccd3c3c09cbcdfc2c78ae21d2a35ce",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D01",
+      "promotion": false,
+      "case_ids": "B01",
+      "discriminating_plan": "Deserializar diccionario, null, escalares, valores repetidos y cultura; comprobar headers exactos.",
+      "historical_source_owner": null,
+      "historical_call_count": 9,
+      "historical_calls": [
+        [
+          "call",
+          "Enumerator<string,object>::MoveNext()->bool instance",
+          1
+        ],
+        [
+          "call",
+          "Enumerator<string,object>::get_Current()->System.Collections.Generic.KeyValuePair`2<!0,!1> instance",
+          1
+        ],
+        [
+          "call",
+          "System.Collections.Generic.KeyValuePair`2<string,object>::get_Key()->!0 instance",
+          1
+        ],
+        [
+          "call",
+          "System.Collections.Generic.KeyValuePair`2<string,object>::get_Value()->!1 instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.Dictionary`2<string,object>::GetEnumerator()->Enumerator<!0,!1> instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.Dictionary`2<string,string>::set_Item(!0,!1)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.IDisposable::Dispose()->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Object::ToString()->string instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Collections.Generic.Dictionary`2<string,string>::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600001f",
+      "signature": "XuperTvBridge.BridgeForm::SetStreamLabel(string)->void instance",
+      "cil_sha256": "27103de44985a0b66a2d6d0c7a7fe8310396df9cdb24adff5c985bd95aad9c20",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N02",
+      "discriminating_plan": "SetStreamLabel con callback encolado antes de cierre; no tocar control destruido.",
+      "historical_source_owner": null,
+      "historical_call_count": 6,
+      "historical_calls": [
+        [
+          "call",
+          "System.Windows.Forms.Control::BeginInvoke(System.Delegate)->System.IAsyncResult instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Control::get_InvokeRequired()->bool instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Text(string)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvBridge.BridgeForm+<>c__DisplayClass39::<SetStreamLabel>b__37()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Action::.ctor(object,native-int)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "XuperTvBridge.BridgeForm+<>c__DisplayClass39::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000021",
+      "signature": "XuperTvBridge.BridgeForm::AppendLog(string)->void instance",
+      "cil_sha256": "84df5570c0e60de5e9c25ff763cc7c07d98e67069b643dfb82fc49cb554d76fb",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N02",
+      "discriminating_plan": "AppendLog con líneas simultáneas y cierre; comprobar orden, scroll y límites del control.",
+      "historical_source_owner": null,
+      "historical_call_count": 2,
+      "historical_calls": [
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBoxBase::AppendText(string)->void instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBoxBase::get_TextLength()->i4 instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000023",
+      "signature": "XuperTvBridge.BridgeForm::<.ctor>b__1(object,System.Windows.Forms.FormClosingEventArgs)->void instance",
+      "cil_sha256": "604aca3c2814be4c43d040cfb688dba9bd6eca4e8cf6b1d0862d96f1aeed59d2",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N01",
+      "discriminating_plan": "Callback FormClosing llama ShutdownAll una vez y no deja productor ni listener.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::ShutdownAll()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000028",
+      "signature": "XuperTvBridge.BridgeForm::<ProbeAudioTracks>b__1e(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4",
+      "cil_sha256": "f3b17274eaf1e060addce3b871a0fe4e12a9d606f922c20196d1cd3bb8d8883b",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D02",
+      "promotion": false,
+      "case_ids": "A02",
+      "discriminating_plan": "Comparador histórico: empate de prioridades; estabilidad por ordinal y transitividad.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "System.Int32::CompareTo(i4)->i4 instance",
+          2
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600002a",
+      "signature": "XuperTvBridge.BridgeForm+AudioTrackInfo::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D02",
+      "promotion": false,
+      "case_ids": "A01",
+      "discriminating_plan": "Construcción AudioTrackInfo: campos y valores iniciales; reconciliar tipo mantenible AudioTrack.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "System.Object::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600002b",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D01",
+      "promotion": false,
+      "case_ids": "N03",
+      "discriminating_plan": "DisplayClass15: identidad de captura por iteración; evitar cliente de otra generación.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "System.Object::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600002c",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance",
+      "cil_sha256": "bf04a318801742f9abfb2c255a19203363dca12546c9e9742887f0c20e50f3d0",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D01",
+      "promotion": false,
+      "case_ids": "N03",
+      "discriminating_plan": "Callback AcceptLoop: dos clientes concurrentes, propiedad individual y EOF.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::HandleClient(System.Net.Sockets.TcpClient)->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600003f",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass20::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D02",
+      "promotion": false,
+      "case_ids": "A03",
+      "discriminating_plan": "DisplayClass20: recuperar campos/capturas desde evidencia B-R y contrastar con flujo ProbeAudioTracks.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "System.Object::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000040",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass22::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D02",
+      "promotion": false,
+      "case_ids": "A03",
+      "discriminating_plan": "DisplayClass22: inicialización de captura, comprobar identidad de proceso y reporte por sondeo.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "System.Object::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000041",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass22::<ProbeAudioTracks>b__1d()->void instance",
+      "cil_sha256": "facb175ec06d8f5cb3e3ea4595af3bab22f777e8183a02fcc23fda79f48e2493",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D02",
+      "promotion": false,
+      "case_ids": "A03",
+      "discriminating_plan": "Callback de sondeo: bloqueo de tubería y retiro, sin contaminar reporte sucesor.",
+      "historical_source_owner": null,
+      "historical_call_count": 5,
+      "historical_calls": [
+        [
+          "call",
+          "System.String::IsNullOrEmpty(string)->bool",
+          1
+        ],
+        [
+          "call",
+          "System.String::op_Inequality(string,string)->bool",
+          2
+        ],
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::ClassifyAudioTrack(string,string,i4,string&,string&,i4&)->void",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>::Add(!0)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.String::Trim()->string instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false,
+      "new_evidence": [
+        "independent.log: FFmpeg subprocess, not historical callback"
+      ]
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000042",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass25::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D02",
+      "promotion": false,
+      "case_ids": "A03",
+      "discriminating_plan": "DisplayClass25: inicialización de reporte, límite y bandera complete por instancia.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "System.Object::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000043",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass25::<ProbeAudioTracks>b__1c(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+      "cil_sha256": "93f1a8492a9455a2a8e88682f8fecd893253fb1faf7149cfdcd4017b92455b21",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D02",
+      "promotion": false,
+      "case_ids": "A03",
+      "discriminating_plan": "DataReceived: EOF, overflow 65536, callback tardío; verificar fallback y aislamiento.",
+      "historical_source_owner": null,
+      "historical_call_count": 5,
+      "historical_calls": [
+        [
+          "call",
+          "System.Threading.Monitor::Enter(object,bool&)->void",
+          1
+        ],
+        [
+          "call",
+          "System.Threading.Monitor::Exit(object)->void",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Collections.Generic.List`1<string>::Add(!0)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Diagnostics.DataReceivedEventArgs::get_Data()->string instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Threading.EventWaitHandle::Set()->bool instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false,
+      "new_evidence": [
+        "independent.log: FFmpeg subprocess, not historical callback"
+      ]
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000013",
+      "signature": "XuperTvInstaller.MainForm::.ctor()->void instance",
+      "cil_sha256": "138d10dacaa95b2f5dd65cf55fac7a446d4285dcdaa2503dbd90975cb01c5d0a",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N04,N05",
+      "discriminating_plan": "MainForm constructor: STA, versión integrada y eventos; cierre con tarea pendiente.",
+      "historical_source_owner": null,
+      "historical_call_count": 9,
+      "historical_calls": [
+        [
+          "call",
+          "System.Net.ServicePointManager::set_Expect100Continue(bool)->void",
+          1
+        ],
+        [
+          "call",
+          "System.Net.ServicePointManager::set_SecurityProtocol(System.Net.SecurityProtocolType)->void",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Form::.ctor()->void instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Form::add_Shown(System.EventHandler)->void instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvInstaller.MainForm::InitializeUi()->void instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvInstaller.MainForm::LoadSavedConfig()->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Collections.Generic.List`1<XuperTvInstaller.RokuDevice>::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.EventHandler::.ctor(object,native-int)->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000014",
+      "signature": "XuperTvInstaller.MainForm::InitializeUi()->void instance",
+      "cil_sha256": "a3cc21e0c792da327db98f3cdf0e2c085fcca049d8a245f0b4381c6f731d3f01",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N04,N05",
+      "discriminating_plan": "InitializeUi: controles, eventos, estados iniciales y selección; sin ejecutar instalación real.",
+      "historical_source_owner": "InitializeUi",
+      "historical_call_count": 55,
+      "historical_calls": [
+        [
+          "call",
+          "System.Drawing.Color::FromArgb(i4,i4,i4)->System.Drawing.Color",
+          3
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Control::get_Controls()->ControlCollection instance",
+          6
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Form::set_FormBorderStyle(System.Windows.Forms.FormBorderStyle)->void instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Form::set_MaximizeBox(bool)->void instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Form::set_Size(System.Drawing.Size)->void instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Form::set_StartPosition(System.Windows.Forms.FormStartPosition)->void instance",
+          1
+        ],
+        [
+          "call",
+          "XuperTvInstaller.MainForm::CreateButton(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance",
+          7
+        ],
+        [
+          "call",
+          "XuperTvInstaller.MainForm::CreateCard(i4,i4,i4,i4)->System.Windows.Forms.Panel instance",
+          3
+        ],
+        [
+          "call",
+          "XuperTvInstaller.MainForm::CreateStepBadge(string,i4,i4)->System.Windows.Forms.Label instance",
+          3
+        ],
+        [
+          "call",
+          "XuperTvInstaller.MainForm::CreateTextBox(i4,i4,i4)->System.Windows.Forms.TextBox instance",
+          3
+        ],
+        [
+          "call",
+          "XuperTvInstaller.MainForm::HasEmbeddedZip()->bool instance",
+          2
+        ],
+        [
+          "callvirt",
+          "ControlCollection::Add(System.Windows.Forms.Control)->void instance",
+          34
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.CheckBox::add_CheckedChanged(System.EventHandler)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.ComboBox::add_SelectedIndexChanged(System.EventHandler)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.ComboBox::set_DropDownStyle(System.Windows.Forms.ComboBoxStyle)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.ComboBox::set_FlatStyle(System.Windows.Forms.FlatStyle)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::add_Click(System.EventHandler)->void instance",
+          7
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::get_Controls()->ControlCollection instance",
+          28
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_AutoSize(bool)->void instance",
+          10
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_BackColor(System.Drawing.Color)->void instance",
+          5
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Dock(System.Windows.Forms.DockStyle)->void instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Font(System.Drawing.Font)->void instance",
+          8
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_ForeColor(System.Drawing.Color)->void instance",
+          16
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Height(i4)->void instance",
+          2
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Location(System.Drawing.Point)->void instance",
+          16
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_MinimumSize(System.Drawing.Size)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Size(System.Drawing.Size)->void instance",
+          6
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Text(string)->void instance",
+          15
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Visible(bool)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.ProgressBar::set_Style(System.Windows.Forms.ProgressBarStyle)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBox::set_ScrollBars(System.Windows.Forms.ScrollBars)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBox::set_UseSystemPasswordChar(bool)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBoxBase::set_BorderStyle(System.Windows.Forms.BorderStyle)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBoxBase::set_Multiline(bool)->void instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBoxBase::set_ReadOnly(bool)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::<InitializeUi>b__14(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::<InitializeUi>b__15(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::<InitializeUi>b__16(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::<InitializeUi>b__17(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::BtnBrowseZip_Click(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::BtnInstall_Click(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::BtnLaunch_Click(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::BtnScan_Click(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::BtnTest_Click(object,System.EventArgs)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Drawing.Font::.ctor(string,r4)->void instance",
+          3
+        ],
+        [
+          "newobj",
+          "System.Drawing.Font::.ctor(string,r4,System.Drawing.FontStyle)->void instance",
+          5
+        ],
+        [
+          "newobj",
+          "System.Drawing.Point::.ctor(i4,i4)->void instance",
+          16
+        ],
+        [
+          "newobj",
+          "System.Drawing.Size::.ctor(i4,i4)->void instance",
+          8
+        ],
+        [
+          "newobj",
+          "System.EventHandler::.ctor(object,native-int)->void instance",
+          9
+        ],
+        [
+          "newobj",
+          "System.Windows.Forms.CheckBox::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Windows.Forms.ComboBox::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Windows.Forms.Label::.ctor()->void instance",
+          12
+        ],
+        [
+          "newobj",
+          "System.Windows.Forms.Panel::.ctor()->void instance",
+          2
+        ],
+        [
+          "newobj",
+          "System.Windows.Forms.ProgressBar::.ctor()->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Windows.Forms.TextBox::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000019",
+      "signature": "XuperTvInstaller.MainForm::Log(string)->void instance",
+      "cil_sha256": "68fcfe69b6b93b9a531d7581faa64c6961d78e432d2c27e5c4f0bd522a88d2ab",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N05",
+      "discriminating_plan": "Log: llamada desde worker, despacho a STA y cierre con callback pendiente.",
+      "historical_source_owner": null,
+      "historical_call_count": 8,
+      "historical_calls": [
+        [
+          "call",
+          "System.DateTime::get_Now()->System.DateTime",
+          1
+        ],
+        [
+          "call",
+          "System.Environment::get_NewLine()->string",
+          1
+        ],
+        [
+          "call",
+          "System.String::Format(string,object,object,object)->string",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Control::BeginInvoke(System.Delegate,object[])->System.IAsyncResult instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Control::get_InvokeRequired()->bool instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBoxBase::AppendText(string)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::Log(string)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Action`1<string>::.ctor(object,native-int)->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600001a",
+      "signature": "XuperTvInstaller.MainForm::SetBusy(bool,i4)->void instance",
+      "cil_sha256": "20611f15f6f19a993982b64b4102565213fa9390c65ad5efe21b6d2c69c0e7fe",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N05",
+      "discriminating_plan": "SetBusy: alternar progreso, operación obsoleta y cierre; no reactivar UI retirada.",
+      "historical_source_owner": null,
+      "historical_call_count": 8,
+      "historical_calls": [
+        [
+          "call",
+          "System.Math::Max(i4,i4)->i4",
+          1
+        ],
+        [
+          "call",
+          "System.Math::Min(i4,i4)->i4",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Control::BeginInvoke(System.Delegate,object[])->System.IAsyncResult instance",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Control::get_InvokeRequired()->bool instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.Control::set_Enabled(bool)->void instance",
+          6
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.ProgressBar::set_Value(i4)->void instance",
+          1
+        ],
+        [
+          "ldftn",
+          "XuperTvInstaller.MainForm::SetBusy(bool,i4)->void instance",
+          1
+        ],
+        [
+          "newobj",
+          "System.Action`2<bool,i4>::.ctor(object,native-int)->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000033",
+      "signature": "XuperTvInstaller.MainForm::Main()->void",
+      "cil_sha256": "9f81253207fb7fe3ab761d7d518da4b8759c1b0912df2531777ae4d9dc553d90",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N04",
+      "discriminating_plan": "Main: STA, configuración visual y ciclo real de formulario en VM aislada.",
+      "historical_source_owner": null,
+      "historical_call_count": 4,
+      "historical_calls": [
+        [
+          "call",
+          "System.Windows.Forms.Application::EnableVisualStyles()->void",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Application::Run(System.Windows.Forms.Form)->void",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Application::SetCompatibleTextRenderingDefault(bool)->void",
+          1
+        ],
+        [
+          "newobj",
+          "XuperTvInstaller.MainForm::.ctor()->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000036",
+      "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__15(object,System.EventArgs)->void instance",
+      "cil_sha256": "5880f9e17e423132d491915eea1757a3d632406a981fe43b5bb985fa78392e5a",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N04",
+      "discriminating_plan": "Callback InitializeUi histórico: reconstruir captura y evento exacto desde B-R; probar en STA.",
+      "historical_source_owner": null,
+      "historical_call_count": 2,
+      "historical_calls": [
+        [
+          "callvirt",
+          "System.Windows.Forms.CheckBox::get_Checked()->bool instance",
+          1
+        ],
+        [
+          "callvirt",
+          "System.Windows.Forms.TextBox::set_UseSystemPasswordChar(bool)->void instance",
+          1
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600003a",
+      "signature": "XuperTvInstaller.MainForm::.cctor()->void",
+      "cil_sha256": "c4801d38634349dc3cd5a2c67d48a611dae70502ef55ea65e6172149e9a4aaa1",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": "D03",
+      "promotion": false,
+      "case_ids": "N04",
+      "discriminating_plan": "Constructor estático: valores por defecto, recurso y orden de inicialización; preservar versión efectiva.",
+      "historical_source_owner": null,
+      "historical_call_count": 1,
+      "historical_calls": [
+        [
+          "call",
+          "System.Drawing.Color::FromArgb(i4,i4,i4)->System.Drawing.Color",
+          9
+        ]
+      ],
+      "disposition": "prepared_not_executed_csharp",
+      "csharp_runtime_executed": false
+    }
+  ],
+  "remaining": [
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000001",
+      "signature": "XuperTvBridge.Program::Main()->void",
+      "cil_sha256": "70ebddb6ee4ccddb56085e17deafa215ff19476ccd3ee77d9e35b8cf45497642",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000003",
+      "signature": "XuperTvBridge.BridgeForm::InitializeUi()->void instance",
+      "cil_sha256": "3f51c17d4364f0e4a356045235c6f191a267dc36e74b0314d502b8617b3e735e",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000004",
+      "signature": "XuperTvBridge.BridgeForm::MakeBtn(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance",
+      "cil_sha256": "0fec0794c35c4dd176f30fecf82eba3e03792710970be227d27056fd6bf79be1",
+      "level_effective": 6,
+      "parent_contract": "MakeBtn",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000005",
+      "signature": "XuperTvBridge.BridgeForm::BeginSetup()->void instance",
+      "cil_sha256": "b4991541db69cf378d5e43e7c2cecea6f2482df8804a19b793b4c4d73179f57a",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600000a",
+      "signature": "XuperTvBridge.BridgeForm::HandleClient(System.Net.Sockets.TcpClient)->void instance",
+      "cil_sha256": "5592320e06a16bdb0efdbd9dcf943eb6befd41a9819adb9acb8cb664d746f8a2",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/session_stop.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600000c",
+      "signature": "XuperTvBridge.BridgeForm::SanitizeIsoLang(string)->string",
+      "cil_sha256": "1637115551bf68c61c611e95904b93dfb2e621e76674c6811e04be35192234e4",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/differential.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600000e",
+      "signature": "XuperTvBridge.BridgeForm::ProbeAudioTracks(string,System.Collections.Generic.Dictionary`2<string,string>,string)->System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo> instance",
+      "cil_sha256": "31b978906c7cd2c8ae74a35c6763d8dfc1167cc8807af26476be352a82ef8db9",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/selector.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600000f",
+      "signature": "XuperTvBridge.BridgeForm::LaunchTranscode(string,string,string,string,System.Collections.Generic.Dictionary`2<string,string>,string,i4,System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>,bool)->bool instance",
+      "cil_sha256": "2877b1e01fda039b2c57edbed4d62a89f91b5cc5cd2df5906ced3ef069a3e630",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000010",
+      "signature": "XuperTvBridge.BridgeForm::HandleHlsFile(System.Net.Sockets.NetworkStream,string)->void instance",
+      "cil_sha256": "c6e4b559657958f5d870c1dcaf0a66d3b6bff7b3bfbd0b1049827ccdf2cd624b",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/session.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000011",
+      "signature": "XuperTvBridge.BridgeForm::KillActiveStream()->void instance",
+      "cil_sha256": "fc2a32e23e7dae17544c32662852e7f4b7adbe4225d16117609e35070b928209",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/session_stop.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000012",
+      "signature": "XuperTvBridge.BridgeForm::GetBridgeTempRoot()->string",
+      "cil_sha256": "468461894187fcc1206d722134a8f641e1c5d99eb32f5549728b86e0bd87ed56",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000013",
+      "signature": "XuperTvBridge.BridgeForm::CleanupOldTempDirs()->void",
+      "cil_sha256": "34069fe8dcd3591f3c95eee9c0759e615c599e26df7c04d1e75d77b0e0847923",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000014",
+      "signature": "XuperTvBridge.BridgeForm::ReadSharedText(string)->string",
+      "cil_sha256": "919b9eb2e52d9963d562ae624060496c7bb09e60c70309ae427a24c30948bf52",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/session.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000015",
+      "signature": "XuperTvBridge.BridgeForm::ReadSharedBytes(string)->u1[]",
+      "cil_sha256": "b864557c7880d39edef1a930657a276fee2909cf7d2f2ef13b03b7603cde8626",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/session.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000016",
+      "signature": "XuperTvBridge.BridgeForm::ReadHttpRequest(System.Net.Sockets.NetworkStream,string&,string&,System.Collections.Generic.Dictionary`2<string,string>&,u1[]&)->bool",
+      "cil_sha256": "7663347a2400690eb0b54ca3ee8d7208d1ec0135b38cd5022e8115d20d65aa91",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/partial.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000017",
+      "signature": "XuperTvBridge.BridgeForm::SendJson(System.Net.Sockets.NetworkStream,i4,string)->void",
+      "cil_sha256": "4b9a0cab16d4fa51c8accd4970fab2afc6483e27cfe1f42ff927a9acbef94398",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000018",
+      "signature": "XuperTvBridge.BridgeForm::SendText(System.Net.Sockets.NetworkStream,i4,string,string,string)->void",
+      "cil_sha256": "30001eb095c4fd185e1e0ce2408fb6843d690eb87a0314aa0a5ae40f76f51b49",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000019",
+      "signature": "XuperTvBridge.BridgeForm::SendBytes(System.Net.Sockets.NetworkStream,i4,string,u1[],string)->void",
+      "cil_sha256": "62c91d3f7771dc7d9e945fbad54a7205bab9a660ac42f642723e2c74d70c5d7b",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600001b",
+      "signature": "XuperTvBridge.BridgeForm::BtnFirewall_Click(object,System.EventArgs)->void instance",
+      "cil_sha256": "9a80c9f90c500a890b639238dc3a1da958257406ce4169b350b48631de66a9c5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600001c",
+      "signature": "XuperTvBridge.BridgeForm::DetectLanIp()->string",
+      "cil_sha256": "ee764aa48bdd60739595fd003978537022ac303508db5b14cd3887c2478fd577",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600001d",
+      "signature": "XuperTvBridge.BridgeForm::FindFfmpeg()->string",
+      "cil_sha256": "e1174a293e361a5e512548d0381c74fe675924ea6c391896ecb35e4efdfee4f7",
+      "level_effective": 6,
+      "parent_contract": "FindFfmpeg",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600001e",
+      "signature": "XuperTvBridge.BridgeForm::DetectEncoder(string)->string",
+      "cil_sha256": "62b60c17382b117f890de822cd2a1340373db925d3679a223d514415c0252428",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec03/pipes_encoder_after.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000020",
+      "signature": "XuperTvBridge.BridgeForm::Log(string)->void instance",
+      "cil_sha256": "3adedc33e4ce4d4f8db23c7b97d901ef72c9d46347ae48b911db04cf083f5dce",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000022",
+      "signature": "XuperTvBridge.BridgeForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+      "cil_sha256": "3fccef5272cc14ed054f529bbc7246fd5393cfcfda1e202155565d43b960fd23",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000024",
+      "signature": "XuperTvBridge.BridgeForm::<InitializeUi>b__e(object,System.EventArgs)->void instance",
+      "cil_sha256": "be4b0b383bd816f050194b13b7bf40db90254db09054dde1bdb0121230c2d239",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000025",
+      "signature": "XuperTvBridge.BridgeForm::<InitializeUi>b__f(object,System.EventArgs)->void instance",
+      "cil_sha256": "61a52b1194cba32bf7966ac755f4bde0d822fca1379c2fedc2f87407a14ed93e",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000026",
+      "signature": "XuperTvBridge.BridgeForm::<BeginSetup>b__11(object)->void instance",
+      "cil_sha256": "21f228e25f2ae42514a2de63666aa66d8d2f9c898f8b5c77635543d97a4e303a",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000027",
+      "signature": "XuperTvBridge.BridgeForm::<BeginSetup>b__12()->void instance",
+      "cil_sha256": "f86365e37f715ac0ae9296e8a0d821e2c063b5daae5bc275a693bf9f2d905309",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000029",
+      "signature": "XuperTvBridge.BridgeForm::.cctor()->void",
+      "cil_sha256": "907d86a6e3ca71ebb8a208c2be067a353e4e233865088d010939f104b415cf12",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600002d",
+      "signature": "<>f__AnonymousType0`5::.ctor(!0,!1,!2,!3,!4)->void instance",
+      "cil_sha256": "4d75361da06f4224c3c745c9f7c9de1ffd041a12c4a6442e81856d3e42f4cebc",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600002e",
+      "signature": "<>f__AnonymousType0`5::get_ok()->!0 instance",
+      "cil_sha256": "7989c91e1c6246454ace91bd2aabea089a0f070392ba2270b0cab6883187f5b7",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600002f",
+      "signature": "<>f__AnonymousType0`5::get_name()->!1 instance",
+      "cil_sha256": "09176c641c37bf54b17464dd5e19277527f2aae77833fd1ab15c6d118e9cedda",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000030",
+      "signature": "<>f__AnonymousType0`5::get_encoder()->!2 instance",
+      "cil_sha256": "cd371aa86738f3b42ef42493a390a42fbb6f0de57a16bc605bf07b264468cb5f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000031",
+      "signature": "<>f__AnonymousType0`5::get_ip()->!3 instance",
+      "cil_sha256": "d82c106c7a01dfc91320d024110437b1c285e65be9535da924143f98bed7d301",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000032",
+      "signature": "<>f__AnonymousType0`5::get_port()->!4 instance",
+      "cil_sha256": "28b6328f7197f7231d14a8e7abc914b6006f6a281f53db4022975a62f4d02c9d",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000033",
+      "signature": "<>f__AnonymousType0`5::ToString()->string instance",
+      "cil_sha256": "9f02d8d20e9d9721efdbc86c69ed6e46518e36f276f41591771bf2bf1e8cbce0",
+      "level_effective": 6,
+      "parent_contract": "HandleClient",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000034",
+      "signature": "<>f__AnonymousType0`5::Equals(object)->bool instance",
+      "cil_sha256": "160a578594a5975aa930c0fb1aaaa55f6577abdb5db765172276b678543731d2",
+      "level_effective": 6,
+      "parent_contract": "HandleClient",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000035",
+      "signature": "<>f__AnonymousType0`5::GetHashCode()->i4 instance",
+      "cil_sha256": "c811d57d88c2c39446bbd05a817c12d33a57f2881d2dba774d88ad48f2977b4b",
+      "level_effective": 6,
+      "parent_contract": "HandleClient",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000036",
+      "signature": "<>f__AnonymousType1`5::.ctor(!0,!1,!2,!3,!4)->void instance",
+      "cil_sha256": "750940f2ff770740a0b9dc96a085fb495b80c5eb7c29c963cff8262468101b52",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000037",
+      "signature": "<>f__AnonymousType1`5::get_ok()->!0 instance",
+      "cil_sha256": "ef79f240594691128183dceb767e1b360dbb027a15ef1cd0e4cecdb2077779c2",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000038",
+      "signature": "<>f__AnonymousType1`5::get_sid()->!1 instance",
+      "cil_sha256": "3ea5e36cc1ac8ff2c8494500d95839f00dd4f76a00b0b4082caa85d286d8d2d0",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000039",
+      "signature": "<>f__AnonymousType1`5::get_playUrl()->!2 instance",
+      "cil_sha256": "4e1d82760cf881da995be23b14494e59b9d9df6bb5d54739f8ee8455acb4c1c5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600003a",
+      "signature": "<>f__AnonymousType1`5::get_encoder()->!3 instance",
+      "cil_sha256": "ddd99ece611a44460751a44004db00581ba6157321a83adbd2b87d66e5ecdb8e",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600003b",
+      "signature": "<>f__AnonymousType1`5::get_audioCount()->!4 instance",
+      "cil_sha256": "49b3ea4aa92147eb174c6dea16dac0e120e4f5d444612e166a1f70ffaf894c9b",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600003c",
+      "signature": "<>f__AnonymousType1`5::ToString()->string instance",
+      "cil_sha256": "07f56867b6a321480de3ec1dfb871c422dd4dc4ac54f30c3655fa307ba017c22",
+      "level_effective": 6,
+      "parent_contract": "HandleSession",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600003d",
+      "signature": "<>f__AnonymousType1`5::Equals(object)->bool instance",
+      "cil_sha256": "0ea159f69126bf16935e5b2d5e38dd4482425bf03921af8374b83a6e00c58858",
+      "level_effective": 6,
+      "parent_contract": "HandleSession",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600003e",
+      "signature": "<>f__AnonymousType1`5::GetHashCode()->i4 instance",
+      "cil_sha256": "736c468114d4fdb7dbb9056c18cf80c0946c5977a389acc431a1e7439d66becf",
+      "level_effective": 6,
+      "parent_contract": "HandleSession",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000044",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000045",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2b(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+      "cil_sha256": "487aafb9b7b503125eb03d0adea9e89a864d5470b8b8b0898227767bbf4bdead",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000046",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2c(object,System.EventArgs)->void instance",
+      "cil_sha256": "ea5834c5d734cf6bb6c69eed48d3915c56395023d9a97b898c957eff70d34f63",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000047",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass33::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000048",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass33::<KillActiveStream>b__31(object)->void instance",
+      "cil_sha256": "07470a85977e41199a77ecd1818ac29439bfb44f29b647c7671d789a52c490c5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "06000049",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass39::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600004a",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass39::<SetStreamLabel>b__37()->void instance",
+      "cil_sha256": "aee48f3cb8b39c8fd05d53ffc41407ce1937078c1bfa5fbaafba1330d046ae35",
+      "level_effective": 6,
+      "parent_contract": "SetStreamLabel",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600004b",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass3d::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600004c",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass3d::<Log>b__3b()->void instance",
+      "cil_sha256": "54f2fbe97d2d522ebc9091b70c6498f91256848e4c20c288756b54f8078719e9",
+      "level_effective": 6,
+      "parent_contract": "Log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000001",
+      "signature": "XuperTvInstaller.RokuDevice::get_Ip()->string instance",
+      "cil_sha256": "20ac4cb8ceb1e7ca175eed8b264cb3eca2b4a4eff3d8df62d115e13ccb6e80ff",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000002",
+      "signature": "XuperTvInstaller.RokuDevice::set_Ip(string)->void instance",
+      "cil_sha256": "c971012b8db6032fc675d72a52860b238b6a106b9ff21499be2b784a2997bf5e",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000003",
+      "signature": "XuperTvInstaller.RokuDevice::get_FriendlyName()->string instance",
+      "cil_sha256": "6397de97a0ef1a2ba275ec35d5bfe0449d4f88a7c12f9f4707d0aa789b5e7eaa",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000004",
+      "signature": "XuperTvInstaller.RokuDevice::set_FriendlyName(string)->void instance",
+      "cil_sha256": "eaf400ce485323561f0568364f2c7eadfd778968658c2a069ec19eef00213e9d",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000005",
+      "signature": "XuperTvInstaller.RokuDevice::get_ModelName()->string instance",
+      "cil_sha256": "4871a7f0ead011923a923ba46c22ca49636f7e326aa31dde6df9ab5f23933438",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000006",
+      "signature": "XuperTvInstaller.RokuDevice::set_ModelName(string)->void instance",
+      "cil_sha256": "a93035d4340ea07acfd49977fcf9db83e298c2798d62654fbe8608a279405883",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000007",
+      "signature": "XuperTvInstaller.RokuDevice::get_ModelNumber()->string instance",
+      "cil_sha256": "8bbf7b74c3752d9c86fba737f65d40561e42ccbb4281021a78d82df71d12d014",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000008",
+      "signature": "XuperTvInstaller.RokuDevice::set_ModelNumber(string)->void instance",
+      "cil_sha256": "fadd44e63a3e1329bec948360723dea0460ee8c2b0eab0230987c5a79fa65f54",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000009",
+      "signature": "XuperTvInstaller.RokuDevice::get_OsVersion()->string instance",
+      "cil_sha256": "03cd8b086368e5c7078ada1c5afdfae916a7314f4eb8ee2702d5437a9cadb050",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600000a",
+      "signature": "XuperTvInstaller.RokuDevice::set_OsVersion(string)->void instance",
+      "cil_sha256": "72a09114f999417a4c1310f4b805ebcbb23ba6415051a0ce9839ed8d35b77655",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600000b",
+      "signature": "XuperTvInstaller.RokuDevice::get_DevEnabled()->bool instance",
+      "cil_sha256": "eb65c8414cd41a322fa621b6d2b60f97652996afda88fdc706b637fa0d200062",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600000c",
+      "signature": "XuperTvInstaller.RokuDevice::set_DevEnabled(bool)->void instance",
+      "cil_sha256": "22c638cc21fd4ad9373f9bb59ecde257753fec64d0682251c407e1e14fec56bd",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600000d",
+      "signature": "XuperTvInstaller.RokuDevice::get_VideoMode()->string instance",
+      "cil_sha256": "d0606f70a1c77e198c565bdb791bf4a4f8d264b34daef2c28dca1ceb1ae64d5c",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600000e",
+      "signature": "XuperTvInstaller.RokuDevice::set_VideoMode(string)->void instance",
+      "cil_sha256": "b1f574f8db3d72121d26af6a94e475d2e2cf079bb4ef18e813aa430a00a5f0b8",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600000f",
+      "signature": "XuperTvInstaller.RokuDevice::get_SupportsHevcHint()->bool instance",
+      "cil_sha256": "9f62e33342c44f589d4ad7ce1cbf98060f3bcb759bd81c6c5d517f9abf1e6dfa",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000010",
+      "signature": "XuperTvInstaller.RokuDevice::set_SupportsHevcHint(bool)->void instance",
+      "cil_sha256": "d4c2a7bf96f72d62c380c772243bacdc8c22b6b950eb6e0125a6655b4783e077",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000011",
+      "signature": "XuperTvInstaller.RokuDevice::ToString()->string instance",
+      "cil_sha256": "6850db7c474fdaf249abb17c8217157eb1c541188af80319ab8f4536d928c9e2",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000012",
+      "signature": "XuperTvInstaller.RokuDevice::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000015",
+      "signature": "XuperTvInstaller.MainForm::CreateCard(i4,i4,i4,i4)->System.Windows.Forms.Panel instance",
+      "cil_sha256": "c97849b19555ff4a69a7930d98a01bdfc9e59ab0c2cf820feb5e79ed66f8030c",
+      "level_effective": 6,
+      "parent_contract": "CreateCard",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000016",
+      "signature": "XuperTvInstaller.MainForm::CreateStepBadge(string,i4,i4)->System.Windows.Forms.Label instance",
+      "cil_sha256": "6fb3a5d2a128e873f05496b90892b356bf9dec8b64432265ef4e7b98b2846e58",
+      "level_effective": 6,
+      "parent_contract": "CreateStepBadge",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000017",
+      "signature": "XuperTvInstaller.MainForm::CreateTextBox(i4,i4,i4)->System.Windows.Forms.TextBox instance",
+      "cil_sha256": "0fd0c15133f24d123e3f203d2698c2eb2a5bb8c83b8cf48f372b969d5ae23055",
+      "level_effective": 6,
+      "parent_contract": "CreateTextBox",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000018",
+      "signature": "XuperTvInstaller.MainForm::CreateButton(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance",
+      "cil_sha256": "cb1e4f6ab16269245a8b726217040c1654ea058ebf6e2c08c2079bf04acf54b8",
+      "level_effective": 6,
+      "parent_contract": "CreateButton",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600001b",
+      "signature": "XuperTvInstaller.MainForm::ConfigPath()->string instance",
+      "cil_sha256": "831b10306d0c948181ffd557bd54e6a7c1b84064440f80f0bb32c56d899395db",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600001c",
+      "signature": "XuperTvInstaller.MainForm::LoadSavedConfig()->void instance",
+      "cil_sha256": "68615f34ed98c9645241a03e5bbb0cb2d59369c1f6d6e8e22b2b514dd1b50c22",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600001d",
+      "signature": "XuperTvInstaller.MainForm::SaveConfig()->void instance",
+      "cil_sha256": "a20cc4841b7ff55d10e74b1e96d08d29d30d07ccc3e84ffb7e44f2ea131ee83e",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600001e",
+      "signature": "XuperTvInstaller.MainForm::HasEmbeddedZip()->bool instance",
+      "cil_sha256": "040a65167dc9127a5a1adbac03155416a8ece329e81e01350621d9b44795c303",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600001f",
+      "signature": "XuperTvInstaller.MainForm::GetPackageBytes(string&)->u1[] instance",
+      "cil_sha256": "2aa9c7521b39697bad1cb4f1e9b53fc5711b1e73baa2c39488c80fadd486373e",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/qualification.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000020",
+      "signature": "XuperTvInstaller.MainForm::BtnBrowseZip_Click(object,System.EventArgs)->void instance",
+      "cil_sha256": "53c38604f2b8b52bd6b3e2cfa8d0205cccabb4dda64403d51dedc8ab7e2cbc8d",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000021",
+      "signature": "XuperTvInstaller.MainForm::CheckGitHubUpdate(bool)->void instance",
+      "cil_sha256": "f9afd105c1a38e5f5c25c60c0bc01afcaa7e825e0ad037949205b6b5a3b4a877",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/selection.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000022",
+      "signature": "XuperTvInstaller.MainForm::BtnScan_Click(object,System.EventArgs)->void instance",
+      "cil_sha256": "456fc699628a05e8368a331297aa524e755a6056da5710192e5aefb2b390b762",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000023",
+      "signature": "XuperTvInstaller.MainForm::DiscoverRokus()->System.Collections.Generic.List`1<XuperTvInstaller.RokuDevice> instance",
+      "cil_sha256": "f3af08481dd0a0ff329dff1bacc794d8d91dc54b0e2374c73eeecb5426485a67",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000024",
+      "signature": "XuperTvInstaller.MainForm::GetLocalSubnets()->System.Collections.Generic.List`1<string> instance",
+      "cil_sha256": "23ca2e9a239dce7b894cf4a0494ab70abd1c6ce5fee5f79c3fc17d5184dcf424",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000025",
+      "signature": "XuperTvInstaller.MainForm::QueryDeviceInfo(string)->XuperTvInstaller.RokuDevice instance",
+      "cil_sha256": "9a633d5586e939b665ed190b95bbba09d6d8199bab8491cc7f1f9dbf39594ae5",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/qualification.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000026",
+      "signature": "XuperTvInstaller.MainForm::GetXmlTag(System.Xml.XmlDocument,string)->string instance",
+      "cil_sha256": "acc585e91ab6addc95a8bd986b5e18395cc2ac2a7c27f986f38faef7d6afaa11",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/differential.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000027",
+      "signature": "XuperTvInstaller.MainForm::ShowDeviceInfo(XuperTvInstaller.RokuDevice)->void instance",
+      "cil_sha256": "90960b3bc4970d18cc77ddcdbfd433e642c21eba99808f682cc2791f8e6505d8",
+      "level_effective": 6,
+      "parent_contract": "ShowDeviceInfo",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000028",
+      "signature": "XuperTvInstaller.MainForm::BtnTest_Click(object,System.EventArgs)->void instance",
+      "cil_sha256": "7443fc647c516878f49680d53ee0ca11405361a9740e5188d57a4229fa9f9994",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000029",
+      "signature": "XuperTvInstaller.MainForm::BtnInstall_Click(object,System.EventArgs)->void instance",
+      "cil_sha256": "0766212719137012eca539072f5e3bbcf0d4298855d1c088fdd3ff1d42c55607",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600002a",
+      "signature": "XuperTvInstaller.MainForm::FinishInstallError(string)->void instance",
+      "cil_sha256": "e10042328ca4205a55a2ecda1003d6b37d01da22e82e9b751e6c050959c6653e",
+      "level_effective": 6,
+      "parent_contract": "FinishInstallError",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600002b",
+      "signature": "XuperTvInstaller.MainForm::BtnLaunch_Click(object,System.EventArgs)->void instance",
+      "cil_sha256": "6b8a36d6819a66713c2d2eec347312f5d69826a9ec2d37a8e67eea5504556f56",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/qualification.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600002c",
+      "signature": "XuperTvInstaller.MainForm::GetDigestChallenge(string)->string instance",
+      "cil_sha256": "ad6405b0fa8a93d44a0850a4909b84fed3b161c37b6374e25414313fba25a8a0",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600002d",
+      "signature": "XuperTvInstaller.MainForm::TestDigestAuth(string,string,string,string&)->bool instance",
+      "cil_sha256": "048075674a3d11969771a3c2dadf54afaa2cad574c53ad59cddb7ded747d60e3",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600002e",
+      "signature": "XuperTvInstaller.MainForm::PostPluginInstall(string,string,string,string,string,u1[],string&)->string instance",
+      "cil_sha256": "594c5fb33c51fdfdb794878c5a74aa0d048423f93023077fb559b17fcafa3e3c",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600002f",
+      "signature": "XuperTvInstaller.MainForm::BuildDigestHeader(string,string,string,string,string)->string instance",
+      "cil_sha256": "994589c2e6e413d5bb14c45d3481163fe40c928326a7ea965eec91c5629991ee",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000030",
+      "signature": "XuperTvInstaller.MainForm::ParseDigestParam(string,string)->string instance",
+      "cil_sha256": "435fe1d2f03eb986a7f881ce66085c60523a03a4ba6fbb71b6873a3aaf335d34",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000031",
+      "signature": "XuperTvInstaller.MainForm::Md5Hex(string)->string instance",
+      "cil_sha256": "713508ed71ba7310792ab20446090864ddf1fb251823bc1f46100a361e9522ca",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000032",
+      "signature": "XuperTvInstaller.MainForm::ExtractRokuInstallResult(string)->string instance",
+      "cil_sha256": "32df518d5985a5642e39fcaf30675bf04790386c0e1659ff4f5fc7f21c16c653",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/differential.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000034",
+      "signature": "XuperTvInstaller.MainForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+      "cil_sha256": "268a5d27aa81cee5beb6ea8e6ab1a8aece75f427700d7fc707a0360926d1d733",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000035",
+      "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__14(object,System.EventArgs)->void instance",
+      "cil_sha256": "729a686746e67109b3b340ad92c344d8cd0814f3cd4a3b61715023986b1eb42f",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000037",
+      "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__16(object,System.EventArgs)->void instance",
+      "cil_sha256": "f20906289201e9d3c5979de818a4312ec5ac9464c4d130b68eca72c2f9b62c81",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000038",
+      "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__17(object,System.EventArgs)->void instance",
+      "cil_sha256": "24000a0808ee58b3e92aa8d60e5dbdc8f86f7d6a69786037af1ad5de8fb98beb",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000039",
+      "signature": "XuperTvInstaller.MainForm::<BtnScan_Click>b__2c(object)->void instance",
+      "cil_sha256": "cd7aa0d2f2fd2922b543f00e355fda2ed9a58ffa24b9e79aecd695efed305a70",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600003b",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600003c",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20::<CheckGitHubUpdate>b__1c(object)->void instance",
+      "cil_sha256": "ea8fa950f2273b59e4155b10f4b7ada59bd1a62c20cae36bd795bbd13f8d3226",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600003d",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600003e",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::<CheckGitHubUpdate>b__1e()->void instance",
+      "cil_sha256": "356431a197e09ec58ae082eef750077e69519090be1941aa49e6dd1cb75baafa",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600003f",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass25::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000040",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000041",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::<CheckGitHubUpdate>b__1d()->void instance",
+      "cil_sha256": "92b5abbc1be3aac417894d7e47d788414633a6c3a1fbf85a551d817c47c9f7ce",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/selection.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000042",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000043",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::<CheckGitHubUpdate>b__1f()->void instance",
+      "cil_sha256": "0b09b8ac20d0963549f136450353123f2b08af23b0d2c3eec3fc41ff38d4c658",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000044",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass2e::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000045",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass2e::<BtnScan_Click>b__2d()->void instance",
+      "cil_sha256": "38c010f58025996d844250f4b0b85cdf4078ec0e8de201771d49163b7b335f8a",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000046",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass32::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000047",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass34::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000048",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass36::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000049",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass36::<DiscoverRokus>b__31(object)->void instance",
+      "cil_sha256": "328e343c81d72492ecadba8bb826477691420e83603185607194632407247c2d",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600004a",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600004b",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b::<BtnTest_Click>b__39(object)->void instance",
+      "cil_sha256": "442e3109dc605f7ad241844c8298aaf45c06c730b5016fcb64f0ad4330fe7e7e",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600004c",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600004d",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::<BtnTest_Click>b__3a()->void instance",
+      "cil_sha256": "db62fd31469f373f540b3393d04fd06f2dcf493e40ebf0c98c8194bae93fa313",
+      "level_effective": 6,
+      "parent_contract": "research/runs/exec04/device.log",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600004e",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "0600004f",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__3f(object)->void instance",
+      "cil_sha256": "185a5f43e661669c5888423335ac97cd5b59a3c70d2721554586bdd9744a0e34",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000050",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__41()->void instance",
+      "cil_sha256": "9f8bd06fdc00eb6bc2f8417e590e7f4560b3701d7e48bdf8be26910d1b6abf16",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000051",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__42()->void instance",
+      "cil_sha256": "c3c2b869c32eb72343105b9a9d4b1976cb895a927d2630e2693c59172b68e476",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000052",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000053",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__40()->void instance",
+      "cil_sha256": "1a8062f09704a5a2407749dc1e3dfa7343adad059899db85a25f78f8edad6dee",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000054",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__43()->void instance",
+      "cil_sha256": "cd0a8b5a51beca1ab68cee18ac37caf129221d07e95a3429c538728845296f36",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000055",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4b::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000056",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4b::<FinishInstallError>b__4a()->void instance",
+      "cil_sha256": "04ffc11a04b1955693a9a9174d244feddeb5980973e932fb9682fd2bcd70dea4",
+      "level_effective": 6,
+      "parent_contract": "FinishInstallError",
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000057",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4e::.ctor()->void instance",
+      "cil_sha256": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000058",
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4e::<BtnLaunch_Click>b__4d(object)->void instance",
+      "cil_sha256": "7d458c84c5142c1672170d658b53843736c9c47a1742eaa1a12e8b81428366ed",
+      "level_effective": 5,
+      "parent_contract": null,
+      "parent_evidence": "research/runs/worker02/inc-0001/method_contracts.json",
+      "historical_cil_identity": "inherited_verified_not_rerun",
+      "coordination_priority_unit": null,
+      "promotion": false,
+      "disposition": "preserved_no_new_execution"
+    }
+  ],
+  "new_csharp_executed": 0,
+  "new_promotions": 0
+}

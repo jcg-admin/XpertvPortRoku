@@ -1,0 +1,7 @@
+test_probe_stalled_input_can_be_reaped (__main__.IndependentTests.test_probe_stalled_input_can_be_reaped) ... ok
+test_truncated_http_error (__main__.IndependentTests.test_truncated_http_error) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK

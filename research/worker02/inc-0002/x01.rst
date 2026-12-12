@@ -1,0 +1,67 @@
+X01 — contrato de cancelación antes del SID
+===========================================
+
+Estado: propuesta 0.1.0, pendiente de adjudicación. No sustituye al
+Assignment Contract ni modifica las fuentes C# o BrightScript.
+
+Fuente efectiva
+---------------
+
+``HandleClient`` lee HTTP y delega a ``HandleSession``; el manejador
+no dispone la generación al capturar una excepción de escritura.
+``HandleSession`` ejecuta ``KillActiveStream()`` para adquirir epoch,
+sondea las pistas y lanza productor. ``LaunchTranscode`` asigna SID,
+proceso y directorio bajo ``procLock``. La escritura de HTTP ocurre
+posteriormente. ``KillActiveStream`` comprueba SID si está presente y
+owner si se proporciona; sin owner incrementa epoch. El cierre del
+socket no constituye confirmación de recepción del SID.
+
+La guarda de Worker-01 evita stop global sin SID, pero no retira un
+productor pendiente. El hallazgo original se cotejó byte a byte con
+el bundle W01, sin integrar su código al workspace de W02.
+
+Propuesta y casos
+-----------------
+
+``x01-contract.json`` describe los campos, códigos, restricciones de
+compatibilidad y requisitos pendientes. El punto de linealización es
+la reserva y asociación al owner, con comprobación de identidad al
+publicar. La preparación no debe bloquear la cancelación. El retiro
+se realiza sobre recursos capturados, nunca por nombre global.
+
+El modelo usa transporte HTTP sobre TCP loopback y procesos hijos
+Python con directorios temporales. Sus 12 controles cubren las ocho
+situaciones de Coordinación y aislamiento de cliente, concurrencia,
+cancelación y reemplazo durante preparación. El modelo legado falla
+10/12; el propuesto pasa 12/12. Estos resultados no son pruebas del
+Bridge real. El modelo de expiración es una simplificación: antes de
+integrar se debe distinguir plazo de aceptación y lease activo,
+negociar reloj, renovación, autenticación y política de retención.
+
+Reproducir sin SDK::
+
+    python research/worker02/inc-0002/test_x01.py --legacy
+    python research/worker02/inc-0002/test_x01.py
+    python research/worker02/inc-0002/test_independent.py
+
+Para RED real en CoreCLR::
+
+    python research/worker02/inc-0002/run_bridge_probe.py
+
+El ejecutor prepara un medio sintético servido solo en loopback,
+extrae los métodos mantenibles de audio y sesión, conserva las
+operaciones de socket, FFmpeg y retiro, instrumenta una barrera antes
+de SendJson y redirige temporales. Sustituye la UI y el serializador
+Framework por adaptadores; no es WinForms. Compilación con el SDK
+fijado 8.0.428. Distingue error de preparación de la falla X01 y
+verifica cierre de proceso/directorio. No se ejecutó por ausencia
+de SDK (salida 77); su compilación y funcionamiento siguen pendientes.
+
+Cualificación y adjudicación
+---------------------------
+
+No cambiar el protocolo hasta conciliar capacidades, rutas, campos,
+identidad del cliente, plazo de aceptación y lease, 409/503 y
+compatibilidad con SID/legacy. Coordinar N01–N08 de Windows, X02 del
+toolchain y las pruebas BrightScript con los propietarios respectivos.
+Conservar las 34 pruebas L6 históricas sin declararlas reejecutadas.

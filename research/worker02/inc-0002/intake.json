@@ -1,0 +1,56 @@
+{
+  "parent": "worker-02-inc-0001",
+  "parent_git": "0e0dafcf839c26c383b767a5c707a67d3ab5a7d1",
+  "parent_archive_sha256": "851ad553fb07f35217312c2cf875fdae07e9fb50c46884e9b087de36d6a6c9e5",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "coordination_checkpoint": "coord-0002",
+  "inputs": [
+    {
+      "path": "XPR-WORKER-02-dependency-1.0.1.md",
+      "sha256": "f8b4d5876ec4ceeede5d40300bb55e4e06b419d44a6e61fccd68be294450c548",
+      "bytes": 2735
+    },
+    {
+      "path": "desktop-method-disposition.json",
+      "sha256": "4e40b7c9f557f2302a618854281eee46f7814377d7fbec66ae69c9292b065514",
+      "bytes": 132567
+    },
+    {
+      "path": "pending_sid(1).json",
+      "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a",
+      "bytes": 1364
+    },
+    {
+      "path": "XPR-WORKER-03-provision-1.0.1.md",
+      "sha256": "d1359c492943e1809ab47220b5e9e504427ce3f55a60cede5941c412bbb03f0a",
+      "bytes": 2171
+    },
+    {
+      "path": "xpr-worker-03-inc-0001-verification.json",
+      "sha256": "ad37b2dc2a97c020026cd4fa2a7a3bf1bbc021cef74a9bca291a4d161cff89ca",
+      "bytes": 894
+    },
+    {
+      "path": "xpr-worker-01-inc-0001-delta.tar.xz",
+      "sha256": "1f647f31436e5bf935d2b9e0b514d70e2d56077ce4b6e39f2118c11558f3cb25",
+      "bytes": 39208
+    }
+  ],
+  "w01_pending_sid_byte_equal": true,
+  "w01_head": "92bef37282efdd8d28056841572206a8687f32d5",
+  "method_identities_reconciled": 164,
+  "binary_reinspection": false,
+  "worker03": "provision communication and inc-0001 verification retrieved; no verified provisioning payload or installed SDK found in local workspace",
+  "tools": {
+    "dotnet": null,
+    "ilspycmd": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ffprobe": "/usr/bin/ffprobe",
+    "python3.12": null,
+    "sphinx-build": null,
+    "plantuml": null,
+    "strace": null
+  },
+  "coordinator_acceptance_parent": "pending"
+}
