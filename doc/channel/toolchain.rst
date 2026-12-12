@@ -140,3 +140,16 @@ resolve-url. Actualizar esas ramas exige repetir las pruebas de validación
 y simulación. Los bloqueos conservan integridad de origen, sin acreditar
 integridad de cada archivo local tras instalar. Consultar
 research/runs/exec05/tools.log y :doc:`../project_manager/continuity/verify`.
+
+Recepción independiente en Chat (X02)
+------------------------------------
+
+La comunicación complementaria 1.0.1 conserva el Assignment XPR-W03-A0001.
+El expediente X02 registra el inventario reconciliado de distribuciones
+originales, los hashes de los locks y el control de recepción offline en
+``research/runs/worker-03/inc-0001/x02-1.0.1/``. Se verificaron mecanismos
+sintéticos de caché npm y ruedas con hashes; no se cualificó la instalación
+real con las versiones bloqueadas. No compartir ambientes virtuales ni
+cachés completas; cada conversación recibe y verifica los originales
+aprobados por Coordinación. La disponibilidad de herramientas no se
+transfiere automáticamente entre conversaciones.

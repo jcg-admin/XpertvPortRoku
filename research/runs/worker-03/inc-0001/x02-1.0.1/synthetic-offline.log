@@ -1,0 +1,37 @@
+COMMAND: npm ci --offline --ignore-scripts --no-audit --no-fund --cache /tmp/x02-probe-2tspthij/npm-cache EXIT: 1
+npm error code ENOTCACHED
+npm error request to https://registry.invalid/x02-fixture/-/x02-fixture-1.0.0.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: /tmp/x02-probe-2tspthij/npm-cache/_logs/2026-12-12T22_26_06_603Z-debug-0.log
+
+COMMAND: npm cache add /tmp/x02-probe-2tspthij/x02-fixture-1.0.0.tgz --offline --ignore-scripts --no-audit --no-fund --cache /tmp/x02-probe-2tspthij/npm-cache EXIT: 0
+
+COMMAND: npm ci --offline --ignore-scripts --no-audit --no-fund --cache /tmp/x02-probe-2tspthij/npm-cache EXIT: 0
+
+added 1 package in 214ms
+
+PASS: npm cache seeded by original tarball; lock unchanged
+COMMAND: uv venv --offline --python /opt/pyvenv/bin/python /tmp/x02-probe-2tspthij/venv EXIT: 0
+Using CPython 3.13.5 interpreter at: /opt/pyvenv/bin/python
+Creating virtual environment at: venv
+
+COMMAND: uv pip sync --offline --no-index --find-links /tmp/x02-probe-2tspthij/wheels --require-hashes --python /tmp/x02-probe-2tspthij/venv/bin/python /tmp/x02-probe-2tspthij/requirements.txt EXIT: 1
+Using Python 3.13.5 environment at: venv
+Resolved 1 package in 4ms
+  × Failed to download `x02-fixture==1.0.0`
+  ╰─▶ Hash mismatch for `x02-fixture==1.0.0`
+
+      Expected:
+        sha256:0000000000000000000000000000000000000000000000000000000000000000
+
+      Computed:
+        sha256:0f02dbe907334cd5d8f0d02f66bb812fe3c34bae6506baee43f72a573029a56b
+
+COMMAND: uv pip sync --offline --no-index --find-links /tmp/x02-probe-2tspthij/wheels --require-hashes --python /tmp/x02-probe-2tspthij/venv/bin/python /tmp/x02-probe-2tspthij/requirements.txt EXIT: 0
+Using Python 3.13.5 environment at: venv
+Resolved 1 package in 0.99ms
+Installed 1 package in 1ms
+ + x02-fixture==1.0.0
+
+COMMAND: /tmp/x02-probe-2tspthij/venv/bin/python -I -c import x02_fixture; assert x02_fixture.VALUE == 42 EXIT: 0
+
+PASS: wheel hash enforced, import in independent venv

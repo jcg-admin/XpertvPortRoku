@@ -1,0 +1,99 @@
+{
+  "head": "92bef37282efdd8d28056841572206a8687f32d5",
+  "tree": "6ee4d1a06ca1897ffb8fa98fb679103ea9118b6a",
+  "commands": [
+    {
+      "path": "research/worker01/bridge_runtime.py",
+      "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12"
+      ]
+    },
+    {
+      "path": "research/restart.py",
+      "sha256": "bea67ebc3d817e628acc65f8569227d12c7431f567dfbc1bd4d84f3aae0981b9",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12"
+      ]
+    },
+    {
+      "path": "research/windows_hls.py",
+      "sha256": "d7653f51329b7f8ead6ce2a0ebe4c7c8355e36a19611e3d03ca8d958cff94917",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12"
+      ]
+    },
+    {
+      "path": "research/epochs.py",
+      "sha256": "e90a8811d501ad80d18e41efeedfbfbd97d02f89a5e407b263c3c9682c5a7e34",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12"
+      ]
+    },
+    {
+      "path": "research/session_stop.py",
+      "sha256": "261d00ae52bc9970ab01267a7ef078d19ff83838be84b6d63b9c4952c57027b9",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12",
+        ".NET SDK 8.0.428"
+      ]
+    },
+    {
+      "path": "research/ts_proxy.py",
+      "sha256": "065349f69bd5d140c60c7c84417c6e09824bca2205e940e42f53ca9291e36d9e",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12"
+      ]
+    },
+    {
+      "path": "research/duration.py",
+      "sha256": "7402c84adae27efa30085559f86bcd915fb7aeb9be603fc6a900e8f682e24340",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12"
+      ]
+    },
+    {
+      "path": "research/player_integration.py",
+      "sha256": "086a6b3f5c928332c1ac560125daf6dc00fc6925bfe84bbc79560f80fc38a388",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12"
+      ]
+    },
+    {
+      "path": "research/selector.py",
+      "sha256": "07bee650785e7f20d476e10bcbd1209138192208166d6f12c6cfe92d1a8a180e",
+      "syntax": "parsed under current Python only",
+      "runtime": "not_run_dependency_gate",
+      "dependencies": [
+        "brs 0.45.0",
+        "Python 3.12"
+      ]
+    }
+  ],
+  "w02_pending": "no execution against pending tree; coordinate active integrated head first",
+  "no_new_native_qualification": true
+}
