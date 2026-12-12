@@ -55,6 +55,31 @@ def cases():
     yield "nombres", [playlist([93], 82, base=1)] * 3, 3, playlist([90, 92, 93], 0, [93], 0)
 
 
+    # El orden se declara en la lista, no está codificado en el nombre.
+    names = ["alpha", "beta", "gamma"]
+    first = playlist(names, 700)
+    yield "opacos", [first] * 3, 3, playlist(names, 0)
+    newer = playlist(["beta", "gamma", "delta"], 701, ["delta"])
+    yield "opacos", [newer, first, newer], 4, playlist(names + ["delta"], 0, ["delta"], 0)
+    ring = playlist([98, 99, 0, 1], 1000)
+    yield "rotación", [ring] * 3, 4, playlist([98, 99, 0, 1], 0)
+    repeated = playlist([1, 2, 3, 0], 1003)
+    yield "rotación", [repeated] * 3, 7, playlist([99, 0, 1, 2, 3, 0], 1)
+    # Sin secuencia explícita, mantener la regla de los nombres numéricos.
+    initial = playlist([7, 8, 9], 0)
+    del initial[2]
+    yield "sin-secuencia", [initial] * 3, 3, playlist([7, 8, 9], 0)
+    following = playlist([9, 10], 0)
+    del following[2]
+    yield "sin-secuencia", [following, initial, following], 4, playlist([7, 8, 9, 10], 0)
+
+
+    original = playlist([80, 81], 990)
+    fallback = playlist([1, 2], 0)
+    yield "alterno", [original] * 3, 2, playlist([80, 81], 0)
+    yield "alterno", [[], [], []] + [fallback] * 3, 4, playlist([80, 81, 1, 2], 0, [1], 0)
+
+
 def program(source, tests):
     init = source[source.index("    m.segKeys  = []"):source.index("    while true")]
     code = source[source.index("function AccumulateAndBuild("):source.index("function FetchManifest(")]
@@ -76,8 +101,9 @@ sub Main()
             expression = newline.join(map(json.dumps, lines + [""]))
             code += f"    m.fixtures.Push({expression})\n"
         count = len(reads) // 3
+        origins = ["local", "otro"] if name == "alterno" and count == 2 else ["local"] * count
         code += f"""
-    m.candUrls = {json.dumps(["local"] * count)}
+    m.candUrls = {json.dumps(origins)}
     m.candHeaders = {json.dumps([{}] * count)}
     m.candIdx = 0
     m.reads = 0
@@ -91,11 +117,13 @@ sub Main()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--historical", action="store_true", help="Ejecutar el contrato sobre el código anterior.")
+    parser.add_argument("--before-identity", action="store_true", help="Reproducir M-04 en la primera corrección HLS.")
     parser.add_argument("--expect-fixed", action="store_true", help="Compatibilidad. Es el modo predeterminado.")
     args = parser.parse_args()
-    source = (subprocess.check_output(["git", "show", f"{BASE}:{PROXY.relative_to(ROOT)}"], cwd=ROOT)
-              if args.historical else PROXY.read_bytes())
-    tests = list(cases())
+    revision = "9bdfecd59c96db14960fd4b2ce21806301ef6874" if args.before_identity else BASE
+    source = (subprocess.check_output(["git", "show", f"{revision}:{PROXY.relative_to(ROOT)}"], cwd=ROOT)
+              if args.historical or args.before_identity else PROXY.read_bytes())
+    tests = list(cases())[:23] if args.historical else list(cases())
     print("SHA-256", PROXY.relative_to(ROOT), hashlib.sha256(source).hexdigest())
     print("brs", subprocess.check_output([BRS, "--version"], text=True).strip())
     with tempfile.TemporaryDirectory() as directory:

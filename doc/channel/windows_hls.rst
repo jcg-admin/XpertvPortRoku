@@ -1,7 +1,7 @@
 T05 · WS05 · Discontinuidades en ventanas HLS
 =============================================
 
-**M-02 corregido en el ensamblador local.** Las 23 respuestas simuladas
+**M-02 corregido en el ensamblador local.** Las primeras 23 respuestas simuladas
 coincidieron línea por línea con el contrato. Las cinco ventanas originales
 conservan las siete apariciones previstas de las transiciones de 14.ts y 17.ts.
 Falta medir el efecto en reproducción continua en Roku.
@@ -12,7 +12,7 @@ Reproducción
 Desde la raíz, con brs 0.45.0 de ``research/bootstrap.sh``, ejecutar
 por separado los dos comandos. El primero lee el proxy de 69f16db con
 Git y devuelve 1 por 20 incumplimientos en 23 casos. El segundo lee el
-archivo actual y devuelve 0. Se comprobó que el registro se repite sin
+archivo actual y devuelve 0 para el conjunto ampliado de 31 casos. Se comprobó que el registro se repite sin
 variaciones. Se conserva ``--expect-fixed`` como alias del modo actual.
 
 .. code-block:: console
@@ -79,8 +79,8 @@ una pausa del origen y cambiar de canal durante la espera. Confirmar
 sincronía de audio y video, ausencia de eventos tardíos y liberación
 del listener. No se modificaron los tiempos de espera ni el reproductor.
 
-Evidencia actual
-----------------
+Evidencia inicial de M-02
+--------------------------
 
 .. literalinclude:: ../../research/runs/hls_green.log
    :language: text
@@ -90,3 +90,28 @@ Caracterización histórica
 
 .. literalinclude:: ../../research/runs/hls.log
    :language: text
+
+M-04 · Identidad del segmento
+------------------------------
+
+En 9bdfecd, SegKey y Val interpretaban el sufijo del archivo como contador.
+En brs, tres lecturas de alpha.ts, beta.ts y gamma.ts generaron nueve
+inserciones. En el ciclo 98, 99, 0, 1 quedaron sólo dos. La comparación
+por sufijo también causaba omisiones después de cambiar de origen.
+
+Se usa la secuencia declarada y la posición del segmento en la lista
+según RFC 8216, secciones 4.3.3.2 y 6.3.2. El índice de almacenamiento
+es local para que dos bloques con URI repetida no se sobrescriban.
+Cambiar de candidato reinicia la comparación y señala una discontinuidad
+local. No se supone sincronía entre secuencias de listas diferentes.
+Si falta la etiqueta aún se requiere la convención numérica anterior.
+Falta probar la renovación de URLs de un mismo origen, números grandes
+y reinicio de secuencia en una misma dirección.
+
+Ejecutar python3 research/windows_hls.py --before-identity para obtener
+cinco fallos en 31 casos en 9bdfecd. El registro identity_red.log conserva
+las diferencias. El ensayo actual verifica nombres opacos, respuestas
+atrasadas, rotación, repetición de URI, ausencia de secuencia y cambio
+al segundo candidato después de tres descargas sin datos.
+
+.. literalinclude:: ../../research/runs/identity_green.log

@@ -54,10 +54,9 @@ XPR-INIT-02 · Persistencia y continuidad
   hook y verificador publicados en 45ca755. Las siete pruebas de sintaxis
   e identidades pasaron. Revisión semántica adicional según G01.
   Evidencia en :doc:`lessons-learned/publication`.
-* T09 · O3 · Integración. Pendiente de revisión del PR work hacia main.
-  Para aceptar, validar todos los commits, repetir las comprobaciones
-  desde GitHub y verificar el SHA integrado con G02. La rama main conserva
-  8656d3b al preparar la entrega. No sustituir los ZIP de referencia.
+* T09 · O3 · PR 1 integrado por avance rápido en 9bdfecd.
+  Un clon nuevo reprodujo los resultados y las dos ramas coincidieron.
+  Se conservaron los paquetes originales y las identidades de los commits.
 * T01 a T03 concluyeron en escritorio. El inventario y la matriz de
   :doc:`../channel/baseline` siguen aplicando al despliegue original.
   Usar las pruebas T05 y T07 para distinguir el código de los artefactos
@@ -124,3 +123,6 @@ la compilación cruzada. Ninguna prueba acredita una fuga de memoria real.
   una lista y un segmento sintéticos. Se comprobó el fin de cada
   conexión y que la escucha sobrevive al cierre de sesión. Evidencia
   en research/runs/loopback.log. Queda el ensayo entre equipos físicos.
+* T17 · WS05. M-04 corregido en el ensamblador. Cinco fallos de identidad
+  en la revisión integrada y 31 casos correctos con el cambio. Validar en
+  el dispositivo un cambio de servidor con numeración independiente.

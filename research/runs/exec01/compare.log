@@ -1,9 +1,9 @@
 {
   "candidate": {
-    "bytes": 1481466,
+    "bytes": 1481611,
     "directories": [],
     "files": 72,
-    "sha256": "66f156ccf9106e1a25d4d2da379cd6daa5fe0283041830c88c4e6f88dde31389"
+    "sha256": "c6453a4ce3d42f89e3fd18b93bc54e18acd14c40bfa7f13382ff3256bd8a4968"
   },
   "references": {
     "XuperTV-v3-fixed.zip": {
@@ -81,8 +81,8 @@
         },
         "components/Tasks/68d2f.brs": {
           "candidate": [
-            9137,
-            "6fe6ac695e1559aec188c27635ef8d28c97fcab18faf2bbd7da879612773b7fc"
+            9788,
+            "e46f9a1596ac42f2e2d0d0f6ff2046f634de308929087a0b1cf70dacefc80588"
           ],
           "reference": [
             7434,
@@ -219,8 +219,8 @@
         },
         "components/Tasks/68d2f.brs": {
           "candidate": [
-            9137,
-            "6fe6ac695e1559aec188c27635ef8d28c97fcab18faf2bbd7da879612773b7fc"
+            9788,
+            "e46f9a1596ac42f2e2d0d0f6ff2046f634de308929087a0b1cf70dacefc80588"
           ],
           "reference": [
             7434,

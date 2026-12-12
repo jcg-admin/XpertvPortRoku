@@ -44,12 +44,13 @@ sub RunProxy()
     end if
     m.candIdx  = 0
     m.hits     = 0
-    m.segKeys  = []       ' contadores (string) vistos, ordenados ascendente
+    m.segKeys  = []       ' índices locales únicos en orden de aceptación
     m.segBlk   = {}       ' contador -> bloque de texto del segmento (#EXTINF + url, etc.)
     m.idxOf    = {}       ' contador -> indice de secuencia (MEDIA-SEQUENCE monotono)
     m.discBefore = {}  ' transiciones anteriores a cada bloque local
     m.discNext = 0
     m.emitDiscSeq = false
+    m.segmentOrigin = ""
     m.lastSourceSeq = -1
     m.lastSourceDisc = -1
     m.hiNum    = -1.0     ' contador mas alto visto (Float)
@@ -100,7 +101,7 @@ function AccumulateAndBuild() as String
             body = FetchManifest(curUrl, curHeaders)
             if body <> ""
                 gotAny = true
-                IngestManifest(body)
+                IngestManifest(body, curUrl)
                 if idx <> m.candIdx
                     m.candIdx = idx
                     m.srcUrl = curUrl
@@ -138,7 +139,7 @@ function AccumulateAndBuild() as String
     m.servedN   = n - startI
     return out
 end function
-sub IngestManifest(body as String)
+sub IngestManifest(body as String, origin as String)
     lines = body.Split(Chr(10))
     header  = ""
     pending = ""      ' tags del segmento en curso (#EXT-SEGMENT, #EXTINF)
@@ -168,7 +169,16 @@ sub IngestManifest(body as String)
                 block = pending + ln + Chr(10)
                 pending = ""
                 key = SegKey(ln)
-                if key <> "" then AddSeg(key, block, transition, sourceSeq, sourceDisc)
+                if sourceSeq >= 0 or key <> ""
+                    switching = m.segmentOrigin <> origin and m.nextIdx > 0
+                    if m.segmentOrigin <> origin
+                        m.segmentOrigin = origin
+                        m.lastSourceSeq = -1
+                        m.lastSourceDisc = -1
+                        m.hiNum = -1.0
+                    end if
+                    AddSeg(key, block, transition, sourceSeq, sourceDisc, switching)
+                end if
                 if sourceSeq >= 0 then sourceSeq = sourceSeq + 1
                 if transition then sourceDisc = sourceDisc + 1
                 transition = false
@@ -191,16 +201,23 @@ function IsSegmentLine(ln as String) as Boolean
     if Instr(1, lower, "http") > 0 or Instr(1, lower, "/") > 0 then return true
     return false
 end function
-sub AddSeg(key as String, block as String, transition as Boolean, sourceSeq as Integer, sourceDisc as Integer)
-    num = Val(key)
-    if num <= m.hiNum then return          ' viejo o duplicado: ignorar
+sub AddSeg(key as String, block as String, transition as Boolean, sourceSeq as Integer, sourceDisc as Integer, switching as Boolean)
+    ' Una URI puede repetirse o carecer de contador. La secuencia manda.
+    if sourceSeq >= 0
+        if sourceSeq <= m.lastSourceSeq then return
+    else
+        num = Val(key)
+        if num <= m.hiNum then return
+        m.hiNum = num
+    end if
+    key = m.nextIdx.ToStr()
     ' El origen puede haber descartado segmentos al reconectarse.
     ' Los nombres de archivo por sí solos no demuestran un hueco.
     if m.nextIdx = 0 then m.discNext = sourceDisc
     m.discBefore[key] = m.discNext
     missing = m.lastSourceSeq >= 0 and sourceSeq > m.lastSourceSeq + 1
     removed = m.lastSourceDisc >= 0 and sourceDisc > m.lastSourceDisc
-    if transition or missing or removed
+    if switching or transition or missing or removed
         block = "#EXT-X-DISCONTINUITY" + Chr(10) + block
         m.discNext = m.discNext + 1
         m.emitDiscSeq = true
@@ -212,7 +229,6 @@ sub AddSeg(key as String, block as String, transition as Boolean, sourceSeq as I
     m.idxOf[key]   = m.nextIdx
     m.segKeys.Push(key)
     m.nextIdx = m.nextIdx + 1
-    m.hiNum   = num
 end sub
 function SegKey(urlLine as String) as String
     lower = LCase(urlLine)
