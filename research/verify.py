@@ -101,6 +101,8 @@ def verify(dest):
         for mode, flags in [("installer", []), ("installer_versions", ["--versions"])]:
             run(mode, [py, "research/installer.py", *flags], tools=("dotnet",),
                 files=(compiler,) if compiler else ())
+        run("loopback", [py, "research/loopback.py"], tools=("dotnet", "ffmpeg"),
+            files=(compiler,) if compiler else ())
         run("deadline", [py, "research/deadline.py"], tools=("dotnet",),
             files=(compiler,) if compiler else ())
         package = Path(os.environ.get("XPR_NET48", "/tmp/xpr-net48.nupkg"))

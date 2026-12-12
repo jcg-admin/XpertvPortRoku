@@ -81,3 +81,22 @@ R-01 pasó las trece pruebas de :doc:`probe`. R-02 y D-02 pasaron los doce
 controles de :doc:`installer`. C05 se amplió con D-05 en :doc:`deadline`.
 La orden python3 research/transports.py --check compara el índice versionado
 con la fuente actual y reporta la cantidad de sitios y funciones.
+
+C05 · Prueba de conexiones TCP locales
+--------------------------------------
+
+Ejecutar **python3 research/loopback.py** con FFmpeg y el SDK 8.0.428.
+Roslyn compila HandleClient, ReadHttpRequest, HandleHlsFile, las lecturas
+compartidas y la escritura de respuestas originales. Se enlaza un puerto
+efímero de la interfaz local. Los clientes verifican estado, tipo, longitud,
+cabecera de cierre y fin efectivo de lectura. La lista HLS y el segmento
+MPEG-TS con audio sintético deben coincidir byte por byte con los archivos.
+
+Cada solicitud empleó una conexión distinta. Tras detener la sesión, el
+segmento dejó de estar disponible y la escucha siguió respondiendo. Se
+usaron dobles para crear y borrar el estado de sesión, serializar JSON y
+actualizar la interfaz. Esta prueba no mide cuándo termina FFmpeg. La
+liberación de procesos se estudia por separado en :doc:`deadline`.
+No se contactó a dispositivos ni servidores de terceros.
+
+.. literalinclude:: ../../research/runs/loopback.log

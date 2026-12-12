@@ -1,0 +1,7 @@
+GET /ping 200 application/json EOF
+POST /session 200 application/json EOF
+GET /hls/fixture/index.m3u8 200 application/vnd.apple.mpegurl EOF
+GET /hls/fixture/seg.ts 200 video/mp2t EOF
+POST /stop 200 application/json EOF
+GET /hls/fixture/seg.ts 404 text/plain EOF
+GET /ping 200 application/json EOF

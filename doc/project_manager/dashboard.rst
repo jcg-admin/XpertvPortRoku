@@ -119,3 +119,8 @@ Se ejercitaron partes de seis de once recorridos. Los seis contratos C01
 a C06 de transporte distinguen creación, error y cierre. Ninguno acredita
 disponibilidad de un servicio de terceros. B-02 permanece abierto pese a
 la compilación cruzada. Ninguna prueba acredita una fuga de memoria real.
+
+* T16 · WS03 y WS04. C05 verificado con siete conexiones TCP locales,
+  una lista y un segmento sintéticos. Se comprobó el fin de cada
+  conexión y que la escucha sobrevive al cierre de sesión. Evidencia
+  en research/runs/loopback.log. Queda el ensayo entre equipos físicos.

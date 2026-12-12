@@ -23,5 +23,6 @@
   "desktop_check": "passed",
   "assembly": "passed",
   "git_gate": "passed",
-  "docs": "passed"
+  "docs": "passed",
+  "loopback": "passed"
 }

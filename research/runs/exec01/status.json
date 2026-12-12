@@ -23,5 +23,6 @@
   "desktop_check": 0,
   "assembly": 0,
   "git_gate": 0,
-  "docs": 0
+  "docs": 0,
+  "loopback": 0
 }

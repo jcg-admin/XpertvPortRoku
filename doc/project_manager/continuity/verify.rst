@@ -92,3 +92,7 @@ los ensayos de plazo y compilación cruzada. Preparar XPR_NET48 según
 :doc:`../../channel/deadline` antes de ejecutar el lote. Las versiones de
 SDK y referencias forman parte de la evidencia. No sustituir los EXE
 históricos por las salidas temporales de Roslyn.
+
+La verificación loopback usa un puerto TCP efímero exclusivamente local
+y datos sintéticos. Requiere permiso de escucha local además de FFmpeg
+y Roslyn. El registro de referencia es research/runs/loopback.log.
