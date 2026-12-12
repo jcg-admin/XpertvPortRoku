@@ -126,3 +126,12 @@ la compilación cruzada. Ninguna prueba acredita una fuga de memoria real.
 * T17 · WS05. M-04 corregido en el ensamblador. Cinco fallos de identidad
   en la revisión integrada y 31 casos correctos con el cambio. Validar en
   el dispositivo un cambio de servidor con numeración independiente.
+
+XPR-EXEC-02 · Reconstrucción y cualificación
+---------------------------------------------
+
+* T18 · WS17 y WS18. :doc:`../channel/provenance` identifica cuatro
+  originales, 16 objetos y cinco distribuciones ZIP. :doc:`../channel/managed`
+  recorre 164 cuerpos CIL sin ejecutar los EXE. Pendientes las fuentes
+  exactas y las condiciones de redistribución. Mantener separados los
+  candidatos y los originales. No instalar en Roku ni publicar OTA.

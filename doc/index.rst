@@ -23,3 +23,5 @@ XpertvPortRoku
    channel/deadline
    channel/structure
    channel/transports
+   channel/provenance
+   channel/managed
