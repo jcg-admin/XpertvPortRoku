@@ -1,0 +1,20 @@
+{
+  "BridgeDirected": {
+    "source_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+    "generated_sha256": "e86d582a79afd0c46dea96bc7b3fcc500d8535b3617637073fc9128120ce8f9e",
+    "compiled": false,
+    "executed": false
+  },
+  "InstallerDirected": {
+    "source_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+    "generated_sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+    "compiled": false,
+    "executed": false
+  },
+  "boundary": "actual extracted methods; CoreCLR serializer/UI shims; not native Windows; only loopback",
+  "bridge_edits": {
+    "long owner = KillActiveStream();": "BeforeAdmission(title); long owner = KillActiveStream();",
+    "SendJson(ns, 200, okJson);": "BeforeResponse(title); SendJson(ns, 200, okJson);",
+    "Path.Combine(Path.GetTempPath(), \"XuperTvBridge\")": "fixtureRoot"
+  }
+}

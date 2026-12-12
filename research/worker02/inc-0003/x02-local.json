@@ -1,0 +1,32 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "commands": {
+    "dotnet": null,
+    "python3.12": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ffprobe": "/usr/bin/ffprobe",
+    "uv": "/opt/pyvenv/bin/uv",
+    "strace": null,
+    "ilspycmd": null,
+    "plantuml": null,
+    "java": "/usr/bin/java",
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "brs": null,
+    "bsc": null
+  },
+  "modules": {
+    "dnfile": false,
+    "dncil": false,
+    "pefile": false,
+    "sphinx": false
+  },
+  "sdk_required": "8.0.428",
+  "sdk_available": false,
+  "net48_reference_available": false,
+  "worker03_report_sha256": "bb13c2c10bb5ee7bca2b8bad305aeb691846e3ff8857c3803c73a8b639d187eb",
+  "worker03_disposition": "synthetic offline fixtures qualified; actual .NET artifacts not acquired according to report; no XPR W03 archive or SDK found in scoped Library listing",
+  "excluded_unrelated_intake": "worker-03-inc-0004-intake.json belongs to TTQA/BABOK",
+  "retry": "no install repeated under unchanged conditions",
+  "blocked": "authorized pinned offline distributions and hashes required"
+}

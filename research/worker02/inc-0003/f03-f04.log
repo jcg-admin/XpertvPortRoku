@@ -1,0 +1,2 @@
+F03 replay after expiry with changed deadline: (200, 'sid-1')
+F04 delayed predecessor: (200, 'sid-2') successor survives: False

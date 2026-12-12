@@ -1,0 +1,149 @@
+    // Barreras del arnés: nunca equivalen a autorización del protocolo.
+    readonly ManualResetEventSlim admission = new(false), admit = new(false);
+    void BeforeAdmission(string title) {
+        if(title != "predecessor") return;
+        admission.Set();
+        if(!admit.Wait(30000)) throw new Exception("FIXTURE: admisión");
+    }
+    void BeforeResponse(string title) {
+        if(title != "loss") return;
+        accepted.Set();
+        if(!release.Wait(30000)) throw new Exception("FIXTURE: respuesta");
+    }
+    static void Check(bool condition, string message) {
+        if(!condition) throw new Exception(message);
+    }
+    static void Pass(string name) { Console.WriteLine("PASS " + name); }
+    (TcpClient, Task) Begin(TcpListener listener, string path, string body,
+                            string sid = null) {
+        var client = new TcpClient();
+        client.ReceiveTimeout = 35000; client.SendTimeout = 35000;
+        client.Connect(IPAddress.Loopback, DefaultPort);
+        var server = listener.AcceptTcpClient();
+        var task = Task.Run(() => HandleClient(server));
+        byte[] data = Encoding.UTF8.GetBytes(body);
+        string h = "POST " + path + " HTTP/1.1\r\nHost: 127.0.0.1:" +
+                   DefaultPort + "\r\nContent-Length: " + data.Length + "\r\n";
+        if(sid != null) h += "X-XuperTV-Sid: " + sid + "\r\n";
+        var stream = client.GetStream();
+        byte[] head = Encoding.ASCII.GetBytes(h + "\r\n");
+        stream.Write(head, 0, head.Length); stream.Write(data, 0, data.Length);
+        return (client, task);
+    }
+    string Finish((TcpClient, Task) exchange) {
+        using(var client = exchange.Item1)
+        using(var reader = new StreamReader(client.GetStream())) {
+            string response = reader.ReadToEnd();
+            Check(exchange.Item2.Wait(35000), "FIXTURE: handler pendiente");
+            return response;
+        }
+    }
+    static int Status(string response) {
+        var m = Regex.Match(response, @"^HTTP/1\.1 (\d{3}) ");
+        Check(m.Success, "FIXTURE: respuesta HTTP ausente");
+        return int.Parse(m.Groups[1].Value);
+    }
+    static string Body(string url, string title) =>
+        JsonSerializer.Serialize(new {url, title});
+    (string sid, string dir, int pid) Snapshot() {
+        lock(procLock) {
+            Check(activeFfmpeg != null && activeSid != null && activeDir != null,
+                  "FIXTURE: no hay productor asociado");
+            return (activeSid, activeDir, activeFfmpeg.Id);
+        }
+    }
+    void Retired((string sid, string dir, int pid) old) {
+        Check(SpinWait.SpinUntil(() => !Directory.Exists(old.dir), 5000),
+              "CONTRACT: directorio no retirado");
+        Check(SpinWait.SpinUntil(() => !Directory.Exists("/proc/" + old.pid), 5000),
+              "CONTRACT: hijo no retirado");
+    }
+    void DirectAudio(string fixture, string audioFixture) {
+        var d = ToStrDict(new Dictionary<string, object>{{"a", 5}, {"b", null}});
+        Check(d.Count == 1 && d["a"] == "5" && ToStrDict(null).Count == 0,
+              "CONTRACT: ToStrDict");
+        Pass("BR-DICT");
+        var a = new AudioTrack { Tag = "es-MX", Title = "Latino", Index = 0 };
+        ClassifyAudioTrack(a, "");
+        Check(a.Language == "spa" && a.Priority == 0, "CONTRACT: audio latino");
+        var b = new AudioTrack { Tag = "es-ES", Title = "Castellano", Index = 1 };
+        ClassifyAudioTrack(b, "");
+        Check(b.Language == "spa" && b.Priority == 2, "CONTRACT: audio España");
+        var c = new AudioTrack { Tag = "und", Title = "English", Index = 2 };
+        ClassifyAudioTrack(c, "");
+        Check(c.Language == "eng" && c.Priority == 3, "CONTRACT: audio inglés");
+        string report = "Stream #0:1(por): Audio: aac\n" +
+                        "Stream #0:2(eng): Audio: aac\n" +
+                        "Stream #0:3(spa): Audio: aac\n  title : Latino\n" +
+                        "Stream #0:4(und): Audio: aac\n" +
+                        "Stream #0:5(spa): Audio: aac\n" +
+                        "Stream #0:6(fra): Audio: aac\n";
+        string map = AudioMap(report, "");
+        var matches = Regex.Matches(map, @"-map 0:a:(\d+)\?");
+        var order = new List<string>();
+        foreach(Match m in matches) order.Add(m.Groups[1].Value);
+        Check(String.Join(",", order) == "2,4,1,3,5,0", "CONTRACT: AudioMap orden");
+        Pass("BR-AUDIO");
+        long owner = KillActiveStream();
+        string actual = ProbeAudioTracks(audioFixture, new Dictionary<string,string>(), "", owner, Stopwatch.StartNew());
+        var actualOrder = new List<string>();
+        foreach(Match m in Regex.Matches(actual, @"-map 0:a:(\d+)\?"))
+            actualOrder.Add(m.Groups[1].Value);
+        Check(String.Join(",", actualOrder) == "2,4,1,3,5,0", "CONTRACT_OR_FIXTURE: ProbeAudioTracks seis pistas: " + actual);
+        Check(ProbeAudioTracks(fixture, new Dictionary<string,string>(), "", owner-1, Stopwatch.StartNew()) == "-map 0:a?", "CONTRACT: fencing sondeo");
+        Pass("BR-PROBE");
+    }
+    void Run(string fixture, string audioFixture) {
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start(); DefaultPort = ((IPEndPoint)listener.LocalEndpoint).Port;
+        Task lostTask = null, oldTask = null;
+        TcpClient oldClient = null;
+        try {
+            DirectAudio(fixture, audioFixture);
+            // La respuesta perdida no constituye una orden de cancelación.
+            var lost = Begin(listener, "/session", Body(fixture, "loss"));
+            lostTask = lost.Item2;
+            Check(accepted.Wait(30000), "FIXTURE: barrera de respuesta");
+            var first = Snapshot();
+            lost.Item1.LingerState = new LingerOption(true, 0);
+            lost.Item1.Dispose(); release.Set();
+            Check(lostTask.Wait(35000), "FIXTURE: handler perdido");
+            Console.WriteLine("OBS BR-LOSS owner_preserved=" + (Snapshot().sid == first.sid));
+            // La ruta propuesta aún no pertenece al protocolo vigente.
+            int unsupported = Status(Finish(Begin(listener, "/cancel", "{}")));
+            Check(unsupported == 404 && Snapshot().sid == first.sid,
+                  "CONTRACT: capacidad no aprobada alteró productor");
+            Pass("BR-CANCEL-ABSENT");
+            Check(Status(Finish(Begin(listener, "/stop", "", "not-current"))) == 409,
+                  "CONTRACT: SID ajeno no rechazado");
+            Check(Snapshot().sid == first.sid, "CONTRACT: SID ajeno retiró productor");
+            Check(Status(Finish(Begin(listener, "/stop", "", first.sid))) == 200,
+                  "CONTRACT: parada SID actual");
+            Retired(first); Pass("BR-SID");
+            // Admisión retrasada: se caracteriza el orden actual, no un fallo
+            // del nuevo contrato (no existe aún fence autorizado en el wire).
+            var old = Begin(listener, "/session", Body(fixture, "predecessor"));
+            oldClient = old.Item1; oldTask = old.Item2;
+            Check(admission.Wait(30000), "FIXTURE: barrera admisión");
+            Check(Status(Finish(Begin(listener, "/session", Body(fixture,"successor")))) == 200,
+                  "FIXTURE: sucesor no publicado");
+            var successor = Snapshot(); admit.Set();
+            int delayed = Status(Finish(old)); oldClient = null;
+            var current = Snapshot();
+            Console.WriteLine("OBS BR-OLD-ACCEPT status=" + delayed +
+                              " successor_preserved=" + (current.sid == successor.sid));
+            if(current.sid != successor.sid) Retired(successor);
+            Check(Status(Finish(Begin(listener,"/stop","",current.sid))) == 200,
+                  "CONTRACT: parada final");
+            Retired(current);
+        } finally {
+            admit.Set(); release.Set(); oldClient?.Dispose();
+            if(lostTask != null) lostTask.Wait(35000);
+            if(oldTask != null) oldTask.Wait(35000);
+            KillActiveStream(); listener.Stop();
+        }
+    }
+    static void Main(string[] args) {
+        fixtureRoot = args[1]; new LocalBridge().Run(args[0], args[2]);
+    }
+}
