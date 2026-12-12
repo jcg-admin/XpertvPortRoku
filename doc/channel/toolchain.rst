@@ -170,3 +170,22 @@ la instalación de las distribuciones bloqueadas. Las versiones de
 anfitrión históricas se registran en build/toolchain/x02-host.json; sus
 originales y compatibilidad efectiva quedan pendientes. No se modifica
 ningún lock ni se sustituye la cualificación de Windows Forms o Roku OS.
+
+Conciliación de recepción y custodia (coord-0007)
+------------------------------------------------
+
+Se conserva la interfaz única ``--offline-lot`` y los ocho lotes de
+Coordinación. Las contribuciones de W03 inc-0003 quedan recuperables por
+Git; la interfaz alternativa ``--offline`` no se activa. La instalación
+requiere ``--approval-sha256`` con la identidad comunicada por Dirección.
+Antes de consumir originales, se copia el lote a un área privada y se
+reverifican los bytes. Para net48 se exige la referencia mscorlib.dll en
+el paquete. La comprobación de presencia no acredita compilación.
+
+El experimento sintético de W03 con ``uv sync --locked --offline`` se
+reprodujo; la integración de la verificación del lock y de tags reales
+CPython 3.12 en los tres grupos Python permanece pendiente. No se cambia
+ningún lock ni se acredita un runtime por los resultados sintéticos.
+El kit de adquisición contiene inventarios y procedimientos, no originales.
+La prioridad es recibir y cualificar los dos originales del lote SDK/net48
+para Desktop Engineering, sin esperar los otros lotes.

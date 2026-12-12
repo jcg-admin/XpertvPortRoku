@@ -1,0 +1,48 @@
+{
+  "id": "XPR-COORD-W02-S17-S20",
+  "status": "coordination_traceability_not_worker_acceptance",
+  "binding_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "review_sha256": "443475dcb8a82db3e815318ac85345df9c04b92afd2d41a05238e21ca48f29c3",
+  "historical_crosswalk_sha256": "4b74d75c9e646eba100305c79384ed693b9294359f658867b6970952ce907f4c",
+  "preserved_rows": 16,
+  "total_required": 20,
+  "additional_rows": [
+    {
+      "scenario": "S17",
+      "finding": "F04",
+      "case": "older intent arrives at issue after successor intent",
+      "expected_result": "409, unchanged high-water/owner/producer; reject stale sequence before server fence issuance",
+      "source_controls": [],
+      "execution": "not_run",
+      "status": "traceability_gap_pending_W02_addendum_and_directed_runtime"
+    },
+    {
+      "scenario": "S18",
+      "finding": "F03",
+      "case": "epoch ledger full after retired entries",
+      "expected_result": "503 for new identity, no eviction; retired identity remains rejected",
+      "source_controls": [],
+      "execution": "not_run",
+      "status": "traceability_gap_pending_W02_addendum_and_directed_runtime"
+    },
+    {
+      "scenario": "S19",
+      "finding": "OBS02",
+      "case": "drop HTTP response/connection without targeted cancel; then explicit cancel or lease expires",
+      "expected_result": "disconnect alone no cancellation; observe owner and resources unchanged until authorized cancel/defined expiry; exactly one retirement",
+      "source_controls": [],
+      "execution": "not_run",
+      "status": "traceability_gap_pending_W02_addendum_and_directed_runtime"
+    },
+    {
+      "scenario": "S20",
+      "finding": "F02/F03",
+      "case": "unauthorized lease renewal, then expiry",
+      "expected_result": "403, lease unchanged; retire only matching producer on expiry",
+      "source_controls": [],
+      "execution": "not_run",
+      "status": "traceability_gap_pending_W02_addendum_and_directed_runtime"
+    }
+  ],
+  "limits": "No new C# tests executed. Does not replace the Worker-02 addendum ordered by Direction. Historical crosswalk unchanged."
+}

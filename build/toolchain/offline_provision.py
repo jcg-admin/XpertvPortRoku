@@ -1,5 +1,7 @@
 """Entrada offline por consumidor; sin recuperación de red implícita."""
 import argparse
+from contextlib import contextmanager
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,9 +10,10 @@ import subprocess
 import platform
 import re
 import tarfile
+import tempfile
 import zipfile
 
-from acquire_x02 import selected, sha, verify
+from acquire_x02 import safe_path, selected, sha, verify
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / 'build/toolchain/x02-lots.json'
@@ -32,6 +35,36 @@ def check_lot(plan, lot, payload, approval, plan_hash):
                 not d.get('license') or not d.get('notice_reference')):
             raise ValueError('Licencia/custodia pendiente: ' + row['file'])
     return rows
+
+
+
+def load_approval(path, expected):
+    """Verifica la identidad comunicada por Dirección antes de leer su JSON."""
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('Identidad de adjudicación incorrecta')
+    return json.loads(raw)
+
+
+@contextmanager
+def verified_stage(plan, lot, payload, approval, plan_hash):
+    """Copia a un área privada y reverifica los bytes antes de consumirlos."""
+    rows = check_lot(plan, lot, payload, approval, plan_hash)
+    with tempfile.TemporaryDirectory(prefix='xpr-verified-') as directory:
+        stage = Path(directory)
+        for row in rows:
+            dest = safe_path(stage, row['file'])
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(safe_path(payload, row['file']), dest)
+        check_lot(plan, lot, stage, approval, plan_hash)
+        yield stage
+
+
+def verify_net48(package):
+    """Comprueba presencia de la referencia; no cualifica su compilación."""
+    with zipfile.ZipFile(package) as archive:
+        if 'build/.NETFramework/v4.8/mscorlib.dll' not in archive.namelist():
+            raise ValueError('Faltan referencias net48')
 
 
 def run(args, cwd=None, env=None, capture=False):
@@ -112,6 +145,7 @@ def provision(lot, payload, approval, dest):
             digest, name = line.split()
             if sha(sdk / name) != digest:
                 raise ValueError('Compilador incorrecto: ' + name)
+        verify_net48(payload / 'binary/net48.nupkg')
         shutil.copyfile(payload / 'binary/net48.nupkg', dest / 'net48.nupkg')
         env.update(DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(dest / 'home'))
         version = run([str(sdk / 'dotnet'), '--version'], env=env,
@@ -166,15 +200,18 @@ def main():
     p.add_argument('approval', type=Path)
     p.add_argument('dest', type=Path)
     p.add_argument('--check-only', action='store_true')
+    p.add_argument('--approval-sha256', required=True)
     args = p.parse_args()
-    approval = json.loads(args.approval.read_bytes())
+    approval = load_approval(args.approval, args.approval_sha256)
     if args.check_only:
         rows = check_lot(json.loads(PLAN.read_bytes()), args.lot,
                          args.payload.absolute(), approval, sha(PLAN))
         print(f'{len(rows)} distribuciones verificadas y autorizadas; sin instalar')
     else:
-        provision(args.lot, args.payload.absolute(), approval,
-                  args.dest.absolute())
+        plan = json.loads(PLAN.read_bytes())
+        with verified_stage(plan, args.lot, args.payload.absolute(),
+                            approval, sha(PLAN)) as stage:
+            provision(args.lot, stage, approval, args.dest.absolute())
 
 
 if __name__ == '__main__':
