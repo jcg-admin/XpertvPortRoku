@@ -1,0 +1,2848 @@
+{
+  "Bridge": {
+    "10-optimized": {
+      "clr": {
+        "assembly": "XuperTV-Puente-PC@0.0.0.0",
+        "entry": "XuperTvBridge.Program::Main()->void",
+        "flags": 1,
+        "mvid": "c1032c19-3b65-40c3-867d-9d1d845a869e",
+        "references": [
+          "System.Drawing@4.0.0.0",
+          "System.Web.Extensions@4.0.0.0",
+          "System.Windows.Forms@4.0.0.0",
+          "System@4.0.0.0",
+          "mscorlib@4.0.0.0"
+        ],
+        "runtime": "v4.0.30319",
+        "tables": {
+          "Assembly": 1,
+          "AssemblyRef": 5,
+          "Constant": 3,
+          "CustomAttribute": 37,
+          "Field": 65,
+          "GenericParam": 10,
+          "MemberRef": 279,
+          "MethodDef": 76,
+          "MethodSemantics": 10,
+          "MethodSpec": 1,
+          "Module": 1,
+          "NestedClass": 8,
+          "Param": 89,
+          "Property": 10,
+          "PropertyMap": 2,
+          "StandAloneSig": 29,
+          "TypeDef": 13,
+          "TypeRef": 126,
+          "TypeSpec": 29
+        }
+      },
+      "diagnostics": {},
+      "exit": 0,
+      "metrics": {
+        "bodies": 76,
+        "call_sites": 906,
+        "constructors": 13,
+        "delegate_sites": 17,
+        "event_subscriptions": 8,
+        "exception_regions": 49,
+        "generated_types": 9,
+        "instructions": 4403,
+        "methods": 76
+      },
+      "pe": {
+        "certificate_bytes": 0,
+        "flags": 34,
+        "imports": {
+          "mscoree.dll": [
+            "_CorExeMain"
+          ]
+        },
+        "machine": 332,
+        "magic": 267,
+        "sections": {
+          ".reloc": "6b32ad6304560d08a770272e1881ca04c73b52fbaff24e96632b6898d20f083c",
+          ".rsrc": "e5b28c102b6708fe26d4fa592f5a345b52dbe79453d622e379e32f490300f547",
+          ".text": "bbaf16b7aaf0b713bcf456e74047be72db7b001e1017e9ed61db33a454e9b407"
+        },
+        "subsystem": 2,
+        "timestamp": 2529061878
+      },
+      "resources": {},
+      "sha256": "bc8a4934bc2e2d0e0d0745d45a02983f9e3fadc5b15ed46cadf1fdd1fb4a49c5",
+      "size": 38912
+    },
+    "12-diagnostic": {
+      "clr": {
+        "assembly": "XuperTV-Puente-PC@0.0.0.0",
+        "entry": "XuperTvBridge.Program::Main()->void",
+        "flags": 1,
+        "mvid": "f020e9b3-f2de-4948-831c-95b12ac8e102",
+        "references": [
+          "System.Drawing@4.0.0.0",
+          "System.Web.Extensions@4.0.0.0",
+          "System.Windows.Forms@4.0.0.0",
+          "System@4.0.0.0",
+          "mscorlib@4.0.0.0"
+        ],
+        "runtime": "v4.0.30319",
+        "tables": {
+          "Assembly": 1,
+          "AssemblyRef": 5,
+          "Constant": 3,
+          "CustomAttribute": 47,
+          "Field": 67,
+          "GenericParam": 10,
+          "MemberRef": 282,
+          "MethodDef": 80,
+          "MethodSemantics": 10,
+          "MethodSpec": 1,
+          "Module": 1,
+          "NestedClass": 9,
+          "Param": 90,
+          "Property": 10,
+          "PropertyMap": 2,
+          "StandAloneSig": 35,
+          "TypeDef": 17,
+          "TypeRef": 130,
+          "TypeSpec": 29
+        }
+      },
+      "diagnostics": {},
+      "exit": 0,
+      "metrics": {
+        "bodies": 80,
+        "call_sites": 911,
+        "constructors": 16,
+        "delegate_sites": 17,
+        "event_subscriptions": 8,
+        "exception_regions": 49,
+        "generated_types": 11,
+        "instructions": 5680,
+        "methods": 80
+      },
+      "pe": {
+        "certificate_bytes": 0,
+        "flags": 34,
+        "imports": {
+          "mscoree.dll": [
+            "_CorExeMain"
+          ]
+        },
+        "machine": 332,
+        "magic": 267,
+        "sections": {
+          ".reloc": "2e30e6e77e114ee5826a963fc3277d8606320bf287a0124ab135824362b78903",
+          ".rsrc": "e5b28c102b6708fe26d4fa592f5a345b52dbe79453d622e379e32f490300f547",
+          ".text": "a30ffab186758e486517e5ad2c2af64d59ac2d985ff6e6e541c15fa3f3fc4733"
+        },
+        "subsystem": 2,
+        "timestamp": 3150822520
+      },
+      "resources": {},
+      "sha256": "01bc4a7b6d176e62d456044b8067cecfe7698587ecacc3ec42caa7ad28bd56d0",
+      "size": 41472
+    },
+    "12-optimized": {
+      "clr": {
+        "assembly": "XuperTV-Puente-PC@0.0.0.0",
+        "entry": "XuperTvBridge.Program::Main()->void",
+        "flags": 1,
+        "mvid": "9b6e6fba-d6e6-4893-90af-e3f031017bc6",
+        "references": [
+          "System.Drawing@4.0.0.0",
+          "System.Web.Extensions@4.0.0.0",
+          "System.Windows.Forms@4.0.0.0",
+          "System@4.0.0.0",
+          "mscorlib@4.0.0.0"
+        ],
+        "runtime": "v4.0.30319",
+        "tables": {
+          "Assembly": 1,
+          "AssemblyRef": 5,
+          "Constant": 3,
+          "CustomAttribute": 43,
+          "Field": 66,
+          "GenericParam": 10,
+          "MemberRef": 281,
+          "MethodDef": 78,
+          "MethodSemantics": 10,
+          "MethodSpec": 1,
+          "Module": 1,
+          "NestedClass": 8,
+          "Param": 89,
+          "Property": 10,
+          "PropertyMap": 2,
+          "StandAloneSig": 29,
+          "TypeDef": 15,
+          "TypeRef": 129,
+          "TypeSpec": 29
+        }
+      },
+      "diagnostics": {},
+      "exit": 0,
+      "metrics": {
+        "bodies": 78,
+        "call_sites": 908,
+        "constructors": 15,
+        "delegate_sites": 17,
+        "event_subscriptions": 8,
+        "exception_regions": 49,
+        "generated_types": 9,
+        "instructions": 4412,
+        "methods": 78
+      },
+      "pe": {
+        "certificate_bytes": 0,
+        "flags": 34,
+        "imports": {
+          "mscoree.dll": [
+            "_CorExeMain"
+          ]
+        },
+        "machine": 332,
+        "magic": 267,
+        "sections": {
+          ".reloc": "aafcff0e31d1ccc237d312a99852b401b4d3560e309a4fdf22ed5cf90634a6ee",
+          ".rsrc": "e5b28c102b6708fe26d4fa592f5a345b52dbe79453d622e379e32f490300f547",
+          ".text": "7b4b5e2360d1cf38c4cea0852c74171d110e0b67d8f0fda489f27b88d197ef83"
+        },
+        "subsystem": 2,
+        "timestamp": 3359950487
+      },
+      "resources": {},
+      "sha256": "5040e603816440cdce95e0e4817b2953c371443ddb6beb85962ba4a39c2d4241",
+      "size": 38912
+    },
+    "5-optimized": {
+      "diagnostics": {
+        "CS8026": 1
+      },
+      "exit": 1
+    },
+    "comparison": {
+      "added": [
+        "Microsoft.CodeAnalysis.EmbeddedAttribute::.ctor()->void instance",
+        "System.Runtime.CompilerServices.RefSafetyRulesAttribute::.ctor(i4)->void instance",
+        "XuperTvBridge.BridgeForm+<>c::.cctor()->void",
+        "XuperTvBridge.BridgeForm+<>c::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c::<ProbeAudioTracks>b__45_0(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4 instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass40_0::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass40_0::<AcceptLoop>b__0(object)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::<ProbeAudioTracks>b__1()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::<ProbeAudioTracks>b__2(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::<LaunchTranscode>b__0(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::<LaunchTranscode>b__1(object,System.EventArgs)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass48_0::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass48_0::<KillActiveStream>b__0(object)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass62_0::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass62_0::<SetStreamLabel>b__0()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass63_0::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass63_0::<Log>b__0()->void instance",
+        "XuperTvBridge.BridgeForm::<.ctor>b__33_0(object,System.EventArgs)->void instance",
+        "XuperTvBridge.BridgeForm::<.ctor>b__33_1(object,System.Windows.Forms.FormClosingEventArgs)->void instance",
+        "XuperTvBridge.BridgeForm::<BeginSetup>b__36_0(object)->void instance",
+        "XuperTvBridge.BridgeForm::<BeginSetup>b__36_1()->void instance",
+        "XuperTvBridge.BridgeForm::<InitializeUi>b__34_0(object,System.EventArgs)->void instance",
+        "XuperTvBridge.BridgeForm::<InitializeUi>b__34_1(object,System.EventArgs)->void instance"
+      ],
+      "counts": {
+        "added": 25,
+        "changed": 32,
+        "removed": 23,
+        "same_normalized": 21
+      },
+      "removed": [
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass20::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass22::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass22::<ProbeAudioTracks>b__1d()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass25::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass25::<ProbeAudioTracks>b__1c(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2b(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2c(object,System.EventArgs)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass33::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass33::<KillActiveStream>b__31(object)->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass39::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass39::<SetStreamLabel>b__37()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass3d::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass3d::<Log>b__3b()->void instance",
+        "XuperTvBridge.BridgeForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+        "XuperTvBridge.BridgeForm::<.ctor>b__1(object,System.Windows.Forms.FormClosingEventArgs)->void instance",
+        "XuperTvBridge.BridgeForm::<BeginSetup>b__11(object)->void instance",
+        "XuperTvBridge.BridgeForm::<BeginSetup>b__12()->void instance",
+        "XuperTvBridge.BridgeForm::<InitializeUi>b__e(object,System.EventArgs)->void instance",
+        "XuperTvBridge.BridgeForm::<InitializeUi>b__f(object,System.EventArgs)->void instance",
+        "XuperTvBridge.BridgeForm::<ProbeAudioTracks>b__1e(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4"
+      ],
+      "shared": {
+        "<>f__AnonymousType0`5::.ctor(!0,!1,!2,!3,!4)->void instance": {
+          "normalized": "841b61338e8ebbbcb195f82210f7c4cba5ce5e499dd9062f4b29cff8fd6c1d7d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::Equals(object)->bool instance": {
+          "normalized": "0920730f1dd6819c9d7de5bbc5ebf5302d9b37a576981bb669c47f3abeae8ba5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "<>f__AnonymousType0`5::GetHashCode()->i4 instance": {
+          "normalized": "215b07a78e5b03aea78656e9d38cc1f1b14f02e13555ef7254d2787bd6a97c1a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "<>f__AnonymousType0`5::ToString()->string instance": {
+          "extra_calls": {
+            "call System.String::Format(System.IFormatProvider,string,object[])->string": 1,
+            "callvirt System.Object::ToString()->string instance": 4
+          },
+          "missing_calls": {
+            "callvirt System.Text.StringBuilder::Append(object)->System.Text.StringBuilder instance": 5,
+            "callvirt System.Text.StringBuilder::Append(string)->System.Text.StringBuilder instance": 6,
+            "newobj System.Text.StringBuilder::.ctor()->void instance": 1
+          },
+          "normalized": "153ea31ea828157b39ca653598d2d5a0f09adb05b9abaac25b84c40a2166f565",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "<>f__AnonymousType0`5::get_encoder()->!2 instance": {
+          "normalized": "36fcfd917183d711e8453ffe3a1729da7bd34f16e3464d5c30f00744fe6b2fdd",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_ip()->!3 instance": {
+          "normalized": "94b8945bd33711210a9a9ce885d3fa66cd58c7ea1d3d72a2f4f9a2b065f68ed8",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_name()->!1 instance": {
+          "normalized": "d59b33d34aceadf7d6153fbd6cb9645af0fb2924a3011c7131d39c7344320d4a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_ok()->!0 instance": {
+          "normalized": "ea984216e51374f2af90d73e6e98b3c030bf9cfc8c6df6d2c9c66b3789e3f0c2",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_port()->!4 instance": {
+          "normalized": "dc991ea632cc4cd37384124c4f1d1bc3349d5bcab9ccac2d769a1941b1e001c7",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::.ctor(!0,!1,!2,!3,!4)->void instance": {
+          "normalized": "e239a428310b00f38ff85cdcaa3538a57596fe4d59c44fe68f07650cb04db83c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::Equals(object)->bool instance": {
+          "normalized": "d72cc668e4b2aeee25106e1a6f7183e0848af58dac6e114fcfc94862405b5168",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "<>f__AnonymousType1`5::GetHashCode()->i4 instance": {
+          "normalized": "b85cb4e7423fdf5ea5e6e02c319e208645a6d87b702c9691811c99decd77fa6b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "<>f__AnonymousType1`5::ToString()->string instance": {
+          "extra_calls": {
+            "call System.String::Format(System.IFormatProvider,string,object[])->string": 1,
+            "callvirt System.Object::ToString()->string instance": 4
+          },
+          "missing_calls": {
+            "callvirt System.Text.StringBuilder::Append(object)->System.Text.StringBuilder instance": 5,
+            "callvirt System.Text.StringBuilder::Append(string)->System.Text.StringBuilder instance": 6,
+            "newobj System.Text.StringBuilder::.ctor()->void instance": 1
+          },
+          "normalized": "ef7ada75bbcce16610f6e10721e1d3a97b8e74491c1f7509711ec14f143f1051",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "<>f__AnonymousType1`5::get_audioCount()->!4 instance": {
+          "normalized": "b746e4db50afeb0773574ff99765b44d470395a3d31b38f6b5eb5d60edb3441b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_encoder()->!3 instance": {
+          "normalized": "e206cdd9169db7a5051cc1135f7b6a0ebbf7fb8d16e7128dfffe2ceeb0a04d2e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_ok()->!0 instance": {
+          "normalized": "b32be3e20ff1db0d06bcbbcd95121decf2428e6bdd2cee038f8f271f7ff44667",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_playUrl()->!2 instance": {
+          "normalized": "cd920eabf2e35144df5605b8708e88ccc4c0257e154f428bf9f375faea0fa19a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_sid()->!1 instance": {
+          "normalized": "83d2014656b7986794bb4876df676110b83f4ee7d46113bd02fd4c766987fa54",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm+AudioTrackInfo::.ctor()->void instance": {
+          "normalized": "03bfdc737263c0e930cd4a37d06aafe99e44eb3b5210e5b5e78843cb0890cda3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::.cctor()->void": {
+          "normalized": "c19626930eaa87ab2bf09a4a30e823ba86140a359956aadbc809bcbdf92c6299",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::.ctor()->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvBridge.BridgeForm::<.ctor>b__33_0(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm::<.ctor>b__33_1(object,System.Windows.Forms.FormClosingEventArgs)->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvBridge.BridgeForm::<.ctor>b__0(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm::<.ctor>b__1(object,System.Windows.Forms.FormClosingEventArgs)->void instance": 1
+          },
+          "normalized": "2a4323e5c1f8f127f29e09aa5d05785a1a4eeca5d112bdbc230aeeb2291a3cd6",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::AcceptLoop()->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass40_0::<AcceptLoop>b__0(object)->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass40_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance": 1
+          },
+          "normalized": "cfe2ec02dde50fd623c7956f9dd807da7da7c7095cc2bf4c2aab7ad23a06198a",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::AppendLog(string)->void instance": {
+          "normalized": "1efc6920f54e16c0b6d6365a1787bc6857033dec8ae7d09d961e55576dde365f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::BeginSetup()->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvBridge.BridgeForm::<BeginSetup>b__36_0(object)->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvBridge.BridgeForm::<BeginSetup>b__11(object)->void instance": 1
+          },
+          "normalized": "71e36ac28e053e5e421e214cad412f94e73876cc4294f0759ae14cabe8f491f7",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::BtnFirewall_Click(object,System.EventArgs)->void instance": {
+          "extra_calls": {
+            "call System.Diagnostics.Process::WaitForExit()->void instance": 1,
+            "call System.Int32::ToString()->string instance": 2,
+            "call System.String::Concat(string,string)->string": 1,
+            "call System.String::Concat(string,string,string)->string": 1
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object)->string": 1,
+            "call System.String::Concat(object,object,object)->string": 1,
+            "callvirt System.Diagnostics.Process::WaitForExit()->void instance": 1
+          },
+          "normalized": "e4c6e54a3d9dbc8b33a9907f6ed4263422600fbb379060305c32143ac46a55d8",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ClassifyAudioTrack(string,string,i4,string&,string&,i4&)->void": {
+          "extra_calls": {
+            "call System.Int32::ToString()->string instance": 1,
+            "call System.String::Concat(string,string)->string": 1
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object)->string": 1
+          },
+          "normalized": "7aadf35fa90d370f426a1131993a69f579a08a7f5200a3aa176bb959d8ae6119",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::CleanupOldTempDirs()->void": {
+          "normalized": "31359835904b73724bba40a9a041fdedf7d0ebe9449decf6f063c20670b810c4",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::DetectEncoder(string)->string": {
+          "normalized": "7cf15dff1e7ba439222837b89f6c65b83736eb7f83e1a649f3f0eef2ed7b70b3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::DetectLanIp()->string": {
+          "normalized": "e5202d2e3572dd678d313b2a1ed585f0391730351371964904c96b69fc24ef0b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::FindFfmpeg()->string": {
+          "normalized": "229de6b7d617b526b2774d35f1cf68a2c8ec2031e8487c677684d1cfffef8e45",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::GetBridgeTempRoot()->string": {
+          "normalized": "8323dc3dfd028e7a4e2bcbf7817b2aeeed2ca3a179bc5ff8ef65474e46ae257d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::HandleClient(System.Net.Sockets.TcpClient)->void instance": {
+          "extra_calls": {
+            "call System.Int32::ToString()->string instance": 1,
+            "call System.String::Concat(string,string,string)->string": 1
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object,object)->string": 1
+          },
+          "normalized": "fc293a8daa000697ada63279f6eb4aca9a5bb20c45a1e0dc17e5f68819aff83f",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::HandleHlsFile(System.Net.Sockets.NetworkStream,string)->void instance": {
+          "normalized": "9982cd7f3251c23f5601983ca219f688c1c0b11d432fa1c794c0bdcf67ca6107",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::HandleSession(System.Net.Sockets.NetworkStream,string,string)->void instance": {
+          "extra_calls": {
+            "call System.Int32::ToString()->string instance": 1,
+            "call System.String::Concat(string,string,string)->string": 2,
+            "call System.String::Concat(string,string,string,string)->string": 2
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object,object)->string": 1,
+            "call System.String::Format(string,object)->string": 1,
+            "call System.String::Format(string,object,object)->string": 2
+          },
+          "normalized": "3fe07dbe35d826ecd5bf1790c5de6633e2e7bb43282b2b96d500cf4c21b1dda8",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::InitializeUi()->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvBridge.BridgeForm::<InitializeUi>b__34_0(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm::<InitializeUi>b__34_1(object,System.EventArgs)->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvBridge.BridgeForm::<InitializeUi>b__e(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm::<InitializeUi>b__f(object,System.EventArgs)->void instance": 1
+          },
+          "normalized": "41f69a73e428378626a087ae5081bd59572a5791f5af1187a75f3a6d33681478",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::KillActiveStream()->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass48_0::<KillActiveStream>b__0(object)->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass48_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass33::<KillActiveStream>b__31(object)->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass33::.ctor()->void instance": 1
+          },
+          "normalized": "2a1cc4d4b62918c60ab3857337d7701a54a53d3c8c03bc9ff4b63f98994e3ced",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::LaunchTranscode(string,string,string,string,System.Collections.Generic.Dictionary`2<string,string>,string,i4,System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>,bool)->bool instance": {
+          "extra_calls": {
+            "call System.Int32::ToString()->string instance": 2,
+            "call System.String::Concat(string,string)->string": 1,
+            "call System.String::Concat(string,string,string)->string": 2,
+            "call System.String::Concat(string[])->string": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::<LaunchTranscode>b__0(object,System.Diagnostics.DataReceivedEventArgs)->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::<LaunchTranscode>b__1(object,System.EventArgs)->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object)->string": 1,
+            "call System.String::Concat(object,object,object)->string": 1,
+            "call System.String::Format(string,object)->string": 1,
+            "call System.String::Format(string,object[])->string": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2b(object,System.Diagnostics.DataReceivedEventArgs)->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2c(object,System.EventArgs)->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass2d::.ctor()->void instance": 1
+          },
+          "normalized": "dae8001df9996a071956c7bd83bef9eae7c068be5acd50b0bc6e4a7713f39b1f",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::Log(string)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass63_0::<Log>b__0()->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass63_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass3d::<Log>b__3b()->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass3d::.ctor()->void instance": 1
+          },
+          "normalized": "d692e92964dbeaef7e012173b5dfb99d3fffdac54934d77ee6264adff1f23734",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::MakeBtn(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance": {
+          "normalized": "cefbb42ce515714928377ff89519df1e102bdeac053b9ed6db7f6bd1eb289934",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ProbeAudioTracks(string,System.Collections.Generic.Dictionary`2<string,string>,string)->System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo> instance": {
+          "extra_calls": {
+            "call System.String::Concat(string,string,string)->string": 1,
+            "call System.String::Concat(string[])->string": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c::<ProbeAudioTracks>b__45_0(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4 instance": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::<ProbeAudioTracks>b__1()->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::<ProbeAudioTracks>b__2(object,System.Diagnostics.DataReceivedEventArgs)->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "call System.String::Format(string,object)->string": 1,
+            "call System.String::Format(string,object,object)->string": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass22::<ProbeAudioTracks>b__1d()->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass25::<ProbeAudioTracks>b__1c(object,System.Diagnostics.DataReceivedEventArgs)->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm::<ProbeAudioTracks>b__1e(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass20::.ctor()->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass22::.ctor()->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass25::.ctor()->void instance": 1
+          },
+          "normalized": "6ddba4b1dc20581408acf84cac8e1665310279e94beab20997a4161ca8c4cdec",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ReadHttpRequest(System.Net.Sockets.NetworkStream,string&,string&,System.Collections.Generic.Dictionary`2<string,string>&,u1[]&)->bool": {
+          "normalized": "01057546d93ef0c567fce37862b64ab8dc4e8f2e2a44f9f980fa190968bcf457",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ReadSharedBytes(string)->u1[]": {
+          "normalized": "c8dc72640c1f2cb90776c679a4d262b3eeb2b6c54945926d73c30c8f40ba8d42",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ReadSharedText(string)->string": {
+          "normalized": "3edd1b94f2e4b82a6b717f851b5f913a7ca0dc6e3c989e32643dd199cc8aa487",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::SanitizeIsoLang(string)->string": {
+          "extra_calls": {
+            "call System.String::get_Chars(i4)->char instance": 1,
+            "call System.String::get_Length()->i4 instance": 1
+          },
+          "missing_calls": {},
+          "normalized": "cd82fca993fb636e54fc25c96f86fcbbf2fd8b04dcef34104d18e8a06d9082d7",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::SendBytes(System.Net.Sockets.NetworkStream,i4,string,u1[],string)->void": {
+          "normalized": "b23b07dda2db7f788bb6ed88d00c60c6866e3f81e12eca9b558dc7d50fc2eb41",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::SendJson(System.Net.Sockets.NetworkStream,i4,string)->void": {
+          "normalized": "b130a273a8182c5935f9936ead54ab05bfd19b1a41a1eb7be88f959e9abbf524",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::SendText(System.Net.Sockets.NetworkStream,i4,string,string,string)->void": {
+          "normalized": "ae2289f76ef57a0c7b9b1c79018a807d922a39e5e479b902f8bee2baaf721dd2",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::SetStreamLabel(string)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass62_0::<SetStreamLabel>b__0()->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass62_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass39::<SetStreamLabel>b__37()->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass39::.ctor()->void instance": 1
+          },
+          "normalized": "1aad6000114c79c29485138e92443a982c79be819436b70442b36d16ce371734",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ShutdownAll()->void instance": {
+          "normalized": "fc79c033d9b349275be80c2e5b1cf859654e57333413d72e723e86b0f88b630e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::StartServer()->void instance": {
+          "extra_calls": {
+            "call System.Int32::ToString()->string instance": 2,
+            "call System.String::Concat(string,string)->string": 1,
+            "call System.String::Concat(string,string,string,string)->string": 1
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object)->string": 1,
+            "call System.String::Concat(object[])->string": 1
+          },
+          "normalized": "48b400b2e99297a7045be537f75bca80ad8afcdaf0362c53524d5cc6ee8731cd",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::StopServer()->void instance": {
+          "normalized": "9b5efea7b2dbe10d7c931dd2be6459eb2ac7b42d06914e2da60e1e78e8a8d5ea",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::ToStrDict(object)->System.Collections.Generic.Dictionary`2<string,string>": {
+          "normalized": "b2eb6575b7635301b05f4ca57585f6eea6a77ba1bae8d4f1d1df9a017ba184d3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.Program::Main()->void": {
+          "normalized": "bd9c6e34f7045e763f8545124e9a562d9b8b1292dcd15f291fb257fdba3fac93",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        }
+      }
+    },
+    "compiler": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+    "csharp": "1b02caca4267176b8bb85418ae7ddb2ed6bb909f29cb42d35ae083367bfc3b9e",
+    "historical": {
+      "clr": {
+        "assembly": "XuperTV-Puente-PC@0.0.0.0",
+        "entry": "XuperTvBridge.Program::Main()->void",
+        "flags": 1,
+        "mvid": "53ca9e99-de82-4f98-b658-93d3ba4ee187",
+        "references": [
+          "System.Drawing@4.0.0.0",
+          "System.Web.Extensions@4.0.0.0",
+          "System.Windows.Forms@4.0.0.0",
+          "System@4.0.0.0",
+          "mscorlib@4.0.0.0"
+        ],
+        "runtime": "v4.0.30319",
+        "tables": {
+          "Assembly": 1,
+          "AssemblyRef": 5,
+          "Constant": 3,
+          "CustomAttribute": 39,
+          "Field": 67,
+          "GenericParam": 10,
+          "MemberRef": 280,
+          "MethodDef": 76,
+          "MethodSemantics": 10,
+          "MethodSpec": 1,
+          "Module": 1,
+          "NestedClass": 9,
+          "Param": 89,
+          "Property": 10,
+          "PropertyMap": 2,
+          "StandAloneSig": 31,
+          "TypeDef": 14,
+          "TypeRef": 124,
+          "TypeSpec": 28
+        }
+      },
+      "metrics": {
+        "bodies": 76,
+        "call_sites": 911,
+        "constructors": 13,
+        "delegate_sites": 17,
+        "event_subscriptions": 8,
+        "exception_regions": 49,
+        "generated_types": 10,
+        "instructions": 4410,
+        "methods": 76
+      },
+      "pe": {
+        "certificate_bytes": 0,
+        "flags": 258,
+        "imports": {
+          "mscoree.dll": [
+            "_CorExeMain"
+          ]
+        },
+        "machine": 332,
+        "magic": 267,
+        "sections": {
+          ".reloc": "2a57e4bcee13b7ef2345aef5c075934924ea3a6923908201090f22d419f76ce6",
+          ".rsrc": "cf14beb4867d075043f9ba9411f8f391ef56c9c669c82c346285399043e6d957",
+          ".text": "5186242d8cd30df970c05d1f99d8032bb1979835da36656f82a3b5497e88eb5d"
+        },
+        "subsystem": 2,
+        "timestamp": 1795716987
+      },
+      "resources": {},
+      "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "size": 39424
+    },
+    "language_control": {
+      "added": [
+        "Microsoft.CodeAnalysis.EmbeddedAttribute::.ctor()->void instance",
+        "System.Runtime.CompilerServices.RefSafetyRulesAttribute::.ctor(i4)->void instance"
+      ],
+      "counts": {
+        "added": 2,
+        "removed": 0,
+        "same_normalized": 76
+      }
+    },
+    "optimization_control": {
+      "added": [
+        "<PrivateImplementationDetails>::ComputeStringHash(string)->u4",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_1::.ctor()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_1::<ProbeAudioTracks>b__1()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_1::<ProbeAudioTracks>b__2(object,System.Diagnostics.DataReceivedEventArgs)->void instance"
+      ],
+      "counts": {
+        "added": 4,
+        "changed": 58,
+        "removed": 2,
+        "same_normalized": 18
+      },
+      "removed": [
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::<ProbeAudioTracks>b__1()->void instance",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::<ProbeAudioTracks>b__2(object,System.Diagnostics.DataReceivedEventArgs)->void instance"
+      ],
+      "shared": {
+        "<>f__AnonymousType0`5::.ctor(!0,!1,!2,!3,!4)->void instance": {
+          "normalized": "841b61338e8ebbbcb195f82210f7c4cba5ce5e499dd9062f4b29cff8fd6c1d7d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::Equals(object)->bool instance": {
+          "normalized": "f0e82f7b7749b491eab68bd521aa3428519335ee0223a08ffa1f9cc78d1973c7",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "<>f__AnonymousType0`5::GetHashCode()->i4 instance": {
+          "normalized": "215b07a78e5b03aea78656e9d38cc1f1b14f02e13555ef7254d2787bd6a97c1a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::ToString()->string instance": {
+          "normalized": "153ea31ea828157b39ca653598d2d5a0f09adb05b9abaac25b84c40a2166f565",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_encoder()->!2 instance": {
+          "normalized": "36fcfd917183d711e8453ffe3a1729da7bd34f16e3464d5c30f00744fe6b2fdd",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_ip()->!3 instance": {
+          "normalized": "94b8945bd33711210a9a9ce885d3fa66cd58c7ea1d3d72a2f4f9a2b065f68ed8",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_name()->!1 instance": {
+          "normalized": "d59b33d34aceadf7d6153fbd6cb9645af0fb2924a3011c7131d39c7344320d4a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_ok()->!0 instance": {
+          "normalized": "ea984216e51374f2af90d73e6e98b3c030bf9cfc8c6df6d2c9c66b3789e3f0c2",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType0`5::get_port()->!4 instance": {
+          "normalized": "dc991ea632cc4cd37384124c4f1d1bc3349d5bcab9ccac2d769a1941b1e001c7",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::.ctor(!0,!1,!2,!3,!4)->void instance": {
+          "normalized": "e239a428310b00f38ff85cdcaa3538a57596fe4d59c44fe68f07650cb04db83c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::Equals(object)->bool instance": {
+          "normalized": "f6ccb7f2b8760b032ddf59c88234969a35f8092732cc24e0ee5f5ccc8198aeec",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "<>f__AnonymousType1`5::GetHashCode()->i4 instance": {
+          "normalized": "b85cb4e7423fdf5ea5e6e02c319e208645a6d87b702c9691811c99decd77fa6b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::ToString()->string instance": {
+          "normalized": "ef7ada75bbcce16610f6e10721e1d3a97b8e74491c1f7509711ec14f143f1051",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_audioCount()->!4 instance": {
+          "normalized": "b746e4db50afeb0773574ff99765b44d470395a3d31b38f6b5eb5d60edb3441b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_encoder()->!3 instance": {
+          "normalized": "e206cdd9169db7a5051cc1135f7b6a0ebbf7fb8d16e7128dfffe2ceeb0a04d2e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_ok()->!0 instance": {
+          "normalized": "b32be3e20ff1db0d06bcbbcd95121decf2428e6bdd2cee038f8f271f7ff44667",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_playUrl()->!2 instance": {
+          "normalized": "cd920eabf2e35144df5605b8708e88ccc4c0257e154f428bf9f375faea0fa19a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "<>f__AnonymousType1`5::get_sid()->!1 instance": {
+          "normalized": "83d2014656b7986794bb4876df676110b83f4ee7d46113bd02fd4c766987fa54",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "Microsoft.CodeAnalysis.EmbeddedAttribute::.ctor()->void instance": {
+          "normalized": "7ef695c3733d36830a6558fd5da816018c941f4c59b576fa96bef72db14d1d2a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "System.Runtime.CompilerServices.RefSafetyRulesAttribute::.ctor(i4)->void instance": {
+          "normalized": "b1373d51e7f03828fb9440d3fdc0a47b1c74869d4410220ddf0acbcf7175f1d7",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c::.cctor()->void": {
+          "normalized": "4d1362592290fa0dcb8da2309e53932b3c398b98a357d4e018309177d7049045",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm+<>c::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c::<ProbeAudioTracks>b__45_0(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4 instance": {
+          "normalized": "e151515f5052fdf3d501a6a1e70988b3e1f8053d97fcbb0240ad4c265dbf1875",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass40_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass40_0::<AcceptLoop>b__0(object)->void instance": {
+          "normalized": "b9a8cc6e26f4fcbce4513b389f13f82645820a1b90948a3c0e9856b6ae713cb5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::<LaunchTranscode>b__0(object,System.Diagnostics.DataReceivedEventArgs)->void instance": {
+          "normalized": "d61b6ad8798f4d68a774582277302b89ea52a447b8ba986a8b6ba55e6182707a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass46_0::<LaunchTranscode>b__1(object,System.EventArgs)->void instance": {
+          "normalized": "ebe2d1c231e556b4d0f62df39553ec49ba67f88fb664a9fe59c6aa48dae81ddf",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass48_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass48_0::<KillActiveStream>b__0(object)->void instance": {
+          "normalized": "f5c8f9db6ec3cc200c8024f17ca8128799f5b63d634ce5bbb45eeff30a955f56",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass62_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass62_0::<SetStreamLabel>b__0()->void instance": {
+          "normalized": "55beadf3ecce367eec2ca9749788a96fae37296ead8293c1f5d766d78015df84",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass63_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass63_0::<Log>b__0()->void instance": {
+          "normalized": "1018d8d4d585a8766843a7dbd88c213bae1ba8cea496ac60088537814ea806b1",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm+AudioTrackInfo::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::.cctor()->void": {
+          "normalized": "c19626930eaa87ab2bf09a4a30e823ba86140a359956aadbc809bcbdf92c6299",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvBridge.BridgeForm::.ctor()->void instance": {
+          "normalized": "2dc0800532d684b2bd39f3d5e960583d0d52c54150f181084f7de1206342c138",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::<.ctor>b__33_0(object,System.EventArgs)->void instance": {
+          "normalized": "b711fa8840c2326986a8d162552f3cc1ef877881c264f3d12a38aeb6eec46223",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::<.ctor>b__33_1(object,System.Windows.Forms.FormClosingEventArgs)->void instance": {
+          "normalized": "fae072deafaa5c047e05782f1df659f8cd0ab5307d67aec35dd90a1a02917b7a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::<BeginSetup>b__36_0(object)->void instance": {
+          "normalized": "2a9dc0b9dc871b3e444f02bcb58e44234ceaee310906547697d7a994a7475cc9",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::<BeginSetup>b__36_1()->void instance": {
+          "normalized": "c383c5ad991e4e85ae5e5c48a2d14c29a69b89801940fe7bea090a472308d4fc",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::<InitializeUi>b__34_0(object,System.EventArgs)->void instance": {
+          "normalized": "55964f10ac392f185304e26ab0dc463df5e21b861d17d5d47215e8083467299a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::<InitializeUi>b__34_1(object,System.EventArgs)->void instance": {
+          "normalized": "b07756651ae99d6b55bb0d7af56c36332523d5ce2b9880c5965bc96f641141fc",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::AcceptLoop()->void instance": {
+          "normalized": "c81590b6536cbb119393f4fb46778967ca22d4b6e309f9b2bac0fde4cdc511b4",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::AppendLog(string)->void instance": {
+          "normalized": "6ae7e2dac2fe76a012036ae675db8dd444ec2041808ab062c3439f3e24b0644e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::BeginSetup()->void instance": {
+          "normalized": "2a32020cde92bfbaa610269fa168ed9982d92f5d3c02ad5d96ce4ac9b332c4ca",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::BtnFirewall_Click(object,System.EventArgs)->void instance": {
+          "normalized": "47fb4e8e74043169c8089b58a260135ecd719794812d6daa2329c4fe70e1b5ec",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ClassifyAudioTrack(string,string,i4,string&,string&,i4&)->void": {
+          "normalized": "a19765910deaeb49a6ee36b9dacf028b46fb89e90762e0c22de8e45d5dc8ef0c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::CleanupOldTempDirs()->void": {
+          "normalized": "af44b9274fe45fdfbd5165896925e7b4dced9a779b6a35b98a83a0409a55caa5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::DetectEncoder(string)->string": {
+          "normalized": "fd33e5df9369006b971f2e35876e621677dcad3455d26a47c39a4bdf4bb4c44c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::DetectLanIp()->string": {
+          "normalized": "42136205c34f122d28cdc0ebe2a4100d936b48b812aacd522b47a7e97c121313",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::FindFfmpeg()->string": {
+          "normalized": "712d3c4a44cd81074f169b54f7355cbb4174dce472c7e303bbaed7c25baf37c4",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::GetBridgeTempRoot()->string": {
+          "normalized": "511888ae2311945cd32373fe902ed56167e1e0c603cadafbfec653abe64b8dbc",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::HandleClient(System.Net.Sockets.TcpClient)->void instance": {
+          "normalized": "e89307b054fab88082394b567cb255e9d02f51af79f1749e190d9bb9627c8104",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::HandleHlsFile(System.Net.Sockets.NetworkStream,string)->void instance": {
+          "normalized": "e6689d7efb605d78d21b81688f6000ab1d90a28c6d96e697db616f84926353bf",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::HandleSession(System.Net.Sockets.NetworkStream,string,string)->void instance": {
+          "normalized": "9b5ba602fd10ca72e907a04e17796e525863e0970c0823a5a6475f1bb4796950",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::InitializeUi()->void instance": {
+          "normalized": "b47473f4ac8ea20d62f618c9f50dfe344a165598f98cb833dff6fca89eb1f30e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::KillActiveStream()->void instance": {
+          "normalized": "4cbbfbdde05c86a2fa8a791c5d71e535212908304367e538b4ae4e383ad92fbc",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::LaunchTranscode(string,string,string,string,System.Collections.Generic.Dictionary`2<string,string>,string,i4,System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>,bool)->bool instance": {
+          "normalized": "b449f852bc5cc7dc03fc1f71c7eff45646708a732c48b4e6233a9c33fd8c744d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::Log(string)->void instance": {
+          "normalized": "c55adae018aca0f418ef29efaf20ac83cd2486a01cd248627e5a233745353d55",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::MakeBtn(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance": {
+          "normalized": "c5494c3582218efe335a43d696551d0aafb38ef30189d91fa4a326ffc2bfffa3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ProbeAudioTracks(string,System.Collections.Generic.Dictionary`2<string,string>,string)->System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo> instance": {
+          "extra_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass45_1::<ProbeAudioTracks>b__1()->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass45_1::<ProbeAudioTracks>b__2(object,System.Diagnostics.DataReceivedEventArgs)->void instance": 1,
+            "newobj XuperTvBridge.BridgeForm+<>c__DisplayClass45_1::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::<ProbeAudioTracks>b__1()->void instance": 1,
+            "ldftn XuperTvBridge.BridgeForm+<>c__DisplayClass45_0::<ProbeAudioTracks>b__2(object,System.Diagnostics.DataReceivedEventArgs)->void instance": 1
+          },
+          "normalized": "9a046d6db5817430eb3782d892ce6f6a9a356c2f03a0640a24ae5d1adcd69fc4",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ReadHttpRequest(System.Net.Sockets.NetworkStream,string&,string&,System.Collections.Generic.Dictionary`2<string,string>&,u1[]&)->bool": {
+          "normalized": "cb53e6cc44f4e88e5aa94d25f1a1c61380f5efe246611176e3968e2dde400eae",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ReadSharedBytes(string)->u1[]": {
+          "normalized": "cbda332f092845a0692e21ef028c8e0daded8bcbabeb35ea2cc286d3251f50b3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ReadSharedText(string)->string": {
+          "normalized": "3a5aa49319884cba78e133d73de3cce7055f507e34165753a9a01b1bb1ea972f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::SanitizeIsoLang(string)->string": {
+          "extra_calls": {
+            "call <PrivateImplementationDetails>::ComputeStringHash(string)->u4": 1
+          },
+          "missing_calls": {
+            "call System.String::get_Chars(i4)->char instance": 1,
+            "call System.String::get_Length()->i4 instance": 1
+          },
+          "normalized": "1de8d822133eb7af2bd6a262bc94b10c6814ece8b15be269e2b35e44e0378cc0",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::SendBytes(System.Net.Sockets.NetworkStream,i4,string,u1[],string)->void": {
+          "normalized": "e90afd1fdc1b7885bbf2b5522d0b3ea7d9f8d52c6cd5e4b7bb9d74caeb41fd2d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::SendJson(System.Net.Sockets.NetworkStream,i4,string)->void": {
+          "normalized": "198f94c3962528ac1b8bfec3eba2df83bd09ab39e541562d7fd6ed4363181103",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::SendText(System.Net.Sockets.NetworkStream,i4,string,string,string)->void": {
+          "normalized": "90ccf06a9743c4b21299af45cbc316b33b75b13095ab1e365c4a644228c27c65",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::SetStreamLabel(string)->void instance": {
+          "normalized": "2790b4a6824bd3386b2449bfc5c0e7cf385c21a5797ac9e82f095e8306bec2b1",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ShutdownAll()->void instance": {
+          "normalized": "3f95b63ba18ee280ca0594b4743d3818312cd3f904504b03b13d98b9e0f22d1d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::StartServer()->void instance": {
+          "normalized": "88921a6ee3f234e242e834ade7afd96121c22a7f5bf9da2a13c22bbc7fd49cb4",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::StopServer()->void instance": {
+          "normalized": "1b9a971b9182df25fd572bc1c3cd9db238b50e8af145057116c748ddd2b09772",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.BridgeForm::ToStrDict(object)->System.Collections.Generic.Dictionary`2<string,string>": {
+          "normalized": "65b0d7ab53c4a3bbb4867ef3dbeffa0128780f0925cef1e18024441df084ede5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvBridge.Program::Main()->void": {
+          "normalized": "ee50bb75ffe42abc64a8ae161df2efecadea13273f02cf6cfa6e194d41a7dc52",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        }
+      }
+    },
+    "options": [
+      "-nologo",
+      "-noconfig",
+      "-nostdlib+",
+      "-target:winexe",
+      "-platform:anycpu",
+      "-deterministic+"
+    ],
+    "original": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+    "package": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+    "references": [
+      "System.Drawing.dll",
+      "System.Web.Extensions.dll",
+      "System.Windows.Forms.dll",
+      "System.dll",
+      "mscorlib.dll"
+    ],
+    "types": {
+      "original": [
+        "<>f__AnonymousType0`5",
+        "<>f__AnonymousType1`5",
+        "<Module>",
+        "XuperTvBridge.BridgeForm",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass15",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass20",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass22",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass25",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass2d",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass33",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass39",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass3d",
+        "XuperTvBridge.BridgeForm+AudioTrackInfo",
+        "XuperTvBridge.Program"
+      ],
+      "recompiled": [
+        "<>f__AnonymousType0`5",
+        "<>f__AnonymousType1`5",
+        "<Module>",
+        "Microsoft.CodeAnalysis.EmbeddedAttribute",
+        "System.Runtime.CompilerServices.RefSafetyRulesAttribute",
+        "XuperTvBridge.BridgeForm",
+        "XuperTvBridge.BridgeForm+<>c",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass40_0",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass45_0",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass46_0",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass48_0",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass62_0",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass63_0",
+        "XuperTvBridge.BridgeForm+AudioTrackInfo",
+        "XuperTvBridge.Program"
+      ]
+    }
+  },
+  "Installer": {
+    "10-optimized": {
+      "clr": {
+        "assembly": "XuperTV-Instalador@0.0.0.0",
+        "entry": "XuperTvInstaller.MainForm::Main()->void",
+        "flags": 1,
+        "mvid": "5b13a1b2-dd9a-453b-82b4-925863dfc874",
+        "references": [
+          "System.Core@4.0.0.0",
+          "System.Drawing@4.0.0.0",
+          "System.Windows.Forms@4.0.0.0",
+          "System.Xml@4.0.0.0",
+          "System@4.0.0.0",
+          "mscorlib@4.0.0.0"
+        ],
+        "runtime": "v4.0.30319",
+        "tables": {
+          "Assembly": 1,
+          "AssemblyRef": 6,
+          "Constant": 4,
+          "CustomAttribute": 49,
+          "Field": 78,
+          "ManifestResource": 1,
+          "MemberRef": 243,
+          "MethodDef": 88,
+          "MethodSemantics": 16,
+          "Module": 1,
+          "NestedClass": 15,
+          "Param": 81,
+          "Property": 8,
+          "PropertyMap": 1,
+          "StandAloneSig": 28,
+          "TypeDef": 18,
+          "TypeRef": 129,
+          "TypeSpec": 10
+        }
+      },
+      "diagnostics": {},
+      "exit": 0,
+      "metrics": {
+        "bodies": 88,
+        "call_sites": 939,
+        "constructors": 18,
+        "delegate_sites": 28,
+        "event_subscriptions": 10,
+        "exception_regions": 42,
+        "generated_types": 15,
+        "instructions": 3745,
+        "methods": 88
+      },
+      "pe": {
+        "certificate_bytes": 0,
+        "flags": 34,
+        "imports": {
+          "mscoree.dll": [
+            "_CorExeMain"
+          ]
+        },
+        "machine": 332,
+        "magic": 267,
+        "sections": {
+          ".reloc": "af93c7f0bb30fe0cd96ad38507d87547054230d73aec0b21c2f57bdd523fd1eb",
+          ".rsrc": "e5931aedcd2a541f5a1e51f866a48b9a66af03214b5f6083b12cb1f1a8d37615",
+          ".text": "cd94e03af375f3f927f199d429c6541a9ba9206e5fc8e4e29fe7564193d6545a"
+        },
+        "subsystem": 2,
+        "timestamp": 3733650091
+      },
+      "resources": {
+        "XuperTV-v3-fixed.zip": [
+          1480538,
+          "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64"
+        ]
+      },
+      "sha256": "f34cc0fcc5afcc5e0a8bf48fce5c57f854d0b575dee0e61a53874fe289168b68",
+      "size": 1518080
+    },
+    "12-diagnostic": {
+      "clr": {
+        "assembly": "XuperTV-Instalador@0.0.0.0",
+        "entry": "XuperTvInstaller.MainForm::Main()->void",
+        "flags": 1,
+        "mvid": "dbb24094-ee08-4656-9e0a-89777ddecb71",
+        "references": [
+          "System.Core@4.0.0.0",
+          "System.Drawing@4.0.0.0",
+          "System.Windows.Forms@4.0.0.0",
+          "System.Xml@4.0.0.0",
+          "System@4.0.0.0",
+          "mscorlib@4.0.0.0"
+        ],
+        "runtime": "v4.0.30319",
+        "tables": {
+          "Assembly": 1,
+          "AssemblyRef": 6,
+          "Constant": 4,
+          "CustomAttribute": 64,
+          "Field": 80,
+          "ManifestResource": 1,
+          "MemberRef": 246,
+          "MethodDef": 91,
+          "MethodSemantics": 16,
+          "Module": 1,
+          "NestedClass": 16,
+          "Param": 81,
+          "Property": 8,
+          "PropertyMap": 1,
+          "StandAloneSig": 38,
+          "TypeDef": 21,
+          "TypeRef": 134,
+          "TypeSpec": 10
+        }
+      },
+      "diagnostics": {},
+      "exit": 0,
+      "metrics": {
+        "bodies": 91,
+        "call_sites": 943,
+        "constructors": 21,
+        "delegate_sites": 28,
+        "event_subscriptions": 10,
+        "exception_regions": 42,
+        "generated_types": 16,
+        "instructions": 4675,
+        "methods": 91
+      },
+      "pe": {
+        "certificate_bytes": 0,
+        "flags": 34,
+        "imports": {
+          "mscoree.dll": [
+            "_CorExeMain"
+          ]
+        },
+        "machine": 332,
+        "magic": 267,
+        "sections": {
+          ".reloc": "09964a81ceb43518c0bae0ccedd875ee1b132ea418625727611fd039a354498a",
+          ".rsrc": "f68483e515b88a0059fc50b4a36c714cc632cb3db5e4d3c1146db340811f9004",
+          ".text": "83c69d7a7828f145a38da4c2c493a0cf6223d4f560bc766fc4bd24fa2a3507bd"
+        },
+        "subsystem": 2,
+        "timestamp": 3336756555
+      },
+      "resources": {
+        "XuperTV-v3-fixed.zip": [
+          1480538,
+          "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64"
+        ]
+      },
+      "sha256": "65e588fd45bc632714b177ba9b515d03d3835948c5ae9339601944e7ea0b71b8",
+      "size": 1520128
+    },
+    "12-optimized": {
+      "clr": {
+        "assembly": "XuperTV-Instalador@0.0.0.0",
+        "entry": "XuperTvInstaller.MainForm::Main()->void",
+        "flags": 1,
+        "mvid": "1942ec72-dde5-4134-8d89-04fc23950a60",
+        "references": [
+          "System.Core@4.0.0.0",
+          "System.Drawing@4.0.0.0",
+          "System.Windows.Forms@4.0.0.0",
+          "System.Xml@4.0.0.0",
+          "System@4.0.0.0",
+          "mscorlib@4.0.0.0"
+        ],
+        "runtime": "v4.0.30319",
+        "tables": {
+          "Assembly": 1,
+          "AssemblyRef": 6,
+          "Constant": 4,
+          "CustomAttribute": 55,
+          "Field": 79,
+          "ManifestResource": 1,
+          "MemberRef": 245,
+          "MethodDef": 90,
+          "MethodSemantics": 16,
+          "Module": 1,
+          "NestedClass": 15,
+          "Param": 81,
+          "Property": 8,
+          "PropertyMap": 1,
+          "StandAloneSig": 28,
+          "TypeDef": 20,
+          "TypeRef": 132,
+          "TypeSpec": 10
+        }
+      },
+      "diagnostics": {},
+      "exit": 0,
+      "metrics": {
+        "bodies": 90,
+        "call_sites": 941,
+        "constructors": 20,
+        "delegate_sites": 28,
+        "event_subscriptions": 10,
+        "exception_regions": 42,
+        "generated_types": 15,
+        "instructions": 3754,
+        "methods": 90
+      },
+      "pe": {
+        "certificate_bytes": 0,
+        "flags": 34,
+        "imports": {
+          "mscoree.dll": [
+            "_CorExeMain"
+          ]
+        },
+        "machine": 332,
+        "magic": 267,
+        "sections": {
+          ".reloc": "674961addcfdbd6436497aace5a4276c057f86ec9d54ca38580b379634a6fe83",
+          ".rsrc": "f68483e515b88a0059fc50b4a36c714cc632cb3db5e4d3c1146db340811f9004",
+          ".text": "0884899c6a26934d3b7af54904e12ea28a9eb16f854e593bfbc4b6aed1404f96"
+        },
+        "subsystem": 2,
+        "timestamp": 3330809736
+      },
+      "resources": {
+        "XuperTV-v3-fixed.zip": [
+          1480538,
+          "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64"
+        ]
+      },
+      "sha256": "0af28bd199e5628033aea3719cdda36d77de95a2fe3fc7ac19a61038a7628539",
+      "size": 1518592
+    },
+    "5-optimized": {
+      "diagnostics": {
+        "CS8026": 1
+      },
+      "exit": 1
+    },
+    "comparison": {
+      "added": [
+        "Microsoft.CodeAnalysis.EmbeddedAttribute::.ctor()->void instance",
+        "System.Runtime.CompilerServices.RefSafetyRulesAttribute::.ctor(i4)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_0::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_0::<CheckGitHubUpdate>b__0(object)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_1::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_1::<CheckGitHubUpdate>b__1()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_2::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_2::<CheckGitHubUpdate>b__2()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_3::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_3::<CheckGitHubUpdate>b__3()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass46_0::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass46_0::<BtnScan_Click>b__1()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_0::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_1::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_2::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_2::<DiscoverRokus>b__0(object)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_0::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_0::<BtnTest_Click>b__0(object)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_1::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_1::<BtnTest_Click>b__1()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0::<BtnInstall_Click>b__0(object)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0::<BtnInstall_Click>b__2()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0::<BtnInstall_Click>b__3()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_1::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_1::<BtnInstall_Click>b__1()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_2::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_2::<BtnInstall_Click>b__4()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass54_0::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass54_0::<FinishInstallError>b__0()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass55_0::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass55_0::<BtnLaunch_Click>b__0(object)->void instance",
+        "XuperTvInstaller.MainForm::<.ctor>b__31_0(object,System.EventArgs)->void instance",
+        "XuperTvInstaller.MainForm::<BtnScan_Click>b__46_0(object)->void instance",
+        "XuperTvInstaller.MainForm::<InitializeUi>b__32_0(object,System.EventArgs)->void instance",
+        "XuperTvInstaller.MainForm::<InitializeUi>b__32_1(object,System.EventArgs)->void instance",
+        "XuperTvInstaller.MainForm::<InitializeUi>b__32_2(object,System.EventArgs)->void instance",
+        "XuperTvInstaller.MainForm::<InitializeUi>b__32_3(object,System.EventArgs)->void instance"
+      ],
+      "counts": {
+        "added": 38,
+        "changed": 30,
+        "removed": 36,
+        "same_normalized": 22
+      },
+      "removed": [
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::<CheckGitHubUpdate>b__1e()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass25::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::<CheckGitHubUpdate>b__1d()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::<CheckGitHubUpdate>b__1f()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20::<CheckGitHubUpdate>b__1c(object)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass2e::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass2e::<BtnScan_Click>b__2d()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass32::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass34::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass36::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass36::<DiscoverRokus>b__31(object)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::<BtnTest_Click>b__3a()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass3b::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass3b::<BtnTest_Click>b__39(object)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__40()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__43()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__3f(object)->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__41()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__42()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass4b::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass4b::<FinishInstallError>b__4a()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass4e::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass4e::<BtnLaunch_Click>b__4d(object)->void instance",
+        "XuperTvInstaller.MainForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+        "XuperTvInstaller.MainForm::<BtnScan_Click>b__2c(object)->void instance",
+        "XuperTvInstaller.MainForm::<InitializeUi>b__14(object,System.EventArgs)->void instance",
+        "XuperTvInstaller.MainForm::<InitializeUi>b__15(object,System.EventArgs)->void instance",
+        "XuperTvInstaller.MainForm::<InitializeUi>b__16(object,System.EventArgs)->void instance",
+        "XuperTvInstaller.MainForm::<InitializeUi>b__17(object,System.EventArgs)->void instance"
+      ],
+      "shared": {
+        "XuperTvInstaller.MainForm::.cctor()->void": {
+          "normalized": "d13db111afc184bf46d403c50491dbcb5c313b01201755d5f055a009cd562a9c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::.ctor()->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm::<.ctor>b__31_0(object,System.EventArgs)->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm::<.ctor>b__0(object,System.EventArgs)->void instance": 1
+          },
+          "normalized": "5b2fcf5b78dc411c2aa95449a3ed3a1f59e7a1b335b75f151174604e5df9e5d7",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnBrowseZip_Click(object,System.EventArgs)->void instance": {
+          "normalized": "841fd5dfdd0643c837f70fb8721fb90c65d42c30870945fc3aa0d8eb1fda0903",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.MainForm::BtnInstall_Click(object,System.EventArgs)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass53_0::<BtnInstall_Click>b__0(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass53_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__3f(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass44::.ctor()->void instance": 1
+          },
+          "normalized": "0730b9a499f29afc9ae0ee6a35f2a9568d3a8886edcfecda1b9a0e74e6fcaf3a",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnLaunch_Click(object,System.EventArgs)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass55_0::<BtnLaunch_Click>b__0(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass55_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass4e::<BtnLaunch_Click>b__4d(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass4e::.ctor()->void instance": 1
+          },
+          "normalized": "43da0686f01303832a4d029df8be733cad7671587865c3af5e0925b80bd5c4cb",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnScan_Click(object,System.EventArgs)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm::<BtnScan_Click>b__46_0(object)->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm::<BtnScan_Click>b__2c(object)->void instance": 1
+          },
+          "normalized": "25c71dbc6c930adfc6530ecb6c3e667a0715ddac52c36de3d01b31fd64d93250",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnTest_Click(object,System.EventArgs)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass52_0::<BtnTest_Click>b__0(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass52_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass3b::<BtnTest_Click>b__39(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass3b::.ctor()->void instance": 1
+          },
+          "normalized": "2e5d95922bab74de5f383ee3628974056555917bd5f6d0942dc74b340e68f4a4",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BuildDigestHeader(string,string,string,string,string)->string instance": {
+          "normalized": "072fe3adbec18fb1cfe7360a0b427668da581a1cdf3a4071fd52f203a0bd296c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CheckGitHubUpdate(bool)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass45_0::<CheckGitHubUpdate>b__0(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass45_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass20::<CheckGitHubUpdate>b__1c(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass20::.ctor()->void instance": 1
+          },
+          "normalized": "529915c5ce785354387770b5fa6a3dc44dafa8384288a362441c353748b8d411",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::ConfigPath()->string instance": {
+          "normalized": "53d2c3df2304ac76fedd04b04ea7cf32bb4d89a977d5eb2e81719f1ae41815c0",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CreateButton(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance": {
+          "normalized": "7b693418a74ae1049e97545915f1cd62031e73ea547751325e423327b816ad3e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CreateCard(i4,i4,i4,i4)->System.Windows.Forms.Panel instance": {
+          "normalized": "8b46f1f56c27bab6c8efbf59bd77139b32318936c7f730744f79ebd2db17683d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CreateStepBadge(string,i4,i4)->System.Windows.Forms.Label instance": {
+          "normalized": "cde58959ffca030cb8565cc60d1f797de5e62e9a3c9d3a2a4bd8f09df32e972a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CreateTextBox(i4,i4,i4)->System.Windows.Forms.TextBox instance": {
+          "normalized": "0a2d4a60c51e31e13c89fbd2b7fe5ec2d696965c5d85c347b28689dcdfd0f8ce",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::DiscoverRokus()->System.Collections.Generic.List`1<XuperTvInstaller.RokuDevice> instance": {
+          "extra_calls": {
+            "call System.Int32::ToString()->string instance": 1,
+            "call System.String::Concat(string,string,string)->string": 1,
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass47_2::<DiscoverRokus>b__0(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass47_0::.ctor()->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass47_1::.ctor()->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass47_2::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object,object)->string": 1,
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass36::<DiscoverRokus>b__31(object)->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass32::.ctor()->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass34::.ctor()->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass36::.ctor()->void instance": 1
+          },
+          "normalized": "5355ac8e8de178b25ddded07e400febec0bbffe18087a274eb0855c9fc7e6e15",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::ExtractRokuInstallResult(string)->string instance": {
+          "normalized": "7afefe12c2c8165a823b6e034e5faddde7943c2839b31f4b497a99b78dc34200",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::FinishInstallError(string)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass54_0::<FinishInstallError>b__0()->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass54_0::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass4b::<FinishInstallError>b__4a()->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass4b::.ctor()->void instance": 1
+          },
+          "normalized": "b4ab2e7da47dcf1ea11454a6e03b69f09e43a304598bbb8468b882e94fb9c5a5",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::GetDigestChallenge(string)->string instance": {
+          "extra_calls": {
+            "call System.String::Concat(string,string,string)->string": 1
+          },
+          "missing_calls": {
+            "call System.String::Format(string,object)->string": 1
+          },
+          "normalized": "5bd7e1215f2d2009af07b1ff36005e5d708870bab2482da00504892a9598b600",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::GetLocalSubnets()->System.Collections.Generic.List`1<string> instance": {
+          "normalized": "299d6d86e8504536846de9029d393ee26e0340cf81927aeafc80007b632a60f7",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::GetPackageBytes(string&)->u1[] instance": {
+          "normalized": "98bff462d13e4988cfd9baed6d319c481e24283e6435bf66aa985f9f00c5922b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::GetXmlTag(System.Xml.XmlDocument,string)->string instance": {
+          "normalized": "479558f4971826536f62bf11828051c578d63b62803b3108f2f4769a0f08ccbf",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.MainForm::HasEmbeddedZip()->bool instance": {
+          "normalized": "875616acf2c9cdb0990c141805c03bbeb08e2bb7434dd5eecc1a2ad3a27419b0",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::InitializeUi()->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm::<InitializeUi>b__32_0(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvInstaller.MainForm::<InitializeUi>b__32_1(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvInstaller.MainForm::<InitializeUi>b__32_2(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvInstaller.MainForm::<InitializeUi>b__32_3(object,System.EventArgs)->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm::<InitializeUi>b__14(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvInstaller.MainForm::<InitializeUi>b__15(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvInstaller.MainForm::<InitializeUi>b__16(object,System.EventArgs)->void instance": 1,
+            "ldftn XuperTvInstaller.MainForm::<InitializeUi>b__17(object,System.EventArgs)->void instance": 1
+          },
+          "normalized": "3659ad310dba8c4a87900667958e53a0ab1d8d4c6ebda7d90455beaf85396bc7",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::LoadSavedConfig()->void instance": {
+          "normalized": "cef9fba52f88d0f1a70a4f5967941af4e6dfd0bc7f41d59dc6ba702933fe1eed",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.MainForm::Log(string)->void instance": {
+          "normalized": "f526a0f33d1d0c570a027edfef68af52529ba4c7d3396587f74a5c24b3121b29",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::Main()->void": {
+          "normalized": "d7069689c26f91cd115fcbcb6368f3bffde9d1b6c24799334ec42f8ac758ad0f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.MainForm::Md5Hex(string)->string instance": {
+          "normalized": "0dc61873242b30ee978b9b71bb3c61a4aaf801a7cc46e0ea97e739e92f3857a2",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::ParseDigestParam(string,string)->string instance": {
+          "normalized": "e84706221ad2c72f401f53d409c70847cb86b48669841f64a639421101ba8488",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.MainForm::PostPluginInstall(string,string,string,string,string,u1[],string&)->string instance": {
+          "extra_calls": {
+            "call System.Int32::ToString()->string instance": 2,
+            "call System.String::Concat(string,string,string)->string": 3
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object,object)->string": 2,
+            "call System.String::Format(string,object)->string": 1
+          },
+          "normalized": "e6b959c72ba79cd892dd2d961b31a474b87ed36f64899df4d27b514fb9f161aa",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::QueryDeviceInfo(string)->XuperTvInstaller.RokuDevice instance": {
+          "extra_calls": {
+            "call System.String::Concat(string,string,string)->string": 1
+          },
+          "missing_calls": {
+            "call System.String::Format(string,object)->string": 1
+          },
+          "normalized": "3aa55b6459ff7e2a9e393a33d808b90992279c0983539875ca2df7504ceeb118",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::SaveConfig()->void instance": {
+          "normalized": "f4a54e75b2c320a77eafc89cea7db9a43cca3a10c827f8757da070da41de9f6e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::SetBusy(bool,i4)->void instance": {
+          "normalized": "381f9af1362e28a7f7c19871c975f587fe71aecb40b794090f9ba06a6de156b1",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::ShowDeviceInfo(XuperTvInstaller.RokuDevice)->void instance": {
+          "extra_calls": {
+            "call System.String::Concat(string[])->string": 2
+          },
+          "missing_calls": {
+            "call System.String::Format(string,object,object,object)->string": 1,
+            "call System.String::Format(string,object[])->string": 1
+          },
+          "normalized": "270df5680fef23a8344eba61d07e8d26d615d84595348142b52700e11f882333",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::TestDigestAuth(string,string,string,string&)->bool instance": {
+          "extra_calls": {
+            "call System.Int32::ToString()->string instance": 1,
+            "call System.String::Concat(string,string,string)->string": 2
+          },
+          "missing_calls": {
+            "call System.String::Concat(object,object,object)->string": 1,
+            "call System.String::Format(string,object)->string": 1
+          },
+          "normalized": "0f585ba771b16ea72bd3575f099682b1259706f969c39ff346fd4451c83773f9",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.RokuDevice::.ctor()->void instance": {
+          "normalized": "03bfdc737263c0e930cd4a37d06aafe99e44eb3b5210e5b5e78843cb0890cda3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::ToString()->string instance": {
+          "extra_calls": {
+            "call System.String::Concat(string[])->string": 1
+          },
+          "missing_calls": {
+            "call System.String::Format(string,object[])->string": 1
+          },
+          "normalized": "0ace28bccc082497aaa2a83e53d1fdb12db2da174a07081232c50e72b2c92546",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.RokuDevice::get_DevEnabled()->bool instance": {
+          "normalized": "9062831fa2105b78fb202103262aca12fce989985fdbec9b9f5c053131c5562d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::get_FriendlyName()->string instance": {
+          "normalized": "30a8cb17a41ce8adc3623a73eca544285d06dbf030b39a37fc669ecfbaff0639",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::get_Ip()->string instance": {
+          "normalized": "23823a80be9dc49e9dbcfd35e4b1816eb19e4159338d2feb753824c10559ae05",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::get_ModelName()->string instance": {
+          "normalized": "8234942784c2e34b81c10af31bbcd9fbec07251bc33594ad4089e2d1d8d25c76",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::get_ModelNumber()->string instance": {
+          "normalized": "45e303df69f903d8020d84380db60103253ceaf4c5c731af8c5b97931a27e5e6",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::get_OsVersion()->string instance": {
+          "normalized": "6c6e37de9b0dd69560fc99e1e3c40a54390befb308da3e52f2b99f789b486cbb",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::get_SupportsHevcHint()->bool instance": {
+          "normalized": "1cc5dc02c229635a73012f24e77bf62b253cb5558f72bd5699b119295428bad4",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::get_VideoMode()->string instance": {
+          "normalized": "508238c05959bcfae3a683cf1d7f16770d94521d009b128d10968feadc0840a1",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::set_DevEnabled(bool)->void instance": {
+          "normalized": "a2b618789d2b0e416e44421c1a4c5b2dada34714b93ee7c471369e015816cc3d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::set_FriendlyName(string)->void instance": {
+          "normalized": "f632bdfd25311ccced4e8a6b49995c1464ba4cff6a1541a55870b15cec1a521b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::set_Ip(string)->void instance": {
+          "normalized": "93b144ad4065273437f1e604627986ba81452a6b65ef53911fa13a6c42cd34b3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::set_ModelName(string)->void instance": {
+          "normalized": "0a95c4df21d04c4dd939e4bc747a618224cb8528966eb047b6cf7e12f77b8a8d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::set_ModelNumber(string)->void instance": {
+          "normalized": "b3e97b45e9e438ceed7ece164c21985bd34294c43db84d03091a9a88efcc4c69",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::set_OsVersion(string)->void instance": {
+          "normalized": "c181c245dd4370353d8033cdd9ac7f99bd1d4132171cb93b8d081036590102d1",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::set_SupportsHevcHint(bool)->void instance": {
+          "normalized": "85a99b1ab27d9ffe76d83e34a32eddce49ab0aaa5a888dc0e980c3d0fe875af2",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.RokuDevice::set_VideoMode(string)->void instance": {
+          "normalized": "e646b7a5ecd716c66f930f1f9a06051dde560feaa433355a0653dea7a22fdb8f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        }
+      }
+    },
+    "compiler": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+    "csharp": "b48bad71308e8703b4ba75a09d0d7a97bb23d63dbaa52f7926485d78c8f0544e",
+    "historical": {
+      "clr": {
+        "assembly": "XuperTV-Instalador@0.0.0.0",
+        "entry": "XuperTvInstaller.MainForm::Main()->void",
+        "flags": 1,
+        "mvid": "46206dbf-dcdb-4670-b3bb-cc6a65d44b46",
+        "references": [
+          "System.Core@4.0.0.0",
+          "System.Drawing@4.0.0.0",
+          "System.Windows.Forms@4.0.0.0",
+          "System.Xml@4.0.0.0",
+          "System@4.0.0.0",
+          "mscorlib@4.0.0.0"
+        ],
+        "runtime": "v4.0.30319",
+        "tables": {
+          "Assembly": 1,
+          "AssemblyRef": 6,
+          "Constant": 4,
+          "CustomAttribute": 42,
+          "Field": 79,
+          "ManifestResource": 1,
+          "MemberRef": 243,
+          "MethodDef": 88,
+          "MethodSemantics": 16,
+          "Module": 1,
+          "NestedClass": 15,
+          "Param": 81,
+          "Property": 8,
+          "PropertyMap": 1,
+          "StandAloneSig": 37,
+          "TypeDef": 18,
+          "TypeRef": 128,
+          "TypeSpec": 10
+        }
+      },
+      "metrics": {
+        "bodies": 88,
+        "call_sites": 934,
+        "constructors": 18,
+        "delegate_sites": 28,
+        "event_subscriptions": 10,
+        "exception_regions": 42,
+        "generated_types": 15,
+        "instructions": 3805,
+        "methods": 88
+      },
+      "pe": {
+        "certificate_bytes": 0,
+        "flags": 258,
+        "imports": {
+          "mscoree.dll": [
+            "_CorExeMain"
+          ]
+        },
+        "machine": 332,
+        "magic": 267,
+        "sections": {
+          ".reloc": "c9b9f359fa739c107f95fde187d91fdfb1c4f8c100f74de1af1db3f0759c40a6",
+          ".rsrc": "6b7cf2fca5b5f3934c9530d4713c67a4fbabdc8deae4523244e53a70a85936b5",
+          ".text": "c8cad48cc765b5c8ffbe7e12a5ac61c9ce82b36bc1cc2a9a3c6f0fe6dbf17964"
+        },
+        "subsystem": 2,
+        "timestamp": 1795716987
+      },
+      "resources": {
+        "XuperTV-v3-fixed.zip": [
+          1480538,
+          "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64"
+        ]
+      },
+      "sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "size": 1519104
+    },
+    "language_control": {
+      "added": [
+        "Microsoft.CodeAnalysis.EmbeddedAttribute::.ctor()->void instance",
+        "System.Runtime.CompilerServices.RefSafetyRulesAttribute::.ctor(i4)->void instance"
+      ],
+      "counts": {
+        "added": 2,
+        "removed": 0,
+        "same_normalized": 88
+      }
+    },
+    "optimization_control": {
+      "added": [
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_3::<CheckGitHubUpdate>b__2()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_4::.ctor()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_4::<CheckGitHubUpdate>b__3()->void instance"
+      ],
+      "counts": {
+        "added": 3,
+        "changed": 71,
+        "removed": 2,
+        "same_bytes": 16,
+        "same_normalized": 1
+      },
+      "removed": [
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_2::<CheckGitHubUpdate>b__2()->void instance",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_3::<CheckGitHubUpdate>b__3()->void instance"
+      ],
+      "shared": {
+        "Microsoft.CodeAnalysis.EmbeddedAttribute::.ctor()->void instance": {
+          "normalized": "7ef695c3733d36830a6558fd5da816018c941f4c59b576fa96bef72db14d1d2a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "System.Runtime.CompilerServices.RefSafetyRulesAttribute::.ctor(i4)->void instance": {
+          "normalized": "b1373d51e7f03828fb9440d3fdc0a47b1c74869d4410220ddf0acbcf7175f1d7",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_0::<CheckGitHubUpdate>b__0(object)->void instance": {
+          "extra_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass45_3::<CheckGitHubUpdate>b__2()->void instance": 1,
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass45_4::<CheckGitHubUpdate>b__3()->void instance": 1,
+            "newobj XuperTvInstaller.MainForm+<>c__DisplayClass45_4::.ctor()->void instance": 1
+          },
+          "missing_calls": {
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass45_2::<CheckGitHubUpdate>b__2()->void instance": 1,
+            "ldftn XuperTvInstaller.MainForm+<>c__DisplayClass45_3::<CheckGitHubUpdate>b__3()->void instance": 1
+          },
+          "normalized": "40f3dde35ac1e54cffa713703eb6ac73d9ea49deb70e6a62e29a7a8607b8fbd7",
+          "same_calls": false,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_1::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_1::<CheckGitHubUpdate>b__1()->void instance": {
+          "normalized": "28791e2261667f6bcbdebfc6928b3b703f8131f9dfd8079c799a32a365bf069f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_2::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_3::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass46_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass46_0::<BtnScan_Click>b__1()->void instance": {
+          "normalized": "6b52bc12c0fabcc2b1e079d9747b47782e46ca4f02849e478a8d90ff5e777db3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_1::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_2::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_2::<DiscoverRokus>b__0(object)->void instance": {
+          "normalized": "63f574da41aba9f36572a1f39a4b69d24ffd5d67b26161e7b05b3b64bb85036e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_0::<BtnTest_Click>b__0(object)->void instance": {
+          "normalized": "fa852639f81338a24d3f2c710cf9cee43f312f5dbab1d1fb8eb89eb46ce9be9f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_1::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_1::<BtnTest_Click>b__1()->void instance": {
+          "normalized": "b85670a8596bbb6c09fa313d4d8b20f62bf2c68f0fc35110b226ccc0729c9df5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0::<BtnInstall_Click>b__0(object)->void instance": {
+          "normalized": "6ff785d9e142ccce4bf16fcacd9e9361ec0e2e269a9b282201576e555a28ae14",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0::<BtnInstall_Click>b__2()->void instance": {
+          "normalized": "8113ce4bb1769529001eb15d86f351ec26a8eb83cdbd19efac1cf5f035de3950",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0::<BtnInstall_Click>b__3()->void instance": {
+          "normalized": "f0887dc637e36a6272ac9f1b51ffb01d7ff25ba84d8a7ecd983302dd65dff0fd",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_1::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_1::<BtnInstall_Click>b__1()->void instance": {
+          "normalized": "8f2d53b98912246222a2ab9a3d664b331b76a851086080c206e08e03fd8e7c7f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_2::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_2::<BtnInstall_Click>b__4()->void instance": {
+          "normalized": "83a077b050254e61e0a6b40ffd609afafa1de207561da390f9d7f41558d6d36e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass54_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass54_0::<FinishInstallError>b__0()->void instance": {
+          "normalized": "9b0fdaaba02f774043ed15a13b671cd721baca5a52ed64effcab04fed06e60f7",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass55_0::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm+<>c__DisplayClass55_0::<BtnLaunch_Click>b__0(object)->void instance": {
+          "normalized": "4b9f7d34da1fcd07a81efecf4c4fbce2d21f0331537ab1f78dfbbc316db495f3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::.cctor()->void": {
+          "normalized": "d13db111afc184bf46d403c50491dbcb5c313b01201755d5f055a009cd562a9c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_normalized"
+        },
+        "XuperTvInstaller.MainForm::.ctor()->void instance": {
+          "normalized": "febd21f884f34613cfca55f135d9e7eb33223ad12b0bf2f71c51c249cbc3613f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::<.ctor>b__31_0(object,System.EventArgs)->void instance": {
+          "normalized": "38aef9e489212f33c350263ebee73087eb2349225a44c905daff6b200964544e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::<BtnScan_Click>b__46_0(object)->void instance": {
+          "normalized": "3ab471d04a6b4e4522bfb34cf1258252cdf1e310901c88db41fef7e7a67c2d2c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::<InitializeUi>b__32_0(object,System.EventArgs)->void instance": {
+          "normalized": "beec78a392a69646e4c3d204493624db1f2da09f88109a3ec0a97cc2a344130d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::<InitializeUi>b__32_1(object,System.EventArgs)->void instance": {
+          "normalized": "1b2c76fbdd1c98421cdde9b8dd8d958be7da41827d66ef4e14a98918d205726e",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::<InitializeUi>b__32_2(object,System.EventArgs)->void instance": {
+          "normalized": "c16181a45b10a9fa94256813d21214b9dc111de4186db4e536d4d6f781ae4ffe",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::<InitializeUi>b__32_3(object,System.EventArgs)->void instance": {
+          "normalized": "d1278d0020fc4b726ce118e4abb72d488e49777347566df3ad20e07e9a685cf6",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnBrowseZip_Click(object,System.EventArgs)->void instance": {
+          "normalized": "b8deb5d8528b16f4c4aa9fe6aa576a113b693aa88acdfdf4c68ac0d919e7a841",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnInstall_Click(object,System.EventArgs)->void instance": {
+          "normalized": "440cc6963469922a8107c177f781ec1431f47db23c8771ff4847f9b5e58e0582",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnLaunch_Click(object,System.EventArgs)->void instance": {
+          "normalized": "e80dee005148e53fef855a1c453fd24994afafd27ad1f5982113ef9a1a6f7d0c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnScan_Click(object,System.EventArgs)->void instance": {
+          "normalized": "684c494b90f0a1d4a6d515be3d92fce2529500eb53915ca003c0b35b05e4fb15",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BtnTest_Click(object,System.EventArgs)->void instance": {
+          "normalized": "bf1c3884c63fb9fcae06b4c3a7ceceb64e1539f603135aa823d282368a69c481",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::BuildDigestHeader(string,string,string,string,string)->string instance": {
+          "normalized": "5260e9bd7dd1e6a57104dc05d1ebc863420645bf5c91bbb12099dac815884569",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CheckGitHubUpdate(bool)->void instance": {
+          "normalized": "c047297de8f0ffa30ec717a57a6c6c2996b30aeaa44b3e8a5e176a880e754a47",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::ConfigPath()->string instance": {
+          "normalized": "35c9ad44b101c22321da3492f63c61bd6bcfb9a51d8074a1ccd424f2f272cadc",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CreateButton(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance": {
+          "normalized": "e833fbcde895a3a8ce28f7bcc4cf16e56366c17ce10cc9494227964946f149cc",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CreateCard(i4,i4,i4,i4)->System.Windows.Forms.Panel instance": {
+          "normalized": "4612483dda19cceccca390c30a284a03d62cfb973e3a523be6cf94db3c8facbc",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CreateStepBadge(string,i4,i4)->System.Windows.Forms.Label instance": {
+          "normalized": "6da2bf9dea38129c6cecf4b020d72631c6375588fb5e38e2e3ffd01bfd7e2ddb",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::CreateTextBox(i4,i4,i4)->System.Windows.Forms.TextBox instance": {
+          "normalized": "6c125d9c5384727a8c45215a6a30b93076b7c02371583c38a1a85e9606725896",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::DiscoverRokus()->System.Collections.Generic.List`1<XuperTvInstaller.RokuDevice> instance": {
+          "normalized": "2544d301a90ee029e31a4086bf8ac5dd3f074da0f4ed83b0ae3b43a112a7885b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::ExtractRokuInstallResult(string)->string instance": {
+          "normalized": "eca450e1f811a1fd975f32e4ab0a613ee299958fd0809093d42b51bbc5bfa062",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::FinishInstallError(string)->void instance": {
+          "normalized": "b04b84528b5c99a1c8b248c9443ef239a0d6e8d1e1f315d582f67ab4bb102be6",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::GetDigestChallenge(string)->string instance": {
+          "normalized": "97bce3ff1d1b77845ac113422b9c14e9de37e0b3c6fea3254d6a5986e6a66eaa",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::GetLocalSubnets()->System.Collections.Generic.List`1<string> instance": {
+          "normalized": "6c1be3c9254973834ed1e479b497704bfe865dce2033f8324988e795ba716ce3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::GetPackageBytes(string&)->u1[] instance": {
+          "normalized": "c501ad104aae86bac1726589369163c2efa863249afe396c54c878bb0df18a1c",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::GetXmlTag(System.Xml.XmlDocument,string)->string instance": {
+          "normalized": "9fd1755367d086d52121bea918dc6e3d0c7122be732ca9a5c3fd0aedee99d1e3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::HasEmbeddedZip()->bool instance": {
+          "normalized": "2832777277bf8e8aa55581354c10b83f43a0e180eb1a01c77cbcd9929391d884",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::InitializeUi()->void instance": {
+          "normalized": "db2f522b0eeb4a8d0e52bedb29c8bd529b5f3485916c48dfdee609efad790341",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::LoadSavedConfig()->void instance": {
+          "normalized": "f2c95c14521f5cc2ac0f2cc9ee17ff9fecca805b60500fa850c00c8a8d2d6aeb",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::Log(string)->void instance": {
+          "normalized": "8969f8804da87130eb4718d06d54c6b4ed61e250c152c87717bdcf6f1277427a",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::Main()->void": {
+          "normalized": "18a46e2d758a0ef310620b047129bc1c41a8d3d8617ca656d8a4617b9ddc3629",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::Md5Hex(string)->string instance": {
+          "normalized": "cd20d4a1414d86322dfcef6ff1795c9957168624f251bad5be120dd61595d3e8",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::ParseDigestParam(string,string)->string instance": {
+          "normalized": "4f50f30840d25e44ca237223a3a387350451e8cedce3796dcce125f0e8bdcf7f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::PostPluginInstall(string,string,string,string,string,u1[],string&)->string instance": {
+          "normalized": "90abb7d29ff3c04f69f44842d37b234591ba667c4a460a0634be99f5b6a384a8",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::QueryDeviceInfo(string)->XuperTvInstaller.RokuDevice instance": {
+          "normalized": "1deb8bf90df3edccffb41ffe31dd942ad55acf1d0df7ccdfb0b871fcc43a5598",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::SaveConfig()->void instance": {
+          "normalized": "81993d70803932fec4b8b9cdaed0768385a69d57a2f8a3f4a539230b80868817",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::SetBusy(bool,i4)->void instance": {
+          "normalized": "39ceae497ba2f0de331827514bf93e5f67be322ba46782409fc108cd58b2a3a6",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::ShowDeviceInfo(XuperTvInstaller.RokuDevice)->void instance": {
+          "normalized": "beab1ab9f38fe77a6b204740a6c2178dbc4efd4d6e009e38748df0f0bbb5054d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.MainForm::TestDigestAuth(string,string,string,string&)->bool instance": {
+          "normalized": "814ad70852e2a4e440218f6da5a7f5dcbfba728fe48f57b06f3a3eda9fd4ff76",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.RokuDevice::.ctor()->void instance": {
+          "normalized": "c74b3538736f8aca69c6be21a793be2b77425c62482fcd97959a3ae91867cbe5",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.RokuDevice::ToString()->string instance": {
+          "normalized": "c5510eaf6493106fb918d72e2f8a2d6af9a2c3c16bc583aa5d231dfd23779798",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "changed"
+        },
+        "XuperTvInstaller.RokuDevice::get_DevEnabled()->bool instance": {
+          "normalized": "9062831fa2105b78fb202103262aca12fce989985fdbec9b9f5c053131c5562d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::get_FriendlyName()->string instance": {
+          "normalized": "30a8cb17a41ce8adc3623a73eca544285d06dbf030b39a37fc669ecfbaff0639",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::get_Ip()->string instance": {
+          "normalized": "23823a80be9dc49e9dbcfd35e4b1816eb19e4159338d2feb753824c10559ae05",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::get_ModelName()->string instance": {
+          "normalized": "8234942784c2e34b81c10af31bbcd9fbec07251bc33594ad4089e2d1d8d25c76",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::get_ModelNumber()->string instance": {
+          "normalized": "45e303df69f903d8020d84380db60103253ceaf4c5c731af8c5b97931a27e5e6",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::get_OsVersion()->string instance": {
+          "normalized": "6c6e37de9b0dd69560fc99e1e3c40a54390befb308da3e52f2b99f789b486cbb",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::get_SupportsHevcHint()->bool instance": {
+          "normalized": "1cc5dc02c229635a73012f24e77bf62b253cb5558f72bd5699b119295428bad4",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::get_VideoMode()->string instance": {
+          "normalized": "508238c05959bcfae3a683cf1d7f16770d94521d009b128d10968feadc0840a1",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::set_DevEnabled(bool)->void instance": {
+          "normalized": "a2b618789d2b0e416e44421c1a4c5b2dada34714b93ee7c471369e015816cc3d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::set_FriendlyName(string)->void instance": {
+          "normalized": "f632bdfd25311ccced4e8a6b49995c1464ba4cff6a1541a55870b15cec1a521b",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::set_Ip(string)->void instance": {
+          "normalized": "93b144ad4065273437f1e604627986ba81452a6b65ef53911fa13a6c42cd34b3",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::set_ModelName(string)->void instance": {
+          "normalized": "0a95c4df21d04c4dd939e4bc747a618224cb8528966eb047b6cf7e12f77b8a8d",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::set_ModelNumber(string)->void instance": {
+          "normalized": "b3e97b45e9e438ceed7ece164c21985bd34294c43db84d03091a9a88efcc4c69",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::set_OsVersion(string)->void instance": {
+          "normalized": "c181c245dd4370353d8033cdd9ac7f99bd1d4132171cb93b8d081036590102d1",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::set_SupportsHevcHint(bool)->void instance": {
+          "normalized": "85a99b1ab27d9ffe76d83e34a32eddce49ab0aaa5a888dc0e980c3d0fe875af2",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        },
+        "XuperTvInstaller.RokuDevice::set_VideoMode(string)->void instance": {
+          "normalized": "e646b7a5ecd716c66f930f1f9a06051dde560feaa433355a0653dea7a22fdb8f",
+          "same_calls": true,
+          "same_exception_count": true,
+          "status": "same_bytes"
+        }
+      }
+    },
+    "options": [
+      "-nologo",
+      "-noconfig",
+      "-nostdlib+",
+      "-target:winexe",
+      "-platform:anycpu",
+      "-deterministic+"
+    ],
+    "original": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+    "package": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+    "references": [
+      "System.Core.dll",
+      "System.Drawing.dll",
+      "System.Windows.Forms.dll",
+      "System.Xml.dll",
+      "System.dll",
+      "mscorlib.dll"
+    ],
+    "types": {
+      "original": [
+        "<Module>",
+        "XuperTvInstaller.MainForm",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass25",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass2e",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass32",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass34",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass36",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass3b",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass4b",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass4e",
+        "XuperTvInstaller.RokuDevice"
+      ],
+      "recompiled": [
+        "<Module>",
+        "Microsoft.CodeAnalysis.EmbeddedAttribute",
+        "System.Runtime.CompilerServices.RefSafetyRulesAttribute",
+        "XuperTvInstaller.MainForm",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_0",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_1",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_2",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass45_3",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass46_0",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_0",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_1",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass47_2",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_0",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass52_1",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_0",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_1",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass53_2",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass54_0",
+        "XuperTvInstaller.MainForm+<>c__DisplayClass55_0",
+        "XuperTvInstaller.RokuDevice"
+      ]
+    }
+  }
+}

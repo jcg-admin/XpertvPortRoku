@@ -224,3 +224,11 @@ La comparación devuelve 1 y no se cuenta como aprobada.
    CC36, Verificado, T23 a T30, Coordinación conserva frontera
    CC37, Verificado, Lecciones de recursos y recuperación, Aplicar controles diferenciales
    CC38, Verificado, bf0680b 1d46b10 1381215 y 627d4b1 en GitHub, Revisar punta tras integrar
+
+XPR-EXEC-04 · Reconstrucción semántica
+----------------------------------------
+
+* T31 · CC16 y CC18. :doc:`../channel/rebuild` comprueba que las dos
+  vistas completas compilan sin editar. El análisis se limita a los
+  artefactos privados. Contrastar la semántica antes de atribuir una
+  divergencia al compilador.

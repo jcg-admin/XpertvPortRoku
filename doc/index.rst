@@ -35,3 +35,4 @@ XpertvPortRoku
    channel/pipes
    channel/installer_contracts
    channel/decompilation
+   channel/rebuild
