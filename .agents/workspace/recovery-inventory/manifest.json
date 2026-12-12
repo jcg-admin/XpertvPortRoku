@@ -1,0 +1,113 @@
+{
+  "activity": "recovery-inventory",
+  "kind": "investigation",
+  "title": "Recuperar investigaciones anteriores",
+  "objective": "Recuperar investigaciones anteriores",
+  "git": "497e95b4f834b026110015219031afe35a325976",
+  "scope": "Recuperar investigaciones anteriores",
+  "provenance": "XPR-EXEC-03 1.0.0",
+  "references": [
+    "doc/channel/recovery.rst"
+  ],
+  "dependencies": [
+    "build/env.sh",
+    "doc/channel/toolchain.rst"
+  ],
+  "experimental_conditions": "Linux x86-64, sin dispositivo",
+  "artifacts": [
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/README.md",
+      "path": ".agents/workspace/recovery-inventory/README.md",
+      "type": "md",
+      "role": "control",
+      "size": 737,
+      "sha256": "2bb52b13c42b845021d1a522e4142083c7bbb0b60590deb4729f06b732aa8b4f",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/recovery-inventory/README.md",
+      "recovery": "git show HEAD:.agents/workspace/recovery-inventory/README.md",
+      "access": "public"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/assignment.md",
+      "path": ".agents/workspace/recovery-inventory/assignment.md",
+      "type": "md",
+      "role": "control",
+      "size": 562,
+      "sha256": "38ad77c92aba2caab3355a8ffb8439d46875dab2f4ab87e01b9023f23bde5332",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/recovery-inventory/assignment.md",
+      "recovery": "git show HEAD:.agents/workspace/recovery-inventory/assignment.md",
+      "access": "public"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/result.md",
+      "path": ".agents/workspace/recovery-inventory/findings/result.md",
+      "type": "md",
+      "role": "control",
+      "size": 294,
+      "sha256": "bdc37e49cdb8e75f18f18f19537ffcf955dfd5dafeb7b8dce4ec029b5ff41fe6",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/recovery-inventory/findings/result.md",
+      "recovery": "git show HEAD:.agents/workspace/recovery-inventory/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "recovery-inventory/research/recovery.py",
+      "path": "research/recovery.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 5844,
+      "sha256": "ecf7e0b633b52ba149881eea246befe817d44103e8c17744ad4a97fe6b30ab1e",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/recovery.py",
+      "recovery": "git show HEAD:research/recovery.py",
+      "access": "public"
+    },
+    {
+      "id": "recovery-inventory/research/runs/exec03/recovery.tsv",
+      "path": "research/runs/exec03/recovery.tsv",
+      "type": "tsv",
+      "role": "evidencia o reproducción",
+      "size": 142097,
+      "sha256": "01a136a77262eb6b5054e3593b13bc6a470fb08c9c06ba741ec15d859ad2bf5a",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/recovery.tsv",
+      "recovery": "git show HEAD:research/runs/exec03/recovery.tsv",
+      "access": "public"
+    }
+  ],
+  "evidence": [
+    "research/runs/exec03/recovery.tsv",
+    ".agents/workspace/recovery-inventory/findings/result.md"
+  ],
+  "target_authorities": [
+    "doc/channel/recovery.rst"
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+  },
+  "reproduction": "python3 -B research/recovery.py --check",
+  "limitations": "Localizar procedencia de la captura HLS temporal.",
+  "recovery": [
+    "research/recovery.py",
+    ".agents/workspace/recovery-inventory/README.md"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "527 identidades en 47 revisiones."
+}

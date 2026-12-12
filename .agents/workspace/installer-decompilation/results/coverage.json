@@ -1,0 +1,841 @@
+{
+  "assembly": "Installer",
+  "cil": "ce822cdabf866cc6f0762632bfc7fc6a30688bf7aa4442d747acc97fd4e2428d",
+  "compiler": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+  "control": [
+    "class Counter",
+    "Counter(int",
+    "int Add()",
+    "int Add(int",
+    "Value {",
+    "delegate int Transform",
+    "throw new ArgumentException",
+    "=>",
+    "DisplayClass",
+    "resource"
+  ],
+  "csharp": "b48bad71308e8703b4ba75a09d0d7a97bb23d63dbaa52f7926485d78c8f0544e",
+  "diagnostics": "a81e612bc7f7c68ede26a1b2482e94801b8ba1ecb1fc03cb7f515f1d37164446",
+  "input": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+  "inputs": {
+    "Fixture.cs": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019",
+    "Methods.cs": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf"
+  },
+  "library": "2e47c9b7557d071935f4730d5cd692162bd0f6266ce7d29f1d13ffeb6b2dae75",
+  "methods": {
+    "06000001": {
+      "cil": "20ac4cb8ceb1e7ca175eed8b264cb3eca2b4a4eff3d8df62d115e13ccb6e80ff",
+      "csharp": "4a8bc11e5e8781858bb6a1d2203016a84e82a4d36ebe813bdd9df6c441f63724",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::get_Ip()->string instance",
+      "size": 93,
+      "status": "pending-review"
+    },
+    "06000002": {
+      "cil": "c971012b8db6032fc675d72a52860b238b6a106b9ff21499be2b784a2997bf5e",
+      "csharp": "ce6705911b2fdce18f6a14e23bebb22580191f7006e3532324849b92ac2b9251",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::set_Ip(string)->void instance",
+      "size": 94,
+      "status": "pending-review"
+    },
+    "06000003": {
+      "cil": "6397de97a0ef1a2ba275ec35d5bfe0449d4f88a7c12f9f4707d0aa789b5e7eaa",
+      "csharp": "1c5342ca27407ee95618998c2aedd2846441ec650fc452597b453bdab17c8ee8",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::get_FriendlyName()->string instance",
+      "size": 103,
+      "status": "pending-review"
+    },
+    "06000004": {
+      "cil": "eaf400ce485323561f0568364f2c7eadfd778968658c2a069ec19eef00213e9d",
+      "csharp": "7ca2542472e6989b2b441cf66d18a8c90e6b0a2e9a3e79f1dd063c1a64ac19aa",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::set_FriendlyName(string)->void instance",
+      "size": 104,
+      "status": "pending-review"
+    },
+    "06000005": {
+      "cil": "4871a7f0ead011923a923ba46c22ca49636f7e326aa31dde6df9ab5f23933438",
+      "csharp": "795a2b0d8fa391f5fbf1b2ef1f83917cadc37db31018ac5c3e7ba1ba5a3b854a",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::get_ModelName()->string instance",
+      "size": 100,
+      "status": "pending-review"
+    },
+    "06000006": {
+      "cil": "a93035d4340ea07acfd49977fcf9db83e298c2798d62654fbe8608a279405883",
+      "csharp": "9d6097d9f217fd7a37bfa3106c180b06708d72aed829986141b1c29d502a38bc",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::set_ModelName(string)->void instance",
+      "size": 101,
+      "status": "pending-review"
+    },
+    "06000007": {
+      "cil": "8bbf7b74c3752d9c86fba737f65d40561e42ccbb4281021a78d82df71d12d014",
+      "csharp": "e9dc28f6ad4e920464403493b28476fbcf4d766568ab43831c193251182ecaee",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::get_ModelNumber()->string instance",
+      "size": 102,
+      "status": "pending-review"
+    },
+    "06000008": {
+      "cil": "fadd44e63a3e1329bec948360723dea0460ee8c2b0eab0230987c5a79fa65f54",
+      "csharp": "b881a530996da9981754de7b716f74a0c7ba42413b5dd4effeb52e8f99f200ab",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::set_ModelNumber(string)->void instance",
+      "size": 103,
+      "status": "pending-review"
+    },
+    "06000009": {
+      "cil": "03cd8b086368e5c7078ada1c5afdfae916a7314f4eb8ee2702d5437a9cadb050",
+      "csharp": "de561fac6b03b8d0c7459a78e64359a2dfa0e69d1d77390bd77e33176a5ff8d7",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::get_OsVersion()->string instance",
+      "size": 100,
+      "status": "pending-review"
+    },
+    "0600000a": {
+      "cil": "72a09114f999417a4c1310f4b805ebcbb23ba6415051a0ce9839ed8d35b77655",
+      "csharp": "c8da5c8b9b2604bc2cea3c1adee8b64f7aadd4a4782805e0be3d863ca20b60e3",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::set_OsVersion(string)->void instance",
+      "size": 101,
+      "status": "pending-review"
+    },
+    "0600000b": {
+      "cil": "eb65c8414cd41a322fa621b6d2b60f97652996afda88fdc706b637fa0d200062",
+      "csharp": "41435263bff9906a9826257af8792257875a35cf4de17ef5c775a5e7369278a9",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::get_DevEnabled()->bool instance",
+      "size": 101,
+      "status": "pending-review"
+    },
+    "0600000c": {
+      "cil": "22c638cc21fd4ad9373f9bb59ecde257753fec64d0682251c407e1e14fec56bd",
+      "csharp": "2c6c60e66d679c6428a28aa9b344b8b63f72ae02270ae6a1ce8fad42f45cb1bd",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::set_DevEnabled(bool)->void instance",
+      "size": 102,
+      "status": "pending-review"
+    },
+    "0600000d": {
+      "cil": "d0606f70a1c77e198c565bdb791bf4a4f8d264b34daef2c28dca1ceb1ae64d5c",
+      "csharp": "2a4530cf114b65c980c0e6f6e91071aab4b91e6ff97277cf3d24ff2c6cef3d3d",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::get_VideoMode()->string instance",
+      "size": 100,
+      "status": "pending-review"
+    },
+    "0600000e": {
+      "cil": "b1f574f8db3d72121d26af6a94e475d2e2cf079bb4ef18e813aa430a00a5f0b8",
+      "csharp": "523e8867b6a36c56c4be9a851235f43ccb1604b684c82caa1efd76aed88c3735",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::set_VideoMode(string)->void instance",
+      "size": 101,
+      "status": "pending-review"
+    },
+    "0600000f": {
+      "cil": "9f62e33342c44f589d4ad7ce1cbf98060f3bcb759bd81c6c5d517f9abf1e6dfa",
+      "csharp": "79b5b195bac6c731e90d60aa8d6e363d479c4fa7d08078a97caa97e6f0346f8e",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::get_SupportsHevcHint()->bool instance",
+      "size": 107,
+      "status": "pending-review"
+    },
+    "06000010": {
+      "cil": "d4c2a7bf96f72d62c380c772243bacdc8c22b6b950eb6e0125a6655b4783e077",
+      "csharp": "e65dc8a36250d146777d231601e3c0130c9e98f7920909661ca81019985d0723",
+      "kind": "accessor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::set_SupportsHevcHint(bool)->void instance",
+      "size": 108,
+      "status": "pending-review"
+    },
+    "06000011": {
+      "cil": "6850db7c474fdaf249abb17c8217157eb1c541188af80319ab8f4536d928c9e2",
+      "csharp": "afdda55a14cb97531477d780b4f7fd75813b71f2047f87ca0332e9b560155456",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::ToString()->string instance",
+      "size": 147,
+      "status": "pending-review"
+    },
+    "06000012": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "64787f19484d2da6e91f37cebfc99a513efdca042772a7c76d4bbe4fc809d2f0",
+      "kind": "constructor",
+      "represented": true,
+      "signature": "XuperTvInstaller.RokuDevice::.ctor()->void instance",
+      "size": 24,
+      "status": "pending-review"
+    },
+    "06000013": {
+      "cil": "138d10dacaa95b2f5dd65cf55fac7a446d4285dcdaa2503dbd90975cb01c5d0a",
+      "csharp": "9295020d5d35dcd86c15478897cb9f6448e3a681dcd90086d590b53629417a22",
+      "kind": "constructor",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::.ctor()->void instance",
+      "size": 400,
+      "status": "pending-review"
+    },
+    "06000014": {
+      "cil": "a3cc21e0c792da327db98f3cdf0e2c085fcca049d8a245f0b4381c6f731d3f01",
+      "csharp": "7e60ae1ca601974ab3a4de27c4a09cfed81063e21085a52b06b1dba963d3ffd4",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::InitializeUi()->void instance",
+      "size": 6727,
+      "status": "pending-review"
+    },
+    "06000015": {
+      "cil": "c97849b19555ff4a69a7930d98a01bdfc9e59ab0c2cf820feb5e79ed66f8030c",
+      "csharp": "3c466aa7247f02d3edad3f71b9aa6516256e28e0c0ebe3e8d93e8ec06fafd7fa",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::CreateCard(i4,i4,i4,i4)->System.Windows.Forms.Panel instance",
+      "size": 243,
+      "status": "pending-review"
+    },
+    "06000016": {
+      "cil": "6fb3a5d2a128e873f05496b90892b356bf9dec8b64432265ef4e7b98b2846e58",
+      "csharp": "b17baa82c12fa4f4f8fffcb9d00182fd0868de66cd22d4f4064109ece861c1a8",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::CreateStepBadge(string,i4,i4)->System.Windows.Forms.Label instance",
+      "size": 413,
+      "status": "pending-review"
+    },
+    "06000017": {
+      "cil": "0fd0c15133f24d123e3f203d2698c2eb2a5bb8c83b8cf48f372b969d5ae23055",
+      "csharp": "7d96f0704a761227251d619df3172571e717d41ea08279e8f5b0d1ceee7ff295",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::CreateTextBox(i4,i4,i4)->System.Windows.Forms.TextBox instance",
+      "size": 337,
+      "status": "pending-review"
+    },
+    "06000018": {
+      "cil": "cb1e4f6ab16269245a8b726217040c1654ea058ebf6e2c08c2079bf04acf54b8",
+      "csharp": "f76c05c641dfa66b526aaf4891cce5c23e8be8cd311e92775fe0cc42ffaa87b4",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::CreateButton(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance",
+      "size": 460,
+      "status": "pending-review"
+    },
+    "06000019": {
+      "cil": "68fcfe69b6b93b9a531d7581faa64c6961d78e432d2c27e5c4f0bd522a88d2ab",
+      "csharp": "1f8137a99b5b6b4a5ca84f8f622333a7675bfb9b5439337517ec59f3dd964029",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::Log(string)->void instance",
+      "size": 215,
+      "status": "pending-review"
+    },
+    "0600001a": {
+      "cil": "20611f15f6f19a993982b64b4102565213fa9390c65ad5efe21b6d2c69c0e7fe",
+      "csharp": "b8b12fc88640af7ef6c928a202ef31ad7d9a2ee87acd40f76181ab2fd3050b63",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::SetBusy(bool,i4)->void instance",
+      "size": 436,
+      "status": "pending-review"
+    },
+    "0600001b": {
+      "cil": "831b10306d0c948181ffd557bd54e6a7c1b84064440f80f0bb32c56d899395db",
+      "csharp": "18d3de03fd23823da9ac333a441c6a47d95a2db17d242f93a869c6ff3397e9f9",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::ConfigPath()->string instance",
+      "size": 224,
+      "status": "pending-review"
+    },
+    "0600001c": {
+      "cil": "68615f34ed98c9645241a03e5bbb0cb2d59369c1f6d6e8e22b2b514dd1b50c22",
+      "csharp": "90a03152826901b60f175567b2a2aba82e468a376ad2073d32fe7a15416b5301",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::LoadSavedConfig()->void instance",
+      "size": 407,
+      "status": "pending-review"
+    },
+    "0600001d": {
+      "cil": "a20cc4841b7ff55d10e74b1e96d08d29d30d07ccc3e84ffb7e44f2ea131ee83e",
+      "csharp": "0536d7b0f7ab3f710461761e9d60cce018e435765d36f413ade646911fa29c00",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::SaveConfig()->void instance",
+      "size": 256,
+      "status": "pending-review"
+    },
+    "0600001e": {
+      "cil": "040a65167dc9127a5a1adbac03155416a8ece329e81e01350621d9b44795c303",
+      "csharp": "c22fb8b9029b8d0261895d455107733bd981bf0acbfbc4dbfa94b4c839d22086",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::HasEmbeddedZip()->bool instance",
+      "size": 157,
+      "status": "pending-review"
+    },
+    "0600001f": {
+      "cil": "2aa9c7521b39697bad1cb4f1e9b53fc5711b1e73baa2c39488c80fadd486373e",
+      "csharp": "aeb1a790f10e1052c5c4067e9b8e0c56024b7e37791db0bc3cfad8e831174dd5",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::GetPackageBytes(string&)->u1[] instance",
+      "size": 810,
+      "status": "pending-review"
+    },
+    "06000020": {
+      "cil": "53c38604f2b8b52bd6b3e2cfa8d0205cccabb4dda64403d51dedc8ab7e2cbc8d",
+      "csharp": "4049df582836d063a9a07296f2a1e031bf6f3e6b33c81b700fdf8ff774204a0f",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::BtnBrowseZip_Click(object,System.EventArgs)->void instance",
+      "size": 531,
+      "status": "pending-review"
+    },
+    "06000021": {
+      "cil": "f9afd105c1a38e5f5c25c60c0bc01afcaa7e825e0ad037949205b6b5a3b4a877",
+      "csharp": "4313de72e4b115fcc231eb19117c6fc94e16a7fceb8a7fd62abe5d8f3026f21a",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::CheckGitHubUpdate(bool)->void instance",
+      "size": 2830,
+      "status": "pending-review"
+    },
+    "06000022": {
+      "cil": "456fc699628a05e8368a331297aa524e755a6056da5710192e5aefb2b390b762",
+      "csharp": "d98d56a6fe0095e4b49f387240681be61d4ee25f22c4677887deb8890406f457",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::BtnScan_Click(object,System.EventArgs)->void instance",
+      "size": 887,
+      "status": "pending-review"
+    },
+    "06000023": {
+      "cil": "f3af08481dd0a0ff329dff1bacc794d8d91dc54b0e2374c73eeecb5426485a67",
+      "csharp": "3f27a9e202c4873c1a6428fc85a15519c5fe7cdd900ad52d026144cd99dac233",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::DiscoverRokus()->System.Collections.Generic.List`1<XuperTvInstaller.RokuDevice> instance",
+      "size": 2389,
+      "status": "pending-review"
+    },
+    "06000024": {
+      "cil": "23ca2e9a239dce7b894cf4a0494ab70abd1c6ce5fee5f79c3fc17d5184dcf424",
+      "csharp": "5edc3ca0c3988e2408c5acd8ecd118595e26218f703b9a1f2dd6dafebede0344",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::GetLocalSubnets()->System.Collections.Generic.List`1<string> instance",
+      "size": 1011,
+      "status": "pending-review"
+    },
+    "06000025": {
+      "cil": "9a633d5586e939b665ed190b95bbba09d6d8199bab8491cc7f1f9dbf39594ae5",
+      "csharp": "ae5802af58c0a9612c5820da8ddba20dc30e4b2f96882b060c8eda550054a230",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::QueryDeviceInfo(string)->XuperTvInstaller.RokuDevice instance",
+      "size": 1695,
+      "status": "pending-review"
+    },
+    "06000026": {
+      "cil": "acc585e91ab6addc95a8bd986b5e18395cc2ac2a7c27f986f38faef7d6afaa11",
+      "csharp": "23d0f837a44d6c972357aef77398e7d015492822e7a3ef78db133da9e7cae19a",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::GetXmlTag(System.Xml.XmlDocument,string)->string instance",
+      "size": 274,
+      "status": "pending-review"
+    },
+    "06000027": {
+      "cil": "90960b3bc4970d18cc77ddcdbfd433e642c21eba99808f682cc2791f8e6505d8",
+      "csharp": "06974351cdda516a0dd268b0d1d1567618e9f261903b5cc4f31e7161eec71204",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::ShowDeviceInfo(XuperTvInstaller.RokuDevice)->void instance",
+      "size": 567,
+      "status": "pending-review"
+    },
+    "06000028": {
+      "cil": "7443fc647c516878f49680d53ee0ca11405361a9740e5188d57a4229fa9f9994",
+      "csharp": "2643591b6f6eed35afc9754a2d66e73e0716eed50a74d4aa8539ef3da1da32cc",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::BtnTest_Click(object,System.EventArgs)->void instance",
+      "size": 1512,
+      "status": "pending-review"
+    },
+    "06000029": {
+      "cil": "0766212719137012eca539072f5e3bbcf0d4298855d1c088fdd3ff1d42c55607",
+      "csharp": "dcc362374b4bd45db05e54b3e12e109339f027dc5993e5acffa10d76a10a4b23",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::BtnInstall_Click(object,System.EventArgs)->void instance",
+      "size": 3284,
+      "status": "pending-review"
+    },
+    "0600002a": {
+      "cil": "e10042328ca4205a55a2ecda1003d6b37d01da22e82e9b751e6c050959c6653e",
+      "csharp": "cfd012a5d0169086764c0ff4bcf2f1c4ddcf6ccd79fa68e37c65c881854042ab",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::FinishInstallError(string)->void instance",
+      "size": 343,
+      "status": "pending-review"
+    },
+    "0600002b": {
+      "cil": "6b8a36d6819a66713c2d2eec347312f5d69826a9ec2d37a8e67eea5504556f56",
+      "csharp": "a37c35c105ee49f77ff63bce915af22f4214a84f95fe7defb09b78b3343e5c6e",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::BtnLaunch_Click(object,System.EventArgs)->void instance",
+      "size": 671,
+      "status": "pending-review"
+    },
+    "0600002c": {
+      "cil": "ad6405b0fa8a93d44a0850a4909b84fed3b161c37b6374e25414313fba25a8a0",
+      "csharp": "681ca2c30def049a29bcf26adafa0f51dac35dc927110af47521e2807df1f814",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::GetDigestChallenge(string)->string instance",
+      "size": 518,
+      "status": "pending-review"
+    },
+    "0600002d": {
+      "cil": "048075674a3d11969771a3c2dadf54afaa2cad574c53ad59cddb7ded747d60e3",
+      "csharp": "5ff705e5e9d468e1f5e69b65f44b7b9cdfeb6f9bd26c580723f59668b32ab5da",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::TestDigestAuth(string,string,string,string&)->bool instance",
+      "size": 967,
+      "status": "pending-review"
+    },
+    "0600002e": {
+      "cil": "594c5fb33c51fdfdb794878c5a74aa0d048423f93023077fb559b17fcafa3e3c",
+      "csharp": "3ddea6f1a0a0e4b118d2265d8b6b6e292f85d426f34d3738f68f050a7340a1f8",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::PostPluginInstall(string,string,string,string,string,u1[],string&)->string instance",
+      "size": 1920,
+      "status": "pending-review"
+    },
+    "0600002f": {
+      "cil": "994589c2e6e413d5bb14c45d3481163fe40c928326a7ea965eec91c5629991ee",
+      "csharp": "e7b553da36af735077d40d741b5e33587adf169d54afd107c7329eff916e14bb",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::BuildDigestHeader(string,string,string,string,string)->string instance",
+      "size": 1289,
+      "status": "pending-review"
+    },
+    "06000030": {
+      "cil": "435fe1d2f03eb986a7f881ce66085c60523a03a4ba6fbb71b6873a3aaf335d34",
+      "csharp": "2f60105c1664995a512941d7c109ededc53fd9a0dbb5fd1902d90ad0e9bbc8d9",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::ParseDigestParam(string,string)->string instance",
+      "size": 359,
+      "status": "pending-review"
+    },
+    "06000031": {
+      "cil": "713508ed71ba7310792ab20446090864ddf1fb251823bc1f46100a361e9522ca",
+      "csharp": "d1faa0e1c7113e698c985bfe1ab288528fffebbf304e7340e85763dede93a3f5",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::Md5Hex(string)->string instance",
+      "size": 391,
+      "status": "pending-review"
+    },
+    "06000032": {
+      "cil": "32df518d5985a5642e39fcaf30675bf04790386c0e1659ff4f5fc7f21c16c653",
+      "csharp": "77812be926326d1e67c328640e3dbf431e77be819ba817a6c2e1024a6af64716",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::ExtractRokuInstallResult(string)->string instance",
+      "size": 661,
+      "status": "pending-review"
+    },
+    "06000033": {
+      "cil": "9f81253207fb7fe3ab761d7d518da4b8759c1b0912df2531777ae4d9dc553d90",
+      "csharp": "66d31dea4cbeb758bdc5ac0458b938e3b9a4fc254546efa7dadaf351e0540c9c",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::Main()->void",
+      "size": 223,
+      "status": "pending-review"
+    },
+    "06000034": {
+      "cil": "268a5d27aa81cee5beb6ea8e6ab1a8aece75f427700d7fc707a0360926d1d733",
+      "csharp": "bf4fd158a15149610f966f44c8cab21fe7d93fa29ab1b3d17c47cfd9144972a4",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+      "size": 161,
+      "status": "pending-review"
+    },
+    "06000035": {
+      "cil": "729a686746e67109b3b340ad92c344d8cd0814f3cd4a3b61715023986b1eb42f",
+      "csharp": "6cdcfc1e388b23ff8cdf4940ca74f533457373c9a1d3b73330e6c2d347dc8eea",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__14(object,System.EventArgs)->void instance",
+      "size": 255,
+      "status": "pending-review"
+    },
+    "06000036": {
+      "cil": "5880f9e17e423132d491915eea1757a3d632406a981fe43b5bb985fa78392e5a",
+      "csharp": "9aeddff3da620be2a1735875ee3356493e16169b744fad17fb8ea72426882785",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__15(object,System.EventArgs)->void instance",
+      "size": 189,
+      "status": "pending-review"
+    },
+    "06000037": {
+      "cil": "f20906289201e9d3c5979de818a4312ec5ac9464c4d130b68eca72c2f9b62c81",
+      "csharp": "ad51d27e74eacd96cb55a3c6b51a6e4704e1fa04ed1579923d1aebbeba562f92",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__16(object,System.EventArgs)->void instance",
+      "size": 168,
+      "status": "pending-review"
+    },
+    "06000038": {
+      "cil": "24000a0808ee58b3e92aa8d60e5dbdc8f86f7d6a69786037af1ad5de8fb98beb",
+      "csharp": "9b122cf6b203dc419b99f08d21ce4baa27f67a30d6daf13ee51302f9f76a6f4e",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::<InitializeUi>b__17(object,System.EventArgs)->void instance",
+      "size": 267,
+      "status": "pending-review"
+    },
+    "06000039": {
+      "cil": "cd7aa0d2f2fd2922b543f00e355fda2ed9a58ffa24b9e79aecd695efed305a70",
+      "csharp": "e71096360d613dd4cb5e4388cf958aec0772a845d7b9ba4da0e284cba4e38619",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::<BtnScan_Click>b__2c(object)->void instance",
+      "size": 760,
+      "status": "pending-review"
+    },
+    "0600003a": {
+      "cil": "c4801d38634349dc3cd5a2c67d48a611dae70502ef55ea65e6172149e9a4aaa1",
+      "csharp": "760b815962472cc943cd1f33f565924d9d829d04f9407204eee622d11b0ee19f",
+      "kind": "constructor",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm::.cctor()->void",
+      "size": 655,
+      "status": "pending-review"
+    },
+    "0600003b": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "6548ad809259de78342b5d71fde288e0f9e113f1725e1412054d77a6a7765cf3",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "0600003c": {
+      "cil": "ea8fa950f2273b59e4155b10f4b7ada59bd1a62c20cae36bd795bbd13f8d3226",
+      "csharp": "24190e145b2737ea1a08aa4a51a73c480e444ca8c77b6be781787509c2aa82d5",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20::<CheckGitHubUpdate>b__1c(object)->void instance",
+      "size": 2696,
+      "status": "pending-review"
+    },
+    "0600003d": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "e7e257124d625531c61a13b308b0670b4b1915a0a8068ee15ace88172ea25d37",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "0600003e": {
+      "cil": "356431a197e09ec58ae082eef750077e69519090be1941aa49e6dd1cb75baafa",
+      "csharp": "f2b94348e0f2788e642a3865aa033e19e917cbe30658f92bae4205e0f3e82c83",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::<CheckGitHubUpdate>b__1e()->void instance",
+      "size": 211,
+      "status": "pending-review"
+    },
+    "0600003f": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "7eab2c13d0aca2aea78126e2bfc86c51e1be3dfea5529bc2f5437e886062263b",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass25::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000040": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "57bc33df01e3c571976aef8a09bf4364b350f31843f6d94623604b41fbf152be",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000041": {
+      "cil": "92b5abbc1be3aac417894d7e47d788414633a6c3a1fbf85a551d817c47c9f7ce",
+      "csharp": "6e9d5da20e369cb06f1d0a5b106f1d43c112a41dd893706c8fa684366d29b88c",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::<CheckGitHubUpdate>b__1d()->void instance",
+      "size": 439,
+      "status": "pending-review"
+    },
+    "06000042": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "b2de6291a03318d5b8ebb5b2f8830b58d2153b6cdf11f0561eeae3a45d2308e8",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000043": {
+      "cil": "0b09b8ac20d0963549f136450353123f2b08af23b0d2c3eec3fc41ff38d4c658",
+      "csharp": "76c0d6ce6b65d225c1331158c6b702ad88b2c8326b54170dc69ffb1eeab4dc61",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::<CheckGitHubUpdate>b__1f()->void instance",
+      "size": 123,
+      "status": "pending-review"
+    },
+    "06000044": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "b74057c08de188989b1e38b153b45c3a9a66dcb7c866788b156b8f9040396ed3",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass2e::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000045": {
+      "cil": "38c010f58025996d844250f4b0b85cdf4078ec0e8de201771d49163b7b335f8a",
+      "csharp": "c40b28babd0b7e3bd7f3a7045785871778f09b8244abfe9ad3778066f0ba00d0",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass2e::<BtnScan_Click>b__2d()->void instance",
+      "size": 643,
+      "status": "pending-review"
+    },
+    "06000046": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "fc7be7900af02cfe73da089d5b7ef872d60778fcfd4cbc998e120312cbd0ab90",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass32::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000047": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "9588a3459dbdf027e47aa9ccb06dcfc538eeb1c24aca0f57ea85df95d7c71fb0",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass34::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000048": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "2a9b038794eeca589a209b57df4be3027c85446c4ae7f1dae96dc5865adfb4ae",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass36::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000049": {
+      "cil": "328e343c81d72492ecadba8bb826477691420e83603185607194632407247c2d",
+      "csharp": "d7263175b55abd4f68dc8f929b9e39df31e2ffa10f04c91cae14db65fa68cb58",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass36::<DiscoverRokus>b__31(object)->void instance",
+      "size": 497,
+      "status": "pending-review"
+    },
+    "0600004a": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "6258e7e57d9ee936e8d2ae53d8d8d0f54c65e11627a70dfcac8ad048bdd3d6f8",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "0600004b": {
+      "cil": "442e3109dc605f7ad241844c8298aaf45c06c730b5016fcb64f0ad4330fe7e7e",
+      "csharp": "9efdff574a63450bb9742a38bb1f60a7da641d6e886804831075a1a3a0fc781f",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b::<BtnTest_Click>b__39(object)->void instance",
+      "size": 1171,
+      "status": "pending-review"
+    },
+    "0600004c": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "19aee6f084a71b35b453b1ef82c092c2c30d0c1f010e707e9a871f289cf26c7d",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "0600004d": {
+      "cil": "db62fd31469f373f540b3393d04fd06f2dcf493e40ebf0c98c8194bae93fa313",
+      "csharp": "84daa110356e0415500c733bd57c637e3da7a545adba08c6fedb4bb6989afb1e",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::<BtnTest_Click>b__3a()->void instance",
+      "size": 1092,
+      "status": "pending-review"
+    },
+    "0600004e": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "efdee92b3e238ea0a225f89dbebdc331b8dca477942c9ccdbdc3911cb05d03d4",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "0600004f": {
+      "cil": "185a5f43e661669c5888423335ac97cd5b59a3c70d2721554586bdd9744a0e34",
+      "csharp": "10a9ed28846ae3a655b728be7fdb86dad0528160e7a30411703e0841480f5cbd",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__3f(object)->void instance",
+      "size": 2451,
+      "status": "pending-review"
+    },
+    "06000050": {
+      "cil": "9f8bd06fdc00eb6bc2f8417e590e7f4560b3701d7e48bdf8be26910d1b6abf16",
+      "csharp": "621c64df54055436e63dfc7b672921810ada7c7e720a56f18396fbf7015e874c",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__41()->void instance",
+      "size": 78,
+      "status": "pending-review"
+    },
+    "06000051": {
+      "cil": "c3c2b869c32eb72343105b9a9d4b1976cb895a927d2630e2693c59172b68e476",
+      "csharp": "b1d957fa843b0937b87d168148495680ba274c0b27741025163876307d3c0f01",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__42()->void instance",
+      "size": 79,
+      "status": "pending-review"
+    },
+    "06000052": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "c2ce2651adc9bba6581128e56545f03fd238fb23a50a922cd4e98867cd98725a",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000053": {
+      "cil": "1a8062f09704a5a2407749dc1e3dfa7343adad059899db85a25f78f8edad6dee",
+      "csharp": "88c880d63cd7c62e7179c91cbf0d76eae19513fb539a2d843efa244934f61d52",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__40()->void instance",
+      "size": 143,
+      "status": "pending-review"
+    },
+    "06000054": {
+      "cil": "cd0a8b5a51beca1ab68cee18ac37caf129221d07e95a3429c538728845296f36",
+      "csharp": "6a134d1caa7976adff0b486bd680cb9e9db4bfde4b00dce9292dc708a39e6524",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__43()->void instance",
+      "size": 751,
+      "status": "pending-review"
+    },
+    "06000055": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "7e6cb7796e627b0ed79359a2f6b98d66f1527e23807a1fb50a780b5a9fd5c6f8",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4b::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000056": {
+      "cil": "04ffc11a04b1955693a9a9174d244feddeb5980973e932fb9682fd2bcd70dea4",
+      "csharp": "a17b266757e3f4dc3a9d6d6fb57cf1c77da3ad59d5a6c9b3b6d0a8b33c7eafa3",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4b::<FinishInstallError>b__4a()->void instance",
+      "size": 322,
+      "status": "pending-review"
+    },
+    "06000057": {
+      "cil": "1e7827734202e62a3c9b62f48f948b8f932cd691f654b20bf1c9e95cc04c0fa5",
+      "csharp": "e6d5cf29d50a26ee7d6fa7afb935f3a36704d370ce3b373b9a3e9930cd7d83dc",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4e::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000058": {
+      "cil": "7d458c84c5142c1672170d658b53843736c9c47a1742eaa1a12e8b81428366ed",
+      "csharp": "9077629d2f8484c16425a1d4a8e6113acad7b7f270a93e1788c2f66849b6a46d",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvInstaller.MainForm+<>c__DisplayClass4e::<BtnLaunch_Click>b__4d(object)->void instance",
+      "size": 514,
+      "status": "pending-review"
+    }
+  },
+  "options": [
+    "--disable-updatecheck",
+    "-r net48",
+    "default C#",
+    "-il"
+  ],
+  "package": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c",
+  "references": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+  "resources": [
+    {
+      "name": "XuperTV-v3-fixed.zip",
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "size": 1480538
+    }
+  ],
+  "sizes": {
+    "assembly.cs": 35631,
+    "assembly.il": 257829,
+    "diagnostics.log": 357
+  },
+  "tool": "58ef1a86bea09f2e5a114720b607dd0bdaaf91cfe498c6b7a3412bd960d0f57d",
+  "version": "9.1.0.7988"
+}

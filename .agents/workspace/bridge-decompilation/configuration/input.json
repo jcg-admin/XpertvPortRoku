@@ -1,0 +1,13 @@
+{
+  "input": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+  "package": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c",
+  "version": "9.1.0.7988",
+  "tool": "58ef1a86bea09f2e5a114720b607dd0bdaaf91cfe498c6b7a3412bd960d0f57d",
+  "references": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+  "options": [
+    "--disable-updatecheck",
+    "-r net48",
+    "default C#",
+    "-il"
+  ]
+}

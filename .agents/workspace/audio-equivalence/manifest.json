@@ -1,0 +1,113 @@
+{
+  "activity": "audio-equivalence",
+  "kind": "investigation",
+  "title": "Comparar grupos de audio HLS",
+  "objective": "Comparar grupos de audio HLS",
+  "git": "497e95b4f834b026110015219031afe35a325976",
+  "scope": "Comparar grupos de audio HLS",
+  "provenance": "XPR-EXEC-03 1.0.0",
+  "references": [
+    "doc/channel/groups.rst"
+  ],
+  "dependencies": [
+    "build/env.sh",
+    "doc/channel/toolchain.rst"
+  ],
+  "experimental_conditions": "Linux x86-64, sin dispositivo",
+  "artifacts": [
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/README.md",
+      "path": ".agents/workspace/audio-equivalence/README.md",
+      "type": "md",
+      "role": "control",
+      "size": 704,
+      "sha256": "d394da0b1b8ddc8fcae491b8d5ca9c4f1759009ad7c6747f8cac1de9588c5a1f",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/audio-equivalence/README.md",
+      "recovery": "git show HEAD:.agents/workspace/audio-equivalence/README.md",
+      "access": "public"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/assignment.md",
+      "path": ".agents/workspace/audio-equivalence/assignment.md",
+      "type": "md",
+      "role": "control",
+      "size": 540,
+      "sha256": "6ec0198f2affe0d1bf65e5b4b37690b0745b60c648ba1bea457169df7a6daccd",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/audio-equivalence/assignment.md",
+      "recovery": "git show HEAD:.agents/workspace/audio-equivalence/assignment.md",
+      "access": "public"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/result.md",
+      "path": ".agents/workspace/audio-equivalence/findings/result.md",
+      "type": "md",
+      "role": "control",
+      "size": 286,
+      "sha256": "fb0878ceb05f955cd5f7d15f3010fba3fb3d84764713b4cb4bd570ae4c024445",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/audio-equivalence/findings/result.md",
+      "recovery": "git show HEAD:.agents/workspace/audio-equivalence/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "audio-equivalence/research/groups.py",
+      "path": "research/groups.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 6048,
+      "sha256": "ae713fe53cc86736cf26d60cfe00c03592f71b13d394aeb767b95cd162acfb50",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/groups.py",
+      "recovery": "git show HEAD:research/groups.py",
+      "access": "public"
+    },
+    {
+      "id": "audio-equivalence/research/runs/exec03/groups.log",
+      "path": "research/runs/exec03/groups.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 1003,
+      "sha256": "3a79e1a3c63ec528e6bf9941b87768a9e400fd311f638b856fb6e36959100119",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/groups.log",
+      "recovery": "git show HEAD:research/runs/exec03/groups.log",
+      "access": "public"
+    }
+  ],
+  "evidence": [
+    "research/runs/exec03/groups.log",
+    ".agents/workspace/audio-equivalence/findings/result.md"
+  ],
+  "target_authorities": [
+    "doc/channel/groups.rst"
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+  },
+  "reproduction": "python3 -B research/groups.py",
+  "limitations": "Validar el selector del cliente.",
+  "recovery": [
+    "research/groups.py",
+    ".agents/workspace/audio-equivalence/README.md"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "El límite de cuatro excluye dos tonos de seis."
+}

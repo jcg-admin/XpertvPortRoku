@@ -1,0 +1,727 @@
+{
+  "assembly": "Bridge",
+  "cil": "a122ccfd705d70ca5810908636f39f8771896d57c2eeec5235e0a727ed474473",
+  "compiler": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+  "control": [
+    "class Counter",
+    "Counter(int",
+    "int Add()",
+    "int Add(int",
+    "Value {",
+    "delegate int Transform",
+    "throw new ArgumentException",
+    "=>",
+    "DisplayClass",
+    "resource"
+  ],
+  "csharp": "1b02caca4267176b8bb85418ae7ddb2ed6bb909f29cb42d35ae083367bfc3b9e",
+  "diagnostics": "a81e612bc7f7c68ede26a1b2482e94801b8ba1ecb1fc03cb7f515f1d37164446",
+  "input": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+  "inputs": {
+    "Fixture.cs": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019",
+    "Methods.cs": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf"
+  },
+  "library": "2e47c9b7557d071935f4730d5cd692162bd0f6266ce7d29f1d13ffeb6b2dae75",
+  "methods": {
+    "06000001": {
+      "cil": "70ebddb6ee4ccddb56085e17deafa215ff19476ccd3ee77d9e35b8cf45497642",
+      "csharp": "37b7fff669b3e3d231bc95ec1cd06a2e3ffe2c5ed2004629ebc7a451b4eb2b7d",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.Program::Main()->void",
+      "size": 226,
+      "status": "pending-review"
+    },
+    "06000002": {
+      "cil": "4bf4c389e6743c9ba86764265edbbd8a7a973d47608c4ae4f498e66183e3950b",
+      "csharp": "30a31e90bbee0e1576ed295caa3d72fd5ce9ec45ba2a4dac0777f610202b3199",
+      "kind": "constructor",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::.ctor()->void instance",
+      "size": 383,
+      "status": "pending-review"
+    },
+    "06000003": {
+      "cil": "3f51c17d4364f0e4a356045235c6f191a267dc36e74b0314d502b8617b3e735e",
+      "csharp": "163bb5d2201c48ab6be79786b33ea7a2d922e0613d987228a59fadd389412eb0",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::InitializeUi()->void instance",
+      "size": 3140,
+      "status": "pending-review"
+    },
+    "06000004": {
+      "cil": "0fec0794c35c4dd176f30fecf82eba3e03792710970be227d27056fd6bf79be1",
+      "csharp": "91a85f617ce1fb531329ed33b7c6f22f8fe2c823734ed7250e2f2547df28e5b0",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::MakeBtn(string,i4,i4,i4,i4,System.Drawing.Color)->System.Windows.Forms.Button instance",
+      "size": 512,
+      "status": "pending-review"
+    },
+    "06000005": {
+      "cil": "b4991541db69cf378d5e43e7c2cecea6f2482df8804a19b793b4c4d73179f57a",
+      "csharp": "b71224b4ec375258794e22acabbb694066ef5a651fc554630fb6d4571b68554b",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::BeginSetup()->void instance",
+      "size": 896,
+      "status": "pending-review"
+    },
+    "06000006": {
+      "cil": "6ff455ca775f9aee25fd49206f19fad654b0560e53c8616396b4bafce64f531c",
+      "csharp": "0f5ca294f9dacef98f42291f1780fa097689e853b5745dd2d0d181f5b1d730a0",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::StartServer()->void instance",
+      "size": 844,
+      "status": "pending-review"
+    },
+    "06000007": {
+      "cil": "398634958ceccebf87d5ada03aae75e518a91550d412c87d2a6ce582268f9bbd",
+      "csharp": "ef82c61340bf50eb83c5ad10bf75519de451f45dd62f432fe30e68bc4fc086ba",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::StopServer()->void instance",
+      "size": 362,
+      "status": "pending-review"
+    },
+    "06000008": {
+      "cil": "c69372b9e04bf9f456777ff8e34bccf530b3a598a365e029bdc6831b0ff3d66e",
+      "csharp": "c5ea1098614dc1f5c481f8d3842a75499b1df69d65055df623f7fc4fa15e51e8",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::ShutdownAll()->void instance",
+      "size": 146,
+      "status": "pending-review"
+    },
+    "06000009": {
+      "cil": "069ff745663417de49723c6ee90e37ab82b55e85b2708929298179c12b370df4",
+      "csharp": "7404bac4407df696d11bd93afb97f2e009df370344d02d5ac5b778b8681cb2bb",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::AcceptLoop()->void instance",
+      "size": 301,
+      "status": "pending-review"
+    },
+    "0600000a": {
+      "cil": "5592320e06a16bdb0efdbd9dcf943eb6befd41a9819adb9acb8cb664d746f8a2",
+      "csharp": "a2c21f8062b7b2c8599b686c1d1334d1d1c78af6fcbc2d8187aa96b70d097392",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::HandleClient(System.Net.Sockets.TcpClient)->void instance",
+      "size": 1474,
+      "status": "pending-review"
+    },
+    "0600000b": {
+      "cil": "a07f4291006c7430d91457d46ea05007fdf0beb1294e4bbaad2251b4dd97c4f7",
+      "csharp": "01f4109783e70bb90eb2918e6895284805ed9fbf87c7ce1b2007c761f231b146",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::HandleSession(System.Net.Sockets.NetworkStream,string,string)->void instance",
+      "size": 4202,
+      "status": "pending-review"
+    },
+    "0600000c": {
+      "cil": "1637115551bf68c61c611e95904b93dfb2e621e76674c6811e04be35192234e4",
+      "csharp": "58838a1060841bad636f3af07a3f73c1fedb559f1fb0aef8414c76437fc23790",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::SanitizeIsoLang(string)->string",
+      "size": 745,
+      "status": "pending-review"
+    },
+    "0600000d": {
+      "cil": "eb2e72f86eb5a3207a601a8f8b11b37e5b84d2c9ac7a9dd43b498a75c4f27938",
+      "csharp": "a237b10be039e2b519a0a5e9a27cea4565b5fefe020d3c0c1dca361ba6f42a4c",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::ClassifyAudioTrack(string,string,i4,string&,string&,i4&)->void",
+      "size": 1997,
+      "status": "pending-review"
+    },
+    "0600000e": {
+      "cil": "31b978906c7cd2c8ae74a35c6763d8dfc1167cc8807af26476be352a82ef8db9",
+      "csharp": "242450a2867dc71b23670631ecd75e183b643b998f3bde0844b0a0e1548b3dea",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::ProbeAudioTracks(string,System.Collections.Generic.Dictionary`2<string,string>,string)->System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo> instance",
+      "size": 4324,
+      "status": "pending-review"
+    },
+    "0600000f": {
+      "cil": "2877b1e01fda039b2c57edbed4d62a89f91b5cc5cd2df5906ced3ef069a3e630",
+      "csharp": "1514002d0517de9a06294150a56c954ae0854dddf4ff2e06cc77eaea60de3754",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::LaunchTranscode(string,string,string,string,System.Collections.Generic.Dictionary`2<string,string>,string,i4,System.Collections.Generic.List`1<XuperTvBridge.BridgeForm+AudioTrackInfo>,bool)->bool instance",
+      "size": 6041,
+      "status": "pending-review"
+    },
+    "06000010": {
+      "cil": "c6e4b559657958f5d870c1dcaf0a66d3b6bff7b3bfbd0b1049827ccdf2cd624b",
+      "csharp": "66f0b567b6c38a9e907f8a97b2ddb910e866d4779f56d57d52cc72c6dc3c516f",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::HandleHlsFile(System.Net.Sockets.NetworkStream,string)->void instance",
+      "size": 2109,
+      "status": "pending-review"
+    },
+    "06000011": {
+      "cil": "fc2a32e23e7dae17544c32662852e7f4b7adbe4225d16117609e35070b928209",
+      "csharp": "74f39dd4b9d4052e695442cb8db12ea7c9bb55830c9220d89424a829d308629c",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::KillActiveStream()->void instance",
+      "size": 772,
+      "status": "pending-review"
+    },
+    "06000012": {
+      "cil": "468461894187fcc1206d722134a8f641e1c5d99eb32f5549728b86e0bd87ed56",
+      "csharp": "dafc80174e263e8c5e4143dcc27cfe14f3dfb94b7616d87f4dbf5b0f1760c666",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::GetBridgeTempRoot()->string",
+      "size": 178,
+      "status": "pending-review"
+    },
+    "06000013": {
+      "cil": "34069fe8dcd3591f3c95eee9c0759e615c599e26df7c04d1e75d77b0e0847923",
+      "csharp": "8d7bf7b7f30897bc8f596c7a2948fbca38bcf031fc378b78857ca4ebd8a21a9e",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::CleanupOldTempDirs()->void",
+      "size": 329,
+      "status": "pending-review"
+    },
+    "06000014": {
+      "cil": "919b9eb2e52d9963d562ae624060496c7bb09e60c70309ae427a24c30948bf52",
+      "csharp": "adb016fdf6d63f2b6984e89b50b27f543da857daf580a803847e097ed29303a4",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::ReadSharedText(string)->string",
+      "size": 362,
+      "status": "pending-review"
+    },
+    "06000015": {
+      "cil": "b864557c7880d39edef1a930657a276fee2909cf7d2f2ef13b03b7603cde8626",
+      "csharp": "7f3ef0aeddc5954d22d760f33cb22e8a2a53037e447619b5acbeba170c7f21db",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::ReadSharedBytes(string)->u1[]",
+      "size": 451,
+      "status": "pending-review"
+    },
+    "06000016": {
+      "cil": "7663347a2400690eb0b54ca3ee8d7208d1ec0135b38cd5022e8115d20d65aa91",
+      "csharp": "68283409496a44e1df72df5c02c3657082952d91d10b878272d03ee6c19dfc43",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::ReadHttpRequest(System.Net.Sockets.NetworkStream,string&,string&,System.Collections.Generic.Dictionary`2<string,string>&,u1[]&)->bool",
+      "size": 1749,
+      "status": "pending-review"
+    },
+    "06000017": {
+      "cil": "4b9a0cab16d4fa51c8accd4970fab2afc6483e27cfe1f42ff927a9acbef94398",
+      "csharp": "9b0f2fe403c82a68592081855e6711673ee41b0ea71b2806b158dd226e3d9353",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::SendJson(System.Net.Sockets.NetworkStream,i4,string)->void",
+      "size": 163,
+      "status": "pending-review"
+    },
+    "06000018": {
+      "cil": "30001eb095c4fd185e1e0ce2408fb6843d690eb87a0314aa0a5ae40f76f51b49",
+      "csharp": "f32a7b1e3508991bd700abd39690fe8ae801021cefd667a1bac3cf8fea510551",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::SendText(System.Net.Sockets.NetworkStream,i4,string,string,string)->void",
+      "size": 251,
+      "status": "pending-review"
+    },
+    "06000019": {
+      "cil": "62c91d3f7771dc7d9e945fbad54a7205bab9a660ac42f642723e2c74d70c5d7b",
+      "csharp": "9afcebe4bfb6e78bbcc7a498665cd03e3543bcd0f5c1e2ff0cf23bf75c999c0b",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::SendBytes(System.Net.Sockets.NetworkStream,i4,string,u1[],string)->void",
+      "size": 577,
+      "status": "pending-review"
+    },
+    "0600001a": {
+      "cil": "67fcb969d17ad6d5f59053d2af82f78b0cccd3c3c09cbcdfc2c78ae21d2a35ce",
+      "csharp": "586a168cb41b0a9bedcbd1a6d1aac6680e49d43c9774c49f7d189236144c31ba",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::ToStrDict(object)->System.Collections.Generic.Dictionary`2<string,string>",
+      "size": 429,
+      "status": "pending-review"
+    },
+    "0600001b": {
+      "cil": "9a80c9f90c500a890b639238dc3a1da958257406ce4169b350b48631de66a9c5",
+      "csharp": "fe1b3e45bac536e3d9b87f88f82b5e0fa00040679402e7f61c1463e8d69acef1",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::BtnFirewall_Click(object,System.EventArgs)->void instance",
+      "size": 917,
+      "status": "pending-review"
+    },
+    "0600001c": {
+      "cil": "ee764aa48bdd60739595fd003978537022ac303508db5b14cd3887c2478fd577",
+      "csharp": "67b54536fa4ad65b1fd7c7d75e80aa735c336971ae0c7a1c1ba927e07e3438a7",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::DetectLanIp()->string",
+      "size": 973,
+      "status": "pending-review"
+    },
+    "0600001d": {
+      "cil": "e1174a293e361a5e512548d0381c74fe675924ea6c391896ecb35e4efdfee4f7",
+      "csharp": "dcef0ede76a89bbf2f543aace557ef57e1c22b93f0b2e71608ab3139e5086035",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::FindFfmpeg()->string",
+      "size": 997,
+      "status": "pending-review"
+    },
+    "0600001e": {
+      "cil": "62b60c17382b117f890de822cd2a1340373db925d3679a223d514415c0252428",
+      "csharp": "b2f750c5e17508bea7814db5d183f3304c72d1c28d25178dbb7924ccf6e366fb",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::DetectEncoder(string)->string",
+      "size": 813,
+      "status": "pending-review"
+    },
+    "0600001f": {
+      "cil": "27103de44985a0b66a2d6d0c7a7fe8310396df9cdb24adff5c985bd95aad9c20",
+      "csharp": "672f6a53f3f2e404f1555b566ddc1630b8a77fc32abe5e539639b1614efbfe83",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::SetStreamLabel(string)->void instance",
+      "size": 196,
+      "status": "pending-review"
+    },
+    "06000020": {
+      "cil": "3adedc33e4ce4d4f8db23c7b97d901ef72c9d46347ae48b911db04cf083f5dce",
+      "csharp": "387a89a588e8c64c2b45af7ab4903a8ea3c9e27a0839c90fdfe6d00743e9d572",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::Log(string)->void instance",
+      "size": 223,
+      "status": "pending-review"
+    },
+    "06000021": {
+      "cil": "84df5570c0e60de5e9c25ff763cc7c07d98e67069b643dfb82fc49cb554d76fb",
+      "csharp": "b580b433c242b43d064ca3a2212119a3a7b97d04123006446775b2da217264d5",
+      "kind": "method",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::AppendLog(string)->void instance",
+      "size": 129,
+      "status": "pending-review"
+    },
+    "06000022": {
+      "cil": "3fccef5272cc14ed054f529bbc7246fd5393cfcfda1e202155565d43b960fd23",
+      "csharp": "983cc8a265bbfe1d101a3b96c9515cb690cc416a19ee59f5f6eaaf2015ac2fd5",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::<.ctor>b__0(object,System.EventArgs)->void instance",
+      "size": 141,
+      "status": "pending-review"
+    },
+    "06000023": {
+      "cil": "604aca3c2814be4c43d040cfb688dba9bd6eca4e8cf6b1d0862d96f1aeed59d2",
+      "csharp": "a4e434a1d5ce20f1f479883cf33adde5c0785a913e9866be3c4336a9f3ba1876",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::<.ctor>b__1(object,System.Windows.Forms.FormClosingEventArgs)->void instance",
+      "size": 167,
+      "status": "pending-review"
+    },
+    "06000024": {
+      "cil": "be4b0b383bd816f050194b13b7bf40db90254db09054dde1bdb0121230c2d239",
+      "csharp": "a386cbfc1d201fec67842208f9ccc9e3c85b390fc8404d528690fcc4115d6b4c",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::<InitializeUi>b__e(object,System.EventArgs)->void instance",
+      "size": 198,
+      "status": "pending-review"
+    },
+    "06000025": {
+      "cil": "61a52b1194cba32bf7966ac755f4bde0d822fca1379c2fedc2f87407a14ed93e",
+      "csharp": "ad738ad661b04933fd47b7e8120f7ea4793e6d5df3fac953810376dd9086c877",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::<InitializeUi>b__f(object,System.EventArgs)->void instance",
+      "size": 204,
+      "status": "pending-review"
+    },
+    "06000026": {
+      "cil": "21f228e25f2ae42514a2de63666aa66d8d2f9c898f8b5c77635543d97a4e303a",
+      "csharp": "607d69237ec6d90a0a272d43458b0355ff03cbdb2f5edc9581a0d8d968979315",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::<BeginSetup>b__11(object)->void instance",
+      "size": 875,
+      "status": "pending-review"
+    },
+    "06000027": {
+      "cil": "f86365e37f715ac0ae9296e8a0d821e2c063b5daae5bc275a693bf9f2d905309",
+      "csharp": "845ea362988c6d957e499d63b8856a0a20e436418fafc1b81903c90bf5c6f07a",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::<BeginSetup>b__12()->void instance",
+      "size": 635,
+      "status": "pending-review"
+    },
+    "06000028": {
+      "cil": "f3b17274eaf1e060addce3b871a0fe4e12a9d606f922c20196d1cd3bb8d8883b",
+      "csharp": "9dd826d64aa5236b3a1f9b529cfa2c693596da61da1b718eaf0896f30d94c181",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::<ProbeAudioTracks>b__1e(XuperTvBridge.BridgeForm+AudioTrackInfo,XuperTvBridge.BridgeForm+AudioTrackInfo)->i4",
+      "size": 275,
+      "status": "pending-review"
+    },
+    "06000029": {
+      "cil": "907d86a6e3ca71ebb8a208c2be067a353e4e233865088d010939f104b415cf12",
+      "csharp": "2bdccf84adcffc1f9d75c581975f3be4d28a6fede5fcf0d8de84e2ea432248bc",
+      "kind": "constructor",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm::.cctor()->void",
+      "size": 423,
+      "status": "pending-review"
+    },
+    "0600002a": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "d0ad098dbfd844bfcbbc80b11b1f351178a4448a348e1e67bbbe0f14628c00e7",
+      "kind": "constructor",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+AudioTrackInfo::.ctor()->void instance",
+      "size": 28,
+      "status": "pending-review"
+    },
+    "0600002b": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "f12bdc6532358356d383ac5ee4f31db7f332b4ec466853397fe67581051f4d2c",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "0600002c": {
+      "cil": "bf04a318801742f9abfb2c255a19203363dca12546c9e9742887f0c20e50f3d0",
+      "csharp": "d80d09406e77ba48f39305d74f361b48d10f6f1390b3ea0466d077e9a5e11c5d",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance",
+      "size": 77,
+      "status": "pending-review"
+    },
+    "0600002d": {
+      "cil": "4d75361da06f4224c3c745c9f7c9de1ffd041a12c4a6442e81856d3e42f4cebc",
+      "csharp": "3691f836c6995903dad457ee61f8a284828ced70f69734d99b594477a5f4d709",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::.ctor(!0,!1,!2,!3,!4)->void instance",
+      "size": 291,
+      "status": "pending-review"
+    },
+    "0600002e": {
+      "cil": "7989c91e1c6246454ace91bd2aabea089a0f070392ba2270b0cab6883187f5b7",
+      "csharp": "4ac3c39164dc81be9eaa092c4a73431cc385190a0e4a42fee4c82f0699efca3e",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::get_ok()->!0 instance",
+      "size": 26,
+      "status": "pending-review"
+    },
+    "0600002f": {
+      "cil": "09176c641c37bf54b17464dd5e19277527f2aae77833fd1ab15c6d118e9cedda",
+      "csharp": "7a5d430862a6724edbc9695fbc83dc186bef1e39704927b315db0828b61eb476",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::get_name()->!1 instance",
+      "size": 28,
+      "status": "pending-review"
+    },
+    "06000030": {
+      "cil": "cd371aa86738f3b42ef42493a390a42fbb6f0de57a16bc605bf07b264468cb5f",
+      "csharp": "dd3cd386e0edbf607a94b5b8b618dc7d1191ec4575e9fb546b992fd73c15e277",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::get_encoder()->!2 instance",
+      "size": 31,
+      "status": "pending-review"
+    },
+    "06000031": {
+      "cil": "d82c106c7a01dfc91320d024110437b1c285e65be9535da924143f98bed7d301",
+      "csharp": "1210ab4c6453ece880c992f3b4ec1e7e8a8d63dd5fe6bdb4dd8a071ca63b30c9",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::get_ip()->!3 instance",
+      "size": 26,
+      "status": "pending-review"
+    },
+    "06000032": {
+      "cil": "28b6328f7197f7231d14a8e7abc914b6006f6a281f53db4022975a62f4d02c9d",
+      "csharp": "78f7c096e6e9ad4fc93d1946024e1ad46d0852dad7b7a7b8fd461a1da884edbe",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::get_port()->!4 instance",
+      "size": 28,
+      "status": "pending-review"
+    },
+    "06000033": {
+      "cil": "9f02d8d20e9d9721efdbc86c69ed6e46518e36f276f41591771bf2bf1e8cbce0",
+      "csharp": "99f4b82ee79bcd8c47da5fee91eabed066fc41a588060e4419ea4dd156819681",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::ToString()->string instance",
+      "size": 589,
+      "status": "pending-review"
+    },
+    "06000034": {
+      "cil": "160a578594a5975aa930c0fb1aaaa55f6577abdb5db765172276b678543731d2",
+      "csharp": "388bd01598cacaf63d8cdd13075fe1e8aa8fbcd34391abe5e3f7580251e5261a",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::Equals(object)->bool instance",
+      "size": 698,
+      "status": "pending-review"
+    },
+    "06000035": {
+      "cil": "c811d57d88c2c39446bbd05a817c12d33a57f2881d2dba774d88ad48f2977b4b",
+      "csharp": "e6dca8b26731b537a920907b5192c6212006b3a16b3ad990f8dc5a27c272916f",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType0`5::GetHashCode()->i4 instance",
+      "size": 618,
+      "status": "pending-review"
+    },
+    "06000036": {
+      "cil": "750940f2ff770740a0b9dc96a085fb495b80c5eb7c29c963cff8262468101b52",
+      "csharp": "6aa34a36a69000e54e906d21ec1059181062964965b4f9dffa83a9453187806e",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::.ctor(!0,!1,!2,!3,!4)->void instance",
+      "size": 331,
+      "status": "pending-review"
+    },
+    "06000037": {
+      "cil": "ef79f240594691128183dceb767e1b360dbb027a15ef1cd0e4cecdb2077779c2",
+      "csharp": "4ac3c39164dc81be9eaa092c4a73431cc385190a0e4a42fee4c82f0699efca3e",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::get_ok()->!0 instance",
+      "size": 26,
+      "status": "pending-review"
+    },
+    "06000038": {
+      "cil": "3ea5e36cc1ac8ff2c8494500d95839f00dd4f76a00b0b4082caa85d286d8d2d0",
+      "csharp": "59fbe9207134927f8e3c207d79dabd31254cba82d3462a32301569552638c68c",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::get_sid()->!1 instance",
+      "size": 27,
+      "status": "pending-review"
+    },
+    "06000039": {
+      "cil": "4e1d82760cf881da995be23b14494e59b9d9df6bb5d54739f8ee8455acb4c1c5",
+      "csharp": "df4bb07e023b844f9d5c7fd37957a763c8054ffe4b3bbe9bb1c2f0156c228019",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::get_playUrl()->!2 instance",
+      "size": 31,
+      "status": "pending-review"
+    },
+    "0600003a": {
+      "cil": "ddd99ece611a44460751a44004db00581ba6157321a83adbd2b87d66e5ecdb8e",
+      "csharp": "dd3cd386e0edbf607a94b5b8b618dc7d1191ec4575e9fb546b992fd73c15e277",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::get_encoder()->!3 instance",
+      "size": 31,
+      "status": "pending-review"
+    },
+    "0600003b": {
+      "cil": "49b3ea4aa92147eb174c6dea16dac0e120e4f5d444612e166a1f70ffaf894c9b",
+      "csharp": "6bca19bff4c0c17687febd70c88e4fe774000e1276d2d7eef6e291c7b2e0962a",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::get_audioCount()->!4 instance",
+      "size": 34,
+      "status": "pending-review"
+    },
+    "0600003c": {
+      "cil": "07f56867b6a321480de3ec1dfb871c422dd4dc4ac54f30c3655fa307ba017c22",
+      "csharp": "54f6cc8ecb569b26800e8a1a4955bcca1ff86524559e72dac31ab605f1694b17",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::ToString()->string instance",
+      "size": 609,
+      "status": "pending-review"
+    },
+    "0600003d": {
+      "cil": "0ea159f69126bf16935e5b2d5e38dd4482425bf03921af8374b83a6e00c58858",
+      "csharp": "9653c36daa62f990bb4e94ef7bb1853251b51edbe5391b77c29f68fec4981283",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::Equals(object)->bool instance",
+      "size": 738,
+      "status": "pending-review"
+    },
+    "0600003e": {
+      "cil": "736c468114d4fdb7dbb9056c18cf80c0946c5977a389acc431a1e7439d66becf",
+      "csharp": "80eb69816037dfffc266e8ebd580defe68ffae88afa22ff9db529e04965c38c6",
+      "kind": "generated",
+      "represented": true,
+      "signature": "<>f__AnonymousType1`5::GetHashCode()->i4 instance",
+      "size": 639,
+      "status": "pending-review"
+    },
+    "0600003f": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "6548ad809259de78342b5d71fde288e0f9e113f1725e1412054d77a6a7765cf3",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass20::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000040": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "3d7f74df06a7cdccaf394546e60dbce2bb1c7d30d61e2041c42d87c2ef7f3f25",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass22::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000041": {
+      "cil": "facb175ec06d8f5cb3e3ea4595af3bab22f777e8183a02fcc23fda79f48e2493",
+      "csharp": "9ec7cf157f109a54f145d8e97ef7d83a43a362ab5467385024c39965545b0b4a",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass22::<ProbeAudioTracks>b__1d()->void instance",
+      "size": 554,
+      "status": "pending-review"
+    },
+    "06000042": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "7eab2c13d0aca2aea78126e2bfc86c51e1be3dfea5529bc2f5437e886062263b",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass25::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000043": {
+      "cil": "93f1a8492a9455a2a8e88682f8fecd893253fb1faf7149cfdcd4017b92455b21",
+      "csharp": "6f757c3b72fec0a9568472e3fd16e764b20ccb440f84c2021bdedb03f0b161b9",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass25::<ProbeAudioTracks>b__1c(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+      "size": 277,
+      "status": "pending-review"
+    },
+    "06000044": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "e94d990449180e3c190ff1ab29fbbaf9e1a811ab6978042ab92208b68210d715",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000045": {
+      "cil": "487aafb9b7b503125eb03d0adea9e89a864d5470b8b8b0898227767bbf4bdead",
+      "csharp": "5457d66215e804955f407cebbec7e6195849d0b12ca1ae867abded683366d799",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2b(object,System.Diagnostics.DataReceivedEventArgs)->void instance",
+      "size": 498,
+      "status": "pending-review"
+    },
+    "06000046": {
+      "cil": "ea5834c5d734cf6bb6c69eed48d3915c56395023d9a97b898c957eff70d34f63",
+      "csharp": "c38501acb4778164c761bdc45ff27b5c5eff79c5ddafff658435f070722ff017",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass2d::<LaunchTranscode>b__2c(object,System.EventArgs)->void instance",
+      "size": 270,
+      "status": "pending-review"
+    },
+    "06000047": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "2ab0797f5279f23406c75d1f878367e57c91ee29dee41e0182e68e0a2cc3870d",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass33::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "06000048": {
+      "cil": "07470a85977e41199a77ecd1818ac29439bfb44f29b647c7671d789a52c490c5",
+      "csharp": "43b0e57690d7ce448a4788f6204c73218495032fea9da036b5a3552191e9ee7c",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass33::<KillActiveStream>b__31(object)->void instance",
+      "size": 230,
+      "status": "pending-review"
+    },
+    "06000049": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "5cfae149c8730a3c9efa42fe97e068901a6851b1851ec2f50f790d3d857631f0",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass39::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "0600004a": {
+      "cil": "aee48f3cb8b39c8fd05d53ffc41407ce1937078c1bfa5fbaafba1330d046ae35",
+      "csharp": "756f1c81528b4f8d6845494f66e8b09fb97d3c430dbd85e52f00b92ce7396dfd",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass39::<SetStreamLabel>b__37()->void instance",
+      "size": 74,
+      "status": "pending-review"
+    },
+    "0600004b": {
+      "cil": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "csharp": "19aee6f084a71b35b453b1ef82c092c2c30d0c1f010e707e9a871f289cf26c7d",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass3d::.ctor()->void instance",
+      "size": 33,
+      "status": "pending-review"
+    },
+    "0600004c": {
+      "cil": "54f2fbe97d2d522ebc9091b70c6498f91256848e4c20c288756b54f8078719e9",
+      "csharp": "72303b8fe365bd13cdcb50e451c5f6f276097e86574becc89565dcbc26f0a84a",
+      "kind": "generated",
+      "represented": true,
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass3d::<Log>b__3b()->void instance",
+      "size": 57,
+      "status": "pending-review"
+    }
+  },
+  "options": [
+    "--disable-updatecheck",
+    "-r net48",
+    "default C#",
+    "-il"
+  ],
+  "package": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c",
+  "references": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+  "resources": [],
+  "sizes": {
+    "assembly.cs": 38871,
+    "assembly.il": 258415,
+    "diagnostics.log": 357
+  },
+  "tool": "58ef1a86bea09f2e5a114720b607dd0bdaaf91cfe498c6b7a3412bd960d0f57d",
+  "version": "9.1.0.7988"
+}

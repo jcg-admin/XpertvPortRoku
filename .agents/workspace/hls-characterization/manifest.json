@@ -1,0 +1,143 @@
+{
+  "activity": "hls-characterization",
+  "kind": "investigation",
+  "title": "Evaluar reinicios y despacho implícito",
+  "objective": "Evaluar reinicios y despacho implícito",
+  "git": "497e95b4f834b026110015219031afe35a325976",
+  "scope": "Evaluar reinicios y despacho implícito",
+  "provenance": "XPR-EXEC-03 1.0.0",
+  "references": [
+    "doc/channel/reach.rst"
+  ],
+  "dependencies": [
+    "build/env.sh",
+    "doc/channel/toolchain.rst"
+  ],
+  "experimental_conditions": "Linux x86-64, sin dispositivo",
+  "artifacts": [
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/README.md",
+      "path": ".agents/workspace/hls-characterization/README.md",
+      "type": "md",
+      "role": "control",
+      "size": 778,
+      "sha256": "65d89d7621a9d0119780c978b9cfc584fabb20d6c5345782f25321c4b8e42aa0",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/hls-characterization/README.md",
+      "recovery": "git show HEAD:.agents/workspace/hls-characterization/README.md",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/assignment.md",
+      "path": ".agents/workspace/hls-characterization/assignment.md",
+      "type": "md",
+      "role": "control",
+      "size": 552,
+      "sha256": "f1f5b3523815d7449f8c070b0c3458f3b072aef949b2a76422ddeff48f563ab6",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/hls-characterization/assignment.md",
+      "recovery": "git show HEAD:.agents/workspace/hls-characterization/assignment.md",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/findings/result.md",
+      "path": ".agents/workspace/hls-characterization/findings/result.md",
+      "type": "md",
+      "role": "control",
+      "size": 328,
+      "sha256": "860a2979fefe18f814a681af7f1f2addcdda1ee555261375723a31a566df110f",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/hls-characterization/findings/result.md",
+      "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/restart.py",
+      "path": "research/restart.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 2462,
+      "sha256": "bea67ebc3d817e628acc65f8569227d12c7431f567dfbc1bd4d84f3aae0981b9",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/restart.py",
+      "recovery": "git show HEAD:research/restart.py",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/reach.py",
+      "path": "research/reach.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 3879,
+      "sha256": "09e9c0c4feff3f4f02c5513426519871bc39468144a261e86f4fed3ba0ff0bc3",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/reach.py",
+      "recovery": "git show HEAD:research/reach.py",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/runs/reach.tsv",
+      "path": "research/runs/reach.tsv",
+      "type": "tsv",
+      "role": "evidencia o reproducción",
+      "size": 1890,
+      "sha256": "3befd0ba1d5b03ccb423e24fea6ef3e31a5eff5d06d583e555216e4931839128",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/reach.tsv",
+      "recovery": "git show HEAD:research/runs/reach.tsv",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/runs/restart.log",
+      "path": "research/runs/restart.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 1498,
+      "sha256": "1dbaef707f102545c064fd152669b66de777e8c774025ba2d0f73e8ff50bef43",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/restart.log",
+      "recovery": "git show HEAD:research/runs/restart.log",
+      "access": "public"
+    }
+  ],
+  "evidence": [
+    "research/runs/restart.log",
+    ".agents/workspace/hls-characterization/findings/result.md"
+  ],
+  "target_authorities": [
+    "doc/channel/reach.rst"
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+  },
+  "reproduction": "python3 -B research/restart.py",
+  "limitations": "Distinguir reinicio y retraso en el mismo origen.",
+  "recovery": [
+    "research/restart.py",
+    ".agents/workspace/hls-characterization/README.md"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "Nueve transiciones válidas. De 29 rutinas se comprobó un despacho virtual."
+}

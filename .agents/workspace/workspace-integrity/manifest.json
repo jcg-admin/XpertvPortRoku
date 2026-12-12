@@ -1,0 +1,113 @@
+{
+  "activity": "workspace-integrity",
+  "kind": "investigation",
+  "title": "Detectar pérdidas e inclusiones indebidas",
+  "objective": "Detectar pérdidas e inclusiones indebidas",
+  "git": "497e95b4f834b026110015219031afe35a325976",
+  "scope": "Detectar pérdidas e inclusiones indebidas",
+  "provenance": "XPR-EXEC-03 1.0.0",
+  "references": [
+    "doc/channel/decompilation.rst"
+  ],
+  "dependencies": [
+    "build/env.sh",
+    "doc/channel/toolchain.rst"
+  ],
+  "experimental_conditions": "Linux x86-64, sin dispositivo",
+  "artifacts": [
+    {
+      "id": "workspace-integrity/.agents/workspace/workspace-integrity/README.md",
+      "path": ".agents/workspace/workspace-integrity/README.md",
+      "type": "md",
+      "role": "control",
+      "size": 806,
+      "sha256": "9aa584bc9b00457d3c4b0eb8c7823aa36515372027383a4458502614c0809b72",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/workspace-integrity/README.md",
+      "recovery": "git show HEAD:.agents/workspace/workspace-integrity/README.md",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/.agents/workspace/workspace-integrity/assignment.md",
+      "path": ".agents/workspace/workspace-integrity/assignment.md",
+      "type": "md",
+      "role": "control",
+      "size": 573,
+      "sha256": "d3e4316d1303f482574a5ff65c2fe9b941fbbf7afe4b1a5fbfe5020892cddb54",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/workspace-integrity/assignment.md",
+      "recovery": "git show HEAD:.agents/workspace/workspace-integrity/assignment.md",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/.agents/workspace/workspace-integrity/findings/result.md",
+      "path": ".agents/workspace/workspace-integrity/findings/result.md",
+      "type": "md",
+      "role": "control",
+      "size": 333,
+      "sha256": "73a63def1b8b3f166135eea2939b9848acaf603bf6e8a40b5903ecf0d6083b39",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/workspace-integrity/findings/result.md",
+      "recovery": "git show HEAD:.agents/workspace/workspace-integrity/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/research/workspace.py",
+      "path": "research/workspace.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 8506,
+      "sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/workspace.py",
+      "recovery": "git show HEAD:research/workspace.py",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/research/test_workspace.py",
+      "path": "research/test_workspace.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 5631,
+      "sha256": "05970366e62bc4f45c9706685a8345d34d9a78bbea3ac3e9bf7a6eff40baaf99",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/test_workspace.py",
+      "recovery": "git show HEAD:research/test_workspace.py",
+      "access": "public"
+    }
+  ],
+  "evidence": [
+    "research/test_workspace.py",
+    ".agents/workspace/workspace-integrity/findings/result.md"
+  ],
+  "target_authorities": [
+    "doc/channel/decompilation.rst"
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+  },
+  "reproduction": "python3 -B -m unittest research/test_workspace.py",
+  "limitations": "Repetir contra cada ancestro y revisar las retiradas justificadas.",
+  "recovery": [
+    "research/workspace.py",
+    ".agents/workspace/workspace-integrity/README.md"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "Once pruebas discriminan estados y cambios de identidad."
+}

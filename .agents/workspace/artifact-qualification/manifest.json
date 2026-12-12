@@ -1,0 +1,173 @@
+{
+  "activity": "artifact-qualification",
+  "kind": "investigation",
+  "title": "Reproducir y aislar los candidatos",
+  "objective": "Reproducir y aislar los candidatos",
+  "git": "497e95b4f834b026110015219031afe35a325976",
+  "scope": "Reproducir y aislar los candidatos",
+  "provenance": "XPR-EXEC-03 1.0.0",
+  "references": [
+    "doc/channel/build.rst"
+  ],
+  "dependencies": [
+    "build/env.sh",
+    "doc/channel/toolchain.rst"
+  ],
+  "experimental_conditions": "Linux x86-64, sin dispositivo",
+  "artifacts": [
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/README.md",
+      "path": ".agents/workspace/artifact-qualification/README.md",
+      "type": "md",
+      "role": "control",
+      "size": 751,
+      "sha256": "1104d5eed18b168a8e000f80cf1a178848fa2cbbdbaf7d09d756c22c3431d380",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/artifact-qualification/README.md",
+      "recovery": "git show HEAD:.agents/workspace/artifact-qualification/README.md",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/assignment.md",
+      "path": ".agents/workspace/artifact-qualification/assignment.md",
+      "type": "md",
+      "role": "control",
+      "size": 559,
+      "sha256": "5f5be8485da1ec3fa53007dd4fa2d9ef385f8e046ba85f66bee48caa30b57380",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/artifact-qualification/assignment.md",
+      "recovery": "git show HEAD:.agents/workspace/artifact-qualification/assignment.md",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/result.md",
+      "path": ".agents/workspace/artifact-qualification/findings/result.md",
+      "type": "md",
+      "role": "control",
+      "size": 319,
+      "sha256": "9fb364e85fb390dfe9d0132d21734fbeb3866c73c3bb42ce45da849872ced014",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/artifact-qualification/findings/result.md",
+      "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/build/isolation.py",
+      "path": "build/isolation.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 1633,
+      "sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "build/isolation.py",
+      "recovery": "git show HEAD:build/isolation.py",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec03/optimized.json",
+      "path": "research/runs/exec03/optimized.json",
+      "type": "json",
+      "role": "evidencia o reproducción",
+      "size": 961,
+      "sha256": "2fb5978f997b03bba584533f810bfb3f508792a7cb3f78f71461d8d0f39c5271",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/optimized.json",
+      "recovery": "git show HEAD:research/runs/exec03/optimized.json",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec03/diagnostic.json",
+      "path": "research/runs/exec03/diagnostic.json",
+      "type": "json",
+      "role": "evidencia o reproducción",
+      "size": 962,
+      "sha256": "001061364077e9661defc02bc9ce201f3032b1a5311b0bf044722099620e48e8",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/diagnostic.json",
+      "recovery": "git show HEAD:research/runs/exec03/diagnostic.json",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec03/installer-optimized.log",
+      "path": "research/runs/exec03/installer-optimized.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 9662,
+      "sha256": "08df59720bd9ef5ec07312a4a316c1443a44817e80409593141d45644d097563",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/installer-optimized.log",
+      "recovery": "git show HEAD:research/runs/exec03/installer-optimized.log",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec03/installer-diagnostic.log",
+      "path": "research/runs/exec03/installer-diagnostic.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 9662,
+      "sha256": "7450d9725bee23a16f1cf915e74763ccf7ca15a4e18ad89129e304b270d796d4",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/installer-diagnostic.log",
+      "recovery": "git show HEAD:research/runs/exec03/installer-diagnostic.log",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec03/isolation.log",
+      "path": "research/runs/exec03/isolation.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 183,
+      "sha256": "e73615f9f9943a0afa9b78af50400a0bd018c0b16ae82c77a4235cf939590138",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/isolation.log",
+      "recovery": "git show HEAD:research/runs/exec03/isolation.log",
+      "access": "public"
+    }
+  ],
+  "evidence": [
+    "research/runs/exec03/isolation.log",
+    ".agents/workspace/artifact-qualification/findings/result.md"
+  ],
+  "target_authorities": [
+    "doc/channel/build.rst"
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+  },
+  "reproduction": "python3 -B build/isolation.py",
+  "limitations": "Ensayar los formularios completos en Windows.",
+  "recovery": [
+    "build/isolation.py",
+    ".agents/workspace/artifact-qualification/README.md"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "Dos perfiles N4 desde 1d46b10. Ambos soportan los señuelos."
+}

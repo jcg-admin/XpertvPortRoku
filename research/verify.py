@@ -110,6 +110,13 @@ def verify(dest):
             modules=("dnfile",), files=(package, compiler) if compiler else (package,))
         for script in ("languages", "lab", "restart", "reach", "managed", "provenance"):
             run(script, [py, "-B", f"research/{script}.py"])
+        run("workspace", [py, "-B", "research/workspace.py", "--baseline", "HEAD"], tools=("git",))
+        run("workspace_tests", [py, "-B", "-m", "unittest", "research/test_workspace.py"])
+        run("recovery", [py, "-B", "research/recovery.py", "--check"], tools=("git",))
+        run("context", [py, "-B", "research/check_context.py"], modules=("dnfile", "dncil"))
+        run("groups", [py, "-B", "research/groups.py"], tools=("dotnet", "ffmpeg", "ffprobe"))
+        run("encoder", [py, "-B", "research/pipes_encoder.py"], tools=("dotnet",))
+        run("isolation", [py, "-B", "build/isolation.py"], tools=("git", "dotnet"), modules=("dnfile",))
         run("inventory", [py, "research/structure.py", "--check", "--metrics"])
         run("transports", [py, "research/transports.py", "--check"])
         run("desktop_check", [py, "research/desktop_check.py"], tools=("git",), modules=("dnfile", "pefile"))

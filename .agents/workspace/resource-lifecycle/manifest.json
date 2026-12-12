@@ -1,0 +1,158 @@
+{
+  "activity": "resource-lifecycle",
+  "kind": "investigation",
+  "title": "Distinguir tuberías y procesos retenidos",
+  "objective": "Distinguir tuberías y procesos retenidos",
+  "git": "497e95b4f834b026110015219031afe35a325976",
+  "scope": "Distinguir tuberías y procesos retenidos",
+  "provenance": "XPR-EXEC-03 1.0.0",
+  "references": [
+    "doc/channel/pipes.rst"
+  ],
+  "dependencies": [
+    "build/env.sh",
+    "doc/channel/toolchain.rst"
+  ],
+  "experimental_conditions": "Linux x86-64, sin dispositivo",
+  "artifacts": [
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/README.md",
+      "path": ".agents/workspace/resource-lifecycle/README.md",
+      "type": "md",
+      "role": "control",
+      "size": 771,
+      "sha256": "27b1515a9cb76f40387c462cb717e0b2e7379a1ce4fdd3975ca98c327234ad63",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/resource-lifecycle/README.md",
+      "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/README.md",
+      "access": "public"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/assignment.md",
+      "path": ".agents/workspace/resource-lifecycle/assignment.md",
+      "type": "md",
+      "role": "control",
+      "size": 575,
+      "sha256": "2d7768f1036b7953dbc7ff1c4285a86bfeed93ea87e74af1ba3b002c952d4f6a",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/resource-lifecycle/assignment.md",
+      "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/assignment.md",
+      "access": "public"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/result.md",
+      "path": ".agents/workspace/resource-lifecycle/findings/result.md",
+      "type": "md",
+      "role": "control",
+      "size": 332,
+      "sha256": "9dc0a09f8df4e7dcd49b7f76e1e6b80ff9d7b04ea358afd8e18b26e71e3ee752",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/resource-lifecycle/findings/result.md",
+      "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "resource-lifecycle/research/pipes.py",
+      "path": "research/pipes.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 4988,
+      "sha256": "c2a15416435c17a1efd2add4674379de9f83a3e5c8ae0f0886a9d124077c0137",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/pipes.py",
+      "recovery": "git show HEAD:research/pipes.py",
+      "access": "public"
+    },
+    {
+      "id": "resource-lifecycle/research/pipes_encoder.py",
+      "path": "research/pipes_encoder.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 3338,
+      "sha256": "36be75ccfe6614ae36b93d7bfabc220ccda4b41053e57ecc95d784d5b299245d",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/pipes_encoder.py",
+      "recovery": "git show HEAD:research/pipes_encoder.py",
+      "access": "public"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec03/pipes.log",
+      "path": "research/runs/exec03/pipes.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 581,
+      "sha256": "aa497199d4c4376558119e007f8ffffefb4f5a31b108100bdd2830da91ce26c4",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/pipes.log",
+      "recovery": "git show HEAD:research/runs/exec03/pipes.log",
+      "access": "public"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec03/pipes_encoder_before.log",
+      "path": "research/runs/exec03/pipes_encoder_before.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 169,
+      "sha256": "ad019e277edb089291823270d0cd993402b8ce68ea1bce2cd8ae73bbe88b2d13",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/pipes_encoder_before.log",
+      "recovery": "git show HEAD:research/runs/exec03/pipes_encoder_before.log",
+      "access": "public"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec03/pipes_encoder_after.log",
+      "path": "research/runs/exec03/pipes_encoder_after.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 138,
+      "sha256": "cf4cfc7eacb06b45fb87597786e3ae798fadc05d0d83e5004a1de9493fc78091",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/pipes_encoder_after.log",
+      "recovery": "git show HEAD:research/runs/exec03/pipes_encoder_after.log",
+      "access": "public"
+    }
+  ],
+  "evidence": [
+    "research/runs/exec03/pipes_encoder_after.log",
+    ".agents/workspace/resource-lifecycle/findings/result.md"
+  ],
+  "target_authorities": [
+    "doc/channel/pipes.rst"
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+  },
+  "reproduction": "python3 -B research/pipes_encoder.py",
+  "limitations": "Comprobar Windows y aceleradores físicos.",
+  "recovery": [
+    "research/pipes.py",
+    ".agents/workspace/resource-lifecycle/README.md"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "El control GC reproduce el par. El sondeo corregido retira tres hijos."
+}

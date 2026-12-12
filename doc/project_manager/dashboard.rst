@@ -159,3 +159,12 @@ XPR-EXEC-03 · Recuperación y comportamiento
   Corregido el sondeo de codificadores que dejaba tres procesos.
 * T26 · :doc:`../channel/installer_contracts` corrige dos salidas HTTP.
   39 de 39 casos controlados. Pendientes transporte y formularios Windows.
+* T27 · :doc:`../channel/decompilation` acredita 76 y 88 representaciones
+  vinculadas por token. Verificar las dos actividades desde otro clon.
+  La equivalencia de los cierres permanece abierta.
+* T28 · Nueve actividades en .agents/workspace. Repetir el verificador
+  con el último SHA publicado antes de cada integración. No transferir
+  extracciones privadas al repositorio.
+* T29 · 1d46b10 y 1381215. Los perfiles corregidos y los ensayos de
+  aislamiento se recuperaron desde GitHub. Mantener N5 parcial hasta
+  completar los controles integrados de :doc:`../channel/build`.

@@ -1,0 +1,113 @@
+{
+  "activity": "connection-lifecycle",
+  "kind": "investigation",
+  "title": "Comprobar salidas de error HTTP",
+  "objective": "Comprobar salidas de error HTTP",
+  "git": "497e95b4f834b026110015219031afe35a325976",
+  "scope": "Comprobar salidas de error HTTP",
+  "provenance": "XPR-EXEC-03 1.0.0",
+  "references": [
+    "doc/channel/installer_contracts.rst"
+  ],
+  "dependencies": [
+    "build/env.sh",
+    "doc/channel/toolchain.rst"
+  ],
+  "experimental_conditions": "Linux x86-64, sin dispositivo",
+  "artifacts": [
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/README.md",
+      "path": ".agents/workspace/connection-lifecycle/README.md",
+      "type": "md",
+      "role": "control",
+      "size": 786,
+      "sha256": "8db158514bc99d1189fc170402fd0dd0f2768cabdca0277900a5be9b40b9110b",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/connection-lifecycle/README.md",
+      "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/README.md",
+      "access": "public"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/assignment.md",
+      "path": ".agents/workspace/connection-lifecycle/assignment.md",
+      "type": "md",
+      "role": "control",
+      "size": 565,
+      "sha256": "6723fbbe9939d77edf8c326dd5de4f715c6a4de1341c2cec2984030b21efb12d",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/connection-lifecycle/assignment.md",
+      "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/assignment.md",
+      "access": "public"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/result.md",
+      "path": ".agents/workspace/connection-lifecycle/findings/result.md",
+      "type": "md",
+      "role": "control",
+      "size": 349,
+      "sha256": "200c2b1b0dfda7ececb8e82239f1841136d376e84e4404e425017e4e02a3d636",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/connection-lifecycle/findings/result.md",
+      "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "connection-lifecycle/research/installer_contracts.py",
+      "path": "research/installer_contracts.py",
+      "type": "py",
+      "role": "evidencia o reproducción",
+      "size": 9738,
+      "sha256": "5a35c908392f340b3c4d1f48c33189c783e6d492e563aa0c0db4f890b9905012",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/installer_contracts.py",
+      "recovery": "git show HEAD:research/installer_contracts.py",
+      "access": "public"
+    },
+    {
+      "id": "connection-lifecycle/research/runs/exec03/installer.log",
+      "path": "research/runs/exec03/installer.log",
+      "type": "log",
+      "role": "evidencia o reproducción",
+      "size": 12437,
+      "sha256": "8ffd92fa79a0709f680642be2590ec8194f2ff5f2aeaf0329759d233e93dd3f7",
+      "provenance": "XPR-EXEC-03",
+      "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/installer.log",
+      "recovery": "git show HEAD:research/runs/exec03/installer.log",
+      "access": "public"
+    }
+  ],
+  "evidence": [
+    "research/runs/exec03/installer.log",
+    ".agents/workspace/connection-lifecycle/findings/result.md"
+  ],
+  "target_authorities": [
+    "doc/channel/installer_contracts.rst"
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "1381215d9770598a2e87be53678bca88f1f03f60"
+  },
+  "reproduction": "python3 -B research/installer_contracts.py",
+  "limitations": "Recuperar el candidato según build.rst y medir transporte Windows.",
+  "recovery": [
+    "research/installer_contracts.py",
+    ".agents/workspace/connection-lifecycle/README.md"
+  ],
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "Se liberaron respuestas en dos rutas y pasaron 39 casos."
+}

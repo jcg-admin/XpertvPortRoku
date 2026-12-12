@@ -44,3 +44,16 @@ Una versión correcta en PE dejó pasar una etiqueta v47. Conservar el SHA
 de entrada en una revisión anterior a la evidencia. Recompilar las
 fuentes antiguas y actuales con las mismas opciones y cotejar ambas con
 la distribución. Probar la recuperación contra huellas publicadas.
+
+Ensayos de recursos y recuperación
+------------------------------------
+
+Contrastar los descriptores retenidos con un control sin hijos antes de
+atribuirlos a FFmpeg. Separar los conteos de respuestas y cierres. Un
+resultado nulo correcto ocultaba una respuesta HTTP viva. Probar plazos
+con un hijo lento y con diagnósticos que excedan la capacidad del canal.
+
+La recuperación de métodos requiere conservar el conjunto de referencias.
+Comprobar el mismo token junto con la identidad de ensamblado, firma y
+huella del cuerpo. Para detectar la pérdida de una actividad comparar con
+un ancestro además de comprobar los manifiestos presentes.

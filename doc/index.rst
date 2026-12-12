@@ -34,3 +34,4 @@ XpertvPortRoku
    channel/recovery
    channel/pipes
    channel/installer_contracts
+   channel/decompilation

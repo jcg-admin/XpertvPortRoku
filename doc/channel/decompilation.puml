@@ -1,0 +1,19 @@
+@startuml
+title Recuperación por identidad
+actor Investigador
+participant GitHub
+participant "Clon verificado" as Git
+participant "ILSpy 9.1" as IL
+database "Custodia privada" as Private
+Investigador -> GitHub : recuperar revisión
+GitHub -> Git : originales y manifiestos
+Git -> IL : control sintético y referencias
+IL --> Git : comprobar construcciones y recurso
+loop por ensamblado
+ Git -> IL : PE verificado por SHA-256
+ IL -> Private : C#, IL, recursos y diagnósticos
+ Private --> Git : huellas y tamaños por token
+ Git -> Git : cotejar firma y cuerpo CIL
+end
+Git --> Investigador : cobertura y diferencias
+@enduml

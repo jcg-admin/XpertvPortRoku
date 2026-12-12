@@ -1,0 +1,182 @@
+"""Verifica el índice local, la custodia pública y pérdidas frente a Git."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ".agents/workspace"
+# Fuentes de prueba y extracción revisadas. Toda modificación exige revisar su contenido.
+REVIEWED = {
+    "research/ilspy/Fixture.cs": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019",
+    "research/ilspy/Methods.cs": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf",
+}
+PRODUCT = {"XuperTV Roku vmanguangua fixed/installer/XuperTv" + stem + ".cs"
+           for stem in ("Bridge", "Installer")}
+STATES = set("""INTEGRATED PRESERVED_AS_EVIDENCE PENDING_INTEGRATION DEFERRED
+SUPERSEDED DISCARDED UNVERIFIABLE NOT_RECOVERED""".split())
+LINKS = "references dependencies evidence target_authorities recovery".split()
+FIELDS = """activity kind title objective git scope provenance experimental_conditions
+artifacts integration reproduction limitations disposition results""".split() + LINKS
+ARTIFACT = """id path type role size sha256 provenance revision status disposition
+location recovery access""".split()
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", *args], cwd=root, text=True)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def fields(record, names, where):
+    require(isinstance(record, dict), f"{where}: se esperaba un objeto")
+    for key in names:
+        value = record.get(key)
+        if key == "size":
+            valid = type(value) is int and value >= 0
+        elif key == "integration":
+            valid = isinstance(value, dict) and value
+        elif names == FIELDS and key in (*LINKS, "artifacts"):
+            valid = isinstance(value, list) and value
+        elif names == FIELDS and key in ("scope", "provenance", "experimental_conditions",
+                                         "limitations", "results") and isinstance(value, (list, dict)):
+            valid = bool(value)
+        else:
+            valid = isinstance(value, str) and value.strip()
+        require(valid, f"{where}: campo {key} ausente o inválido")
+
+
+def local(root, name):
+    require(isinstance(name, str) and name and "\\" not in name, f"ruta inválida {name}")
+    relative = Path(name)
+    require(not relative.is_absolute() and ".." not in relative.parts and
+            relative.as_posix() == name and name != "." and ".git" not in relative.parts,
+            f"ruta inválida {name}")
+    path = root / relative
+    require(path.resolve() == path and path.exists(), f"ruta ausente o indirecta {name}")
+    return path
+
+
+def publishable(name):
+    p = Path(name.lower())
+    raw = {"decompiled", "csharp", "cil", "private", ".xpr-private", "dist"}
+    forbidden = p.suffix in {".il", ".exe", ".dll", ".zip", ".pdb", ".nupkg", ".pfx", ".key"}
+    if p.suffix == ".cs":
+        forbidden = name not in PRODUCT and name not in REVIEWED
+    require(not forbidden and not raw.intersection(p.parts), f"material no publicable {name}")
+
+
+def snapshot(root, baseline, history):
+    old = {}
+    if baseline:
+        sha = git(root, "rev-parse", "--verify", "--end-of-options", baseline+"^{commit}").strip()
+        require(sha in history, f"revisión no preservada {baseline}")
+        paths = git(root, "ls-tree", "-rz", "--name-only", sha, "--", BASE)
+        for name in filter(None, paths.split("\0")):
+            if Path(name).name == "manifest.json" and len(Path(name).parts) == 4:
+                old[Path(name).parent.name] = json.loads(git(root, "show", sha+":"+name))
+    return old
+
+
+def preserved(current, previous, activity):
+    for key in ("activity", "disposition", "git"):
+        require(current[key] == previous[key], f"{activity}: cambió {key}")
+    require(current["integration"]["status"] == previous["integration"]["status"],
+            f"{activity}: cambió integration.status")
+    for key in LINKS:
+        require(set(previous[key]) <= set(current[key]), f"{activity}: pérdida en {key}")
+    indexed = {item["id"]: item for item in current["artifacts"]}
+    for item in previous["artifacts"]:
+        identity = item["id"]
+        require(identity in indexed, f"{activity}: se perdió {identity}")
+        for key in ("path", "revision", "disposition", "size", "sha256"):
+            require(item[key] == indexed[identity][key], f"{activity}: cambió {key} de {identity}")
+
+
+def inspect(root, folder, history):
+    name = folder.name
+    manifest = folder / "manifest.json"
+    require(manifest.is_file(), f"{name}: falta manifest.json")
+    data = json.loads(manifest.read_text())
+    fields(data, FIELDS, name)
+    require(data["activity"] == name and re.fullmatch("[a-z][a-z0-9]*(-[a-z0-9]+)+", name),
+            f"{name}: identidad inválida")
+    require(data["git"] in history, f"{name}: git")
+    require(data["disposition"] in STATES, f"{name}: disposition")
+    integration = data["integration"]
+    fields(integration, ("status", "commit"), name)
+    require(integration["status"] in STATES, f"{name}: integration.status")
+    require(integration["commit"] in history, f"{name}: integration.commit")
+    for key in LINKS:
+        for ref in data[key]:
+            local(root, ref)
+    readme = folder / "README.md"
+    require(readme.is_file() and re.search(r"^#+ Frontera[ \t]*\n\s*[^#\s]", readme.read_text(), re.M),
+            f"{name}: falta Frontera")
+    paths, ids = set(), set()
+    for item in data["artifacts"]:
+        fields(item, ARTIFACT, name)
+        rel = item["path"]
+        path = local(root, rel)
+        require(path.is_file() and path != manifest, f"{name}: ruta {rel}")
+        publishable(rel)
+        require(rel not in paths and item["id"] not in ids, f"{name}: identidad duplicada {rel}")
+        paths.add(rel)
+        ids.add(item["id"])
+        if rel in REVIEWED:
+            require(item["sha256"] == REVIEWED[rel], f"{rel}: revisar publicación")
+        require(item["access"] == "public", f"{rel}: access")
+        require(item["revision"] in history, f"{rel}: revision")
+        require(item["disposition"] in STATES, f"{rel}: disposition")
+        require(path.stat().st_size == item["size"], f"{rel}: size")
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], f"{rel}: sha256")
+    require(any(p.is_file() for p in (folder / "findings").rglob("*")), f"{name}: sin hallazgos")
+    for p in folder.rglob("*"):
+        require(not p.is_symlink(), f"ruta indirecta {p}")
+        if p.is_file() and p != manifest:
+            require(p.relative_to(root).as_posix() in paths, f"archivo sin declarar {p}")
+    return data
+
+
+def verify(root=ROOT, baseline=None):
+    root = root.resolve()
+    history = set(git(root, "rev-list", "HEAD").splitlines())
+    for name in filter(None, git(root, "diff", "--cached", "--no-renames", "--name-only",
+                                 "--diff-filter=ACMRT", "-z").split("\0")):
+        publishable(name)
+        if name in REVIEWED:
+            blob = subprocess.check_output(["git", "show", ":" + name], cwd=root)
+            require(hashlib.sha256(blob).hexdigest() == REVIEWED[name], f"{name}: revisar publicación")
+    old = snapshot(root, baseline, history)
+    base = local(root, BASE)
+    index = local(root, BASE+"/README.md").read_text()
+    expected = re.findall(r"\[([a-z0-9-]+)\]\(\1/README\.md\)", index)
+    actual = {p.name for p in base.iterdir() if p.name != "README.md"}
+    require(not old.keys() - actual, f"actividad perdida {sorted(old.keys() - actual)}")
+    require(expected and len(expected) == len(actual) and set(expected) == actual,
+            f"índice inconsistente {sorted(set(expected) ^ actual)}")
+    count = 0
+    for name in expected:
+        data = inspect(root, local(root, BASE+"/"+name), history)
+        if name in old:
+            preserved(data, old[name], name)
+        count += len(data["artifacts"])
+    return len(actual), count
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline")
+    args = parser.parse_args()
+    try:
+        activities, artifacts = verify(baseline=args.baseline)
+    except (ValueError, TypeError, KeyError, OSError, subprocess.CalledProcessError) as error:
+        sys.exit(f"Error del workspace: {error}")
+    print(f"Local: {activities} actividades, {artifacts} registros de artefactos.")
+    print("Custodia externa y disponibilidad remota no comprobadas por este control.")

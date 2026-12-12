@@ -1,0 +1,10 @@
+# Contexto común
+
+El objetivo es mantener, construir y comprobar el canal, el puente y el instalador. Las autoridades están en doc/. Consulta doc/project_manager/dashboard.rst y las secciones técnicas pertinentes de doc/channel/ antes de retomar una actividad.
+
+1. Recupera ramas, historial y cambios locales según doc/project_manager/repository-management.rst. Aplica doc/project_manager/governance.rst y .agents/skills/git-workflow/SKILL.md en cada incremento. Conserva el trabajo ajeno.
+2. Localiza la actividad por su finalidad estable. Lee su frontera, disposición y evidencias antes de repetir un ensayo. Distingue revisión Git, actividad, asignación, ejecución y artefacto. Conserva el padre de cada resultado derivado.
+3. Acuerda responsables y rutas exclusivas. Envía propuestas a coordinación cuando afecten archivos compartidos fuera del contrato. Concilia las dependencias antes de integrar.
+4. Preserva originales byte a byte. Usa datos sintéticos. Separa los permisos de análisis, custodia, publicación e incorporación. Mantén extracciones restringidas fuera del árbol público y de las entradas de construcción. Excluye credenciales, datos personales y registros sensibles.
+5. Conserva evidencia progresivamente según findings-preservation. Distingue hecho, hipótesis, inferencia y pendiente. Vincula cada resultado experimental a su prueba antes de proponer un cambio canónico. Verifica el lote y su combinación según doc/project_manager/continuity/verify.rst y doc/project_manager/lessons-learned/quality.rst.
+6. Mantén el conocimiento formal en español de México, reStructuredText, Sphinx y PlantUML con SVG. Referencia el artefacto existente desde el manifiesto. Conserva en Git el material publicable y comprueba la recuperación desde una copia independiente. Registra bloqueos, siguiente prueba y responsable en la frontera.
