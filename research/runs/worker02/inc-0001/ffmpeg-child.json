@@ -1,0 +1,5 @@
+{
+  "process_reaped": true,
+  "descriptor_snapshot_equal": true,
+  "scope": "Python Popen Linux single cycle; not .NET leak qualification"
+}

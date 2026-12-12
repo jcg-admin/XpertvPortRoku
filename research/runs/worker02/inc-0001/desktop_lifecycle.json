@@ -1,0 +1,46 @@
+{
+  "state": "partially_verified",
+  "evidence": "Python generation queue model; source inspection; no native Windows execution",
+  "source_flows": [
+    {
+      "component": "Bridge",
+      "entry": "Program.Main",
+      "owner": "BridgeForm",
+      "events": [
+        "FormClosing -> ShutdownAll",
+        "Shown -> BeginSetup",
+        "toggle -> StartServer/StopServer"
+      ],
+      "callbacks": [
+        "BeginSetup",
+        "SetStreamLabel",
+        "Log"
+      ],
+      "risk": "queued results after close; mutable listener shared by AcceptLoop and restart",
+      "status": "native/runtime tests pending"
+    },
+    {
+      "component": "Installer",
+      "entry": "MainForm.Main",
+      "owner": "MainForm",
+      "events": [
+        "Shown -> CheckGitHubUpdate",
+        "FormClosed -> packageEpoch++/RetireDownload"
+      ],
+      "callbacks": [
+        "PostPackage",
+        "Log",
+        "SetBusy",
+        "BtnScan_Click",
+        "BtnTest_Click",
+        "BtnInstall_Click",
+        "FinishInstallError"
+      ],
+      "risk": "PostPackage has generation guard, other callbacks require distinct shutdown tests",
+      "status": "native/runtime tests pending"
+    }
+  ],
+  "native_cases": "research/worker02/windows-native.rst",
+  "diagram": "research/worker02/desktop_lifecycle.puml",
+  "N5": "not verified"
+}

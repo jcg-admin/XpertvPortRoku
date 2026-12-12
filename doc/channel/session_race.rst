@@ -199,3 +199,23 @@ en ejecuciones más largas ni predicen el costo de Windows Forms.
 
 .. literalinclude:: ../../research/runs/exec04/turnover.log
    :language: text
+
+Incremento Worker-02 inc-0001: respuesta anterior al SID
+------------------------------------------------------
+
+La inspección de la base muestra que HandleSession publica activeSid y
+llama a SendJson posteriormente. HandleClient cierra la conexión ante
+excepciones, pero su catch no identifica ni retira al productor que quedó
+sin acuse. El ensayo TCP local con un modelo independiente confirma que
+el cliente puede perder la respuesta después de la aceptación. No prueba
+la permanencia de FFmpeg en el puente C# real.
+
+Se propone coordinar con Worker-01 una identidad de solicitud del cliente,
+registrada antes de iniciar un productor, con cancelación identificada,
+idempotencia y memoria acotada de cancelaciones anteriores a la creación.
+El servidor debe verificar propiedad bajo procLock y no permitir que una
+cancelación anterior retire al sucesor. Se conserva la parada por SID,
+HTTP 409 y la parada global heredada para consumidores autorizados. No se
+modificó la interfaz compartida. La propuesta y prueba de modelo están en
+``research/worker02/pending_sid.puml`` y
+``research/runs/worker02/inc-0001/bridge_session.json``.

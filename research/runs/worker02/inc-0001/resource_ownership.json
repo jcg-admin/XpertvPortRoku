@@ -1,0 +1,54 @@
+{
+  "resources": [
+    {
+      "resource": "TCP listener",
+      "owner": "BridgeForm",
+      "acquire": "StartServer",
+      "release": "StopServer/ShutdownAll",
+      "pending": "old AcceptLoop vs new listener on restart"
+    },
+    {
+      "resource": "accepted TCP connection + NetworkStream",
+      "owner": "HandleClient",
+      "acquire": "AcceptLoop",
+      "release": "using(client), using(NetworkStream)",
+      "pending": "body/response cancellation actual bridge"
+    },
+    {
+      "resource": "FFmpeg producer + SID + directory",
+      "owner": "sessionEpoch under procLock",
+      "acquire": "LaunchTranscode",
+      "release": "KillActiveStream and deferred Directory.Delete",
+      "pending": "lost reply, kill/cleanup errors, producer handover; model only"
+    },
+    {
+      "resource": "probe process + stderr",
+      "owner": "ProbeAudioTracks",
+      "acquire": "probe.Start/BeginErrorReadLine",
+      "release": "finally Kill/WaitForExit and using",
+      "pending": "CoreCLR/Windows handles, timeout and stderr drain"
+    },
+    {
+      "resource": "download ZIP",
+      "owner": "MainForm downloadedZip",
+      "acquire": "PostPackage callback File.WriteAllBytes",
+      "release": "RetireDownload",
+      "pending": "deletion failure clears path, retry test"
+    },
+    {
+      "resource": "HTTP response and body",
+      "owner": "request method",
+      "acquire": "GetResponse",
+      "release": "using or explicit Dispose",
+      "pending": "PostPluginInstall exception branch: response lifetime test"
+    },
+    {
+      "resource": "UI callbacks",
+      "owner": "form + applicable generation",
+      "acquire": "BeginInvoke",
+      "release": "dispatch or invalidate",
+      "pending": "Windows native and close races"
+    }
+  ],
+  "evidence_class": "source inspection and historical references; actual Linux child check separately in ffmpeg-child.json"
+}

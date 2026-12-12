@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+participant "Roku (propuesta W01)" as Client
+participant "BridgeForm" as Server
+participant "FFmpeg" as Producer
+Client -> Server: POST /session + requestId (propuesta)
+Server -> Producer: adquirir generación / iniciar
+Producer --> Server: listo, SID generado
+alt respuesta perdida o cancelación antes de SID
+  Server -x Client: HTTP 200 + SID
+  Client -> Server: cancelar requestId (propuesta)
+  Server -> Producer: retirar solo propietario coincidente
+else respuesta recibida
+  Server --> Client: HTTP 200 + SID
+  Client -> Server: POST /stop + SID (vigente)
+end
+note over Server
+La base usa sessionEpoch, activeSid y procLock.
+El requestId aún no está implementado.
+Mantener 409 para identidad obsoleta y 503 para HLS vacío.
+end note
+@enduml

@@ -43,3 +43,21 @@ antes de adoptar otro formato en el producto.
 
 .. literalinclude:: ../../research/runs/exec03/groups.log
    :language: text
+
+Ensayo independiente del Worker-02
+----------------------------------
+
+En Linux, usando FFmpeg real, las opciones de salida obtenidas de la
+fuente y un mapa explícito de prueba, se conservaron seis pistas estéreo
+con frecuencias 600, 800, 500, 700, 900 y 400 Hz. El mapa reordenó los
+ordinales de entrada 2, 4, 1, 3, 5 y 0. La lista HLS simple no contenía
+EXT-X-MEDIA; los seis PID se verificaron en el segmento MPEG-TS, no en la
+salida de FFprobe de la lista. No se ejecutó el algoritmo C# de sondeo ni
+se cualificaron grupos alternativos en Roku en este incremento.
+
+El control adicional agrupado con FFmpeg conservó cuatro o seis pistas
+según el mapa explícito. Con cuatro omitió 900 y 400 Hz; con seis conservó
+todas las señales. Se observó un grupo group_main, nombres audio_1 a
+audio_6, un DEFAULT=YES y ningún atributo AUTOSELECT en la versión
+instalada. Esta variante es experimental y no modifica la salida C# ni
+acredita selección efectiva en Roku.
