@@ -34,10 +34,8 @@ Pendientes por responsable
 * T04 · O1 · Pruebas Roku. Bloqueada por falta de equipo autorizado.
   Confirmar T01 con altura entera, selección manual y automática y cambio
   de pista. Registrar modelo, firmware y resultado de cada etiqueta.
-* T05 · O1 · Multimedia. En curso. :doc:`../channel/windows_hls`
-  confirma M-02 en cinco ventanas. Corregir la asociación de cada marca
-  al segmento y verificar el contrato al salir de la ventana.
-  Para M-01 simular respuestas en orden inverso y exigir la última selección.
+* T05 · O1 · Multimedia. M-02 corregido en :doc:`../channel/windows_hls`.
+  Validar cambios de origen y reproducción continua en Roku.
 * T06 · O1 · Datos. Abierta. Preparar dobles de tareas para F-01, F-02 y
   N-01. Exigir paginación continua, una recarga tras renovar y diagnóstico
   explícito del rechazo. Casos en :doc:`../channel/flows` y :doc:`../channel/network`.
@@ -72,3 +70,6 @@ XPR-EXEC-01 · Investigación transversal
 * T10 · O2 · :doc:`../channel/bridge`. D-04 corregido en el canal.
   Seis falsos positivos reproducidos y quince casos locales conformes.
   D-05 y liberación física siguen pendientes.
+* T05 · WS05. Las 23 ventanas locales pasan tras conservar marcas por
+  segmento y contabilizar las transiciones que salen de la ventana.
+  Evidencia histórica hls.log y nueva hls_green.log en research/runs.

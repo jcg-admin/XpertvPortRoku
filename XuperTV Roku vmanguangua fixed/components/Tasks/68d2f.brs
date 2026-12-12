@@ -47,6 +47,11 @@ sub RunProxy()
     m.segKeys  = []       ' contadores (string) vistos, ordenados ascendente
     m.segBlk   = {}       ' contador -> bloque de texto del segmento (#EXTINF + url, etc.)
     m.idxOf    = {}       ' contador -> indice de secuencia (MEDIA-SEQUENCE monotono)
+    m.discBefore = {}  ' transiciones anteriores a cada bloque local
+    m.discNext = 0
+    m.emitDiscSeq = false
+    m.lastSourceSeq = -1
+    m.lastSourceDisc = -1
     m.hiNum    = -1.0     ' contador mas alto visto (Float)
     m.nextIdx  = 0        ' proximo indice a asignar
     m.headerTpl = ""      ' lineas de cabecera del origen (sin MEDIA-SEQUENCE)
@@ -109,6 +114,7 @@ function AccumulateAndBuild() as String
         oldKey = m.segKeys.Shift()
         m.segBlk.Delete(oldKey)
         m.idxOf.Delete(oldKey)
+        m.discBefore.Delete(oldKey)
     end while
     n = m.segKeys.Count()
     if n = 0
@@ -122,6 +128,9 @@ function AccumulateAndBuild() as String
     seqBase = m.idxOf[firstKey]
     out = m.headerTpl
     out = out + "#EXT-X-MEDIA-SEQUENCE:" + seqBase.ToStr() + Chr(10)
+    if m.emitDiscSeq
+        out = out + "#EXT-X-DISCONTINUITY-SEQUENCE:" + m.discBefore[firstKey].ToStr() + Chr(10)
+    end if
     for i = startI to n - 1
         out = out + m.segBlk[m.segKeys[i]]
     end for
@@ -134,12 +143,24 @@ sub IngestManifest(body as String)
     header  = ""
     pending = ""      ' tags del segmento en curso (#EXT-SEGMENT, #EXTINF)
     sawSeg  = false
+    sourceSeq = -1
+    sourceDisc = 0
+    transition = false
     for each raw in lines
         ln = raw
         if Right(ln, 1) = Chr(13) then ln = Left(ln, Len(ln) - 1)
         if ln <> ""
-            if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
-                if not sawSeg and Left(ln, 22) <> "#EXT-X-MEDIA-SEQUENCE:"
+            if ln = "#EXT-X-DISCONTINUITY"
+                transition = true
+            else if Left(ln, 30) = "#EXT-X-DISCONTINUITY-SEQUENCE:"
+                sourceDisc = Mid(ln, 31).ToInt()
+                m.emitDiscSeq = true
+            else if Left(ln, 22) = "#EXT-X-MEDIA-SEQUENCE:"
+                sourceSeq = Mid(ln, 23).ToInt()
+            else if ln = "#EXT-X-GAP"
+                pending = pending + ln + Chr(10)
+            else if Left(ln, 7) = "#EXTM3U" or Left(ln, 7) = "#EXT-X-"
+                if not sawSeg
                     header = header + ln + Chr(10)
                 end if
             else if IsSegmentLine(ln)
@@ -147,7 +168,10 @@ sub IngestManifest(body as String)
                 block = pending + ln + Chr(10)
                 pending = ""
                 key = SegKey(ln)
-                if key <> "" then AddSeg(key, block)
+                if key <> "" then AddSeg(key, block, transition, sourceSeq, sourceDisc)
+                if sourceSeq >= 0 then sourceSeq = sourceSeq + 1
+                if transition then sourceDisc = sourceDisc + 1
+                transition = false
             else
                 pending = pending + ln + Chr(10)
             end if
@@ -167,9 +191,23 @@ function IsSegmentLine(ln as String) as Boolean
     if Instr(1, lower, "http") > 0 or Instr(1, lower, "/") > 0 then return true
     return false
 end function
-sub AddSeg(key as String, block as String)
+sub AddSeg(key as String, block as String, transition as Boolean, sourceSeq as Integer, sourceDisc as Integer)
     num = Val(key)
     if num <= m.hiNum then return          ' viejo o duplicado: ignorar
+    ' El origen puede haber descartado segmentos al reconectarse.
+    ' Los nombres de archivo por sí solos no demuestran un hueco.
+    if m.nextIdx = 0 then m.discNext = sourceDisc
+    m.discBefore[key] = m.discNext
+    missing = m.lastSourceSeq >= 0 and sourceSeq > m.lastSourceSeq + 1
+    removed = m.lastSourceDisc >= 0 and sourceDisc > m.lastSourceDisc
+    if transition or missing or removed
+        block = "#EXT-X-DISCONTINUITY" + Chr(10) + block
+        m.discNext = m.discNext + 1
+        m.emitDiscSeq = true
+    end if
+    m.lastSourceSeq = sourceSeq
+    m.lastSourceDisc = sourceDisc
+    if transition then m.lastSourceDisc = m.lastSourceDisc + 1
     m.segBlk[key]  = block
     m.idxOf[key]   = m.nextIdx
     m.segKeys.Push(key)
