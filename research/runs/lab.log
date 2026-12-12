@@ -1,0 +1,36 @@
+WS23 d0209804e317fe05762c0e704623d83b21ffddd8 58204023a89eedc3ac36faae235e35ba4a4aa110e612f2b0ccc2d7e94130e8f7
+inicial fd=69 sockets=2 rssKiB=36344 heapKiB=450
+ciclo=0 ffmpegKiB=33348
+durante fd=78 sockets=4 rssKiB=38416 heapKiB=1278
+acuseMs=4 finEsperaMs=4024 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=40596 heapKiB=1390
+ciclo=1 ffmpegKiB=33344
+durante fd=78 sockets=4 rssKiB=40836 heapKiB=1991
+acuseMs=7 finEsperaMs=4023 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=43216 heapKiB=2092
+ciclo=2 ffmpegKiB=33348
+durante fd=78 sockets=4 rssKiB=43472 heapKiB=2467
+acuseMs=0 finEsperaMs=4029 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=43980 heapKiB=2554
+final fd=75 sockets=1 rssKiB=44044 heapKiB=2610
+intercambios=25 EOF=25 ciclos=3
+R-03 esperas fuera del contrato de 2500 ms: 3/3
+baseline=1
+WS23 actual d367e81a1e70d4fc3c62e7c8a950d1a74ac11ca259ccb441cc58046056f11fce
+inicial fd=69 sockets=2 rssKiB=36272 heapKiB=462
+ciclo=0 ffmpegKiB=33348
+durante fd=78 sockets=4 rssKiB=38552 heapKiB=1285
+acuseMs=1 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=40720 heapKiB=1377
+ciclo=1 ffmpegKiB=33348
+durante fd=78 sockets=4 rssKiB=40996 heapKiB=1889
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=42356 heapKiB=1964
+ciclo=2 ffmpegKiB=33352
+durante fd=78 sockets=4 rssKiB=42584 heapKiB=2308
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=43884 heapKiB=2416
+final fd=75 sockets=1 rssKiB=43944 heapKiB=2472
+intercambios=25 EOF=25 ciclos=3
+R-03 esperas fuera del contrato de 2500 ms: 0/3
+current=0

@@ -135,3 +135,8 @@ XPR-EXEC-02 · Reconstrucción y cualificación
   recorre 164 cuerpos CIL sin ejecutar los EXE. Pendientes las fuentes
   exactas y las condiciones de redistribución. Mantener separados los
   candidatos y los originales. No instalar en Roku ni publicar OTA.
+* T19 · WS05 y WS23. :doc:`../channel/reach` cubre nueve transiciones
+  M-05. :doc:`../channel/lab` reproduce R-03 y comprueba el cierre de
+  25 conexiones. Pendientes reinicio ambiguo y resistencia prolongada.
+* T20 · WS19. :doc:`../channel/languages` comprueba selección bilingüe
+  mediante tonos. Sigue abierta la equivalencia con grupos HLS separados.

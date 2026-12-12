@@ -1,0 +1,10 @@
+Mapa alterno OK
+Mapa alterno OK
+Mapa [(1, 'spa'), (0, 'eng')] OK
+Mapa [(1, 'spa'), (0, 'eng')] OK
+Mapa [(1, 'spa'), (0, 'jpn')] OK
+Mapa [(0, 'eng'), (1, '')] OK
+Mapa [(5, 'spa'), (3, 'spa'), (2, 'spa'), (4, 'eng'), (6, 'eng'), (1, 'fra'), (7, 'jpn'), (8, 'deu'), (9, 'ita'), (0, 'por')] OK
+Actual LaunchTranscode -map 0:v:0 -map 0:a? -vf "scale=-2:min(1080\,ih),format=yuv420p" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename "seg_%05d.ts" "index.m3u8"
+Cancelación previa y archivo ausente OK
+MPEG-TS eng/spa -> HLS ['spa', 'eng'] [880, 440] Hz

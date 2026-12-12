@@ -5965,13 +5965,13 @@ components/Tasks/68d2f.brs	73	ServeOne	state	buf
 components/Tasks/68d2f.brs	81	ServeOne	external-or-unknown	sleep
 components/Tasks/68d2f.brs	84	ServeOne	call	AccumulateAndBuild@components/Tasks/68d2f.brs:90
 components/Tasks/68d2f.brs	85	ServeOne	state	hits
-components/Tasks/68d2f.brs	86	ServeOne	call	SendManifest@components/Tasks/68d2f.brs:265
+components/Tasks/68d2f.brs	86	ServeOne	call	SendManifest@components/Tasks/68d2f.brs:271
 components/Tasks/68d2f.brs	90		routine	AccumulateAndBuild
 components/Tasks/68d2f.brs	95	AccumulateAndBuild	state	candurls.count
 components/Tasks/68d2f.brs	97	AccumulateAndBuild	state	candidx
 components/Tasks/68d2f.brs	98	AccumulateAndBuild	state	candurls
 components/Tasks/68d2f.brs	99	AccumulateAndBuild	state	candheaders
-components/Tasks/68d2f.brs	101	AccumulateAndBuild	call	FetchManifest@components/Tasks/68d2f.brs:248
+components/Tasks/68d2f.brs	101	AccumulateAndBuild	call	FetchManifest@components/Tasks/68d2f.brs:254
 components/Tasks/68d2f.brs	104	AccumulateAndBuild	call	IngestManifest@components/Tasks/68d2f.brs:142
 components/Tasks/68d2f.brs	105	AccumulateAndBuild	state	candidx
 components/Tasks/68d2f.brs	106	AccumulateAndBuild	state	candidx
@@ -5997,80 +5997,82 @@ components/Tasks/68d2f.brs	136	AccumulateAndBuild	state	segkeys
 components/Tasks/68d2f.brs	138	AccumulateAndBuild	state	servedseq
 components/Tasks/68d2f.brs	139	AccumulateAndBuild	state	servedn
 components/Tasks/68d2f.brs	142		routine	IngestManifest
-components/Tasks/68d2f.brs	143	IngestManifest	external-or-unknown	Chr
-components/Tasks/68d2f.brs	152	IngestManifest	external-or-unknown	Chr
-components/Tasks/68d2f.brs	152	IngestManifest	external-or-unknown	Left
-components/Tasks/68d2f.brs	152	IngestManifest	external-or-unknown	Len
-components/Tasks/68d2f.brs	152	IngestManifest	external-or-unknown	Right
-components/Tasks/68d2f.brs	156	IngestManifest	external-or-unknown	Left
-components/Tasks/68d2f.brs	157	IngestManifest	external-or-unknown	Mid
-components/Tasks/68d2f.brs	158	IngestManifest	state	emitdiscseq
-components/Tasks/68d2f.brs	159	IngestManifest	external-or-unknown	Left
-components/Tasks/68d2f.brs	160	IngestManifest	external-or-unknown	Mid
-components/Tasks/68d2f.brs	162	IngestManifest	external-or-unknown	Chr
-components/Tasks/68d2f.brs	163	IngestManifest	external-or-unknown	Left
-components/Tasks/68d2f.brs	165	IngestManifest	external-or-unknown	Chr
-components/Tasks/68d2f.brs	167	IngestManifest	call	IsSegmentLine@components/Tasks/68d2f.brs:192
-components/Tasks/68d2f.brs	169	IngestManifest	external-or-unknown	Chr
-components/Tasks/68d2f.brs	171	IngestManifest	call	SegKey@components/Tasks/68d2f.brs:233
-components/Tasks/68d2f.brs	173	IngestManifest	state	nextidx
-components/Tasks/68d2f.brs	173	IngestManifest	state	segmentorigin
-components/Tasks/68d2f.brs	174	IngestManifest	state	segmentorigin
+components/Tasks/68d2f.brs	143	IngestManifest	state	nextidx
+components/Tasks/68d2f.brs	145	IngestManifest	external-or-unknown	Chr
+components/Tasks/68d2f.brs	154	IngestManifest	external-or-unknown	Chr
+components/Tasks/68d2f.brs	154	IngestManifest	external-or-unknown	Left
+components/Tasks/68d2f.brs	154	IngestManifest	external-or-unknown	Len
+components/Tasks/68d2f.brs	154	IngestManifest	external-or-unknown	Right
+components/Tasks/68d2f.brs	158	IngestManifest	external-or-unknown	Left
+components/Tasks/68d2f.brs	159	IngestManifest	external-or-unknown	Mid
+components/Tasks/68d2f.brs	161	IngestManifest	external-or-unknown	Left
+components/Tasks/68d2f.brs	162	IngestManifest	external-or-unknown	Mid
+components/Tasks/68d2f.brs	164	IngestManifest	external-or-unknown	Chr
+components/Tasks/68d2f.brs	165	IngestManifest	external-or-unknown	Left
+components/Tasks/68d2f.brs	167	IngestManifest	external-or-unknown	Chr
+components/Tasks/68d2f.brs	169	IngestManifest	call	IsSegmentLine@components/Tasks/68d2f.brs:198
+components/Tasks/68d2f.brs	171	IngestManifest	external-or-unknown	Chr
+components/Tasks/68d2f.brs	173	IngestManifest	call	SegKey@components/Tasks/68d2f.brs:239
+components/Tasks/68d2f.brs	175	IngestManifest	state	nextidx
 components/Tasks/68d2f.brs	175	IngestManifest	state	segmentorigin
-components/Tasks/68d2f.brs	176	IngestManifest	state	lastsourceseq
-components/Tasks/68d2f.brs	177	IngestManifest	state	lastsourcedisc
-components/Tasks/68d2f.brs	178	IngestManifest	state	hinum
-components/Tasks/68d2f.brs	180	IngestManifest	call	AddSeg@components/Tasks/68d2f.brs:204
-components/Tasks/68d2f.brs	186	IngestManifest	external-or-unknown	Chr
-components/Tasks/68d2f.brs	190	IngestManifest	state	headertpl
-components/Tasks/68d2f.brs	192		routine	IsSegmentLine
-components/Tasks/68d2f.brs	193	IsSegmentLine	external-or-unknown	Left
-components/Tasks/68d2f.brs	195	IsSegmentLine	external-or-unknown	LCase
-components/Tasks/68d2f.brs	196	IsSegmentLine	external-or-unknown	Instr
-components/Tasks/68d2f.brs	197	IsSegmentLine	external-or-unknown	Instr
-components/Tasks/68d2f.brs	198	IsSegmentLine	external-or-unknown	Instr
-components/Tasks/68d2f.brs	199	IsSegmentLine	external-or-unknown	Instr
-components/Tasks/68d2f.brs	200	IsSegmentLine	external-or-unknown	Instr
-components/Tasks/68d2f.brs	201	IsSegmentLine	external-or-unknown	Instr
-components/Tasks/68d2f.brs	204		routine	AddSeg
-components/Tasks/68d2f.brs	207	AddSeg	state	lastsourceseq
-components/Tasks/68d2f.brs	209	AddSeg	external-or-unknown	Val
-components/Tasks/68d2f.brs	210	AddSeg	state	hinum
-components/Tasks/68d2f.brs	211	AddSeg	state	hinum
-components/Tasks/68d2f.brs	213	AddSeg	state	nextidx.tostr
-components/Tasks/68d2f.brs	216	AddSeg	state	discnext
-components/Tasks/68d2f.brs	216	AddSeg	state	nextidx
-components/Tasks/68d2f.brs	217	AddSeg	state	discbefore
-components/Tasks/68d2f.brs	217	AddSeg	state	discnext
-components/Tasks/68d2f.brs	218	AddSeg	state	lastsourceseq
-components/Tasks/68d2f.brs	219	AddSeg	state	lastsourcedisc
-components/Tasks/68d2f.brs	221	AddSeg	external-or-unknown	Chr
+components/Tasks/68d2f.brs	176	IngestManifest	state	segmentorigin
+components/Tasks/68d2f.brs	177	IngestManifest	state	segmentorigin
+components/Tasks/68d2f.brs	178	IngestManifest	state	lastsourceseq
+components/Tasks/68d2f.brs	179	IngestManifest	state	lastsourcedisc
+components/Tasks/68d2f.brs	180	IngestManifest	state	hinum
+components/Tasks/68d2f.brs	182	IngestManifest	call	AddSeg@components/Tasks/68d2f.brs:210
+components/Tasks/68d2f.brs	188	IngestManifest	external-or-unknown	Chr
+components/Tasks/68d2f.brs	193	IngestManifest	state	nextidx
+components/Tasks/68d2f.brs	194	IngestManifest	state	headertpl
+components/Tasks/68d2f.brs	195	IngestManifest	state	emitdiscseq
+components/Tasks/68d2f.brs	198		routine	IsSegmentLine
+components/Tasks/68d2f.brs	199	IsSegmentLine	external-or-unknown	Left
+components/Tasks/68d2f.brs	201	IsSegmentLine	external-or-unknown	LCase
+components/Tasks/68d2f.brs	202	IsSegmentLine	external-or-unknown	Instr
+components/Tasks/68d2f.brs	203	IsSegmentLine	external-or-unknown	Instr
+components/Tasks/68d2f.brs	204	IsSegmentLine	external-or-unknown	Instr
+components/Tasks/68d2f.brs	205	IsSegmentLine	external-or-unknown	Instr
+components/Tasks/68d2f.brs	206	IsSegmentLine	external-or-unknown	Instr
+components/Tasks/68d2f.brs	207	IsSegmentLine	external-or-unknown	Instr
+components/Tasks/68d2f.brs	210		routine	AddSeg
+components/Tasks/68d2f.brs	213	AddSeg	state	lastsourceseq
+components/Tasks/68d2f.brs	215	AddSeg	external-or-unknown	Val
+components/Tasks/68d2f.brs	216	AddSeg	state	hinum
+components/Tasks/68d2f.brs	217	AddSeg	state	hinum
+components/Tasks/68d2f.brs	219	AddSeg	state	nextidx.tostr
 components/Tasks/68d2f.brs	222	AddSeg	state	discnext
-components/Tasks/68d2f.brs	223	AddSeg	state	emitdiscseq
-components/Tasks/68d2f.brs	225	AddSeg	state	lastsourceseq
-components/Tasks/68d2f.brs	226	AddSeg	state	lastsourcedisc
-components/Tasks/68d2f.brs	227	AddSeg	state	lastsourcedisc
-components/Tasks/68d2f.brs	228	AddSeg	state	segblk
-components/Tasks/68d2f.brs	229	AddSeg	state	idxof
-components/Tasks/68d2f.brs	229	AddSeg	state	nextidx
-components/Tasks/68d2f.brs	230	AddSeg	state	segkeys.push
-components/Tasks/68d2f.brs	231	AddSeg	state	nextidx
-components/Tasks/68d2f.brs	233		routine	SegKey
-components/Tasks/68d2f.brs	234	SegKey	external-or-unknown	LCase
-components/Tasks/68d2f.brs	236	SegKey	external-or-unknown	Instr
-components/Tasks/68d2f.brs	238	SegKey	external-or-unknown	Left
-components/Tasks/68d2f.brs	239	SegKey	external-or-unknown	Len
-components/Tasks/68d2f.brs	240	SegKey	external-or-unknown	Mid
-components/Tasks/68d2f.brs	241	SegKey	external-or-unknown	Mid
-components/Tasks/68d2f.brs	248		routine	FetchManifest
-components/Tasks/68d2f.brs	249	FetchManifest	create	roUrlTransfer
-components/Tasks/68d2f.brs	249	FetchManifest	external-or-unknown	CreateObject
-components/Tasks/68d2f.brs	262	FetchManifest	external-or-unknown	Instr
-components/Tasks/68d2f.brs	265		routine	SendManifest
-components/Tasks/68d2f.brs	266	SendManifest	external-or-unknown	Chr
-components/Tasks/68d2f.brs	272	SendManifest	external-or-unknown	Len
-components/Tasks/68d2f.brs	277	SendManifest	create	roByteArray
-components/Tasks/68d2f.brs	277	SendManifest	external-or-unknown	CreateObject
+components/Tasks/68d2f.brs	222	AddSeg	state	nextidx
+components/Tasks/68d2f.brs	223	AddSeg	state	discbefore
+components/Tasks/68d2f.brs	223	AddSeg	state	discnext
+components/Tasks/68d2f.brs	224	AddSeg	state	lastsourceseq
+components/Tasks/68d2f.brs	225	AddSeg	state	lastsourcedisc
+components/Tasks/68d2f.brs	227	AddSeg	external-or-unknown	Chr
+components/Tasks/68d2f.brs	228	AddSeg	state	discnext
+components/Tasks/68d2f.brs	229	AddSeg	state	emitdiscseq
+components/Tasks/68d2f.brs	231	AddSeg	state	lastsourceseq
+components/Tasks/68d2f.brs	232	AddSeg	state	lastsourcedisc
+components/Tasks/68d2f.brs	233	AddSeg	state	lastsourcedisc
+components/Tasks/68d2f.brs	234	AddSeg	state	segblk
+components/Tasks/68d2f.brs	235	AddSeg	state	idxof
+components/Tasks/68d2f.brs	235	AddSeg	state	nextidx
+components/Tasks/68d2f.brs	236	AddSeg	state	segkeys.push
+components/Tasks/68d2f.brs	237	AddSeg	state	nextidx
+components/Tasks/68d2f.brs	239		routine	SegKey
+components/Tasks/68d2f.brs	240	SegKey	external-or-unknown	LCase
+components/Tasks/68d2f.brs	242	SegKey	external-or-unknown	Instr
+components/Tasks/68d2f.brs	244	SegKey	external-or-unknown	Left
+components/Tasks/68d2f.brs	245	SegKey	external-or-unknown	Len
+components/Tasks/68d2f.brs	246	SegKey	external-or-unknown	Mid
+components/Tasks/68d2f.brs	247	SegKey	external-or-unknown	Mid
+components/Tasks/68d2f.brs	254		routine	FetchManifest
+components/Tasks/68d2f.brs	255	FetchManifest	create	roUrlTransfer
+components/Tasks/68d2f.brs	255	FetchManifest	external-or-unknown	CreateObject
+components/Tasks/68d2f.brs	268	FetchManifest	external-or-unknown	Instr
+components/Tasks/68d2f.brs	271		routine	SendManifest
+components/Tasks/68d2f.brs	272	SendManifest	external-or-unknown	Chr
+components/Tasks/68d2f.brs	278	SendManifest	external-or-unknown	Len
+components/Tasks/68d2f.brs	283	SendManifest	create	roByteArray
+components/Tasks/68d2f.brs	283	SendManifest	external-or-unknown	CreateObject
 components/Tasks/7be14.brs	0		file	.brs
 components/Tasks/7be14.brs	1		entry	init
 components/Tasks/7be14.brs	1		routine	init
@@ -6675,11 +6677,11 @@ installer/XuperTvBridge.cs	143	InitializeUi	call	StartServer@installer/XuperTvBr
 installer/XuperTvBridge.cs	143	InitializeUi	call	StopServer@installer/XuperTvBridge.cs:239
 installer/XuperTvBridge.cs	146	InitializeUi	call	MakeBtn@installer/XuperTvBridge.cs:169
 installer/XuperTvBridge.cs	147		event	Click
-installer/XuperTvBridge.cs	147	InitializeUi	call	KillActiveStream@installer/XuperTvBridge.cs:607
-installer/XuperTvBridge.cs	147	InitializeUi	call	SetStreamLabel@installer/XuperTvBridge.cs:893
+installer/XuperTvBridge.cs	147	InitializeUi	call	KillActiveStream@installer/XuperTvBridge.cs:758
+installer/XuperTvBridge.cs	147	InitializeUi	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
 installer/XuperTvBridge.cs	150	InitializeUi	call	MakeBtn@installer/XuperTvBridge.cs:169
 installer/XuperTvBridge.cs	151		event	Click
-installer/XuperTvBridge.cs	151	InitializeUi.Click	callback	BtnFirewall_Click@installer/XuperTvBridge.cs:789
+installer/XuperTvBridge.cs	151	InitializeUi.Click	callback	BtnFirewall_Click@installer/XuperTvBridge.cs:940
 installer/XuperTvBridge.cs	156	InitializeUi	external-or-unknown	Point
 installer/XuperTvBridge.cs	157	InitializeUi	external-or-unknown	Size
 installer/XuperTvBridge.cs	164	InitializeUi	external-or-unknown	Font
@@ -6688,133 +6690,160 @@ installer/XuperTvBridge.cs	174	MakeBtn	external-or-unknown	Point
 installer/XuperTvBridge.cs	175	MakeBtn	external-or-unknown	Size
 installer/XuperTvBridge.cs	179	MakeBtn	external-or-unknown	Font
 installer/XuperTvBridge.cs	186		routine	BeginSetup
-installer/XuperTvBridge.cs	190	BeginSetup	call	DetectLanIp@installer/XuperTvBridge.cs:812
-installer/XuperTvBridge.cs	191	BeginSetup	call	FindFfmpeg@installer/XuperTvBridge.cs:836
-installer/XuperTvBridge.cs	194	BeginSetup	call	DetectEncoder@installer/XuperTvBridge.cs:868
-installer/XuperTvBridge.cs	196	BeginSetup	call	CleanupOldTempDirs@installer/XuperTvBridge.cs:647
+installer/XuperTvBridge.cs	190	BeginSetup	call	DetectLanIp@installer/XuperTvBridge.cs:963
+installer/XuperTvBridge.cs	191	BeginSetup	call	FindFfmpeg@installer/XuperTvBridge.cs:987
+installer/XuperTvBridge.cs	194	BeginSetup	call	DetectEncoder@installer/XuperTvBridge.cs:1019
+installer/XuperTvBridge.cs	196	BeginSetup	call	CleanupOldTempDirs@installer/XuperTvBridge.cs:798
 installer/XuperTvBridge.cs	197	BeginSetup	external-or-unknown	Action
 installer/XuperTvBridge.cs	197	BeginSetup	external-or-unknown	BeginInvoke
-installer/XuperTvBridge.cs	205	BeginSetup	call	Log@installer/XuperTvBridge.cs:899
+installer/XuperTvBridge.cs	205	BeginSetup	call	Log@installer/XuperTvBridge.cs:1050
 installer/XuperTvBridge.cs	210	BeginSetup	call	StartServer@installer/XuperTvBridge.cs:215
 installer/XuperTvBridge.cs	215		routine	StartServer
 installer/XuperTvBridge.cs	220	StartServer	external-or-unknown	TcpListener
 installer/XuperTvBridge.cs	223	StartServer	external-or-unknown	Thread
 installer/XuperTvBridge.cs	223	StartServer	worker	AcceptLoop@installer/XuperTvBridge.cs:259
-installer/XuperTvBridge.cs	229	StartServer	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	235	StartServer	call	Log@installer/XuperTvBridge.cs:899
+installer/XuperTvBridge.cs	229	StartServer	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	235	StartServer	call	Log@installer/XuperTvBridge.cs:1050
 installer/XuperTvBridge.cs	239		routine	StopServer
-installer/XuperTvBridge.cs	243	StopServer	call	KillActiveStream@installer/XuperTvBridge.cs:607
-installer/XuperTvBridge.cs	248	StopServer	call	SetStreamLabel@installer/XuperTvBridge.cs:893
-installer/XuperTvBridge.cs	249	StopServer	call	Log@installer/XuperTvBridge.cs:899
+installer/XuperTvBridge.cs	243	StopServer	call	KillActiveStream@installer/XuperTvBridge.cs:758
+installer/XuperTvBridge.cs	248	StopServer	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	249	StopServer	call	Log@installer/XuperTvBridge.cs:1050
 installer/XuperTvBridge.cs	252		routine	ShutdownAll
-installer/XuperTvBridge.cs	256	ShutdownAll	call	KillActiveStream@installer/XuperTvBridge.cs:607
+installer/XuperTvBridge.cs	256	ShutdownAll	call	KillActiveStream@installer/XuperTvBridge.cs:758
 installer/XuperTvBridge.cs	259		routine	AcceptLoop
-installer/XuperTvBridge.cs	266	AcceptLoop	call	HandleClient@installer/XuperTvBridge.cs:275
-installer/XuperTvBridge.cs	275		routine	HandleClient
-installer/XuperTvBridge.cs	288	HandleClient	call	ReadHttpRequest@installer/XuperTvBridge.cs:691
-installer/XuperTvBridge.cs	295	HandleClient	external-or-unknown	JavaScriptSerializer
-installer/XuperTvBridge.cs	303	HandleClient	call	SendJson@installer/XuperTvBridge.cs:756
-installer/XuperTvBridge.cs	309	HandleClient	call	KillActiveStream@installer/XuperTvBridge.cs:607
-installer/XuperTvBridge.cs	310	HandleClient	call	SetStreamLabel@installer/XuperTvBridge.cs:893
-installer/XuperTvBridge.cs	311	HandleClient	call	SendJson@installer/XuperTvBridge.cs:756
-installer/XuperTvBridge.cs	319	HandleClient	call	HandleSession@installer/XuperTvBridge.cs:335
-installer/XuperTvBridge.cs	325	HandleClient	call	HandleHlsFile@installer/XuperTvBridge.cs:549
-installer/XuperTvBridge.cs	329	HandleClient	call	SendText@installer/XuperTvBridge.cs:761
-installer/XuperTvBridge.cs	335		routine	HandleSession
-installer/XuperTvBridge.cs	339	HandleSession	call	SendJson@installer/XuperTvBridge.cs:756
-installer/XuperTvBridge.cs	342	HandleSession	external-or-unknown	JavaScriptSerializer
-installer/XuperTvBridge.cs	346	HandleSession	call	SendJson@installer/XuperTvBridge.cs:756
-installer/XuperTvBridge.cs	360	HandleSession	external-or-unknown	foreach
-installer/XuperTvBridge.cs	360	HandleSession	external-or-unknown	in
-installer/XuperTvBridge.cs	371	HandleSession	call	SendJson@installer/XuperTvBridge.cs:756
-installer/XuperTvBridge.cs	378	HandleSession	external-or-unknown	foreach
-installer/XuperTvBridge.cs	378	HandleSession	external-or-unknown	in
-installer/XuperTvBridge.cs	380	HandleSession	call	ToStrDict@installer/XuperTvBridge.cs:777
-installer/XuperTvBridge.cs	383	HandleSession	call	ToStrDict@installer/XuperTvBridge.cs:777
-installer/XuperTvBridge.cs	385	HandleSession	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	386	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:893
-installer/XuperTvBridge.cs	389	HandleSession	call	KillActiveStream@installer/XuperTvBridge.cs:607
-installer/XuperTvBridge.cs	398	HandleSession	external-or-unknown	foreach
-installer/XuperTvBridge.cs	401	HandleSession	call	GetBridgeTempRoot@installer/XuperTvBridge.cs:640
-installer/XuperTvBridge.cs	402	HandleSession	call	CanStart@installer/XuperTvBridge.cs:429
-installer/XuperTvBridge.cs	404	HandleSession	call	CanStart@installer/XuperTvBridge.cs:429
-installer/XuperTvBridge.cs	404	HandleSession	call	LaunchTranscode@installer/XuperTvBridge.cs:437
-installer/XuperTvBridge.cs	408	HandleSession	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	409	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:893
-installer/XuperTvBridge.cs	411	HandleSession	call	SendJson@installer/XuperTvBridge.cs:756
-installer/XuperTvBridge.cs	416	HandleSession	call	KillActiveStream@installer/XuperTvBridge.cs:607
-installer/XuperTvBridge.cs	421	HandleSession	external-or-unknown	lock
-installer/XuperTvBridge.cs	425	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:893
-installer/XuperTvBridge.cs	426	HandleSession	call	SendJson@installer/XuperTvBridge.cs:756
-installer/XuperTvBridge.cs	429		routine	CanStart
-installer/XuperTvBridge.cs	431	CanStart	external-or-unknown	lock
-installer/XuperTvBridge.cs	437		routine	LaunchTranscode
-installer/XuperTvBridge.cs	440	LaunchTranscode	external-or-unknown	StringBuilder
-installer/XuperTvBridge.cs	441	LaunchTranscode	external-or-unknown	foreach
-installer/XuperTvBridge.cs	449	LaunchTranscode	external-or-unknown	min
-installer/XuperTvBridge.cs	453	LaunchTranscode	external-or-unknown	min
-installer/XuperTvBridge.cs	457	LaunchTranscode	external-or-unknown	min
-installer/XuperTvBridge.cs	482		event	ErrorDataReceived
-installer/XuperTvBridge.cs	485	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	487		event	Exited
-installer/XuperTvBridge.cs	489	LaunchTranscode	external-or-unknown	lock
-installer/XuperTvBridge.cs	497	LaunchTranscode	external-or-unknown	lock
-installer/XuperTvBridge.cs	499	LaunchTranscode	call	CanStart@installer/XuperTvBridge.cs:429
-installer/XuperTvBridge.cs	518	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	525	LaunchTranscode	call	CanStart@installer/XuperTvBridge.cs:429
-installer/XuperTvBridge.cs	529	LaunchTranscode	call	ReadSharedText@installer/XuperTvBridge.cs:660
-installer/XuperTvBridge.cs	531	LaunchTranscode	external-or-unknown	FileInfo
-installer/XuperTvBridge.cs	539	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	545	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	549		routine	HandleHlsFile
-installer/XuperTvBridge.cs	555	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:761
-installer/XuperTvBridge.cs	562	HandleHlsFile	external-or-unknown	lock
-installer/XuperTvBridge.cs	566	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:761
-installer/XuperTvBridge.cs	580	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:761
-installer/XuperTvBridge.cs	589	HandleHlsFile	call	ReadSharedText@installer/XuperTvBridge.cs:660
-installer/XuperTvBridge.cs	593	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:761
-installer/XuperTvBridge.cs	597	HandleHlsFile	call	ReadSharedBytes@installer/XuperTvBridge.cs:673
-installer/XuperTvBridge.cs	600	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:761
-installer/XuperTvBridge.cs	603	HandleHlsFile	call	SendBytes@installer/XuperTvBridge.cs:766
-installer/XuperTvBridge.cs	607		routine	KillActiveStream
-installer/XuperTvBridge.cs	612	KillActiveStream	external-or-unknown	lock
-installer/XuperTvBridge.cs	640		routine	GetBridgeTempRoot
-installer/XuperTvBridge.cs	647		routine	CleanupOldTempDirs
-installer/XuperTvBridge.cs	651	CleanupOldTempDirs	call	GetBridgeTempRoot@installer/XuperTvBridge.cs:640
-installer/XuperTvBridge.cs	652	CleanupOldTempDirs	external-or-unknown	foreach
-installer/XuperTvBridge.cs	660		routine	ReadSharedText
-installer/XuperTvBridge.cs	664	ReadSharedText	external-or-unknown	FileStream
-installer/XuperTvBridge.cs	665	ReadSharedText	external-or-unknown	StreamReader
-installer/XuperTvBridge.cs	673		routine	ReadSharedBytes
-installer/XuperTvBridge.cs	679	ReadSharedBytes	external-or-unknown	FileStream
-installer/XuperTvBridge.cs	680	ReadSharedBytes	external-or-unknown	MemoryStream
-installer/XuperTvBridge.cs	691		routine	ReadHttpRequest
-installer/XuperTvBridge.cs	756		routine	SendJson
-installer/XuperTvBridge.cs	758	SendJson	call	SendText@installer/XuperTvBridge.cs:761
-installer/XuperTvBridge.cs	761		routine	SendText
-installer/XuperTvBridge.cs	763	SendText	call	SendBytes@installer/XuperTvBridge.cs:766
-installer/XuperTvBridge.cs	766		routine	SendBytes
-installer/XuperTvBridge.cs	777		routine	ToStrDict
-installer/XuperTvBridge.cs	782	ToStrDict	external-or-unknown	foreach
-installer/XuperTvBridge.cs	789		routine	BtnFirewall_Click
-installer/XuperTvBridge.cs	803	BtnFirewall_Click	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	808	BtnFirewall_Click	call	Log@installer/XuperTvBridge.cs:899
-installer/XuperTvBridge.cs	812		routine	DetectLanIp
-installer/XuperTvBridge.cs	816	DetectLanIp	external-or-unknown	foreach
-installer/XuperTvBridge.cs	821	DetectLanIp	external-or-unknown	foreach
-installer/XuperTvBridge.cs	836		routine	FindFfmpeg
-installer/XuperTvBridge.cs	842	FindFfmpeg	external-or-unknown	foreach
-installer/XuperTvBridge.cs	868		routine	DetectEncoder
-installer/XuperTvBridge.cs	870	DetectEncoder	external-or-unknown	foreach
-installer/XuperTvBridge.cs	893		routine	SetStreamLabel
-installer/XuperTvBridge.cs	895	SetStreamLabel	external-or-unknown	Action
-installer/XuperTvBridge.cs	895	SetStreamLabel	external-or-unknown	BeginInvoke
-installer/XuperTvBridge.cs	899		routine	Log
-installer/XuperTvBridge.cs	904	Log	call	AppendLog@installer/XuperTvBridge.cs:912
-installer/XuperTvBridge.cs	904	Log	external-or-unknown	Action
-installer/XuperTvBridge.cs	904	Log	external-or-unknown	BeginInvoke
-installer/XuperTvBridge.cs	908	Log	call	AppendLog@installer/XuperTvBridge.cs:912
-installer/XuperTvBridge.cs	912		routine	AppendLog
+installer/XuperTvBridge.cs	266	AcceptLoop	call	HandleClient@installer/XuperTvBridge.cs:415
+installer/XuperTvBridge.cs	275		class	AudioTrack
+installer/XuperTvBridge.cs	284		routine	SanitizeIsoLang
+installer/XuperTvBridge.cs	300		routine	ClassifyAudioTrack
+installer/XuperTvBridge.cs	303	ClassifyAudioTrack	call	SanitizeIsoLang@installer/XuperTvBridge.cs:284
+installer/XuperTvBridge.cs	305	ClassifyAudioTrack	call	SanitizeIsoLang@installer/XuperTvBridge.cs:284
+installer/XuperTvBridge.cs	318		routine	AudioMap
+installer/XuperTvBridge.cs	323	AudioMap	external-or-unknown	foreach
+installer/XuperTvBridge.cs	341		event	Title
+installer/XuperTvBridge.cs	346	AudioMap	call	ClassifyAudioTrack@installer/XuperTvBridge.cs:300
+installer/XuperTvBridge.cs	346	AudioMap	external-or-unknown	foreach
+installer/XuperTvBridge.cs	348	AudioMap	external-or-unknown	StringBuilder
+installer/XuperTvBridge.cs	358		routine	ProbeAudioTracks
+installer/XuperTvBridge.cs	360		constant	fallback
+installer/XuperTvBridge.cs	361	ProbeAudioTracks	call	CanStart@installer/XuperTvBridge.cs:571
+installer/XuperTvBridge.cs	362	ProbeAudioTracks	external-or-unknown	StringBuilder
+installer/XuperTvBridge.cs	366	ProbeAudioTracks	external-or-unknown	foreach
+installer/XuperTvBridge.cs	371	ProbeAudioTracks	external-or-unknown	StringBuilder
+installer/XuperTvBridge.cs	373	ProbeAudioTracks	external-or-unknown	Process
+installer/XuperTvBridge.cs	375	ProbeAudioTracks	external-or-unknown	ProcessStartInfo
+installer/XuperTvBridge.cs	378		event	ErrorDataReceived
+installer/XuperTvBridge.cs	380	ProbeAudioTracks	external-or-unknown	lock
+installer/XuperTvBridge.cs	393	ProbeAudioTracks	call	CanStart@installer/XuperTvBridge.cs:571
+installer/XuperTvBridge.cs	396	ProbeAudioTracks	external-or-unknown	lock
+installer/XuperTvBridge.cs	398	ProbeAudioTracks	call	AudioMap@installer/XuperTvBridge.cs:318
+installer/XuperTvBridge.cs	415		routine	HandleClient
+installer/XuperTvBridge.cs	428	HandleClient	call	ReadHttpRequest@installer/XuperTvBridge.cs:842
+installer/XuperTvBridge.cs	435	HandleClient	external-or-unknown	JavaScriptSerializer
+installer/XuperTvBridge.cs	443	HandleClient	call	SendJson@installer/XuperTvBridge.cs:907
+installer/XuperTvBridge.cs	449	HandleClient	call	KillActiveStream@installer/XuperTvBridge.cs:758
+installer/XuperTvBridge.cs	450	HandleClient	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	451	HandleClient	call	SendJson@installer/XuperTvBridge.cs:907
+installer/XuperTvBridge.cs	459	HandleClient	call	HandleSession@installer/XuperTvBridge.cs:475
+installer/XuperTvBridge.cs	465	HandleClient	call	HandleHlsFile@installer/XuperTvBridge.cs:691
+installer/XuperTvBridge.cs	469	HandleClient	call	SendText@installer/XuperTvBridge.cs:912
+installer/XuperTvBridge.cs	475		routine	HandleSession
+installer/XuperTvBridge.cs	479	HandleSession	call	SendJson@installer/XuperTvBridge.cs:907
+installer/XuperTvBridge.cs	482	HandleSession	external-or-unknown	JavaScriptSerializer
+installer/XuperTvBridge.cs	486	HandleSession	call	SendJson@installer/XuperTvBridge.cs:907
+installer/XuperTvBridge.cs	500	HandleSession	external-or-unknown	foreach
+installer/XuperTvBridge.cs	500	HandleSession	external-or-unknown	in
+installer/XuperTvBridge.cs	511	HandleSession	call	SendJson@installer/XuperTvBridge.cs:907
+installer/XuperTvBridge.cs	518	HandleSession	external-or-unknown	foreach
+installer/XuperTvBridge.cs	518	HandleSession	external-or-unknown	in
+installer/XuperTvBridge.cs	520	HandleSession	call	ToStrDict@installer/XuperTvBridge.cs:928
+installer/XuperTvBridge.cs	523	HandleSession	call	ToStrDict@installer/XuperTvBridge.cs:928
+installer/XuperTvBridge.cs	525	HandleSession	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	526	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	530	HandleSession	call	KillActiveStream@installer/XuperTvBridge.cs:758
+installer/XuperTvBridge.cs	539	HandleSession	call	ProbeAudioTracks@installer/XuperTvBridge.cs:358
+installer/XuperTvBridge.cs	540	HandleSession	external-or-unknown	foreach
+installer/XuperTvBridge.cs	543	HandleSession	call	GetBridgeTempRoot@installer/XuperTvBridge.cs:791
+installer/XuperTvBridge.cs	544	HandleSession	call	CanStart@installer/XuperTvBridge.cs:571
+installer/XuperTvBridge.cs	546	HandleSession	call	CanStart@installer/XuperTvBridge.cs:571
+installer/XuperTvBridge.cs	546	HandleSession	call	LaunchTranscode@installer/XuperTvBridge.cs:579
+installer/XuperTvBridge.cs	550	HandleSession	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	551	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	553	HandleSession	call	SendJson@installer/XuperTvBridge.cs:907
+installer/XuperTvBridge.cs	558	HandleSession	call	KillActiveStream@installer/XuperTvBridge.cs:758
+installer/XuperTvBridge.cs	563	HandleSession	external-or-unknown	lock
+installer/XuperTvBridge.cs	567	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	568	HandleSession	call	SendJson@installer/XuperTvBridge.cs:907
+installer/XuperTvBridge.cs	571		routine	CanStart
+installer/XuperTvBridge.cs	573	CanStart	external-or-unknown	lock
+installer/XuperTvBridge.cs	579		routine	LaunchTranscode
+installer/XuperTvBridge.cs	582	LaunchTranscode	external-or-unknown	StringBuilder
+installer/XuperTvBridge.cs	583	LaunchTranscode	external-or-unknown	foreach
+installer/XuperTvBridge.cs	591	LaunchTranscode	external-or-unknown	min
+installer/XuperTvBridge.cs	595	LaunchTranscode	external-or-unknown	min
+installer/XuperTvBridge.cs	599	LaunchTranscode	external-or-unknown	min
+installer/XuperTvBridge.cs	624		event	ErrorDataReceived
+installer/XuperTvBridge.cs	627	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	629		event	Exited
+installer/XuperTvBridge.cs	631	LaunchTranscode	external-or-unknown	lock
+installer/XuperTvBridge.cs	639	LaunchTranscode	external-or-unknown	lock
+installer/XuperTvBridge.cs	641	LaunchTranscode	call	CanStart@installer/XuperTvBridge.cs:571
+installer/XuperTvBridge.cs	660	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	667	LaunchTranscode	call	CanStart@installer/XuperTvBridge.cs:571
+installer/XuperTvBridge.cs	671	LaunchTranscode	call	ReadSharedText@installer/XuperTvBridge.cs:811
+installer/XuperTvBridge.cs	673	LaunchTranscode	external-or-unknown	FileInfo
+installer/XuperTvBridge.cs	681	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	687	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	691		routine	HandleHlsFile
+installer/XuperTvBridge.cs	697	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:912
+installer/XuperTvBridge.cs	704	HandleHlsFile	external-or-unknown	lock
+installer/XuperTvBridge.cs	710	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:912
+installer/XuperTvBridge.cs	718	HandleHlsFile	external-or-unknown	lock
+installer/XuperTvBridge.cs	725	HandleHlsFile	external-or-unknown	lock
+installer/XuperTvBridge.cs	731	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:912
+installer/XuperTvBridge.cs	740	HandleHlsFile	call	ReadSharedText@installer/XuperTvBridge.cs:811
+installer/XuperTvBridge.cs	744	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:912
+installer/XuperTvBridge.cs	748	HandleHlsFile	call	ReadSharedBytes@installer/XuperTvBridge.cs:824
+installer/XuperTvBridge.cs	751	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:912
+installer/XuperTvBridge.cs	754	HandleHlsFile	call	SendBytes@installer/XuperTvBridge.cs:917
+installer/XuperTvBridge.cs	758		routine	KillActiveStream
+installer/XuperTvBridge.cs	763	KillActiveStream	external-or-unknown	lock
+installer/XuperTvBridge.cs	791		routine	GetBridgeTempRoot
+installer/XuperTvBridge.cs	798		routine	CleanupOldTempDirs
+installer/XuperTvBridge.cs	802	CleanupOldTempDirs	call	GetBridgeTempRoot@installer/XuperTvBridge.cs:791
+installer/XuperTvBridge.cs	803	CleanupOldTempDirs	external-or-unknown	foreach
+installer/XuperTvBridge.cs	811		routine	ReadSharedText
+installer/XuperTvBridge.cs	815	ReadSharedText	external-or-unknown	FileStream
+installer/XuperTvBridge.cs	816	ReadSharedText	external-or-unknown	StreamReader
+installer/XuperTvBridge.cs	824		routine	ReadSharedBytes
+installer/XuperTvBridge.cs	830	ReadSharedBytes	external-or-unknown	FileStream
+installer/XuperTvBridge.cs	831	ReadSharedBytes	external-or-unknown	MemoryStream
+installer/XuperTvBridge.cs	842		routine	ReadHttpRequest
+installer/XuperTvBridge.cs	907		routine	SendJson
+installer/XuperTvBridge.cs	909	SendJson	call	SendText@installer/XuperTvBridge.cs:912
+installer/XuperTvBridge.cs	912		routine	SendText
+installer/XuperTvBridge.cs	914	SendText	call	SendBytes@installer/XuperTvBridge.cs:917
+installer/XuperTvBridge.cs	917		routine	SendBytes
+installer/XuperTvBridge.cs	928		routine	ToStrDict
+installer/XuperTvBridge.cs	933	ToStrDict	external-or-unknown	foreach
+installer/XuperTvBridge.cs	940		routine	BtnFirewall_Click
+installer/XuperTvBridge.cs	954	BtnFirewall_Click	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	959	BtnFirewall_Click	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	963		routine	DetectLanIp
+installer/XuperTvBridge.cs	967	DetectLanIp	external-or-unknown	foreach
+installer/XuperTvBridge.cs	972	DetectLanIp	external-or-unknown	foreach
+installer/XuperTvBridge.cs	987		routine	FindFfmpeg
+installer/XuperTvBridge.cs	993	FindFfmpeg	external-or-unknown	foreach
+installer/XuperTvBridge.cs	1019		routine	DetectEncoder
+installer/XuperTvBridge.cs	1021	DetectEncoder	external-or-unknown	foreach
+installer/XuperTvBridge.cs	1044		routine	SetStreamLabel
+installer/XuperTvBridge.cs	1046	SetStreamLabel	external-or-unknown	Action
+installer/XuperTvBridge.cs	1046	SetStreamLabel	external-or-unknown	BeginInvoke
+installer/XuperTvBridge.cs	1050		routine	Log
+installer/XuperTvBridge.cs	1055	Log	call	AppendLog@installer/XuperTvBridge.cs:1063
+installer/XuperTvBridge.cs	1055	Log	external-or-unknown	Action
+installer/XuperTvBridge.cs	1055	Log	external-or-unknown	BeginInvoke
+installer/XuperTvBridge.cs	1059	Log	call	AppendLog@installer/XuperTvBridge.cs:1063
+installer/XuperTvBridge.cs	1063		routine	AppendLog
 installer/XuperTvInstaller.cs	0		file	.cs
 installer/XuperTvInstaller.cs	1		assembly-use	System
 installer/XuperTvInstaller.cs	2		assembly-use	System.Collections.Generic

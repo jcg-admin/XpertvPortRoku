@@ -1,0 +1,30 @@
+archivo	línea	rutina	coincidencias	clasificación	evidencia
+components/17c82.brs	541	OnVodItemsResp	0	sin referencia literal	-
+components/17c82.brs	3252	OpenSeries	0	sin referencia literal	-
+components/17c82.brs	3705	PinSave	0	sin referencia literal	-
+components/17c82.brs	3719	OnPinCreateChange	0	sin referencia literal	-
+components/17c82.brs	3792	OnPinVerifyChange	0	sin referencia literal	-
+components/17c82.brs	4748	Max	0	sin referencia literal	-
+components/17c82.brs	4752	Min	0	sin referencia literal	-
+installer/XuperTvInstaller.cs	30	ToString	17	despacho virtual comprobado	Convert.ToString(object) OFF y ON, ComboBox posible L588
+installer/publicar_ota.py	38	encrypt_kit	0	sin referencia literal	-
+source/19d6e.brs	108	Hardware_Summary	0	sin referencia literal	-
+source/64be0.brs	4	v4a39	0	sin referencia literal	-
+source/64be0.brs	11	v4a40	0	sin referencia literal	-
+source/72ab4.brs	128	v4a22	0	sin referencia literal	-
+source/72ab4.brs	210	v4a33	0	sin referencia literal	-
+source/8ce21.brs	8	v4a17	0	sin referencia literal	-
+source/a7f19.brs	1	Q	1	solo texto de diagnóstico	components/5ac93.brs:621
+source/b540f.brs	1	THEME_BG	0	sin referencia literal	-
+source/b540f.brs	4	THEME_LINE	0	sin referencia literal	-
+source/b540f.brs	5	THEME_RAIL	0	sin referencia literal	-
+source/b540f.brs	11	THEME_ACCENT2	0	sin referencia literal	-
+source/b540f.brs	13	THEME_GREEN	0	sin referencia literal	-
+source/b540f.brs	16	THEME_ERR_LINE	0	sin referencia literal	-
+source/b540f.brs	42	RAIL_W_COLLAPSED	0	sin referencia literal	-
+source/c31d8.brs	1	Brand_Author	0	sin referencia literal	-
+source/c31d8.brs	4	Brand_Copyright	0	sin referencia literal	-
+source/d29a3.brs	1	BuildQueryString	0	sin referencia literal	-
+source/d29a3.brs	21	GetDeviceId	0	sin referencia literal	-
+source/d29a3.brs	25	GetAppVersion	0	sin referencia literal	-
+source/d29a3.brs	39	HevcDetalle	0	sin referencia literal	-

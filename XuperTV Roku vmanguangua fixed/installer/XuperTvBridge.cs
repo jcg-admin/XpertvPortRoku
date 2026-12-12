@@ -272,6 +272,146 @@ namespace XuperTvBridge
             }
         }
 
+        private sealed class AudioTrack
+        {
+            public int Index;
+            public string Tag;
+            public string Title = "";
+            public string Language;
+            public int Priority;
+        }
+
+        private static string SanitizeIsoLang(string raw)
+        {
+            string tag = (raw ?? "").Trim().ToLowerInvariant().Split('-', '_')[0];
+            switch (tag)
+            {
+                case "es": case "spanish": case "español": case "latino": case "latam": case "castellano": return "spa";
+                case "en": case "english": case "inglés": return "eng";
+                case "fr": case "fre": case "french": return "fra";
+                case "de": case "ger": return "deu";
+                case "pt": case "portuguese": return "por";
+                case "ja": case "jp": return "jpn";
+                case "it": return "ita";
+                default: return Regex.IsMatch(tag, "^[a-z]{3}$") ? tag : "und";
+            }
+        }
+
+        private static void ClassifyAudioTrack(AudioTrack track, string hint)
+        {
+            string tag = track.Tag;
+            if (SanitizeIsoLang(tag) == "und" && !string.IsNullOrWhiteSpace(hint)) tag = hint;
+            string text = (tag + " " + track.Title).ToLowerInvariant().Replace('_', '-');
+            string lang = SanitizeIsoLang(tag);
+            bool latin = Regex.IsMatch(text, @"\b(latino|latam|es-419|es-mx|latinoam[eé]rica)\b");
+            bool spain = Regex.IsMatch(text, @"\b(castellano|es-es)\b");
+            if (lang == "und")
+            {
+                if (latin || spain || Regex.IsMatch(text, @"\b(espa[nñ]ol|spanish|spa)\b")) lang = "spa";
+                else if (Regex.IsMatch(text, @"\b(english|ingl[eé]s)\b")) lang = "eng";
+            }
+            track.Language = lang;
+            track.Priority = lang == "spa" ? (latin ? 0 : spain ? 2 : 1)
+                : lang == "eng" ? 3 : lang == "por" ? 5 : 4;
+        }
+
+        private static string AudioMap(string report, string hints)
+        {
+            // Si una línea de audio es ambigua, conservar todas las pistas en su orden original.
+            var tracks = new List<AudioTrack>();
+            AudioTrack current = null;
+            foreach (string raw in report.Split('\n'))
+            {
+                string line = raw.Trim();
+                if (line.StartsWith("Stream #", StringComparison.Ordinal))
+                {
+                    current = null;
+                    if (!line.Contains("Audio:")) continue;
+                    Match stream = Regex.Match(line, @"^Stream #0:\d+(?:\[[^\]]+\])?(?:\(([^)]*)\))?:\s*Audio:");
+                    if (!stream.Success || tracks.Count >= 32) return "-map 0:a?";
+                    current = new AudioTrack { Index = tracks.Count, Tag = stream.Groups[1].Value };
+                    tracks.Add(current);
+                }
+                else if (current != null)
+                {
+                    Match field = Regex.Match(line, @"^(language|title|handler_name)\s*:\s*(.+)$", RegexOptions.IgnoreCase);
+                    if (!field.Success) continue;
+                    if (field.Groups[1].Value.Equals("language", StringComparison.OrdinalIgnoreCase))
+                        current.Tag = field.Groups[2].Value;
+                    else current.Title += " " + field.Groups[2].Value;
+                }
+            }
+            if (tracks.Count == 0) return "-map 0:a?";
+            string[] labels = (hints ?? "").Split(',', ';', '|', '/');
+            foreach (var t in tracks) ClassifyAudioTrack(t, t.Index < labels.Length ? labels[t.Index] : "");
+            tracks.Sort((a, b) => a.Priority == b.Priority ? a.Index.CompareTo(b.Index) : a.Priority.CompareTo(b.Priority));
+            var map = new StringBuilder();
+            for (int i = 0; i < tracks.Count; i++)
+            {
+                var track = tracks[i];
+                map.AppendFormat(" -map 0:a:{0}? -disposition:a:{1} {2}", track.Index, i, i == 0 ? "default" : "0");
+                if (track.Language != "und") map.AppendFormat(" -metadata:s:a:{0} language={1}", i, track.Language);
+            }
+            return map.ToString().Trim();
+        }
+
+        private string ProbeAudioTracks(string url, Dictionary<string, string> headers, string hints, long owner, Stopwatch budget)
+        {
+            const string fallback = "-map 0:a?";
+            if (!CanStart(owner, budget)) return fallback;
+            var options = new StringBuilder("-nostdin -hide_banner ");
+            if (headers.Count > 0)
+            {
+                options.Append("-headers \"");
+                foreach (var pair in headers)
+                    options.Append(pair.Key).Append(": ").Append(pair.Value.Replace("\"", "\\\"")).Append("\r\n");
+                options.Append("\" ");
+            }
+            options.Append("-i \"").Append(url.Replace("\"", "\\\"")).Append("\"");
+            var report = new StringBuilder();
+            bool complete = false, overflow = false;
+            using (var probe = new Process())
+            {
+                probe.StartInfo = new ProcessStartInfo(ffmpegPath, options.ToString()) {
+                    UseShellExecute = false, RedirectStandardError = true, CreateNoWindow = true
+                };
+                probe.ErrorDataReceived += (sender, e) =>
+                {
+                    lock (report)
+                    {
+                        if (e.Data == null) complete = true;
+                        else if (report.Length + e.Data.Length > 65536) overflow = true;
+                        else report.AppendLine(e.Data);
+                    }
+                };
+                try
+                {
+                    // El sondeo comparte el plazo del arranque y se cancela al cambiar la sesión.
+                    long limit = budget.ElapsedMilliseconds + 2500;
+                    probe.Start();
+                    probe.BeginErrorReadLine();
+                    while (CanStart(owner, budget) && budget.ElapsedMilliseconds < limit)
+                    {
+                        if (!probe.WaitForExit(50)) continue;
+                        lock (report)
+                        {
+                            if (complete) return overflow ? fallback : AudioMap(report.ToString(), hints);
+                        }
+                        Thread.Sleep(10);
+                    }
+                }
+                catch (System.ComponentModel.Win32Exception) { }
+                catch (InvalidOperationException) { }
+                finally
+                {
+                    try { if (!probe.HasExited) { probe.Kill(); probe.WaitForExit(250); } }
+                    catch (System.ComponentModel.Win32Exception) { }
+                    catch (InvalidOperationException) { }
+                }
+            }
+            return fallback;
+        }
+
         private void HandleClient(TcpClient client)
         {
             try
@@ -385,6 +525,7 @@ namespace XuperTvBridge
             Log(string.Format("Solicitud Roku ({0} fuentes)", urls.Count));
             SetStreamLabel(string.Format("Transmisión activa: preparando {0}...", title));
 
+            string audioHints = reqObj.ContainsKey("audioInfo") ? reqObj["audioInfo"] as string : null;
             Stopwatch budget = Stopwatch.StartNew();
             long owner = KillActiveStream();
             string[] encodersToTry = encoderName == "libx264" ? new[] { "libx264" } : new[] { encoderName, "libx264" };
@@ -395,13 +536,14 @@ namespace XuperTvBridge
                 string srcUrl = urls[ui];
                 Dictionary<string, string> hdrs = (ui < headerList.Count && headerList[ui].Count > 0) ? headerList[ui] : defaultHeaders;
 
+                string audioMap = ProbeAudioTracks(srcUrl, hdrs, audioHints, owner, budget);
                 foreach (string enc in encodersToTry)
                 {
                     string sid = Guid.NewGuid().ToString("N").Substring(0, 12);
                     string dir = Path.Combine(GetBridgeTempRoot(), sid);
                     if (!CanStart(owner, budget)) break;
 
-                    if (LaunchTranscode(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget) && CanStart(owner, budget))
+                    if (LaunchTranscode(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget, audioMap) && CanStart(owner, budget))
                     {
                         string hostHeader = !string.IsNullOrWhiteSpace(reqHost) ? reqHost : (localIp + ":" + DefaultPort);
                         string playUrl = "http://" + hostHeader + "/hls/" + sid + "/index.m3u8";
@@ -434,7 +576,7 @@ namespace XuperTvBridge
             }
         }
 
-        private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget)
+        private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget, string audioMap)
         {
 
             StringBuilder hdrArg = new StringBuilder();
@@ -464,9 +606,9 @@ namespace XuperTvBridge
 
             string args = string.Format(
                 "-hide_banner -y -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 2 -headers \"{0}\" {1}-i \"{2}\" " +
-                "-map 0:v:0 -map 0:a? {3} -c:a aac -ac 2 -b:a 192k " +
+                "-map 0:v:0 {6} {3} -c:a aac -ac 2 -b:a 192k " +
                 "-f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename \"{4}\" \"{5}\"",
-                escapedHdr, seekArg, srcUrl, vEncArgs, segTpl, m3u8Path);
+                escapedHdr, seekArg, srcUrl, vEncArgs, segTpl, m3u8Path, audioMap);
 
             ProcessStartInfo psi = new ProcessStartInfo
             {
@@ -561,21 +703,30 @@ namespace XuperTvBridge
             string dirNow;
             lock (procLock)
             {
-                if (activeSid != sid || string.IsNullOrEmpty(activeDir))
-                {
-                    SendText(ns, 404, "text/plain", "Session expired");
-                    return;
-                }
-                dirNow = activeDir;
+                dirNow = activeSid == sid ? activeDir : null;
+            }
+            if (string.IsNullOrEmpty(dirNow))
+            {
+                SendText(ns, 404, "text/plain", "Session expired");
+                return;
             }
 
             string full = Path.Combine(dirNow, file);
             DateTime waitUntil = DateTime.UtcNow.AddSeconds(4);
             while (!File.Exists(full) && DateTime.UtcNow < waitUntil && running && !activeExited)
             {
+                lock (procLock)
+                {
+                    if (activeSid != sid || activeDir != dirNow) break;
+                }
                 Thread.Sleep(40);
             }
-            if (!File.Exists(full))
+            bool expired;
+            lock (procLock)
+            {
+                expired = activeSid != sid || activeDir != dirNow;
+            }
+            if (expired || !File.Exists(full))
             {
                 SendText(ns, 404, "text/plain", "File not found");
                 return;

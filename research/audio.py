@@ -44,7 +44,7 @@ def arguments(original):
     encoder, = re.findall(r'vEncArgs = (".*libx264.*");', method)
     output, = re.findall(r'("-map .*") \+\s+("-f hls .*")', method)
     args = "".join(map(json.loads, output)).format("", "", "", json.loads(encoder),
-                                                  "seg_%05d.ts", "index.m3u8")
+                                                  "seg_%05d.ts", "index.m3u8", "-map 0:a?")
     print("69f16db" if original else "Actual", "LaunchTranscode", args)
     return shlex.split(args)
 

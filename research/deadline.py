@@ -115,7 +115,8 @@ else:
     program = (program.replace("using System;", "using System; using System.Text; using System.Diagnostics;")
                .replace("class Process {", """
     long sessionEpoch;
-    string ffmpegPath="fake";
+    string ffmpegPath="fake", audioHints="";
+    string ProbeAudioTracks(string url, Dictionary<string,string> h, string hints, long o, Stopwatch b) => "-map 0:a?";
     class Process {
         public ProcessStartInfo StartInfo;
         public bool EnableRaisingEvents;

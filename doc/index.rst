@@ -25,3 +25,7 @@ XpertvPortRoku
    channel/transports
    channel/provenance
    channel/managed
+   channel/reach
+   channel/languages
+   channel/lab
+   channel/toolchain

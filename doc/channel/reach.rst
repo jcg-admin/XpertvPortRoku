@@ -1,0 +1,66 @@
+Despacho implícito y continuidad HLS
+======================================
+
+WS01, WS05, WS13 y WS16. Las pruebas usan objetos de Git de
+d0209804e317fe05762c0e704623d83b21ffddd8 para conservar el denominador
+de :doc:`structure`. Desde la raíz, con el SDK 8.0.428 en PATH y brs
+0.45.0 en la ubicación de :doc:`windows_hls`, ejecutar::
+
+   python3 research/reach.py > /tmp/reach.tsv
+   diff -u research/runs/reach.tsv /tmp/reach.tsv
+   python3 -B research/restart.py
+   python3 research/windows_hls.py
+
+Rutinas sin llamador estático
+-----------------------------
+
+Se revisaron los 29 casos de la revisión indicada. La búsqueda incluye
+identificadores completos en código, comentarios y cadenas. Se ignoró la
+capitalización al contrastar BrightScript con sus archivos y el XML.
+En Python y C# se usó sensibilidad a mayúsculas en su respectivo lenguaje.
+Se excluyó el renglón de la declaración.
+
+* 27 no tienen otra mención literal. Una referencia construida en ejecución
+  podría escapar a esta búsqueda. No se eliminó ninguna rutina.
+* Q aparece como etiqueta de diagnóstico de calidad en 5ac93.brs:621.
+  El mensaje no invoca a Q. Además, ese identificador ya intervino en
+  el conflicto BS1104.
+* RokuDevice.ToString redefine un método virtual. El ensayo compila el
+  modelo recuperado, lo convierte a object y confirma ambas salidas de
+  Convert.ToString, con Dev ON y Dev OFF. XuperTvInstaller.cs:580–588
+  agrega objetos al ComboBox. El uso en la interfaz es plausible pero
+  no se observó Windows Forms. Las 17 menciones de ToString no prueban
+  llamadas a esa implementación.
+
+.. literalinclude:: ../../research/runs/reach.tsv
+   :language: text
+
+M-05 · Encabezado alterado por respuestas descartadas
+------------------------------------------------------
+
+En el mismo origen, una ventana con MEDIA-SEQUENCE 900 y segmentos
+de cinco segundos recibe una lista con secuencia 0. Podría provenir de
+una caché atrasada o de un productor reiniciado. IngestManifest rechazaba
+los bloques antiguos, pero podía sustituir TARGETDURATION por dos segundos
+y activar DISCONTINUITY-SEQUENCE. La ventana resultante conservaba bloques
+de cinco segundos con un límite de dos. El efecto se reprodujo incluso
+con un encabezado parcial sin segmentos. La anomalía contradice el límite
+de duración de RFC 8216, sección 4.3.3.1.
+
+La corrección en components/Tasks/68d2f.brs publica el encabezado y la
+presencia del contador declarado sólo si avanzó el índice de aceptación
+de segmentos de esa lectura. Cuatro de nueve observaciones fallaron en
+la secuencia de referencia. Ahora pasan las nueve y las 31 ventanas
+anteriores. Se sustituyó FetchManifest por respuestas sintéticas. Cada
+observación comprueba tres lecturas, tamaño del historial y salida completa.
+
+El retroceso por sí mismo no identifica una sesión nueva. La sección
+6.2.2 exige que el contador no disminuya en una lista en vivo. Aceptar
+cualquier retroceso expondría al reproductor a segmentos obsoletos. La
+misma dirección con una tarea nueva sí inicia otro historial. En una
+tarea que continúa, el cambio de generación del productor sin señal
+inequívoca sigue pendiente. Si la numeración jamás alcanza la anterior,
+la ventana podría quedar congelada. No se validaron tiempos físicos.
+
+.. literalinclude:: ../../research/runs/restart.log
+   :language: text

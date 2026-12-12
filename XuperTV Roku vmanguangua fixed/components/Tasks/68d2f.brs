@@ -140,6 +140,8 @@ function AccumulateAndBuild() as String
     return out
 end function
 sub IngestManifest(body as String, origin as String)
+    nextBefore = m.nextIdx
+    declaredDisc = false
     lines = body.Split(Chr(10))
     header  = ""
     pending = ""      ' tags del segmento en curso (#EXT-SEGMENT, #EXTINF)
@@ -155,7 +157,7 @@ sub IngestManifest(body as String, origin as String)
                 transition = true
             else if Left(ln, 30) = "#EXT-X-DISCONTINUITY-SEQUENCE:"
                 sourceDisc = Mid(ln, 31).ToInt()
-                m.emitDiscSeq = true
+                declaredDisc = true
             else if Left(ln, 22) = "#EXT-X-MEDIA-SEQUENCE:"
                 sourceSeq = Mid(ln, 23).ToInt()
             else if ln = "#EXT-X-GAP"
@@ -187,7 +189,11 @@ sub IngestManifest(body as String, origin as String)
             end if
         end if
     end for
-    if header <> "" then m.headerTpl = header
+    ' Una lista atrasada no debe cambiar los metadatos de la ventana vigente.
+    if m.nextIdx > nextBefore
+        if header <> "" then m.headerTpl = header
+        if declaredDisc then m.emitDiscSeq = true
+    end if
 end sub
 function IsSegmentLine(ln as String) as Boolean
     if Left(ln, 1) = "#" then return false
