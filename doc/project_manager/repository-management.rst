@@ -34,3 +34,33 @@ Preferir avance rápido al SHA exacto aprobado. Si se requiere otro método,
 validar primero identidades y mensajes resultantes. Evitar commits
 automáticos que sustituyan el committer. Verificar main con ls-remote
 tras la integración y conservar la rama mientras sea necesaria.
+
+Destino exclusivo de escritura
+-------------------------------
+
+G02 autoriza toda escritura remota, incluidas ramas, push, PR y llamadas
+de API, exclusivamente en **jcg-admin/XpertvPortRoku** de github.com.
+hgarpersonal-ops/XpertvPortRoku y cualquier otra referencia externa son
+de sólo lectura. La norma incluye agentes, scripts y automatizaciones.
+Al iniciar un clon y tras cambiar remotos, revisar los hooks según
+:doc:`governance` y ejecutar desde la raíz::
+
+   python3 -B research/publication.py install
+   git remote -v
+   python3 -B research/publication.py check
+   python3 -B -m unittest research/test_publication.py
+
+Se exige origin con una sola URL efectiva de lectura y escritura,
+https://github.com/jcg-admin/XpertvPortRoku.git. El instalador local
+elige origin por defecto y sustituye todos los destinos push de otros
+remotos por file:///dev/null. Conserva las URL de lectura. Revisar
+cualquier rechazo antes de continuar. El hook pre-push comprueba el
+nombre y la URL efectiva y rechaza destinos adicionales y reescrituras.
+Se prohíbe omitir los controles. Para crear un PR desde la rama publicada
+usar el comando con repositorio fijo y descripción por entrada estándar::
+
+   python3 -B research/publication.py pr "$(git branch --show-current)" "Título" < descripcion.txt
+
+Los hooks locales no interceptan clientes de API independientes.
+Limitar también los permisos de escritura de las credenciales al
+repositorio propio. No probar el bloqueo mediante envíos externos.

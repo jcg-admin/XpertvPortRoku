@@ -26,7 +26,7 @@ En clones nuevos revisar los hooks existentes antes de habilitar el
 versionado con la opción local core.hooksPath. Si ya existe uno, integrar
 ambas comprobaciones sin sustituirlo a ciegas::
 
-   git config --local core.hooksPath .githooks
+   python3 -B research/publication.py install
    python3 -B -m unittest research/test_git_gate.py
 
 El hook comprueba la intención. Antes de cada publicación revisar los

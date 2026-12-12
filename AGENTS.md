@@ -15,3 +15,6 @@ bajo doc/project_manager. Distingue resultados simulados de pruebas físicas.
 Para investigaciones concurrentes delimita archivos compartidos, coordina
 las ediciones y valida cada lote y su combinación. Conserva pruebas de la
 falla y la corrección según L03 en doc/project_manager/lessons-learned/quality.rst.
+
+Aplica G02 de doc/project_manager/repository-management.rst al iniciar cada clon.
+Escritura remota exclusiva en jcg-admin/XpertvPortRoku.

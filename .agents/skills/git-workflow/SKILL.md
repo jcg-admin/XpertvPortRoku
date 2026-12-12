@@ -11,3 +11,6 @@ variables explícitas y mensaje Tim Pope en inglés. Verifica cada SHA y todo
 el rango con research/git_gate.py y revisión semántica. Publica sin forzar,
 vuelve a consultar el servidor y confronta los tres SHA. Si difieren,
 conserva el trabajo, registra el bloqueo y no afirmes publicación.
+
+Activa G02 con python3 -B research/publication.py install y ejecuta check
+antes de publicar. Para PR usa el subcomando pr con destino fijo.

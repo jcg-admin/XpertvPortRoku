@@ -123,7 +123,7 @@ def verify(dest):
         run("transports", [py, "research/transports.py", "--check"])
         run("desktop_check", [py, "research/desktop_check.py"], tools=("git",), modules=("dnfile", "pefile"))
         run("assembly", [py, "research/assembly.py"], tools=("git",), modules=("dnfile", "pefile", "dncil"))
-        run("git_gate", [py, "-B", "-m", "unittest", "research/test_git_gate.py"])
+        run("git_gate", [py, "-B", "-m", "unittest", "research/test_git_gate.py", "research/test_publication.py"])
         run("docs", [TOOLS / "venv/bin/sphinx-build", "-W", "-n", "-E", "-b", "html",
                      "doc", Path(tmp, "html")])
     (dest / "status.json").write_text(json.dumps(codes, indent=2) + "\n")
