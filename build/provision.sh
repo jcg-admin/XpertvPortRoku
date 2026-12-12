@@ -6,6 +6,16 @@ here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 locks="$here/toolchain"
 root=$(cd "$here/.." && pwd)
 parent=$(dirname "$root")
+if [[ ${1:-} = --offline ]]; then
+    [[ $# = 6 ]] || {
+        echo "Uso: $0 --offline lote insumos destino adjudicacion sha256" >&2
+        exit 2
+    }
+    exec python3 -B "$root/research/worker03/inc-0003/provisioning.py" \
+        install "$2" "$3" --dest "$4" --approval "$5" \
+        --approval-sha256 "$6"
+fi
+[[ $# = 0 ]] || { echo "Uso: $0 [--offline ...]" >&2; exit 2; }
 for tool in uv cmp curl tar gzip sha256sum sha512sum npm node ffmpeg ffprobe java dot strace ss objdump git; do
     command -v "$tool" >/dev/null || { echo "Falta $tool" >&2; exit 1; }
 done

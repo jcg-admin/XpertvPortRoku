@@ -1,0 +1,41 @@
+COMMAND: uv sync --locked --offline --no-build --python /opt/pyvenv/bin/python --find-links /tmp/tmp5zidud9d/wheels EXIT: 1
+Using CPython 3.13.5 interpreter at: /opt/pyvenv/bin/python
+Creating virtual environment at: venv
+Resolved 2 packages in 3ms
+  × Failed to download `fixture-x02==1.0.0`
+  ╰─▶ Network connectivity is disabled, but the
+      requested data wasn't found in the cache for:
+      `https://files.pythonhosted.org/packages/fixture_x02-1.0.0-py3-none-any.whl`
+  help: `fixture-x02` (v1.0.0) was included because `test-offline` (v1.0.0)
+        depends on `fixture-x02`
+
+COMMAND: uv pip sync --offline --no-index --find-links /tmp/tmp5zidud9d/wheels --require-hashes --python /tmp/tmp5zidud9d/venv/bin/python /tmp/tmp5zidud9d/requirements.txt EXIT: 0
+Using Python 3.13.5 environment at: venv
+Resolved 1 package in 2ms
+Prepared 1 package in 2ms
+Installed 1 package in 1ms
+ + fixture-x02==1.0.0
+
+COMMAND: uv sync --locked --offline --no-build --python /opt/pyvenv/bin/python --find-links /tmp/tmp5zidud9d/wheels EXIT: 1
+Using CPython 3.13.5 interpreter at: /opt/pyvenv/bin/python
+Removed virtual environment at: venv
+Creating virtual environment at: venv
+Resolved 2 packages in 2ms
+  × Failed to download `fixture-x02==1.0.0`
+  ╰─▶ Network connectivity is disabled, but the
+      requested data wasn't found in the cache for:
+      `https://files.pythonhosted.org/packages/fixture_x02-1.0.0-py3-none-any.whl`
+  help: `fixture-x02` (v1.0.0) was included because `test-offline` (v1.0.0)
+        depends on `fixture-x02`
+
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03/repo/research/worker03/inc-0003/probe_uv_locked.py", line 79, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/xpr-w03/repo/research/worker03/inc-0003/probe_uv_locked.py", line 67, in main
+    run(sync, root, env, True)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-w03/repo/research/worker03/inc-0003/probe_uv_locked.py", line 16, in run
+    assert (result.returncode == 0) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

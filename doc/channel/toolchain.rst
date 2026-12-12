@@ -153,3 +153,17 @@ real con las versiones bloqueadas. No compartir ambientes virtuales ni
 cachés completas; cada conversación recibe y verifica los originales
 aprobados por Coordinación. La disponibilidad de herramientas no se
 transfiere automáticamente entre conversaciones.
+
+Recepción incremental X02
+-------------------------
+
+La modalidad explícita ``--offline`` de ``build/node-tools.sh`` y
+``build/provision.sh`` consume lotes independientes adjudicados, sin
+recuperación implícita de originales. Consultar
+``research/worker03/inc-0003/acquisition.md``. Conserva los bloqueos; verifica
+originales, disposición de licencia y versión anfitriona antes de instalar.
+El experimento con registro uv demuestra que ``--find-links`` por sí solo no
+resuelve las URL fijadas: se requiere instalación por hashes y comprobación
+posterior ``uv sync --locked --offline --no-build``. Las pruebas sintéticas
+no acreditan el toolchain real. ILSpy y PlantUML quedan pendientes de
+integración de instalador; no declarar X02 cerrado.

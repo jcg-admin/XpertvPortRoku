@@ -1,0 +1,78 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "glibc": [
+    "glibc",
+    "2.41"
+  ],
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026",
+  "zlib": "1.3.1",
+  "observed": {
+    "python3.12": {
+      "path": null,
+      "version": null
+    },
+    "uv": {
+      "path": "/opt/pyvenv/bin/uv",
+      "version": [
+        "uv 0.10.0"
+      ]
+    },
+    "node": {
+      "path": "/opt/nvm/versions/node/v22.16.0/bin/node",
+      "version": [
+        "v22.16.0"
+      ]
+    },
+    "npm": {
+      "path": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+      "version": [
+        "10.9.2"
+      ]
+    },
+    "dotnet": {
+      "path": null,
+      "version": null
+    },
+    "brs": {
+      "path": null,
+      "version": null
+    },
+    "bsc": {
+      "path": null,
+      "version": null
+    },
+    "strace": {
+      "path": null,
+      "version": null
+    },
+    "java": {
+      "path": "/usr/bin/java",
+      "version": [
+        "openjdk version \"21.0.12.1\" 2026-08-18"
+      ]
+    },
+    "ffmpeg": {
+      "path": "/usr/bin/ffmpeg",
+      "version": [
+        "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+      ]
+    }
+  },
+  "historical_versions": {
+    "Python": "3.12.14",
+    "uv": "0.13.9",
+    "Node": "24.22.3",
+    "npm": "11.19.1",
+    "glibc": "2.41-12+deb13u4",
+    "OpenSSL": "3.5.7-1~deb13u3",
+    "zlib": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+  },
+  "authority": [
+    "research/runs/exec05/tools.log",
+    "research/runs/exec05/tools.tsv",
+    "doc/channel/toolchain.rst"
+  ],
+  "distribution_hashes": "pending coordinator adjudication; executable hashes not distribution hashes",
+  "network": "No new authorized environment or original payload confirmed; no repeated DNS attempts."
+}

@@ -1,0 +1,31 @@
+COMMAND: uv sync --locked --offline --no-build --python /usr/bin/python3.13 --find-links /tmp/tmpkkzp88x5/wheels EXIT: 1
+Using CPython 3.13.5 interpreter at: /usr/bin/python3.13
+Creating virtual environment at: venv
+Resolved 2 packages in 2ms
+  × Failed to download `fixture-x02==1.0.0`
+  ╰─▶ Network connectivity is disabled, but the
+      requested data wasn't found in the cache for:
+      `https://files.pythonhosted.org/packages/fixture_x02-1.0.0-py3-none-any.whl`
+  help: `fixture-x02` (v1.0.0) was included because `test-offline` (v1.0.0)
+        depends on `fixture-x02`
+
+COMMAND: uv pip sync --offline --no-index --find-links /tmp/tmpkkzp88x5/wheels --require-hashes --python /tmp/tmpkkzp88x5/venv/bin/python /tmp/tmpkkzp88x5/requirements.txt EXIT: 0
+Using Python 3.13.5 environment at: venv
+Resolved 1 package in 1ms
+Prepared 1 package in 1ms
+Installed 1 package in 1ms
+ + fixture-x02==1.0.0
+
+COMMAND: uv sync --locked --offline --no-build --python /usr/bin/python3.13 --find-links /tmp/tmpkkzp88x5/wheels EXIT: 0
+Resolved 2 packages in 2ms
+Audited 1 package in 0.25ms
+
+COMMAND: /tmp/tmpkkzp88x5/venv/bin/python -I -c import fixture_x02; assert fixture_x02.VALUE == 42 EXIT: 0
+
+COMMAND: uv sync --locked --offline --no-build --python /usr/bin/python3.13 --find-links /tmp/tmpkkzp88x5/wheels EXIT: 1
+  × No solution found when resolving dependencies:
+  ╰─▶ Because there is no version of fixture-x02==2.0.0 and your project
+      depends on fixture-x02==2.0.0, we can conclude that your project's
+      requirements are unsatisfiable.
+
+PASS: recepción por hashes + validación locked offline; no cambio del lock
