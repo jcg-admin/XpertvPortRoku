@@ -1,0 +1,59 @@
+[
+  {
+    "name": "r02-baseline",
+    "git_ref": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+    "source_path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+    "source_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+    "program_sha256": "aa371358e4334268481c746c5efc2038c9ec283b6ed35b917222426f773d4a20",
+    "expected": [
+      [
+        0,
+        "",
+        "",
+        true
+      ],
+      [
+        1,
+        "known",
+        "producer-A",
+        true
+      ]
+    ],
+    "execution": "not_run"
+  },
+  {
+    "name": "r02-candidate",
+    "git_ref": "f98d73a3a4a01d18647638850edab90f7550d0e6",
+    "source_path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+    "source_sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+    "program_sha256": "ae75a255ba0b82eac5737489bda94545cb366864d7848fec5664085765702550",
+    "expected": [
+      [
+        0,
+        "",
+        "",
+        true
+      ],
+      [
+        1,
+        "known",
+        "producer-A",
+        true
+      ]
+    ],
+    "execution": "not_run"
+  },
+  {
+    "name": "r04-candidate",
+    "git_ref": "f98d73a3a4a01d18647638850edab90f7550d0e6",
+    "source_path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+    "source_sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+    "program_sha256": "8ce8837077d1118f1ac3a5e84d9a2f5473bce0ca2b428752ffeacbfa28653d90",
+    "expected": [
+      90,
+      0,
+      0
+    ],
+    "execution": "not_run"
+  }
+]
