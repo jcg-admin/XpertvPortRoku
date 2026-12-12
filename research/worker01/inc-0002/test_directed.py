@@ -31,31 +31,43 @@ class SessionModel:
         self.active = {}
         self.high_water = {}
 
+    @staticmethod
+    def identity(key):
+        # El orden autorizado es un atributo, no parte de la identidad.
+        return key.host, key.client, key.request
+
     def cancel(self, key):
-        self.records[key] = ('cancelled', None)
+        identity = self.identity(key)
+        record = self.records.get(identity)
+        if record is not None and record[2] != key.order:
+            return False
+        self.records[identity] = ('cancelled', None, key.order)
         fence = (key.host, key.client)
         self.high_water[fence] = max(key.order, self.high_water.get(fence, 0))
         if self.active.get(key.host, (None, None))[0] == key:
             del self.active[key.host]
+        return True
 
     def accept(self, key, sid):
-        if key in self.records:
-            return self.records[key] == ('accepted', sid)
+        identity = self.identity(key)
+        if identity in self.records:
+            return self.records[identity] == ('accepted', sid, key.order)
         fence = (key.host, key.client)
         if key.order <= self.high_water.get(fence, 0):
             return False
         self.high_water[fence] = key.order
         previous = self.active.get(key.host)
         if previous:
-            self.records[previous[0]] = ('retired', None)
-        self.records[key] = ('accepted', sid)
+            old = previous[0]
+            self.records[self.identity(old)] = ('retired', None, old.order)
+        self.records[identity] = ('accepted', sid, key.order)
         self.active[key.host] = (key, sid)
         return True
 
     def expire(self, key):
         # La expiración del productor no permite reutilizar su identidad.
-        self.cancel(key)
-        self.records[key] = ('expired', None)
+        if self.cancel(key):
+            self.records[self.identity(key)] = ('expired', None, key.order)
 
 
 def accept_reply(current, current_gen, event_key, event_gen, cancelled):

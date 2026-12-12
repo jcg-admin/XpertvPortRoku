@@ -1,0 +1,54 @@
+{
+  "integrated_recovery": {
+    "status": "pass",
+    "archive_sha256": "b4ff6eabdc899b4f495ecd7eee74e5e5cd28e8a31b278a7ed76050c99a393ab8",
+    "parent_archive_sha256": "0fa932146f3c106fd27666da54ebacf148f7fa35ac72ebb0c0c4bf04bfcf6a3f",
+    "members": 110,
+    "checksums_verified": 109,
+    "manifest_entries_verified": 108,
+    "files_verified": 550,
+    "head": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+    "tree": "896616d2e677cc3d5de97db4ce557f23e23dd914",
+    "canonical_unchanged": true,
+    "recovered_clean": true
+  },
+  "adenda_sha256": "6062bd22bf0091d5f1173a38c617451a7a7ad1a2480ab75d0667ff2b6d4e51c4",
+  "direction_review_sha256": "33ea66fa899608d06627b40d87c06dea043e733058d1c14ead0fe47d5f95b1d9",
+  "coord_documents": {
+    "dispatch/XPR-WORKER-01-continuity-1.1.0.md": "ac7a7af927eb009d94c0d4c0ecec145d78e50188dc59d8b65d018ea8e875264c",
+    "contracts/XPR-X01-0001-v1.0.0.json": "0f47bc19b65901d7be59bef618c7ed20d836f178c805b222f3adb2966085e818",
+    "contracts/XPR-X02-0001-v1.0.0.json": "466613fdc48c674e4238ba9f35e1c2515e9206aabe0bb9e16d0eb9a4f5613483",
+    "active-revision.json": "6deb4c610d609d4b9dd5b853fa024f70d3da2f350589ca74892ca55bb87cc9cc",
+    "recover_coord_0003.py": "d4b2ea242213b2977c254261354cedca16ddcce5dd08537eea447149b6b187d5"
+  },
+  "w02_reference": {
+    "archive_sha256": "994fe4360a0ec09c4131b6b27655f628d345829f9edbf1b83274be19667a6769",
+    "head": "86e0111e86b90697dc68064cba1d69e8da3dd822",
+    "tree": "e41abae22cf2dcd889c22566e373701e6be3fc9d",
+    "verified_paths": 19,
+    "proposal_sha256": "49267c09680ac90e98adf036ed9f92071a0dfbd8d1f96ac9f6190c1c4ef68cf8",
+    "state": "read_only_not_integrated"
+  },
+  "w03_reference": {
+    "procedure_sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf",
+    "verification_sha256": "7d5530516a6a64b25020c12a0a7cef19846c6e4944c4048688b144cbc5b82b9d",
+    "state": "reported_synthetic_only_no_original_delta_or_real_distributions_located",
+    "scope": "procedure recovered as standalone file; identity with bundle not confirmed"
+  },
+  "runtime": {
+    "brs": null,
+    "bsc": null,
+    "python3.12": null,
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+    "dotnet": null,
+    "sphinx-build": null,
+    "plantuml": null
+  },
+  "runtime_versions": {
+    "python": "Python 3.13.5",
+    "node": "v22.16.0",
+    "npm": "10.9.2"
+  },
+  "installation_repeated": false
+}

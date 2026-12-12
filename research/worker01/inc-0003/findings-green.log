@@ -1,0 +1,9 @@
+test_f01_accepted_identity_cannot_allocate_twice (__main__.Findings.test_f01_accepted_identity_cannot_allocate_twice) ... ok
+test_f01_cancelled_identity_cannot_be_reused (__main__.Findings.test_f01_cancelled_identity_cannot_be_reused) ... ok
+test_f01_reordered_cancel_cannot_advance_fence (__main__.Findings.test_f01_reordered_cancel_cannot_advance_fence) ... ok
+test_f02_observe_cross_client_replacement (__main__.Findings.test_f02_observe_cross_client_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
