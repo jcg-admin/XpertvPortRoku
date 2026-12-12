@@ -209,12 +209,58 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/turnover.py",
+      "path": "research/turnover.py",
+      "location": "research/turnover.py",
+      "role": "retención con recambio",
+      "revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "size": 1437,
+      "sha256": "af5f172b73d07e1a7130faa89aa6e2e32b73df93b124c93cb801fc4b88c33cb5",
+      "type": "py",
+      "recovery": "git show HEAD:research/turnover.py",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec04/turnover.log",
+      "path": "research/runs/exec04/turnover.log",
+      "location": "research/runs/exec04/turnover.log",
+      "role": "retención con recambio",
+      "revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "size": 684,
+      "sha256": "2e0b1e2b73e5817cf085eb36e4cdccfb74b0bb2a6166f3a9f3a3b2d10e16fa4c",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec04/turnover.log",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/turnover.md",
+      "path": ".agents/workspace/resource-lifecycle/findings/turnover.md",
+      "location": ".agents/workspace/resource-lifecycle/findings/turnover.md",
+      "role": "retención con recambio",
+      "revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "size": 256,
+      "sha256": "3bbf85df9d2dde3a6a49134e42ad38810770397c1a1cd27131589b238a100c44",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/findings/turnover.md",
+      "provenance": "XPR-EXEC-04",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/pipes_encoder_after.log",
     ".agents/workspace/resource-lifecycle/findings/result.md",
-    ".agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md"
+    ".agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+    ".agents/workspace/resource-lifecycle/findings/turnover.md"
   ],
   "target_authorities": [
     "doc/channel/pipes.rst",

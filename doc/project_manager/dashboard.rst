@@ -251,3 +251,8 @@ XPR-EXEC-04 · Reconstrucción semántica
   pasaron 45 controles de 46. compare devolvió 1 por las diferencias
   históricas previstas. Evidencia en research/runs/exec04/outcomes.json.
   Mantener pendientes CC19 y CC34 hasta ensayar las fronteras nativas.
+* T36 · En un clon de 5d3133d se recuperaron independientemente ambos
+  perfiles de 8d59c27. Por perfil se verificaron 46 ventanas y 39 casos
+  del instalador. R-06 prolongado produjo 577 cierres en 72 sustituciones.
+  R-07 sigue dependiendo de que el cliente disponga de SID. Una parada
+  sin identificador conserva el alcance global.

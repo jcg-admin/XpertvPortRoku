@@ -180,3 +180,22 @@ libera en el ámbito del cliente. No se implementa un servidor HTTP general.
 
 .. literalinclude:: ../../research/runs/exec04/partial.log
    :language: text
+
+Retención durante sustituciones repetidas
+------------------------------------------
+
+Con build/env.sh activo ejecutar python3 -B research/turnover.py.
+El ensayo prolonga R-06 a 72 cambios, alternando la publicación antes
+y después de soltar seis lectores. Cada ocho cambios toma una muestra
+con un productor vigente. Cuenta descriptores del arnés en /proc,
+fuerza recolección para medir el montón y comprueba que sólo quede
+un directorio de sesión. No mide la memoria agregada de los hijos.
+
+Hubo 577 cierres y se retiraron los 73 productores y sus directorios.
+Se observaron dos sockets en las nueve muestras. Desde el cambio 16
+hasta el 72 se observaron 64 descriptores. El montón terminó en 2124 KiB
+y el residente en 44500 KiB. Estas muestras no descartan crecimiento
+en ejecuciones más largas ni predicen el costo de Windows Forms.
+
+.. literalinclude:: ../../research/runs/exec04/turnover.log
+   :language: text
