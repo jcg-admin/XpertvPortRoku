@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.IO.Compression;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
@@ -53,7 +54,9 @@ namespace XuperTvInstaller
 
         private string customZipPath = null;
         private const string EmbeddedZipResourceName = "XuperTV-v3-fixed.zip";
-        private const int EmbeddedBuildVersion = 47;
+        private static readonly int EmbeddedBuildVersion = ReadEmbeddedBuildVersion();
+        private static readonly string BuildLabel = EmbeddedBuildVersion > 0
+            ? "Compilación v" + EmbeddedBuildVersion : "Versión sin identificar";
         private const string GitHubManifestUrl = "https://raw.githubusercontent.com/hgarpersonal-ops/XpertvPortRoku/main/XuperTV%20Roku%20vmanguangua%20fixed/manifest";
         private static readonly string[] GitHubZipUrls = new[]
         {
@@ -84,7 +87,7 @@ namespace XuperTvInstaller
 
         private void InitializeUi()
         {
-            this.Text = "XuperTV - Compilación v47 Edición Manguangua (by wastrike)";
+            this.Text = "XuperTV - " + BuildLabel + " Edición Manguangua (by wastrike)";
             this.Size = new Size(740, 720);
             this.MinimumSize = new Size(700, 680);
             this.StartPosition = FormStartPosition.CenterScreen;
@@ -101,7 +104,7 @@ namespace XuperTvInstaller
 
             Label lblTitle = new Label
             {
-                Text = "XuperTV  ·  Compilación v47",
+                Text = "XuperTV  ·  " + BuildLabel,
                 Font = new Font("Segoe UI", 15f, FontStyle.Bold),
                 ForeColor = TextLight,
                 Location = new Point(22, 12),
@@ -233,7 +236,7 @@ namespace XuperTvInstaller
 
             lblZipInfo = new Label
             {
-                Text = HasEmbeddedZip() ? "Paquete integrado: Compilación v47 · Manguangua" : "Ningún paquete seleccionado",
+                Text = HasEmbeddedZip() ? "Paquete integrado: " + BuildLabel + " · Manguangua" : "Ningún paquete seleccionado",
                 ForeColor = SuccessGreen,
                 Location = new Point(14, 44),
                 Size = new Size(340, 24)
@@ -253,7 +256,7 @@ namespace XuperTvInstaller
             btnUseBuiltIn.Click += (s, e) =>
             {
                 customZipPath = null;
-                lblZipInfo.Text = "Paquete integrado: Compilación v47 · Manguangua";
+                lblZipInfo.Text = "Paquete integrado: " + BuildLabel + " · Manguangua";
                 lblZipInfo.ForeColor = SuccessGreen;
             };
             card3.Controls.Add(btnUseBuiltIn);
@@ -398,6 +401,32 @@ namespace XuperTvInstaller
             catch { }
         }
 
+        private static int ReadEmbeddedBuildVersion()
+        {
+            try
+            {
+                using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedZipResourceName))
+                {
+                    if (stream == null) return 0;
+                    using (ZipArchive archive = new ZipArchive(stream, ZipArchiveMode.Read))
+                    {
+                        ZipArchiveEntry manifest = archive.GetEntry("manifest");
+                        if (manifest == null) return 0;
+                        using (StreamReader reader = new StreamReader(manifest.Open(), Encoding.UTF8))
+                        {
+                            Match match = Regex.Match(reader.ReadToEnd(), @"(?m)^build_version=([0-9]+)\r?$");
+                            int version;
+                            if (match.Success && int.TryParse(match.Groups[1].Value, out version) && version > 0)
+                                return version;
+                        }
+                    }
+                }
+            }
+            catch (InvalidDataException) { }
+            catch (IOException) { }
+            return 0;
+        }
+
         private bool HasEmbeddedZip()
         {
             return Assembly.GetExecutingAssembly().GetManifestResourceInfo(EmbeddedZipResourceName) != null;
@@ -449,6 +478,11 @@ namespace XuperTvInstaller
 
         private void CheckGitHubUpdate(bool manual)
         {
+            if (EmbeddedBuildVersion <= 0)
+            {
+                if (manual) Log("No se pudo leer la versión del paquete integrado. Se omite la comparación OTA.");
+                return;
+            }
             if (manual) Log("Buscando actualización en GitHub (XpertvPortRoku)...");
             ThreadPool.QueueUserWorkItem(_ =>
             {

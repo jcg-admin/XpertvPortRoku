@@ -92,3 +92,15 @@ decisiones del reproductor.
 
 .. literalinclude:: ../../research/runs/audio.log
    :language: text
+
+D-03 · Corrección en la fuente
+-------------------------------
+
+La salida usa ahora **-map 0:a?** para conservar cada pista disponible
+en el mismo transporte MPEG-TS. La lista y el directorio conservan sus
+rutas. No se introdujeron variantes HLS independientes. El ensayo compara
+la rama libx264 de 69f16db con la fuente actual en ambos órdenes de idioma,
+una pista y video sin audio. En cada ejecución se produjeron tres segmentos.
+Las dos frecuencias y ambos idiomas sobrevivieron en las dos entradas
+bilingües. El mapeo de todas las pistas aumenta el costo por pista.
+Queda medir el consumo y la selección real en Roku y el puente Windows.

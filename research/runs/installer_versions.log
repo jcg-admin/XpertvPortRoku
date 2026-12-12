@@ -1,0 +1,24 @@
+69f16dbf8b92c69e951904a8552827864980c98d
+build-47 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-46 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-47 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-48 resultado=True abiertas=0 pendientes=0 ok=True
+build-49 resultado=False abiertas=0 pendientes=0 ok=False
+remoto-48 resultado=False abiertas=0 pendientes=0 ok=False
+remoto-49 resultado=False abiertas=0 pendientes=0 ok=False
+remoto-50 resultado=True abiertas=0 pendientes=0 ok=True
+build-0 resultado=False abiertas=0 pendientes=0 ok=False
+sin versión resultado=False abiertas=0 pendientes=0 ok=False
+baseline=1
+árbol de trabajo
+build-47 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-46 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-47 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-48 resultado=True abiertas=0 pendientes=0 ok=True
+build-49 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-48 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-49 resultado=True abiertas=0 pendientes=0 ok=True
+remoto-50 resultado=True abiertas=0 pendientes=0 ok=True
+build-0 resultado=True abiertas=0 pendientes=0 ok=True
+sin versión resultado=True abiertas=0 pendientes=0 ok=True
+current=0

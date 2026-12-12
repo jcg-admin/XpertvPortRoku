@@ -4,6 +4,7 @@ from importlib.metadata import version
 from io import BytesIO
 from pathlib import Path
 import re
+import subprocess
 from zipfile import ZipFile
 
 import dnfile
@@ -18,7 +19,10 @@ def check(condition, message):
 
 
 def read(path):
-    data = path.read_bytes()
+    # B-02 compara la publicación histórica con las fuentes del mismo árbol.
+    base = "69f16dbf8b92c69e951904a8552827864980c98d"
+    data = subprocess.check_output(["git", "show", base + ":" + path.relative_to(ROOT).as_posix()],
+                                   cwd=ROOT)
     print(path.name, len(data), hashlib.sha256(data).hexdigest())
     return data
 

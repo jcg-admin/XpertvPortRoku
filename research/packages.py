@@ -12,7 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 CHANNEL = ROOT / "XuperTV Roku vmanguangua fixed"
 REFERENCES = ("XuperTV-v3-fixed.zip", "XuperTV-vManguangua-fixed.zip")
-PUBLISHER_HASH = "1b790b69d131fab8965b37850287e67830f9681b72b50d5dc64b67592844eba4"
+PUBLISHER_HASH = "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c"
 
 
 def digest(data):

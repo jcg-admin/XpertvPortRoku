@@ -85,3 +85,6 @@ XPR-EXEC-01 · Investigación transversal
 * T07 · WS10. D-02 y R-02 corregidos en la fuente del
   :doc:`../channel/installer`. Doce controles de Roslyn pasan con
   transporte simulado. El ejecutable de referencia sigue intacto.
+* T07 y T11 · D-01 y D-03 corregidos en las fuentes. Diez controles
+  de versión del recurso pasan y las dos pistas sobreviven en los dos
+  órdenes de idioma. Los ejecutables publicados no se reconstruyeron.

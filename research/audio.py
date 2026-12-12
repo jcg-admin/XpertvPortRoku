@@ -36,38 +36,58 @@ def tone(tmp, path, index):
     return sum(a <= 0 < b for a, b in zip(samples, samples[1:]))
 
 
-def bridge(tmp):
-    src = (APP / "installer/XuperTvBridge.cs").read_text()
+def arguments(original):
+    path = APP / "installer/XuperTvBridge.cs"
+    src = run(ROOT, "git", "show", "69f16dbf8b92c69e951904a8552827864980c98d:" +
+              str(path.relative_to(ROOT))).decode() if original else path.read_text()
     method = src.split("private bool LaunchTranscode(", 1)[1].split("ProcessStartInfo psi", 1)[0]
     encoder, = re.findall(r'vEncArgs = (".*libx264.*");', method)
     output, = re.findall(r'("-map .*") \+\s+("-f hls .*")', method)
     args = "".join(map(json.loads, output)).format("", "", "", json.loads(encoder),
                                                   "seg_%05d.ts", "index.m3u8")
-    print("LaunchTranscode", args)
-    for languages in [("eng", "spa"), ("spa", "eng")]:
+    print("69f16db" if original else "Actual", "LaunchTranscode", args)
+    return shlex.split(args)
+
+
+def bridge(tmp):
+    previous = arguments(True)
+    current = arguments(False)
+    for languages in [("eng", "spa"), ("spa", "eng"), ("spa",), ()]:
         inputs = []
         for lang in languages:
             hz = 440 if lang == "eng" else 880
             inputs.extend(["-f", "lavfi", "-i", f"sine=f={hz}:r=48000:d=5"])
+        mapping = []
+        tags = []
+        for i, lang in enumerate(languages):
+            mapping.extend(["-map", f"{i + 1}:a"])
+            tags.extend([f"-metadata:s:a:{i}", "language=" + lang])
         run(tmp, "ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
-            "testsrc2=s=160x96:r=24:d=5", *inputs, "-map", "0:v", "-map", "1:a", "-map", "2:a",
-            "-metadata:s:a:0", "language=" + languages[0], "-metadata:s:a:1", "language=" + languages[1],
+            "testsrc2=s=160x96:r=24:d=5", *inputs, "-map", "0:v", *mapping, *tags,
             "-c:v", "libx264", "-g", "48", "-c:a", "aac", "-f", "mpegts", "input.ts")
         source = tracks(tmp, "input.ts")
         check(tuple(s["tags"]["language"] for s in source) == languages, "Idiomas")
-        check(len({s["id"] for s in source}) == 2, "PID")
-        run(tmp, "ffmpeg", "-v", "error", "-y", "-i", "input.ts", *shlex.split(args))
-        playlist = (tmp / "index.m3u8").read_text()
-        segments = [line for line in playlist.splitlines() if line and not line.startswith("#")]
-        check("#EXT-X-ENDLIST" in playlist and len(segments) >= 2, "HLS")
-        for segment in segments:
-            target = tracks(tmp, segment)
-            check(len(target) == 1 and target[0]["codec_name"] == "aac", segment)
-        frequencies = [tone(tmp, "input.ts", i) for i in range(2)]
-        observed = tone(tmp, "index.m3u8", 0)
-        check(abs(observed - frequencies[0]) <= 3 and abs(observed - frequencies[1]) > 400, observed)
-        print("D-03", languages, [s["id"] for s in source], frequencies,
-              "Hz ->", len(segments), "segmentos con un AAC,", observed, "Hz")
+        check(len({s["id"] for s in source}) == len(languages), "PID")
+        check(all(s["channels"] == 1 for s in source), "Entrada mono")
+        frequencies = [tone(tmp, "input.ts", i) for i in range(len(languages))]
+        for version, args, expected in [("69f16db", previous, languages[:1]),
+                                        ("Actual", current, languages)]:
+            with tempfile.TemporaryDirectory(dir=tmp) as directory:
+                work = Path(directory)
+                run(work, "ffmpeg", "-v", "error", "-i", tmp / "input.ts", *args)
+                playlist = (work / "index.m3u8").read_text()
+                segments = [line for line in playlist.splitlines() if line and not line.startswith("#")]
+                check("#EXT-X-ENDLIST" in playlist and "#EXT-X-PLAYLIST-TYPE:EVENT" in playlist, "HLS")
+                check(segments == ["seg_00000.ts", "seg_00001.ts", "seg_00002.ts"], segments)
+                check((work / segments[0]).stat().st_size > 2048, "Inicio del puente")
+                for segment in segments + ["index.m3u8"]:
+                    target = tracks(work, segment)
+                    check(tuple(s["tags"]["language"] for s in target) == expected, (version, segment, expected))
+                    check(all(s["codec_name"] == "aac" and s["channels"] == 2 for s in target), segment)
+                observed = [tone(work, "index.m3u8", i) for i in range(len(expected))]
+                check(all(abs(hz - frequencies[i]) <= 3 for i, hz in enumerate(observed)), observed)
+                print("D-03", version, languages, frequencies, "Hz ->", len(segments),
+                      "segmentos", expected, observed, "Hz")
 
 
 def channel(tmp, fixed):

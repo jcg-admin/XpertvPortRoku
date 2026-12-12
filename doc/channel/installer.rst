@@ -71,3 +71,22 @@ PATH, ejecutar desde la raíz cada caso por separado.
 La prueba inicial debe devolver 1 **por los nueve casos reproducidos**.
 Una excepción de compilación o la ausencia del SDK no satisface ese
 criterio. La prueba posterior debe registrar doce resultados correctos.
+
+D-01 · Versión del paquete incorporado
+---------------------------------------
+
+El nombre del recurso no identifica la versión. Ahora se lee build_version
+desde el manifest raíz de ese ZIP mediante System.IO.Compression, también
+referenciado por el publicador. La pantalla y la comparación OTA comparten
+ese valor. Si falta la versión o no es un entero positivo, se omite la
+comparación y se informa al usuario en modo manual. La referencia continúa
+siendo el ZIP integrado incluso cuando se selecciona otro archivo.
+
+Con el mismo SDK, ejecutar **python3 research/installer.py --versions**
+y repetir con **--baseline** para contrastar los casos. Los recursos
+sintéticos 47, 49 y con versión ilegible se incrustan al compilar.
+Cinco de diez controles fallaban con la constante 47. La fuente nueva
+pasa los diez. El resultado sólo aplica a los métodos aislados en .NET 8.
+Se requiere .NET Framework con ZipArchive para compilar en Windows.
+
+.. literalinclude:: ../../research/runs/installer_versions.log

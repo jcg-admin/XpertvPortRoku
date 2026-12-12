@@ -74,7 +74,7 @@ def build_all(copy_desktop: bool = True) -> None:
         check=True,
     )
     subprocess.run(
-        [CSC, "/nologo", "/target:winexe", "/optimize+", f"/out:{inst_exe}", f"/resource:{zip_v3},XuperTV-v3-fixed.zip", os.path.join(ROOT, "installer", "XuperTvInstaller.cs")],
+        [CSC, "/nologo", "/target:winexe", "/optimize+", f"/out:{inst_exe}", "/r:System.IO.Compression.dll", f"/resource:{zip_v3},XuperTV-v3-fixed.zip", os.path.join(ROOT, "installer", "XuperTvInstaller.cs")],
         check=True,
     )
     print(f"EXEs OK: Puente={os.path.getsize(bridge_exe)} Instalador={os.path.getsize(inst_exe)}")

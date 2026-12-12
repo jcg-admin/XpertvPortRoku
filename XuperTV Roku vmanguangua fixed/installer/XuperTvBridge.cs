@@ -450,7 +450,7 @@ namespace XuperTvBridge
 
             string args = string.Format(
                 "-hide_banner -y -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 2 -headers \"{0}\" {1}-i \"{2}\" " +
-                "-map 0:v:0 -map 0:a:0? {3} -c:a aac -ac 2 -b:a 192k " +
+                "-map 0:v:0 -map 0:a? {3} -c:a aac -ac 2 -b:a 192k " +
                 "-f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename \"{4}\" \"{5}\"",
                 escapedHdr, seekArg, srcUrl, vEncArgs, segTpl, m3u8Path);
 
