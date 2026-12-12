@@ -153,3 +153,20 @@ real con las versiones bloqueadas. No compartir ambientes virtuales ni
 cachés completas; cada conversación recibe y verifica los originales
 aprobados por Coordinación. La disponibilidad de herramientas no se
 transfiere automáticamente entre conversaciones.
+
+Aprovisionamiento independiente X02 (coord-0005)
+------------------------------------------------
+
+La recepción por consumidor conserva la población global de 287
+originales. Los lotes se adjudican en build/toolchain/x02-lots.json.
+La entrada ``build/provision.sh --offline-lot`` y la entrada equivalente
+para brs o bsc en ``build/node-tools.sh`` requieren integridad y una
+adjudicación de licencia vinculada al inventario. Un lote completo puede
+continuar sin los demás; el cierre global sigue siendo obligatorio.
+
+Las nuevas rutas de ejecución son candidatas. Las pruebas con datos
+sintéticos y las comprobaciones de rechazo por insumo ausente no acreditan
+la instalación de las distribuciones bloqueadas. Las versiones de
+anfitrión históricas se registran en build/toolchain/x02-host.json; sus
+originales y compatibilidad efectiva quedan pendientes. No se modifica
+ningún lock ni se sustituye la cualificación de Windows Forms o Roku OS.

@@ -1,0 +1,181 @@
+"""Entrada offline por consumidor; sin recuperación de red implícita."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import platform
+import re
+import tarfile
+import zipfile
+
+from acquire_x02 import selected, sha, verify
+
+ROOT = Path(__file__).resolve().parents[2]
+PLAN = ROOT / 'build/toolchain/x02-lots.json'
+
+
+def check_lot(plan, lot, payload, approval, plan_hash):
+    """La integridad de bytes y la disposición de licencia son independientes."""
+    if approval.get('plan_sha256') != plan_hash:
+        raise ValueError('La aprobación no corresponde al inventario')
+    decisions = approval.get('entries', {})
+    rows = selected(plan, [lot])
+    for row in rows:
+        item = verify(row, payload)
+        if item is None:
+            raise ValueError('Falta ' + row['file'])
+        d = decisions.get(row['file'], {})
+        if (d.get('sha256') != item['sha256'] or
+                d.get('disposition') != 'approved_for_internal_use' or
+                not d.get('license') or not d.get('notice_reference')):
+            raise ValueError('Licencia/custodia pendiente: ' + row['file'])
+    return rows
+
+
+def run(args, cwd=None, env=None, capture=False):
+    return subprocess.run(args, cwd=cwd, env=env, check=True, text=True,
+                          stdout=subprocess.PIPE if capture else None).stdout
+
+
+def require_version(args, expected):
+    actual = run(args, capture=True).strip()
+    if actual != expected:
+        raise ValueError(f'Versión incompatible: {actual}; requerida {expected}')
+
+
+def provision(lot, payload, approval, dest):
+    if os.uname().sysname != 'Linux' or os.uname().machine != 'x86_64':
+        raise ValueError('Plataforma no autorizada')
+    if platform.libc_ver()[0] != 'glibc':
+        raise ValueError('ABI glibc requerida')
+    plan = json.loads(PLAN.read_bytes())
+    rows = check_lot(plan, lot, payload, approval, sha(PLAN))
+    # No reutilizar instalaciones ni permitir su modificación parcial.
+    if dest.exists() or dest.is_symlink():
+        raise ValueError('El destino debe ser nuevo')
+    env = dict(os.environ, UV_OFFLINE='1', UV_PYTHON_DOWNLOADS='never',
+               npm_config_offline='true', DOTNET_CLI_TELEMETRY_OPTOUT='1',
+               DOTNET_NOLOGO='1')
+    if lot in ('brs', 'bsc'):
+        require_version(['node', '--version'], 'v24.22.3')
+        require_version(['npm', '--version'], '11.19.1')
+        dest.mkdir(parents=True)
+        cache = dest / '.cache'
+        for file in ('package.json', 'package-lock.json'):
+            shutil.copyfile(ROOT / 'build/toolchain' / lot / file,
+                            dest / file)
+        opts = ['--offline', '--ignore-scripts', '--no-audit', '--no-fund',
+                '--cache', str(cache)]
+        for row in rows:
+            run(['npm', 'cache', 'add', str(payload / row['file']), *opts],
+                cwd=dest, env=env)
+        run(['npm', 'ci', *opts], cwd=dest, env=env)
+        installed = run(['npm', 'ls', '--all', '--json', '--offline',
+                         '--cache', str(cache)], cwd=dest, env=env, capture=True)
+        (dest / 'installed.json').write_text(installed, encoding='utf-8')
+        for file in ('package.json', 'package-lock.json'):
+            if sha(dest / file) != sha(ROOT / 'build/toolchain' / lot / file):
+                raise ValueError('Lock alterado: ' + file)
+        expected = {'brs': '0.45.0', 'bsc': '0.73.9'}[lot]
+        version = run([str(dest / 'node_modules/.bin' / lot), '--version'],
+                      cwd=dest, env=env, capture=True).strip()
+        if re.search(r"(?<![0-9.])" + re.escape(expected) +
+                     r"(?![0-9.])", version) is None:
+            raise ValueError('Versión de consumidor incorrecta: ' + version)
+        print(version)
+    elif lot.startswith('python_'):
+        require_version(['python3.12', '--version'], 'Python 3.12.14')
+        require_version(['uv', '--version'], 'uv 0.13.9')
+        dest.mkdir(parents=True)
+        req = dest / 'requirements.txt'
+        req.write_text(''.join(f"{r['package']}=={r['version']} "
+                              f"--hash=sha256:{r['hashes']['sha256']}\n"
+                              for r in rows), encoding='utf-8')
+        venv = dest / 'venv'
+        run(['uv', 'venv', '--offline', '--python', 'python3.12', str(venv)],
+            env=env)
+        run(['uv', 'pip', 'sync', '--offline', '--no-index', '--find-links',
+             str(payload / 'wheels'), '--require-hashes', '--python',
+             str(venv / 'bin/python'), str(req)], env=env)
+        run(['uv', 'pip', 'check', '--python', str(venv / 'bin/python')], env=env)
+        # El control agregado uv sync --locked permanece separado.
+    elif lot == 'dotnet_and_net48':
+        dest.mkdir(parents=True)
+        sdk = dest / 'dotnet'
+        sdk.mkdir()
+        package = payload / 'binary/dotnet-sdk-8.0.428-linux-x64.tar.gz'
+        with tarfile.open(package, 'r:gz') as archive:
+            archive.extractall(sdk, filter='data')
+        for line in (ROOT / 'build/toolchain/compiler.sha256').read_text().splitlines():
+            digest, name = line.split()
+            if sha(sdk / name) != digest:
+                raise ValueError('Compilador incorrecto: ' + name)
+        shutil.copyfile(payload / 'binary/net48.nupkg', dest / 'net48.nupkg')
+        env.update(DOTNET_ROOT=str(sdk), DOTNET_CLI_HOME=str(dest / 'home'))
+        version = run([str(sdk / 'dotnet'), '--version'], env=env,
+                      capture=True).strip()
+        if version != '8.0.428':
+            raise ValueError('SDK incompatible: ' + version)
+        run([str(sdk / 'dotnet'), '--info'], env=env)
+        run([str(sdk / 'dotnet'), str(sdk / 'sdk/8.0.428/Roslyn/bincore/csc.dll'),
+             '-version'], env=env)
+        print('DOTNET_ROOT=' + str(sdk))
+        print('XPR_NET48=' + str(dest / 'net48.nupkg'))
+    elif lot == 'ilspy':
+        require_version(['dotnet', '--version'], '8.0.428')
+        if dest.is_relative_to(ROOT):
+            raise ValueError('ILSpy requiere custodia fuera del repositorio')
+        dest.mkdir(mode=0o700, parents=True)
+        package = payload / 'binary/ilspycmd.9.1.0.7988.nupkg'
+        # Conservar el original en custodia; sólo consultar la versión.
+        copy = dest / package.name
+        shutil.copyfile(package, copy)
+        copy.chmod(0o600)
+        extracted = dest / 'tool'
+        extracted.mkdir(mode=0o700)
+        with zipfile.ZipFile(copy) as archive:
+            for name in archive.namelist():
+                path = Path(name)
+                if path.is_absolute() or '..' in path.parts or '\\' in name:
+                    raise ValueError('Ruta ZIP no autorizada')
+            archive.extractall(extracted)
+        cli = extracted / 'tools/net8.0/any/ilspycmd.dll'
+        version = run(['dotnet', str(cli), '--disable-updatecheck', '--version'],
+                      env=env, capture=True)
+        if '9.1.0.7988' not in version:
+            raise ValueError('ILSpy incompatible')
+        print(version)
+    elif lot == 'plantuml':
+        dest.mkdir(parents=True)
+        jar = dest / 'plantuml-1.2025.4.jar'
+        shutil.copyfile(payload / 'binary/plantuml-1.2025.4.jar', jar)
+        run(['java', '-version'], env=env)
+        run(['dot', '-V'], env=env)
+        run(['java', '-jar', str(jar), '-testdot'], env=env)
+    else:
+        raise ValueError('Lote no autorizado')
+    print('Lote instalado; cualificación funcional y cierre global separados')
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('lot')
+    p.add_argument('payload', type=Path)
+    p.add_argument('approval', type=Path)
+    p.add_argument('dest', type=Path)
+    p.add_argument('--check-only', action='store_true')
+    args = p.parse_args()
+    approval = json.loads(args.approval.read_bytes())
+    if args.check_only:
+        rows = check_lot(json.loads(PLAN.read_bytes()), args.lot,
+                         args.payload.absolute(), approval, sha(PLAN))
+        print(f'{len(rows)} distribuciones verificadas y autorizadas; sin instalar')
+    else:
+        provision(args.lot, args.payload.absolute(), approval,
+                  args.dest.absolute())
+
+
+if __name__ == '__main__':
+    main()

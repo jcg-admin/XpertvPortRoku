@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # Linux x86-64. No ejecuta los artefactos del producto.
 set -euo pipefail
+# La recepción de un lote no exige completar el inventario global.
+if [[ ${1:-} == --offline-lot ]]; then
+    shift
+    here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+    exec python3 -B "$here/toolchain/offline_provision.py" "$@"
+fi
 [[ $(uname -sm) = 'Linux x86_64' ]] || { echo "Se requiere Linux x86-64" >&2; exit 1; }
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 locks="$here/toolchain"

@@ -303,3 +303,17 @@ XPR-COORD-01 · Integración provisional coord-0004
   distribuciones reales no recibidos. No se acredita ejecución nativa.
 * Referencia provisional ``xpr-integrated-0002``; identidades y Quality
   Gates en el expediente de coordinación. Sin promoción canónica.
+
+XPR-COORD-01 · Integración provisional coord-0005
+--------------------------------------------------
+
+* W03 inc-0001 e inc-0002 recuperados e integrados con genealogía original;
+  45 rutas sin superposición con la revisión integrada anterior.
+* X02-F01: lotes independientes, población global preservada; nueve
+  pruebas de recepción por lote satisfactorias.
+* X02-F02: entradas offline explícitas incorporadas como candidatas;
+  instalación de originales y regresiones funcionales pendientes.
+* X02-F03: versiones de anfitrión históricas adjudicadas; distribución,
+  licencias, ABI y dependencias efectivas pendientes de cualificación.
+* Referencia provisional ``xpr-integrated-0003``. X01 y X02 permanecen
+  abiertos; no hay promoción de métodos ni de checkpoint canónico.
