@@ -1,0 +1,16 @@
+    static void Main(string[] args) {
+        // Solo transporte loopback, no Roku ni instalación real.
+        var fixture = new LocalInstaller();
+        string status = "unset";
+        try {
+            string result = fixture.PostPluginInstall(args[0], "fixture", "fixture",
+                "Digest realm=\"fixture\", nonce=\"nonce\", qop=\"auth\"",
+                "synthetic.zip", new byte[]{80,75,5,6}, out status);
+            Console.WriteLine("OBS INSTALL status=" + status +
+                " body=" + Convert.ToBase64String(Encoding.UTF8.GetBytes(result)));
+        } catch(Exception e) {
+            Console.WriteLine("OBS INSTALL exception=" + e.GetType().FullName +
+                " status=" + status);
+        }
+    }
+}

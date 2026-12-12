@@ -1,0 +1,36 @@
+test_f01_accepted_identity_cannot_allocate_twice (__main__.Findings.test_f01_accepted_identity_cannot_allocate_twice) ... FAIL
+test_f01_cancelled_identity_cannot_be_reused (__main__.Findings.test_f01_cancelled_identity_cannot_be_reused) ... FAIL
+test_f01_reordered_cancel_cannot_advance_fence (__main__.Findings.test_f01_reordered_cancel_cannot_advance_fence) ... FAIL
+test_f02_observe_cross_client_replacement (__main__.Findings.test_f02_observe_cross_client_replacement) ... ok
+
+======================================================================
+FAIL: test_f01_accepted_identity_cannot_allocate_twice (__main__.Findings.test_f01_accepted_identity_cannot_allocate_twice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/w01-repro/inc-0003/test_x01_findings.py", line 23, in test_f01_accepted_identity_cannot_allocate_twice
+    self.assertFalse(self.server.accept(self.reordered, 's2'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_f01_cancelled_identity_cannot_be_reused (__main__.Findings.test_f01_cancelled_identity_cannot_be_reused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/w01-repro/inc-0003/test_x01_findings.py", line 18, in test_f01_cancelled_identity_cannot_be_reused
+    self.assertFalse(self.server.accept(self.reordered, 's1'))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_f01_reordered_cancel_cannot_advance_fence (__main__.Findings.test_f01_reordered_cancel_cannot_advance_fence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/w01-repro/inc-0003/test_x01_findings.py", line 29, in test_f01_reordered_cancel_cannot_advance_fence
+    self.assertTrue(self.server.accept(RequestKey('A', 'client', 'r2', 2), 's2'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=3)

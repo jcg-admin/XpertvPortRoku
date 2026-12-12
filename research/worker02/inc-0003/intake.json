@@ -1,0 +1,48 @@
+{
+  "review_sha256": "0afb6ada8658896291b8f5c6392772eba9ddb4212ad812c384c1b80610dfbdb7",
+  "verified_review_attachments": {
+    "XPR-DIR-W02-0002-continuity.md": "b6d6f31f7dc4a1dcb1b0f65a1f6196c4584e8c26001b5f0b99089e68759811b2",
+    "XPR-WORKER-02-continuity-1.1.0.md": "53a9401df1f03d46f039c0eed6ef6a4fb2c412a31b11dd5eed9c8dbab545d306",
+    "XPR-X01-0001-v1.0.0.json": "0f47bc19b65901d7be59bef618c7ed20d836f178c805b222f3adb2966085e818",
+    "XPR-X02-0001-v1.0.0.json": "466613fdc48c674e4238ba9f35e1c2515e9206aabe0bb9e16d0eb9a4f5613483",
+    "active-revision.json": "6deb4c610d609d4b9dd5b853fa024f70d3da2f350589ca74892ca55bb87cc9cc",
+    "desktop-method-disposition.json": "4e40b7c9f557f2302a618854281eee46f7814377d7fbec66ae69c9292b065514",
+    "probe_x01_model.py": "dfcb4644d116e393602288a27d5b4cbb0a64d3402c9494f43fcbd41696cb9514",
+    "model-counterexamples.log": "68292f3e946d3ce3a9b2ff6dd1075ebdb5578ec4902a2db4d2e744526282809a",
+    "recover_coord_0003.py": "d4b2ea242213b2977c254261354cedca16ddcce5dd08537eea447149b6b187d5",
+    "XPR-X01-PROPOSAL-0001-v0.1.0.json": "49267c09680ac90e98adf036ed9f92071a0dfbd8d1f96ac9f6190c1c4ef68cf8"
+  },
+  "coord_archive_sha256": "b4ff6eabdc899b4f495ecd7eee74e5e5cd28e8a31b278a7ed76050c99a393ab8",
+  "integrated_head": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+  "local_parent": "86e0111e86b90697dc68064cba1d69e8da3dd822",
+  "original_assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "w01_inc3_archive_sha256": "5e81873d0205e86bfe119ef9569640f9b08e80c8a35739906a38e83a5ccafd32",
+  "w01_inc3_head": "9e32d76fd7450ff9d2c4984c82024a476f03f70f",
+  "coordination_draft_sha256": "51ff28cae4bdf15f0e0001a071378c6edfc23a0562ac70934864387cba069393",
+  "historical_model_sha256": "a821a96daa981f4f8ae1e00839ab6e45c4c8147c2172b2834f262a4e46a767eb",
+  "f03_f04_stdout_matches_direction": true,
+  "sources": {
+    "Bridge": {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+      "identical_local_integrated": true,
+      "source_revision": "86e0111e86b90697dc68064cba1d69e8da3dd822"
+    },
+    "Installer": {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+      "identical_local_integrated": true,
+      "source_revision": "86e0111e86b90697dc68064cba1d69e8da3dd822"
+    }
+  },
+  "w01_findings": {
+    "historical_model_sha256": "0057c393758d985e3764c86e53b45cd255c0a866c0a8215c653b097631425cd3",
+    "candidate_model_sha256": "99f8b6ed6ac88c8a8240619bfdfa87b031f608a1a292fe5a03cfd9b4c708dc27",
+    "test_sha256": "4005655d285cd8b726aa44078cc999fa237969d4a69059732dd390f5c1b61c51",
+    "concurrence_sha256": "65c8847a8972f421e05f9d1f1d83aea72c609fea9b995648a1f8f80d26efce32",
+    "historical_failures": 3,
+    "candidate_passed": 4,
+    "F02": "characterization, not correction"
+  }
+}

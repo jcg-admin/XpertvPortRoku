@@ -1,0 +1,199 @@
+{
+  "note": "S01-S08 normative preserved; S09-S16 draft; no scope claim from mapping",
+  "rows": [
+    {
+      "scenario": "S01",
+      "authority": "X01 v1.0.0",
+      "historical_model_cases": [
+        "X01-01",
+        "X01-11"
+      ],
+      "findings": "",
+      "prepared_source_controls": [
+        "BR-CANCEL-ABSENT"
+      ],
+      "coverage": "partial characterization only; not joint acceptance",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S02",
+      "authority": "X01 v1.0.0",
+      "historical_model_cases": [
+        "X01-02"
+      ],
+      "findings": "",
+      "prepared_source_controls": [
+        "BR-LOSS",
+        "BR-SID"
+      ],
+      "coverage": "partial characterization only; not joint acceptance",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S03",
+      "authority": "X01 v1.0.0",
+      "historical_model_cases": [
+        "X01-03"
+      ],
+      "findings": "",
+      "prepared_source_controls": [
+        "BR-LOSS"
+      ],
+      "coverage": "partial characterization only; not joint acceptance",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S04",
+      "authority": "X01 v1.0.0",
+      "historical_model_cases": [
+        "X01-04"
+      ],
+      "findings": "",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S05",
+      "authority": "X01 v1.0.0",
+      "historical_model_cases": [
+        "X01-05",
+        "X01-12"
+      ],
+      "findings": "F04",
+      "prepared_source_controls": [
+        "BR-OLD-ACCEPT",
+        "BR-SID"
+      ],
+      "coverage": "partial characterization only; not joint acceptance",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S06",
+      "authority": "X01 v1.0.0",
+      "historical_model_cases": [
+        "X01-06",
+        "X01-09",
+        "X01-10"
+      ],
+      "findings": "",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S07",
+      "authority": "X01 v1.0.0",
+      "historical_model_cases": [
+        "X01-07"
+      ],
+      "findings": "",
+      "prepared_source_controls": [
+        "BR-SID"
+      ],
+      "coverage": "partial characterization only; not joint acceptance",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S08",
+      "authority": "X01 v1.0.0",
+      "historical_model_cases": [
+        "X01-08"
+      ],
+      "findings": "F03",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S09",
+      "authority": "X01 v1.1.0 draft only",
+      "historical_model_cases": [],
+      "findings": "F01",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S10",
+      "authority": "X01 v1.1.0 draft only",
+      "historical_model_cases": [],
+      "findings": "F01",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S11",
+      "authority": "X01 v1.1.0 draft only",
+      "historical_model_cases": [],
+      "findings": "F01,F03",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S12",
+      "authority": "X01 v1.1.0 draft only",
+      "historical_model_cases": [],
+      "findings": "F02",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S13",
+      "authority": "X01 v1.1.0 draft only",
+      "historical_model_cases": [],
+      "findings": "F02,F04",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S14",
+      "authority": "X01 v1.1.0 draft only",
+      "historical_model_cases": [],
+      "findings": "F02,F04",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S15",
+      "authority": "X01 v1.1.0 draft only",
+      "historical_model_cases": [],
+      "findings": "F01,F02",
+      "prepared_source_controls": [
+        "BR-SID"
+      ],
+      "coverage": "partial characterization only; not joint acceptance",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    },
+    {
+      "scenario": "S16",
+      "authority": "X01 v1.1.0 draft only",
+      "historical_model_cases": [],
+      "findings": "F02",
+      "prepared_source_controls": [],
+      "coverage": "joint execution not prepared",
+      "execution": "not_run",
+      "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+    }
+  ]
+}

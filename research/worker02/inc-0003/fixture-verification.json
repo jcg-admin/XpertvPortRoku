@@ -1,0 +1,36 @@
+{
+  "audio_count": 6,
+  "tags": [
+    {
+      "language": "por",
+      "ENCODER": "Lavc61.19.101 aac",
+      "DURATION": "00:00:18.023000000"
+    },
+    {
+      "language": "eng",
+      "ENCODER": "Lavc61.19.101 aac",
+      "DURATION": "00:00:18.023000000"
+    },
+    {
+      "language": "spa",
+      "title": "Latino",
+      "ENCODER": "Lavc61.19.101 aac",
+      "DURATION": "00:00:18.023000000"
+    },
+    {
+      "ENCODER": "Lavc61.19.101 aac",
+      "DURATION": "00:00:18.023000000"
+    },
+    {
+      "language": "spa",
+      "ENCODER": "Lavc61.19.101 aac",
+      "DURATION": "00:00:18.023000000"
+    },
+    {
+      "language": "fra",
+      "ENCODER": "Lavc61.19.101 aac",
+      "DURATION": "00:00:18.023000000"
+    }
+  ],
+  "boundary": "fixture only, not ProbeAudioTracks execution"
+}
