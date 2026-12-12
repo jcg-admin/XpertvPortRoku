@@ -170,6 +170,10 @@ function ProbeHlsManifest(url as String, headers as Object) as String
     req.SetMessagePort(port)
     if not req.AsyncGetToString() then return ""
     msg = wait(4000, port)
+    if msg = invalid
+        req.AsyncCancel()
+        return ""
+    end if
     if type(msg) <> "roUrlEvent" or msg.GetResponseCode() < 200 or msg.GetResponseCode() >= 300 then return ""
     body = LCase(SafeStr(msg.GetString()))
     if Instr(1, body, "avc1") > 0 or Instr(1, body, "avc3") > 0 then return "H.264/AVC"

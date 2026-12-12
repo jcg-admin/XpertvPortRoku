@@ -78,3 +78,7 @@ XPR-EXEC-01 · Investigación transversal
 * T11 · WS06. :doc:`../channel/audio` corrige A-01 y A-02 en el canal.
   Se reprodujo D-03 con dos órdenes de pistas y seis segmentos. Separar
   el comportamiento del código C# de la versión distribuida.
+* T07 · WS11. :doc:`../channel/assembly` compara siete entregas.
+  Faltan fuentes que correspondan con las instrucciones del puente.
+* T12 · WS14. R-01 corregido en :doc:`../channel/probe`. Los 13
+  controles de transporte pasan. Medir liberación real en Roku.

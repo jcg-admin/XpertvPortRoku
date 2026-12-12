@@ -1,0 +1,31 @@
+brs 0.45.0
+69f16dbf8b92c69e951904a8552827864980c98d
+timeout FALLÓ ['', [4000], 0, 0]
+inicio rechazado OK ['', [], 0, 0]
+evento ajeno OK ['', [4000], 0, 0]
+error HTTP OK ['', [4000], 0, 0]
+sin pista OK ['', [4000], 0, 0]
+avc1 OK ['H.264/AVC', [4000], 0, 0]
+avc3 OK ['H.264/AVC', [4000], 0, 0]
+hvc1 OK ['H.265/HEVC', [4000], 0, 0]
+hev1 OK ['H.265/HEVC', [4000], 0, 0]
+timeout rango OK [False, [4000], 1, 0]
+rango parcial OK [True, [4000], 0, 0]
+timeout archivo OK [True, [5000], 1, 1]
+timeout portal OK [True, [6500, 6500, 6500, 6500], 4, 0]
+12 de 13 correctos
+Actual
+timeout OK ['', [4000], 1, 0]
+inicio rechazado OK ['', [], 0, 0]
+evento ajeno OK ['', [4000], 0, 0]
+error HTTP OK ['', [4000], 0, 0]
+sin pista OK ['', [4000], 0, 0]
+avc1 OK ['H.264/AVC', [4000], 0, 0]
+avc3 OK ['H.264/AVC', [4000], 0, 0]
+hvc1 OK ['H.265/HEVC', [4000], 0, 0]
+hev1 OK ['H.265/HEVC', [4000], 0, 0]
+timeout rango OK [False, [4000], 1, 0]
+rango parcial OK [True, [4000], 0, 0]
+timeout archivo OK [True, [5000], 1, 1]
+timeout portal OK [True, [6500, 6500, 6500, 6500], 4, 0]
+13 de 13 correctos

@@ -1,0 +1,243 @@
+69f16dbf8b92c69e951904a8552827864980c98d dnfile=0.17.0 dncil=1.0.2 pefile=2024.8.26
+objeto 0edda5ddad414710bbf8d4a91c96f5085834eb43 XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs
+objeto 8355f6b73915e877ee23d6a0c7030c86cb53da0b XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs
+revisión 9c0520d480aa7ce7900252c3d1c73a0ff75281cf
+XuperTV-vManguangua-fixed.zip 44 1e5fb1ce0cadf96a7da3ede20c9c6a3c4a2f976cc8a2f5b8f300eec922707ca0
+XuperTV-Instalador.exe 26af9d0832fea6fe83cd9dfdcf9f2afd3831d201e911ed7ad2dcd35d84c7d20f
+ CLR v4.0.30319 flags 0x1 referencias ['System.Core@4.0.0.0', 'System.Drawing@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System.Xml@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+ recurso XuperTV-v3-fixed.zip 44 1e5fb1ce0cadf96a7da3ede20c9c6a3c4a2f976cc8a2f5b8f300eec922707ca0 coincide ['XuperTV-vManguangua-fixed.zip']
+  GetPackageBytes firma 20011d05100e parámetros fileName CIL 231 sha256 a724b8cb1a1fa24b2aa65d2c2b761b59eeeb77f584406cd2cdaaf1098ce606a5
+  enlaces callvirt:GetManifestResourceStream
+  indicadores [] enteros [0, 1, 0]
+revisión 7214d211b309ba761a4f75a9ace985167de9e3b5
+XuperTV-v3-fixed.zip 46 2b4a8770a96c3e40060dc17a4879cbead28d5cb2af858fd678f499ed7c8f9e56
+XuperTV-vManguangua-fixed.zip 44 1e5fb1ce0cadf96a7da3ede20c9c6a3c4a2f976cc8a2f5b8f300eec922707ca0
+XuperTV-Instalador.exe ab0ae58af7de0ddc18ec41520d89d82c4ec7d997b700af2bfc3957dc62fe7cdc
+ CLR v4.0.30319 flags 0x1 referencias ['System.Core@4.0.0.0', 'System.Drawing@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System.Xml@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+ recurso XuperTV-v3-fixed.zip 46 2b4a8770a96c3e40060dc17a4879cbead28d5cb2af858fd678f499ed7c8f9e56 coincide ['XuperTV-v3-fixed.zip']
+  GetPackageBytes firma 20011d05100e parámetros fileName CIL 171 sha256 56443be6e93459b04e2c3fbfaee28b39618e84150cbaa8e8c5000ba1a29128d8
+  enlaces callvirt:GetManifestResourceStream
+  indicadores [] enteros []
+XuperTV-Puente-PC.exe b408a34865fd420eb1cc6908760ddedd98665f5772e64ca833e4844d4cde7031
+ CLR v4.0.30319 flags 0x1 referencias ['System.Drawing@4.0.0.0', 'System.Web.Extensions@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+  HandleSession firma 20030112310e0e parámetros ns,rawJson,reqHost CIL 1073 sha256 033d151aedba235505b2a792b1aa21f123658ace91e65908edf8e0cbf03171cb
+  enlaces call:SendJson call:ToStrDict call:Log call:SetStreamLabel call:GetBridgeTempRoot call:LaunchTranscode call:KillActiveStream
+  indicadores [] enteros [500, 400, 0, 400, 2, 0, 1, 1, 0, 3, 0, 0, 0, 0, 12, 8787, 5, 0, 1, 2, 3, 4, 1, 200, 1, 1, 502]
+  prioridades [] campos ['ffmpegPath']
+  LaunchTranscode firma 2007020e0e0e0e151235020e0e0e08 parámetros sid,dir,title,srcUrl,hdrs,enc,startSec CIL 899 sha256 49c66fa762581c3e3bf1c33e471171115e2c53ce9035f5101d87e4b1ec37187f
+  enlaces call:KillActiveStream call:GetBridgeTempRoot ldftn:<LaunchTranscode>b__1b ldftn:<LaunchTranscode>b__1c callvirt:Start callvirt:BeginErrorReadLine call:ReadSharedText call:Log
+  indicadores ['0:a:0?'] enteros [0, 6, 0, 1, 2, 3, 4, 5, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 5, 0, 2048, 5, 0, 1, 0, 120, 0]
+  prioridades [] campos ['ffmpegPath']
+revisión c7bf722a8f8ff2a2ba8837c5f808db11ff2cc17c
+XuperTV-vManguangua-fixed.zip 44 1e5fb1ce0cadf96a7da3ede20c9c6a3c4a2f976cc8a2f5b8f300eec922707ca0
+XuperTV-Instalador.exe ab0ae58af7de0ddc18ec41520d89d82c4ec7d997b700af2bfc3957dc62fe7cdc
+ CLR v4.0.30319 flags 0x1 referencias ['System.Core@4.0.0.0', 'System.Drawing@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System.Xml@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+ recurso XuperTV-v3-fixed.zip 46 2b4a8770a96c3e40060dc17a4879cbead28d5cb2af858fd678f499ed7c8f9e56 coincide []
+  GetPackageBytes firma 20011d05100e parámetros fileName CIL 171 sha256 56443be6e93459b04e2c3fbfaee28b39618e84150cbaa8e8c5000ba1a29128d8
+  enlaces callvirt:GetManifestResourceStream
+  indicadores [] enteros []
+XuperTV-Puente-PC.exe b408a34865fd420eb1cc6908760ddedd98665f5772e64ca833e4844d4cde7031
+ CLR v4.0.30319 flags 0x1 referencias ['System.Drawing@4.0.0.0', 'System.Web.Extensions@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+  HandleSession firma 20030112310e0e parámetros ns,rawJson,reqHost CIL 1073 sha256 033d151aedba235505b2a792b1aa21f123658ace91e65908edf8e0cbf03171cb
+  enlaces call:SendJson call:ToStrDict call:Log call:SetStreamLabel call:GetBridgeTempRoot call:LaunchTranscode call:KillActiveStream
+  indicadores [] enteros [500, 400, 0, 400, 2, 0, 1, 1, 0, 3, 0, 0, 0, 0, 12, 8787, 5, 0, 1, 2, 3, 4, 1, 200, 1, 1, 502]
+  prioridades [] campos ['ffmpegPath']
+  LaunchTranscode firma 2007020e0e0e0e151235020e0e0e08 parámetros sid,dir,title,srcUrl,hdrs,enc,startSec CIL 899 sha256 49c66fa762581c3e3bf1c33e471171115e2c53ce9035f5101d87e4b1ec37187f
+  enlaces call:KillActiveStream call:GetBridgeTempRoot ldftn:<LaunchTranscode>b__1b ldftn:<LaunchTranscode>b__1c callvirt:Start callvirt:BeginErrorReadLine call:ReadSharedText call:Log
+  indicadores ['0:a:0?'] enteros [0, 6, 0, 1, 2, 3, 4, 5, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 5, 0, 2048, 5, 0, 1, 0, 120, 0]
+  prioridades [] campos ['ffmpegPath']
+revisión 69e04d3ae9c519274817bb598262a2339b47e17e
+XuperTV-v3-fixed.zip 47 7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94
+XuperTV-vManguangua-fixed.zip 47 7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94
+XuperTV-Instalador.exe 95392ea140a4e155ccfae31ad6706559a58821eb725e8e1ae16f2b63073193cf
+ CLR v4.0.30319 flags 0x1 referencias ['System.Core@4.0.0.0', 'System.Drawing@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System.Xml@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+ recurso XuperTV-v3-fixed.zip 47 7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94 coincide ['XuperTV-v3-fixed.zip', 'XuperTV-vManguangua-fixed.zip']
+ EmbeddedBuildVersion 47
+  GetPackageBytes firma 20011d05100e parámetros fileName CIL 171 sha256 2aa9c7521b39697bad1cb4f1e9b53fc5711b1e73baa2c39488c80fadd486373e
+  enlaces callvirt:GetManifestResourceStream
+  indicadores [] enteros []
+  CheckGitHubUpdate firma 20010102 parámetros manual CIL 58 sha256 f9afd105c1a38e5f5c25c60c0bc01afcaa7e825e0ad037949205b6b5a3b4a877
+  enlaces call:Log ldftn:<CheckGitHubUpdate>b__1c
+  indicadores [] enteros []
+  <CheckGitHubUpdate>b__1c firma 2001011c parámetros _ CIL 709 sha256 178cb91cd20ee55dbdd35c6b6d75a28b69f3f406cef19ed1ddbd0f8efb151116
+  enlaces call:Match ldftn:<CheckGitHubUpdate>b__1d ldftn:<CheckGitHubUpdate>b__1e ldftn:<CheckGitHubUpdate>b__1f
+  indicadores [] enteros [8000, 0, 1, 47, 0, 25000, 100000, 0, 80, 1, 75, 1]
+  <CheckGitHubUpdate>b__1e firma 200001 parámetros  CIL 61 sha256 13b772e441a01b7ac7523c5ca29bdf2812fb9eca19b4041c2121c4723a979721
+  enlaces call:Log
+  indicadores [] enteros [0, 47]
+  <CheckGitHubUpdate>b__1d firma 200001 parámetros  CIL 156 sha256 92b5abbc1be3aac417894d7e47d788414633a6c3a1fbf85a551d817c47c9f7ce
+  enlaces call:Log
+  indicadores [] enteros []
+  <CheckGitHubUpdate>b__1f firma 200001 parámetros  CIL 38 sha256 0b09b8ac20d0963549f136450353123f2b08af23b0d2c3eec3fc41ff38d4c658
+  enlaces call:Log
+  indicadores [] enteros []
+XuperTV-Puente-PC.exe b9f8944740bf79098b68e3e418d83ab1a42ac01d6260541e7ba10fd80df78850
+ CLR v4.0.30319 flags 0x1 referencias ['System.Drawing@4.0.0.0', 'System.Web.Extensions@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+  HandleSession firma 20030112310e0e parámetros ns,rawJson,reqHost CIL 1073 sha256 033d151aedba235505b2a792b1aa21f123658ace91e65908edf8e0cbf03171cb
+  enlaces call:SendJson call:ToStrDict call:Log call:SetStreamLabel call:GetBridgeTempRoot call:LaunchTranscode call:KillActiveStream
+  indicadores [] enteros [500, 400, 0, 400, 2, 0, 1, 1, 0, 3, 0, 0, 0, 0, 12, 8787, 5, 0, 1, 2, 3, 4, 1, 200, 1, 1, 502]
+  prioridades [] campos ['ffmpegPath']
+  LaunchTranscode firma 2007020e0e0e0e151235020e0e0e08 parámetros sid,dir,title,srcUrl,hdrs,enc,startSec CIL 899 sha256 49c66fa762581c3e3bf1c33e471171115e2c53ce9035f5101d87e4b1ec37187f
+  enlaces call:KillActiveStream call:GetBridgeTempRoot ldftn:<LaunchTranscode>b__1b ldftn:<LaunchTranscode>b__1c callvirt:Start callvirt:BeginErrorReadLine call:ReadSharedText call:Log
+  indicadores ['0:a:0?'] enteros [0, 6, 0, 1, 2, 3, 4, 5, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 5, 0, 2048, 5, 0, 1, 0, 120, 0]
+  prioridades [] campos ['ffmpegPath']
+revisión 98663ea2eb59240f3997779caab68e2e117b4367
+XuperTV-v3-fixed.zip 47 7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94
+XuperTV-vManguangua-fixed.zip 48 9a1267bba277d951ff4096c52e16ca89e426490b7413c80bed0db9e55bbe40ad
+XuperTV-Instalador.exe e0273bcbd7e90fd742189a039b4f094ec1abfd5b52debde87287d0a0829af25e
+ CLR v4.0.30319 flags 0x1 referencias ['System.Core@4.0.0.0', 'System.Drawing@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System.Xml@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+ recurso XuperTV-v3-fixed.zip 48 9a1267bba277d951ff4096c52e16ca89e426490b7413c80bed0db9e55bbe40ad coincide ['XuperTV-vManguangua-fixed.zip']
+ EmbeddedBuildVersion 48
+  GetPackageBytes firma 20011d05100e parámetros fileName CIL 171 sha256 2aa9c7521b39697bad1cb4f1e9b53fc5711b1e73baa2c39488c80fadd486373e
+  enlaces callvirt:GetManifestResourceStream
+  indicadores [] enteros []
+  CheckGitHubUpdate firma 20010102 parámetros manual CIL 58 sha256 f9afd105c1a38e5f5c25c60c0bc01afcaa7e825e0ad037949205b6b5a3b4a877
+  enlaces call:Log ldftn:<CheckGitHubUpdate>b__1c
+  indicadores [] enteros []
+  <CheckGitHubUpdate>b__1c firma 2001011c parámetros _ CIL 709 sha256 4aae57c60b16540fc872a8046ffd7460725ef33218fceff16b264297632fdb6b
+  enlaces call:Match ldftn:<CheckGitHubUpdate>b__1d ldftn:<CheckGitHubUpdate>b__1e ldftn:<CheckGitHubUpdate>b__1f
+  indicadores [] enteros [8000, 0, 1, 48, 0, 25000, 100000, 0, 80, 1, 75, 1]
+  <CheckGitHubUpdate>b__1e firma 200001 parámetros  CIL 61 sha256 05263ec90387d4f1cbb318998b6f20df7c792c8f9281b7319782b651ce5dd6df
+  enlaces call:Log
+  indicadores [] enteros [0, 48]
+  <CheckGitHubUpdate>b__1d firma 200001 parámetros  CIL 156 sha256 92b5abbc1be3aac417894d7e47d788414633a6c3a1fbf85a551d817c47c9f7ce
+  enlaces call:Log
+  indicadores [] enteros []
+  <CheckGitHubUpdate>b__1f firma 200001 parámetros  CIL 38 sha256 0b09b8ac20d0963549f136450353123f2b08af23b0d2c3eec3fc41ff38d4c658
+  enlaces call:Log
+  indicadores [] enteros []
+XuperTV-Puente-PC.exe c46f482b084eedefd5c4ee826e5a139e2cc45f0639a696f4f802267a5102eb65
+ CLR v4.0.30319 flags 0x1 referencias ['System.Drawing@4.0.0.0', 'System.Web.Extensions@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+  HandleSession firma 20030112310e0e parámetros ns,rawJson,reqHost CIL 1073 sha256 033d151aedba235505b2a792b1aa21f123658ace91e65908edf8e0cbf03171cb
+  enlaces call:SendJson call:ToStrDict call:Log call:SetStreamLabel call:GetBridgeTempRoot call:LaunchTranscode call:KillActiveStream
+  indicadores [] enteros [500, 400, 0, 400, 2, 0, 1, 1, 0, 3, 0, 0, 0, 0, 12, 8787, 5, 0, 1, 2, 3, 4, 1, 200, 1, 1, 502]
+  prioridades [] campos ['ffmpegPath']
+  LaunchTranscode firma 2007020e0e0e0e151235020e0e0e08 parámetros sid,dir,title,srcUrl,hdrs,enc,startSec CIL 899 sha256 49c66fa762581c3e3bf1c33e471171115e2c53ce9035f5101d87e4b1ec37187f
+  enlaces call:KillActiveStream call:GetBridgeTempRoot ldftn:<LaunchTranscode>b__1b ldftn:<LaunchTranscode>b__1c callvirt:Start callvirt:BeginErrorReadLine call:ReadSharedText call:Log
+  indicadores ['0:a:0?'] enteros [0, 6, 0, 1, 2, 3, 4, 5, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 5, 0, 2048, 5, 0, 1, 0, 120, 0]
+  prioridades [] campos ['ffmpegPath']
+revisión 6bcb550c620cc910304aa209c87cd60b73e7f802
+XuperTV-v3-fixed.zip 47 7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94
+XuperTV-vManguangua-fixed.zip 49 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64
+XuperTV-Instalador.exe 9caa469d4a6d30b73dfe62da0e5829e3a09c0026c69b5eec053bd36aaba6d7b5
+ CLR v4.0.30319 flags 0x1 referencias ['System.Core@4.0.0.0', 'System.Drawing@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System.Xml@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+ recurso XuperTV-v3-fixed.zip 49 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64 coincide ['XuperTV-vManguangua-fixed.zip']
+ EmbeddedBuildVersion 49
+  GetPackageBytes firma 20011d05100e parámetros fileName CIL 171 sha256 2aa9c7521b39697bad1cb4f1e9b53fc5711b1e73baa2c39488c80fadd486373e
+  enlaces callvirt:GetManifestResourceStream
+  indicadores [] enteros []
+  CheckGitHubUpdate firma 20010102 parámetros manual CIL 58 sha256 f9afd105c1a38e5f5c25c60c0bc01afcaa7e825e0ad037949205b6b5a3b4a877
+  enlaces call:Log ldftn:<CheckGitHubUpdate>b__1c
+  indicadores [] enteros []
+  <CheckGitHubUpdate>b__1c firma 2001011c parámetros _ CIL 709 sha256 ea8fa950f2273b59e4155b10f4b7ada59bd1a62c20cae36bd795bbd13f8d3226
+  enlaces call:Match ldftn:<CheckGitHubUpdate>b__1d ldftn:<CheckGitHubUpdate>b__1e ldftn:<CheckGitHubUpdate>b__1f
+  indicadores [] enteros [8000, 0, 1, 49, 0, 25000, 100000, 0, 80, 1, 75, 1]
+  <CheckGitHubUpdate>b__1e firma 200001 parámetros  CIL 61 sha256 356431a197e09ec58ae082eef750077e69519090be1941aa49e6dd1cb75baafa
+  enlaces call:Log
+  indicadores [] enteros [0, 49]
+  <CheckGitHubUpdate>b__1d firma 200001 parámetros  CIL 156 sha256 92b5abbc1be3aac417894d7e47d788414633a6c3a1fbf85a551d817c47c9f7ce
+  enlaces call:Log
+  indicadores [] enteros []
+  <CheckGitHubUpdate>b__1f firma 200001 parámetros  CIL 38 sha256 0b09b8ac20d0963549f136450353123f2b08af23b0d2c3eec3fc41ff38d4c658
+  enlaces call:Log
+  indicadores [] enteros []
+XuperTV-Puente-PC.exe 0341fbdd5ec59e3612844ca8ba245ff497a0d088372a1e355f691c007d520673
+ CLR v4.0.30319 flags 0x1 referencias ['System.Drawing@4.0.0.0', 'System.Web.Extensions@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+  HandleSession firma 20030112350e0e parámetros ns,rawJson,reqHost CIL 1355 sha256 a07f4291006c7430d91457d46ea05007fdf0beb1294e4bbaad2251b4dd97c4f7
+  enlaces call:SendJson call:ToStrDict call:Log call:SetStreamLabel call:ProbeAudioTracks call:GetBridgeTempRoot call:LaunchTranscode call:KillActiveStream
+  indicadores ['audioInfo'] enteros [500, 400, 0, 400, 2, 0, 1, 1, 0, 3, 0, 0, 0, 0, 0, 1, 2, 1, 2, 0, 1, 0, 0, 0, 12, 8787, 5, 0, 1, 2, 3, 4, 1, 200, 1, 1, 1, 502]
+  prioridades [] campos ['ffmpegPath', 'SrcAudioIndex', 'DisplayName']
+  SanitizeIsoLang firma 00010e0e parámetros raw CIL 258 sha256 1637115551bf68c61c611e95904b93dfb2e621e76674c6811e04be35192234e4
+  enlaces
+  indicadores ['deu', 'eng', 'fra', 'ita', 'jpn', 'por', 'spa', 'und'] enteros [0, 97, 122, 3, 1, 2, 2]
+  ClassifyAudioTrack firma 0006010e0e08100e100e1008 parámetros rawTag,titleTag,fallbackNum,isoLang,displayName,priority CIL 678 sha256 eb2e72f86eb5a3207a601a8f8b11b37e5b84d2c9ac7a9dd43b498a75c4f27938
+  enlaces call:SanitizeIsoLang
+  indicadores ['eng', 'es-es', 'fra', 'jpn', 'latam', 'por', 'spa', 'und'] enteros [0, 2, 1, 3, 5, 4, 4, 4]
+  prioridades [0, 2, 1, 3, 5, 4, 4, 4] campos []
+  ProbeAudioTracks firma 20031512390112100e151229020e0e0e parámetros srcUrl,hdrs,audioInfoCsv CIL 1062 sha256 09eabeecd3c09bffb223a31fadf53f92180f491bc9b4b692dbc7caf8df857c86
+  enlaces ldftn:<ProbeAudioTracks>b__1c callvirt:Start callvirt:BeginErrorReadLine callvirt:WaitForExit callvirt:Kill ldftn:<ProbeAudioTracks>b__1d callvirt:Match ldftn:<ProbeAudioTracks>b__1e callvirt:Sort callvirt:RemoveRange
+  indicadores ['handler_name', 'language', 'und'] enteros [0, 1, 0, 1, 4500, 1, 0, 44, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 4, 4, 4]
+  prioridades [] campos ['ffmpegPath']
+  patrón de audio ^\s*Stream #0:\d+(?:\(([^)]*)\))?:\s*Audio:
+  simulación re Stream #0:1(spa): Audio: True
+  simulación re Stream #0:1[0x101](spa): Audio: False
+  simulación re Stream #0:1[0x101]: Audio: False
+  simulación re Stream #0:1: Video: False
+  LaunchTranscode firma 2009020e0e0e0e151229020e0e0e0815123901121002 parámetros sid,dir,title,srcUrl,hdrs,enc,startSec,tracks,multiAudio CIL 1451 sha256 c43b1372553a02caf8a685d12d5a963732a8cf49abfc93cc1959e13ea2bdce11
+  enlaces call:KillActiveStream call:GetBridgeTempRoot ldftn:<LaunchTranscode>b__29 ldftn:<LaunchTranscode>b__2a callvirt:Start callvirt:BeginErrorReadLine call:ReadSharedText call:Log
+  indicadores ['-master_pl_name', '-var_stream_map', '0:a:{3}?', 'agroup:aud', 'language'] enteros [0, 2, 0, 0, 0, 1, 1, 1, 8, 0, 1, 2, 3, 4, 5, 6, 7, 0, 0, 0, 7, 0, 1, 2, 3, 4, 5, 6, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 5, 0, 2048, 5, 0, 1, 0, 120, 0]
+  prioridades [] campos ['SrcAudioIndex', 'IsoLang', 'DisplayName', 'SrcAudioIndex', 'ffmpegPath']
+  <ProbeAudioTracks>b__1e firma 00020812101210 parámetros a,b CIL 41 sha256 4073d2e4af1ab2bbb529ca099591ba5a12c7b68724e1aa4e08f838f5b5de388f
+  enlaces call:CompareTo
+  indicadores [] enteros []
+  prioridades [] campos ['Priority', 'Priority', 'SrcAudioIndex', 'SrcAudioIndex']
+  <ProbeAudioTracks>b__1c firma 2002011c128121 parámetros s,ev CIL 55 sha256 02a13b23be2aa03b0337d215aa3d3f154cfce6e9a3b0c81a0a47280ea9a2be22
+  enlaces
+  indicadores [] enteros [0]
+  <ProbeAudioTracks>b__1d firma 200001 parámetros  CIL 218 sha256 5ed6b132397634ff69e39f44796b1b2efcdb5e28c1c1d59675d9ca20a6283923
+  enlaces call:ClassifyAudioTrack
+  indicadores ['und'] enteros [1]
+  prioridades [] campos ['SrcAudioIndex', 'SrcAudioIndex', 'SrcAudioIndex']
+revisión 8656d3bb872afe61fb414027eef11d229d849767
+XuperTV-v3-fixed.zip 47 7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94
+XuperTV-vManguangua-fixed.zip 49 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64
+XuperTV-Instalador.exe 71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62
+ CLR v4.0.30319 flags 0x1 referencias ['System.Core@4.0.0.0', 'System.Drawing@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System.Xml@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+ recurso XuperTV-v3-fixed.zip 49 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64 coincide ['XuperTV-vManguangua-fixed.zip']
+ EmbeddedBuildVersion 49
+  GetPackageBytes firma 20011d05100e parámetros fileName CIL 171 sha256 2aa9c7521b39697bad1cb4f1e9b53fc5711b1e73baa2c39488c80fadd486373e
+  enlaces callvirt:GetManifestResourceStream
+  indicadores [] enteros []
+  CheckGitHubUpdate firma 20010102 parámetros manual CIL 58 sha256 f9afd105c1a38e5f5c25c60c0bc01afcaa7e825e0ad037949205b6b5a3b4a877
+  enlaces call:Log ldftn:<CheckGitHubUpdate>b__1c
+  indicadores [] enteros []
+  <CheckGitHubUpdate>b__1c firma 2001011c parámetros _ CIL 709 sha256 ea8fa950f2273b59e4155b10f4b7ada59bd1a62c20cae36bd795bbd13f8d3226
+  enlaces call:Match ldftn:<CheckGitHubUpdate>b__1d ldftn:<CheckGitHubUpdate>b__1e ldftn:<CheckGitHubUpdate>b__1f
+  indicadores [] enteros [8000, 0, 1, 49, 0, 25000, 100000, 0, 80, 1, 75, 1]
+  <CheckGitHubUpdate>b__1e firma 200001 parámetros  CIL 61 sha256 356431a197e09ec58ae082eef750077e69519090be1941aa49e6dd1cb75baafa
+  enlaces call:Log
+  indicadores [] enteros [0, 49]
+  <CheckGitHubUpdate>b__1d firma 200001 parámetros  CIL 156 sha256 92b5abbc1be3aac417894d7e47d788414633a6c3a1fbf85a551d817c47c9f7ce
+  enlaces call:Log
+  indicadores [] enteros []
+  <CheckGitHubUpdate>b__1f firma 200001 parámetros  CIL 38 sha256 0b09b8ac20d0963549f136450353123f2b08af23b0d2c3eec3fc41ff38d4c658
+  enlaces call:Log
+  indicadores [] enteros []
+XuperTV-Puente-PC.exe 14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243
+ CLR v4.0.30319 flags 0x1 referencias ['System.Drawing@4.0.0.0', 'System.Web.Extensions@4.0.0.0', 'System.Windows.Forms@4.0.0.0', 'System@4.0.0.0', 'mscorlib@4.0.0.0']
+  HandleSession firma 20030112350e0e parámetros ns,rawJson,reqHost CIL 1355 sha256 a07f4291006c7430d91457d46ea05007fdf0beb1294e4bbaad2251b4dd97c4f7
+  enlaces call:SendJson call:ToStrDict call:Log call:SetStreamLabel call:ProbeAudioTracks call:GetBridgeTempRoot call:LaunchTranscode call:KillActiveStream
+  indicadores ['audioInfo'] enteros [500, 400, 0, 400, 2, 0, 1, 1, 0, 3, 0, 0, 0, 0, 0, 1, 2, 1, 2, 0, 1, 0, 0, 0, 12, 8787, 5, 0, 1, 2, 3, 4, 1, 200, 1, 1, 1, 502]
+  prioridades [] campos ['ffmpegPath', 'SrcAudioIndex', 'DisplayName']
+  SanitizeIsoLang firma 00010e0e parámetros raw CIL 258 sha256 1637115551bf68c61c611e95904b93dfb2e621e76674c6811e04be35192234e4
+  enlaces
+  indicadores ['deu', 'eng', 'fra', 'ita', 'jpn', 'por', 'spa', 'und'] enteros [0, 97, 122, 3, 1, 2, 2]
+  ClassifyAudioTrack firma 0006010e0e08100e100e1008 parámetros rawTag,titleTag,fallbackNum,isoLang,displayName,priority CIL 678 sha256 eb2e72f86eb5a3207a601a8f8b11b37e5b84d2c9ac7a9dd43b498a75c4f27938
+  enlaces call:SanitizeIsoLang
+  indicadores ['eng', 'es-es', 'fra', 'jpn', 'latam', 'por', 'spa', 'und'] enteros [0, 2, 1, 3, 5, 4, 4, 4]
+  prioridades [0, 2, 1, 3, 5, 4, 4, 4] campos []
+  ProbeAudioTracks firma 20031512390112100e151229020e0e0e parámetros srcUrl,hdrs,audioInfoCsv CIL 1178 sha256 31b978906c7cd2c8ae74a35c6763d8dfc1167cc8807af26476be352a82ef8db9
+  enlaces ldftn:<ProbeAudioTracks>b__1c callvirt:Start callvirt:BeginErrorReadLine callvirt:WaitForExit callvirt:Kill callvirt:WaitOne ldftn:<ProbeAudioTracks>b__1d callvirt:Match ldftn:<ProbeAudioTracks>b__1e callvirt:Sort callvirt:RemoveRange
+  indicadores ['handler_name', 'language', 'und'] enteros [0, 1, 0, 1, 0, 6000, 1000, 1, 0, 44, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 2, 4, 4, 4]
+  prioridades [] campos ['ffmpegPath']
+  patrón de audio ^\s*Stream\s+#0:\d+(?:\[[^\]]*\])?(?:\(([^)]*)\))?:\s*Audio:
+  simulación re Stream #0:1(spa): Audio: True
+  simulación re Stream #0:1[0x101](spa): Audio: True
+  simulación re Stream #0:1[0x101]: Audio: True
+  simulación re Stream #0:1: Video: False
+  LaunchTranscode firma 2009020e0e0e0e151229020e0e0e0815123901121002 parámetros sid,dir,title,srcUrl,hdrs,enc,startSec,tracks,multiAudio CIL 1481 sha256 2877b1e01fda039b2c57edbed4d62a89f91b5cc5cd2df5906ced3ef069a3e630
+  enlaces call:KillActiveStream call:GetBridgeTempRoot ldftn:<LaunchTranscode>b__2b ldftn:<LaunchTranscode>b__2c callvirt:Start callvirt:BeginErrorReadLine call:ReadSharedText call:Log
+  indicadores ['-master_pl_name', '-var_stream_map', '0:a:{3}?', 'agroup:aud', 'language'] enteros [0, 2, 0, 0, 0, 1, 1, 1, 8, 0, 1, 2, 3, 4, 5, 6, 7, 0, 0, 0, 7, 0, 1, 2, 3, 4, 5, 6, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 5, 0, 2048, 5, 0, 1, 0, 120, 0]
+  prioridades [] campos ['SrcAudioIndex', 'IsoLang', 'DisplayName', 'SrcAudioIndex', 'ffmpegPath']
+  <ProbeAudioTracks>b__1e firma 00020812101210 parámetros a,b CIL 41 sha256 f3b17274eaf1e060addce3b871a0fe4e12a9d606f922c20196d1cd3bb8d8883b
+  enlaces call:CompareTo
+  indicadores [] enteros []
+  prioridades [] campos ['Priority', 'Priority', 'SrcAudioIndex', 'SrcAudioIndex']
+  <ProbeAudioTracks>b__1d firma 200001 parámetros  CIL 218 sha256 facb175ec06d8f5cb3e3ea4595af3bab22f777e8183a02fcc23fda79f48e2493
+  enlaces call:ClassifyAudioTrack
+  indicadores ['und'] enteros [1]
+  prioridades [] campos ['SrcAudioIndex', 'SrcAudioIndex', 'SrcAudioIndex']
+  <ProbeAudioTracks>b__1c firma 2002011c128125 parámetros s,ev CIL 83 sha256 93f1a8492a9455a2a8e88682f8fecd893253fb1faf7149cfdcd4017b92455b21
+  enlaces
+  indicadores [] enteros [0]
+OK transición de reconocimiento de PID en la simulación

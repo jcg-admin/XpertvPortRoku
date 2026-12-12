@@ -17,3 +17,5 @@ XpertvPortRoku
    channel/ota
    channel/audio
    channel/subtitles
+   channel/assembly
+   channel/probe
