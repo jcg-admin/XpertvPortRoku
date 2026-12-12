@@ -274,3 +274,16 @@ Integración XPR-EXEC-05
   Aprovisionamiento limpio, repetición, dos perfiles N4 y recuperación
   desde GitHub verificados. N5 sigue abierto. Actualizar el entorno
   publicado desde el borrador revisado y repetir en una máquina nueva.
+
+XPR-COORD-01 · Integración provisional coord-0003
+--------------------------------------------------
+
+* Base histórica inmutable: ``xpr-base-0001`` (1c03939).
+* Incrementos recuperados: W01 inc-0001 e inc-0002; W02 inc-0001.
+* Merge de los Workers: ``e262c2d16dbb6a488068432383bffea800556ed3``.
+  Las revisiones activas se identifican en el expediente de coordinación.
+* X01: requisitos semánticos adjudicados; binding de protocolo y pruebas
+  combinadas de cliente y servidor pendientes. X02: aprovisionamiento
+  bloqueado; informe W03 localizado, Delta no recibido.
+* N5 integral no acreditado; no se modifica el estado canónico.
+* Véase :doc:`lessons-learned/continuous-integration`.

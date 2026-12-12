@@ -1,0 +1,30 @@
+{
+  "contract_id": "XPR-X01-0001",
+  "version": "1.0.0",
+  "issuer": "XPR-COORD-01",
+  "disposition": "semantic_requirements_adjudicated_for_joint_implementation; wire_binding_pending; not_functionally_qualified",
+  "basis": ["worker-01-inc-0001/pending_sid.json", "worker-01-inc-0002/qualification.md", "worker-02-inc-0001/bridge_session.json"],
+  "invariants": {
+    "request_identity": "Opaque unique request identity, scoped to normalized host/server instance and authenticated client or equivalent authorization capability; retries retain identity and cannot allocate twice. A local generation alone is insufficient.",
+    "association": "Atomically associate the accepted request, authorized client, host/server instance, producer and SID; expose SID only after association. Do not publish a producer for a cancelled or stale request.",
+    "fencing": "A newer admitted request fences a delayed predecessor in the same producer domain. Define server-issued ordering or equivalent authenticated fence; client counters alone are not authorized across restarts or clients.",
+    "cancellation": "Before acceptance, establish a cancellation tombstone. After acceptance, atomically retire only the matching producer and SID and release its owned process/resources; duplicate cancellation converges without additional effects on successor.",
+    "late_response": "Client validates host, request, node and generation before binding SID. Reject a retired response; perform authorized targeted cancellation, never an implicit global stop.",
+    "expiry": "Resource expiry is distinct from tombstone expiry. Retain replay protection for the agreed retry/failure horizon; no arbitrary TTL or reuse of identities; define restart persistence/fencing and maximum retained state.",
+    "legacy": "Preserve existing authorized SID and legacy global stop behavior for explicitly authorized consumers; new client path never invokes global stop as fallback. Negotiate capability or fail closed for pending cancellation; no unilateral incompatible API change.",
+    "security": "Bind identity and stop authorization to owner; reject forged/foreign/stale identity without mutating current owner. No credentials or real services in tests."
+  },
+  "states": ["unseen", "pending", "accepted", "cancelled", "retired", "expired"],
+  "scenarios": [
+    {"id":"S01","case":"cancel before accepted","oracle":"late acceptance cannot allocate producer"},
+    {"id":"S02","case":"accepted before response","oracle":"cancel by request retires only matching producer even when response lost; child and directory disposition observed"},
+    {"id":"S03","case":"late response","oracle":"retired node/generation/request cannot bind SID; targeted cancellation only"},
+    {"id":"S04","case":"host changed","oracle":"new host is unaffected by old-host cancellation; origin binding and authorization enforced"},
+    {"id":"S05","case":"replacement on same host","oracle":"successor survives delayed predecessor stop and delayed predecessor acceptance"},
+    {"id":"S06","case":"duplicate cancel","oracle":"idempotent result, no repeated resource side effects and no cross-client effect"},
+    {"id":"S07","case":"cancel after SID","oracle":"SID and request resolve to same owner; mismatched identity cannot stop successor"},
+    {"id":"S08","case":"server expiry","oracle":"producer release and tombstone/fence protection across retry and restart; bounded retention justified"}
+  ],
+  "owners": {"W01":"Client identity, capability, generation, host, response filtering and targeted cancellation; preserve R02 guard until verified.","W02":"Atomic server registry, owner authorization, fencing, cancellation and resource retirement; gated response failure, actual C# contracts and compatibility.","W03":"Independent test harness of exact combined client/server revisions; test scheduler, resource observations, repeat/restart/concurrency, actual runtimes; qualify toolchain.","coordinator":"Adjudicate wire specification and compatibility before code changes that affect shared protocol; integrate and evaluate gates."},
+  "acceptance": {"required":"RED/GREEN on actual client callback and actual C# bridge with synthetic authorized loopback, deterministic barriers and no real OTA; combined tests for eight scenarios plus concurrent clients, forged identity and restart", "not_sufficient":"Static guard, separate Python models, successful TCP write or media fixture alone", "wire_binding":"pending joint proposal: exact fields/endpoints/status mapping, authorization, version negotiation, restart and tombstone retention; no wire/API change approved yet"}
+}

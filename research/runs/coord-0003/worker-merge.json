@@ -1,0 +1,516 @@
+{
+  "baseline": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "worker_merge": "e262c2d16dbb6a488068432383bffea800556ed3",
+  "parents": [
+    "f98d73a3a4a01d18647638850edab90f7550d0e6",
+    "0e0dafcf839c26c383b767a5c707a67d3ab5a7d1"
+  ],
+  "merge_tree": "f643e2f75984288ababe96a43c30cda4df362820",
+  "worker_paths": 62,
+  "counts": {
+    "modify": 9,
+    "add": 53
+  },
+  "tree_files": 544,
+  "overlap": [],
+  "historical_checksums_verified": 448,
+  "path_dispositions": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "origin": "w01-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "528b5ae66a56d21efb7719a5237c580043d48768",
+      "disposition": "provisional_candidate"
+    },
+    {
+      "path": "doc/channel/duration.rst",
+      "origin": "w01-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "3a4476d41174afc2e8ce671d06b89b0beea71f96",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "doc/channel/epochs.rst",
+      "origin": "w01-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "e18681a8b797f94af9bf597c1a1f02bd1c035dbc",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "doc/channel/player_integration.rst",
+      "origin": "w01-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "ea0de1d785c3c701a5bc611dc9bc91bb20a256a4",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "doc/channel/ts_proxy.rst",
+      "origin": "w01-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "b04cbbbf44c45c436a74e87b3082df023ab7a482",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/audio_selection.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "304c5d4ff4db9c5ab77d7fc75bd15af932739f45",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/baseline-verification.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "3d18cbdca7ab2a2686039efa143a0cddc0ecdb62",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/capabilities.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "3841a10e471064c87f709fd16197398a128a2fca",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "f3fb9956e23b9ba1fbf49bed4b0dfc5a0bdf056b",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/flow_inventory.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "dcb11b4a54e19c3a721f0008959074282ea7610f",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/git-gate-tests.log",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "15c8d6544543e69ff63edfb6cfcb45d65bcfc9c2",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/green.log",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "aa4d59cc74b18eb65b824304ef41aed36d50a5be",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/hls_restart.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "06aa757cbb64cc898c1d0545cd648b7cf2c5a16b",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/npm-brs-offline.log",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "ac5e48b2729f3a6311e5cd2eaadf38b73e2179f9",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/npm-bsc-offline.log",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "b62f648a0d5bb20fd84913c7c6ac0862ff809228",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/pending_sid.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/red.log",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "82c0a3e2a7a915abd47c8eea19f249b5cfda69b3",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/verification-results.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "05610f4f53bcbb4b8439b4a2c0727c664f09112b",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/vod_duration.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/xml-interfaces.json",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "9fb9c2df6a6c1baca646e910e420c761a54e1510",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker01/bridge_runtime.py",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker01/fixture_probe.py",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "00cf3e86ba6800076f974c05a18277490cde037d",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker01/flows.puml",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "b0269cd755f189aa65bd5e10083df1d568d8df24",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker01/test_contracts.py",
+      "origin": "w01-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "doc/channel/desktop_delta.rst",
+      "origin": "w02-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "271fb0d2f162ad795c98fbdc7d4fb8e452326cf0",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "doc/channel/groups.rst",
+      "origin": "w02-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "0468067484062a60c71efb38e01345fc411cb902",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "doc/channel/installer_contracts.rst",
+      "origin": "w02-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "7a05d7726fba16cca079c0a788af5d0867accd61",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "doc/channel/session_race.rst",
+      "origin": "w02-inc1",
+      "operation": "modify",
+      "mode": "100644",
+      "git_blob": "f8fc2cf40c332c94dd38a3b1f386f2676d2826fe",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/baseline-verification.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "dae75dfee9c718a71558d4b3e0ba1fb48073ce43",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/bootstrap.log",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "ba55fb6101f8ee5b8d15679d55254480a3356098",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/bridge_audio_resources.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "6d0ca32d6390909b281be7056b1c2ac3b04bebcf",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/bridge_session.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "f01d01b6302c5c8562c4cc797958bbc4dca7df1d",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/capabilities.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/contract-tests-red.log",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "86c642baa62c7a46e824f66329fa8e033b53a8d3",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/contract-tests.log",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "a7fb37f131b39090c3bc49dd7637c5343f5eeda2",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/desktop_lifecycle.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "b57e013fa6bfcb369a7fe9c7f4cbdd886c9c4f0c",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/dotnet.exit",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "1e8b314962144c26d5e0e50fd29d2ca327864913",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/dotnet.log",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "cfa55e4140f005efdc039d6750ecba88ae5445d1",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/ffmpeg-child.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "617a1a2af061d35e88a9f675867e82892ecbef43",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/flow_inventory.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "119f0ea0f3f706c2f7b42367bc7cc9220d27e2e9",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/git-tests.log",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "fe3582e068313a414a0068ef9ac5dc231d2805de",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/installer_contracts.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "842d8d2baec4852d717a7b04b04fb7124881e62e",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/method_contracts.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/pip.exit",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/pip.log",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "39c3c6433b479103a7d8fcfaf72009899e36f99a",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/resource_ownership.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "7ca90368d307cfacc9629049ab4f1c2210ed7619",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/uv.exit",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/uv.log",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "16a4acbd44ca79d92c3923dd9acc977db6dee338",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/verification-results.json",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker02/audit.py",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "e01e98a6f2b956626d0e098e476480389c5833d5",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker02/desktop_lifecycle.puml",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "5ee578b29efb3024a8f7983501ea76dd92b3fa69",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker02/inspect_pe.py",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker02/pending_sid.puml",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "6a67437f8c052830f8f0b920be3cdf4fef60246f",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker02/test_contracts.py",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "4687e214187bc0fd1106fa076684a2615de2731e",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker02/windows-native.rst",
+      "origin": "w02-inc1",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "da38a413bad1bfa6e0b34f273f244163652e4795",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker01/inc-0002/directed.log",
+      "origin": "w01-inc2",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "135ca93270443d26d4bb78860469fc1855934309",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker01/inc-0002/qualification.md",
+      "origin": "w01-inc2",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "80e384b3c62962ef2051b885ba5add2f6c495904",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker01/inc-0002/test_directed.py",
+      "origin": "w01-inc2",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "e513af0f339189858141c34da86f52e31b7b5912",
+      "disposition": "provisional_evidence_or_documentation"
+    },
+    {
+      "path": "research/worker01/inc-0002/verification.json",
+      "origin": "w01-inc2",
+      "operation": "add",
+      "mode": "100644",
+      "git_blob": "49a4009c719bc8133b3490a50d645c033ba482ef",
+      "disposition": "provisional_evidence_or_documentation"
+    }
+  ],
+  "production_status": "one BrightScript candidate guard; no C# change; no promotion"
+}

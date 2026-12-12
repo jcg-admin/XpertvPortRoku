@@ -11,3 +11,4 @@ Gestión del proyecto
    governance
    repository-management
    lessons-learned/publication
+   lessons-learned/continuous-integration

@@ -1,0 +1,332 @@
+{
+  "revision_tested": "e262c2d16dbb6a488068432383bffea800556ed3",
+  "full_run": "interrupted; no final status.json, no global pass",
+  "results": [
+    {
+      "name": "static",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.roku-tools/node_modules/.bin/bsc",
+      "effective": "blocked"
+    },
+    {
+      "name": "xml",
+      "reported": "passed",
+      "detail": "0",
+      "effective": "passed"
+    },
+    {
+      "name": "structure",
+      "reported": "passed",
+      "detail": "0",
+      "effective": "passed"
+    },
+    {
+      "name": "resources",
+      "reported": "passed",
+      "detail": "0",
+      "effective": "passed"
+    },
+    {
+      "name": "build",
+      "reported": "passed",
+      "detail": "0",
+      "effective": "passed"
+    },
+    {
+      "name": "compare",
+      "reported": "different",
+      "detail": "1",
+      "effective": "different"
+    },
+    {
+      "name": "auxiliary",
+      "reported": "passed",
+      "detail": "0",
+      "effective": "passed"
+    },
+    {
+      "name": "regression",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.xpr/node_modules/.bin/brs",
+      "effective": "blocked"
+    },
+    {
+      "name": "bridge",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.xpr/node_modules/.bin/brs",
+      "effective": "blocked"
+    },
+    {
+      "name": "windows_hls",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.xpr/node_modules/.bin/brs",
+      "effective": "blocked"
+    },
+    {
+      "name": "catalog",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.xpr/node_modules/.bin/brs",
+      "effective": "blocked"
+    },
+    {
+      "name": "ota",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.xpr/node_modules/.bin/brs",
+      "effective": "blocked"
+    },
+    {
+      "name": "subtitles",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.xpr/node_modules/.bin/brs",
+      "effective": "blocked"
+    },
+    {
+      "name": "probe",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.xpr/node_modules/.bin/brs",
+      "effective": "blocked"
+    },
+    {
+      "name": "audio",
+      "reported": "blocked",
+      "detail": "/mnt/data/xpr-coord-01/.xpr/node_modules/.bin/brs",
+      "effective": "blocked"
+    },
+    {
+      "name": "installer",
+      "reported": "blocked",
+      "detail": "dotnet",
+      "effective": "blocked"
+    },
+    {
+      "name": "installer_versions",
+      "reported": "blocked",
+      "detail": "dotnet",
+      "effective": "blocked"
+    },
+    {
+      "name": "loopback",
+      "reported": "blocked",
+      "detail": "dotnet",
+      "effective": "blocked"
+    },
+    {
+      "name": "deadline",
+      "reported": "blocked",
+      "detail": "dotnet",
+      "effective": "blocked"
+    },
+    {
+      "name": "crossbuild",
+      "reported": "blocked",
+      "detail": "dotnet dnfile /tmp/xpr-net48.nupkg",
+      "effective": "blocked"
+    },
+    {
+      "name": "languages",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/languages.log"
+    },
+    {
+      "name": "lab",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/lab.log"
+    },
+    {
+      "name": "restart",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/restart.log"
+    },
+    {
+      "name": "reach",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/reach.log"
+    },
+    {
+      "name": "managed",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/managed.log"
+    },
+    {
+      "name": "provenance",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/provenance.log"
+    },
+    {
+      "name": "partial_read",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/partial_read.log"
+    },
+    {
+      "name": "selection_order",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/selection_order.log"
+    },
+    {
+      "name": "device_order",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/device_order.log"
+    },
+    {
+      "name": "epochs",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/epochs.log"
+    },
+    {
+      "name": "selector",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/selector.log"
+    },
+    {
+      "name": "session_race",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/session_race.log"
+    },
+    {
+      "name": "session_stop",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/session_stop.log"
+    },
+    {
+      "name": "player_integration",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/player_integration.log"
+    },
+    {
+      "name": "duration",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/duration.log"
+    },
+    {
+      "name": "ts_proxy",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/ts_proxy.log"
+    },
+    {
+      "name": "home_contracts",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "dependency_blocked_or_historical_replay_unresolved",
+      "evidence": "integrated-regression/home_contracts.log"
+    },
+    {
+      "name": "workspace",
+      "reported": "passed",
+      "detail": "0",
+      "effective": "passed"
+    },
+    {
+      "name": "workspace_tests",
+      "reported": "passed",
+      "detail": "0",
+      "effective": "passed"
+    },
+    {
+      "name": "recovery",
+      "reported": "passed",
+      "detail": "0",
+      "effective": "passed"
+    },
+    {
+      "name": "context",
+      "reported": "blocked",
+      "detail": "dnfile dncil",
+      "effective": "blocked"
+    },
+    {
+      "name": "groups",
+      "reported": "blocked",
+      "detail": "dotnet",
+      "effective": "blocked"
+    },
+    {
+      "name": "encoder",
+      "reported": "blocked",
+      "detail": "dotnet",
+      "effective": "blocked"
+    },
+    {
+      "name": "isolation",
+      "reported": "blocked",
+      "detail": "dotnet dnfile",
+      "effective": "blocked"
+    },
+    {
+      "name": "inventory",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "corrected_and_rechecked",
+      "evidence": "structure-green.log"
+    },
+    {
+      "name": "transports",
+      "reported": "failed",
+      "detail": "1",
+      "effective": "corrected_and_rechecked",
+      "evidence": "transports-green.log"
+    },
+    {
+      "name": "desktop_check",
+      "reported": "blocked",
+      "detail": "dnfile pefile",
+      "effective": "blocked"
+    },
+    {
+      "name": "assembly",
+      "reported": "blocked",
+      "detail": "dnfile pefile dncil",
+      "effective": "blocked"
+    }
+  ],
+  "completed_counts": {
+    "blocked": 20,
+    "passed": 8,
+    "different": 1,
+    "failed": 19
+  },
+  "followup": {
+    "worker_tests": {
+      "W01-inc1": 8,
+      "W01-inc2": 19,
+      "W02-inc1": 8
+    },
+    "governance_tests": "governance-rerun.log",
+    "inventory": "pass",
+    "transports": "pass",
+    "documentation": "Sphinx unavailable",
+    "epoch_historical_capture": "not reproduced; brs unavailable; further diagnosis required"
+  },
+  "limits": "No product regression or equivalence inferred from missing executables. Package build not a qualified release."
+}
