@@ -8,8 +8,8 @@ posterior a la entrada que identifica.
 .. image:: build.svg
    :alt: Dos clones, validación del paquete integrado y comparación binaria
 
-Recuperación desde GitHub
---------------------------
+Recuperación desde objetos Git locales
+--------------------------------------
 
 Con los prerrequisitos de :doc:`toolchain`, desde la raíz en Bash::
 
@@ -20,7 +20,10 @@ Con los prerrequisitos de :doc:`toolchain`, desde la raíz en Bash::
    bash build/recover.sh "$rev" optimized
    bash build/recover.sh "$rev" diagnostic
 
-Cada ejecución informa dónde conserva el clon y los resultados.
+La recuperación usa un clon independiente del repositorio local, sin
+consultar un remoto. Para preparar sólo las fuentes, añadir el argumento
+``prepare`` después del perfil. No equivale a construir ni a validar
+artefactos. Cada ejecución informa dónde conserva el clon y los resultados.
 Verifica las ocho huellas de build/manifests del perfil seleccionado.
 Para crear otro candidato desde una revisión limpia y confirmada::
 

@@ -1,0 +1,5 @@
+Directorio de recuperación /tmp/tmp.41oL8xYkt4
+Traceback (most recent call last):
+  File "/tmp/tmp.41oL8xYkt4/source/build/candidates.py", line 17, in <module>
+    import dnfile
+ModuleNotFoundError: No module named 'dnfile'

@@ -1,0 +1,12 @@
+https://registry.npmjs.org/brs
+curl: (28) Resolving timed out after 5002 milliseconds
+curl=28
+https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/plantuml-1.2025.4.jar
+curl: (6) Could not resolve host: repo.maven.apache.org
+curl=6
+https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-linux-x64.tar.gz
+curl: (28) Resolving timed out after 5002 milliseconds
+curl=28
+https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg
+curl: (6) Could not resolve host: api.nuget.org
+curl=6

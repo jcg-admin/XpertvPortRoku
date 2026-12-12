@@ -1,0 +1,29 @@
+Linux x86_64
+python: /opt/pyvenv/bin/python
+python3: /opt/pyvenv/bin/python3
+python3.12: absent
+uv: /opt/pyvenv/bin/uv
+node: /opt/nvm/versions/node/v22.16.0/bin/node
+npm: /opt/nvm/versions/node/v22.16.0/bin/npm
+dotnet: absent
+java: /usr/bin/java
+sphinx-build: absent
+plantuml: absent
+brs: absent
+bsc: absent
+ffmpeg: /usr/bin/ffmpeg
+ffprobe: /usr/bin/ffprobe
+dot: /usr/bin/dot
+strace: absent
+ss: /usr/bin/ss
+objdump: /usr/bin/objdump
+git: /usr/bin/git
+Python 3.13.5
+uv 0.10.0
+v22.16.0
+10.9.2
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+git version 2.47.3

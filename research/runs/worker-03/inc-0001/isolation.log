@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03/repo/build/isolation.py", line 6, in <module>
+    import candidates as c
+  File "/mnt/data/xpr-w03/repo/build/candidates.py", line 17, in <module>
+    import dnfile
+ModuleNotFoundError: No module named 'dnfile'
