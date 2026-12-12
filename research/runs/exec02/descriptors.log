@@ -1,0 +1,405 @@
+WS23 actual 2f24969a24eead7e6ce1c1786e96e38305092a01bdeb643ffe14c5733a9558c2
+inicial fd=69 sockets=2 rssKiB=36704 heapKiB=479 anonymous=1 assembly=54 other=4 pipe=8 socket=2
+ciclo=0 ffmpegKiB=33352
+durante fd=78 sockets=4 rssKiB=38812 heapKiB=1346 anonymous=1 assembly=58 other=4 pipe=11 socket=4
+acuseMs=2 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=41048 heapKiB=1519 anonymous=1 assembly=58 other=4 pipe=11 socket=2
+ciclo=1 ffmpegKiB=33344
+durante fd=78 sockets=4 rssKiB=41328 heapKiB=2166 anonymous=1 assembly=58 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=42840 heapKiB=2319 anonymous=1 assembly=58 other=4 pipe=11 socket=2
+ciclo=2 ffmpegKiB=33344
+durante fd=78 sockets=4 rssKiB=43140 heapKiB=2604 anonymous=1 assembly=58 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=44360 heapKiB=2759 anonymous=1 assembly=58 other=4 pipe=11 socket=2
+ciclo=3 ffmpegKiB=33352
+durante fd=78 sockets=4 rssKiB=44648 heapKiB=3259 anonymous=1 assembly=58 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=45428 heapKiB=3430 anonymous=1 assembly=58 other=4 pipe=11 socket=2
+ciclo=4 ffmpegKiB=33344
+durante fd=78 sockets=4 rssKiB=45736 heapKiB=3835 anonymous=1 assembly=58 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=78 sockets=2 rssKiB=46252 heapKiB=3978 anonymous=1 assembly=60 other=4 pipe=11 socket=2
+ciclo=5 ffmpegKiB=33352
+durante fd=80 sockets=4 rssKiB=46516 heapKiB=4231 anonymous=1 assembly=60 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=78 sockets=2 rssKiB=46792 heapKiB=4375 anonymous=1 assembly=60 other=4 pipe=11 socket=2
+ciclo=6 ffmpegKiB=33348
+durante fd=80 sockets=4 rssKiB=47080 heapKiB=4646 anonymous=1 assembly=60 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=78 sockets=2 rssKiB=47312 heapKiB=4804 anonymous=1 assembly=60 other=4 pipe=11 socket=2
+ciclo=7 ffmpegKiB=33348
+durante fd=80 sockets=4 rssKiB=47560 heapKiB=5046 anonymous=1 assembly=60 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=78 sockets=2 rssKiB=47744 heapKiB=5201 anonymous=1 assembly=60 other=4 pipe=11 socket=2
+ciclo=8 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=48388 heapKiB=5460 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=48604 heapKiB=5604 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=9 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=48876 heapKiB=5863 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=49076 heapKiB=6015 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=10 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=49368 heapKiB=6253 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=49584 heapKiB=6397 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=11 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=49880 heapKiB=6664 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=50072 heapKiB=6808 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=12 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=50340 heapKiB=7073 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=2 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=50492 heapKiB=7217 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=13 ffmpegKiB=33340
+durante fd=82 sockets=4 rssKiB=50764 heapKiB=7479 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=50908 heapKiB=7622 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=14 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=51148 heapKiB=7855 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=51292 heapKiB=7999 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=15 ffmpegKiB=33356
+durante fd=82 sockets=4 rssKiB=51592 heapKiB=8263 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=2 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=52092 heapKiB=8415 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=16 ffmpegKiB=33340
+durante fd=82 sockets=4 rssKiB=52364 heapKiB=8666 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=52520 heapKiB=8817 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=17 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=52784 heapKiB=9066 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=52912 heapKiB=9202 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=18 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=53184 heapKiB=9446 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=53336 heapKiB=9594 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=19 ffmpegKiB=33340
+durante fd=82 sockets=4 rssKiB=53596 heapKiB=9849 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=36 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=53740 heapKiB=9993 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=20 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=54004 heapKiB=10250 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=54216 heapKiB=10386 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=21 ffmpegKiB=33340
+durante fd=82 sockets=4 rssKiB=54476 heapKiB=10643 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=2 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=54624 heapKiB=10771 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=22 ffmpegKiB=33340
+durante fd=82 sockets=4 rssKiB=54900 heapKiB=11041 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=55056 heapKiB=11184 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=23 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=55308 heapKiB=11430 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=55456 heapKiB=11581 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=24 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=55720 heapKiB=11826 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=55868 heapKiB=11962 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=25 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=56136 heapKiB=12206 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=56280 heapKiB=12350 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=26 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=56552 heapKiB=12614 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=1 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=56696 heapKiB=12758 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=27 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=56952 heapKiB=13003 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=57096 heapKiB=13147 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=28 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=57348 heapKiB=13400 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=57500 heapKiB=13541 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=29 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=57756 heapKiB=13793 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=1 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=57904 heapKiB=13944 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=30 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=58344 heapKiB=14201 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=2 finEsperaMs=34 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=59004 heapKiB=14352 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=31 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=59272 heapKiB=14599 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=34 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=59448 heapKiB=14742 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=32 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=59728 heapKiB=14997 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=59860 heapKiB=15133 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=33 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=60132 heapKiB=15387 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=60276 heapKiB=15531 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=34 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=60532 heapKiB=15781 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=60660 heapKiB=15917 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=35 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=60928 heapKiB=16172 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=61076 heapKiB=16316 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=36 ffmpegKiB=33340
+durante fd=82 sockets=4 rssKiB=61392 heapKiB=16573 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=61536 heapKiB=16725 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=37 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=61792 heapKiB=16963 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=61932 heapKiB=17107 anonymous=1 assembly=62 other=4 pipe=11 socket=2
+ciclo=38 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=63088 heapKiB=2036 anonymous=1 assembly=62 other=4 pipe=11 socket=4
+acuseMs=2 finEsperaMs=34 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63112 heapKiB=2197 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=39 ffmpegKiB=33340
+durante fd=84 sockets=4 rssKiB=63124 heapKiB=2493 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=1 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63124 heapKiB=2629 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=40 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63136 heapKiB=2882 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63148 heapKiB=3026 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=41 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63152 heapKiB=3280 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63152 heapKiB=3417 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=42 ffmpegKiB=33340
+durante fd=84 sockets=4 rssKiB=63168 heapKiB=3667 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63172 heapKiB=3818 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=43 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63184 heapKiB=4073 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63184 heapKiB=4218 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=44 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63196 heapKiB=4468 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63196 heapKiB=4620 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=45 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63204 heapKiB=4866 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63204 heapKiB=5003 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=46 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63204 heapKiB=5273 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63216 heapKiB=5410 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=47 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63216 heapKiB=5662 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=36 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63220 heapKiB=5806 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=48 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63220 heapKiB=6065 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=40 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63224 heapKiB=6202 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=49 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63224 heapKiB=6458 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=2 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63224 heapKiB=6618 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=50 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63224 heapKiB=6858 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63224 heapKiB=7002 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=51 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63224 heapKiB=7250 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63224 heapKiB=7387 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=52 ffmpegKiB=33340
+durante fd=84 sockets=4 rssKiB=63224 heapKiB=7643 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63224 heapKiB=7794 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=53 ffmpegKiB=33356
+durante fd=84 sockets=4 rssKiB=63224 heapKiB=8050 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63224 heapKiB=8195 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=54 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63224 heapKiB=8447 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63228 heapKiB=8591 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=55 ffmpegKiB=33356
+durante fd=84 sockets=4 rssKiB=63228 heapKiB=8848 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63232 heapKiB=8992 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=56 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63232 heapKiB=9249 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63232 heapKiB=9394 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=57 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63232 heapKiB=9640 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63232 heapKiB=9784 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=58 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63232 heapKiB=10040 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63236 heapKiB=10184 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=59 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63236 heapKiB=10438 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63236 heapKiB=10574 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=60 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63280 heapKiB=10829 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=1 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63308 heapKiB=10981 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=61 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63312 heapKiB=11233 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63312 heapKiB=11370 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=62 ffmpegKiB=33340
+durante fd=84 sockets=4 rssKiB=63312 heapKiB=11640 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63312 heapKiB=11785 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=63 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63312 heapKiB=12034 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63312 heapKiB=12171 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=64 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63312 heapKiB=12417 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63312 heapKiB=12561 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=65 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63312 heapKiB=12808 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63344 heapKiB=12960 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=66 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63344 heapKiB=13220 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63344 heapKiB=13364 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=67 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63344 heapKiB=13603 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63344 heapKiB=13748 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=68 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63344 heapKiB=13997 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63344 heapKiB=14141 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=69 ffmpegKiB=33356
+durante fd=84 sockets=4 rssKiB=63344 heapKiB=14398 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63344 heapKiB=14550 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=70 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63344 heapKiB=14818 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63344 heapKiB=14963 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=71 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63344 heapKiB=15204 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63344 heapKiB=15349 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=72 ffmpegKiB=33340
+durante fd=84 sockets=4 rssKiB=63356 heapKiB=15607 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63356 heapKiB=15751 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=73 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63356 heapKiB=16003 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63356 heapKiB=16147 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=74 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63356 heapKiB=16398 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63356 heapKiB=16542 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=75 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63356 heapKiB=16792 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63356 heapKiB=16929 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=76 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63356 heapKiB=17201 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=36 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63356 heapKiB=17344 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=77 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63360 heapKiB=17586 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63360 heapKiB=17738 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=78 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63360 heapKiB=17976 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=2077 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=79 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=2361 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=2505 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=80 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=2769 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=2914 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=81 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=3164 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=3316 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=82 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=3573 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=3717 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=83 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=3968 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=4120 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=84 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=4361 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=4521 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=85 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=4764 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=36 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=4909 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=86 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=5163 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=5307 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=87 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=5570 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=2 finEsperaMs=20 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=5707 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=88 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=5950 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=2 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=6095 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=89 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63860 heapKiB=6351 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63860 heapKiB=6496 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=90 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63864 heapKiB=6738 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63864 heapKiB=6882 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=91 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63876 heapKiB=7150 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=1 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63876 heapKiB=7302 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=92 ffmpegKiB=33356
+durante fd=84 sockets=4 rssKiB=63892 heapKiB=7546 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=2 finEsperaMs=41 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63892 heapKiB=7682 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=93 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63892 heapKiB=7930 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63892 heapKiB=8089 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=94 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63892 heapKiB=8346 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63892 heapKiB=8490 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=95 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=63892 heapKiB=8741 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63892 heapKiB=8886 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=96 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63892 heapKiB=9143 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=36 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63892 heapKiB=9288 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=97 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63892 heapKiB=9535 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63892 heapKiB=9687 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=98 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=63892 heapKiB=9938 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=53 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63892 heapKiB=10081 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+ciclo=99 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=63892 heapKiB=10339 anonymous=1 assembly=62 other=4 pipe=13 socket=4
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=63892 heapKiB=10475 anonymous=1 assembly=62 other=4 pipe=13 socket=2
+final fd=81 sockets=1 rssKiB=63892 heapKiB=10572 anonymous=1 assembly=62 other=4 pipe=13 socket=1
+intercambios=801 EOF=801 ciclos=100
+R-03 esperas fuera del contrato de 2500 ms: 0/100

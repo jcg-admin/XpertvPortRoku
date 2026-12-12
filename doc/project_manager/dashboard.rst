@@ -140,3 +140,10 @@ XPR-EXEC-02 · Reconstrucción y cualificación
   25 conexiones. Pendientes reinicio ambiguo y resistencia prolongada.
 * T20 · WS19. :doc:`../channel/languages` comprueba selección bilingüe
   mediante tonos. Sigue abierta la equivalencia con grupos HLS separados.
+* T21 · WS20–22. 9e5ee05 conserva la procedencia y dc44760 incorpora
+  correcciones. 90df2de implementa la construcción. 977f4da sustituye
+  el título v47 y es la entrada de :doc:`../channel/build`. Las cuatro
+  revisiones se comprobaron en origin/work. Conservar originales.
+* T22 · WS23–24. Dos perfiles en N4. Recuperar con build/recover.sh.
+  Pendientes N5 en Windows, comprobación de grupos de audio y seguimiento
+  de tuberías. No iniciar N6 ni N7 sin decisión de dirección.

@@ -1,0 +1,245 @@
+WS23 actual 28c4949eb7831c711801a39b358533df95fa51ac45ce45b5528b6c1baf63cbd2
+inicial fd=69 sockets=2 rssKiB=36344 heapKiB=455
+ciclo=0 ffmpegKiB=33352
+durante fd=78 sockets=4 rssKiB=38508 heapKiB=1274
+acuseMs=1 finEsperaMs=36 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=40668 heapKiB=1387
+ciclo=1 ffmpegKiB=33348
+durante fd=78 sockets=4 rssKiB=40912 heapKiB=1860
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=42324 heapKiB=1975
+ciclo=2 ffmpegKiB=33344
+durante fd=78 sockets=4 rssKiB=42588 heapKiB=2354
+acuseMs=8 finEsperaMs=32 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=43864 heapKiB=2467
+ciclo=3 ffmpegKiB=33348
+durante fd=78 sockets=4 rssKiB=44112 heapKiB=2830
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=44628 heapKiB=2907
+ciclo=4 ffmpegKiB=33344
+durante fd=78 sockets=4 rssKiB=44864 heapKiB=3132
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=78 sockets=2 rssKiB=45252 heapKiB=3212
+ciclo=5 ffmpegKiB=33352
+durante fd=80 sockets=4 rssKiB=45728 heapKiB=3457
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=78 sockets=2 rssKiB=45852 heapKiB=3548
+ciclo=6 ffmpegKiB=33344
+durante fd=80 sockets=4 rssKiB=46076 heapKiB=3885
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=78 sockets=2 rssKiB=46196 heapKiB=3965
+ciclo=7 ffmpegKiB=33344
+durante fd=80 sockets=4 rssKiB=46476 heapKiB=4205
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=78 sockets=2 rssKiB=46576 heapKiB=4285
+ciclo=8 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=47032 heapKiB=4642
+acuseMs=0 finEsperaMs=44 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=47272 heapKiB=4734
+ciclo=9 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=47516 heapKiB=4965
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=47692 heapKiB=5053
+ciclo=10 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=47916 heapKiB=5271
+acuseMs=2 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=48044 heapKiB=5351
+ciclo=11 ffmpegKiB=33356
+durante fd=82 sockets=4 rssKiB=48348 heapKiB=5564
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=48452 heapKiB=5648
+ciclo=12 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=48692 heapKiB=5883
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=48796 heapKiB=5974
+ciclo=13 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=49028 heapKiB=6197
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=49116 heapKiB=6284
+ciclo=14 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=49372 heapKiB=6503
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=49452 heapKiB=6583
+ciclo=15 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=49712 heapKiB=6804
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=50132 heapKiB=6884
+ciclo=16 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=50376 heapKiB=7107
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=50456 heapKiB=7187
+ciclo=17 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=50700 heapKiB=7413
+acuseMs=1 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=50796 heapKiB=7494
+ciclo=18 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=51028 heapKiB=7712
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=51116 heapKiB=7800
+ciclo=19 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=51332 heapKiB=8009
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=51424 heapKiB=8097
+ciclo=20 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=51664 heapKiB=8309
+acuseMs=2 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=51824 heapKiB=8396
+ciclo=21 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=52056 heapKiB=8617
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=52148 heapKiB=8697
+ciclo=22 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=52364 heapKiB=8913
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=52444 heapKiB=8993
+ciclo=23 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=52696 heapKiB=9220
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=52764 heapKiB=9292
+ciclo=24 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=52996 heapKiB=9514
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=53084 heapKiB=9601
+ciclo=25 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=53324 heapKiB=9823
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=53404 heapKiB=9911
+ciclo=26 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=53624 heapKiB=10118
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=53704 heapKiB=10198
+ciclo=27 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=53912 heapKiB=10408
+acuseMs=0 finEsperaMs=34 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=54000 heapKiB=10488
+ciclo=28 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=54236 heapKiB=10719
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=54324 heapKiB=10799
+ciclo=29 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=54540 heapKiB=11014
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=54612 heapKiB=11086
+ciclo=30 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=55008 heapKiB=11327
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=55228 heapKiB=11414
+ciclo=31 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=55452 heapKiB=11621
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=55556 heapKiB=11701
+ciclo=32 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=55780 heapKiB=11914
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=55864 heapKiB=11994
+ciclo=33 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=56092 heapKiB=12220
+acuseMs=2 finEsperaMs=36 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=56176 heapKiB=12300
+ciclo=34 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=56392 heapKiB=12511
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=56488 heapKiB=12598
+ciclo=35 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=56708 heapKiB=12808
+acuseMs=1 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=56800 heapKiB=12888
+ciclo=36 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=57068 heapKiB=13117
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=57156 heapKiB=13205
+ciclo=37 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=57380 heapKiB=13412
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=57460 heapKiB=13491
+ciclo=38 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=57672 heapKiB=13702
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=57764 heapKiB=13790
+ciclo=39 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=57980 heapKiB=14008
+acuseMs=3 finEsperaMs=30 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=58060 heapKiB=14080
+ciclo=40 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=58296 heapKiB=14307
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=58396 heapKiB=14395
+ciclo=41 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=58612 heapKiB=14613
+acuseMs=0 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=58716 heapKiB=14705
+ciclo=42 ffmpegKiB=33340
+durante fd=82 sockets=4 rssKiB=58940 heapKiB=14928
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=59024 heapKiB=15016
+ciclo=43 ffmpegKiB=33340
+durante fd=82 sockets=4 rssKiB=59252 heapKiB=15225
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=59332 heapKiB=15305
+ciclo=44 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=59560 heapKiB=15523
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=59640 heapKiB=15603
+ciclo=45 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=59856 heapKiB=15819
+acuseMs=1 finEsperaMs=43 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=59940 heapKiB=15899
+ciclo=46 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=60176 heapKiB=16132
+acuseMs=7 finEsperaMs=35 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=60260 heapKiB=16212
+ciclo=47 ffmpegKiB=33344
+durante fd=82 sockets=4 rssKiB=60468 heapKiB=16422
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=60548 heapKiB=16502
+ciclo=48 ffmpegKiB=33348
+durante fd=82 sockets=4 rssKiB=60780 heapKiB=16723
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=60860 heapKiB=16803
+ciclo=49 ffmpegKiB=33352
+durante fd=82 sockets=4 rssKiB=61100 heapKiB=17036
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=80 sockets=2 rssKiB=61188 heapKiB=17124
+ciclo=50 ffmpegKiB=33352
+durante fd=84 sockets=4 rssKiB=62368 heapKiB=2134
+acuseMs=0 finEsperaMs=32 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62372 heapKiB=2230
+ciclo=51 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=62372 heapKiB=2446
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62372 heapKiB=2526
+ciclo=52 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=62392 heapKiB=2747
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62392 heapKiB=2836
+ciclo=53 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=62404 heapKiB=3051
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62404 heapKiB=3140
+ciclo=54 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=62412 heapKiB=3350
+acuseMs=2 finEsperaMs=39 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62424 heapKiB=3430
+ciclo=55 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=62436 heapKiB=3665
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62436 heapKiB=3737
+ciclo=56 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=62436 heapKiB=3958
+acuseMs=1 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62444 heapKiB=4046
+ciclo=57 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=62456 heapKiB=4261
+acuseMs=0 finEsperaMs=46 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62464 heapKiB=4341
+ciclo=58 ffmpegKiB=33344
+durante fd=84 sockets=4 rssKiB=62464 heapKiB=4547
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62464 heapKiB=4628
+ciclo=59 ffmpegKiB=33348
+durante fd=84 sockets=4 rssKiB=62464 heapKiB=4856
+acuseMs=0 finEsperaMs=38 hijosPendientes=0 temporales=0
+reposo fd=82 sockets=2 rssKiB=62472 heapKiB=4945
+final fd=81 sockets=1 rssKiB=62472 heapKiB=5009
+intercambios=481 EOF=481 ciclos=60
+R-03 esperas fuera del contrato de 2500 ms: 0/60

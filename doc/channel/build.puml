@@ -1,0 +1,23 @@
+@startuml
+title Cualificación experimental por revisión y perfil
+start
+:Recuperar SHA publicado en dos clones limpios;
+fork
+  :Validar fuentes y recursos en A;
+  :Generar ZIP y alias en A;
+  :Compilar puente e instalador en A;
+fork again
+  :Validar fuentes y recursos en B;
+  :Generar ZIP y alias en B;
+  :Compilar puente e instalador en B;
+end fork
+:Verificar CRC, etiquetas, Main y ZIP integrado;
+:Comparar cada archivo y sus huellas;
+if (¿Resultados idénticos?) then (sí)
+  :Conservar candidatos locales N4;
+  :Publicar manifiestos y evidencia;
+else (no)
+  :Aislar variación y conservar N3;
+endif
+stop
+@enduml

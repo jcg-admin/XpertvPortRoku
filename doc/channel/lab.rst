@@ -63,3 +63,21 @@ históricos ni un canal en un televisor.
 
 .. literalinclude:: ../../research/runs/lab.log
    :language: text
+
+Repetición y descriptores
+--------------------------
+
+Desde la raíz con build/env.sh activo ejecutar::
+
+   python3 -B research/lab.py --cycles 100
+
+En research/runs/exec02/endurance.log se registraron 481 cierres de
+481 intercambios en 60 ciclos, con esperas finales entre 30 y 46 ms.
+El aumento de 76 a 82 descriptores en reposo motivó clasificar los
+enlaces de /proc/self/fd sin publicar rutas. En descriptors.log se
+repitió con 100 ciclos y 801 cierres. Entre el primer y último reposo
+las referencias a DLL pasaron de 58 a 62 y los descriptores de tuberías
+de 11 a 13. Los dos sockets se mantuvieron y no quedaron archivos de
+sesión abiertos identificables por su ruta. Los últimos 62 reposos
+tuvieron 82 descriptores. Se desconoce la propiedad de las tuberías.
+No se infiere estabilidad de memoria a largo plazo.

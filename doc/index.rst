@@ -29,3 +29,4 @@ XpertvPortRoku
    channel/languages
    channel/lab
    channel/toolchain
+   channel/build

@@ -1,0 +1,373 @@
+{
+  "historicalDifferences": {
+    "XuperTV-v3-fixed.zip": [
+      "components/17c82.brs",
+      "components/29bd4.brs",
+      "components/5ac93.brs",
+      "components/DebugScreen.xml",
+      "components/HomeScreen.xml",
+      "components/SettingsScreen.xml",
+      "components/SetupScreen.xml",
+      "components/Tasks/68d2f.brs",
+      "components/Tasks/8f036.brs",
+      "components/Tasks/BridgeTask.brs",
+      "components/Tasks/CodecProbeTask.brs",
+      "components/VideoPlayer.xml",
+      "manifest",
+      "rsc/4d91.dat",
+      "source/a7f19.brs",
+      "source/b540f.brs"
+    ],
+    "XuperTV-vManguangua-fixed.zip": [
+      "components/17c82.brs",
+      "components/29bd4.brs",
+      "components/5ac93.brs",
+      "components/HomeScreen.xml",
+      "components/SettingsScreen.xml",
+      "components/Tasks/68d2f.brs",
+      "components/Tasks/8f036.brs",
+      "components/Tasks/BridgeTask.brs",
+      "components/Tasks/CodecProbeTask.brs",
+      "manifest",
+      "source/a7f19.brs"
+    ]
+  },
+  "managed": {
+    "Bridge.exe": {
+      "entry": "Main",
+      "methods": 77,
+      "references": [
+        "System",
+        "System.Drawing",
+        "System.Web.Extensions",
+        "System.Windows.Forms",
+        "mscorlib"
+      ],
+      "token": "0x6000012",
+      "version": "2.0.50"
+    },
+    "Installer.exe": {
+      "entry": "Main",
+      "methods": 90,
+      "references": [
+        "System",
+        "System.Core",
+        "System.Drawing",
+        "System.IO.Compression",
+        "System.Windows.Forms",
+        "System.Xml",
+        "mscorlib"
+      ],
+      "resource": {
+        "bytes": 1481716,
+        "name": "XuperTV-v3-fixed.zip",
+        "sha256": "4ed9bb586b6c30bb4b2e9e19daebae30e6d695b11c20112a0b19a410f386464e"
+      },
+      "token": "0x6000034",
+      "version": "2.0.50"
+    }
+  },
+  "passed": [
+    "bsc",
+    "xml",
+    "structure",
+    "resources",
+    "crc",
+    "sourceEntries",
+    "aliases",
+    "versions",
+    "entrypoints",
+    "embeddedBytes",
+    "windowLabels"
+  ],
+  "zipEntries": {
+    "components/03fa1.brs": [
+      3055,
+      "097cca911daaad98e6b65003e0fd6ba2cb5348586c672608ff81815766c7ae21"
+    ],
+    "components/17c82.brs": [
+      179550,
+      "92812c2cfd1ceac4b76adf8aeeaa8191a7fdde3e2306f6123af699447c81d9cf"
+    ],
+    "components/29bd4.brs": [
+      9593,
+      "c61253554abe747c05c0e7cd5b74b436452872777b3264e363e1149da7e5cb13"
+    ],
+    "components/41e70.brs": [
+      13852,
+      "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36"
+    ],
+    "components/5ac93.brs": [
+      89357,
+      "874f26437b287edfe7d000e88d7f101b14c839f38a963968f70c2915b336f4e3"
+    ],
+    "components/DebugScreen.xml": [
+      2667,
+      "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57"
+    ],
+    "components/HomeScreen.xml": [
+      14156,
+      "22ac49df8ef584012ad459727138c9b77db2ba681d1aa5339cd505143d613466"
+    ],
+    "components/MainScene.xml": [
+      1222,
+      "9032302ae20e96e5c2496c42abb65e9cdb74c79d562b82f79cb29f07c09e297e"
+    ],
+    "components/SettingsScreen.xml": [
+      4605,
+      "6edb9c9c6089185acf7c4c8c3bedf5c0c410c184c1eade533176becd314e0fe9"
+    ],
+    "components/SetupScreen.xml": [
+      1060,
+      "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc"
+    ],
+    "components/Tasks/68d2f.brs": [
+      10012,
+      "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    ],
+    "components/Tasks/7be14.brs": [
+      1329,
+      "e03bd94129c3629d4886131b89806fc3b09aa4458b62eb981641a51d6d1d3707"
+    ],
+    "components/Tasks/8f036.brs": [
+      4578,
+      "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206"
+    ],
+    "components/Tasks/9c751.brs": [
+      2566,
+      "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6"
+    ],
+    "components/Tasks/BridgeTask.brs": [
+      4273,
+      "84a3404e67ff2270c48830a55102f5b50fc76da0be78afd1525426e1f93f408c"
+    ],
+    "components/Tasks/BridgeTask.xml": [
+      523,
+      "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33"
+    ],
+    "components/Tasks/CodecProbeTask.brs": [
+      13804,
+      "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd"
+    ],
+    "components/Tasks/CodecProbeTask.xml": [
+      823,
+      "6fdd220a3d916ab5cb18c1bf99b06ccfd3e5926bc48857c4cd3689324b938021"
+    ],
+    "components/Tasks/ManifestProxy.xml": [
+      571,
+      "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87"
+    ],
+    "components/Tasks/OtaKitTask.brs": [
+      3213,
+      "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841"
+    ],
+    "components/Tasks/OtaKitTask.xml": [
+      1045,
+      "0b31ec188744b81f6285dc1fed1648a2b8d5e9356ba2115394a1bfb33dcff0ee"
+    ],
+    "components/Tasks/ProbeTask.xml": [
+      437,
+      "6866b10f5141a6eb5825208dda93a98ea424ace66eb43ddfbb50e59c01daca91"
+    ],
+    "components/Tasks/SrtTask.xml": [
+      254,
+      "1794b2171b5fd27b124d5f6ddcd3b13fdb4f5e456de1d5eff1628f998288091c"
+    ],
+    "components/Tasks/XuperTask.xml": [
+      490,
+      "91dfc5edd522373ba27ea19cd1995abb6e7aaebbe840093e6d59cc1a8d4f0b9a"
+    ],
+    "components/VideoPlayer.xml": [
+      8720,
+      "c610021ce23595ab5d0e967709d2c13cd52e52fdb978a76d5d69fa37739bec0c"
+    ],
+    "images/brand_mini.png": [
+      4894,
+      "c2f8c9b0c5afb5895f41ca7de49efc324794ac566e043386c6fee1683c19a81c"
+    ],
+    "images/brand_rail.png": [
+      16472,
+      "35f34126579583006700fa1108ebff9418c4045e92ca8037edc01cc17bbaeb51"
+    ],
+    "images/icon_focus_hd.png": [
+      56012,
+      "d0e0a409280d5f4a7924f0a3c7b38a8a57c0a346732e82ff6cfe84efd840f2df"
+    ],
+    "images/icon_side_hd.png": [
+      7885,
+      "fd1a9e2494c7ae26a008a577de18ef02fd1aec2da195cbd3ffb84f76c258204b"
+    ],
+    "images/jglcustoms_logo.png": [
+      52697,
+      "43fdbe46dca051665d87494cca6a80005a97a9bfe7442a9c7c56903bd46d43ec"
+    ],
+    "images/nav/anime.png": [
+      2567,
+      "af84d94971eee6d03e408cc8af766885b39d83c7e1a4d988e495662f413ca0c5"
+    ],
+    "images/nav/favs.png": [
+      2629,
+      "f2054aa3c086fa1029ccf1ab943bd86112d6d8e5dfb12405b94ddef6efbdbde4"
+    ],
+    "images/nav/history.png": [
+      2665,
+      "fc9aa56c20553ef983907d89ba785083373c84c77d299798106aaca94f7b8206"
+    ],
+    "images/nav/home.png": [
+      1690,
+      "8fa32b6d3482c020cbd879c7e200960107645f20d1e9e732916faa52e1a4aba6"
+    ],
+    "images/nav/kids.png": [
+      2983,
+      "271d676d48d9becd1b291a47a17e624992bdefc25b0a10ce18d9a6328e91277b"
+    ],
+    "images/nav/live.png": [
+      2400,
+      "3dd8c642bf5e72c92289b4f3a80d41fd0f20020d8e553fc5582d53e355abf9d4"
+    ],
+    "images/nav/movies.png": [
+      1664,
+      "d2716a190877049cf3be116f80f569bf3ed07730914f53d41d8e3be744babd5f"
+    ],
+    "images/nav/search.png": [
+      2013,
+      "3bfdcaf874875776cd31e96e730955ced3741d4015fa54336debb61ddc8c3f4a"
+    ],
+    "images/nav/series.png": [
+      1825,
+      "ee5c2afb00089458d74a07866a1bdfc69208a3acbca9d3d0a4ae67965f4fa2ec"
+    ],
+    "images/nav/settings.png": [
+      3195,
+      "73ac329c62a62dec60987353ef2c1ebef20af125eee071e606dff3caa79aa8ce"
+    ],
+    "images/ruco_logo.png": [
+      90096,
+      "35ffcceeaecfbb883b25f86c48ff9346657772477dbb461dd76e1015fd37c145"
+    ],
+    "images/splash_fhd.jpg": [
+      343875,
+      "4b479685ad095a8379ba4251afa26d2bb4c8f75caf409fc0d6345f1abf1006a4"
+    ],
+    "images/splash_hd.jpg": [
+      198713,
+      "4c0ad768c0e6aea04ace73e584e29a374a28b3ad5195864690c7b277832ab124"
+    ],
+    "images/ui/badge_pill.9.png": [
+      438,
+      "445093eb591588fcbb1a096978ced621fcec69c55fafcbcf7c0024242970ba13"
+    ],
+    "images/ui/card_white.9.png": [
+      722,
+      "fc763f37eae9edfa0e0b7d42cacb0c4f396b47e66a2e2d72974ceda688d1dfac"
+    ],
+    "images/ui/categories.png": [
+      690,
+      "7f2a2e083406ecec9609ce5d0109b5656a3f918b7ceb4e381317a6cf53574202"
+    ],
+    "images/ui/focus_ring.9.png": [
+      885,
+      "5c8b8275e9797f113a27ae40e5d9f768ef7ad2cce849c47d4ec8f6ef4c92bdc3"
+    ],
+    "images/ui/fullscreen.png": [
+      904,
+      "54838f7c85e416a97e3995ac9c43827260c5a25f0ecc44c0aba6825804c3d47d"
+    ],
+    "images/ui/lock.png": [
+      2056,
+      "dd32dac86e106e9a7dc7ac570cbf2264864f4b9eeddb94ccbf67fc88a39487a0"
+    ],
+    "images/ui/pill_white.9.png": [
+      656,
+      "e634c46af141712b6b627f66c33ba7b96174399d116153e032615eb6c7d4de8d"
+    ],
+    "images/ui/play.png": [
+      616,
+      "a53084cd1a59b89ed042fa421ee32ebd0523a10c272d5cf33a7df6d5f57aee9a"
+    ],
+    "images/ui/poster_placeholder.png": [
+      1781,
+      "dd5ea4157150c2f437b768db2e78c8b767944f58d7be8285cb335a0ca55ba246"
+    ],
+    "images/ui/star_dark.png": [
+      1447,
+      "10510601183447365da3c7104edbc72db2a16838917b749ed2a7a79263f4b598"
+    ],
+    "images/ui/star_gold.png": [
+      2005,
+      "3ca344e94e41ac6c4c6bcf9456d8e24b049eac6bc43307d7ffa69f2b14c18121"
+    ],
+    "images/ui/star_outline.png": [
+      2539,
+      "9b1dae814b91b51af90aaf4c12b55f7727e14c5ad5b397c8c2ae78cba34a0263"
+    ],
+    "images/ui/star_white.png": [
+      1298,
+      "e5c054e7aadce2d1257d9f3656675f32ccd0036ba831d134aa26aefdf29fd531"
+    ],
+    "images/ui_rail_identity_fhd.png": [
+      22754,
+      "087af1650bc109bb1d40de92e1d10bb3b1fa649ed49a04734422be68d56aba56"
+    ],
+    "manifest": [
+      446,
+      "77afd376f1f2e7e10ce31cccf5f0cc3480c77a31316e559df24b279726207c1e"
+    ],
+    "rsc/4d91.dat": [
+      23872,
+      "b8f6f0a7ad0019a934e4021a9540dfe0b8d6a3c4896530ed0f9895f1b6a7629c"
+    ],
+    "rsc/intro.mp3": [
+      125884,
+      "e84091ea5ddb92a013d186c2bd1a51b060c3b1b35024875922842c3c74722e73"
+    ],
+    "rsc/vod_codecs.json": [
+      776453,
+      "3e0bc868dbec399591af0eda92c0d1ae39354ef950eabcb4a8c05b53ff7fd31a"
+    ],
+    "source/19d6e.brs": [
+      11507,
+      "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    ],
+    "source/64be0.brs": [
+      423,
+      "e100a798f6de84193aa5effeff3239724314550eb973d66dc7abeaaba2d94f4f"
+    ],
+    "source/72ab4.brs": [
+      10463,
+      "88b8ed68d45569706026502babdbb6020a5a2ef39fdab5b31728d5923375e834"
+    ],
+    "source/8ce21.brs": [
+      398,
+      "a7bb40117ca105f1c4a06180f15458d9f06c734419ca7329143d9d8615957f4c"
+    ],
+    "source/a7f19.brs": [
+      5631,
+      "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+    ],
+    "source/b540f.brs": [
+      2835,
+      "ec61ac2dfc7e8cdd498d800ef9a5d04bedf26204c5d6659803975ad33de6b759"
+    ],
+    "source/c31d8.brs": [
+      154,
+      "990b53682990e0b7bdb1c7c5e21f9ceb089f3ebe7c44ddcefd285db2609968fa"
+    ],
+    "source/d29a3.brs": [
+      1605,
+      "721fb86fb8708fa3144778b8acc12d73462fda284886bde9b20fd1357756bf9d"
+    ],
+    "source/e4b72.brs": [
+      5187,
+      "0c6418edc62730b0d595f5da6fe135b85762ef3886351ccd8d63307e6e75723d"
+    ],
+    "source/f08ac.brs": [
+      7398,
+      "1615030b6b7e256d1a9e7566365417bedd306cf25b11912ea2e011df6263de59"
+    ],
+    "source/main.brs": [
+      398,
+      "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+    ]
+  }
+}

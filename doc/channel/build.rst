@@ -1,0 +1,109 @@
+Construcción y recuperación de candidatos
+==========================================
+
+XPR-EXEC-02 · WS19 a WS24. La versión experimental 2.0.50 combina
+el SHA completo y el perfil. La evidencia se guarda en una revisión
+posterior a la entrada que identifica.
+
+.. image:: build.svg
+   :alt: Dos clones, validación del paquete integrado y comparación binaria
+
+Recuperación desde GitHub
+--------------------------
+
+Con los prerrequisitos de :doc:`toolchain`, desde la raíz en Bash::
+
+   bash research/bootstrap.sh
+   bash build/provision.sh
+   source build/env.sh
+   rev=977f4dad21ab4b706a2e883cf3ead0f6d82cc866
+   bash build/recover.sh "$rev" optimized
+   bash build/recover.sh "$rev" diagnostic
+
+Cada ejecución informa dónde conserva el clon y los resultados.
+Verifica las ocho huellas de build/manifests del perfil seleccionado.
+Para crear otro candidato desde una revisión limpia y confirmada::
+
+   python3 -B build/candidates.py
+   dir="dist/experimental/$(git rev-parse HEAD)-optimized"
+   python3 -B build/candidates.py --check "$dir"
+   python3 -B build/contracts.py "$dir"
+   python3 -B build/reconcile.py "$dir" > /tmp/matrix.json
+
+Usar --output con destinos nuevos en clones distintos y comparar con::
+
+   python3 -B build/candidates.py --compare "$uno" "$dos"
+
+Preparar clones independientes es responsabilidad del operador.
+Comparar dos copias del mismo resultado carece de valor probatorio.
+
+Resultados y alcance
+---------------------
+
+CC01–04, E01–04. :doc:`provenance` identifica los cuatro originales
+ART-001 a ART-004 en N1 individualmente. :doc:`managed` inventaría
+164 cuerpos y 8215 instrucciones. Se desensambló CIL sin convertir
+métodos completos a C# ni ejecutar originales. Se desconoce el
+compilador histórico exacto.
+
+CC05–09, E05–07. research/runs/exec02/matrix.json compara A (fuentes
+69e04d3 recompiladas con Roslyn actual y ZIP v3 de ese árbol), B
+(binarios distribuidos) y C (optimizado). A añade atributos de versión
+de prueba. Cada par muestra firmas compartidas con cuerpo coincidente
+o normalizado equivalente, seguidas de las compartidas con cambios.
+El JSON separa las altas y bajas.
+
+.. csv-table::
+   :header: Programa, A/B, A/C, B/C
+
+   Puente, 14/25, 35/11, 12/27
+   Instalador, 22/30, 45/12, 22/30
+
+N2 es parcial. :doc:`languages` recupera el sondeo y la prioridad de
+idioma conservando pistas adicionales. En B había un límite de cuatro
+y grupos separados. Queda validar esa presentación. El instalador de C
+deriva la versión del ZIP y conserva las correcciones de :doc:`installer`.
+Las firmas incluyen métodos generados. No prueban equivalencia funcional.
+
+CC10–16, E08–13. build/profile.json selecciona C# 5, net48 y WinExe
+AnyCPU. Se extraen blobs en privado. Se actualizan manifest y dos
+etiquetas XML. El puente deja de anunciar v47 en el candidato. Ambos
+títulos identifican el experimento. Se verifican las cadenas en PE.
+El ZIP de 72 entradas usa DEFLATE 6, orden estable y fecha de 1980.
+Cambian 16 rutas respecto a v3 y 11 respecto a Manguangua. En C los
+dos nombres son alias de Channel.zip. El instalador integra sus
+1481716 bytes bajo el nombre lógico XuperTV-v3-fixed.zip.
+
+CC17–21, E14–16. Tres clones limpios de GitHub en rutas distintas
+produjeron los mismos nueve archivos optimizados, incluidas evidencias.
+Una segunda instalación del SDK reprodujo esos resultados. Dos
+construcciones diagnostic coincidieron entre sí. Comparten el ZIP con
+optimized y difieren en ambos PE al desactivar la optimización.
+Se usó un mismo anfitrión Linux. El SBOM enumera referencias directas,
+FFmpeg y Roku OS. Quedan dependencias transitivas sin fijar.
+El manifiesto registra N3 al construir. La comparación posterior
+acredita **N4 para Bridge.exe, Installer.exe, Channel.zip y cada
+alias en ambos perfiles**. Véase también research/runs/exec02/diagnostic.json.
+
+.. literalinclude:: ../../research/runs/exec02/reproducibility.json
+   :language: json
+
+CC22–25, E17 y E19. En el clon limpio 31 de 32 comprobaciones pasaron.
+compare devolvió 1 por diferencias históricas del ZIP sin estampar.
+Véanse outcomes.json, compare.log y status.json en research/runs/exec02.
+Los once controles de contracts.log rechazaron nueve archivos alterados,
+una entrada extra y un recurso diferente. :doc:`transports`,
+:doc:`reach` y :doc:`lab` separan el relay de medios, la escucha y
+los clientes. No se observó un túnel genérico en esos recorridos.
+
+CC26, E18. N5 sigue abierto para todos los candidatos. Antes de N6
+ejecutar los formularios en Windows aislado con servicios simulados,
+verificar selección de paquete, cancelación, fallos, reproducción y
+retiro de temporales. Validar el canal en simulación y preparar datos
+sintéticos, registro de recursos y reversión para una prueba física
+autorizada. N6 y N7 requieren decisión posterior. Se excluyen instalación,
+distribución y OTA real. Faltan derechos de redistribución por verificar.
+
+CC27–30, E20–21. Véanse :doc:`../project_manager/dashboard` y
+:doc:`../project_manager/lessons-learned/quality`. Las huellas
+identifican contenido. La autenticidad requiere una referencia confiable.

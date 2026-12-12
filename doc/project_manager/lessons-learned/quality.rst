@@ -35,3 +35,12 @@ Para trabajos paralelos asignar cada archivo a un responsable o acordar
 los métodos compartidos. Antes de publicar, probar el árbol que se va a
 enviar y repetir el conjunto tras conciliar los lotes. Mantener separados
 los códigos de diferencias históricas, bloqueos y regresiones.
+
+Reproducción de artefactos
+--------------------------
+
+Comparar título visible, versión CLR y recurso durante la construcción.
+Una versión correcta en PE dejó pasar una etiqueta v47. Conservar el SHA
+de entrada en una revisión anterior a la evidencia. Recompilar las
+fuentes antiguas y actuales con las mismas opciones y cotejar ambas con
+la distribución. Probar la recuperación contra huellas publicadas.

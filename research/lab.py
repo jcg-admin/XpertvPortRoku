@@ -27,8 +27,14 @@ LAB = r"""
     static int Sample(string stage) {
         var entries = Directory.GetFiles("/proc/self/fd");
         int sockets = entries.Count(f => new FileInfo(f).LinkTarget?.StartsWith("socket:") == true);
+        var groups = entries.Select(f => new FileInfo(f).LinkTarget).GroupBy(target =>
+            target == null ? "closed" : target.StartsWith("socket:") ? "socket" :
+            target.StartsWith("pipe:") ? "pipe" : target.StartsWith("anon_inode:") ? "anonymous" :
+            target.EndsWith(".dll") ? "assembly" : target.Contains("/cycle") ? "session" : "other");
+        var types = string.Join(" ", groups.OrderBy(g => g.Key).Select(g => g.Key+"="+g.Count()));
+        if (stage == "reposo") Check(!groups.Any(g => g.Key == "session"), "archivo pendiente");
         using var self = Process.GetCurrentProcess();
-        Console.WriteLine($"{stage} fd={entries.Length} sockets={sockets} rssKiB={self.WorkingSet64/1024} heapKiB={GC.GetTotalMemory(false)/1024}");
+        Console.WriteLine($"{stage} fd={entries.Length} sockets={sockets} rssKiB={self.WorkingSet64/1024} heapKiB={GC.GetTotalMemory(false)/1024} {types}");
         return sockets;
     }
 
@@ -97,7 +103,7 @@ LAB = r"""
         if (!regression) Check(elapsed < 2500, "espera de segmento tras detener");
     }
 
-    void Run(bool regression) {
+    void Run(bool regression, int cycles) {
         ThreadPool.SetMinThreads(16,16);
         listener = new TcpListener(IPAddress.Loopback,0);
         listener.Start();
@@ -106,7 +112,7 @@ LAB = r"""
         try {
             Exchange("GET /ping",200);
             before = Sample("inicial");
-            for(int i=0; i<3; i++) {
+            for(int i=0; i<cycles; i++) {
                 Cycle(i, regression);
                 Check(Sample("reposo")==before, "sockets pendientes");
             }
@@ -115,10 +121,10 @@ LAB = r"""
             listener.Stop();
         }
         Check(Sample("final")==before-1, "listener");
-        Check(exchanges==25, "intercambios");
-        Console.WriteLine($"intercambios={exchanges} EOF={exchanges} ciclos=3");
+        Check(exchanges==1+8*cycles, "intercambios");
+        Console.WriteLine($"intercambios={exchanges} EOF={exchanges} ciclos={cycles}");
     }
-    static void Main(string[] args) { new LocalBridge().Run(args.Length>0); }
+    static void Main(string[] args) { new LocalBridge().Run(args.Length>1, int.Parse(args[0])); }
 }
 """
 
@@ -126,7 +132,11 @@ LAB = r"""
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("--baseline", action="store_true")
-    historical = args.parse_args().baseline
+    args.add_argument("--cycles", type=int, default=3)
+    options = args.parse_args()
+    historical, cycles = options.baseline, options.cycles
+    if not 1 <= cycles <= 500:
+        args.error("Usar entre 1 y 500 ciclos")
     source = (subprocess.check_output(["git", "show", BASE + ":" + SOURCE.relative_to(ROOT).as_posix()],
                                       cwd=ROOT, text=True) if historical else SOURCE.read_text())
     methods = []
@@ -154,14 +164,14 @@ def main():
         subprocess.run([sdk, compiler, "-nologo", "-out:Lab.dll",
                         *("-r:" + str(dll) for dll in refs.glob("8.*/ref/net8.0/*.dll")), "Lab.cs"],
                        cwd=tmp, env=env, check=True, timeout=30)
-        run = subprocess.run([sdk, "Lab.dll", *(["baseline"] if historical else [])],
-                             cwd=tmp, env=env, check=True, text=True, stdout=subprocess.PIPE, timeout=45)
+        run = subprocess.run([sdk, "Lab.dll", str(cycles), *(["baseline"] if historical else [])],
+                             cwd=tmp, env=env, check=True, text=True, stdout=subprocess.PIPE, timeout=15 + 10 * cycles)
         print(run.stdout, end="")
         waits = [int(ms) for ms in re.findall(r"finEsperaMs=(\d+)", run.stdout)]
-        if len(waits) != 3:
+        if len(waits) != cycles:
             raise ValueError("Faltan mediciones")
         failures = sum(ms >= 2500 for ms in waits)
-        print(f"R-03 esperas fuera del contrato de 2500 ms: {failures}/3")
+        print(f"R-03 esperas fuera del contrato de 2500 ms: {failures}/{cycles}")
         return int(bool(failures))
 
 

@@ -1,0 +1,17 @@
+WS23 actual d367e81a1e70d4fc3c62e7c8a950d1a74ac11ca259ccb441cc58046056f11fce
+inicial fd=69 sockets=2 rssKiB=36360 heapKiB=468
+ciclo=0 ffmpegKiB=33352
+durante fd=78 sockets=4 rssKiB=38576 heapKiB=1286
+acuseMs=1 finEsperaMs=36 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=40724 heapKiB=1406
+ciclo=1 ffmpegKiB=33352
+durante fd=78 sockets=4 rssKiB=41000 heapKiB=1897
+acuseMs=2 finEsperaMs=33 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=43340 heapKiB=1985
+ciclo=2 ffmpegKiB=33348
+durante fd=78 sockets=4 rssKiB=43608 heapKiB=2360
+acuseMs=0 finEsperaMs=37 hijosPendientes=0 temporales=0
+reposo fd=76 sockets=2 rssKiB=44060 heapKiB=2441
+final fd=75 sockets=1 rssKiB=44124 heapKiB=2505
+intercambios=25 EOF=25 ciclos=3
+R-03 esperas fuera del contrato de 2500 ms: 0/3
