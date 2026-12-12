@@ -147,3 +147,11 @@ XPR-EXEC-02 · Reconstrucción y cualificación
 * T22 · WS23–24. Dos perfiles en N4. Recuperar con build/recover.sh.
   Pendientes N5 en Windows, comprobación de grupos de audio y seguimiento
   de tuberías. No iniciar N6 ni N7 sin decisión de dirección.
+
+XPR-EXEC-03 · Recuperación y comportamiento
+--------------------------------------------
+
+* T23 · :doc:`../channel/recovery` conserva 527 pares de ruta y objeto.
+  Base 497e95b. Queda sin acreditar una captura temporal HLS.
+* T24 · :doc:`../channel/groups` contrasta 4 y 6 pistas en FFmpeg.
+  Conservar seis y validar selección antes de cambiar el empaquetado.

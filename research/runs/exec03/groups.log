@@ -1,0 +1,10 @@
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+Entrada PID ['0x101', '0x102', '0x103', '0x104', '0x105', '0x106'] canales [1, 1, 6, 1, 1, 1]
+Cancelación FFmpeg observado y retirado, mapa alterno
+Expiración FFmpeg observado y retirado, mapa alterno
+Sondeo .NET ['0:a:2?', '0:a:4?', '0:a:1?', '0:a:3?', '0:a:5?', '0:a:0?']
+Plantilla previa a sustituir el mapa
+Actual LaunchTranscode -map 0:v:0 -map 0:a? -vf "scale=-2:min(1080\,ih),format=yuv420p" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename "seg_%05d.ts" "index.m3u8"
+Actual 6 audios estéreo, lista simple [600, 800, 500, 700, 900, 400] Hz
+Control agrupado 4 idiomas ['spa', 'spa', 'eng', 'und'] Hz [600, 800, 500, 700] omitidos [900, 400]
+Control agrupado 6 idiomas ['spa', 'spa', 'eng', 'und', 'fra', 'por'] Hz [600, 800, 500, 700, 900, 400] omitidos []

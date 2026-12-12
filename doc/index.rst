@@ -30,3 +30,5 @@ XpertvPortRoku
    channel/lab
    channel/toolchain
    channel/build
+   channel/groups
+   channel/recovery
