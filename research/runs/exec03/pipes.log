@@ -1,0 +1,12 @@
+strace -- version 6.13
+8.0.34
+control WS23 actual 82ab92ff70c7ef472ca8bd9eeeaf21963f9e3a4372970d03a0bb0f8f0c7d4c03
+ciclos 3 inicio forced GC 1 extremos 11 13
+hilo principal pipe2 flags 0 CoreCLR 0x61a176 hijos con el par 0
+intercambios=25 EOF=25 ciclos=3
+R-03 esperas fuera del contrato de 2500 ms: 0/3
+natural WS23 actual 7d4f7c288a97039e20c9d5d53d62f888f2c58ab6a1e2051a6d85d25f2839d1e1
+ciclos 64 inicio reposo GC 1 extremos 11 13
+hilo principal pipe2 flags 0 CoreCLR 0x61a176 hijos con el par 0
+intercambios=513 EOF=513 ciclos=64
+R-03 esperas fuera del contrato de 2500 ms: 0/64

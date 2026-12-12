@@ -155,3 +155,7 @@ XPR-EXEC-03 · Recuperación y comportamiento
   Base 497e95b. Queda sin acreditar una captura temporal HLS.
 * T24 · :doc:`../channel/groups` contrasta 4 y 6 pistas en FFmpeg.
   Conservar seis y validar selección antes de cambiar el empaquetado.
+* T25 · :doc:`../channel/pipes` identifica la tubería de CoreCLR.
+  Corregido el sondeo de codificadores que dejaba tres procesos.
+* T26 · :doc:`../channel/installer_contracts` corrige dos salidas HTTP.
+  39 de 39 casos controlados. Pendientes transporte y formularios Windows.

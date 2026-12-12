@@ -32,3 +32,5 @@ XpertvPortRoku
    channel/build
    channel/groups
    channel/recovery
+   channel/pipes
+   channel/installer_contracts

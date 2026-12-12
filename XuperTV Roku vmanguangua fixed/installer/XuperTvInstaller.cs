@@ -741,6 +741,11 @@ namespace XuperTvInstaller
                     return d;
                 }
             }
+            catch (WebException ex)
+            {
+                if (ex.Response != null) ex.Response.Dispose();
+                return null;
+            }
             catch { return null; }
         }
 
@@ -942,6 +947,11 @@ namespace XuperTvInstaller
                     req.Timeout = 3000;
                     using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse()) { }
                     Log("Comando 'Abrir XuperTV' enviado al televisor.");
+                }
+                catch (WebException ex)
+                {
+                    if (ex.Response != null) ex.Response.Dispose();
+                    Log("No se pudo abrir en TV: " + ex.Message);
                 }
                 catch (Exception ex)
                 {

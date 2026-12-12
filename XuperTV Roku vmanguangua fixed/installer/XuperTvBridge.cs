@@ -1032,8 +1032,20 @@ namespace XuperTvBridge
                     };
                     using (Process p = Process.Start(psi))
                     {
-                        p.WaitForExit(3500);
-                        if (p.HasExited && p.ExitCode == 0) return cand;
+                        try
+                        {
+                            // Drain diagnostics while the probe runs so a full pipe cannot stall it.
+                            p.BeginErrorReadLine();
+                            if (p.WaitForExit(3500) && p.ExitCode == 0) return cand;
+                        }
+                        finally
+                        {
+                            if (!p.HasExited)
+                            {
+                                p.Kill();
+                                p.WaitForExit(500);
+                            }
+                        }
                     }
                 }
                 catch { }

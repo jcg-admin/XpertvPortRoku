@@ -6678,7 +6678,7 @@ installer/XuperTvBridge.cs	143	InitializeUi	call	StopServer@installer/XuperTvBri
 installer/XuperTvBridge.cs	146	InitializeUi	call	MakeBtn@installer/XuperTvBridge.cs:169
 installer/XuperTvBridge.cs	147		event	Click
 installer/XuperTvBridge.cs	147	InitializeUi	call	KillActiveStream@installer/XuperTvBridge.cs:758
-installer/XuperTvBridge.cs	147	InitializeUi	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	147	InitializeUi	call	SetStreamLabel@installer/XuperTvBridge.cs:1056
 installer/XuperTvBridge.cs	150	InitializeUi	call	MakeBtn@installer/XuperTvBridge.cs:169
 installer/XuperTvBridge.cs	151		event	Click
 installer/XuperTvBridge.cs	151	InitializeUi.Click	callback	BtnFirewall_Click@installer/XuperTvBridge.cs:940
@@ -6696,18 +6696,18 @@ installer/XuperTvBridge.cs	194	BeginSetup	call	DetectEncoder@installer/XuperTvBr
 installer/XuperTvBridge.cs	196	BeginSetup	call	CleanupOldTempDirs@installer/XuperTvBridge.cs:798
 installer/XuperTvBridge.cs	197	BeginSetup	external-or-unknown	Action
 installer/XuperTvBridge.cs	197	BeginSetup	external-or-unknown	BeginInvoke
-installer/XuperTvBridge.cs	205	BeginSetup	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	205	BeginSetup	call	Log@installer/XuperTvBridge.cs:1062
 installer/XuperTvBridge.cs	210	BeginSetup	call	StartServer@installer/XuperTvBridge.cs:215
 installer/XuperTvBridge.cs	215		routine	StartServer
 installer/XuperTvBridge.cs	220	StartServer	external-or-unknown	TcpListener
 installer/XuperTvBridge.cs	223	StartServer	external-or-unknown	Thread
 installer/XuperTvBridge.cs	223	StartServer	worker	AcceptLoop@installer/XuperTvBridge.cs:259
-installer/XuperTvBridge.cs	229	StartServer	call	Log@installer/XuperTvBridge.cs:1050
-installer/XuperTvBridge.cs	235	StartServer	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	229	StartServer	call	Log@installer/XuperTvBridge.cs:1062
+installer/XuperTvBridge.cs	235	StartServer	call	Log@installer/XuperTvBridge.cs:1062
 installer/XuperTvBridge.cs	239		routine	StopServer
 installer/XuperTvBridge.cs	243	StopServer	call	KillActiveStream@installer/XuperTvBridge.cs:758
-installer/XuperTvBridge.cs	248	StopServer	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
-installer/XuperTvBridge.cs	249	StopServer	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	248	StopServer	call	SetStreamLabel@installer/XuperTvBridge.cs:1056
+installer/XuperTvBridge.cs	249	StopServer	call	Log@installer/XuperTvBridge.cs:1062
 installer/XuperTvBridge.cs	252		routine	ShutdownAll
 installer/XuperTvBridge.cs	256	ShutdownAll	call	KillActiveStream@installer/XuperTvBridge.cs:758
 installer/XuperTvBridge.cs	259		routine	AcceptLoop
@@ -6741,7 +6741,7 @@ installer/XuperTvBridge.cs	428	HandleClient	call	ReadHttpRequest@installer/Xuper
 installer/XuperTvBridge.cs	435	HandleClient	external-or-unknown	JavaScriptSerializer
 installer/XuperTvBridge.cs	443	HandleClient	call	SendJson@installer/XuperTvBridge.cs:907
 installer/XuperTvBridge.cs	449	HandleClient	call	KillActiveStream@installer/XuperTvBridge.cs:758
-installer/XuperTvBridge.cs	450	HandleClient	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	450	HandleClient	call	SetStreamLabel@installer/XuperTvBridge.cs:1056
 installer/XuperTvBridge.cs	451	HandleClient	call	SendJson@installer/XuperTvBridge.cs:907
 installer/XuperTvBridge.cs	459	HandleClient	call	HandleSession@installer/XuperTvBridge.cs:475
 installer/XuperTvBridge.cs	465	HandleClient	call	HandleHlsFile@installer/XuperTvBridge.cs:691
@@ -6757,8 +6757,8 @@ installer/XuperTvBridge.cs	518	HandleSession	external-or-unknown	foreach
 installer/XuperTvBridge.cs	518	HandleSession	external-or-unknown	in
 installer/XuperTvBridge.cs	520	HandleSession	call	ToStrDict@installer/XuperTvBridge.cs:928
 installer/XuperTvBridge.cs	523	HandleSession	call	ToStrDict@installer/XuperTvBridge.cs:928
-installer/XuperTvBridge.cs	525	HandleSession	call	Log@installer/XuperTvBridge.cs:1050
-installer/XuperTvBridge.cs	526	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	525	HandleSession	call	Log@installer/XuperTvBridge.cs:1062
+installer/XuperTvBridge.cs	526	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1056
 installer/XuperTvBridge.cs	530	HandleSession	call	KillActiveStream@installer/XuperTvBridge.cs:758
 installer/XuperTvBridge.cs	539	HandleSession	call	ProbeAudioTracks@installer/XuperTvBridge.cs:358
 installer/XuperTvBridge.cs	540	HandleSession	external-or-unknown	foreach
@@ -6766,12 +6766,12 @@ installer/XuperTvBridge.cs	543	HandleSession	call	GetBridgeTempRoot@installer/Xu
 installer/XuperTvBridge.cs	544	HandleSession	call	CanStart@installer/XuperTvBridge.cs:571
 installer/XuperTvBridge.cs	546	HandleSession	call	CanStart@installer/XuperTvBridge.cs:571
 installer/XuperTvBridge.cs	546	HandleSession	call	LaunchTranscode@installer/XuperTvBridge.cs:579
-installer/XuperTvBridge.cs	550	HandleSession	call	Log@installer/XuperTvBridge.cs:1050
-installer/XuperTvBridge.cs	551	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	550	HandleSession	call	Log@installer/XuperTvBridge.cs:1062
+installer/XuperTvBridge.cs	551	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1056
 installer/XuperTvBridge.cs	553	HandleSession	call	SendJson@installer/XuperTvBridge.cs:907
 installer/XuperTvBridge.cs	558	HandleSession	call	KillActiveStream@installer/XuperTvBridge.cs:758
 installer/XuperTvBridge.cs	563	HandleSession	external-or-unknown	lock
-installer/XuperTvBridge.cs	567	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1044
+installer/XuperTvBridge.cs	567	HandleSession	call	SetStreamLabel@installer/XuperTvBridge.cs:1056
 installer/XuperTvBridge.cs	568	HandleSession	call	SendJson@installer/XuperTvBridge.cs:907
 installer/XuperTvBridge.cs	571		routine	CanStart
 installer/XuperTvBridge.cs	573	CanStart	external-or-unknown	lock
@@ -6782,17 +6782,17 @@ installer/XuperTvBridge.cs	591	LaunchTranscode	external-or-unknown	min
 installer/XuperTvBridge.cs	595	LaunchTranscode	external-or-unknown	min
 installer/XuperTvBridge.cs	599	LaunchTranscode	external-or-unknown	min
 installer/XuperTvBridge.cs	624		event	ErrorDataReceived
-installer/XuperTvBridge.cs	627	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	627	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1062
 installer/XuperTvBridge.cs	629		event	Exited
 installer/XuperTvBridge.cs	631	LaunchTranscode	external-or-unknown	lock
 installer/XuperTvBridge.cs	639	LaunchTranscode	external-or-unknown	lock
 installer/XuperTvBridge.cs	641	LaunchTranscode	call	CanStart@installer/XuperTvBridge.cs:571
-installer/XuperTvBridge.cs	660	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	660	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1062
 installer/XuperTvBridge.cs	667	LaunchTranscode	call	CanStart@installer/XuperTvBridge.cs:571
 installer/XuperTvBridge.cs	671	LaunchTranscode	call	ReadSharedText@installer/XuperTvBridge.cs:811
 installer/XuperTvBridge.cs	673	LaunchTranscode	external-or-unknown	FileInfo
-installer/XuperTvBridge.cs	681	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1050
-installer/XuperTvBridge.cs	687	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	681	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1062
+installer/XuperTvBridge.cs	687	LaunchTranscode	call	Log@installer/XuperTvBridge.cs:1062
 installer/XuperTvBridge.cs	691		routine	HandleHlsFile
 installer/XuperTvBridge.cs	697	HandleHlsFile	call	SendText@installer/XuperTvBridge.cs:912
 installer/XuperTvBridge.cs	704	HandleHlsFile	external-or-unknown	lock
@@ -6826,8 +6826,8 @@ installer/XuperTvBridge.cs	917		routine	SendBytes
 installer/XuperTvBridge.cs	928		routine	ToStrDict
 installer/XuperTvBridge.cs	933	ToStrDict	external-or-unknown	foreach
 installer/XuperTvBridge.cs	940		routine	BtnFirewall_Click
-installer/XuperTvBridge.cs	954	BtnFirewall_Click	call	Log@installer/XuperTvBridge.cs:1050
-installer/XuperTvBridge.cs	959	BtnFirewall_Click	call	Log@installer/XuperTvBridge.cs:1050
+installer/XuperTvBridge.cs	954	BtnFirewall_Click	call	Log@installer/XuperTvBridge.cs:1062
+installer/XuperTvBridge.cs	959	BtnFirewall_Click	call	Log@installer/XuperTvBridge.cs:1062
 installer/XuperTvBridge.cs	963		routine	DetectLanIp
 installer/XuperTvBridge.cs	967	DetectLanIp	external-or-unknown	foreach
 installer/XuperTvBridge.cs	972	DetectLanIp	external-or-unknown	foreach
@@ -6835,15 +6835,15 @@ installer/XuperTvBridge.cs	987		routine	FindFfmpeg
 installer/XuperTvBridge.cs	993	FindFfmpeg	external-or-unknown	foreach
 installer/XuperTvBridge.cs	1019		routine	DetectEncoder
 installer/XuperTvBridge.cs	1021	DetectEncoder	external-or-unknown	foreach
-installer/XuperTvBridge.cs	1044		routine	SetStreamLabel
-installer/XuperTvBridge.cs	1046	SetStreamLabel	external-or-unknown	Action
-installer/XuperTvBridge.cs	1046	SetStreamLabel	external-or-unknown	BeginInvoke
-installer/XuperTvBridge.cs	1050		routine	Log
-installer/XuperTvBridge.cs	1055	Log	call	AppendLog@installer/XuperTvBridge.cs:1063
-installer/XuperTvBridge.cs	1055	Log	external-or-unknown	Action
-installer/XuperTvBridge.cs	1055	Log	external-or-unknown	BeginInvoke
-installer/XuperTvBridge.cs	1059	Log	call	AppendLog@installer/XuperTvBridge.cs:1063
-installer/XuperTvBridge.cs	1063		routine	AppendLog
+installer/XuperTvBridge.cs	1056		routine	SetStreamLabel
+installer/XuperTvBridge.cs	1058	SetStreamLabel	external-or-unknown	Action
+installer/XuperTvBridge.cs	1058	SetStreamLabel	external-or-unknown	BeginInvoke
+installer/XuperTvBridge.cs	1062		routine	Log
+installer/XuperTvBridge.cs	1067	Log	call	AppendLog@installer/XuperTvBridge.cs:1075
+installer/XuperTvBridge.cs	1067	Log	external-or-unknown	Action
+installer/XuperTvBridge.cs	1067	Log	external-or-unknown	BeginInvoke
+installer/XuperTvBridge.cs	1071	Log	call	AppendLog@installer/XuperTvBridge.cs:1075
+installer/XuperTvBridge.cs	1075		routine	AppendLog
 installer/XuperTvInstaller.cs	0		file	.cs
 installer/XuperTvInstaller.cs	1		assembly-use	System
 installer/XuperTvInstaller.cs	2		assembly-use	System.Collections.Generic
@@ -6927,7 +6927,7 @@ installer/XuperTvInstaller.cs	165	InitializeUi	external-or-unknown	Point
 installer/XuperTvInstaller.cs	168	InitializeUi	external-or-unknown	Point
 installer/XuperTvInstaller.cs	169	InitializeUi	external-or-unknown	Size
 installer/XuperTvInstaller.cs	175		event	SelectedIndexChanged
-installer/XuperTvInstaller.cs	181	InitializeUi	call	ShowDeviceInfo@installer/XuperTvInstaller.cs:753
+installer/XuperTvInstaller.cs	181	InitializeUi	call	ShowDeviceInfo@installer/XuperTvInstaller.cs:758
 installer/XuperTvInstaller.cs	186	InitializeUi	external-or-unknown	Point
 installer/XuperTvInstaller.cs	187	InitializeUi	call	CreateTextBox@installer/XuperTvInstaller.cs:318
 installer/XuperTvInstaller.cs	190	InitializeUi	external-or-unknown	Point
@@ -6938,7 +6938,7 @@ installer/XuperTvInstaller.cs	204	InitializeUi	external-or-unknown	Point
 installer/XuperTvInstaller.cs	207		event	CheckedChanged
 installer/XuperTvInstaller.cs	210	InitializeUi	call	CreateButton@installer/XuperTvInstaller.cs:330
 installer/XuperTvInstaller.cs	211		event	Click
-installer/XuperTvInstaller.cs	211	InitializeUi.Click	callback	BtnTest_Click@installer/XuperTvInstaller.cs:771
+installer/XuperTvInstaller.cs	211	InitializeUi.Click	callback	BtnTest_Click@installer/XuperTvInstaller.cs:776
 installer/XuperTvInstaller.cs	218	InitializeUi	external-or-unknown	Point
 installer/XuperTvInstaller.cs	219	InitializeUi	external-or-unknown	Size
 installer/XuperTvInstaller.cs	226	InitializeUi	call	CreateCard@installer/XuperTvInstaller.cs:299
@@ -6960,10 +6960,10 @@ installer/XuperTvInstaller.cs	256		event	Click
 installer/XuperTvInstaller.cs	264	InitializeUi	call	CreateButton@installer/XuperTvInstaller.cs:330
 installer/XuperTvInstaller.cs	265	InitializeUi	external-or-unknown	Font
 installer/XuperTvInstaller.cs	266		event	Click
-installer/XuperTvInstaller.cs	266	InitializeUi.Click	callback	BtnInstall_Click@installer/XuperTvInstaller.cs:824
+installer/XuperTvInstaller.cs	266	InitializeUi.Click	callback	BtnInstall_Click@installer/XuperTvInstaller.cs:829
 installer/XuperTvInstaller.cs	269	InitializeUi	call	CreateButton@installer/XuperTvInstaller.cs:330
 installer/XuperTvInstaller.cs	270		event	Click
-installer/XuperTvInstaller.cs	270	InitializeUi.Click	callback	BtnLaunch_Click@installer/XuperTvInstaller.cs:931
+installer/XuperTvInstaller.cs	270	InitializeUi.Click	callback	BtnLaunch_Click@installer/XuperTvInstaller.cs:936
 installer/XuperTvInstaller.cs	277	InitializeUi	external-or-unknown	Point
 installer/XuperTvInstaller.cs	278	InitializeUi	external-or-unknown	Size
 installer/XuperTvInstaller.cs	286	InitializeUi	external-or-unknown	Point
@@ -7038,88 +7038,89 @@ installer/XuperTvInstaller.cs	700	GetLocalSubnets	external-or-unknown	foreach
 installer/XuperTvInstaller.cs	718		routine	QueryDeviceInfo
 installer/XuperTvInstaller.cs	725	QueryDeviceInfo	external-or-unknown	StreamReader
 installer/XuperTvInstaller.cs	728	QueryDeviceInfo	external-or-unknown	XmlDocument
-installer/XuperTvInstaller.cs	731	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	732	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	733	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	734	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	735	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	736	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	737	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	738	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	740	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:747
-installer/XuperTvInstaller.cs	747		routine	GetXmlTag
-installer/XuperTvInstaller.cs	753		routine	ShowDeviceInfo
-installer/XuperTvInstaller.cs	771		routine	BtnTest_Click
-installer/XuperTvInstaller.cs	781	BtnTest_Click	call	SetBusy@installer/XuperTvInstaller.cs:356
-installer/XuperTvInstaller.cs	782	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	785	BtnTest_Click	call	QueryDeviceInfo@installer/XuperTvInstaller.cs:718
-installer/XuperTvInstaller.cs	790	BtnTest_Click	call	TestDigestAuth@installer/XuperTvInstaller.cs:978
-installer/XuperTvInstaller.cs	792	BtnTest_Click	external-or-unknown	Action
-installer/XuperTvInstaller.cs	798	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	802	BtnTest_Click	call	ShowDeviceInfo@installer/XuperTvInstaller.cs:753
+installer/XuperTvInstaller.cs	731	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	732	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	733	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	734	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	735	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	736	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	737	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	738	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	740	QueryDeviceInfo	call	GetXmlTag@installer/XuperTvInstaller.cs:752
+installer/XuperTvInstaller.cs	752		routine	GetXmlTag
+installer/XuperTvInstaller.cs	758		routine	ShowDeviceInfo
+installer/XuperTvInstaller.cs	776		routine	BtnTest_Click
+installer/XuperTvInstaller.cs	786	BtnTest_Click	call	SetBusy@installer/XuperTvInstaller.cs:356
+installer/XuperTvInstaller.cs	787	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	790	BtnTest_Click	call	QueryDeviceInfo@installer/XuperTvInstaller.cs:718
+installer/XuperTvInstaller.cs	795	BtnTest_Click	call	TestDigestAuth@installer/XuperTvInstaller.cs:988
+installer/XuperTvInstaller.cs	797	BtnTest_Click	external-or-unknown	Action
 installer/XuperTvInstaller.cs	803	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	808	BtnTest_Click	call	SaveConfig@installer/XuperTvInstaller.cs:393
-installer/XuperTvInstaller.cs	809	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	815	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	819	BtnTest_Click	call	SetBusy@installer/XuperTvInstaller.cs:356
-installer/XuperTvInstaller.cs	824		routine	BtnInstall_Click
-installer/XuperTvInstaller.cs	840	BtnInstall_Click	call	GetPackageBytes@installer/XuperTvInstaller.cs:435
-installer/XuperTvInstaller.cs	847	BtnInstall_Click	call	SaveConfig@installer/XuperTvInstaller.cs:393
-installer/XuperTvInstaller.cs	848	BtnInstall_Click	call	SetBusy@installer/XuperTvInstaller.cs:356
-installer/XuperTvInstaller.cs	849	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	855	BtnInstall_Click	call	QueryDeviceInfo@installer/XuperTvInstaller.cs:718
-installer/XuperTvInstaller.cs	858	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:919
-installer/XuperTvInstaller.cs	863	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:919
-installer/XuperTvInstaller.cs	867	BtnInstall_Click	call	ShowDeviceInfo@installer/XuperTvInstaller.cs:753
-installer/XuperTvInstaller.cs	867	BtnInstall_Click	external-or-unknown	Action
-installer/XuperTvInstaller.cs	868	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	869	BtnInstall_Click	call	GetDigestChallenge@installer/XuperTvInstaller.cs:953
-installer/XuperTvInstaller.cs	872	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:919
-installer/XuperTvInstaller.cs	876	BtnInstall_Click	external-or-unknown	Action
-installer/XuperTvInstaller.cs	877	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	879	BtnInstall_Click	call	PostPluginInstall@installer/XuperTvInstaller.cs:1008
+installer/XuperTvInstaller.cs	807	BtnTest_Click	call	ShowDeviceInfo@installer/XuperTvInstaller.cs:758
+installer/XuperTvInstaller.cs	808	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	813	BtnTest_Click	call	SaveConfig@installer/XuperTvInstaller.cs:393
+installer/XuperTvInstaller.cs	814	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	820	BtnTest_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	824	BtnTest_Click	call	SetBusy@installer/XuperTvInstaller.cs:356
+installer/XuperTvInstaller.cs	829		routine	BtnInstall_Click
+installer/XuperTvInstaller.cs	845	BtnInstall_Click	call	GetPackageBytes@installer/XuperTvInstaller.cs:435
+installer/XuperTvInstaller.cs	852	BtnInstall_Click	call	SaveConfig@installer/XuperTvInstaller.cs:393
+installer/XuperTvInstaller.cs	853	BtnInstall_Click	call	SetBusy@installer/XuperTvInstaller.cs:356
+installer/XuperTvInstaller.cs	854	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	860	BtnInstall_Click	call	QueryDeviceInfo@installer/XuperTvInstaller.cs:718
+installer/XuperTvInstaller.cs	863	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:924
+installer/XuperTvInstaller.cs	868	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:924
+installer/XuperTvInstaller.cs	872	BtnInstall_Click	call	ShowDeviceInfo@installer/XuperTvInstaller.cs:758
+installer/XuperTvInstaller.cs	872	BtnInstall_Click	external-or-unknown	Action
+installer/XuperTvInstaller.cs	873	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	874	BtnInstall_Click	call	GetDigestChallenge@installer/XuperTvInstaller.cs:963
+installer/XuperTvInstaller.cs	877	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:924
 installer/XuperTvInstaller.cs	881	BtnInstall_Click	external-or-unknown	Action
-installer/XuperTvInstaller.cs	885	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:919
-installer/XuperTvInstaller.cs	889	BtnInstall_Click	call	ExtractRokuInstallResult@installer/XuperTvInstaller.cs:1110
-installer/XuperTvInstaller.cs	893	BtnInstall_Click	external-or-unknown	Action
-installer/XuperTvInstaller.cs	897	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	905	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	909	BtnInstall_Click	call	SetBusy@installer/XuperTvInstaller.cs:356
-installer/XuperTvInstaller.cs	914	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:919
-installer/XuperTvInstaller.cs	919		routine	FinishInstallError
-installer/XuperTvInstaller.cs	921	FinishInstallError	external-or-unknown	Action
-installer/XuperTvInstaller.cs	923	FinishInstallError	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	926	FinishInstallError	call	SetBusy@installer/XuperTvInstaller.cs:356
-installer/XuperTvInstaller.cs	931		routine	BtnLaunch_Click
-installer/XuperTvInstaller.cs	944	BtnLaunch_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	948	BtnLaunch_Click	call	Log@installer/XuperTvInstaller.cs:346
-installer/XuperTvInstaller.cs	953		routine	GetDigestChallenge
-installer/XuperTvInstaller.cs	978		routine	TestDigestAuth
-installer/XuperTvInstaller.cs	980	TestDigestAuth	call	GetDigestChallenge@installer/XuperTvInstaller.cs:953
-installer/XuperTvInstaller.cs	991	TestDigestAuth	call	BuildDigestHeader@installer/XuperTvInstaller.cs:1058
-installer/XuperTvInstaller.cs	1008		routine	PostPluginInstall
-installer/XuperTvInstaller.cs	1025	PostPluginInstall	call	BuildDigestHeader@installer/XuperTvInstaller.cs:1058
-installer/XuperTvInstaller.cs	1037	PostPluginInstall	external-or-unknown	StreamReader
-installer/XuperTvInstaller.cs	1049	PostPluginInstall	external-or-unknown	StreamReader
-installer/XuperTvInstaller.cs	1058		routine	BuildDigestHeader
-installer/XuperTvInstaller.cs	1060	BuildDigestHeader	call	ParseDigestParam@installer/XuperTvInstaller.cs:1091
-installer/XuperTvInstaller.cs	1061	BuildDigestHeader	call	ParseDigestParam@installer/XuperTvInstaller.cs:1091
-installer/XuperTvInstaller.cs	1062	BuildDigestHeader	call	ParseDigestParam@installer/XuperTvInstaller.cs:1091
-installer/XuperTvInstaller.cs	1063	BuildDigestHeader	call	ParseDigestParam@installer/XuperTvInstaller.cs:1091
-installer/XuperTvInstaller.cs	1067	BuildDigestHeader	call	Md5Hex@installer/XuperTvInstaller.cs:1099
-installer/XuperTvInstaller.cs	1068	BuildDigestHeader	call	Md5Hex@installer/XuperTvInstaller.cs:1099
-installer/XuperTvInstaller.cs	1071	BuildDigestHeader	external-or-unknown	StringBuilder
-installer/XuperTvInstaller.cs	1076	BuildDigestHeader	call	Md5Hex@installer/XuperTvInstaller.cs:1099
-installer/XuperTvInstaller.cs	1081	BuildDigestHeader	call	Md5Hex@installer/XuperTvInstaller.cs:1099
-installer/XuperTvInstaller.cs	1091		routine	ParseDigestParam
-installer/XuperTvInstaller.cs	1099		routine	Md5Hex
-installer/XuperTvInstaller.cs	1104	Md5Hex	external-or-unknown	StringBuilder
-installer/XuperTvInstaller.cs	1105	Md5Hex	external-or-unknown	foreach
-installer/XuperTvInstaller.cs	1110		routine	ExtractRokuInstallResult
-installer/XuperTvInstaller.cs	1114	ExtractRokuInstallResult	external-or-unknown	foreach
-installer/XuperTvInstaller.cs	1124		entry	Main
-installer/XuperTvInstaller.cs	1124		routine	Main
-installer/XuperTvInstaller.cs	1128	Main	call	MainForm@installer/XuperTvInstaller.cs:79
+installer/XuperTvInstaller.cs	882	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	884	BtnInstall_Click	call	PostPluginInstall@installer/XuperTvInstaller.cs:1018
+installer/XuperTvInstaller.cs	886	BtnInstall_Click	external-or-unknown	Action
+installer/XuperTvInstaller.cs	890	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:924
+installer/XuperTvInstaller.cs	894	BtnInstall_Click	call	ExtractRokuInstallResult@installer/XuperTvInstaller.cs:1120
+installer/XuperTvInstaller.cs	898	BtnInstall_Click	external-or-unknown	Action
+installer/XuperTvInstaller.cs	902	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	910	BtnInstall_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	914	BtnInstall_Click	call	SetBusy@installer/XuperTvInstaller.cs:356
+installer/XuperTvInstaller.cs	919	BtnInstall_Click	call	FinishInstallError@installer/XuperTvInstaller.cs:924
+installer/XuperTvInstaller.cs	924		routine	FinishInstallError
+installer/XuperTvInstaller.cs	926	FinishInstallError	external-or-unknown	Action
+installer/XuperTvInstaller.cs	928	FinishInstallError	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	931	FinishInstallError	call	SetBusy@installer/XuperTvInstaller.cs:356
+installer/XuperTvInstaller.cs	936		routine	BtnLaunch_Click
+installer/XuperTvInstaller.cs	949	BtnLaunch_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	954	BtnLaunch_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	958	BtnLaunch_Click	call	Log@installer/XuperTvInstaller.cs:346
+installer/XuperTvInstaller.cs	963		routine	GetDigestChallenge
+installer/XuperTvInstaller.cs	988		routine	TestDigestAuth
+installer/XuperTvInstaller.cs	990	TestDigestAuth	call	GetDigestChallenge@installer/XuperTvInstaller.cs:963
+installer/XuperTvInstaller.cs	1001	TestDigestAuth	call	BuildDigestHeader@installer/XuperTvInstaller.cs:1068
+installer/XuperTvInstaller.cs	1018		routine	PostPluginInstall
+installer/XuperTvInstaller.cs	1035	PostPluginInstall	call	BuildDigestHeader@installer/XuperTvInstaller.cs:1068
+installer/XuperTvInstaller.cs	1047	PostPluginInstall	external-or-unknown	StreamReader
+installer/XuperTvInstaller.cs	1059	PostPluginInstall	external-or-unknown	StreamReader
+installer/XuperTvInstaller.cs	1068		routine	BuildDigestHeader
+installer/XuperTvInstaller.cs	1070	BuildDigestHeader	call	ParseDigestParam@installer/XuperTvInstaller.cs:1101
+installer/XuperTvInstaller.cs	1071	BuildDigestHeader	call	ParseDigestParam@installer/XuperTvInstaller.cs:1101
+installer/XuperTvInstaller.cs	1072	BuildDigestHeader	call	ParseDigestParam@installer/XuperTvInstaller.cs:1101
+installer/XuperTvInstaller.cs	1073	BuildDigestHeader	call	ParseDigestParam@installer/XuperTvInstaller.cs:1101
+installer/XuperTvInstaller.cs	1077	BuildDigestHeader	call	Md5Hex@installer/XuperTvInstaller.cs:1109
+installer/XuperTvInstaller.cs	1078	BuildDigestHeader	call	Md5Hex@installer/XuperTvInstaller.cs:1109
+installer/XuperTvInstaller.cs	1081	BuildDigestHeader	external-or-unknown	StringBuilder
+installer/XuperTvInstaller.cs	1086	BuildDigestHeader	call	Md5Hex@installer/XuperTvInstaller.cs:1109
+installer/XuperTvInstaller.cs	1091	BuildDigestHeader	call	Md5Hex@installer/XuperTvInstaller.cs:1109
+installer/XuperTvInstaller.cs	1101		routine	ParseDigestParam
+installer/XuperTvInstaller.cs	1109		routine	Md5Hex
+installer/XuperTvInstaller.cs	1114	Md5Hex	external-or-unknown	StringBuilder
+installer/XuperTvInstaller.cs	1115	Md5Hex	external-or-unknown	foreach
+installer/XuperTvInstaller.cs	1120		routine	ExtractRokuInstallResult
+installer/XuperTvInstaller.cs	1124	ExtractRokuInstallResult	external-or-unknown	foreach
+installer/XuperTvInstaller.cs	1134		entry	Main
+installer/XuperTvInstaller.cs	1134		routine	Main
+installer/XuperTvInstaller.cs	1138	Main	call	MainForm@installer/XuperTvInstaller.cs:79
 installer/publicar_ota.py	0		file	.py
 installer/publicar_ota.py	14		module	ROOT
 installer/publicar_ota.py	15		module	KIT_PATH
