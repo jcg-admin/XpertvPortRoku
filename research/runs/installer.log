@@ -1,0 +1,29 @@
+8.0.428
+69f16dbf8b92c69e951904a8552827864980c98d
+challenge resultado=True abiertas=1 pendientes=0 ok=False
+challenge-error resultado=True abiertas=1 pendientes=0 ok=False
+offline resultado=True abiertas=0 pendientes=0 ok=True
+status-200 resultado=True abiertas=1 pendientes=0 ok=False
+status-403 resultado=True abiertas=2 pendientes=0 ok=False
+status-0 resultado=True abiertas=1 pendientes=0 ok=False
+actual resultado=True abiertas=0 pendientes=0 ok=True
+inválido resultado=True abiertas=0 pendientes=0 ok=True
+fallo resultado=False abiertas=2 pendientes=0 ok=False
+corto resultado=False abiertas=0 pendientes=0 ok=False
+manifiesto resultado=True abiertas=1 pendientes=0 ok=False
+alterno resultado=True abiertas=1 pendientes=0 ok=False
+baseline=1
+árbol de trabajo
+challenge resultado=True abiertas=0 pendientes=0 ok=True
+challenge-error resultado=True abiertas=0 pendientes=0 ok=True
+offline resultado=True abiertas=0 pendientes=0 ok=True
+status-200 resultado=True abiertas=0 pendientes=0 ok=True
+status-403 resultado=True abiertas=0 pendientes=0 ok=True
+status-0 resultado=True abiertas=0 pendientes=0 ok=True
+actual resultado=True abiertas=0 pendientes=0 ok=True
+inválido resultado=True abiertas=0 pendientes=0 ok=True
+fallo resultado=True abiertas=0 pendientes=0 ok=True
+corto resultado=True abiertas=0 pendientes=0 ok=True
+manifiesto resultado=True abiertas=0 pendientes=0 ok=True
+alterno resultado=True abiertas=0 pendientes=0 ok=True
+current=0

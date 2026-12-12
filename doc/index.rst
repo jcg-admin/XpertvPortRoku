@@ -19,3 +19,4 @@ XpertvPortRoku
    channel/subtitles
    channel/assembly
    channel/probe
+   channel/installer

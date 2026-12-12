@@ -82,3 +82,6 @@ XPR-EXEC-01 · Investigación transversal
   Faltan fuentes que correspondan con las instrucciones del puente.
 * T12 · WS14. R-01 corregido en :doc:`../channel/probe`. Los 13
   controles de transporte pasan. Medir liberación real en Roku.
+* T07 · WS10. D-02 y R-02 corregidos en la fuente del
+  :doc:`../channel/installer`. Doce controles de Roslyn pasan con
+  transporte simulado. El ejecutable de referencia sigue intacto.

@@ -489,6 +489,10 @@ namespace XuperTvInstaller
                                     }
                                 }
                             }
+                            catch (WebException ex)
+                            {
+                                if (ex.Response != null) ex.Response.Dispose();
+                            }
                             catch { }
                         }
                         if (zipBytes != null)
@@ -504,6 +508,12 @@ namespace XuperTvInstaller
                             }));
                             return;
                         }
+                        if (manual)
+                        {
+                            this.BeginInvoke(new Action(() =>
+                                Log("No se pudo descargar la actualización v" + remoteBuild + ". Se conserva el paquete seleccionado.")));
+                        }
+                        return;
                     }
                     if (manual)
                     {
@@ -517,6 +527,8 @@ namespace XuperTvInstaller
                 }
                 catch (Exception ex)
                 {
+                    WebException webError = ex as WebException;
+                    if (webError != null && webError.Response != null) webError.Response.Dispose();
                     if (manual)
                     {
                         this.BeginInvoke(new Action(() => Log("Error consultando GitHub OTA: " + ex.Message)));
@@ -918,10 +930,12 @@ namespace XuperTvInstaller
             }
             catch (WebException wex)
             {
-                HttpWebResponse resp = wex.Response as HttpWebResponse;
-                if (resp != null && resp.StatusCode == HttpStatusCode.Unauthorized)
+                using (HttpWebResponse resp = wex.Response as HttpWebResponse)
                 {
-                    return resp.Headers["WWW-Authenticate"];
+                    if (resp != null && resp.StatusCode == HttpStatusCode.Unauthorized)
+                    {
+                        return resp.Headers["WWW-Authenticate"];
+                    }
                 }
                 return null;
             }
@@ -949,9 +963,11 @@ namespace XuperTvInstaller
             }
             catch (WebException wex)
             {
-                HttpWebResponse r = wex.Response as HttpWebResponse;
-                msg = r != null ? ((int)r.StatusCode + " " + r.StatusDescription) : wex.Message;
-                return false;
+                using (HttpWebResponse r = wex.Response as HttpWebResponse)
+                {
+                    msg = r != null ? ((int)r.StatusCode + " " + r.StatusDescription) : wex.Message;
+                    return false;
+                }
             }
         }
 
