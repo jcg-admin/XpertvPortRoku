@@ -1,0 +1,13 @@
+test_inventory_lock_coverage (__main__.ReceiptTests.test_inventory_lock_coverage) ... ok
+test_matching (__main__.ReceiptTests.test_matching) ... ok
+test_missing (__main__.ReceiptTests.test_missing) ... ok
+test_optional_not_required (__main__.ReceiptTests.test_optional_not_required) ... ok
+test_parent_symlink (__main__.ReceiptTests.test_parent_symlink) ... ok
+test_symlink (__main__.ReceiptTests.test_symlink) ... ok
+test_wrong_hash_same_size (__main__.ReceiptTests.test_wrong_hash_same_size) ... ok
+test_wrong_size (__main__.ReceiptTests.test_wrong_size) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.018s
+
+OK

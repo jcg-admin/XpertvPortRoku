@@ -1,0 +1,35 @@
+{
+  "python": "3.13.5",
+  "git": "git version 2.47.3",
+  "uv": "0.10.0",
+  "node": "22.16.0",
+  "npm": "10.9.2",
+  "ffmpeg": "7.1.5",
+  "ffprobe": "7.1.5",
+  "brs": {
+    "state": "blocked",
+    "lock": "build/toolchain/brs/package-lock.json",
+    "attempts": [
+      "npm ci timed out",
+      "npm ci --offline ENOTCACHED"
+    ]
+  },
+  "brighterscript": {
+    "state": "blocked",
+    "lock": "build/toolchain/bsc/package-lock.json",
+    "attempts": [
+      "npm ci timed out",
+      "npm ci --offline ENOTCACHED"
+    ]
+  },
+  "python_project": {
+    "required": "3.12",
+    "available": "3.13.5",
+    "locked_sync": "not executed; no Python 3.12 available locally"
+  },
+  "sphinx": null,
+  "plantuml": null,
+  "extraction": "libarchive 7zip via ctypes",
+  "roku_hardware": "not authorized / not tested",
+  "remote_writes": false
+}

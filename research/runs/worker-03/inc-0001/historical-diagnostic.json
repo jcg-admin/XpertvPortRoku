@@ -1,0 +1,66 @@
+{
+  "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+  "profile": "diagnostic",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "zlib": "1.3.1",
+  "sources": 79,
+  "zip_entries": 76,
+  "same_entries": true,
+  "artifacts": [
+    {
+      "name": "Channel.zip",
+      "expected": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "actual": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "equal": true,
+      "mode": "ZIP-only; aliases use identical bytes"
+    },
+    {
+      "name": "XuperTV-v3-fixed.zip",
+      "expected": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "actual": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "equal": true,
+      "mode": "ZIP-only; aliases use identical bytes"
+    },
+    {
+      "name": "XuperTV-vManguangua-fixed.zip",
+      "expected": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "actual": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "equal": true,
+      "mode": "ZIP-only; aliases use identical bytes"
+    },
+    {
+      "name": "Bridge.exe",
+      "expected": "78f8e1c95813692fb62759f55c5908be39160b96d0e4c307014f7417559ae39c",
+      "actual": null,
+      "equal": null,
+      "mode": "blocked; no compiler or references"
+    },
+    {
+      "name": "Installer.exe",
+      "expected": "151eef6c47613b09d827c2852d39f147165147793510ef0a10adc2ca9b034bb7",
+      "actual": null,
+      "equal": null,
+      "mode": "blocked; no compiler or references"
+    }
+  ],
+  "stored_metadata": [
+    {
+      "name": "build-manifest.json",
+      "expected": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "actual": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "equal": true
+    },
+    {
+      "name": "sbom.cdx.json",
+      "expected": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "actual": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "equal": true
+    },
+    {
+      "name": "validation-report.json",
+      "expected": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "actual": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "equal": true
+    }
+  ]
+}

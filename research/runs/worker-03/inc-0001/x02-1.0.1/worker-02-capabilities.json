@@ -1,0 +1,61 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "tools": {
+    "git": "/usr/bin/git",
+    "dotnet": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ffprobe": "/usr/bin/ffprobe",
+    "uv": "/opt/pyvenv/bin/uv",
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+    "strace": null,
+    "java": "/usr/bin/java",
+    "dot": "/usr/bin/dot",
+    "ss": "/usr/bin/ss",
+    "ilspycmd": null,
+    "sphinx-build": null
+  },
+  "versions": {
+    "git": {
+      "exit": 0,
+      "version": "git version 2.47.3"
+    },
+    "ffmpeg": {
+      "exit": 0,
+      "version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    "ffprobe": {
+      "exit": 0,
+      "version": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers"
+    },
+    "uv": {
+      "exit": 0,
+      "version": "uv 0.10.0"
+    },
+    "node": {
+      "exit": 0,
+      "version": "v22.16.0"
+    },
+    "npm": {
+      "exit": 0,
+      "version": "10.9.2"
+    }
+  },
+  "modules": {
+    "dnfile": false,
+    "dncil": false,
+    "pefile": false,
+    "sphinx": false,
+    "pytest": true
+  },
+  "provision_attempts": {
+    "global": "bootstrap.log (missing strace)",
+    "uv": "uv.log / uv.exit (DNS, Python 3.12)",
+    "dotnet": "dotnet.log / dotnet.exit (DNS)",
+    "analysis": "pip.log / pip.exit (packages unavailable)"
+  },
+  "windows_native": false,
+  "local_tcp": true,
+  "no_remote_writes": true
+}

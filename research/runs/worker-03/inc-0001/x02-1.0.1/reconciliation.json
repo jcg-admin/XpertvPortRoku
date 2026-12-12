@@ -1,0 +1,161 @@
+{
+  "coord_checkpoint": "coord-0002",
+  "coord_archive_sha256": "0fa932146f3c106fd27666da54ebacf148f7fa35ac72ebb0c0c4bf04bfcf6a3f",
+  "coord_archive_members_verified": 39,
+  "communication_sha256": "d1359c492943e1809ab47220b5e9e504427ce3f55a60cede5941c412bbb03f0a",
+  "w01": {
+    "sha256": "1f647f31436e5bf935d2b9e0b514d70e2d56077ce4b6e39f2118c11558f3cb25",
+    "head": "92bef37282efdd8d28056841572206a8687f32d5",
+    "tree": "6ee4d1a06ca1897ffb8fa98fb679103ea9118b6a",
+    "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+    "status": "provisional_admitted_coord_0002",
+    "capabilities_sha256": "3074eb853f075cf20c87dc4d29aa134c38747f8afaba9d92126ce435623dbbdc"
+  },
+  "w02": {
+    "sha256": "851ad553fb07f35217312c2cf875fdae07e9fb50c46884e9b087de36d6a6c9e5",
+    "head": "0e0dafcf839c26c383b767a5c707a67d3ab5a7d1",
+    "tree": "f0d5bf7f9c47e9464d4e9461ae8f49350fea54e5",
+    "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "status": "received_not_accepted",
+    "capabilities_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542"
+  },
+  "dependencies": [
+    {
+      "dependency": "Python",
+      "required": "3.12.x",
+      "consumers": "W01 W02 W03",
+      "disposition": "missing"
+    },
+    {
+      "dependency": "uv",
+      "required": "0.13.9",
+      "consumers": "W01 W02 W03",
+      "disposition": "version mismatch"
+    },
+    {
+      "dependency": "Node",
+      "required": "24.x",
+      "consumers": "W01 W03",
+      "disposition": "version mismatch"
+    },
+    {
+      "dependency": "npm",
+      "required": "11.x",
+      "consumers": "W01 W03",
+      "disposition": "version mismatch"
+    },
+    {
+      "dependency": "brs",
+      "required": "0.45.0",
+      "consumers": "W01 W03",
+      "disposition": "missing"
+    },
+    {
+      "dependency": "BrighterScript",
+      "required": "0.73.9",
+      "consumers": "W01 W03",
+      "disposition": "missing"
+    },
+    {
+      "dependency": ".NET SDK",
+      "required": "8.0.428",
+      "consumers": "W02 W03; W01 session_stop",
+      "disposition": "missing"
+    },
+    {
+      "dependency": "net48",
+      "required": "1.0.3",
+      "consumers": "W02 W03",
+      "disposition": "missing"
+    },
+    {
+      "dependency": "ILSpy",
+      "required": "9.1.0.7988",
+      "consumers": "W02 W03",
+      "disposition": "missing"
+    },
+    {
+      "dependency": "dnfile",
+      "required": "0.17.0",
+      "consumers": "W02 W03",
+      "disposition": "missing locked installation"
+    },
+    {
+      "dependency": "dncil",
+      "required": "1.0.2",
+      "consumers": "W02 W03",
+      "disposition": "missing locked installation"
+    },
+    {
+      "dependency": "pefile",
+      "required": "2024.8.26",
+      "consumers": "W02 W03",
+      "disposition": "missing locked installation"
+    },
+    {
+      "dependency": "networkx",
+      "required": "3.7",
+      "consumers": "W02 W03",
+      "disposition": "not qualified"
+    },
+    {
+      "dependency": "Sphinx",
+      "required": "8.2.3",
+      "consumers": "W01 W02 W03",
+      "disposition": "missing"
+    },
+    {
+      "dependency": "Furo",
+      "required": "2025.9.25",
+      "consumers": "W01 W02 W03",
+      "disposition": "not qualified"
+    },
+    {
+      "dependency": "PlantUML",
+      "required": "1.2025.4",
+      "consumers": "W01 W02 W03",
+      "disposition": "missing"
+    },
+    {
+      "dependency": "psutil",
+      "required": "7.2.2",
+      "consumers": "W03",
+      "disposition": "not qualified"
+    },
+    {
+      "dependency": "m3u8",
+      "required": "6.0.0",
+      "consumers": "W03",
+      "disposition": "missing locked installation"
+    },
+    {
+      "dependency": "strace",
+      "required": "host authority",
+      "consumers": "W02 W03",
+      "disposition": "missing"
+    },
+    {
+      "dependency": "FFmpeg/FFprobe",
+      "required": "7.1.5 observed",
+      "consumers": "W01 W02 W03",
+      "disposition": "available; historical hash not claimed"
+    },
+    {
+      "dependency": "Windows Forms",
+      "required": "native Windows STA",
+      "consumers": "W02",
+      "disposition": "not available in Linux"
+    },
+    {
+      "dependency": "Roku OS",
+      "required": "physical runtime",
+      "consumers": "W01",
+      "disposition": "not authorized"
+    }
+  ],
+  "required_archives": 287,
+  "total_inventory_rows": 294,
+  "library_search": "targeted search returned no exact original archives; not proof of absence",
+  "runtime_host_gate": "CPython 3.12.x exact distribution, uv 0.13.9, Node 24.x/npm 11.x, strace and OS native dependency closure must be adjudicated separately; not included in 287 count",
+  "real_artifacts_verified": 0
+}
