@@ -107,3 +107,40 @@ distribución y OTA real. Faltan derechos de redistribución por verificar.
 CC27–30, E20–21. Véanse :doc:`../project_manager/dashboard` y
 :doc:`../project_manager/lessons-learned/quality`. Las huellas
 identifican contenido. La autenticidad requiere una referencia confiable.
+
+Candidatos tras las correcciones de recursos
+--------------------------------------------
+
+XPR-EXEC-03 conserva 977f4da como referencia experimental y selecciona
+1d46b107e8f56407f8f8ebdc862860963d17285e para la siguiente validación.
+Se mantiene 2.0.50 experimental. El SHA completo y el perfil distinguen
+cada ejecución reproducible. Los dos perfiles de esta revisión alcanzan
+N4 en Linux para el puente, el instalador, el canal y sus alias. Véanse
+research/runs/exec03/optimized.json y diagnostic.json. En dos clones de
+GitHub coincidieron los nueve archivos por perfil, incluida la evidencia.
+No se publicó ninguno de los binarios. Desde un checkout actualizado::
+
+   source build/env.sh
+   rev=1d46b107e8f56407f8f8ebdc862860963d17285e
+   bash build/recover.sh "$rev" optimized
+   bash build/recover.sh "$rev" diagnostic
+   python3 -B build/isolation.py
+
+En cada directorio recuperado comprobar el instalador mediante
+research/installer_contracts.py con --candidate apuntando al directorio
+y --identity al SHA seguido de -optimized o -diagnostic. La comparación
+rechaza mezclar un candidato y la huella anterior. Los dos perfiles
+pasaron 39 casos cada uno con recursos reales en un arnés .NET.
+Los PE completos siguen sin probarse en Windows. Para el puente se
+ensayaron cancelación, diagnósticos voluminosos y retiro de procesos.
+Para el canal siguen pendientes la selección HLS y el reproductor real.
+N5 permanece parcial en los tres.
+
+El ensayo de aislamiento agrega al directorio temporal dos fuentes
+inválidas o más, manifiestos falsos, ZIP inválidos y un EXE señuelo.
+Compila con la lista explícita de fuentes y compara las salidas contra
+las huellas independientes. El ZIP sólo toma las rutas de canal de
+research/packages.py. No se importa el workspace durante la construcción.
+
+.. literalinclude:: ../../research/runs/exec03/isolation.log
+   :language: text

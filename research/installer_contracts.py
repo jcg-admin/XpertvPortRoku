@@ -129,10 +129,14 @@ def render(source):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", action="store_true")
-    parser.add_argument("--candidate", type=Path, default=ROOT / "dist/experimental" / ID)
+    parser.add_argument("--candidate", type=Path)
+    parser.add_argument("--identity", default=ID,
+                        choices=sorted(p.name for p in (ROOT / "build/manifests").glob("*-*") if p.is_dir()))
     args = parser.parse_args()
+    if args.candidate is None:
+        args.candidate = ROOT / "dist/experimental" / args.identity
     old = inventory()
-    record = json.loads((ROOT / "build/manifests" / ID / "build-manifest.json").read_text())
+    record = json.loads((ROOT / "build/manifests" / args.identity / "build-manifest.json").read_text())
     source = subprocess.check_output(["git", "show", f"{BASE}:{SOURCE}"], cwd=ROOT) if args.baseline else (ROOT / SOURCE).read_bytes()
     print("SHA256 fuente", hashlib.sha256(source).hexdigest())
     sdk = Path(shutil.which("dotnet")).resolve()

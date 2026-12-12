@@ -1,0 +1,80 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "name": "System",
+      "type": "library"
+    },
+    {
+      "name": "System.Core",
+      "type": "library"
+    },
+    {
+      "name": "System.Drawing",
+      "type": "library"
+    },
+    {
+      "name": "System.IO.Compression",
+      "type": "library"
+    },
+    {
+      "name": "System.Web.Extensions",
+      "type": "library"
+    },
+    {
+      "name": "System.Windows.Forms",
+      "type": "library"
+    },
+    {
+      "name": "System.Xml",
+      "type": "library"
+    },
+    {
+      "name": "mscorlib",
+      "type": "library"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c3bfd4f88c9d67950ffabb581ce9dd5dcf372b127c3c4196efcd9a69aa33a0b9"
+        }
+      ],
+      "name": "Channel.zip",
+      "type": "application",
+      "version": "2.0.50"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "917877731429a94005b45a22e1b7d2d2c305cabb8a7d7b8dd4a193713be59774"
+        }
+      ],
+      "name": "Installer.exe",
+      "type": "application",
+      "version": "2.0.50"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8014598cf0c8b4627e47c2471e0e7797e1f78de0e32e991c1607ee370b1245b0"
+        }
+      ],
+      "name": "Bridge.exe",
+      "type": "application",
+      "version": "2.0.50"
+    },
+    {
+      "name": "FFmpeg",
+      "type": "application"
+    },
+    {
+      "name": "Roku OS",
+      "type": "operating-system"
+    }
+  ],
+  "specVersion": "1.5",
+  "version": 1
+}

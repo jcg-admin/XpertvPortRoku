@@ -1,0 +1,131 @@
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::.ctor	0x31b4	sin-par
+actualización	XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass23::<CheckGitHubUpdate>b__1e	0x327c	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass25::.ctor	0x31bc	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::.ctor	0x31c4	sin-par
+actualización	XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass27::<CheckGitHubUpdate>b__1d	0x31d4	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::.ctor	0x31cc	sin-par
+actualización	XuperTvInstaller.MainForm+<>c__DisplayClass20+<>c__DisplayClass2a::<CheckGitHubUpdate>b__1f	0x32ba	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass20::.ctor	0x31ac	sin-par
+actualización	XuperTvInstaller.MainForm+<>c__DisplayClass20::<CheckGitHubUpdate>b__1c	0x32e4	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass2e::.ctor	0x36aa	sin-par
+detección	XuperTvInstaller.MainForm+<>c__DisplayClass2e::<BtnScan_Click>b__2d	0x36b4	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass32::.ctor	0x383d	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass34::.ctor	0x3845	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass36::.ctor	0x384d	sin-par
+detección	XuperTvInstaller.MainForm+<>c__DisplayClass36::<DiscoverRokus>b__31	0x3858	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::.ctor	0x3fc2	sin-par
+prueba	XuperTvInstaller.MainForm+<>c__DisplayClass3b+<>c__DisplayClass3d::<BtnTest_Click>b__3a	0x3fcc	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass3b::.ctor	0x3fba	sin-par
+prueba	XuperTvInstaller.MainForm+<>c__DisplayClass3b::<BtnTest_Click>b__39	0x4184	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::.ctor	0x42d2	sin-par
+instalación	XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__40	0x42da	sin-par
+instalación	XuperTvInstaller.MainForm+<>c__DisplayClass44+<>c__DisplayClass48::<BtnInstall_Click>b__43	0x4334	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass44::.ctor	0x42ca	sin-par
+instalación	XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__3f	0x4428	sin-par
+instalación	XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__41	0x4309	sin-par
+instalación	XuperTvInstaller.MainForm+<>c__DisplayClass44::<BtnInstall_Click>b__42	0x431d	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass4b::.ctor	0x4745	sin-par
+instalación	XuperTvInstaller.MainForm+<>c__DisplayClass4b::<FinishInstallError>b__4a	0x4750	sin-par
+cierre-léxico	XuperTvInstaller.MainForm+<>c__DisplayClass4e::.ctor	0x4804	sin-par
+lanzamiento	XuperTvInstaller.MainForm+<>c__DisplayClass4e::<BtnLaunch_Click>b__4d	0x480c	sin-par
+inicio	XuperTvInstaller.MainForm::.cctor	0x5100	changed
+inicio	XuperTvInstaller.MainForm::.ctor	0x213c	changed
+inicio	XuperTvInstaller.MainForm::<.ctor>b__0	0x2133	sin-par
+detección	XuperTvInstaller.MainForm::<BtnScan_Click>b__2c	0x37dc	sin-par
+interfaz	XuperTvInstaller.MainForm::<InitializeUi>b__14	0x21a4	sin-par
+interfaz	XuperTvInstaller.MainForm::<InitializeUi>b__15	0x21dd	sin-par
+interfaz	XuperTvInstaller.MainForm::<InitializeUi>b__16	0x21f8	sin-par
+interfaz	XuperTvInstaller.MainForm::<InitializeUi>b__17	0x2201	sin-par
+paquete	XuperTvInstaller.MainForm::BtnBrowseZip_Click	0x3120	same_normalized
+instalación	XuperTvInstaller.MainForm::BtnInstall_Click	0x4634	changed
+lanzamiento	XuperTvInstaller.MainForm::BtnLaunch_Click	0x48b8	changed
+detección	XuperTvInstaller.MainForm::BtnScan_Click	0x3815	changed
+prueba	XuperTvInstaller.MainForm::BtnTest_Click	0x421c	changed
+autenticación	XuperTvInstaller.MainForm::BuildDigestHeader	0x4d0c	changed
+actualización	XuperTvInstaller.MainForm::CheckGitHubUpdate	0x3664	changed
+configuración	XuperTvInstaller.MainForm::ConfigPath	0x2f1c	changed
+interfaz	XuperTvInstaller.MainForm::CreateButton	0x2d94	changed
+interfaz	XuperTvInstaller.MainForm::CreateCard	0x2ca0	changed
+interfaz	XuperTvInstaller.MainForm::CreateStepBadge	0x2cdc	changed
+interfaz	XuperTvInstaller.MainForm::CreateTextBox	0x2d48	changed
+detección	XuperTvInstaller.MainForm::DiscoverRokus	0x3928	changed
+instalación	XuperTvInstaller.MainForm::ExtractRokuInstallResult	0x500c	changed
+instalación	XuperTvInstaller.MainForm::FinishInstallError	0x47d0	changed
+autenticación	XuperTvInstaller.MainForm::GetDigestChallenge	0x4908	changed
+detección	XuperTvInstaller.MainForm::GetLocalSubnets	0x3bbc	changed
+paquete	XuperTvInstaller.MainForm::GetPackageBytes	0x304c	changed
+detección	XuperTvInstaller.MainForm::GetXmlTag	0x3ec8	same_normalized
+paquete	XuperTvInstaller.MainForm::HasEmbeddedZip	0x3034	changed
+interfaz	XuperTvInstaller.MainForm::InitializeUi	0x222c	changed
+configuración	XuperTvInstaller.MainForm::LoadSavedConfig	0x2f48	same_normalized
+interfaz	XuperTvInstaller.MainForm::Log	0x2e00	changed
+inicio	XuperTvInstaller.MainForm::Main	0x50e8	same_normalized
+autenticación	XuperTvInstaller.MainForm::Md5Hex	0x4f84	changed
+autenticación	XuperTvInstaller.MainForm::ParseDigestParam	0x4f18	same_normalized
+instalación	XuperTvInstaller.MainForm::PostPluginInstall	0x4ac0	changed
+detección	XuperTvInstaller.MainForm::QueryDeviceInfo	0x3ce8	changed
+configuración	XuperTvInstaller.MainForm::SaveConfig	0x2fc8	changed
+interfaz	XuperTvInstaller.MainForm::SetBusy	0x2e5c	changed
+detección	XuperTvInstaller.MainForm::ShowDeviceInfo	0x3f08	changed
+prueba	XuperTvInstaller.MainForm::TestDigestAuth	0x49b0	changed
+modelo	XuperTvInstaller.RokuDevice::.ctor	0x212b	same_normalized
+modelo	XuperTvInstaller.RokuDevice::ToString	0x20d8	changed
+modelo	XuperTvInstaller.RokuDevice::get_DevEnabled	0x20a5	same_bytes
+modelo	XuperTvInstaller.RokuDevice::get_FriendlyName	0x2061	same_bytes
+modelo	XuperTvInstaller.RokuDevice::get_Ip	0x2050	same_bytes
+modelo	XuperTvInstaller.RokuDevice::get_ModelName	0x2072	same_bytes
+modelo	XuperTvInstaller.RokuDevice::get_ModelNumber	0x2083	same_bytes
+modelo	XuperTvInstaller.RokuDevice::get_OsVersion	0x2094	same_bytes
+modelo	XuperTvInstaller.RokuDevice::get_SupportsHevcHint	0x20c7	same_bytes
+modelo	XuperTvInstaller.RokuDevice::get_VideoMode	0x20b6	same_bytes
+modelo	XuperTvInstaller.RokuDevice::set_DevEnabled	0x20ad	same_bytes
+modelo	XuperTvInstaller.RokuDevice::set_FriendlyName	0x2069	same_bytes
+modelo	XuperTvInstaller.RokuDevice::set_Ip	0x2058	same_bytes
+modelo	XuperTvInstaller.RokuDevice::set_ModelName	0x207a	same_bytes
+modelo	XuperTvInstaller.RokuDevice::set_ModelNumber	0x208b	same_bytes
+modelo	XuperTvInstaller.RokuDevice::set_OsVersion	0x209c	same_bytes
+modelo	XuperTvInstaller.RokuDevice::set_SupportsHevcHint	0x20cf	same_bytes
+modelo	XuperTvInstaller.RokuDevice::set_VideoMode	0x20be	same_bytes
+SHA256 fuente 2a67792b79b3265abdb062388a18706600dd930c4951c496a77e0a10d07e4f3b
+XuperTV-Instalador.exe 71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62 XuperTV-v3-fixed.zip 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64
+versión-49 resultado=True abiertas=0 pendientes=0 ok=True
+inicial resultado=True abiertas=0 pendientes=0 ok=True
+prioridad resultado=True abiertas=0 pendientes=0 ok=True
+externo resultado=True abiertas=0 pendientes=0 ok=True
+externo-desaparecido-respaldo resultado=True abiertas=0 pendientes=0 ok=True
+persistencia resultado=True abiertas=0 pendientes=0 ok=True
+parcial resultado=True abiertas=0 pendientes=0 ok=True
+resumen resultado=True abiertas=0 pendientes=0 ok=True
+límite resultado=True abiertas=0 pendientes=0 ok=True
+preferencias resultado=True abiertas=0 pendientes=0 ok=True
+alternos resultado=True abiertas=0 pendientes=0 ok=True
+XML-incompleto resultado=True abiertas=0 pendientes=0 ok=True
+consulta-0 resultado=True abiertas=0 pendientes=0 ok=True
+lanzamiento-0 resultado=True abiertas=0 pendientes=0 ok=True
+consulta-503 resultado=True abiertas=0 pendientes=0 ok=True
+lanzamiento-503 resultado=True abiertas=0 pendientes=0 ok=True
+lanzamiento-200 resultado=True abiertas=0 pendientes=0 ok=True
+Installer.exe 917877731429a94005b45a22e1b7d2d2c305cabb8a7d7b8dd4a193713be59774 XuperTV-v3-fixed.zip c3bfd4f88c9d67950ffabb581ce9dd5dcf372b127c3c4196efcd9a69aa33a0b9
+versión-50 resultado=True abiertas=0 pendientes=0 ok=True
+inicial resultado=True abiertas=0 pendientes=0 ok=True
+prioridad resultado=True abiertas=0 pendientes=0 ok=True
+externo resultado=True abiertas=0 pendientes=0 ok=True
+externo-desaparecido-respaldo resultado=True abiertas=0 pendientes=0 ok=True
+persistencia resultado=True abiertas=0 pendientes=0 ok=True
+parcial resultado=True abiertas=0 pendientes=0 ok=True
+resumen resultado=True abiertas=0 pendientes=0 ok=True
+límite resultado=True abiertas=0 pendientes=0 ok=True
+preferencias resultado=True abiertas=0 pendientes=0 ok=True
+alternos resultado=True abiertas=0 pendientes=0 ok=True
+XML-incompleto resultado=True abiertas=0 pendientes=0 ok=True
+consulta-0 resultado=True abiertas=0 pendientes=0 ok=True
+lanzamiento-0 resultado=True abiertas=0 pendientes=0 ok=True
+consulta-503 resultado=True abiertas=0 pendientes=0 ok=True
+lanzamiento-503 resultado=True abiertas=0 pendientes=0 ok=True
+lanzamiento-200 resultado=True abiertas=0 pendientes=0 ok=True
+versión-0 resultado=True abiertas=0 pendientes=0 ok=True
+inicial resultado=True abiertas=0 pendientes=0 ok=True
+prioridad resultado=True abiertas=0 pendientes=0 ok=True
+externo resultado=True abiertas=0 pendientes=0 ok=True
+externo-desaparecido-respaldo resultado=True abiertas=0 pendientes=0 ok=True
+Fallos 0
