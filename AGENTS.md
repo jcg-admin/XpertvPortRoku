@@ -1,0 +1,13 @@
+# XpertvPortRoku
+
+Antes de trabajar recupera el tablero en doc/project_manager/dashboard.rst
+y verifica las ramas de GitHub. Aplica la autoridad obligatoria de Git en
+doc/project_manager/governance.rst y la Skill .agents/skills/git-workflow/SKILL.md
+a cada incremento, incluidos los de subagentes y herramientas. Usa Tim Pope
+en inglés y las cuatro variables explícitas del documento. No uses
+Conventional Commits, reescritura publicada ni force push.
+
+Conserva los ZIP y EXE de referencia. Usa datos sintéticos y evita secretos.
+Documenta en español de México con reStructuredText, Sphinx, Furo y PlantUML
+con SVG. Ejecuta las comprobaciones independientes de continuity/verify.rst
+bajo doc/project_manager. Distingue resultados simulados de pruebas físicas.

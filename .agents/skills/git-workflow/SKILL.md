@@ -1,0 +1,13 @@
+---
+name: git-workflow
+description: Recuperar, verificar y publicar incrementos de XpertvPortRoku.
+---
+
+Lee doc/project_manager/governance.rst como autoridad y sigue
+doc/project_manager/repository-management.rst. Comprueba la URL, las ramas
+anunciadas y el alcance del fetch. Recupera el último incremento verificado.
+Revisa pruebas, cambios y datos sensibles antes del commit. Usa las cuatro
+variables explícitas y mensaje Tim Pope en inglés. Verifica cada SHA y todo
+el rango con research/git_gate.py y revisión semántica. Publica sin forzar,
+vuelve a consultar el servidor y confronta los tres SHA. Si difieren,
+conserva el trabajo, registra el bloqueo y no afirmes publicación.

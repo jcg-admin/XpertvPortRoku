@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = "XuperTV Roku vmanguangua fixed/"
-BASE = "b8451e9ab3b62111b64c7273ae7943d42a4fefa9"
+BASE = "60dde2aeaad7579c85d13ed84d5016ab170926f2"
 BRS = shutil.which("brs") or ROOT.parent / ".xpr/node_modules/.bin/brs"
 # brs 0.45 devuelve Integer al leer "540" con Val y rechaza ese retorno
 # en VodTrackNumber (Float). Usamos decimales para ejercitar Int sin alterar el código.

@@ -8,3 +8,6 @@ Gestión del proyecto
    dashboard
    continuity/verify
    lessons-learned/quality
+   governance
+   repository-management
+   lessons-learned/publication

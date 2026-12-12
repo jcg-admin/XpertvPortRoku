@@ -1,0 +1,94 @@
+"""Comprueba identidades y sintaxis. Revisar en persona el inglés, el
+imperativo, el propósito y la correspondencia con los cambios.
+"""
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+AUTHOR = "Nestor Monroy <46802445+NestorMonroy@users.noreply.github.com>"
+COMMITTER = "jcg-admin <169318663+jcg-admin@users.noreply.github.com>"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], encoding="utf-8")
+
+
+def check(author, committer, message):
+    if author != AUTHOR:
+        yield "Autor incorrecto"
+    if committer != COMMITTER:
+        yield "Committer incorrecto"
+    lines = message.splitlines()
+    subject = lines[0] if lines else ""
+    if not subject[:1].isupper():
+        yield "El asunto debe comenzar con mayúscula"
+    if len(subject) > 50:
+        yield "Asunto de más de 50 caracteres"
+    if subject.rstrip().endswith("."):
+        yield "Punto final en el asunto"
+    if re.match(r"[\w-]+(?:\([^)]*\))?!?\s*:", subject):
+        yield "Prefijo de Conventional Commits"
+    if len(lines) < 2 or lines[1]:
+        yield "Falta una línea en blanco después del asunto"
+    if not any(line.strip() for line in lines[2:]):
+        yield "Falta el cuerpo explicativo"
+    for number, line in enumerate(lines[2:], 3):
+        if len(line) > 72:
+            yield f"Línea {number} de más de 72 caracteres"
+
+
+def identity(role):
+    return git("var", f"GIT_{role}_IDENT").rstrip().rsplit(" ", 2)[0]
+
+
+def resolve(ref):
+    if not ref:
+        raise ValueError("Indica ambos extremos del rango")
+    return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").strip()
+
+
+def revisions(spec):
+    if ".." not in spec:
+        return [resolve(spec)]
+    sep = "..." if "..." in spec else ".."
+    start, end = spec.split(sep, 1)
+    commits = git("rev-list", "--reverse", resolve(start) + sep + resolve(end)).splitlines()
+    if not commits:
+        raise ValueError("Rango sin commits")
+    return commits
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("revision", nargs="?", help="SHA o rango base..punta")
+    group.add_argument("--message", type=Path, help="Archivo del hook commit-msg")
+    args = parser.parse_args()
+    if args.message:
+        message = args.message.read_text(encoding="utf-8")
+        # Omite comentarios de la plantilla interactiva de Git.
+        message = "\n".join(s for s in message.splitlines() if not s.startswith("#"))
+        records = [("commit-msg", identity("AUTHOR"), identity("COMMITTER"), message)]
+    else:
+        records = []
+        for sha in revisions(args.revision):
+            data = git("show", "-s", "--no-show-signature",
+                       "--format=%an <%ae>%x00%cn <%ce>%x00%B", sha)
+            author, committer, message = data.split("\0", 2)
+            records.append((sha, author, committer, message))
+    failed = False
+    for label, author, committer, message in records:
+        errors = list(check(author, committer, message))
+        failed |= bool(errors)
+        print(label, " | ".join(errors) or "Identidades y sintaxis correctas")
+    print("Revisión humana pendiente del inglés, imperativo, propósito y cambios.")
+    return int(failed)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(f"No se pudo verificar el commit: {error}")

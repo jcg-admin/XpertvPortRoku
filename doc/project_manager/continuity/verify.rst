@@ -21,7 +21,7 @@ La ejecución de referencia está en research/runs/current. Para comprobar
 la captura histórica sin mezclar revisiones::
 
    old=$(mktemp -d)
-   git archive b8451e9 | tar -x -C "$old"
+   git archive 60dde2a | tar -x -C "$old"
    (cd "$old" && sha256sum -c research/checksums.sha256)
    sha256sum -c research/checksums.sha256
 
