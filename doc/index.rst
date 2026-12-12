@@ -10,3 +10,5 @@ XpertvPortRoku
    channel/network
    channel/media
    channel/desktop
+   channel/windows_hls
+   channel/desktop_check

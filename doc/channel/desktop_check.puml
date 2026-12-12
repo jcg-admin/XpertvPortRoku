@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam componentStyle rectangle
+package "Fuentes C#" {
+ [BridgeForm\n28 nombres] as bs
+ [MainForm\nconstante 47] as ins
+}
+package "Distribución .NET" {
+ [Puente\n31 nombres] as be
+ [Instalador\nconstante 49] as ie
+ artifact "Recurso v3\nbuild 49" as r
+}
+bs ..> be : tres nombres adicionales
+ins ..> ie : 32 nombres comunes
+ie --> r : contiene
+r ..> [ZIP Manguangua 49] : bytes idénticos
+r ..> [ZIP v3 47] : contenido distinto
+@enduml

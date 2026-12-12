@@ -4,7 +4,7 @@ Actividades al 12 de diciembre de 2026
 Base de trabajo
 ---------------
 
-Rama work, HEAD inicial b8451e9ab3b62111b64c7273ae7943d42a4fefa9,
+Antes de XPR-INIT-02, rama work, HEAD inicial b8451e9ab3b62111b64c7273ae7943d42a4fefa9,
 árbol limpio. Se verificaron las ocho huellas anteriores. No había autoridades
 locales ni tablero previo. Las rutas de evidencia parten de research/runs/.
 El informe :doc:`../channel/baseline` describe 8656d3b, anterior a los cambios.
@@ -34,14 +34,34 @@ Pendientes por responsable
 * T04 · O1 · Pruebas Roku. Bloqueada por falta de equipo autorizado.
   Confirmar T01 con altura entera, selección manual y automática y cambio
   de pista. Registrar modelo, firmware y resultado de cada etiqueta.
-* T05 · O1 · Multimedia. Abierta. Para M-02 probar ventanas desplazadas
-  con una marca por transición antes de modificar el analizador HLS.
+* T05 · O1 · Multimedia. En curso. :doc:`../channel/windows_hls`
+  confirma M-02 en cinco ventanas. Corregir la asociación de cada marca
+  al segmento y verificar el contrato al salir de la ventana.
   Para M-01 simular respuestas en orden inverso y exigir la última selección.
 * T06 · O1 · Datos. Abierta. Preparar dobles de tareas para F-01, F-02 y
   N-01. Exigir paginación continua, una recarga tras renovar y diagnóstico
   explícito del rechazo. Casos en :doc:`../channel/flows` y :doc:`../channel/network`.
-* T07 · O2 · Windows. Pendiente de entorno Windows aislado y procedencia
+* T07 · O2 · Windows. :doc:`../channel/desktop_check` confirma divergencias
+  de versión y métodos. Pendiente de entorno Windows aislado y procedencia
   verificable del puente. Resolver B-02 y ejecutar D-01 a D-05 según
   :doc:`../channel/desktop`. Exigir identificación de versión, resultado
   real de descarga y cierre, pistas previstas y retorno al conteo inicial
   de procesos. No se ejecutaron binarios distribuidos.
+
+XPR-INIT-02 · Persistencia y continuidad
+---------------------------------------====
+
+* T08 · O3 · Repositorio. Regularización concluida. Base 46c58e8 recuperada
+  en work. Dos árboles conservados y publicados hasta 50f079e. Autoridad,
+  hook y verificador publicados en 45ca755. Las siete pruebas de sintaxis
+  e identidades pasaron. Revisión semántica adicional según G01.
+  Evidencia en :doc:`lessons-learned/publication`.
+* T09 · O3 · Integración. Pendiente de revisión del PR work hacia main.
+  Para aceptar, validar todos los commits, repetir las comprobaciones
+  desde GitHub y verificar el SHA integrado con G02. La rama main conserva
+  8656d3b al preparar la entrega. No sustituir los ZIP de referencia.
+* T01 a T03 concluyeron en escritorio. El inventario y la matriz de
+  :doc:`../channel/baseline` siguen aplicando al despliegue original.
+  Usar las pruebas T05 y T07 para distinguir el código de los artefactos
+  distribuidos. Las nuevas bitácoras están en research/runs/hls.log y
+  research/runs/desktop.log.

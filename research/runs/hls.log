@@ -1,0 +1,13 @@
+SHA-256 XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs 18ffc139a059c380dca627e1811fc3dc765ee89274ad7f4e217a850cf6226953
+brs 0.45.0
+Ventana 1, 10–15, secuencia 0, lecturas/acumulados 3/6, marcas esperadas 1, observadas 0
+#EXTM3U | #EXT-X-TARGETDURATION:5 | #EXT-X-MEDIA-SEQUENCE:0 | #EXTINF:5, | 10.ts | #EXTINF:5, | 11.ts | #EXTINF:5, | 12.ts | #EXTINF:5, | 13.ts | #EXTINF:5, | 14.ts | #EXTINF:5, | 15.ts
+Ventana 2, 11–16, secuencia 1, lecturas/acumulados 3/7, marcas esperadas 1, observadas 0
+#EXTM3U | #EXT-X-TARGETDURATION:5 | #EXT-X-MEDIA-SEQUENCE:1 | #EXTINF:5, | 11.ts | #EXTINF:5, | 12.ts | #EXTINF:5, | 13.ts | #EXTINF:5, | 14.ts | #EXTINF:5, | 15.ts | #EXTINF:5, | 16.ts
+Ventana 3, 11–16, secuencia 1, lecturas/acumulados 3/7, marcas esperadas 1, observadas 0
+#EXTM3U | #EXT-X-TARGETDURATION:5 | #EXT-X-MEDIA-SEQUENCE:1 | #EXTINF:5, | 11.ts | #EXTINF:5, | 12.ts | #EXTINF:5, | 13.ts | #EXTINF:5, | 14.ts | #EXTINF:5, | 15.ts | #EXTINF:5, | 16.ts
+Ventana 4, 12–17, secuencia 2, lecturas/acumulados 3/8, marcas esperadas 2, observadas 0
+#EXTM3U | #EXT-X-TARGETDURATION:5 | #EXT-X-MEDIA-SEQUENCE:2 | #EXTINF:5, | 12.ts | #EXTINF:5, | 13.ts | #EXTINF:5, | 14.ts | #EXTINF:5, | 15.ts | #EXTINF:5, | 16.ts | #EXTINF:5, | 17.ts
+Ventana 5, 13–18, secuencia 3, lecturas/acumulados 3/9, marcas esperadas 2, observadas 0
+#EXTM3U | #EXT-X-TARGETDURATION:5 | #EXT-X-MEDIA-SEQUENCE:3 | #EXTINF:5, | 13.ts | #EXTINF:5, | 14.ts | #EXTINF:5, | 15.ts | #EXTINF:5, | 16.ts | #EXTINF:5, | 17.ts | #EXTINF:5, | 18.ts
+M-02 reproducido en las cinco ventanas

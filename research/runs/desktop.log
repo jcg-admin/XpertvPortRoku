@@ -1,0 +1,20 @@
+dnfile 0.17.0 pefile 2024.8.26
+XuperTvBridge.cs 35516 ae85aeb86ec00ef9c26e31f57123ef46178455ad477a96e05883ea313786c1db
+XuperTV-Puente-PC.exe 39424 14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243
+BridgeForm C# 28 MethodDef 31 solo EXE ['ClassifyAudioTrack', 'ProbeAudioTracks', 'SanitizeIsoLang'] solo C# []
+ClassifyAudioTrack RVA 0x37a4
+KillActiveStream RVA 0x4b98
+LaunchTranscode RVA 0x4278
+ProbeAudioTracks RVA 0x3c0c
+SanitizeIsoLang RVA 0x3694
+XuperTvInstaller.cs 46044 f80fbad550a4491617fd5f569665e8db93d6026e800c78ab2f27686403563740
+XuperTV-Instalador.exe 1519104 71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62
+MainForm C# 32 MethodDef 32 solo EXE [] solo C# []
+CheckGitHubUpdate RVA 0x3664
+GetPackageBytes RVA 0x304c
+EmbeddedBuildVersion C# 47 EXE 49
+ManifestResource XuperTV-v3-fixed.zip 1480538 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64
+XuperTV-v3-fixed.zip 1473212 7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94
+XuperTV-vManguangua-fixed.zip 1480538 6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64
+build_version v3, Manguangua, recurso (47, 49, 49)
+OK diferencias de referencia reproducidas
