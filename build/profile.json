@@ -1,0 +1,12 @@
+{
+  "version": "2.0.50",
+  "channel": "experimental",
+  "sdk": "8.0.428",
+  "references": "Microsoft.NETFramework.ReferenceAssemblies.net48/1.0.3",
+  "options": ["-nologo", "-nostdlib+", "-target:winexe", "-deterministic+", "-platform:anycpu", "-langversion:5", "-debug-"],
+  "profiles": {"optimized": "-optimize+", "diagnostic": "-optimize-"},
+  "shared": ["mscorlib", "System", "System.Core", "System.Drawing", "System.Windows.Forms"],
+  "Bridge": ["System.Web.Extensions"],
+  "Installer": ["System.Xml", "System.IO.Compression"],
+  "bsc": "0.73.9"
+}
