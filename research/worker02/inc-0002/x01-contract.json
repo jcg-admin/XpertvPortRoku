@@ -1,0 +1,26 @@
+{
+  "id": "XPR-X01-PROPOSAL-0001",
+  "version": "0.1.0",
+  "state": "proposed_pending_coordinator_and_worker01_adjudication",
+  "priority": "P0",
+  "wire_format": {
+    "status": "illustrative_not_approved",
+    "start": {"method": "POST", "route": "/session", "fields": ["protocolVersion", "clientInstanceId", "requestId", "requestDeadline", "existing_session_payload"]},
+    "cancel": {"method": "POST", "route": "/cancel", "fields": ["protocolVersion", "clientInstanceId", "requestId", "requestDeadline", "sid_optional"]},
+    "response": ["protocolVersion", "requestId", "sid", "playUrl", "encoder", "status"],
+    "scope": "Canonical bridge endpoint from client selection plus authenticated/bound client instance; do not trust raw Host or user-supplied identifiers as authorization. Unique non-reused requestId."
+  },
+  "linearization": [
+    "Validate request, deadline and authenticated client binding before mutating session epoch.",
+    "Under procLock reserve identity and generation or reject tombstone; duplicates must not restart producer; different payload with same identity conflicts.",
+    "Prepare outside lock; propagate cancellation to probe/transcoder; before publication recheck identity and generation under lock; retire unowned candidate outside lock.",
+    "Cancel matches identity (and SID when supplied); if unknown valid identity reserve a tombstone without killing another owner; if matching current owner detach only that generation.",
+    "Late response must echo request identity; client discards unless still current for captured endpoint. Delivery of HTTP bytes does not establish client acknowledgment.",
+    "Tombstone retention must cover the maximum accepted replay window; expiry must never permit reactivation of a retired request. Bound resources and distinguish acceptance deadline from renewable active session lease."
+  ],
+  "codes_proposed": {"200":"accepted/current SID or idempotent cancel acknowledgement", "202":"duplicate start pending; no second producer", "409":"retired, expired, conflicting payload or SID mismatch", "400":"invalid/missing fields", "403":"unbound client or unauthorized legacy action", "503":"capacity exhausted or existing HLS incomplete behavior; do not evict live tombstone to accept replay"},
+  "legacy": "Keep SID-qualified stop behavior and existing 409/503. Global stop only for explicitly authorized local operator or adjudicated legacy consumer. No automatic fallback from new identity request to global stop. Negotiate capability before using new route; unsupported version fails safely.",
+  "model_limitations": ["Logical host labels share one test HTTP server; no host authentication or capability negotiation implemented.", "Model uses one deadline as hard fixture lease; production must separate pending acceptance deadline from renewable active session lease, agree clocks and replay policy; cannot impose a 60 second playback cap.", "Model uses Python children and directories; no C# execution or FFmpeg producer inside X01 model. Preparation factory cancellation is not cooperative; model proves late publish rejection and cleanup only.", "No process crash recovery, authentication, bounded table capacity or persistent replay prevention tested; request ID non-reuse and authorization need adjudication.", "No changed production protocol; status codes and route are proposals, not normative decisions."],
+  "cases": ["cancel_before_accept", "accepted_before_response", "late_response", "host_change", "same_host_replacement", "duplicate", "cancel_after_sid", "expiry", "client_isolation", "concurrent_start_cancel", "cancel_during_preparation", "replace_during_preparation"],
+  "required_next": ["Actual C# RED on current source with gated SendJson and synthetic local fixture", "Coordinator approves exact fields and compatibility, then Worker-01 and Worker-02 implement separate owned paths", "Actual C# GREEN plus W01 runtime tests, interop and native Windows resource tests", "Preserve HTTP 409/503 and historical 34 L6 regressions; no promotion before evidence"]
+}

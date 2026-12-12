@@ -1,0 +1,25 @@
+@startuml
+skinparam monochrome true
+participant "Roku" as C
+participant "Bridge / registro X01" as B
+participant "Productor candidato" as P
+C -> B: session(host, client, requestId)
+B -> B: reservar identidad + epoch
+B -> P: preparar fuera del lock
+alt cancelar o reemplazar durante preparación
+  C -> B: cancel(requestId)
+  B -> B: tombstone / retirar owner
+  P --> B: listo (tardío)
+  B -> P: rechazar asociación y retirar candidato
+else publicar antes de respuesta
+  P --> B: listo
+  B -> B: comprobar identidad y publicar SID
+  B --x C: respuesta perdida o tardía
+  C -> B: cancel(requestId, SID opcional)
+  B -> P: retirar solo generación coincidente
+end
+note over B
+Propuesta; contrato no aprobado.
+Modelo TCP independiente, no C#.
+end note
+@enduml

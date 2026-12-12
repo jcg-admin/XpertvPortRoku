@@ -1,0 +1,15 @@
+test_01_cancel_before_accept (__main__.Cases.test_01_cancel_before_accept) ... ok
+test_02_accepted_before_response (__main__.Cases.test_02_accepted_before_response) ... ok
+test_03_late_response_replacement (__main__.Cases.test_03_late_response_replacement) ... ok
+test_04_host_change (__main__.Cases.test_04_host_change) ... ok
+test_05_same_host_replacement (__main__.Cases.test_05_same_host_replacement) ... ok
+test_06_duplicates (__main__.Cases.test_06_duplicates) ... ok
+test_07_cancel_after_sid (__main__.Cases.test_07_cancel_after_sid) ... ok
+test_08_expiry (__main__.Cases.test_08_expiry) ... ok
+test_09_client_isolation (__main__.Cases.test_09_client_isolation) ... ok
+test_10_concurrent_cancel_start (__main__.Cases.test_10_concurrent_cancel_start) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.259s
+
+OK
