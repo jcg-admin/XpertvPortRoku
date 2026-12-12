@@ -1,0 +1,17 @@
+@startuml
+actor VideoPlayer
+participant BridgeTask
+participant Puente
+participant FFmpeg
+VideoPlayer -> BridgeTask : stop(host)
+BridgeTask -> Puente : POST /stop
+alt recepción
+  Puente -> FFmpeg : KillActiveStream()
+  Puente --> BridgeTask : 200 y ok
+  BridgeTask -> BridgeTask : validar acuse
+else expira 1200 ms
+  BridgeTask -> BridgeTask : AsyncCancel()
+end
+note over BridgeTask : result conserva generación
+note over Puente : la escucha continúa
+@enduml

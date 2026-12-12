@@ -12,3 +12,4 @@ XpertvPortRoku
    channel/desktop
    channel/windows_hls
    channel/desktop_check
+   channel/bridge

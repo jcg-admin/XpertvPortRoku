@@ -65,3 +65,10 @@ XPR-INIT-02 · Persistencia y continuidad
   Usar las pruebas T05 y T07 para distinguir el código de los artefactos
   distribuidos. Las nuevas bitácoras están en research/runs/hls.log y
   research/runs/desktop.log.
+
+XPR-EXEC-01 · Investigación transversal
+----------------------------------------
+
+* T10 · O2 · :doc:`../channel/bridge`. D-04 corregido en el canal.
+  Seis falsos positivos reproducidos y quince casos locales conformes.
+  D-05 y liberación física siguen pendientes.

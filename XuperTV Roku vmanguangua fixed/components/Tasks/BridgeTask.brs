@@ -53,8 +53,29 @@ sub RunBridgeTask()
     if act = "stop"
         req.SetUrl(baseUrl + "/stop")
         req.AddHeader("Content-Type", "application/json")
-        if req.AsyncPostFromString("{}")
-            wait(1200, port)
+        if not req.AsyncPostFromString("{}")
+            m.top.result = { ok: false, generation: gen, error: "async_fallo" }
+            return
+        end if
+        msg = wait(1200, port)
+        if msg = invalid
+            req.AsyncCancel()
+            m.top.result = { ok: false, generation: gen, error: "timeout" }
+            return
+        end if
+        if type(msg) <> "roUrlEvent"
+            m.top.result = { ok: false, generation: gen, error: "evento_inesperado" }
+            return
+        end if
+        code = msg.GetResponseCode()
+        if code <> 200
+            m.top.result = { ok: false, generation: gen, error: "http_" + code.ToStr() }
+            return
+        end if
+        data = ParseJSON(msg.GetString())
+        if type(data) <> "roAssociativeArray" or data.ok <> true
+            m.top.result = { ok: false, generation: gen, error: "respuesta_invalida" }
+            return
         end if
         m.top.result = { ok: true, generation: gen }
         return
