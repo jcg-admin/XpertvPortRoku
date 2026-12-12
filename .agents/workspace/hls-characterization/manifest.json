@@ -239,13 +239,59 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec05/epochs.log",
+      "path": "research/runs/exec05/epochs.log",
+      "location": "research/runs/exec05/epochs.log",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 2019,
+      "sha256": "bfe39aa920f165a35da181b4ca407b37c8bb30acdb7b1f4623dbb956ca87b95f",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec05/epochs.log",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec05/optimized-channel.log",
+      "path": "research/runs/exec05/optimized-channel.log",
+      "location": "research/runs/exec05/optimized-channel.log",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 165,
+      "sha256": "82c5ec488a8561fd44dfb6b8465ca7a56c04fdb4804d3f80964b351122e70270",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec05/optimized-channel.log",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/findings/upstream-integration.md",
+      "path": ".agents/workspace/hls-characterization/findings/upstream-integration.md",
+      "location": ".agents/workspace/hls-characterization/findings/upstream-integration.md",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 242,
+      "sha256": "9297682569d4e7628b5dde8131bd08a39b82eb8d7078dc4d7315347130168c78",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/upstream-integration.md",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/restart.log",
     ".agents/workspace/hls-characterization/findings/result.md",
     ".agents/workspace/hls-characterization/findings/revalidation.md",
-    ".agents/workspace/hls-characterization/findings/semantic-reconstruction.md"
+    ".agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+    ".agents/workspace/hls-characterization/findings/upstream-integration.md"
   ],
   "target_authorities": [
     "doc/channel/reach.rst",
@@ -253,7 +299,7 @@
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
+    "commit": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
   },
   "reproduction": "python3 -B research/restart.py",
   "limitations": "Distinguir reinicio y retraso en el mismo origen.",

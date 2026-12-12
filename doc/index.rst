@@ -46,3 +46,4 @@ XpertvPortRoku
    channel/player_integration
    channel/ts_proxy
    channel/duration
+   channel/upstream

@@ -67,3 +67,14 @@ lectura bloqueante volver a cotejar identificador y propietario sin
 mantener el monitor durante el envío. Ensayar dos entregas invertidas
 de la misma versión y una elección manual entre ambas. Conservar un
 control positivo para evitar resolver la carrera descartando toda salida.
+
+XPR-EXEC-05
+------------
+
+Una identidad PE nueva puede ocultar los mismos cuerpos con un recurso
+distinto. Separar identidad de archivo, contrato del recurso y pruebas por
+método evitó atribuir audio nuevo al puente D. Véase :doc:`../../channel/external`.
+
+Probar entradas de longitud igual al ancho solicitado detectó una divergencia
+del intérprete en el reloj. Conservar un caso mínimo antes de atribuir el
+síntoma al equipo. Véase :doc:`../../channel/upstream`.

@@ -344,20 +344,111 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/optimized.json",
+      "path": "research/runs/exec05/optimized.json",
+      "location": "research/runs/exec05/optimized.json",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 961,
+      "sha256": "e00f6a5539e71719ba28461d50dbfd04bca7856ff1f967635ba6de96fa87d3a9",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec05/optimized.json",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/diagnostic.json",
+      "path": "research/runs/exec05/diagnostic.json",
+      "location": "research/runs/exec05/diagnostic.json",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 962,
+      "sha256": "8166bea8dd6e05f78c0f9a09ca7ddacb28b534d69bb03ad4a35b86385cc737ea",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec05/diagnostic.json",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/status.json",
+      "path": "research/runs/exec05/status.json",
+      "location": "research/runs/exec05/status.json",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 889,
+      "sha256": "af07052a8ab1c5d04dfa90960531857da1368b823a51bc3f8013fbe6a9244786",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec05/status.json",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/outcomes.json",
+      "path": "research/runs/exec05/outcomes.json",
+      "location": "research/runs/exec05/outcomes.json",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 1242,
+      "sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec05/outcomes.json",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/recovery.log",
+      "path": "research/runs/exec05/recovery.log",
+      "location": "research/runs/exec05/recovery.log",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 375,
+      "sha256": "9c4bb060f9d83844a0a398514c3c509693f21e47a9887ba1b420df38d8f2510e",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec05/recovery.log",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/upstream-integration.md",
+      "path": ".agents/workspace/artifact-qualification/findings/upstream-integration.md",
+      "location": ".agents/workspace/artifact-qualification/findings/upstream-integration.md",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 235,
+      "sha256": "1867263479f3c6249f9085b29dcf791b577c8a1c769e25113ebde3abb1f20e4a",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/upstream-integration.md",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/isolation.log",
     ".agents/workspace/artifact-qualification/findings/result.md",
     ".agents/workspace/artifact-qualification/findings/revalidation.md",
-    ".agents/workspace/artifact-qualification/findings/semantic-reconstruction.md"
+    ".agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+    ".agents/workspace/artifact-qualification/findings/upstream-integration.md"
   ],
   "target_authorities": [
     "doc/channel/build.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
+    "commit": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
   },
   "reproduction": "python3 -B build/isolation.py",
   "limitations": "Ensayar los formularios completos en Windows.",

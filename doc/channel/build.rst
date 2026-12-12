@@ -173,3 +173,27 @@ de Roku. Las versiones experimentales 2.0.50 se distinguen por SHA y perfil.
 
 .. literalinclude:: ../../research/runs/exec04/qualification.log
    :language: text
+
+Candidatos con proxy TS y duración
+------------------------------------
+
+XPR-EXEC-05 conserva 2.0.50 experimental. La identidad incluye revisión y
+perfil. La pareja inicial de b747458 precede al ajuste del reloj.
+Desde dos clones independientes se compararon todos los archivos por perfil,
+los 76 miembros del ZIP, XML y scripts de ambas tareas, recurso del instalador
+y alias. Por perfil pasaron 46 ventanas y 39 pruebas del instalador.
+Los rechazos de los registros contracts son alteraciones deliberadas.
+Tras aprovisionar según :doc:`toolchain` ejecutar::
+
+   rev=9b99313eb59e4a379f64b201be2e922e60f0bf67
+   bash build/recover.sh "$rev" optimized
+   bash build/recover.sh "$rev" diagnostic
+
+Un tercer clon en 5795734 recuperó ambos perfiles. research/runs/exec05
+conserva recovery.log, optimized.json, diagnostic.json y los resultados
+de los 50 controles sobre la entrada final. Pasaron 49. compare devolvió
+1 por las diferencias históricas. N4 en Linux x86-64. N5 pendiente.
+Sólo se detectaron Microsoft.NETCore.App y Microsoft.AspNetCore.App
+8.0.34, sin Windows nativo ni Windows Forms de .NET Framework 4.8.
+No se hallaron Wine ni Mono. Faltan formularios, procesos en Windows,
+entrega de eventos y reproducción física en Roku.

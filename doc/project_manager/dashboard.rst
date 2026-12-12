@@ -256,3 +256,21 @@ XPR-EXEC-04 · Reconstrucción semántica
   del instalador. R-06 prolongado produjo 577 cierres en 72 sustituciones.
   R-07 sigue dependiendo de que el cliente disponga de SID. Una parada
   sin identificador conserva el alcance global.
+
+Integración XPR-EXEC-05
+--------------------------
+
+* T37 · :doc:`../channel/upstream` y :doc:`../channel/external`.
+  Conciliadas 19 rutas de D conservando los cuatro históricos.
+  Publicación OTA simulada en cuatro escenarios.
+* T38 · CC16 y CC18. :doc:`../channel/desktop_delta` actualiza T34
+  para B. Quedan 130 L5 y 34 L6. Los 49 pendientes se conciliaron.
+  Continuar con contratos de interfaz y temporización reales.
+* T39 · CC08 y CC19. :doc:`../channel/player_integration`,
+  :doc:`../channel/ts_proxy` y :doc:`../channel/duration`. Ensayos
+  sintéticos aprobados. Pendientes identidad de reinicio HLS, parada
+  anterior al SID, escucha y liberación de recursos en Roku.
+* T40 · CC34. :doc:`../channel/toolchain` y :doc:`../channel/build`.
+  Aprovisionamiento limpio, repetición, dos perfiles N4 y recuperación
+  desde GitHub verificados. N5 sigue abierto. Actualizar el entorno
+  publicado desde el borrador revisado y repetir en una máquina nueva.

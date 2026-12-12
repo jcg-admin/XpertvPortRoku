@@ -194,20 +194,67 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/research/ts_proxy.py",
+      "path": "research/ts_proxy.py",
+      "location": "research/ts_proxy.py",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 6449,
+      "sha256": "065349f69bd5d140c60c7c84417c6e09824bca2205e940e42f53ca9291e36d9e",
+      "type": "py",
+      "recovery": "git show HEAD:research/ts_proxy.py",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/research/runs/exec05/ts_proxy.json",
+      "path": "research/runs/exec05/ts_proxy.json",
+      "location": "research/runs/exec05/ts_proxy.json",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 777,
+      "sha256": "2054c8637267326c971c238e27dcf4b7dd8d31ab9ffaa9f3d6c6b1f441a9421c",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec05/ts_proxy.json",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+      "path": ".agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+      "location": ".agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 227,
+      "sha256": "d3b501a10c407673e909a8c3f8c45b697f5cef643311733fcc29bc9858a23dfb",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/installer.log",
     ".agents/workspace/connection-lifecycle/findings/result.md",
-    ".agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md"
+    ".agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+    ".agents/workspace/connection-lifecycle/findings/upstream-integration.md"
   ],
   "target_authorities": [
     "doc/channel/installer_contracts.rst",
-    "doc/channel/session_race.rst"
+    "doc/channel/session_race.rst",
+    "doc/channel/ts_proxy.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
+    "commit": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
   },
   "reproduction": "python3 -B research/installer_contracts.py",
   "limitations": "Recuperar el candidato según build.rst y medir transporte Windows.",

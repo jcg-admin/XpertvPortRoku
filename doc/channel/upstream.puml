@@ -1,0 +1,35 @@
+@startuml
+title Propiedad de la reproducción integrada
+skinparam shadowing false
+node "Roku OS" {
+  [HomeScreen] as H
+  [VideoPlayer] as V
+  [Video] as Decoder
+  [TsAudioProxy] as TS
+  [VodDurTask] as Duration
+  [BridgeTask] as Client
+  [ManifestProxy] as MP
+}
+node "PC Windows" {
+  [Instalador] as Setup
+  [Puente] as PC
+  [FFprobe / FFmpeg] as F
+}
+cloud "Origen autorizado" as Origin
+H --> V : selección
+V --> Decoder : contenido
+V --> TS : índice y generación
+V --> Duration : generación
+V --> MP : generación
+V --> Client : sesión
+Client --> PC : POST /session o /stop
+PC --> F : proceso y tuberías
+F --> Origin : medios
+Decoder --> PC : flujo del puente
+Decoder --> TS : GET local
+TS --> Origin : HTTP
+Duration --> Origin : Range
+Decoder --> MP : lista
+MP --> Origin : HLS
+Setup ..> H : ZIP seleccionado\n(sólo contrato)
+@enduml

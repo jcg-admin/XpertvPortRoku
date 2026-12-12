@@ -1,0 +1,8 @@
+{'played': 'old', 'sid': '', 'url': 'http://changed/stop'}
+5650277f8bdb12a88536b7eaa0b4b86912c12211 d519b43c686de441862fdf21a0c52da719a2e2397fd9d8d800d72e3a470d5ee7
+parada atrasada HTTP 200 productor vigente False
+parada global HTTP 200 EOF 2 hijos retirados 2
+{'played': 'new', 'sid': 's1', 'url': 'http://producer/stop'}
+actual bca0a711ce88a0a31551c5aad76e9a4318dfffa262b750a3103c9e33fb841754
+parada atrasada HTTP 409 productor vigente True
+parada global HTTP 200 EOF 3 hijos retirados 2

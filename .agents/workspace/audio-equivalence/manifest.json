@@ -134,20 +134,67 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "audio-equivalence/research/player_integration.py",
+      "path": "research/player_integration.py",
+      "location": "research/player_integration.py",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 4463,
+      "sha256": "086a6b3f5c928332c1ac560125daf6dc00fc6925bfe84bbc79560f80fc38a388",
+      "type": "py",
+      "recovery": "git show HEAD:research/player_integration.py",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "audio-equivalence/research/runs/exec05/player.txt",
+      "path": "research/runs/exec05/player.txt",
+      "location": "research/runs/exec05/player.txt",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 7156,
+      "sha256": "1dbff8de57753a291b303af083644132cb0fc7e8249491160ef24052160ea6ee",
+      "type": "txt",
+      "recovery": "git show HEAD:research/runs/exec05/player.txt",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/upstream-integration.md",
+      "path": ".agents/workspace/audio-equivalence/findings/upstream-integration.md",
+      "location": ".agents/workspace/audio-equivalence/findings/upstream-integration.md",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 237,
+      "sha256": "325629f9741f0d5a02d15840fd599e6974921091d4efcd1224e65a20b002a334",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/audio-equivalence/findings/upstream-integration.md",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/groups.log",
     ".agents/workspace/audio-equivalence/findings/result.md",
-    ".agents/workspace/audio-equivalence/findings/semantic-reconstruction.md"
+    ".agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+    ".agents/workspace/audio-equivalence/findings/upstream-integration.md"
   ],
   "target_authorities": [
     "doc/channel/groups.rst",
-    "doc/channel/selector.rst"
+    "doc/channel/selector.rst",
+    "doc/channel/player_integration.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
+    "commit": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
   },
   "reproduction": "python3 -B research/groups.py",
   "limitations": "Validar el selector del cliente.",

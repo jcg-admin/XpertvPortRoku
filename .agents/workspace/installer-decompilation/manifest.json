@@ -299,20 +299,67 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/research/desktop_delta.py",
+      "path": "research/desktop_delta.py",
+      "location": "research/desktop_delta.py",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 11900,
+      "sha256": "4339c09d16db751b6decb92ac191301c01e35465e66853870d851c57d78c71af",
+      "type": "py",
+      "recovery": "git show HEAD:research/desktop_delta.py",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/research/runs/exec05/desktop.json",
+      "path": "research/runs/exec05/desktop.json",
+      "location": "research/runs/exec05/desktop.json",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 25038,
+      "sha256": "c7529c9d45c5cc6f710d95e413770906da42a7b773e133d4807c690b0475f88a",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec05/desktop.json",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/findings/upstream-integration.md",
+      "path": ".agents/workspace/installer-decompilation/findings/upstream-integration.md",
+      "location": ".agents/workspace/installer-decompilation/findings/upstream-integration.md",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 251,
+      "sha256": "dd176bce1de8c8a960b2ceea5ed4fc99f72d14082b498300e3932dfbdb47e0fc",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/installer-decompilation/findings/upstream-integration.md",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/managed.json",
     ".agents/workspace/installer-decompilation/findings/result.md",
-    ".agents/workspace/installer-decompilation/findings/semantic-reconstruction.md"
+    ".agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+    ".agents/workspace/installer-decompilation/findings/upstream-integration.md"
   ],
   "target_authorities": [
     "doc/channel/decompilation.rst",
-    "doc/channel/installer_flow.rst"
+    "doc/channel/installer_flow.rst",
+    "doc/channel/desktop_delta.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
+    "commit": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
   },
   "reproduction": "bash .agents/workspace/installer-decompilation/scripts/regenerate.sh",
   "limitations": "Revisar los cierres generados y la semántica de errores en Windows.",

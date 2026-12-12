@@ -254,21 +254,113 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/duration.py",
+      "path": "research/duration.py",
+      "location": "research/duration.py",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 5354,
+      "sha256": "7402c84adae27efa30085559f86bcd915fb7aeb9be603fc6a900e8f682e24340",
+      "type": "py",
+      "recovery": "git show HEAD:research/duration.py",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/legacy_stop.py",
+      "path": "research/legacy_stop.py",
+      "location": "research/legacy_stop.py",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 818,
+      "sha256": "5dd3e4a9ee0dfb59e8313ae5842fc65212c3269cf639a2b025b38ae553811762",
+      "type": "py",
+      "recovery": "git show HEAD:research/legacy_stop.py",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec05/session_stop.log",
+      "path": "research/runs/exec05/session_stop.log",
+      "location": "research/runs/exec05/session_stop.log",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 490,
+      "sha256": "0eb74f4494990dcb0ebf1c751ee4554ab347df8cb19214ca755e3280e2570878",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec05/session_stop.log",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec05/legacy.log",
+      "path": "research/runs/exec05/legacy.log",
+      "location": "research/runs/exec05/legacy.log",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 262,
+      "sha256": "0d926a7df0fb406584aad64fe8fbb202c1d9811595bb734bca62940ebc44ed4e",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec05/legacy.log",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec05/duration.txt",
+      "path": "research/runs/exec05/duration.txt",
+      "location": "research/runs/exec05/duration.txt",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 420,
+      "sha256": "618d54deba7edadd4e53db8c1f420b42fdaebe1be12fb4f05c5aa843bfdace6d",
+      "type": "txt",
+      "recovery": "git show HEAD:research/runs/exec05/duration.txt",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+      "path": ".agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+      "location": ".agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 240,
+      "sha256": "f36cdd467f68698c6428f210440c6e615910ced44273a8588287af597b5694f9",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/pipes_encoder_after.log",
     ".agents/workspace/resource-lifecycle/findings/result.md",
     ".agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
-    ".agents/workspace/resource-lifecycle/findings/turnover.md"
+    ".agents/workspace/resource-lifecycle/findings/turnover.md",
+    ".agents/workspace/resource-lifecycle/findings/upstream-integration.md"
   ],
   "target_authorities": [
     "doc/channel/pipes.rst",
-    "doc/channel/session_race.rst"
+    "doc/channel/session_race.rst",
+    "doc/channel/duration.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
+    "commit": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
   },
   "reproduction": "python3 -B research/pipes_encoder.py",
   "limitations": "Comprobar Windows y aceleradores físicos.",

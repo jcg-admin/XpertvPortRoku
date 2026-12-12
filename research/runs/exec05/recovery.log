@@ -1,0 +1,18 @@
+optimized
+Bridge.exe: OK
+Channel.zip: OK
+Installer.exe: OK
+XuperTV-v3-fixed.zip: OK
+XuperTV-vManguangua-fixed.zip: OK
+build-manifest.json: OK
+sbom.cdx.json: OK
+validation-report.json: OK
+diagnostic
+Bridge.exe: OK
+Channel.zip: OK
+Installer.exe: OK
+XuperTV-v3-fixed.zip: OK
+XuperTV-vManguangua-fixed.zip: OK
+build-manifest.json: OK
+sbom.cdx.json: OK
+validation-report.json: OK

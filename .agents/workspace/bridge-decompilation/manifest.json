@@ -299,20 +299,67 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/research/external.py",
+      "path": "research/external.py",
+      "location": "research/external.py",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 8782,
+      "sha256": "6dd6aa04346fc7b3c19c7ffef6bdb9bd4eb0a80134c2ca2bc0c3f724cdeea343",
+      "type": "py",
+      "recovery": "git show HEAD:research/external.py",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/research/runs/exec05/external.json",
+      "path": "research/runs/exec05/external.json",
+      "location": "research/runs/exec05/external.json",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 666732,
+      "sha256": "39f1a50679bbb2335a70f4fd157e45f5d61105577a81a1e1ee93708938153e63",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec05/external.json",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+      "path": ".agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+      "location": ".agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 243,
+      "sha256": "2535dd088dffc4ac629c71416cb8de3067c03081f2e4cc1193ccc452cc5e70ae",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/managed.json",
     ".agents/workspace/bridge-decompilation/findings/result.md",
-    ".agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md"
+    ".agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+    ".agents/workspace/bridge-decompilation/findings/upstream-integration.md"
   ],
   "target_authorities": [
     "doc/channel/decompilation.rst",
-    "doc/channel/bridge_flow.rst"
+    "doc/channel/bridge_flow.rst",
+    "doc/channel/external.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
+    "commit": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
   },
   "reproduction": "bash .agents/workspace/bridge-decompilation/scripts/regenerate.sh",
   "limitations": "Revisar los cierres generados y la semántica de errores en Windows.",

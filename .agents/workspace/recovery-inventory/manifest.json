@@ -119,20 +119,82 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "recovery-inventory/research/upstream_review.py",
+      "path": "research/upstream_review.py",
+      "location": "research/upstream_review.py",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 3260,
+      "sha256": "8908a483c180444c937be9a37e8c36f6fece73ae6348e368c778b583b86cef9b",
+      "type": "py",
+      "recovery": "git show HEAD:research/upstream_review.py",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "recovery-inventory/research/runs/exec05/upstream.json",
+      "path": "research/runs/exec05/upstream.json",
+      "location": "research/runs/exec05/upstream.json",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 6357,
+      "sha256": "8277cc1eab983e0f75e161debde805270381f802e9bd3ce9399aaa3143857f86",
+      "type": "json",
+      "recovery": "git show HEAD:research/runs/exec05/upstream.json",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "recovery-inventory/research/runs/exec05/tools.log",
+      "path": "research/runs/exec05/tools.log",
+      "location": "research/runs/exec05/tools.log",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 1631,
+      "sha256": "81f690602a6c34825ac0d3f752e1afaae953f5dd5a2ae7121c0f06285a33d0ef",
+      "type": "log",
+      "recovery": "git show HEAD:research/runs/exec05/tools.log",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/upstream-integration.md",
+      "path": ".agents/workspace/recovery-inventory/findings/upstream-integration.md",
+      "location": ".agents/workspace/recovery-inventory/findings/upstream-integration.md",
+      "role": "contraste funcional",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "size": 225,
+      "sha256": "cd93ddd6e42326713e978da9f303fa679d689a3eea5a78fff1a42528d7c2f9d0",
+      "type": "md",
+      "recovery": "git show HEAD:.agents/workspace/recovery-inventory/findings/upstream-integration.md",
+      "provenance": "XPR-EXEC-05",
+      "status": "verified",
+      "access": "public",
+      "disposition": "PRESERVED_AS_EVIDENCE"
     }
   ],
   "evidence": [
     "research/runs/exec03/recovery.tsv",
     ".agents/workspace/recovery-inventory/findings/result.md",
-    ".agents/workspace/recovery-inventory/findings/semantic-reconstruction.md"
+    ".agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+    ".agents/workspace/recovery-inventory/findings/upstream-integration.md"
   ],
   "target_authorities": [
     "doc/channel/recovery.rst",
-    "doc/channel/epochs.rst"
+    "doc/channel/epochs.rst",
+    "doc/channel/upstream.rst"
   ],
   "integration": {
     "status": "PRESERVED_AS_EVIDENCE",
-    "commit": "8d59c27ed385af220010ad872e6efe502d9154a1"
+    "commit": "9b99313eb59e4a379f64b201be2e922e60f0bf67"
   },
   "reproduction": "python3 -B research/recovery.py --check",
   "limitations": "Localizar procedencia de la captura HLS temporal.",
