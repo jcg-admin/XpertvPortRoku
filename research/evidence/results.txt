@@ -1,0 +1,43 @@
+8656d3bb872afe61fb414027eef11d229d849767 80 archivos
+XuperTV-v3-fixed.zip CRC OK 72 build 47 diferencias ['components/17c82.brs', 'components/5ac93.brs', 'components/DebugScreen.xml', 'components/HomeScreen.xml', 'components/SettingsScreen.xml', 'components/SetupScreen.xml', 'components/VideoPlayer.xml', 'manifest', 'rsc/4d91.dat', 'source/b540f.brs']
+XuperTV-vManguangua-fixed.zip CRC OK 72 build 49 diferencias []
+ZIP 49 en instalador, offset 13284
+XuperTV-Puente-PC.exe ProbeAudioTracks 20978
+XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs ProbeAudioTracks -1
+components/DebugScreen.xml DebugScreen Group source/d29a3.brs source/19d6e.brs source/b540f.brs source/e4b72.brs source/a7f19.brs source/72ab4.brs source/8ce21.brs components/03fa1.brs
+components/HomeScreen.xml HomeScreen Group source/d29a3.brs source/19d6e.brs source/f08ac.brs source/b540f.brs source/e4b72.brs source/a7f19.brs source/72ab4.brs source/8ce21.brs components/17c82.brs
+components/MainScene.xml MainScene Scene source/d29a3.brs source/e4b72.brs source/a7f19.brs source/72ab4.brs source/8ce21.brs source/64be0.brs components/29bd4.brs
+components/SettingsScreen.xml SettingsScreen Group source/d29a3.brs source/19d6e.brs source/e4b72.brs source/b540f.brs components/41e70.brs
+components/SetupScreen.xml SetupScreen Group
+components/Tasks/BridgeTask.xml BridgeTask Task source/d29a3.brs components/Tasks/BridgeTask.brs
+components/Tasks/CodecProbeTask.xml CodecProbeTask Task source/d29a3.brs source/e4b72.brs source/a7f19.brs source/72ab4.brs source/8ce21.brs source/19d6e.brs components/Tasks/CodecProbeTask.brs
+components/Tasks/ManifestProxy.xml ManifestProxy Task source/b540f.brs components/Tasks/68d2f.brs
+components/Tasks/OtaKitTask.xml OtaKitTask Task source/d29a3.brs source/e4b72.brs source/a7f19.brs source/72ab4.brs source/8ce21.brs components/Tasks/OtaKitTask.brs
+components/Tasks/ProbeTask.xml ProbeTask Task components/Tasks/7be14.brs
+components/Tasks/SrtTask.xml SrtTask Task components/Tasks/8f036.brs
+components/Tasks/XuperTask.xml XuperTask Task components/Tasks/9c751.brs
+components/VideoPlayer.xml VideoPlayer Group source/d29a3.brs source/b540f.brs source/19d6e.brs source/e4b72.brs source/a7f19.brs source/72ab4.brs source/8ce21.brs components/5ac93.brs
+Caché 4/6 146 22038 intersección 0
+[STREAM]
+codec_name=mp3
+duration=3.120000
+[/STREAM]
+bsc
+0.73.9
+salida
+1
+components/5ac93.brs:423:5 - error BS1104: Declaring a local variable with same name as scoped function can result in unexpected behavior
+components/5ac93.brs:1732:5 - error BS1104: Declaring a local variable with same name as scoped function can result in unexpected behavior
+2
+#EXTM3U
+#EXTINF:5,
+10.ts
+#EXTINF:5,
+11.ts
+
+H.264/AVC=4
+H.265/HEVC=6
+MPEG-2=2
+AV1=A
+VP9=V
+unknown=
