@@ -1,0 +1,76 @@
+{
+  "active": "c7a20cc55e2a7817da1c95a71b62c1364276f367",
+  "local_parent": "aa00d588624815f0c0f5321d156cbfe9f484eedd",
+  "receipts": [
+    {
+      "worker": "02-inc-0003",
+      "archive_sha256": "0f260357000f1bd6efd97e162e5b8da42980da67297e49152c39deb80dc4f5a6",
+      "members": 7,
+      "checksums": 6,
+      "parent": "86e0111e86b90697dc68064cba1d69e8da3dd822",
+      "head": "aa00d588624815f0c0f5321d156cbfe9f484eedd",
+      "tree": "613154ede8d24034ce5f4620134107228c204e62",
+      "changes_verified": 19,
+      "counts": {
+        "add": 19,
+        "modify": 0,
+        "delete": 0
+      },
+      "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+      "merge_exit": 0,
+      "merge_output": "76c63625b81a6d9422c07c97663b911e2a85d0f1\n",
+      "merge_stderr": "",
+      "merge_tree": "76c63625b81a6d9422c07c97663b911e2a85d0f1",
+      "postimages_in_trial": 19,
+      "acceptance": "technical only; coordinator disposition pending"
+    },
+    {
+      "worker": "01-inc-0004",
+      "archive_sha256": "229526a0d2f02e30a9bf5ac25c248452221b9eebe11fcbb861fda34eef53c476",
+      "members": 7,
+      "checksums": 6,
+      "parent": "9e32d76fd7450ff9d2c4984c82024a476f03f70f",
+      "head": "8a5bce23d9a1fb98276b274bc3dfc783de8bb22a",
+      "tree": "e19ac52b0947d2db7a28aacc13d4d5c2580b19bf",
+      "changes_verified": 8,
+      "counts": {
+        "add": 8,
+        "modify": 0,
+        "delete": 0
+      },
+      "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+      "merge_exit": 0,
+      "merge_output": "0291b70c2a7a4fac571cf5b288fe1e5e5c438b97\n",
+      "merge_stderr": "",
+      "merge_tree": "0291b70c2a7a4fac571cf5b288fe1e5e5c438b97",
+      "postimages_in_trial": 8,
+      "acceptance": "technical only; coordinator disposition pending"
+    },
+    {
+      "worker": "03-inc-0003",
+      "archive_sha256": "61c0dc9747a4dadd974f488328cb0cfe34ba688b077fa614bf4ae2c312792d03",
+      "members": 7,
+      "checksums": 6,
+      "parent": "3904acd560f5ae457405c8440706259e5368263c",
+      "head": "51dfc34e0a3a370b62a1b6d28908656c6971ab24",
+      "tree": "a5acbfcb94cbb0a99af0628a69c999131df19eba",
+      "changes_verified": 23,
+      "counts": {
+        "add": 20,
+        "modify": 3,
+        "delete": 0
+      },
+      "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+      "merge_exit": 1,
+      "merge_output": "2d72bedd3927f748705de86ecc3ec82a9a1b2461\n100644 ef1fe51cf29c1f03b2e02dab0f123ea29398fdfe 1\tdoc/channel/toolchain.rst\n100644 f7eab782b158b4c1c1880e244b157b2779c77fc9 2\tdoc/channel/toolchain.rst\n100644 394bed2f1d4f49a95a3eec5bbafc0667700b516c 3\tdoc/channel/toolchain.rst\n\nAuto-merging build/node-tools.sh\nAuto-merging build/provision.sh\nAuto-merging doc/channel/toolchain.rst\nCONFLICT (content): Merge conflict in doc/channel/toolchain.rst\n",
+      "merge_stderr": "",
+      "merge_tree": "2d72bedd3927f748705de86ecc3ec82a9a1b2461",
+      "postimages_in_trial": null,
+      "acceptance": "technical only; coordinator disposition pending"
+    }
+  ],
+  "active_unchanged": true,
+  "review_sha256": "443475dcb8a82db3e815318ac85345df9c04b92afd2d41a05238e21ca48f29c3",
+  "binding_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "lots_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e"
+}

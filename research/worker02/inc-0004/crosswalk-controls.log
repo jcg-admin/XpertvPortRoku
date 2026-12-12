@@ -1,0 +1,9 @@
+test_binding_identity (__main__.Crosswalk.test_binding_identity) ... ok
+test_exact_twenty_oracles (__main__.Crosswalk.test_exact_twenty_oracles) ... ok
+test_no_false_runtime_qualification (__main__.Crosswalk.test_no_false_runtime_qualification) ... ok
+test_preserve_historical_mapping (__main__.Crosswalk.test_preserve_historical_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
