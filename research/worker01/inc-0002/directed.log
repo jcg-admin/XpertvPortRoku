@@ -1,0 +1,24 @@
+test_audio_event_identity_model (__main__.Directed.test_audio_event_identity_model) ... ok
+test_hls_explicit_epoch (__main__.Directed.test_hls_explicit_epoch) ... ok
+test_ts_backpressure_and_cancel (__main__.Directed.test_ts_backpressure_and_cancel) ... ok
+test_ts_fixture_crc_and_partial_io (__main__.Directed.test_ts_fixture_crc_and_partial_io) ... ok
+test_ts_listener_replacement_and_close (__main__.Directed.test_ts_listener_replacement_and_close) ... ok
+test_vod_cancel_pts_and_total (__main__.Directed.test_vod_cancel_pts_and_total) ... ok
+test_vod_changed_entity_200 (__main__.Directed.test_vod_changed_entity_200) ... ok
+test_vod_changed_entity_nonconforming_206 (__main__.Directed.test_vod_changed_entity_nonconforming_206) ... ok
+test_vod_invalid_range_truncated (__main__.Directed.test_vod_invalid_range_truncated) ... ok
+test_vod_missing_weak_validator (__main__.Directed.test_vod_missing_weak_validator) ... ok
+test_vod_temp_cleanup_on_error_model (__main__.Directed.test_vod_temp_cleanup_on_error_model) ... ok
+test_vod_valid_206 (__main__.Directed.test_vod_valid_206) ... ok
+test_x01_accept_before_response (__main__.Directed.test_x01_accept_before_response) ... ok
+test_x01_cancel_before_accept (__main__.Directed.test_x01_cancel_before_accept) ... ok
+test_x01_delayed_predecessor_cannot_replace_successor (__main__.Directed.test_x01_delayed_predecessor_cannot_replace_successor) ... ok
+test_x01_host_and_client_bound (__main__.Directed.test_x01_host_and_client_bound) ... ok
+test_x01_late_reply_generation_node (__main__.Directed.test_x01_late_reply_generation_node) ... ok
+test_x01_retry_and_expiry (__main__.Directed.test_x01_retry_and_expiry) ... ok
+test_x01_successor_survives_repeat (__main__.Directed.test_x01_successor_survives_repeat) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.253s
+
+OK

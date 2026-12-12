@@ -1,0 +1,79 @@
+{
+  "parent_git_head": "92bef37282efdd8d28056841572206a8687f32d5",
+  "parent_git_tree": "6ee4d1a06ca1897ffb8fa98fb679103ea9118b6a",
+  "inputs": {
+    "XPR-LL-0001-Continuous-Integration-and-Qualification.md": "c73ef0e76d856acb7aa56587c731a63c656a2e253097659b802efe58233e7a04",
+    "XPR-WORKER-01-continuity-1.0.1.md": "a672fa8a2f8e86b2ae7264eded890a52c7f553869df1890e6d58323906841f26",
+    "XPR-WORKER-01-instruction-1.0.1.md": "3fecf376f68b6f3dbffd419ec226a98c2148a7ca8a6cda49448a85a2e530c778",
+    "xpr-coord-0002-verification.json": "3496803dcfa1979e9b5afae6b37931ed3be8538fc40cc8f078bfc22bc10dbf1e"
+  },
+  "instruction_identity_source": "recovered bytes; no separately supplied expected hash for 1.0.1, lesson, or coordinator notice",
+  "source_references": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+      "routines": {
+        "OnControlChanged": 2005,
+        "StopPcBridge": 848,
+        "RetireVodSelection": 769,
+        "TryStartVodViaBridge": 787,
+        "OnBridgeSessionResult": 824,
+        "OnAvailableAudioTracks": 1936,
+        "AutoSelectSpanishAudio": 1942,
+        "OnPosition": 1984
+      }
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": {
+      "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "routines": {
+        "RunBridgeTask": 5
+      }
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs": {
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routines": {}
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": {
+      "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+      "routines": {
+        "RunTsProxy": 5,
+        "PendingProxyClient": 109,
+        "ServeClient": 124,
+        "StreamAndPatch": 454,
+        "SendBytesNonBlocking": 533
+      }
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs": {
+      "sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+      "routines": {
+        "RunVodDur": 5,
+        "FetchVodRange": 25,
+        "ReadVodRange": 48,
+        "VodPtsSeconds": 96
+      }
+    }
+  },
+  "tools": {
+    "python": "3.13.5",
+    "brs": null,
+    "bsc": null,
+    "python3.12": null,
+    "sphinx-build": null,
+    "plantuml": null,
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "prior_toolchain_evidence": "research/runs/worker01/inc-0001/capabilities.json; no repeated install",
+  "coordinator_reference": "coord-0002; recovered verification JSON identifies same HEAD/tree, no promotion",
+  "test_command": "python research/worker01/inc-0002/test_directed.py",
+  "test_counts": {
+    "new": 19,
+    "passed": 19,
+    "failed": 0,
+    "static": 0,
+    "independent_model": 11,
+    "local_transport_http_or_socket": 8,
+    "brightscript": 0,
+    "physical": 0
+  },
+  "test_log_sha256": "2a42ba9b83deb457c1f6897690fa12f0551d032c9d061b4c8ed49d0957b68656",
+  "test_code_sha256": "0057c393758d985e3764c86e53b45cd255c0a866c0a8215c653b097631425cd3"
+}
