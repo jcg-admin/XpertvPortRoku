@@ -44,7 +44,7 @@ function FormatClock12h(dt = invalid as Dynamic) as String
     if hr >= 12 then ampm = "PM"
     h12 = hr mod 12
     if h12 = 0 then h12 = 12
-    return h12.ToStr() + ":" + Right("0" + mn.ToStr(), 2) + " " + ampm
+    return h12.ToStr() + ":" + Right("00" + mn.ToStr(), 2) + " " + ampm
 end function
 function CanPlayVod() as Boolean
     m.hevcOk = true

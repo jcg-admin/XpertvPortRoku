@@ -1,28 +1,34 @@
 Herramientas para construcción y análisis
 =========================================
 
-WS20 y WS21. Desde la raíz de un clon en Linux x86-64 ejecutar en Bash::
+Usar Bash desde la raíz de un clon Linux x86-64 con directorio padre
+nuevo y escribible. La imagen debe aportar Node 24, npm 11, Python 3.12 y
+uv 0.13.9 (MIT o Apache-2.0). En Debian 13 instalar con apt bash, coreutils,
+diffutils, curl, ca-certificates, tar, gzip, git, ffmpeg, graphviz,
+openjdk-21-jre-headless, strace, iproute2, binutils, libicu76, libssl3t64,
+libstdc++6, zlib1g, dpkg y libc-bin. Ejecutar sin privilegios::
 
    bash build/provision.sh
    source build/env.sh
-   python3 -B research/crossbuild.py
+   uv run --locked --no-build python -B research/crossbuild.py
+   uv run --locked --no-build python -I -B build/toolchain/inventory.py > /tmp/tools.tsv
 
-Se requieren GNU coreutils, curl con TLS, tar con gzip, Python 3.12 y pip,
-así como las bibliotecas de ejecución de .NET 8 para Linux. Las descargas
-proceden de Microsoft, NuGet y PyPI. El destino predeterminado es
-/workspace/.xpr-build, fuera del repositorio. Para crear una instalación
-independiente, antes de esos comandos exportar XPR_TOOLS con una ruta
-absoluta vacía y escribible, por ejemplo con
-``export XPR_TOOLS=$(mktemp -d /workspace/.xpr-tools.XXXXXXXX)``.
-En otra sesión cargar build/env.sh otra vez. Se exportan DOTNET_ROOT,
-XPR_NET48, PATH y PYTHONPATH. Los archivos descargados y los módulos no
-se incorporan al historial.
+El alias histórico research/bootstrap.sh delega al mismo script.
+Antes de ejecutar se pueden exportar rutas absolutas para XPR_TOOLS
+(predeterminada ../.xpr-build), XPR_CACHE (uv y consultas npm) y TMPDIR
+(temporales). La instalación Node mantiene su caché bajo el destino de
+herramientas. En cada sesión volver a cargar build/env.sh. Se configuran
+DOTNET_ROOT, XPR_NET48, UV_PROJECT_ENVIRONMENT y PATH. Para sesiones
+anteriores sin venv se conserva el acceso a analysis. La ruta nueva
+elimina PYTHONPATH y PYTHONHOME.
 
-Se verificaron una instalación vacía, su reutilización y la compilación
-temporal de los dos formularios con esa instalación. La lectura del CLR
-identificó los puntos de entrada y confirmó igualdad del recurso con el
-paquete de entrada. Esta prueba de aprovisionamiento no es una comparación
-entre dos compilaciones ni prueba la ejecución de Windows.
+Se crean enlaces hermanos .roku-tools y .xpr para consumidores históricos.
+Si ya existen se conservan y se avisa cuando apuntan a otra instalación.
+En ese caso repetir en un padre nuevo para acreditar aislamiento.
+La custodia ../.xpr-private debe quedar fuera de Git. Esperar al fin del
+aprovisionamiento antes de iniciar decompilaciones paralelas. En una prueba,
+iniciar los lectores durante la descarga del paquete compartido provocó
+EOFError. Se recuperó mediante verificación SHA-256 y repetición en orden.
 
 Entradas controladas
 --------------------
@@ -56,13 +62,49 @@ compilador, ubicación y versiones de los lectores. No se verifica cada
 archivo extraído del SDK. Si la instalación local es dudosa, aprovisionar
 una ruta vacía. No cambiar una huella para aceptar una discrepancia.
 
-Herramientas auxiliares
------------------------
+global.json desactiva la selección de otro SDK. El paquete NuGet
+ilspycmd 9.1.0.7988 (MIT) contiene también ICSharpCode.Decompiler de la
+misma versión. Se valida contra la huella de research/decompile.py
+antes de extraerlo temporalmente. Se conservan la invocación de Roslyn
+y las referencias explícitas. Crear proyectos, manifiestos de herramientas
+o restauraciones NuGet paralelas duplicaría la selección de entradas.
 
-En la disposición de /workspace, ``bash research/bootstrap.sh`` prepara
-las herramientas auxiliares que falten. Ver
-:doc:`../project_manager/continuity/verify` para ejecutar los contratos.
-En esta imagen se identificaron las siguientes versiones.
+Entorno Python y controles funcionales
+---------------------------------------
+
+El proyecto no distribuible sigue el patrón de grupos del
+`pyproject de ehangor <https://github.com/NestorMonroy/ehangor/blob/develop/pyproject.toml>`_.
+El comando «uv sync --locked --no-build» instala 35 distribuciones desde
+ruedas. Los grupos analysis, docs y diagnostics cubren los consumidores
+actuales. El empaquetado usa la biblioteca estándar. No se identificó
+una cadena dev independiente. analysis.lock conserva evidencia de tres
+ruedas. build/toolchain/verify.py contrasta esas huellas y las de Sphinx
+y Furo con uv.lock y comprueba ubicación y versión de cada distribución.
+
+* NetworkX calcula descendientes del punto de entrada en los informes
+  históricos mediante call, callvirt y newobj internos. Los arcos omiten
+  delegados, reflexión y resolución dinámica. No miden cobertura ejecutada.
+* m3u8 comprueba secuencia, duración y discontinuidad de dos segmentos
+  sintéticos. psutil vincula una escucha TCP local con el descriptor
+  del proceso actual, sin recabar conexiones ajenas.
+* Las pruebas actuales usan scripts con contratos específicos. Se difieren
+  pytest, pytest-cov e Hypothesis hasta definir casos parametrizados o
+  propiedades adicionales. Ruff y mypy requieren acordar reglas o contratos
+  de tipos. Se difieren jsonschema hasta contar con esquemas estables y
+  construct, tree-sitter y Mono.Cecil para evitar duplicar lectores.
+  Roslyn participa como compilador, sin requerir su API de análisis.
+
+Inventario de la plataforma
+----------------------------
+
+research/runs/exec05/tools.tsv relaciona distribuciones, grupos,
+árboles Node y 212 paquetes Debian de bibliotecas ELF observadas por
+ldd en las herramientas indicadas. Solo se inspeccionan ejecutables de
+confianza. Las licencias provienen de metadatos y declaraciones de cada
+paquete Debian, que pueden abarcar componentes adicionales. Las referencias
+a copyright requieren consulta local. El inventario no enumera módulos
+cargados dinámicamente por todos los códecs ni fija la imagen anfitriona.
+Se observaron las siguientes versiones.
 
 * Python 3.12.14 (PSF) empaqueta con zipfile. Node 24.22.3 (MIT y avisos
   de terceros) y npm 11.19.1 ejecutan BrighterScript 0.73.9 y brs 0.45.0
@@ -72,35 +114,29 @@ En esta imagen se identificaron las siguientes versiones.
 * Sphinx 8.2.3 (BSD-2-Clause) y Furo 2025.9.25 (MIT) de PyPI generan HTML.
   PlantUML 1.2025.4 de Maven Central (JAR GPL-3.0-or-later) requiere Java.
   Se usaron OpenJDK 21.0.13 y Graphviz 2.42.4.
+* Git 2.56.1 (GPL-2.0), curl 8.14.1 (curl), tar 1.35, gzip 1.13
+  y objdump 2.44 (GPL-3.0 o posterior) cubren recuperación,
+  descompresión e inspección PE. strace 6.13 (LGPL-2.1 o posterior)
+  y ss de iproute2 6.15.0 (GPL-2.0) permiten observación local según
+  permisos del kernel. tshark está ausente. El diagnóstico de descriptores
+  se resolvió sin captura de paquetes. Quedan fuera del anfitrión el
+  runtime de escritorio Windows y la reproducción física en Roku.
 
-Las huellas siguientes identifican las distribuciones directas de npm,
-los hashes de ruedas publicados en PyPI, el JAR y los ejecutables de la
-imagen. Son referencias de comparación. El script auxiliar no bloquea
-todas sus dependencias transitivas. Las licencias de las herramientas
-no establecen derechos de redistribución de los productos analizados.
+Las huellas auxiliares conservan las versiones observadas. El JAR se
+verifica también al reutilizarlo y se ejecuta -testdot.
 
 .. literalinclude:: ../../build/toolchain/support.sha256
 
-Instalación aislada de las herramientas Node
----------------------------------------------
+Árboles Node
+------------
 
-Para un entorno nuevo usar desde la raíz del checkout de coordinación::
-
-   destino=$(mktemp -d)/validacion
-   bash build/node-tools.sh "$destino"
-   git clone "$(git remote get-url origin)" "$destino/repo"
-   cd "$destino/repo"
-   git checkout --detach 1d46b107e8f56407f8f8ebdc862860963d17285e
-   source build/env.sh
-   python3 -B research/windows_hls.py
-   python3 -B build/candidates.py
-
-El destino final debe ser nuevo. npm ci usa los bloqueos de
-build/toolchain/bsc y brs, sin scripts de instalación. Se conserva
-installed.json con el árbol resuelto. De 104 entradas de BrighterScript
-y 187 de brs con integridad fijada se instalaron 103 y 187 en Linux.
-Se verificaron las versiones 0.73.9 y 0.45.0, las 31 ventanas originales
-y la igualdad de los nueve archivos optimizados frente a la construcción
-inicial de esa revisión. npm advirtió dependencias obsoletas en brs.
-Se mantienen las versiones ensayadas. Falta fijar todas las dependencias
-transitivas del generador documental.
+Se preservan dos entornos por sus árboles y ejecutables independientes.
+build/node-tools.sh instala en un destino nuevo con npm ci sin scripts
+y genera installed.json. Al reutilizar se comparan manifiestos, bloqueos
+y el árbol de npm ls --all. BrighterScript instaló 103 de 104 entradas
+(fsevents es opcional para macOS) y brs 187. npm señaló obsolescencia
+de lodash.isequal, urix, uuid, source-map-resolve, source-map-url y
+resolve-url. Actualizar esas ramas exige repetir las pruebas de validación
+y simulación. Los bloqueos conservan integridad de origen, sin acreditar
+integridad de cada archivo local tras instalar. Consultar
+research/runs/exec05/tools.log y :doc:`../project_manager/continuity/verify`.

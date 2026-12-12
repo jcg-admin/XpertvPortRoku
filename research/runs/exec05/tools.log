@@ -1,0 +1,30 @@
+Linux x86_64, Python 3.12.14, uv 0.13.9, Node 24.22.3, npm 11.19.1
+Directorio padre nuevo, copia del árbol sin .git ni dist, sin cachés de proyecto
+bash build/provision.sh -> 0
+Resolved 36 packages in 1ms
+Installed 35 packages in 40ms
+Checked 35 packages in 49ms
+All installed packages are compatible
+added 103 packages in 2s
+added 187 packages in 2s
+Dot version: dot - graphviz version 2.42.4 (0)
+Installation seems OK. File generation OK
+ilspycmd: 9.1.0.7988
+ICSharpCode.Decompiler: 9.1.0.7988
+PyPI 35 distribuciones locales, 5 huellas históricas
+Bridge métodos 76 arcos internos 62 descendientes directos o transitivos de entrada 3
+Installer métodos 88 arcos internos 98 descendientes directos o transitivos de entrada 9
+HLS secuencias 17 y 18, discontinuidad y escucha TCP propia verificadas
+UV_OFFLINE=1 npm_config_offline=true bash research/bootstrap.sh -> 0
+source build/env.sh
+uv run --locked --no-build python -B research/decompile.py Bridge
+uv run --locked --no-build python -B research/decompile.py Installer
+cmp de cada salida con .agents/workspace/{bridge,installer}-decompilation/results/coverage.json -> 0
+ea3e4915bdbe1a5e21f3f67507ac2ae4f5b0434b7621ae7cd97ead075c82c8c5  Bridge.json
+7779538322fc611b957b6565b2b2feb12d346b3384fafc75af9b843da4dffa02  Installer.json
+
+Controles en copia desechable
+PATH=/usr/bin:/bin bash build/provision.sh -> Falta uv
+global.json con 9.0.999 -> SDK incompatible
+networkx>=3.6 en vez de >=3.4, uv sync --locked --no-build -> The lockfile at `uv.lock` needs to be updated, but `--locked` was provided.
+Mover plantuml.jar, repetir aprovisionamiento, cmp contra copia retirada -> 0

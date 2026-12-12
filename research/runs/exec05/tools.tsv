@@ -1,0 +1,539 @@
+origen	consumidor	paquete	versión	licencia_declarada	estado
+PyPI	analysis	dncil	1.0.2	Apache Software License	directa
+PyPI	analysis	dnfile	0.17.0	MIT License	directa
+PyPI	analysis	networkx	3.7	BSD-3-Clause	directa
+PyPI	analysis	pefile	2024.8.26	MIT	directa
+PyPI	diagnostics	m3u8	6.0.0	MIT	directa
+PyPI	diagnostics	psutil	7.2.2	BSD-3-Clause	directa
+PyPI	docs	accessible-pygments	0.0.5	BSD License	transitiva
+PyPI	docs	alabaster	1.0.0	BSD License	transitiva
+PyPI	docs	babel	2.19.0	BSD-3-Clause	transitiva
+PyPI	docs	beautifulsoup4	4.15.0	MIT License	transitiva
+PyPI	docs	certifi	2026.11.20	Mozilla Public License 2.0 (MPL 2.0)	transitiva
+PyPI	docs	charset-normalizer	3.5.3	MIT	transitiva
+PyPI	docs	docutils	0.21.2	Public Domain, Python Software Foundation License, BSD License, GNU General Public License (GPL)	transitiva
+PyPI	docs	furo	2025.9.25	MIT License	directa
+PyPI	docs	idna	3.22	BSD-3-Clause	transitiva
+PyPI	docs	imagesize	2.0.1	MIT	transitiva
+PyPI	docs	jinja2	3.1.6	BSD License	transitiva
+PyPI	docs	markupsafe	3.0.4	BSD-3-Clause	transitiva
+PyPI	docs	packaging	26.4	Apache-2.0 OR BSD-2-Clause	transitiva
+PyPI	docs	pygments	2.21.0	BSD-2-Clause	transitiva
+PyPI	docs	requests	2.34.2	Apache Software License	transitiva
+PyPI	docs	roman-numerals	4.1.0	0BSD OR CC0-1.0	transitiva
+PyPI	docs	roman-numerals-py	4.1.0	0BSD OR CC0-1.0	transitiva
+PyPI	docs	snowballstemmer	3.2.1	BSD-3-Clause	transitiva
+PyPI	docs	soupsieve	4.1.5	MIT	transitiva
+PyPI	docs	sphinx	8.2.3	BSD-2-Clause	directa
+PyPI	docs	sphinx-basic-ng	1.0.0b2	MIT License	transitiva
+PyPI	docs	sphinxcontrib-applehelp	2.0.0	BSD License	transitiva
+PyPI	docs	sphinxcontrib-devhelp	2.0.0	BSD License	transitiva
+PyPI	docs	sphinxcontrib-htmlhelp	2.1.0	BSD License	transitiva
+PyPI	docs	sphinxcontrib-jsmath	2.0.0	BSD License	transitiva
+PyPI	docs	sphinxcontrib-qthelp	2.0.0	BSD License	transitiva
+PyPI	docs	sphinxcontrib-serializinghtml	2.0.0	BSD License	transitiva
+PyPI	docs	typing-extensions	4.16.0	PSF-2.0	transitiva
+PyPI	docs	urllib3	2.8.0	MIT	transitiva
+npm	bsc	node_modules/@nodelib/fs.scandir	2.1.5	MIT	transitiva
+npm	bsc	node_modules/@nodelib/fs.stat	2.0.5	MIT	transitiva
+npm	bsc	node_modules/@nodelib/fs.walk	1.2.8	MIT	transitiva
+npm	bsc	node_modules/@rokucommunity/bslib	0.1.1	MIT	transitiva
+npm	bsc	node_modules/@rokucommunity/logger	0.4.2	MIT	transitiva
+npm	bsc	node_modules/@rokucommunity/logger/node_modules/ansi-styles	4.3.0	MIT	transitiva
+npm	bsc	node_modules/@rokucommunity/logger/node_modules/chalk	4.1.2	MIT	transitiva
+npm	bsc	node_modules/@rokucommunity/logger/node_modules/color-convert	2.0.1	MIT	transitiva
+npm	bsc	node_modules/@rokucommunity/logger/node_modules/color-name	1.1.4	MIT	transitiva
+npm	bsc	node_modules/@rokucommunity/logger/node_modules/has-flag	4.0.0	MIT	transitiva
+npm	bsc	node_modules/@rokucommunity/logger/node_modules/supports-color	7.2.0	MIT	transitiva
+npm	bsc	node_modules/@xml-tools/parser	1.0.12	Apache-2.0	transitiva
+npm	bsc	node_modules/@xml-tools/parser/node_modules/chevrotain	7.1.1	Apache-2.0	transitiva
+npm	bsc	node_modules/ansi-regex	5.0.1	MIT	transitiva
+npm	bsc	node_modules/ansi-styles	3.2.1	MIT	transitiva
+npm	bsc	node_modules/anymatch	3.1.3	ISC	transitiva
+npm	bsc	node_modules/binary-extensions	2.3.0	MIT	transitiva
+npm	bsc	node_modules/braces	3.0.3	MIT	transitiva
+npm	bsc	node_modules/brighterscript	0.73.9	MIT	directa
+npm	bsc	node_modules/chalk	2.4.2	MIT	transitiva
+npm	bsc	node_modules/chevrotain	7.1.2	Apache-2.0	transitiva
+npm	bsc	node_modules/chokidar	3.6.0	MIT	transitiva
+npm	bsc	node_modules/cliui	7.0.4	ISC	transitiva
+npm	bsc	node_modules/color-convert	1.9.3	MIT	transitiva
+npm	bsc	node_modules/color-name	1.1.3	MIT	transitiva
+npm	bsc	node_modules/core-util-is	1.0.3	MIT	transitiva
+npm	bsc	node_modules/debounce-promise	3.1.2	MIT	transitiva
+npm	bsc	node_modules/emoji-regex	8.0.0	MIT	transitiva
+npm	bsc	node_modules/escalade	3.2.0	MIT	transitiva
+npm	bsc	node_modules/escape-string-regexp	1.0.5	MIT	transitiva
+npm	bsc	node_modules/eventemitter3	4.0.7	MIT	transitiva
+npm	bsc	node_modules/fast-glob	3.3.3	MIT	transitiva
+npm	bsc	node_modules/fastq	1.20.3	ISC	transitiva
+npm	bsc	node_modules/fill-range	7.1.1	MIT	transitiva
+npm	bsc	node_modules/fs-extra	8.1.0	MIT	transitiva
+npm	bsc	node_modules/fsevents	2.3.3	MIT	opcional ausente
+npm	bsc	node_modules/get-caller-file	2.0.5	ISC	transitiva
+npm	bsc	node_modules/glob-parent	5.1.2	ISC	transitiva
+npm	bsc	node_modules/graceful-fs	4.2.12	BlueOak-1.0.0	transitiva
+npm	bsc	node_modules/has-flag	3.0.0	MIT	transitiva
+npm	bsc	node_modules/iconv-lite	0.6.3	MIT	transitiva
+npm	bsc	node_modules/ignore	5.3.2	MIT	transitiva
+npm	bsc	node_modules/immediate	3.0.6	MIT	transitiva
+npm	bsc	node_modules/inherits	2.0.4	ISC	transitiva
+npm	bsc	node_modules/is-binary-path	2.1.0	MIT	transitiva
+npm	bsc	node_modules/is-extglob	2.1.1	MIT	transitiva
+npm	bsc	node_modules/is-fullwidth-code-point	3.0.0	MIT	transitiva
+npm	bsc	node_modules/is-glob	4.0.3	MIT	transitiva
+npm	bsc	node_modules/is-number	7.0.0	MIT	transitiva
+npm	bsc	node_modules/isarray	1.0.0	MIT	transitiva
+npm	bsc	node_modules/jsonc-parser	2.3.1	MIT	transitiva
+npm	bsc	node_modules/jsonfile	4.0.0	MIT	transitiva
+npm	bsc	node_modules/jszip	3.10.2	(MIT OR GPL-3.0-or-later)	transitiva
+npm	bsc	node_modules/lie	3.3.0	MIT	transitiva
+npm	bsc	node_modules/lodash.isequal	4.5.0	MIT	transitiva
+npm	bsc	node_modules/merge2	1.4.1	MIT	transitiva
+npm	bsc	node_modules/micromatch	4.0.8	MIT	transitiva
+npm	bsc	node_modules/needle	3.5.0	MIT	transitiva
+npm	bsc	node_modules/normalize-path	3.0.0	MIT	transitiva
+npm	bsc	node_modules/pako	1.0.11	(MIT AND Zlib)	transitiva
+npm	bsc	node_modules/picomatch	2.3.2	MIT	transitiva
+npm	bsc	node_modules/process-nextick-args	2.0.1	MIT	transitiva
+npm	bsc	node_modules/queue-microtask	1.2.3	MIT	transitiva
+npm	bsc	node_modules/readable-stream	2.3.8	MIT	transitiva
+npm	bsc	node_modules/readdirp	3.6.0	MIT	transitiva
+npm	bsc	node_modules/regexp-to-ast	0.5.0	MIT	transitiva
+npm	bsc	node_modules/require-directory	2.1.1	MIT	transitiva
+npm	bsc	node_modules/require-relative	0.8.7	MIT	transitiva
+npm	bsc	node_modules/reusify	1.1.0	MIT	transitiva
+npm	bsc	node_modules/roku-deploy	3.18.5	MIT	transitiva
+npm	bsc	node_modules/roku-deploy/node_modules/fs-extra	7.0.1	MIT	transitiva
+npm	bsc	node_modules/run-parallel	1.2.0	MIT	transitiva
+npm	bsc	node_modules/safe-buffer	5.1.2	MIT	transitiva
+npm	bsc	node_modules/safer-buffer	2.1.2	MIT	transitiva
+npm	bsc	node_modules/sax	1.6.1	BlueOak-1.0.0	transitiva
+npm	bsc	node_modules/semver	7.8.6	ISC	transitiva
+npm	bsc	node_modules/setimmediate	1.0.5	MIT	transitiva
+npm	bsc	node_modules/source-map	0.7.6	BSD-3-Clause	transitiva
+npm	bsc	node_modules/string-width	4.2.3	MIT	transitiva
+npm	bsc	node_modules/string_decoder	1.1.1	MIT	transitiva
+npm	bsc	node_modules/strip-ansi	6.0.1	MIT	transitiva
+npm	bsc	node_modules/supports-color	5.5.0	MIT	transitiva
+npm	bsc	node_modules/thenby	1.4.1	Apache-2.0	transitiva
+npm	bsc	node_modules/to-regex-range	5.0.1	MIT	transitiva
+npm	bsc	node_modules/universalify	0.1.2	MIT	transitiva
+npm	bsc	node_modules/util-deprecate	1.0.2	MIT	transitiva
+npm	bsc	node_modules/vscode-jsonrpc	10.0.2	MIT	transitiva
+npm	bsc	node_modules/vscode-languageserver	9.0.1	MIT	transitiva
+npm	bsc	node_modules/vscode-languageserver-protocol	3.18.7	MIT	transitiva
+npm	bsc	node_modules/vscode-languageserver-textdocument	1.0.16	MIT	transitiva
+npm	bsc	node_modules/vscode-languageserver-types	3.18.6	MIT	transitiva
+npm	bsc	node_modules/vscode-languageserver/node_modules/vscode-jsonrpc	8.2.0	MIT	transitiva
+npm	bsc	node_modules/vscode-languageserver/node_modules/vscode-languageserver-protocol	3.17.5	MIT	transitiva
+npm	bsc	node_modules/vscode-languageserver/node_modules/vscode-languageserver-types	3.17.5	MIT	transitiva
+npm	bsc	node_modules/vscode-uri	3.2.0	MIT	transitiva
+npm	bsc	node_modules/wrap-ansi	7.0.0	MIT	transitiva
+npm	bsc	node_modules/wrap-ansi/node_modules/ansi-styles	4.3.0	MIT	transitiva
+npm	bsc	node_modules/wrap-ansi/node_modules/color-convert	2.0.1	MIT	transitiva
+npm	bsc	node_modules/wrap-ansi/node_modules/color-name	1.1.4	MIT	transitiva
+npm	bsc	node_modules/xml2js	0.5.0	MIT	transitiva
+npm	bsc	node_modules/xmlbuilder	11.0.1	MIT	transitiva
+npm	bsc	node_modules/y18n	5.0.8	ISC	transitiva
+npm	bsc	node_modules/yargs	16.2.2	MIT	transitiva
+npm	bsc	node_modules/yargs-parser	20.2.9	ISC	transitiva
+npm	brs	node_modules/@nodelib/fs.scandir	2.1.5	MIT	transitiva
+npm	brs	node_modules/@nodelib/fs.stat	2.0.5	MIT	transitiva
+npm	brs	node_modules/@nodelib/fs.walk	1.2.8	MIT	transitiva
+npm	brs	node_modules/arr-diff	4.0.0	MIT	transitiva
+npm	brs	node_modules/arr-union	3.1.0	MIT	transitiva
+npm	brs	node_modules/array-unique	0.3.2	MIT	transitiva
+npm	brs	node_modules/assign-symbols	1.0.0	MIT	transitiva
+npm	brs	node_modules/atob	2.1.2	(MIT OR Apache-2.0)	transitiva
+npm	brs	node_modules/available-typed-arrays	1.0.7	MIT	transitiva
+npm	brs	node_modules/base	0.11.2	MIT	transitiva
+npm	brs	node_modules/base/node_modules/define-property	1.0.0	MIT	transitiva
+npm	brs	node_modules/base64-js	1.5.1	MIT	transitiva
+npm	brs	node_modules/bl	1.2.3	MIT	transitiva
+npm	brs	node_modules/braces	3.0.3	MIT	transitiva
+npm	brs	node_modules/brs	0.45.0	MIT	directa
+npm	brs	node_modules/buffer	5.7.1	MIT	transitiva
+npm	brs	node_modules/buffer-alloc	1.2.0	MIT	transitiva
+npm	brs	node_modules/buffer-alloc-unsafe	1.1.0	MIT	transitiva
+npm	brs	node_modules/buffer-crc32	0.2.13	MIT	transitiva
+npm	brs	node_modules/buffer-fill	1.0.0	MIT	transitiva
+npm	brs	node_modules/cache-base	1.0.1	MIT	transitiva
+npm	brs	node_modules/call-bind	1.0.9	MIT	transitiva
+npm	brs	node_modules/call-bind-apply-helpers	1.0.2	MIT	transitiva
+npm	brs	node_modules/call-bound	1.0.4	MIT	transitiva
+npm	brs	node_modules/class-utils	0.3.6	MIT	transitiva
+npm	brs	node_modules/class-utils/node_modules/define-property	0.2.5	MIT	transitiva
+npm	brs	node_modules/class-utils/node_modules/is-descriptor	0.1.8	MIT	transitiva
+npm	brs	node_modules/collection-visit	1.0.0	MIT	transitiva
+npm	brs	node_modules/commander	2.20.3	MIT	transitiva
+npm	brs	node_modules/component-emitter	1.3.1	MIT	transitiva
+npm	brs	node_modules/copy-descriptor	0.1.1	MIT	transitiva
+npm	brs	node_modules/core-util-is	1.0.3	MIT	transitiva
+npm	brs	node_modules/debug	2.6.9	MIT	transitiva
+npm	brs	node_modules/decode-uri-component	0.2.2	MIT	transitiva
+npm	brs	node_modules/decompress	4.2.1	MIT	transitiva
+npm	brs	node_modules/decompress-tar	4.1.1	MIT	transitiva
+npm	brs	node_modules/decompress-tarbz2	4.1.1	MIT	transitiva
+npm	brs	node_modules/decompress-tarbz2/node_modules/file-type	6.2.0	MIT	transitiva
+npm	brs	node_modules/decompress-targz	4.1.1	MIT	transitiva
+npm	brs	node_modules/decompress-unzip	4.0.1	MIT	transitiva
+npm	brs	node_modules/decompress-unzip/node_modules/file-type	3.9.0	MIT	transitiva
+npm	brs	node_modules/define-data-property	1.1.4	MIT	transitiva
+npm	brs	node_modules/define-property	2.0.2	MIT	transitiva
+npm	brs	node_modules/dunder-proto	1.0.1	MIT	transitiva
+npm	brs	node_modules/end-of-stream	1.4.5	MIT	transitiva
+npm	brs	node_modules/errno	0.1.8	MIT	transitiva
+npm	brs	node_modules/es-define-property	1.0.1	MIT	transitiva
+npm	brs	node_modules/es-errors	1.3.0	MIT	transitiva
+npm	brs	node_modules/es-object-atoms	1.1.2	MIT	transitiva
+npm	brs	node_modules/extend-shallow	3.0.2	MIT	transitiva
+npm	brs	node_modules/fast-glob	3.3.3	MIT	transitiva
+npm	brs	node_modules/fastq	1.20.3	ISC	transitiva
+npm	brs	node_modules/fd-slicer	1.1.0	MIT	transitiva
+npm	brs	node_modules/file-type	5.2.0	MIT	transitiva
+npm	brs	node_modules/fill-range	7.1.1	MIT	transitiva
+npm	brs	node_modules/for-each	0.3.5	MIT	transitiva
+npm	brs	node_modules/for-in	1.0.2	MIT	transitiva
+npm	brs	node_modules/fragment-cache	0.2.1	MIT	transitiva
+npm	brs	node_modules/fs-constants	1.0.0	MIT	transitiva
+npm	brs	node_modules/function-bind	1.1.2	MIT	transitiva
+npm	brs	node_modules/get-intrinsic	1.3.0	MIT	transitiva
+npm	brs	node_modules/get-proto	1.0.1	MIT	transitiva
+npm	brs	node_modules/get-stream	2.3.1	MIT	transitiva
+npm	brs	node_modules/get-value	2.0.6	MIT	transitiva
+npm	brs	node_modules/glob-parent	5.1.2	ISC	transitiva
+npm	brs	node_modules/gopd	1.2.0	MIT	transitiva
+npm	brs	node_modules/graceful-fs	4.2.12	BlueOak-1.0.0	transitiva
+npm	brs	node_modules/has-property-descriptors	1.0.2	MIT	transitiva
+npm	brs	node_modules/has-symbols	1.1.0	MIT	transitiva
+npm	brs	node_modules/has-tostringtag	1.0.2	MIT	transitiva
+npm	brs	node_modules/has-value	1.0.0	MIT	transitiva
+npm	brs	node_modules/has-values	1.0.0	MIT	transitiva
+npm	brs	node_modules/has-values/node_modules/kind-of	4.0.0	MIT	transitiva
+npm	brs	node_modules/hasown	2.0.4	MIT	transitiva
+npm	brs	node_modules/ieee754	1.2.1	BSD-3-Clause	transitiva
+npm	brs	node_modules/inherits	2.0.4	ISC	transitiva
+npm	brs	node_modules/is-accessor-descriptor	1.0.2	MIT	transitiva
+npm	brs	node_modules/is-buffer	1.1.6	MIT	transitiva
+npm	brs	node_modules/is-callable	1.2.7	MIT	transitiva
+npm	brs	node_modules/is-data-descriptor	1.0.1	MIT	transitiva
+npm	brs	node_modules/is-descriptor	1.0.4	MIT	transitiva
+npm	brs	node_modules/is-extendable	1.0.1	MIT	transitiva
+npm	brs	node_modules/is-extglob	2.1.1	MIT	transitiva
+npm	brs	node_modules/is-glob	4.0.3	MIT	transitiva
+npm	brs	node_modules/is-natural-number	4.0.1	MIT	transitiva
+npm	brs	node_modules/is-number	3.0.0	MIT	transitiva
+npm	brs	node_modules/is-number/node_modules/kind-of	3.2.2	MIT	transitiva
+npm	brs	node_modules/is-plain-object	2.0.4	MIT	transitiva
+npm	brs	node_modules/is-stream	1.1.0	MIT	transitiva
+npm	brs	node_modules/is-typed-array	1.1.15	MIT	transitiva
+npm	brs	node_modules/is-windows	1.0.2	MIT	transitiva
+npm	brs	node_modules/isarray	1.0.0	MIT	transitiva
+npm	brs	node_modules/isobject	3.0.1	MIT	transitiva
+npm	brs	node_modules/kind-of	6.0.3	MIT	transitiva
+npm	brs	node_modules/long	3.2.0	Apache-2.0	transitiva
+npm	brs	node_modules/luxon	1.28.1	MIT	transitiva
+npm	brs	node_modules/make-dir	1.3.0	MIT	transitiva
+npm	brs	node_modules/make-dir/node_modules/pify	3.0.0	MIT	transitiva
+npm	brs	node_modules/map-cache	0.2.2	MIT	transitiva
+npm	brs	node_modules/map-visit	1.0.0	MIT	transitiva
+npm	brs	node_modules/math-intrinsics	1.1.0	MIT	transitiva
+npm	brs	node_modules/memory-fs	0.4.1	MIT	transitiva
+npm	brs	node_modules/merge2	1.4.1	MIT	transitiva
+npm	brs	node_modules/micromatch	4.0.8	MIT	transitiva
+npm	brs	node_modules/mixin-deep	1.3.2	MIT	transitiva
+npm	brs	node_modules/ms	2.0.0	MIT	transitiva
+npm	brs	node_modules/nanomatch	1.2.13	MIT	transitiva
+npm	brs	node_modules/object-assign	4.1.1	MIT	transitiva
+npm	brs	node_modules/object-copy	0.1.0	MIT	transitiva
+npm	brs	node_modules/object-copy/node_modules/define-property	0.2.5	MIT	transitiva
+npm	brs	node_modules/object-copy/node_modules/is-descriptor	0.1.8	MIT	transitiva
+npm	brs	node_modules/object-copy/node_modules/kind-of	3.2.2	MIT	transitiva
+npm	brs	node_modules/object-visit	1.0.1	MIT	transitiva
+npm	brs	node_modules/object.pick	1.3.0	MIT	transitiva
+npm	brs	node_modules/once	1.4.0	ISC	transitiva
+npm	brs	node_modules/p-limit	1.3.0	MIT	transitiva
+npm	brs	node_modules/p-reflect	1.0.0	MIT	transitiva
+npm	brs	node_modules/p-settle	2.1.0	MIT	transitiva
+npm	brs	node_modules/p-try	1.0.0	MIT	transitiva
+npm	brs	node_modules/pascalcase	0.1.1	MIT	transitiva
+npm	brs	node_modules/pend	1.2.0	MIT	transitiva
+npm	brs	node_modules/picomatch	2.3.2	MIT	transitiva
+npm	brs	node_modules/pify	2.3.0	MIT	transitiva
+npm	brs	node_modules/pinkie	2.0.4	MIT	transitiva
+npm	brs	node_modules/pinkie-promise	2.0.1	MIT	transitiva
+npm	brs	node_modules/possible-typed-array-names	1.1.0	MIT	transitiva
+npm	brs	node_modules/process-nextick-args	2.0.1	MIT	transitiva
+npm	brs	node_modules/prr	1.0.1	MIT	transitiva
+npm	brs	node_modules/queue-microtask	1.2.3	MIT	transitiva
+npm	brs	node_modules/readable-stream	2.3.8	MIT	transitiva
+npm	brs	node_modules/regex-not	1.0.2	MIT	transitiva
+npm	brs	node_modules/resolve-url	0.2.1	MIT	transitiva
+npm	brs	node_modules/ret	0.1.15	MIT	transitiva
+npm	brs	node_modules/reusify	1.1.0	MIT	transitiva
+npm	brs	node_modules/run-parallel	1.2.0	MIT	transitiva
+npm	brs	node_modules/safe-buffer	5.1.2	MIT	transitiva
+npm	brs	node_modules/safe-regex	1.1.0	MIT	transitiva
+npm	brs	node_modules/sanitize-filename	1.6.5	WTFPL OR ISC	transitiva
+npm	brs	node_modules/sax	1.6.1	BlueOak-1.0.0	transitiva
+npm	brs	node_modules/seek-bzip	1.0.6	MIT	transitiva
+npm	brs	node_modules/set-function-length	1.2.2	MIT	transitiva
+npm	brs	node_modules/set-value	2.0.1	MIT	transitiva
+npm	brs	node_modules/set-value/node_modules/extend-shallow	2.0.1	MIT	transitiva
+npm	brs	node_modules/set-value/node_modules/is-extendable	0.1.1	MIT	transitiva
+npm	brs	node_modules/snapdragon	0.8.2	MIT	transitiva
+npm	brs	node_modules/snapdragon/node_modules/define-property	0.2.5	MIT	transitiva
+npm	brs	node_modules/snapdragon/node_modules/extend-shallow	2.0.1	MIT	transitiva
+npm	brs	node_modules/snapdragon/node_modules/is-descriptor	0.1.8	MIT	transitiva
+npm	brs	node_modules/snapdragon/node_modules/is-extendable	0.1.1	MIT	transitiva
+npm	brs	node_modules/source-map	0.5.7	BSD-3-Clause	transitiva
+npm	brs	node_modules/source-map-resolve	0.5.3	MIT	transitiva
+npm	brs	node_modules/source-map-url	0.4.1	MIT	transitiva
+npm	brs	node_modules/split-string	3.1.0	MIT	transitiva
+npm	brs	node_modules/static-extend	0.1.2	MIT	transitiva
+npm	brs	node_modules/static-extend/node_modules/define-property	0.2.5	MIT	transitiva
+npm	brs	node_modules/static-extend/node_modules/is-descriptor	0.1.8	MIT	transitiva
+npm	brs	node_modules/string_decoder	1.1.1	MIT	transitiva
+npm	brs	node_modules/strip-dirs	2.1.0	MIT	transitiva
+npm	brs	node_modules/tar-stream	1.6.2	MIT	transitiva
+npm	brs	node_modules/through	2.3.8	MIT	transitiva
+npm	brs	node_modules/to-buffer	1.2.2	MIT	transitiva
+npm	brs	node_modules/to-buffer/node_modules/isarray	2.0.5	MIT	transitiva
+npm	brs	node_modules/to-buffer/node_modules/safe-buffer	5.2.1	MIT	transitiva
+npm	brs	node_modules/to-object-path	0.3.0	MIT	transitiva
+npm	brs	node_modules/to-object-path/node_modules/kind-of	3.2.2	MIT	transitiva
+npm	brs	node_modules/to-regex	3.0.2	MIT	transitiva
+npm	brs	node_modules/to-regex-range	5.0.1	MIT	transitiva
+npm	brs	node_modules/to-regex-range/node_modules/is-number	7.0.0	MIT	transitiva
+npm	brs	node_modules/truncate-utf8-bytes	1.0.2	WTFPL	transitiva
+npm	brs	node_modules/typed-array-buffer	1.0.3	MIT	transitiva
+npm	brs	node_modules/unbzip2-stream	1.4.3	MIT	transitiva
+npm	brs	node_modules/union-value	1.0.1	MIT	transitiva
+npm	brs	node_modules/union-value/node_modules/is-extendable	0.1.1	MIT	transitiva
+npm	brs	node_modules/unset-value	1.0.0	MIT	transitiva
+npm	brs	node_modules/unset-value/node_modules/has-value	0.3.1	MIT	transitiva
+npm	brs	node_modules/unset-value/node_modules/has-value/node_modules/isobject	2.1.0	MIT	transitiva
+npm	brs	node_modules/unset-value/node_modules/has-values	0.1.4	MIT	transitiva
+npm	brs	node_modules/urix	0.1.0	MIT	transitiva
+npm	brs	node_modules/use	3.1.1	MIT	transitiva
+npm	brs	node_modules/utf8-byte-length	1.0.5	(WTFPL OR MIT)	transitiva
+npm	brs	node_modules/util-deprecate	1.0.2	MIT	transitiva
+npm	brs	node_modules/uuid	8.3.2	MIT	transitiva
+npm	brs	node_modules/which-typed-array	1.1.24	MIT	transitiva
+npm	brs	node_modules/wrappy	1.0.2	ISC	transitiva
+npm	brs	node_modules/xmldoc	1.3.0	MIT	transitiva
+npm	brs	node_modules/xtend	4.0.2	MIT	transitiva
+npm	brs	node_modules/yauzl	2.10.0	MIT	transitiva
+Debian	ffmpeg,ffprobe	libaom3:amd64	3.12.1-1+deb13u1	BSD-2-Clause, BSD-2-clause, BSD-3-clause, Expat, ISC, public-domain-md5	ELF
+Debian	ffmpeg,ffprobe	libasound2t64:amd64	1.2.14-1+deb13u1	LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libass9:amd64	1:0.17.3-1+deb13u1	BSD-2-clause, GPL-2+, ISC, NTP, Unlicense	ELF
+Debian	ffmpeg,ffprobe	libasyncns0:amd64	0.8-6+b5	LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libatomic1:amd64	14.2.0-19	consultar /usr/share/doc/libatomic1/copyright	ELF
+Debian	ffmpeg,ffprobe	libavc1394-0:amd64	0.5.4-5+b2	GPL-2+, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libavcodec61:amd64	7:7.1.5-0+deb13u1	BSD-1-clause, BSD-2-clause, BSD-3-clause, BSL, Expat, GPL-2+, GPL-3+, IJG, ISC, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and BSD-2-clause, LGPL-2.1+ and BSD-3-clause, LGPL-2.1+ and BSL, LGPL-2.1+ and Expat, LGPL-2.1+ and Sundry, Sundry, Zlib, man-page, public-domain	ELF
+Debian	ffmpeg,ffprobe	libavdevice61:amd64	7:7.1.5-0+deb13u1	BSD-1-clause, BSD-2-clause, BSD-3-clause, BSL, Expat, GPL-2+, GPL-3+, IJG, ISC, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and BSD-2-clause, LGPL-2.1+ and BSD-3-clause, LGPL-2.1+ and BSL, LGPL-2.1+ and Expat, LGPL-2.1+ and Sundry, Sundry, Zlib, man-page, public-domain	ELF
+Debian	ffmpeg,ffprobe	libavfilter10:amd64	7:7.1.5-0+deb13u1	BSD-1-clause, BSD-2-clause, BSD-3-clause, BSL, Expat, GPL-2+, GPL-3+, IJG, ISC, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and BSD-2-clause, LGPL-2.1+ and BSD-3-clause, LGPL-2.1+ and BSL, LGPL-2.1+ and Expat, LGPL-2.1+ and Sundry, Sundry, Zlib, man-page, public-domain	ELF
+Debian	ffmpeg,ffprobe	libavformat61:amd64	7:7.1.5-0+deb13u1	BSD-1-clause, BSD-2-clause, BSD-3-clause, BSL, Expat, GPL-2+, GPL-3+, IJG, ISC, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and BSD-2-clause, LGPL-2.1+ and BSD-3-clause, LGPL-2.1+ and BSL, LGPL-2.1+ and Expat, LGPL-2.1+ and Sundry, Sundry, Zlib, man-page, public-domain	ELF
+Debian	ffmpeg,ffprobe	libavutil59:amd64	7:7.1.5-0+deb13u1	BSD-1-clause, BSD-2-clause, BSD-3-clause, BSL, Expat, GPL-2+, GPL-3+, IJG, ISC, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and BSD-2-clause, LGPL-2.1+ and BSD-3-clause, LGPL-2.1+ and BSL, LGPL-2.1+ and Expat, LGPL-2.1+ and Sundry, Sundry, Zlib, man-page, public-domain	ELF
+Debian	objdump	libbinutils:amd64	2.44-3	consultar /usr/share/doc/libbinutils/copyright	ELF
+Debian	ffmpeg,ffprobe	libblas3:amd64	3.12.1-6	BSD-3-clause, BSD-3-clause-intel	ELF
+Debian	ffmpeg,ffprobe	libblkid1:amd64	2.41.5-0+deb13u1	BSD-2-clause, BSD-3-clause, BSD-4-clause, BSLA, Expat, GPL-2, GPL-2+, GPL-3+, ISC, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, public-domain	ELF
+Debian	ffmpeg,ffprobe	libbluray2:amd64	1:1.3.4-1+b2	BSD-3-clause, GPL-2+, LGPL-2.1+, MPL-1.0, MPL-1.0 or GPL-2+ or LGPL-2.1+, custom	ELF
+Debian	ss	libbpf1:amd64	1:1.5.0-3	  BSD-2-Clause,   BSD-3-Clause,   GPL-2 with Linux-syscall-note exception,   GPL-2 with Linux-syscall-note exception OR BSD-3-Clause,   GPL-2+,   GPL-2.0,   LGPL-2.1,   LGPL-2.1 or BSD-2-Clause	ELF
+Debian	curl,ffmpeg,ffprobe	libbrotli1:amd64	1.1.0-2+deb13u1	MIT	ELF
+Debian	ffmpeg,ffprobe	libbs2b0:amd64	3.1.0+dfsg-8+b1	Expat, FSF-unlimited, GPL-2+, GPL-3+, MIT+FSF-public	ELF
+Debian	ffmpeg,ffprobe	libbsd0:amd64	0.12.2-2	BSD-2-clause, BSD-2-clause-NetBSD, BSD-2-clause-author, BSD-2-clause-verbatim, BSD-3-clause, BSD-3-clause-John-Birrell, BSD-3-clause-Regents, BSD-3-clause-Regents and BSD-2-clause-NetBSD, BSD-3-clause-author, BSD-5-clause-Peter-Wemm, Beerware, Expat, ISC, ISC-Original, public-domain	ELF
+Debian	ffmpeg,ffprobe	libbz2-1.0:amd64	1.0.8-6	BSD-variant, GPL-2	ELF
+Debian	curl,dot,dotnet,ffmpeg,ffprobe,java,objdump,python,ss,strace	libc6:amd64	2.41-12+deb13u4	BSD-2-clause, BSD-2-clause or GPL-2, BSD-3-clause-Berkeley, BSD-3-clause-Berkeley and BSD-3-clause-WIDE, BSD-3-clause-Berkeley and DEC, BSD-3-clause-Berkeley and DEC and IBM and ISC, BSD-3-clause-Berkeley and DEC and ISC, BSD-3-clause-Berkeley and DEC and ISC and LGPL-2.1+, BSD-3-clause-Berkeley and DEC and LGPL-2.1+, BSD-3-clause-Berkeley and ISC, BSD-3-clause-Berkeley and LGPL-2.1+, BSD-3-clause-Berkeley and LGPL-2.1+ and Univ-Coimbra, BSD-3-clause-Carnegie, BSD-3-clause-Oracle, BSD-3-clause-WIDE, BSD-like-Spencer, BSL-1.0, CORE-MATH, Carnegie, Carnegie and LGPL-2.1+, DEC, FSFAP, GPL-2, GPL-2+, GPL-2+-with-link-exception, GPL-3+, IBM, IBM and ISC, ISC, ISC and LGPL-2.1+, Inner-Net, Inner-Net and LGPL-2.1+, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and GPL-2, LGPL-2.1+ and SunPro, LGPL-2.1+-with-link-exception, LGPL-3+, MIT-like-Lord, PCRE, SunPro, Unicode-DFS-2016, Univ-Coimbra, public-domain	ELF
+Debian	ffmpeg,ffprobe	libcaca0:amd64	0.99.beta20-5+deb13u1	GPL, GPL-2+, ISC, LGPL-2+, WTFPL-2	ELF
+Debian	ffmpeg,ffprobe	libcairo-gobject2:amd64	1.18.4-1+b1	consultar /usr/share/doc/libcairo-gobject2/copyright	ELF
+Debian	ffmpeg,ffprobe	libcairo2:amd64	1.18.4-1+b1	consultar /usr/share/doc/libcairo2/copyright	ELF
+Debian	ffmpeg,ffprobe,ss	libcap2:amd64	1:2.75-10+deb13u1+b3	BSD-3-clause, BSD-3-clause or GPL-2, BSD-3-clause or GPL-2+, GPL-2, GPL-2+	ELF
+Debian	ffmpeg,ffprobe	libcdio-cdda2t64:amd64	10.2+2.0.2-1+b1	GFDL-NIV-1.2, GPL-3+	ELF
+Debian	ffmpeg,ffprobe	libcdio-paranoia2t64:amd64	10.2+2.0.2-1+b1	GFDL-NIV-1.2, GPL-3+	ELF
+Debian	ffmpeg,ffprobe	libcdio19t64:amd64	2.2.0-4.1~deb13u1	GFDL-1.2, GPL-2+ with autoconf-macro exception, GPL-3, GPL-3 and GFDL-1.2	ELF
+Debian	dot	libcdt5:amd64	2.42.4-3	EPL-1.0, MIT, X/MIT, zlib-style	ELF
+Debian	dot	libcgraph6:amd64	2.42.4-3	EPL-1.0, MIT, X/MIT, zlib-style	ELF
+Debian	ffmpeg,ffprobe	libchromaprint1:amd64	1.5.1-7	BSD-3-clause, Expat, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libcjson1:amd64	1.7.18-3.1+deb13u1	Apache-2.0, MIT	ELF
+Debian	ffmpeg,ffprobe	libcodec2-1.2:amd64	1.2.0-3	JMVBSD, KISSFFTBSD, LGPL-2.1	ELF
+Debian	curl,ffmpeg,ffprobe,ss	libcom-err2:amd64	1.47.2-3+b12	0BSD, Apache-2, BSD-3-Clause, BSD-3-Clause-Variant, BSD-4-Clause-CMU, Expat, GPL or MIT-US-export, GPL-2, GPL-2+, GPL-2+ with Texinfo exception, ISC, Kazlib, LGPL-2, Latex2e	ELF
+Debian	objdump	libctf0:amd64	2.44-3	consultar /usr/share/doc/libctf0/copyright	ELF
+Debian	curl	libcurl4t64:amd64	8.14.1-2+deb13u7	BSD-3-Clause, BSD-3-clause, BSD-4-Clause-UC, FSFULLR, GPL-2+ with Autoconf-data exception, GPL-2+ with Libtool exception, GPL-3+ with Autoconf-data exception, ISC, OLDAP-2.8, X11, curl, curl and ISC	ELF
+Debian	ffmpeg,ffprobe	libdatrie1:amd64	0.2.13-3+b1	GPL-2+, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libdav1d7:amd64	1.5.1-1	BSD-2-clause, ISC, ISC and BSD-2-clause, public-domain	ELF
+Debian	ffmpeg,ffprobe	libdb5.3t64:amd64	5.3.28+dfsg2-9	Artistic or BSD-3-clause, BSD-3-clause, BSD-3-clause-fjord, GPL, GPL or Artistic, GPL-3, MIT-old, Ms-PL, Sleepycat, Sleepycat and BSD-3-clause, TCL-like, X11, zlib	ELF
+Debian	ffmpeg,ffprobe	libdbus-1-3:amd64	1.16.2-2	AFL-2.1, BSD-3-clause, BSD-3-clause and BSD-3-clause-generic, BSD-3-clause-generic, Expat, GPL-2+, GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish, LGPL-2.1+, Tcl-BSDish, g10-permissive	ELF
+Debian	ffmpeg,ffprobe	libdc1394-25:amd64	2.2.6-5	GPL-2+, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libdecor-0-0:amd64	0.2.2-2	  Expat,   GPL-3.0+, Expat, GPL-3.0+	ELF
+Debian	ffmpeg,ffprobe	libdrm2:amd64	2.4.124-2	consultar /usr/share/doc/libdrm2/copyright	ELF
+Debian	ffmpeg,ffprobe	libdvdnav4:amd64	6.1.1-3+b1	GPL-2+, LGPL-2+	ELF
+Debian	ffmpeg,ffprobe	libdvdread8t64:amd64	6.1.3-2	GPL-2, GPL-2 or GPL-3, GPL-2+, GPL-3, LGPL-2.1+	ELF
+Debian	ss	libelf1t64:amd64	0.192-4	BSD-2-clause, GFDL-NIV-1.3, GPL-3+, GPL-3+ with Bison exception, LGPL-2.1+, LGPL-3+ or GPL-2+	ELF
+Debian	dot,ffmpeg,ffprobe	libexpat1:amd64	2.9.0-1~deb13u1	MIT	ELF
+Debian	curl,ffmpeg,ffprobe	libffi8:amd64	3.4.8-2	Expat, GPL, GPL-2+, GPL-3+, MPL-1.1 or GPL-2+ or LGPL-2.1+, X11, public-domain	ELF
+Debian	ffmpeg,ffprobe	libfftw3-double3:amd64	3.3.10-2+b1	GPL-2+	ELF
+Debian	ffmpeg,ffprobe	libflac14:amd64	1.5.0+ds-2	BSD-3-clause, GFDL-1.1+, GPL-2+, GPL-2+ or LGPL-2.1+, ISC, LGPL-2+, LGPL-2.1+, Public-domain	ELF
+Debian	ffmpeg,ffprobe	libflite1:amd64	2.2-7	consultar /usr/share/doc/libflite1/copyright	ELF
+Debian	ffmpeg,ffprobe	libfontconfig1:amd64	2.15.0-2.3	consultar /usr/share/doc/libfontconfig1/copyright	ELF
+Debian	ffmpeg,ffprobe	libfreetype6:amd64	2.13.3+dfsg-1+deb13u1	BSD-3-Clause, BSL-1.0, Expat, FSFAP, FTL, FTL and Expat, GPL-2+, GPL-3+, MIT-Modern-Variant, MIT-SMC, OpenGroup-MIT, Public-Domain, Zlib	ELF
+Debian	ffmpeg,ffprobe	libfribidi0:amd64	1.0.16-1	LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libgbm1:amd64	25.0.7-2+deb13u1	Apache-2.0, BSD-2-clause, BSD-3-google, BSL, GPL, GPL-1+, GPL-2, GPL-2 or MIT, Khronos, MIT, MLAA, SGI	ELF
+Debian	dotnet,ffmpeg,ffprobe	libgcc-s1:amd64	14.2.0-19	consultar /usr/share/doc/libgcc-s1/copyright	ELF
+Debian	ffmpeg,ffprobe	libgdk-pixbuf-2.0-0:amd64	2.42.12+dfsg-4+deb13u1	CC0-1.0, GPL-2+, LGPL-2+, LGPL-2+ and LGPL-2.1+ and CC0-1.0, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libgfortran5:amd64	14.2.0-19	consultar /usr/share/doc/libgfortran5/copyright	ELF
+Debian	ffmpeg,ffprobe	libgl1:amd64	1.7.0-1+b2	Apache-2.0, BSD-1-clause, GPL, GPL-3+, MIT	ELF
+Debian	ffmpeg,ffprobe	libglib2.0-0t64:amd64	2.84.4-3~deb13u5	AFL-2.0, AFL-2.0 or LGPL-2.1+, Apache-2.0 with LLVM exception, CC-BY-SA-3.0, CC0-1.0, CC0-1.0 or Mingw-PD, Expat, FSFULLR, GPL-2+, Iconv-PD, Janik-permissive, Janik-permissive and old-glib-tests, Kuchling-PD, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and Kuchling-PD and Plumb-PD, LGPL-3+, Mingw-PD, Plumb-PD, Unicode-DFS-2016, bzip2-1.0.6, cmph, old-glib-tests	ELF
+Debian	ffmpeg,ffprobe	libglvnd0:amd64	1.7.0-1+b2	Apache-2.0, BSD-1-clause, GPL, GPL-3+, MIT	ELF
+Debian	ffmpeg,ffprobe	libglx0:amd64	1.7.0-1+b2	Apache-2.0, BSD-1-clause, GPL, GPL-3+, MIT	ELF
+Debian	ffmpeg,ffprobe	libgme0:amd64	0.6.3-7+b2	LGPL-2.1+, MIT	ELF
+Debian	curl,ffmpeg,ffprobe	libgmp10:amd64	2:6.3.0+dfsg-3	GPL-2+, GPL-2+ or LGPL-3+, GPL-3+, GPL-3+ with Bison exception, LGPL-3+	ELF
+Debian	curl,ffmpeg,ffprobe	libgnutls30t64:amd64	3.8.9-3+deb13u4	Apache-2.0, BSD-3-Clause, CC0 license, Expat, FSFAP, GPLv3+, LGPLv2.1+, LGPLv3+_or_GPLv2+, The main library is licensed under GNU Lesser	ELF
+Debian	ffmpeg,ffprobe	libgomp1:amd64	14.2.0-19	consultar /usr/share/doc/libgomp1/copyright	ELF
+Debian	ffmpeg,ffprobe	libgraphite2-3:amd64	1.3.14-2+deb13u1	Artistic, Artistic or GPL-1+, GPL-1+, GPL-2+, LGPL-2.1+, LGPL-2.1+ or GPL-2+ or MPL-1.1, LGPL-2.1+ or MPL-1.1 or GPL-2+, MPL-1.1, custom-sil-open-font-license, public-domain	ELF
+Debian	ffmpeg,ffprobe	libgsm1:amd64	1.0.22-1+b2	TU-Berlin-2.0	ELF
+Debian	curl,ffmpeg,ffprobe,ss	libgssapi-krb5-2:amd64	1.21.3-5+deb13u1	consultar /usr/share/doc/libgssapi-krb5-2/copyright	ELF
+Debian	dot	libgvc6	2.42.4-3	EPL-1.0, MIT, X/MIT, zlib-style	ELF
+Debian	ffmpeg,ffprobe	libharfbuzz0b:amd64	10.2.0-1+deb13u1	Apache-2.0, CC0-1.0, Expat, FSFAP, FSFUL, FSFULLR, GPL-2+ with AutoConf exception, GPL-2+ with Font exception, GPL-2+ with LibTool exception, GPL-3+, GPL-3+ with AutoConf exception, ISC, LGPL-2.1+, MIT, Monotype, OFL-1.1, UFL-1.0, Unicode	ELF
+Debian	curl,ffmpeg,ffprobe	libhogweed6t64:amd64	3.10.1-1	Expat, GAP, GPL-2, GPL-2+, GPL-3+ with Autoconf exception, LGPL-2+, LGPL-3+, LGPL-3+ or GPL-2+, public-domain	ELF
+Debian	ffmpeg,ffprobe	libhwy1t64:amd64	1.2.0-2+b2	Apache-2.0	ELF
+Debian	curl,ffmpeg,ffprobe	libidn2-0:amd64	2.3.8-2	Expat, GPL-2+, GPL-3+, LGPL-3+, LGPL-3+ or GPL-2+, Unicode	ELF
+Debian	ffmpeg,ffprobe	libiec61883-0:amd64	1.2.0-7	GPL-2+, LGPL-2+, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libjack-jackd2-0:amd64	1.9.22~dfsg-4	BSD-2-clause, BSD-3-clause, Expat, GPL-2, GPL-2+, GPL-2~either, GPL-2~or, LGPL-2+, LGPL-2.1+, public-domain~Kroon	ELF
+Debian	ffmpeg,ffprobe	libjpeg62-turbo:amd64	1:2.1.5-4	BSD-3-clause, BSD-BY-LC-NE, Expat, NTP, Zlib	ELF
+Debian	ffmpeg,ffprobe	libjxl0.11:amd64	0.11.2-0.1~deb13u3	BSD-3-clause-Google, ISC-License	ELF
+Debian	curl,ffmpeg,ffprobe,ss	libk5crypto3:amd64	1.21.3-5+deb13u1	consultar /usr/share/doc/libk5crypto3/copyright	ELF
+Debian	curl,ffmpeg,ffprobe,ss	libkeyutils1:amd64	1.6.3-6	GPL-2+, LGPL-2+	ELF
+Debian	curl,ffmpeg,ffprobe,ss	libkrb5-3:amd64	1.21.3-5+deb13u1	consultar /usr/share/doc/libkrb5-3/copyright	ELF
+Debian	curl,ffmpeg,ffprobe,ss	libkrb5support0:amd64	1.21.3-5+deb13u1	consultar /usr/share/doc/libkrb5support0/copyright	ELF
+Debian	ffmpeg,ffprobe	liblapack3:amd64	3.12.1-6	BSD-3-clause, BSD-3-clause-intel	ELF
+Debian	ffmpeg,ffprobe	liblcms2-2:amd64	2.16-2+deb13u2	GPL-2+, GPL-3, IJG, MIT	ELF
+Debian	curl	libldap2:amd64	2.6.10+dfsg-1	BSD-3-clause, BSD-3-clause-California, BSD-3-clause-variant, BSD-4-clause-California, Beerware, Expat, Expat-ISC, Expat-UNM, F5, FSF-unlimited, FSF-unlimited and GPL-2+ with Autoconf exception, FSF-unlimited and GPL-2+ with Libtool exception, FSF-unlimited and OpenLDAP-2.8, GPL-2+, GPL-2+ with Autoconf exception, GPL-2+ with Libtool exception, GPL-2+ with Libtool exception and GPL-3+ with Libtool exception and GPL-3+, GPL-3+, GPL-3+ with Autoconf exception, GPL-3+ with Libtool exception, JCG, MIT-XC, NeoSoft-permissive, OpenLDAP-2.8, OpenLDAP-2.8 and BSD-3-clause, OpenLDAP-2.8 and BSD-3-clause-variant, OpenLDAP-2.8 and BSD-4-clause-California, OpenLDAP-2.8 and Beerware, OpenLDAP-2.8 and Expat, OpenLDAP-2.8 and Expat-ISC, OpenLDAP-2.8 and Expat-UNM, OpenLDAP-2.8 and FSF-unlimited and GPL-2+ with Libtool exception, OpenLDAP-2.8 and JCG and UMich, OpenLDAP-2.8 and UMich, OpenLDAP-2.8 and UMich and F5, UMich, public-domain	ELF
+Debian	ffmpeg,ffprobe	liblilv-0-0:amd64	0.24.26-1	0BSD, ISC	ELF
+Debian	dot	libltdl7:amd64	2.5.4-4	GFDL-NIV-1.3+, GPL-2+	ELF
+Debian	ffmpeg,ffprobe,strace	liblzma5:amd64	5.8.1-1+deb13u2	0BSD, FSFUL, FSFULLR, GPL-2+, GPL-3.0-or-later-WITH-Autoconf-exception-macro, LGPL-2.1+, PD, PD-debian, noderivs, none, permissive-nowarranty	ELF
+Debian	ffmpeg,ffprobe	libmbedcrypto16:amd64	3.6.6-0.1~deb13u1	Apache-2.0, Apache-2.0 or GPL-2+, GPL-2+	ELF
+Debian	ffmpeg,ffprobe	libmd0:amd64	1.1.0-2+b1	BSD-2-clause, BSD-2-clause-NetBSD, BSD-3-clause, BSD-3-clause-Aaron-D-Gifford, Beerware, ISC, public-domain-md4, public-domain-md5, public-domain-sha1	ELF
+Debian	ss	libmnl0:amd64	1.0.5-3	GPL-2+, LGPL-2.1	ELF
+Debian	ffmpeg,ffprobe	libmount1:amd64	2.41.5-0+deb13u1	BSD-2-clause, BSD-3-clause, BSD-4-clause, BSLA, Expat, GPL-2, GPL-2+, GPL-3+, ISC, LGPL, LGPL-2+, LGPL-2.1+, LGPL-3+, public-domain	ELF
+Debian	ffmpeg,ffprobe	libmp3lame0:amd64	3.100-6+b3	BSD-3-clause, GPL-1+, LGPL-2+, LGPL-2.1+, zlib/libpng	ELF
+Debian	ffmpeg,ffprobe	libmpg123-0t64:amd64	1.32.10-1+deb13u1	LGPL-2.1	ELF
+Debian	ffmpeg,ffprobe	libmysofa1:amd64	1.3.3+dfsg-1	BSD-3-clause, CC-BY-4.0, CC-BY-SA-3.0, cipic, listen-ircam, mit-kemar, public-domain	ELF
+Debian	ffmpeg,ffprobe	libncursesw6:amd64	6.5+20250216-2	BSD-3-clause, MIT/X11, X11	ELF
+Debian	curl,ffmpeg,ffprobe	libnettle8t64:amd64	3.10.1-1	Expat, GAP, GPL-2, GPL-2+, GPL-3+ with Autoconf exception, LGPL-2+, LGPL-3+, LGPL-3+ or GPL-2+, public-domain	ELF
+Debian	curl	libnghttp2-14:amd64	1.64.0-1.1+deb13u1	BSD-2-clause, Expat, GPL-3+ with autoconf exception, MIT, all-permissive	ELF
+Debian	curl	libnghttp3-9:amd64	1.8.0-1	FSFAP, FSFUL, FSFULLR, FSFULLR and MIT, GPL-2+ with Autoconf generic exception, GPL-2+ with Libtool Exception, GPL-3+, GPL-3+ with Autoconf generic exception, MIT	ELF
+Debian	ffmpeg,ffprobe	libnorm1t64:amd64	1.5.9+dfsg-3.1+b2	BSD-2-clause, BSD-3-clause, BSD-4-clause-UC, NRL-2-clause, NRL-3-clause	ELF
+Debian	ffmpeg,ffprobe	libnuma1:amd64	2.0.19-1	consultar /usr/share/doc/libnuma1/copyright	ELF
+Debian	ffmpeg,ffprobe	libogg0:amd64	1.3.5-3+b2	BSD-3-clause, rfc3533-license, rfc5334-license	ELF
+Debian	ffmpeg,ffprobe	libopenal1:amd64	1:1.24.2-1	Apache-2.0, BSD-3-clause, Expat, GPL-2+, GPL-3+, LGPL-2+	ELF
+Debian	ffmpeg,ffprobe	libopenjp2-7:amd64	2.5.3-2.1~deb13u2	BSD-2, BSD-3, LIBPNG, LIBTIFF, LIBTIFF-GLARSON, LIBTIFF-PIXAR, MIT, ZLIB	ELF
+Debian	ffmpeg,ffprobe	libopenmpt0t64:amd64	0.7.13-1+b1	BSD-3-clause, BSD-3-clause or BSL-1.0, BSL-1.0, GNU-All-Permissive-License, GNU-All-Permissive-License-FSF, GPL-2+ with Autoconf exception, GPL-2+ with LibTool exception, GPL-3+ with AutoConf exception, GPL-3+ with Autoconf Macros exception, X11	ELF
+Debian	ffmpeg,ffprobe	libopus0:amd64	1.5.2-2	BSD-2-clause, BSD-3-clause	ELF
+Debian	curl,ffmpeg,ffprobe	libp11-kit0:amd64	0.25.5-3	Apache-2.0, BSD-3-clause, FSFAP, FSFULLR, GPL-2+ with Autoconf-data exception, GPL-3+ with Autoconf-data exception, ISC, LGPL-2.1+, X11, customFSFUL, customFSFULLRWD	ELF
+Debian	ffmpeg,ffprobe	libpango-1.0-0:amd64	1.56.3-1	  Unicode, Apache-2, Apache-2 and Bitstream-Vera and OFL-1.1, Bitstream-Vera, Chromium-BSD-style, Example, ICU, LGPL-2+, LGPL-2+ and ICU, LGPL-2+ and LGPL-2.1+, LGPL-2+ and TCL, LGPL-2.1+, OFL-1.1, TCL, Unicode	ELF
+Debian	ffmpeg,ffprobe	libpangocairo-1.0-0:amd64	1.56.3-1	  Unicode, Apache-2, Apache-2 and Bitstream-Vera and OFL-1.1, Bitstream-Vera, Chromium-BSD-style, Example, ICU, LGPL-2+, LGPL-2+ and ICU, LGPL-2+ and LGPL-2.1+, LGPL-2+ and TCL, LGPL-2.1+, OFL-1.1, TCL, Unicode	ELF
+Debian	ffmpeg,ffprobe	libpangoft2-1.0-0:amd64	1.56.3-1	  Unicode, Apache-2, Apache-2 and Bitstream-Vera and OFL-1.1, Bitstream-Vera, Chromium-BSD-style, Example, ICU, LGPL-2+, LGPL-2+ and ICU, LGPL-2+ and LGPL-2.1+, LGPL-2+ and TCL, LGPL-2.1+, OFL-1.1, TCL, Unicode	ELF
+Debian	dot	libpathplan4:amd64	2.42.4-3	EPL-1.0, MIT, X/MIT, zlib-style	ELF
+Debian	ffmpeg,ffprobe,ss	libpcre2-8-0:amd64	10.46-1~deb13u3	BSD-2-clause, BSD-3-clause, BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception, X11, public-domain	ELF
+Debian	ffmpeg,ffprobe	libpgm-5.3-0t64:amd64	5.3.128~dfsg-2.1+b1	BSD-3-clause, BSD-3-clause and ISC, ISC, LGPL-2+, LGPL-2.1	ELF
+Debian	ffmpeg,ffprobe	libpixman-1-0:amd64	0.44.0-3	consultar /usr/share/doc/libpixman-1-0/copyright	ELF
+Debian	ffmpeg,ffprobe	libplacebo349:amd64	7.349.0-3	CC0, Expat, LGPL-2.1+, LGPL-2.1+ and CC0, LGPL-2.1+ and Zlib, LGPL-2.1+ or Expat, Zlib	ELF
+Debian	ffmpeg,ffprobe	libpng16-16t64:amd64	1.6.48-1+deb13u6	Apache-2.0, BSD-3-clause, BSD-like-with-advertising-clause, GPL-2+, GPL-2+ or BSD-like-with-advertising-clause, expat, libpng, libpng OR Apache-2.0 OR BSD-3-clause	ELF
+Debian	ffmpeg,ffprobe	libpocketsphinx3:amd64	0.8+5prealpha+1-15+b4	BSD-2, BSD-3-clause, GPL-2+	ELF
+Debian	ffmpeg,ffprobe	libpostproc58:amd64	7:7.1.5-0+deb13u1	BSD-1-clause, BSD-2-clause, BSD-3-clause, BSL, Expat, GPL-2+, GPL-3+, IJG, ISC, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and BSD-2-clause, LGPL-2.1+ and BSD-3-clause, LGPL-2.1+ and BSL, LGPL-2.1+ and Expat, LGPL-2.1+ and Sundry, Sundry, Zlib, man-page, public-domain	ELF
+Debian	curl	libpsl5t64:amd64	0.21.2-1.1+b1	Chromium, MIT, gnulib	ELF
+Debian	ffmpeg,ffprobe	libpulse0:amd64	17.0+dfsg1-2+b1	GPL-2+, LGPL-2+, LGPL-2.1+, other	ELF
+Debian	ffmpeg,ffprobe	librabbitmq4:amd64	0.15.0-1+deb13u2	Expat	ELF
+Debian	ffmpeg,ffprobe	librav1e0.7:amd64	0.7.1-9+b2	BSD-2-Clause, BSD-2-clause, ISC	ELF
+Debian	ffmpeg,ffprobe	libraw1394-11:amd64	2.1.2-2+b2	consultar /usr/share/doc/libraw1394-11/copyright	ELF
+Debian	ffmpeg,ffprobe	librist4:amd64	0.2.11+dfsg-1	BSD-1-clause, BSD-2-clause, ISC, ISC and BSD-2-clause, public-domain	ELF
+Debian	ffmpeg,ffprobe	librsvg2-2:amd64	2.60.0+dfsg-1+deb13u1	0BSD, Apache-2.0, Apache-2.0, and BSD-2-clause, and BSD-3-clause, and Expat, and Apache-2.0 or Expat or 0BSD, and Apache-2.0 or Boost-1.0, and Apache-2.0 or Expat, and Expat or Unlicense, and MPL-2.0, and Sun-permissive, and zlib, BSD-2-clause, BSD-3-clause, Boost-1.0, CC-zero-waive-1.0-us, Expat, FSFAP, LGPL-2+, MPL-2.0, OFL-1.1, Sun-permissive, Unlicense, zlib	ELF
+Debian	curl	librtmp1:amd64	2.4+20151223.gitfa8646d.1-2+b5	consultar /usr/share/doc/librtmp1/copyright	ELF
+Debian	ffmpeg,ffprobe	librubberband2:amd64	3.3.0+dfsg-2+b3	BSD-3-clause, Expat, GPL-2+, Zlib, other-1	ELF
+Debian	ffmpeg,ffprobe	libsamplerate0:amd64	0.2.2-4+b2	BSD-2-clause, FSFAP, GPL-2+, GPL-3+	ELF
+Debian	curl	libsasl2-2:amd64	2.1.28+dfsg1-9	BSD-2-clause, BSD-2-clause and MIT-CMU, BSD-2.2-clause, BSD-3-Clause-Attribution, BSD-3-Clause-Attribution and IBM-as-is, BSD-3-Clause-Attribution and MIT-Export, BSD-3-clause, BSD-3-clause-JANET, BSD-3-clause-JANET and BSD-3-Clause-Attribution, BSD-3-clause-PADL, BSD-3-clause-PADL and MIT-OpenVision, BSD-4-clause-UC, FSFULLR, FSFULLR and MIT-CMU, GPL-3, GPL-3+, IBM-as-is, MIT-CMU, MIT-Export, MIT-OpenVision, OpenLDAP, RSA-MD	ELF
+Debian	ffmpeg,ffprobe	libsdl2-2.0-0:amd64	2.32.4+dfsg-1	Apache-2.0, BSD-3-clause, BSD-3-clause or GPL-3 or hidapi-orig, and zlib/libpng, BSD-3-clause-chromium, BSD-3-clause-kitware, BrownUn_UnCalifornia_ErikCorry, Expat, Expat and MIT-open-group, Expat-like, GPL-3, Gareth_McCaughan, LGPL-2.1+, MIT-open-group, Mozilla-permissive, Mozilla-permissive and Expat and zlib/libpng, PublicDomain_David_Ludwig, PublicDomain_Edgar_Simo, PublicDomain_Sam_Lantinga, RSA_Data_Security, SGI-Free-Software-License-B, SunPro, hidapi-orig, zlib-libpng-like-permissive, zlib/libpng, zlib/libpng and Expat-like and Apache-2.0, zlib/libpng and RSA_Data_Security, zlib/libpng and zlib-libpng-like-permissive	ELF
+Debian	ffmpeg,ffprobe,ss	libselinux1:amd64	3.8.1-1	GPL-2, public-domain	ELF
+Debian	ffmpeg,ffprobe	libserd-0-0:amd64	0.32.4-1	0BSD, BSD-3-clause, ISC	ELF
+Debian	objdump	libsframe1:amd64	2.44-3	consultar /usr/share/doc/libsframe1/copyright	ELF
+Debian	ffmpeg,ffprobe	libsharpyuv0:amd64	1.5.0-0.1	Apache-2.0, BSD-3-Clause	ELF
+Debian	ffmpeg,ffprobe	libshine3:amd64	3.1.1-2+b2	GPL-2+, LGPL-2	ELF
+Debian	ffmpeg,ffprobe	libslang2:amd64	2.3.3-5+b2	GPL-2+	ELF
+Debian	ffmpeg,ffprobe	libsnappy1v5:amd64	1.2.2-1	BSD-3-Clause, CC-BY-3.0, CC-BY-4.0, MIT, public-domain	ELF
+Debian	ffmpeg,ffprobe	libsndfile1:amd64	1.2.2-2+deb13u1	Apache-2.0, BSD-2-clause, BSD-3-clause, BSD-3-clause and LGPL-2.1+, FSFAP, GPL-2+, GPL-3+, LGPL-2+, LGPL-2.1+, NTP, gsm, sun	ELF
+Debian	ffmpeg,ffprobe	libsodium23:amd64	1.0.18-1+deb13u1	BSD-2-clause, CC0, GPL-2+, ISC, MIT, public-domain	ELF
+Debian	ffmpeg,ffprobe	libsord-0-0:amd64	0.16.18-1	ISC	ELF
+Debian	ffmpeg,ffprobe	libsoxr0:amd64	0.1.3-4+b2	LGPL-2.1+, Spherepack, permissive1, permissive2	ELF
+Debian	ffmpeg,ffprobe	libspeex1:amd64	1.2.1-3	BSD-3-Clause, BSD-3-Clause and custom-1, GFDL-1.1-or-later, LGPL-2.0-or-later, custom-1	ELF
+Debian	ffmpeg,ffprobe	libsphinxbase3t64:amd64	0.8+5prealpha+1-21+b1	BSD-2-clause, BSD-2-clause-beyond, BSD-3-clause, BSD-3-clause-carnegie, GPL-2+, lucent, u-o-tennesee	ELF
+Debian	ffmpeg,ffprobe	libsratom-0-0:amd64	0.6.18-1	0BSD, ISC	ELF
+Debian	ffmpeg,ffprobe	libsrt1.5-gnutls:amd64	1.5.4-1+deb13u1	BSD-3-clause, BSD-3-clause and MPL-2.0, LGPL-2.1+, MPL-2.0, Zlib, unlicense	ELF
+Debian	ffmpeg,ffprobe	libssh-4:amd64	0.11.5-0+deb13u1	BSD-2-clause, BSD-3-clause, ISC, LGPL-2.1, LGPL-2.1+~OpenSSL, LGPL-2.1+~OpenSSL or BSD-2-clause or BSD-3-clause, public-domain	ELF
+Debian	curl	libssh2-1t64:amd64	1.11.1-1+deb13u2	BSD3, ISC	ELF
+Debian	curl,ffmpeg,ffprobe	libssl3t64:amd64	3.5.7-1~deb13u3	Apache-2.0, Artistic, Artistic or GPL-1+, GPL-1+	ELF
+Debian	dotnet,ffmpeg,ffprobe	libstdc++6:amd64	14.2.0-19	consultar /usr/share/doc/libstdc++6/copyright	ELF
+Debian	ffmpeg,ffprobe	libsvtav1enc2:amd64	2.3.0+dfsg-1	BSD-2-clause, BSD-3-Clause-Clear, BSD-3-clause, Expat, ISC, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libswresample5:amd64	7:7.1.5-0+deb13u1	BSD-1-clause, BSD-2-clause, BSD-3-clause, BSL, Expat, GPL-2+, GPL-3+, IJG, ISC, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and BSD-2-clause, LGPL-2.1+ and BSD-3-clause, LGPL-2.1+ and BSL, LGPL-2.1+ and Expat, LGPL-2.1+ and Sundry, Sundry, Zlib, man-page, public-domain	ELF
+Debian	ffmpeg,ffprobe	libswscale8:amd64	7:7.1.5-0+deb13u1	BSD-1-clause, BSD-2-clause, BSD-3-clause, BSL, Expat, GPL-2+, GPL-3+, IJG, ISC, LGPL-2+, LGPL-2.1+, LGPL-2.1+ and BSD-2-clause, LGPL-2.1+ and BSD-3-clause, LGPL-2.1+ and BSL, LGPL-2.1+ and Expat, LGPL-2.1+ and Sundry, Sundry, Zlib, man-page, public-domain	ELF
+Debian	ffmpeg,ffprobe	libsystemd0:amd64	257.13-1~deb13u1	CC0-1.0, Expat, GPL-2 with Linux-syscall-note exception, GPL-2+, LGPL-2.1+, public-domain	ELF
+Debian	curl,ffmpeg,ffprobe	libtasn1-6:amd64	4.20.0-2+deb13u1	consultar /usr/share/doc/libtasn1-6/copyright	ELF
+Debian	ffmpeg,ffprobe	libthai0:amd64	0.1.29-2+b1	GPL-2+, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libtheoradec1:amd64	1.2.0~alpha1+dfsg-6	BSD-3-Clause, BSD-4-Clause, GPL-2+, LGPL-2+	ELF
+Debian	ffmpeg,ffprobe	libtheoraenc1:amd64	1.2.0~alpha1+dfsg-6	BSD-3-Clause, BSD-4-Clause, GPL-2+, LGPL-2+	ELF
+Debian	ffmpeg,ffprobe	libtinfo6:amd64	6.5+20250216-2	BSD-3-clause, MIT/X11, X11	ELF
+Debian	ss	libtirpc3t64:amd64	1.3.6+ds-1	  BSD-2-Clause,   BSD-3-Clause,   BSD-4-Clause,   LGPL-2.1+,   PERMISSIVE,   __AUTO_PERMISSIVE__, BSD-3-Clause, GPL-2	ELF
+Debian	ffmpeg,ffprobe	libtwolame0:amd64	0.4.0-2+b2	LGPL-2+	ELF
+Debian	ffmpeg,ffprobe	libudev1:amd64	257.13-1~deb13u1	CC0-1.0, Expat, GPL-2 with Linux-syscall-note exception, GPL-2+, LGPL-2.1+, public-domain	ELF
+Debian	ffmpeg,ffprobe	libudfread0:amd64	1.1.2-1+b2	GPL-2+ with autoconf-macro exception, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libunibreak6:amd64	6.1-3	Zlib, unicode-data	ELF
+Debian	curl,ffmpeg,ffprobe	libunistring5:amd64	1.3-2	BSD-3-clause or LGPL-2.1+, BSD-3-clause or LGPL-3+, FreeSoftware, GFDL-1.2+ or GPL-3+ or LGPL-3, GFDL-1.3+, GPL-2+, GPL-2+ with distribution exception, GPL-2+ with distribution exception, Expat and GPL-2+, GPL-3+, ISC or LGPL-2.1+, LGPL-2+, LGPL-2+ or LGPL-3+, LGPL-2.1+, LGPL-3, LGPL-3+, Unicode-DFS-2016, X11, bsd-3-clause, gfdl-1.2+, gfdl-1.3+, isc, public-domain, unicode-dfs-2016	ELF
+Debian	strace	libunwind8:amd64	1.8.1-0.1	Expat, GPL-2+	ELF
+Debian	ffmpeg,ffprobe	libusb-1.0-0:amd64	2:1.0.28-1	FSFAP, GPL-2+, LGPL-2.1+, MIT	ELF
+Debian	ffmpeg,ffprobe	libva-drm2:amd64	2.22.0-3	Expat, Expat-advertising, GPL-2+, other	ELF
+Debian	ffmpeg,ffprobe	libva-x11-2:amd64	2.22.0-3	Expat, Expat-advertising, GPL-2+, other	ELF
+Debian	ffmpeg,ffprobe	libva2:amd64	2.22.0-3	Expat, Expat-advertising, GPL-2+, other	ELF
+Debian	ffmpeg,ffprobe	libvdpau1:amd64	1.5-3+b1	Expat, other	ELF
+Debian	ffmpeg,ffprobe	libvidstab1.1:amd64	1.1.0-2+b2	GPL-2.0+	ELF
+Debian	ffmpeg,ffprobe	libvorbis0a:amd64	1.3.7-3	BSD-3-Clause, RFC-special	ELF
+Debian	ffmpeg,ffprobe	libvorbisenc2:amd64	1.3.7-3	BSD-3-Clause, RFC-special	ELF
+Debian	ffmpeg,ffprobe	libvorbisfile3:amd64	1.3.7-3	BSD-3-Clause, RFC-special	ELF
+Debian	ffmpeg,ffprobe	libvpl2	1:2.14.0-1+b1	Apache-2.0, BSD-3-clause, MIT	ELF
+Debian	ffmpeg,ffprobe	libvpx9:amd64	1.15.0-2.1+deb13u1	BSD-3-Clause, ISC, public-domain	ELF
+Debian	ffmpeg,ffprobe	libvulkan1:amd64	1.4.309.0-1	Apache-2.0, MIT, MIT or Apache-2.0	ELF
+Debian	ffmpeg,ffprobe	libwayland-client0:amd64	1.23.1-3	X11	ELF
+Debian	ffmpeg,ffprobe	libwayland-cursor0:amd64	1.23.1-3	X11	ELF
+Debian	ffmpeg,ffprobe	libwayland-egl1:amd64	1.23.1-3	X11	ELF
+Debian	ffmpeg,ffprobe	libwebp7:amd64	1.5.0-0.1	Apache-2.0, BSD-3-Clause	ELF
+Debian	ffmpeg,ffprobe	libwebpmux3:amd64	1.5.0-0.1	Apache-2.0, BSD-3-Clause	ELF
+Debian	ffmpeg,ffprobe	libx11-6:amd64	2:1.8.12-1	consultar /usr/share/doc/libx11-6/copyright	ELF
+Debian	ffmpeg,ffprobe	libx11-xcb1:amd64	2:1.8.12-1	consultar /usr/share/doc/libx11-xcb1/copyright	ELF
+Debian	ffmpeg,ffprobe	libx264-164:amd64	2:0.164.3108+git31e19f9-2+b1	BSD-3-clause, Expat, GPL-2+, GPL-2+ with other exception, ISC, LGPL-2.1+, public-domain	ELF
+Debian	ffmpeg,ffprobe	libx265-215:amd64	4.1-2	Expat, GPL-2+, ISC, LGPL-2.1+	ELF
+Debian	ffmpeg,ffprobe	libxau6:amd64	1:1.0.11-1	consultar /usr/share/doc/libxau6/copyright	ELF
+Debian	ffmpeg,ffprobe	libxcb-dri3-0:amd64	1.17.0-2+b1	consultar /usr/share/doc/libxcb-dri3-0/copyright	ELF
+Debian	ffmpeg,ffprobe	libxcb-render0:amd64	1.17.0-2+b1	consultar /usr/share/doc/libxcb-render0/copyright	ELF
+Debian	ffmpeg,ffprobe	libxcb-shape0:amd64	1.17.0-2+b1	consultar /usr/share/doc/libxcb-shape0/copyright	ELF
+Debian	ffmpeg,ffprobe	libxcb-shm0:amd64	1.17.0-2+b1	consultar /usr/share/doc/libxcb-shm0/copyright	ELF
+Debian	ffmpeg,ffprobe	libxcb-xfixes0:amd64	1.17.0-2+b1	consultar /usr/share/doc/libxcb-xfixes0/copyright	ELF
+Debian	ffmpeg,ffprobe	libxcb1:amd64	1.17.0-2+b1	consultar /usr/share/doc/libxcb1/copyright	ELF
+Debian	ffmpeg,ffprobe	libxcursor1:amd64	1:1.2.3-1	consultar /usr/share/doc/libxcursor1/copyright	ELF
+Debian	ffmpeg,ffprobe	libxdmcp6:amd64	1:1.1.5-1	consultar /usr/share/doc/libxdmcp6/copyright	ELF
+Debian	ffmpeg,ffprobe	libxext6:amd64	2:1.3.4-1+b3	consultar /usr/share/doc/libxext6/copyright	ELF
+Debian	ffmpeg,ffprobe	libxfixes3:amd64	1:6.0.0-2+b4	consultar /usr/share/doc/libxfixes3/copyright	ELF
+Debian	ffmpeg,ffprobe	libxi6:amd64	2:1.8.2-1	consultar /usr/share/doc/libxi6/copyright	ELF
+Debian	ffmpeg,ffprobe	libxkbcommon0:amd64	1.7.0-2	consultar /usr/share/doc/libxkbcommon0/copyright	ELF
+Debian	ffmpeg,ffprobe	libxml2:amd64	2.12.7+dfsg+really2.9.14-2.1+deb13u3	ISC, MIT-1	ELF
+Debian	ffmpeg,ffprobe	libxrandr2:amd64	2:1.5.4-1+b3	consultar /usr/share/doc/libxrandr2/copyright	ELF
+Debian	ffmpeg,ffprobe	libxrender1:amd64	1:0.9.12-1	consultar /usr/share/doc/libxrender1/copyright	ELF
+Debian	ffmpeg,ffprobe	libxss1:amd64	1:1.2.3-1+b3	consultar /usr/share/doc/libxss1/copyright	ELF
+Debian	ffmpeg,ffprobe	libxv1:amd64	2:1.0.11-1.1+b3	consultar /usr/share/doc/libxv1/copyright	ELF
+Debian	ffmpeg,ffprobe	libxvidcore4:amd64	2:1.3.7-1+b2	GPL-2+, LGPL-2+	ELF
+Debian	ffmpeg,ffprobe	libzimg2:amd64	3.0.5+ds1-1+b2	GPL-3+ with AutoConf exception, WTFPL-2	ELF
+Debian	ffmpeg,ffprobe	libzix-0-0:amd64	0.6.2-1	0BSD, 0BSD or ISC, ISC	ELF
+Debian	ffmpeg,ffprobe	libzmq5:amd64	4.3.5-1+b3	LGPL-2.0+, MIT, MPL-2.0	ELF
+Debian	curl,ffmpeg,ffprobe,objdump,ss	libzstd1:amd64	1.5.7+dfsg-1	BSD-3-clause, BSD-3-clause or GPL-2, Expat, GPL-2, zlib	ELF
+Debian	ffmpeg,ffprobe	libzvbi0t64:amd64	0.2.44-1	BSD-2-Clause, BSD-3-Clause, GPL-2, GPL-2+, GPL-2+ or BSD-3-Clause, LGPL-2+, LGPL-2.1+, MIT	ELF
+Debian	ffmpeg,ffprobe	ocl-icd-libopencl1:amd64	2.3.3-1	Apache-2.0, BSD-2-Clause	ELF
+Debian	curl,dot,ffmpeg,ffprobe,java,objdump,ss	zlib1g:amd64	1:1.3.dfsg+really1.3.1-1+deb13u1	Zlib	ELF

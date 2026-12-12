@@ -1,0 +1,32 @@
+{
+  "id": "b747458cf33731bba7d77dbbb3e68ad8f71035bb-optimized",
+  "identical": {
+    "Channel.zip": true,
+    "XuperTV-v3-fixed.zip": true,
+    "XuperTV-vManguangua-fixed.zip": true,
+    "Bridge.exe": true,
+    "Installer.exe": true
+  },
+  "artifacts": {
+    "Bridge.exe": {
+      "bytes": 37376,
+      "sha256": "a9bf45e15923e49fa7a81bae35e67a8fe9f01833c09313d57b958c1d8048552a"
+    },
+    "Channel.zip": {
+      "bytes": 1498876,
+      "sha256": "3eac2307daa42d16257e6b266a04fbe1812fd7932fc18e84955ff77fa2df3fc8"
+    },
+    "Installer.exe": {
+      "bytes": 1539584,
+      "sha256": "f648152b3b4c937a9d7a24dd6662aaa8b8cdb08accdb7ed96e2120cb0c92afb1"
+    },
+    "XuperTV-v3-fixed.zip": {
+      "bytes": 1498876,
+      "sha256": "3eac2307daa42d16257e6b266a04fbe1812fd7932fc18e84955ff77fa2df3fc8"
+    },
+    "XuperTV-vManguangua-fixed.zip": {
+      "bytes": 1498876,
+      "sha256": "3eac2307daa42d16257e6b266a04fbe1812fd7932fc18e84955ff77fa2df3fc8"
+    }
+  }
+}
