@@ -80,11 +80,22 @@ def stage(app, revision):
         data = path.read_bytes()
         require(data.count(b"v49") == 1, "Revisar la etiqueta histórica de " + filename)
         path.write_bytes(data.replace(b"v49", ("EXP v" + number).encode()))
+    for name, old, new in (
+        ("Bridge", b"v47 Edici", stamp.encode() + b" Edici"),
+        ("Installer", b'XuperTV - "', b'XuperTV EXP - "'),
+    ):
+        path = app / "installer" / ("XuperTv" + name + ".cs")
+        data = path.read_bytes()
+        require(data.count(old) == 1, "Revisar la etiqueta de " + name)
+        path.write_bytes(data.replace(old, new))
     return sources
 
 
 def inspect_pe(path, version, channel):
-    pe = dnfile.dnPE(data=path.read_bytes())
+    data = path.read_bytes()
+    label = "Experimental " + version if path.stem == "Bridge" else "XuperTV EXP - "
+    require(label.encode("utf-16le") in data, "Etiqueta de ventana incorrecta")
+    pe = dnfile.dnPE(data=data)
     require(pe.net is not None, path.name)
     tables = pe.net.mdtables
     token = pe.net.struct.EntryPointTokenOrRva
@@ -181,7 +192,7 @@ def generate(out, app, rev, config):
            for n in (ZIP, "Installer.exe", "Bridge.exe")] +
           [{"type": "application", "name": "FFmpeg"}, {"type": "operating-system", "name": "Roku OS"}]})
     write(out / "validation-report.json", {"passed": ["bsc", "xml", "structure", "resources", "crc",
-          "sourceEntries", "aliases", "versions", "entrypoints", "embeddedBytes"],
+          "sourceEntries", "aliases", "versions", "entrypoints", "embeddedBytes", "windowLabels"],
           "managed": pe, "historicalDifferences": changes, "zipEntries": entries})
     require(pin() == rev, "La revisión cambió durante la construcción")
     write(out / "build-manifest.json", {
