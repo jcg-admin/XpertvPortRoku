@@ -1,0 +1,5 @@
+69f16dbf8b92c69e951904a8552827864980c98d 24 casos, 3 diferencias
+Observado kit_invalido|al dia|7000/5000/0/0 Esperado kit_invalido|kit rechazado|7000/5000/0/0
+Observado kit_invalido|al dia|7000/5000/0/0 Esperado kit_invalido|kit rechazado|7000/5000/0/0
+Observado kit_invalido|al dia · ZIP v50 disponible en GitHub|7000/5000/0/0 Esperado kit_invalido|kit rechazado · ZIP v50 disponible en GitHub|7000/5000/0/0
+Actual 24 casos, 0 diferencias

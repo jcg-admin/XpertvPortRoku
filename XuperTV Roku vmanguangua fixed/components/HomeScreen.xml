@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <component name="HomeScreen" extends="Group">
   <interface>
+    <field id="sessionRenewed" type="boolean" value="false" />
     <field id="start" type="boolean" alwaysNotify="true" />
     <field id="halt" type="boolean" alwaysNotify="true" />
     <field id="hardwareInfo" type="assocarray" />

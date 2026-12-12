@@ -36,9 +36,9 @@ Pendientes por responsable
   de pista. Registrar modelo, firmware y resultado de cada etiqueta.
 * T05 · O1 · Multimedia. M-02 corregido en :doc:`../channel/windows_hls`.
   Validar cambios de origen y reproducción continua en Roku.
-* T06 · O1 · Datos. Abierta. Preparar dobles de tareas para F-01, F-02 y
-  N-01. Exigir paginación continua, una recarga tras renovar y diagnóstico
-  explícito del rechazo. Casos en :doc:`../channel/flows` y :doc:`../channel/network`.
+* T06 · O1 · Datos. F-01, F-02 y N-01 corregidos en simulación.
+  :doc:`../channel/catalog` cubre nueve secuencias de paginación y sesión.
+  :doc:`../channel/ota` cubre 24 casos. Verificar entrega real de eventos.
 * T07 · O2 · Windows. :doc:`../channel/desktop_check` confirma divergencias
   de versión y métodos. Pendiente de entorno Windows aislado y procedencia
   verificable del puente. Resolver B-02 y ejecutar D-01 a D-05 según
@@ -47,7 +47,7 @@ Pendientes por responsable
   de procesos. No se ejecutaron binarios distribuidos.
 
 XPR-INIT-02 · Persistencia y continuidad
----------------------------------------====
+-------------------------------------------
 
 * T08 · O3 · Repositorio. Regularización concluida. Base 46c58e8 recuperada
   en work. Dos árboles conservados y publicados hasta 50f079e. Autoridad,

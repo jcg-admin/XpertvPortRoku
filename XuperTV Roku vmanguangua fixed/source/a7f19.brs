@@ -146,14 +146,17 @@ function Api_OpTask(op as String, args as Object) as Dynamic
     t.body    = body
     return t
 end function
-function Api_ParseOp(rawResp as String) as Dynamic
+function Api_ParseOp(rawResp as String, status = invalid as Dynamic) as Dynamic
     outer = ParseJSON(rawResp)
     if outer = invalid then return invalid
     rc = SafeStr(outer.returnCode)
     if rc <> "0"
         if v4a37(rc)
             sc = m.top.getScene()
-            if sc <> invalid then sc.sessionStale = true
+            if sc <> invalid
+                if status <> invalid then status.renewing = true
+                sc.sessionStale = true
+            end if
         end if
         return invalid
     end if

@@ -1,0 +1,20 @@
+69f16dbf8b92c69e951904a8552827864980c98d
+network 1234 [1,2,3]
+malformed 1234 [1,2,3]
+missing 1234 [1,2,3]
+stale [99,1]
+renew 1
+leave 1
+ordinary 1
+debug 1
+repeat 1
+Actual
+network 1223 [1,2,3]
+malformed 1223 [1,2,3]
+missing 1223 [1,2,3]
+stale [1]
+renew 2
+leave 1
+ordinary 1
+debug 1
+repeat 2

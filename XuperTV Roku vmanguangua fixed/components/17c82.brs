@@ -203,7 +203,15 @@ sub UpdateClock()
 end sub
 sub OnStart(event as Object)
     if event.GetData() <> true then return
-    if m.started then return
+    if m.started
+        if m.top.sessionRenewed
+            m.top.sessionRenewed = false
+            if m.retryColumns = true and m.NAV[m.navIdx].id = "vivo"
+                LoadCategoriesForSection(true)
+            end if
+        end if
+        return
+    end if
     m.started = true
     m.top.SetFocus(true)
     m.region = "grid"
@@ -231,7 +239,11 @@ sub SetGridError(context as String, detail as Dynamic)
     m.gridState = "error"
     RenderGrid()
 end sub
-sub LoadCategoriesForSection()
+sub LoadCategoriesForSection(retrying = false as Boolean)
+    m.retryColumns = false
+    m.columnsRetried = retrying
+    if m.catTask <> invalid then m.catTask.control = "STOP"
+    m.catTask = invalid
     m.seriesMode      = false
     m.seriesContentId = ""
     m.savedGrid       = invalid
@@ -316,7 +328,6 @@ sub LoadCategoriesForSection()
     end if
     m.gridState = "loading"
     RenderHeader() : RenderCategories() : RenderGrid()
-    if m.catTask <> invalid then m.catTask.control = "STOP"
     m.catTask = Api_OpTask("columns", { columnId: nav.rootCol })
     if m.catTask = invalid
         SetGridError("columns", "operación ausente en kit") : return
@@ -326,9 +337,13 @@ sub LoadCategoriesForSection()
     m.catTask.control = "RUN"
 end sub
 sub OnCategoriesResp(event as Object)
+    if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
+    if m.NAV[m.navIdx].id <> "vivo" then return
     raw = event.GetData()
-    data = Api_ParseOp(raw)
+    status = {renewing: false}
+    data = Api_ParseOp(raw, status)
     if data = invalid
+        m.retryColumns = status.renewing and not m.columnsRetried
         SetGridError("columns", "respuesta inválida: " + Left(SafeStr(raw), 220))
         return
     end if
@@ -354,10 +369,14 @@ sub OnCategoriesResp(event as Object)
     LoadItemsForCurrentCategory()
 end sub
 sub OnCategoriesError(event as Object)
+    if m.catTask = invalid or not m.catTask.IsSameNode(event.GetRoSGNode()) then return
+    if m.NAV[m.navIdx].id <> "vivo" then return
     if Api_LicenseGone(event.GetData()) then return
     SetGridError("columns", event.GetData())
 end sub
 sub LoadVodPage(page as Integer)
+    m.pendingVodPage = page
+    m.vodLoadingMore = true
     nav = m.NAV[m.navIdx]
     cat = m.categories[m.catIdx]
     if m.itemTask <> invalid then m.itemTask.control = "STOP"
@@ -372,6 +391,8 @@ sub LoadVodPage(page as Integer)
     m.itemTask.control = "RUN"
 end sub
 sub OnVodPageResp(event as Object)
+    if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
+    if not IsVodSection(m.NAV[m.navIdx].id) then return
     raw = event.GetData()
     data = Api_ParseOp(raw)
     if data = invalid
@@ -379,8 +400,13 @@ sub OnVodPageResp(event as Object)
         if m.rawItems.Count() = 0 then SetGridError("filter", "respuesta inválida: " + Left(SafeStr(raw), 220))
         return
     end if
-    newItems = []
-    if data <> invalid and data.assetList <> invalid then newItems = data.assetList
+    if type(data.assetList) <> "roArray"
+        m.vodLoadingMore = false
+        if m.rawItems.Count() = 0 then SetGridError("filter", "lista inválida")
+        return
+    end if
+    m.vodPage = m.pendingVodPage
+    newItems = data.assetList
     if data <> invalid and data.totalSize <> invalid then m.vodTotal = data.totalSize
     for each a in newItems
         m.rawItems.Push(a)
@@ -402,10 +428,12 @@ sub OnVodPageResp(event as Object)
     end if
 end sub
 sub OnVodPageError(event as Object)
+    if not m.vodLoadingMore or m.itemTask = invalid or not m.itemTask.IsSameNode(event.GetRoSGNode()) then return
+    if not IsVodSection(m.NAV[m.navIdx].id) then return
     if Api_LicenseGone(event.GetData()) then return
     m.vodLoadingMore = false
     if m.rawItems.Count() = 0
-        SetGridError("filter página " + m.vodPage.ToStr(), event.GetData())
+        SetGridError("filter página " + m.pendingVodPage.ToStr(), event.GetData())
     end if
 end sub
 sub MaybeLoadMoreVod()
@@ -414,9 +442,7 @@ sub MaybeLoadMoreVod()
     if m.vodLoadingMore = true then return
     if m.rawItems.Count() >= m.vodTotal then return
     if m.gridIdx >= m.items.Count() - (GRID_COLS() * 2) or (m.vodFilter <> "all" and m.items.Count() < (GRID_COLS() * 2))
-        m.vodLoadingMore = true
-        m.vodPage = m.vodPage + 1
-        LoadVodPage(m.vodPage)
+        LoadVodPage(m.vodPage + 1)
     end if
 end sub
 sub LoadItemsForCurrentCategory()
@@ -452,7 +478,7 @@ sub LoadItemsForCurrentCategory()
         m.items = []
         m.gridIdx = 0
         m.rowOffset = 0
-        m.vodPage = 1
+        m.vodPage = 0
         m.vodTotal = 0
         m.vodLoadingMore = false
         m.vodAutoFetchCount = 0

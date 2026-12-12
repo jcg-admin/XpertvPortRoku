@@ -227,6 +227,7 @@ sub OnRenewActive(event as Object)
     m.renewing = false
     if m.retryTimer <> invalid then m.retryTimer.control = "stop"
     m.authDone = true
+    m.homeScreen.sessionRenewed = m.enteredHome
     if m.enteredHome
         ShowHome()
     else
@@ -285,10 +286,14 @@ sub OnOtaDone(event as Object)
     lBuild = AsInt(CreateObject("roAppInfo").GetValue("build_version"))
     print "[XuperOTA] status="; st; " updated="; updated; " needsRenew="; needsRenew; " kitVer="; t.kitVer; " remoteBuild="; rBuild
     v4a21_resetCache()
-    msg = "al dia"
+    msg = "estado OTA desconocido"
     if updated
         Api_ClearPreferredPortalHost()
         msg = "actualizado v" + AsInt(t.kitVer).ToStr()
+    else if st = "ok_al_dia"
+        msg = "al dia"
+    else if st = "kit_invalido"
+        msg = "kit rechazado"
     else if st = "error_red"
         msg = "sin red"
     end if
