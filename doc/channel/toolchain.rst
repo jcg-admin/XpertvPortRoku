@@ -80,3 +80,27 @@ todas sus dependencias transitivas. Las licencias de las herramientas
 no establecen derechos de redistribución de los productos analizados.
 
 .. literalinclude:: ../../build/toolchain/support.sha256
+
+Instalación aislada de las herramientas Node
+---------------------------------------------
+
+Para un entorno nuevo usar desde la raíz del checkout de coordinación::
+
+   destino=$(mktemp -d)/validacion
+   bash build/node-tools.sh "$destino"
+   git clone "$(git remote get-url origin)" "$destino/repo"
+   cd "$destino/repo"
+   git checkout --detach 1d46b107e8f56407f8f8ebdc862860963d17285e
+   source build/env.sh
+   python3 -B research/windows_hls.py
+   python3 -B build/candidates.py
+
+El destino final debe ser nuevo. npm ci usa los bloqueos de
+build/toolchain/bsc y brs, sin scripts de instalación. Se conserva
+installed.json con el árbol resuelto. De 104 entradas de BrighterScript
+y 187 de brs con integridad fijada se instalaron 103 y 187 en Linux.
+Se verificaron las versiones 0.73.9 y 0.45.0, las 31 ventanas originales
+y la igualdad de los nueve archivos optimizados frente a la construcción
+inicial de esa revisión. npm advirtió dependencias obsoletas en brs.
+Se mantienen las versiones ensayadas. Falta fijar todas las dependencias
+transitivas del generador documental.

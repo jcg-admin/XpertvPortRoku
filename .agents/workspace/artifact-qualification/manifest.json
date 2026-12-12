@@ -149,11 +149,102 @@
       "location": "research/runs/exec03/isolation.log",
       "recovery": "git show HEAD:research/runs/exec03/isolation.log",
       "access": "public"
+    },
+    {
+      "id": "artifact-qualification/build/node-tools.sh",
+      "path": "build/node-tools.sh",
+      "type": "sh",
+      "role": "revalidación",
+      "size": 593,
+      "sha256": "5dce7afdd5539c1fe3ec2dffa4936a5994c215b2d1dbc924230e36eb20f32e7f",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "build/node-tools.sh",
+      "recovery": "git show HEAD:build/node-tools.sh",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/build/toolchain/brs/package.json",
+      "path": "build/toolchain/brs/package.json",
+      "type": "json",
+      "role": "revalidación",
+      "size": 49,
+      "sha256": "bd99d62156619d8b7241465f4dffba5ad1077c168cdb8e6a16d18811bb18a4f8",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "build/toolchain/brs/package.json",
+      "recovery": "git show HEAD:build/toolchain/brs/package.json",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/build/toolchain/brs/package-lock.json",
+      "path": "build/toolchain/brs/package-lock.json",
+      "type": "json",
+      "role": "revalidación",
+      "size": 78952,
+      "sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "build/toolchain/brs/package-lock.json",
+      "recovery": "git show HEAD:build/toolchain/brs/package-lock.json",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/build/toolchain/bsc/package.json",
+      "path": "build/toolchain/bsc/package.json",
+      "type": "json",
+      "role": "revalidación",
+      "size": 59,
+      "sha256": "898e25db9fdcd183bfdab7cf2109c4358e672b4108f96d896320a4b6a80b3606",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "build/toolchain/bsc/package.json",
+      "recovery": "git show HEAD:build/toolchain/bsc/package.json",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/build/toolchain/bsc/package-lock.json",
+      "path": "build/toolchain/bsc/package-lock.json",
+      "type": "json",
+      "role": "revalidación",
+      "size": 42239,
+      "sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "build/toolchain/bsc/package-lock.json",
+      "recovery": "git show HEAD:build/toolchain/bsc/package-lock.json",
+      "access": "public"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/revalidation.md",
+      "path": ".agents/workspace/artifact-qualification/findings/revalidation.md",
+      "type": "md",
+      "role": "revalidación",
+      "size": 217,
+      "sha256": "e236297663ae7721cb5f425bfc853c40dfd41cb62804055a02ed6525bc147362",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/artifact-qualification/findings/revalidation.md",
+      "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/revalidation.md",
+      "access": "public"
     }
   ],
   "evidence": [
     "research/runs/exec03/isolation.log",
-    ".agents/workspace/artifact-qualification/findings/result.md"
+    ".agents/workspace/artifact-qualification/findings/result.md",
+    ".agents/workspace/artifact-qualification/findings/revalidation.md"
   ],
   "target_authorities": [
     "doc/channel/build.rst"

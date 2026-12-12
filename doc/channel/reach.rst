@@ -64,3 +64,42 @@ la ventana podría quedar congelada. No se validaron tiempos físicos.
 
 .. literalinclude:: ../../research/runs/restart.log
    :language: text
+
+Revalidación en el canal construido
+-------------------------------------
+
+Desde la raíz con build/env.sh activo y los candidatos de 1d46b10 en
+dist/experimental ejecutar::
+
+   python3 -B research/dispatch_history.py
+   python3 -B research/channel_contracts.py optimized
+   python3 -B research/channel_contracts.py diagnostic
+
+Para una copia regenerada usar --candidate con la carpeta del perfil.
+El arnés coteja la huella del ZIP y del módulo de origen. Ejecuta en
+brs el ensamblador extraído del candidato y sustituye la lectura HTTP.
+Las 31 ventanas originales se complementaron con 15 casos. Diez
+respuestas sucesivas de secuencia baja, con discontinuidad e intervalos
+sin datos, conservan la ventana anterior. Al recibir el sucesor esperado
+se reanuda la secuencia. Una tarea nueva acepta el contador bajo e
+identifica el hueco marcado. El silencio posterior conserva la ventana.
+Ambos perfiles comparten el mismo ZIP. Los resultados se reprodujeron
+desde los paquetes regenerados por build/recover.sh.
+
+.. literalinclude:: ../../research/runs/exec03/channel.log
+   :language: text
+
+Un reinicio en la misma URL que emita esas diez respuestas y un origen
+atrasado producen observaciones indistinguibles durante ese intervalo.
+Un umbral de diez lecturas rebobinaría también el origen atrasado.
+No se agregó esa heurística. Falta una señal independiente de cambio
+de sesión o medir una política de recuperación con reloj controlado.
+
+La tabla dispatch.tsv en research/runs/exec03 registra cada rutina.
+El recorrido de 49 revisiones hasta 1d46b10 busca el nombre en blobs
+distintos de las mismas familias de archivos. Se descuenta una aparición
+en el archivo que declara la rutina. El conjunto de 29 coincide con el
+anterior. Sólo Q y ToString presentan menciones adicionales. El ensayo
+del modelo actualizado confirmó despacho virtual en los dos estados.
+Se difiere la retirada de las otras 28. Las categorías de entrada son
+hipótesis que no excluyen construcción dinámica de nombres.

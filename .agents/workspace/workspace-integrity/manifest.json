@@ -89,11 +89,87 @@
       "location": "research/test_workspace.py",
       "recovery": "git show HEAD:research/test_workspace.py",
       "access": "public"
+    },
+    {
+      "id": "workspace-integrity/research/runs/exec03/status.json",
+      "path": "research/runs/exec03/status.json",
+      "type": "json",
+      "role": "revalidación",
+      "size": 665,
+      "sha256": "eb7f62805ee52eb3b38f4f5ac8692e7a02287e6470f5b29c1e1f3459734afcf0",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/status.json",
+      "recovery": "git show HEAD:research/runs/exec03/status.json",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/research/runs/exec03/outcomes.json",
+      "path": "research/runs/exec03/outcomes.json",
+      "type": "json",
+      "role": "revalidación",
+      "size": 941,
+      "sha256": "a5fea831f67ae77a3da59f136b7624f1e0d8355d3c4c25318954b955e3b810d3",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/outcomes.json",
+      "recovery": "git show HEAD:research/runs/exec03/outcomes.json",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/research/runs/exec03/context.log",
+      "path": "research/runs/exec03/context.log",
+      "type": "log",
+      "role": "revalidación",
+      "size": 321,
+      "sha256": "827eeb45bbca563d3e62d49ab46bf1c2b9ebf101db09411ee04e6427ee84a31b",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/context.log",
+      "recovery": "git show HEAD:research/runs/exec03/context.log",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/research/runs/exec03/workspace.log",
+      "path": "research/runs/exec03/workspace.log",
+      "type": "log",
+      "role": "revalidación",
+      "size": 124,
+      "sha256": "74e568cee93e2c1bc25b0874a63461f0a271fa521aa51619a5e8a59a98dd5ba8",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/workspace.log",
+      "recovery": "git show HEAD:research/runs/exec03/workspace.log",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/.agents/workspace/workspace-integrity/findings/revalidation.md",
+      "path": ".agents/workspace/workspace-integrity/findings/revalidation.md",
+      "type": "md",
+      "role": "revalidación",
+      "size": 221,
+      "sha256": "f45aa2858b992b844b84754980109f7b5c961ac225e0433365c449d046c8f871",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/workspace-integrity/findings/revalidation.md",
+      "recovery": "git show HEAD:.agents/workspace/workspace-integrity/findings/revalidation.md",
+      "access": "public"
     }
   ],
   "evidence": [
     "research/test_workspace.py",
-    ".agents/workspace/workspace-integrity/findings/result.md"
+    ".agents/workspace/workspace-integrity/findings/result.md",
+    ".agents/workspace/workspace-integrity/findings/revalidation.md"
   ],
   "target_authorities": [
     "doc/channel/decompilation.rst"

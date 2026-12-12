@@ -119,11 +119,87 @@
       "location": "research/runs/restart.log",
       "recovery": "git show HEAD:research/runs/restart.log",
       "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/channel_contracts.py",
+      "path": "research/channel_contracts.py",
+      "type": "py",
+      "role": "revalidación",
+      "size": 2727,
+      "sha256": "35ab2b60e4a43c91a8b74ceee7f8a54938e5f0e48ff26f04167b5cb6a20c9f0f",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/channel_contracts.py",
+      "recovery": "git show HEAD:research/channel_contracts.py",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/dispatch_history.py",
+      "path": "research/dispatch_history.py",
+      "type": "py",
+      "role": "revalidación",
+      "size": 2594,
+      "sha256": "c6260d46396d70636a1f51b282bf99ec739c54c0288e9f2954b099a8e555a884",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/dispatch_history.py",
+      "recovery": "git show HEAD:research/dispatch_history.py",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec03/channel.log",
+      "path": "research/runs/exec03/channel.log",
+      "type": "log",
+      "role": "revalidación",
+      "size": 331,
+      "sha256": "b394aa12b5fe91d5a77e332c1a61dc86a3d643cb6d01b6e1c71ffcc083086aaa",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/channel.log",
+      "recovery": "git show HEAD:research/runs/exec03/channel.log",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec03/dispatch.tsv",
+      "path": "research/runs/exec03/dispatch.tsv",
+      "type": "tsv",
+      "role": "revalidación",
+      "size": 2380,
+      "sha256": "91efe1a50d2b3e8ed6f1ef858e203beb19f5a4919672d30a4c96b90758478d08",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/exec03/dispatch.tsv",
+      "recovery": "git show HEAD:research/runs/exec03/dispatch.tsv",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/findings/revalidation.md",
+      "path": ".agents/workspace/hls-characterization/findings/revalidation.md",
+      "type": "md",
+      "role": "revalidación",
+      "size": 233,
+      "sha256": "991f9f6a1e1bcffb76a702eaffc88d6aa2cab2f150adf6d77d56527940a732ca",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/hls-characterization/findings/revalidation.md",
+      "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/revalidation.md",
+      "access": "public"
     }
   ],
   "evidence": [
     "research/runs/restart.log",
-    ".agents/workspace/hls-characterization/findings/result.md"
+    ".agents/workspace/hls-characterization/findings/result.md",
+    ".agents/workspace/hls-characterization/findings/revalidation.md"
   ],
   "target_authorities": [
     "doc/channel/reach.rst"

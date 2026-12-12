@@ -168,3 +168,59 @@ XPR-EXEC-03 · Recuperación y comportamiento
 * T29 · 1d46b10 y 1381215. Los perfiles corregidos y los ensayos de
   aislamiento se recuperaron desde GitHub. Mantener N5 parcial hasta
   completar los controles integrados de :doc:`../channel/build`.
+* T30 · Se regeneraron las dos vistas privadas desde un clon de 627d4b1.
+  Coincidieron los informes por token. :doc:`../channel/reach` registra
+  46 ventanas por perfil y la disposición individual de 29 rutinas.
+  :doc:`../channel/toolchain` registra una instalación npm independiente.
+
+Criterios de XPR-EXEC-03
+-------------------------
+
+Coordinación y seis frentes paralelos. La base fue 497e95b en ambas
+ramas. Los archivos de evidencia abreviados corresponden a
+research/runs/exec03. La primera comprobación remota de 627d4b1 registró
+38 aprobaciones y una diferencia histórica esperada en outcomes.json.
+La comparación devuelve 1 y no se cuenta como aprobada.
+
+.. csv-table::
+   :header: ID, Estado, Evidencia y resultado, Continuidad
+   :widths: 9, 16, 43, 32
+
+   CC01, Verificado, 497e95b y 47 revisiones previas, Coordinación revisa ramas
+   CC02, Verificado, workspace.log con nueve actividades, Conservar identidades
+   CC03, Verificado, .agents/context/common.md, Mantener autoridades RST
+   CC04, Verificado, roles y assignment.md por actividad, Renovar al reasignar
+   CC05, Verificado, findings y Skill de preservación, Registrar cada hito
+   CC06, Verificado, manifest.json por actividad, Verificar contra ancestro
+   CC07, Verificado, recovery.tsv con 527 identidades, Recuperación por blob
+   CC08, Parcial, 2296 huellas en 21 registros, Recuperación investiga captura HLS
+   CC09, Verificado, Los cuatro originales coinciden con la base, Custodia sin redistribución
+   CC10, Verificado, ILSpy 9.1 con control de cierre y recurso, Revisar CS1701 en otro runtime
+   CC11, Verificado, Puente de 38871 bytes C#, Custodia local
+   CC12, Verificado, Instalador de 35631 bytes C#, Custodia local
+   CC13, Verificado, Dos manifiestos con custodia y huellas, No publicar extracciones
+   CC14, Verificado, Comparación privada y regeneración desde GitHub, Depende de conservar entradas
+   CC15, Verificado, Dos matrices con 164 tokens enlazados, Revisar semántica por caso
+   CC16, Parcial, context.log y consulta por método, Analizar transformaciones de cierres
+   CC17, Verificado, Matriz A/B/C y candidatos diferenciados, Conservar 977f4da y 1d46b10
+   CC18, Parcial, Selección y errores contrastados, Conciliación revisa equivalencia
+   CC19, Parcial, Contratos HTTP y multimedia ejecutados, Integración de formularios
+   CC20, Verificado, groups.log con seis tonos y cancelación, Audio valida selector
+   CC21, Verificado, installer.log de cuatro fallos a cero, Instalador valida Windows
+   CC22, Verificado, pipes.log con 538 cierres entre controles, Red mide transporte Windows
+   CC23, Verificado, Mismo sitio de CoreCLR con GC forzado, Recursos repite en Windows
+   CC24, Verificado, channel.log con 46 ventanas por perfil, Multimedia distingue reinicio
+   CC25, Verificado, dispatch.tsv con 29 disposiciones, No eliminar por ausencia léxica
+   CC26, Verificado, Regresiones conservadas en outcomes.json, QA repite al cambiar fuentes
+   CC27, Verificado, research/workspace.py y workspace.log, Verificar custodia por separado
+   CC28, Verificado, Pérdida simulada de actividad detectada, Comparar ancestro publicado
+   CC29, Verificado, Once pruebas de research/test_workspace.py, Revisar además contenidos
+   CC30, Verificado, isolation.log y lista explícita de entradas, Repetir al cambiar empaquetado
+   CC31, Verificado, Clones de 1381215 y 627d4b1, GitHub excluye los privados
+   CC32, Verificado, optimized.json y diagnostic.json, N4 sólo en Linux ensayado
+   CC33, Verificado, Pruebas de hijos y respuestas HTTP, Ampliar carga concurrente
+   CC34, Parcial, N5 por componentes en canal puente e instalador, Windows y selección pendientes
+   CC35, Verificado, Sphinx estricto y diagrama de decompilación, Regenerar al cambiar custodia
+   CC36, Verificado, T23 a T30, Coordinación conserva frontera
+   CC37, Verificado, Lecciones de recursos y recuperación, Aplicar controles diferenciales
+   CC38, Verificado, bf0680b 1d46b10 1381215 y 627d4b1 en GitHub, Revisar punta tras integrar
