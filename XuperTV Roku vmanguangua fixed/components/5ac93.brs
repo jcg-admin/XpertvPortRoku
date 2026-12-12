@@ -695,7 +695,7 @@ sub OnBridgeSessionResult(event as Object)
         enc = SafeStr(res.encoder)
         if enc = "" then enc = "H.264"
         FlashAV("Puente PC activo (" + enc + ")")
-        print "[XuperBridge] Playing HLS "; res.playUrl; " enc="; enc
+        print "[XuperBridge] Playing HLS enc="; enc
         PlayUrl(SafeStr(res.playUrl), invalid, false, "hls")
         return
     end if
@@ -1269,7 +1269,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     content.url          = url
     content.streamformat = fmt
     content.live = isLive
-    print "[XuperPlay] isLive="; isLive; " fmt="; fmt; " codec="; m.top.detectedVideoCodec; " url="; url
+    print "[XuperPlay] isLive="; isLive; " fmt="; fmt; " codec="; m.top.detectedVideoCodec
     if isLive
         content.playStart = 0
         m.video.enableTrickPlay = false
@@ -1442,7 +1442,7 @@ end sub
 sub OnVideoState(event as Object)
     state = event.GetData()
     if state = "error"
-        print "[XuperVideo] state=error mode="; m.osdMode; " errCode="; m.video.errorCode; " errMsg="; m.video.errorMsg
+        print "[XuperVideo] state=error mode="; m.osdMode; " errCode="; m.video.errorCode
     else if state = "playing"
         print "[XuperVideo] state=playing mode="; m.osdMode; " videoFormat="; m.video.videoFormat; " audioFormat="; m.video.audioFormat
     end if

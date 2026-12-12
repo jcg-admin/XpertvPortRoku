@@ -69,7 +69,7 @@ XPR-EXEC-01 · Investigación transversal
 
 * T10 · O2 · :doc:`../channel/bridge`. D-04 corregido en el canal.
   Seis falsos positivos reproducidos y quince casos locales conformes.
-  D-05 y liberación física siguen pendientes.
+  D-05 se verificó después con un reloj sintético. Falta medir en Windows.
 * T05 · WS05. Las 23 ventanas locales pasan tras conservar marcas por
   segmento y contabilizar las transiciones que salen de la ventana.
   Evidencia histórica hls.log y nueva hls_green.log en research/runs.
@@ -88,3 +88,6 @@ XPR-EXEC-01 · Investigación transversal
 * T07 y T11 · D-01 y D-03 corregidos en las fuentes. Diez controles
   de versión del recurso pasan y las dos pistas sobreviven en los dos
   órdenes de idioma. Los ejecutables publicados no se reconstruyeron.
+* T13 · O2 · :doc:`../channel/deadline`. D-05 reproducido y corregido
+  en simulación. Compilación cruzada de los dos formularios exitosa.
+  Probar carga real, sustitución y parada con Windows y Roku.

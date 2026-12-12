@@ -1,0 +1,160 @@
+"""D-05. Ejecuta los ciclos de sesión y espera con un reloj determinista."""
+import os
+import sys
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+APP = ROOT / "XuperTV Roku vmanguangua fixed"
+SDK = shutil.which("dotnet") or "/tmp/xpr-csharp/dotnet"
+BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
+source = APP / "installer/XuperTvBridge.cs"
+historical = "--baseline" in sys.argv
+CS = (subprocess.check_output(["git", "show", BASE + ":" + source.relative_to(ROOT).as_posix()],
+                              cwd=ROOT, text=True) if historical else source.read_text())
+ROKU = (APP / "components/Tasks/BridgeTask.brs").read_text()
+CLIENT = int(re.search(r"msg = wait\((\d+), port\)", ROKU.split('if act = "session"')[1])[1])
+
+
+def excerpt(start, end):
+    i = CS.index(start)
+    return CS[i:CS.index(end, i)]
+
+
+# La red, el sistema de archivos, el reloj y los procesos son dobles.
+PROGRAM = """
+using System;
+using System.Collections.Generic;
+class Case {
+    int ms, starts, code, afterStop, activeExitCode;
+    bool activeExited, lostNew, running=true;
+    string mode, activeSid, activeDir, activeTitle;
+    object procLock=new object(), ns=null;
+    Process activeFfmpeg;
+    class Process {
+        public bool HasExited;
+        public void Kill() { HasExited=true; }
+        public void WaitForExit(int n) {}
+        public void Dispose() {}
+    }
+    class ThreadPool { public static void QueueUserWorkItem(Action<object> f) {} }
+    class Directory {
+        public static void CreateDirectory(string path) {}
+        public static bool Exists(string path)=>false;
+        public static void Delete(string path, bool recursive) {}
+    }
+    class FileInfo {
+        public FileInfo(string path) {}
+        public long Length=>4096;
+    }
+    string GetBridgeTempRoot()=>"tmp";
+    string ReadSharedText(string p)=>"#EXTINF:2,\\nseg.ts";
+    string Serialize(object x)=>"ok";
+    void SendJson(object o,int status,string data) { code=status; }
+    void Log(string s) {}
+    void SetStreamLabel(string s) {}
+    bool Exists(string p)=>mode=="fast" || (mode=="late" && ms>=20000);
+    void Tick(int n) {
+        ms+=n;
+        if(ms!=120) return;
+        if(mode=="stop" || mode=="replace") {
+            KillActiveStream();
+            if(mode=="replace") {
+                activeSid="new";
+                activeFfmpeg=new Process();
+            } else activeExited=true;
+        }
+        if(mode=="shutdown") running=false;
+    }
+    void Run() {
+        string encoderName="h264_qsv", title="demo", reqHost="local", localIp="local";
+        int startSec=0, DefaultPort=0;
+        var urls=new List<string>{"a","b","c","d"};
+        var headerList=new List<Dictionary<string,string>>();
+        var defaultHeaders=new Dictionary<string,string>();
+        // SESSION
+    private bool LaunchTranscode(string sid,string dir,string title,string srcUrl,
+                                 Dictionary<string,string> hdrs,string enc,int startSec) {
+        KillActiveStream();
+        starts++;
+        if(ms>=120) afterStop++;
+        string m3u8Path="m";
+        Process proc=new Process();
+        // ASSIGN
+        // WAIT
+    // KILL
+    public static void Main() {
+        foreach(var name in new[]{"fast","late","timeout","stop","replace","shutdown"}) {
+            var c=new Case { mode=name };
+            c.Run();
+            Console.WriteLine($"{name} {c.ms} {c.starts} {c.code} {c.afterStop} {c.lostNew}");
+        }
+    }
+}
+"""
+if historical:
+    session = excerpt("string[] encodersToTry =", "private bool LaunchTranscode")
+    assign = excerpt("lock (procLock)\n            {\n                activeFfmpeg = proc;", "string ffLogPath")
+    wait = excerpt("string firstSegPath =", "private void HandleHlsFile")
+    kill = excerpt("private void KillActiveStream()", "private static string GetBridgeTempRoot")
+    program = (PROGRAM.replace("// SESSION", session.replace("ser.Serialize", "Serialize"))
+               .replace("// ASSIGN", assign)
+               .replace("// WAIT", wait.replace("DateTime.UtcNow", "DateTime.UnixEpoch.AddMilliseconds(ms)")
+                        .replace("File.Exists", "Exists"))
+               .replace("// KILL", kill.replace("pToKill = activeFfmpeg;",
+                        'if(activeSid=="new") lostNew=true; pToKill = activeFfmpeg;'))
+               .replace("Thread.Sleep", "Tick").replace("Path.Combine", "System.IO.Path.Combine"))
+else:
+    # Compilar el método completo de arranque con un proceso falso.
+    session = excerpt("Stopwatch budget =", "private void HandleHlsFile")
+    kill = excerpt("private long KillActiveStream(", "private static string GetBridgeTempRoot")
+    program = PROGRAM[:PROGRAM.index("// SESSION")] + session + kill + PROGRAM[PROGRAM.index("public static void Main()"):]
+    program = (program.replace("using System;", "using System; using System.Text; using System.Diagnostics;")
+               .replace("class Process {", """
+    long sessionEpoch;
+    string ffmpegPath="fake";
+    class Process {
+        public ProcessStartInfo StartInfo;
+        public bool EnableRaisingEvents;
+        public Action<object, DataReceivedEventArgs> ErrorDataReceived;
+        public Action<object, EventArgs> Exited;
+        public int ExitCode=>0;
+        public void BeginErrorReadLine() {}
+    """)
+               .replace("proc.Start();", "starts++; if(ms>=120) afterStop++; if(mode==\"fail\") throw new Exception();")
+               .replace('new[]{"fast"', 'new[]{"fail","fast"')
+               .replace("pToKill = activeFfmpeg;", 'if(activeSid=="new") lostNew=true; pToKill = activeFfmpeg;')
+               .replace("ser.Serialize", "Serialize").replace("budget.ElapsedMilliseconds", "ms")
+               .replace("File.Exists", "Exists").replace("Thread.Sleep", "Tick")
+               .replace("Path.Combine", "System.IO.Path.Combine"))
+with tempfile.TemporaryDirectory() as tmp:
+    Path(tmp, "Program.cs").write_text(program)
+    runtime = Path(SDK).resolve()
+    compiler = runtime.parent / "sdk/8.0.428/Roslyn/bincore/csc.dll"
+    refs = runtime.parent / "packs/Microsoft.NETCore.App.Ref"
+    libraries = ["-r:" + str(dll) for dll in refs.glob("8.*/ref/net8.0/*.dll")]
+    env = dict(os.environ, TMPDIR=tmp, DOTNET_CLI_TELEMETRY_OPTOUT="1")
+    Path(tmp, "Fixture.runtimeconfig.json").write_text(
+        '{"runtimeOptions":{"tfm":"net8.0","framework":{"name":"Microsoft.NETCore.App","version":"8.0.0"}}}')
+    subprocess.run([runtime, compiler, "-nologo", "-out:Fixture.dll", *libraries,
+                    "Program.cs"], cwd=tmp, env=env, check=True)
+    result = subprocess.run([runtime, "Fixture.dll"], cwd=tmp, env=env,
+                            stdout=subprocess.PIPE, text=True, timeout=50)
+    print("Cliente (ms)", CLIENT)
+    print("Caso ms intentos HTTP iniciosDesde120ms eliminaReemplazo")
+    print(result.stdout, end="")
+    result.check_returncode()
+    expected = [
+        "fast 0 1 200 0 False", "late 20040 2 200 1 False",
+        "timeout 84240 6 502 5 False", "stop 70320 6 502 5 False",
+        "replace 84240 6 502 5 True", "shutdown 120 6 502 5 False",
+    ] if historical else [
+        "fail 0 6 502 0 False", "fast 0 1 200 0 False", "late 15600 2 502 1 False",
+        "timeout 15600 2 502 1 False", "stop 120 1 0 0 False",
+        "replace 120 1 0 0 False", "shutdown 120 1 0 0 False",
+    ]
+    if CLIENT != 18000 or result.stdout.splitlines() != expected:
+        raise AssertionError("Cambió el comportamiento observado de D-05")

@@ -1,0 +1,12 @@
+@startuml
+[*] --> Solicitud
+Solicitud --> Inicio : reservar generación y presupuesto
+Inicio --> Espera : registrar e iniciar proceso
+Espera --> Activa : lista y segmento disponibles
+Espera --> Inicio : falla con tiempo y alternativas
+Espera --> Agotada : plazo o intentos agotados
+Espera --> Cancelada : otra generación o cierre
+Activa --> Cancelada : detener o sustituir
+Cancelada --> [*] : conservar al sucesor
+Agotada --> [*] : liberar intento y reportar fallo
+@enduml

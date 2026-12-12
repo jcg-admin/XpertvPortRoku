@@ -20,3 +20,4 @@ XpertvPortRoku
    channel/assembly
    channel/probe
    channel/installer
+   channel/deadline

@@ -51,6 +51,7 @@ namespace XuperTvBridge
         private string activeSid = null;
         private string activeDir = null;
         private string activeTitle = "";
+        private long sessionEpoch;
         private volatile bool activeExited = false;
         private int activeExitCode = 0;
 
@@ -381,9 +382,11 @@ namespace XuperTvBridge
             }
             Dictionary<string, string> defaultHeaders = reqObj.ContainsKey("headers") ? ToStrDict(reqObj["headers"]) : new Dictionary<string, string>();
 
-            Log(string.Format("Solicitud Roku: {0} ({1} fuentes)", title, urls.Count));
+            Log(string.Format("Solicitud Roku ({0} fuentes)", urls.Count));
             SetStreamLabel(string.Format("Transmisión activa: preparando {0}...", title));
 
+            Stopwatch budget = Stopwatch.StartNew();
+            long owner = KillActiveStream();
             string[] encodersToTry = encoderName == "libx264" ? new[] { "libx264" } : new[] { encoderName, "libx264" };
             int maxUrls = Math.Min(urls.Count, 3);
 
@@ -396,13 +399,13 @@ namespace XuperTvBridge
                 {
                     string sid = Guid.NewGuid().ToString("N").Substring(0, 12);
                     string dir = Path.Combine(GetBridgeTempRoot(), sid);
-                    Directory.CreateDirectory(dir);
+                    if (!CanStart(owner, budget)) break;
 
-                    if (LaunchTranscode(sid, dir, title, srcUrl, hdrs, enc, startSec))
+                    if (LaunchTranscode(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget) && CanStart(owner, budget))
                     {
                         string hostHeader = !string.IsNullOrWhiteSpace(reqHost) ? reqHost : (localIp + ":" + DefaultPort);
                         string playUrl = "http://" + hostHeader + "/hls/" + sid + "/index.m3u8";
-                        Log(string.Format("Listo [{0}] -> {1}", enc, playUrl));
+                        Log(string.Format("Listo [{0}]", enc));
                         SetStreamLabel(string.Format("Transmitiendo ({0}): {1}", enc, title));
                         string okJson = ser.Serialize(new { ok = true, sid = sid, playUrl = playUrl, encoder = enc });
                         SendJson(ns, 200, okJson);
@@ -410,18 +413,29 @@ namespace XuperTvBridge
                     }
                     else
                     {
-                        KillActiveStream();
+                        KillActiveStream(owner);
                     }
                 }
             }
 
+            lock (procLock)
+            {
+                if (owner != sessionEpoch || !running) return;
+            }
             SetStreamLabel("Transmisión activa: error al iniciar fuente");
             SendJson(ns, 502, "{\"ok\":false,\"error\":\"transcode_fallo\"}");
         }
 
-        private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec)
+        private bool CanStart(long owner, Stopwatch budget)
         {
-            KillActiveStream();
+            lock (procLock)
+            {
+                return running && sessionEpoch == owner && budget.ElapsedMilliseconds < 15500;
+            }
+        }
+
+        private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget)
+        {
 
             StringBuilder hdrArg = new StringBuilder();
             foreach (var kv in hdrs)
@@ -465,43 +479,50 @@ namespace XuperTvBridge
             };
 
             Process proc = new Process { StartInfo = psi, EnableRaisingEvents = true };
+            proc.ErrorDataReceived += (s, ev) =>
+            {
+                if (ev.Data != null && ev.Data.IndexOf("Error", StringComparison.OrdinalIgnoreCase) >= 0)
+                    Log("FFmpeg informó un error de transcodificación.");
+            };
+            proc.Exited += (s, ev) =>
+            {
+                lock (procLock)
+                {
+                    if (activeFfmpeg != proc) return;
+                    try { activeExitCode = proc.ExitCode; } catch { activeExitCode = -1; }
+                    activeExited = true;
+                }
+            };
+
             lock (procLock)
             {
+                if (!CanStart(owner, budget))
+                {
+                    proc.Dispose();
+                    return false;
+                }
                 activeFfmpeg = proc;
                 activeSid = sid;
                 activeDir = dir;
                 activeTitle = title;
                 activeExited = false;
                 activeExitCode = 0;
+                try
+                {
+                    Directory.CreateDirectory(dir);
+                    proc.Start();
+                    proc.BeginErrorReadLine();
+                }
+                catch (Exception ex)
+                {
+                    Log("Error al iniciar FFmpeg: " + ex.GetType().Name);
+                    return false;
+                }
             }
 
-            string ffLogPath = Path.Combine(GetBridgeTempRoot(), "last_ffmpeg.log");
-            StreamWriter ffLog = null;
-            try { ffLog = new StreamWriter(ffLogPath, false, Encoding.UTF8) { AutoFlush = true }; } catch { }
-            if (ffLog != null) { try { ffLog.WriteLine("ARGS: " + args); } catch { } }
-
-            proc.ErrorDataReceived += (s, ev) =>
-            {
-                if (ev.Data == null) return;
-                if (ffLog != null) { try { ffLog.WriteLine(ev.Data); } catch { } }
-                if (ev.Data.IndexOf("Error", StringComparison.OrdinalIgnoreCase) >= 0 || ev.Data.IndexOf("Invalid", StringComparison.OrdinalIgnoreCase) >= 0 || ev.Data.IndexOf("failed", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    Log("[ffmpeg] " + ev.Data);
-                }
-            };
-            proc.Exited += (s, ev) =>
-            {
-                activeExited = true;
-                try { activeExitCode = proc.ExitCode; } catch { }
-                if (ffLog != null) { try { ffLog.Dispose(); } catch { } ffLog = null; }
-            };
-
-            proc.Start();
-            proc.BeginErrorReadLine();
-
             string firstSegPath = Path.Combine(dir, "seg_00000.ts");
-            DateTime deadline = DateTime.UtcNow.AddSeconds(14);
-            while (DateTime.UtcNow < deadline && running)
+            long deadline = budget.ElapsedMilliseconds + 14000;
+            while (budget.ElapsedMilliseconds < deadline && CanStart(owner, budget))
             {
                 if (File.Exists(m3u8Path) && File.Exists(firstSegPath))
                 {
@@ -583,12 +604,16 @@ namespace XuperTvBridge
             }
         }
 
-        private void KillActiveStream()
+        private long KillActiveStream(long? owner = null)
         {
+            long epoch;
             Process pToKill = null;
             string dirToClean = null;
             lock (procLock)
             {
+                if (owner.HasValue && owner.Value != sessionEpoch) return sessionEpoch;
+                if (!owner.HasValue) sessionEpoch++;
+                epoch = sessionEpoch;
                 pToKill = activeFfmpeg;
                 dirToClean = activeDir;
                 activeFfmpeg = null;
@@ -609,6 +634,7 @@ namespace XuperTvBridge
                     try { if (Directory.Exists(dirToClean)) Directory.Delete(dirToClean, true); } catch { }
                 });
             }
+            return epoch;
         }
 
         private static string GetBridgeTempRoot()
