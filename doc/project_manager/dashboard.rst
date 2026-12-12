@@ -317,3 +317,21 @@ XPR-COORD-01 · Integración provisional coord-0005
   licencias, ABI y dependencias efectivas pendientes de cualificación.
 * Referencia provisional ``xpr-integrated-0003``. X01 y X02 permanecen
   abiertos; no hay promoción de métodos ni de checkpoint canónico.
+
+XPR-COORD-01 · Integración provisional coord-0006
+--------------------------------------------------
+
+* W01 inc-0004 y W02 inc-0003 recibidos e integrados preservando
+  su genealogía; 27 altas y ningún cambio productivo.
+* X01: conformidad semántica W01 registrada; la respuesta W02 previa
+  a la adjudicación requiere confirmación de representación. ADD-0001
+  documenta C01--C07; F01--F04 y S01--S20 se conservan.
+* X03: configuración, enrollment y transporte protegido son una
+  subdependencia P0 de X01; las rutas compartidas quedan reservadas.
+* Siete pruebas del clasificador y cuatro del generador se reprodujeron;
+  ambos ejecutores devolvieron 77 por ausencia de herramientas. No hay
+  RED funcional ni nueva cualificación de BrightScript o C#.
+* X02: se mantienen los lotes de coord-0005; instalación y utilización
+  efectiva pendientes. Se conservan 130 L5 y 34 L6, sin promociones.
+* Referencia provisional ``xpr-integrated-0004``. No hay promoción
+  canónica; se mantienen R01--R05, D01--D05 y Q01--Q03.

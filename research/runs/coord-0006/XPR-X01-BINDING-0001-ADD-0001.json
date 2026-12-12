@@ -1,0 +1,130 @@
+{
+  "id": "XPR-X01-BINDING-0001-ADD-0001",
+  "version": "1.0.0",
+  "status": "coordinator_adjudication_for_interoperability_review_not_effective_production_enablement",
+  "parent_contract": {
+    "id": "XPR-X01-0001",
+    "version": "1.1.0",
+    "sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c"
+  },
+  "evidence": {
+    "W01": {
+      "head": "8a5bce23d9a1fb98276b274bc3dfc783de8bb22a",
+      "file": "research/worker01/inc-0004/binding-acknowledgment.rst",
+      "sha256": "08c586f8ef42c2ba45dd415a0c728a9bea32207ac96df4ab05900effe559eeb3"
+    },
+    "W02": {
+      "head": "aa00d588624815f0c0f5321d156cbfe9f484eedd",
+      "file": "research/worker02/inc-0003/x01-concurrence.rst",
+      "sha256": "c92defb959e712bf971d67757660388b76c18f4bf4e9d8d78cf0d6d051a7c17e"
+    }
+  },
+  "normative_limits": "No second protocol, no replacement of binding 1.1.0. Precisions proposed for joint confirmation; no deployment or production changes until scope, authentication and executable discriminating RED are accepted. S01-S20 unchanged.",
+  "C01": {
+    "owner": "Coordinator / W01 / W02 / W03",
+    "decision": "X03: preserve canonical HTTPS origin, authenticated server identity and enrolled principal; no implicit downgrade, no cross-origin credential forwarding, no v1 negotiation from legacy ping. Candidate HTTPS with verified certificate/hostname and operator-authorized enrollment of an opaque scoped revocable credential. Credential representation, storage, trust provisioning and native compatibility remain to be confirmed. Separate legacy authorization and migration; do not auto-convert stored bare host to HTTPS or enable v1. Protect playback URLs, HLS manifest/segments and redirects by same authenticated origin or separately authorized destination; no credential leakage.",
+    "ownership": "Coordinator reserves source/19d6e.brs and components/41e70.brs; read-only W01. W01 owns BridgeTask and player; W02 owns server sources. Any new/extended write authorization recorded explicitly with preimage; no new assignment ID.",
+    "acceptance": [
+      "HTTPS persists across save/load; off unchanged; legacy host marked unqualified",
+      "Reject untrusted CA, wrong hostname, HTTP downgrade, cross-origin redirect, revoked credential and wrong server epoch; no v1 traffic",
+      "Authenticated ping and configuration consumer correlated with actual endpoint; legacy regression and protected HLS playback verified"
+    ]
+  },
+  "C02": {
+    "owner": "W01/W02",
+    "decision": "Freeze immutable intent context before asynchronous dispatch. Candidate JSON v1 session keeps metadata separate from the existing six top-level payload fields; digest covers precisely urls, headerList, headers, title, audioInfo, startSec (not ticket, fence or envelope). Strict schema: urls array of strings; headerList array of string maps; headers string map; title/audioInfo strings; startSec exact nonnegative int32. Reject absent/extra payload fields, malformed Unicode, duplicate keys, unsupported numbers and case-colliding HTTP header names. Do not silently round fractional startSec; characterize current producer and resolve explicit conversion if needed. RFC 8785 canonical UTF-8, recursively sorted UTF-16 keys, array order preserved, no Unicode normalization. SHA-256 lower-case hex. intentSequence/fence positive int32 without wrap, capacity limit from parent; acceptanceDeadline opaque server-monotonic decimal string, never compare against client clock. Exact representation must be confirmed by both Workers before source changes.",
+    "acceptance": [
+      "Same synthetic payload with reordered object keys -> identical bytes and digest; reordered urls -> different digest",
+      "Unicode non-BMP and control escape vectors, duplicate keys, case-colliding headers and out-of-range/fractional numbers",
+      "Identical byte/digest results produced by actual BrightScript and C# implementations"
+    ]
+  },
+  "C03": {
+    "owner": "W01/W02",
+    "decision": "Confirm exact status strings for existing routes; distinguish legacy ok from v1 status. Candidate v1 status table below. 202 pending is not terminal; no SID or playback until valid 200 accepted. Retries preserve immutable identity and never extend admission deadline. HTTP and decoded status must agree. Unknown status, inconsistent fields or version mismatch -> protocol error, no playback.",
+    "status_table": {
+      "GET /ping": {
+        "200": "capabilities (existing legacy fields may remain; v1 requires authenticated context)"
+      },
+      "POST /x01/intent": {
+        "200": "issued (including identical replay)",
+        "400": "invalid_request",
+        "403": "unauthorized",
+        "409": "conflict",
+        "503": "unavailable"
+      },
+      "POST /session": {
+        "200": "accepted",
+        "202": "pending",
+        "400": "invalid_request",
+        "403": "unauthorized",
+        "409": "conflict",
+        "502": "transcode_failed",
+        "503": "unavailable"
+      },
+      "POST /cancel": {
+        "200": "cancelled (idempotent)",
+        "400": "invalid_request",
+        "403": "unauthorized",
+        "409": "conflict"
+      },
+      "POST /x01/renew": {
+        "200": "renewed",
+        "400": "invalid_request",
+        "403": "unauthorized",
+        "409": "conflict",
+        "503": "unavailable only if explicitly confirmed as temporary; never extend lease on 503"
+      }
+    },
+    "acceptance": [
+      "shared exact wire vectors for success/pending/failure, missing fields, conflicting HTTP/status and legacy response",
+      "202 retry returns pending or same accepted SID, never allocates additional producer"
+    ]
+  },
+  "C04": {
+    "owner": "W01/W02",
+    "decision": "Verify request context (node, local generation, captured origin, authenticated server instance, serverEpoch, protocolVersion, requestId and nonempty SID for acceptance) before binding. Validate playUrl against protected destination policy. Reject mismatches without changing successor state. Late response is not server cancellation.",
+    "acceptance": [
+      "Nine callback cases including four candidate discriminating RED; valid positive controls must pass before classifying RED",
+      "Transport and codec tests with actual response parser; synthetic callback envelope alone does not prove wire behavior"
+    ]
+  },
+  "C05": {
+    "owner": "W01/W02",
+    "decision": "Before issue is dispatched, retire locally and suppress issue/start. After issue dispatched, unknown result -> replay exactly at captured authenticated origin only to recover ticket, never start a retired intent. If issued, send targeted cancel; after rejection/timeout keep retired locally, reconcile bounded retry or expiration without global stop. Once start sent, explicit authorized cancel by same ticket/requestId even without SID. On late result, retire old context only, never configured fallback host. HTTP disconnect not authorization.",
+    "acceptance": [
+      "lost issue response, exact replay, cancel before start, lost start response, late ticket, duplicate cancel and owner/successor protection",
+      "observe process identity, SID and directory disposition; no global stop"
+    ]
+  },
+  "C06": {
+    "owner": "W01/W02",
+    "decision": "Server lease is authoritative (90s, renewal target 30s in parent profile); local timer uses monotonic elapsed time only. leaseRemainingSeconds nonnegative integer, computed at server response, not an absolute timestamp. One outstanding renew per current identity; do not accept stale success. 403/409 retire local context, 503/transport error bounded retry with unchanged identity while conservative validity remains, no local extension without matching 200. Cancel renew on retire/host/epoch change; no renew revives expired producer.",
+    "acceptance": [
+      "renew by owner, unauthorized/late/expired renew, 503 and timeout, cancel/renew race, successor preserved"
+    ]
+  },
+  "C07": {
+    "owner": "W02/W01/Coordinator",
+    "decision": "Exclusive slot per authenticated Bridge instance. Operator-authorized transfer only, atomic revocation of previous owner/tickets; unauthorized client rejected without fence mutation. New unpredictable epoch on restart; reconcile orphan child processes/directories before admission, invalidate prior tickets and re-enroll/re-authenticate per approved policy; no replay/reissue of retired intent.",
+    "acceptance": [
+      "concurrent clients, explicit transfer, old owner cancel/renew, restart/cleanup and fresh epoch, capacity exhaustion; preserve S01-S20"
+    ]
+  },
+  "dependencies": {
+    "X01": "open_P0",
+    "X02": "open_P0",
+    "X03": "open_P0_configuration_enrollment_transport_subdependency_of_X01"
+  },
+  "authority_pending": [
+    "W02 confirmation against exact parent SHA-256 and annex",
+    "W01 confirmation of exact representation and enrollment feasibility",
+    "Coordinator approval of scoped shared-file changes, secure channel and directed test classification",
+    "X02 installation and real runtime evidence"
+  ],
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc8785.html",
+    "https://developer.roku.com/dev/docs/rourltransfer",
+    "https://developer.roku.com/dev/docs/ifurltransfer"
+  ]
+}

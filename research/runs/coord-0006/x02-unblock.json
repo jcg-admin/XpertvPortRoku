@@ -1,0 +1,28 @@
+{
+  "dependency": "X02",
+  "status": "open_P0",
+  "source_checkpoint": "coord-0005",
+  "inventory_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+  "host_inventory_sha256": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+  "originals_received_this_execution": 0,
+  "library_inspection": "No originals located under /Roku/toolchain/x02 in recursive /Roku listing; acquisition kit is not distributions. No claim of exhaustive entire Library inventory.",
+  "steps": [
+    {
+      "owner": "Direction",
+      "action": "Acquire originals and custody according to existing acquisition-procedure.md; prioritize brs plus bsc and host Node/npm, dotnet_and_net48 plus compatible platform/FFmpeg; submit independent manifest and license dispositions. Python core and docs separate. No new investigation."
+    },
+    {
+      "owner": "W03",
+      "action": "Receive each complete approved lot; verify version, SHA-256, license, ABI, host requirements, lock consistency; execute --offline-lot check-only and install in isolated path, smoke test and publish evidence plus reproducible path/env. Do not wait for all 287."
+    },
+    {
+      "owner": "W01",
+      "action": "Recover qualified brs 0.45.0 and bsc 0.73.9; reproduce callback program, positive controls and classify the four potential RED cases; execute S01-S20 at suitable boundary when shared implementation exists."
+    },
+    {
+      "owner": "W02",
+      "action": "Recover SDK 8.0.428, net48 1.0.3 and FFmpeg/FFprobe; execute directed C# generator and actual compile/run; do not treat loss of response as authorized cancellation; native Windows Forms remains separate."
+    }
+  ],
+  "criterion": "X02 remains open until relevant original distributions installed and used effectively in independent consumer environments; do not mark full global inventory or qualification complete from a single lot."
+}
