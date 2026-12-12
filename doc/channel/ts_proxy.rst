@@ -1,0 +1,85 @@
+Selección de audio en el proxy MPEG-TS
+=======================================
+
+En D (3c40d67), components/Tasks/TsAudioProxy.xml declara una Task
+SceneGraph. El reproductor en components/5ac93.brs inicia StartTsAudioProxy
+con URL, cabeceras, idioma, índice y generación VOD. El XML conserva esa
+interfaz. El proxy trabaja en el canal, sin depender del puente PC.
+
+.. image:: ts_proxy.svg
+   :alt: Inicio de la tarea, petición de Video y filtrado de la PMT
+
+Propiedad de conexiones
+------------------------
+
+En D la URL publicada apuntaba a 127.0.0.1 pero el socket sólo fijaba el
+puerto. No era posible deducir la interfaz de escucha desde esa URL. Además,
+cualquier conexión aceptada podía desplazar la activa antes de leer siquiera
+la solicitud. La integración fija 127.0.0.1 antes de Listen(4) y prueba
+los puertos 8889 a 8899, cerrando cada intento fallido. Sigue pendiente
+observar la interfaz efectiva en Roku OS y comprobar aislamiento desde la
+LAN autorizada. No se realizó instalación ni sondeo de red.
+
+RunTsProxy posee la escucha y cada cliente. Publica ready tras
+asignar una ruta con generación y UUID nuevo por tarea. OnTsProxyReady
+valida nodo y generación antes de entregar la URL a Video. Un cliente nuevo
+sólo sustituye el flujo activo si entrega una cabecera completa, GET o HEAD
+y la ruta vigente. PendingProxyClient cierra los rechazados. Esta lectura
+puede demorar el flujo activo hasta 500 ms por intento (16 KiB como máximo).
+La ruta distingue tareas y no acredita identidad del cliente.
+
+ServeClient posee y cierra cada origen. Admite HTTP, tres intentos
+incluidas redirecciones absolutas y sólo reenvía las cabeceras de la tarea
+a la autoridad original. Las cabeceras de respuesta tienen presupuesto de
+8 s y 8 KiB. Los envíos de cabeceras tienen 4 s. Una codificación de
+transferencia no soportada interrumpe la operación para evitar tratar el
+encuadre HTTP como TS. HEAD termina al devolver cabeceras. Para un rango
+simple con inicio explícito se solicita el múltiplo inferior de 188. En
+206 se comprueba el inicio recibido y se corrigen Content-Range y
+Content-Length al omitir el prefijo. Si llega 200 se conserva el cuerpo
+desde cero. No hay soporte para rangos múltiples ni sufijos.
+
+StreamAndPatch acumula hasta 64 KiB, conserva el sobrante entre
+lecturas y entrega la cola incompleta intacta al fin de archivo.
+SendBytesNonBlocking avanza según los bytes aceptados. En D, un envío
+agotado podía confundirse con éxito y perder bytes. Se distingue el fallo
+y se corta la transferencia. Los presupuestos de inactividad de lectura y
+escritura son de 15 s medidos con reloj. Se consulta stopReq también
+con tráfico continuo. Al salir cooperativamente se cierra la escucha.
+No se verificó que la resolución DNS, Connect o una parada forzada de la
+Task respeten estos plazos o ejecuten la limpieza en hardware.
+
+Integridad y prueba local
+--------------------------
+
+ScanAndPatchChunk sigue el primer programa de PAT y reconoce PMT por
+PID. D confiaba en las secciones entrantes y podía sobrescribir una sección
+adyacente o dar CRC válido a una tabla dañada. La integración requiere
+sincronía, inicio de unidad, transporte sin TEI ni cifrado, secciones
+vigentes completas con CRC correcto y descriptores dentro de sus límites.
+Sólo admite relleno tras la PMT. Una tabla dividida entre paquetes o una
+entrada desalineada queda sin reconstrucción. No hay resincronización,
+control de continuidad ni seguimiento de varios programas.
+
+Se reconocen tipos 03, 04, 0F, 11, 81 y 87 hexadecimales y datos privados
+06 con descriptor 6A, 7A, 7B o 7C. Se usa el primer idioma ISO 639, con
+apoyo de audioInfo cuando falta clasificación. El índice explícito
+válido precede a la preferencia por español. La primera PMT multiaudio
+válida publica pistas e índice. El filtro modifica la señalización,
+conserva los paquetes PES y no transcodifica ni cambia el PID del PCR.
+
+.. code-block:: bash
+
+   python3 research/ts_proxy.py
+
+Se necesitan FFmpeg, FFprobe y brs (variable BRS opcional).
+La evidencia research/runs/exec05/ts_proxy.json registra 113 paquetes de dos
+tonos AAC, PID 256 inglés y 257 español. FFprobe encontró sólo 257 en el
+programa tras filtrar. La elección manual conservó 256 en la PMT.
+Doce variantes incompletas, dañadas o incompatibles permanecieron idénticas.
+La prueba ejecuta las rutinas BrightScript y contrasta CRC con una
+implementación bit a bit y el vector 123456789. Sustituye la reserva de
+roByteArray por un arreglo y los sockets por dobles. Lecturas de 189 y 190
+bytes, escrituras de hasta 17, descarte de siete y cola de tres reprodujeron
+exactamente la salida esperada. También se contrastan rutas vigentes y
+obsoletas. Esto no mide rendimiento, latencia ni reproducción física.

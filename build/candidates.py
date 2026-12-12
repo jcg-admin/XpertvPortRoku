@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+import xml.etree.ElementTree as ET
 import zlib
 from pathlib import Path
 
@@ -178,6 +179,13 @@ def generate(out, app, rev, config):
         shutil.copyfile(out / ZIP, out / alias)
     compile_info = compile_forms(app, out, config, rev)
     pe, entries = inspect_outputs(out, PROFILE["version"])
+    with zipfile.ZipFile(out / ZIP) as package:
+        for task in ("TsAudioProxy", "VodDurTask"):
+            stem = "components/Tasks/" + task
+            node = ET.fromstring(package.read(stem + ".xml"))
+            require(node.get("name") == task and node.get("extends") == "Task"
+                    and "pkg:/" + stem + ".brs" in {s.get("uri") for s in node.findall("script")}
+                    and package.read(stem + ".brs").strip(), "Tarea incompleta: " + task)
     require(entries == {n: (len(b), sha(b)) for n, b in members(app)}, "Contenido inesperado")
     changes = {}
     for filename in REFERENCES:

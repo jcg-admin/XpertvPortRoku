@@ -1,0 +1,142 @@
+python3 -B research/player_integration.py
+5ac93.brs SHA-256 c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042
+1 ['-', 0, True]
+2 ['-', 0, True]
+3 ['local', 1, 2]
+4 ['direct', True, 'STOP', True]
+5 [False, 'none']
+6 ['proxy', 2, 'tsidx']
+7 [True, 1, 42, 3]
+8 ['a']
+9 ['b', 'b']
+10 [360, 1080, True]
+python3 -B research/audio.py
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers
+brs 0.45.0
+69f16db LaunchTranscode -map 0:v:0 -map 0:a:0? -vf "scale=-2:min(1080\,ih),format=yuv420p" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename "seg_%05d.ts" "index.m3u8"
+Actual LaunchTranscode -map 0:v:0 -map 0:a? -vf "scale=-2:min(1080\,ih),format=yuv420p" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename "seg_%05d.ts" "index.m3u8"
+D-03 69f16db ('eng', 'spa') [440, 880] Hz -> 3 segmentos ('eng',) [440] Hz
+D-03 Actual ('eng', 'spa') [440, 880] Hz -> 3 segmentos ('eng', 'spa') [440, 880] Hz
+D-03 69f16db ('spa', 'eng') [880, 440] Hz -> 3 segmentos ('spa',) [880] Hz
+D-03 Actual ('spa', 'eng') [880, 440] Hz -> 3 segmentos ('spa', 'eng') [880, 440] Hz
+D-03 69f16db ('spa',) [880] Hz -> 3 segmentos ('spa',) [880] Hz
+D-03 Actual ('spa',) [880] Hz -> 3 segmentos ('spa',) [880] Hz
+D-03 69f16db () [] Hz -> 3 segmentos () [] Hz
+D-03 Actual () [] Hz -> 3 segmentos () [] Hz
+69f16db @avc=50 @hd=200 @hevc=20050 @bridge=350 @manual=1 @auto=2 @late=1 @american=1 @later=1 @latino=0 @es419=0
+Actual @avc=50 @hd=200 @hevc=20050 @bridge=350 @manual=1 @auto=2 @late=2 @american=2 @later=2 @latino=0 @es419=0
+python3 -B research/selector.py
+ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+Entrada PID ['0x101', '0x102', '0x103', '0x104', '0x105', '0x106'] canales [1, 1, 6, 1, 1, 1]
+Cancelación FFmpeg observado y retirado, mapa alterno
+Expiración FFmpeg observado y retirado, mapa alterno
+Sondeo .NET ['0:a:2?', '0:a:4?', '0:a:1?', '0:a:3?', '0:a:5?', '0:a:0?']
+Plantilla previa a sustituir el mapa
+Actual LaunchTranscode -map 0:v:0 -map 0:a? -vf "scale=-2:min(1080\,ih),format=yuv420p" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename "seg_%05d.ts" "index.m3u8"
+Actual 6 audios estéreo, lista simple [600, 800, 500, 700, 900, 400] Hz
+Control agrupado 4 idiomas ['spa', 'spa', 'eng', 'und'] Hz [600, 800, 500, 700] omitidos [900, 400]
+Control agrupado 6 idiomas ['spa', 'spa', 'eng', 'und', 'fra', 'por'] Hz [600, 800, 500, 700, 900, 400] omitidos []
+brs 0.45.0
+5650277f8bdb12a88536b7eaa0b4b86912c12211 {'auto': ['T1'], 'size': ['6'], 'name': ['T1/Español', 'T2/Español', 'T3/English', 'T4/UND', 'T5/Français', 'T6/Português'], 'cycle': ['T2', 'T3', 'T4', 'T5', 'T6', 'T1'], 'manual': ['T6'], 'unknown': ['first'], 'missing': ['T1'], 'duplicate': ['T1'], 'variant': ['2'], 'none': ['none'], 'stopped': ['T1/1'], 'stale': ['T3'], 'late': ['T2']}
+Diferencias ['missing', 'duplicate', 'stopped']
+actual {'auto': ['T1'], 'size': ['6'], 'name': ['T1/Español', 'T2/Español', 'T3/English', 'T4/UND', 'T5/Français', 'T6/Português'], 'cycle': ['T2', 'T3', 'T4', 'T5', 'T6', 'T1'], 'manual': ['T6'], 'unknown': ['first'], 'missing': ['T5'], 'duplicate': ['T6'], 'variant': ['2'], 'none': ['none'], 'stopped': ['T3/0'], 'stale': ['T3'], 'late': ['T2']}
+Diferencias []
+python3 -B research/epochs.py
+Arnés 49143032a9791628b64c8f51df9cb39f4f96a76c 9f1e31bb0f0bc5e06123313815b5e921f8acd666d225d20cdac6c9d4167fffe8
+Proxy 69f16dbf8b92c69e951904a8552827864980c98d 18ffc139a059c380dca627e1811fc3dc765ee89274ad7f4e217a850cf6226953
+Salida reproducida por dos arneses b28f50ddd6022ea2aeecb09ba46e8ed1b145a4bd9bf05f3796c48edd5c5d5562 10901 bytes
+atraso 0 s ['90.ts', '91.ts']
+atraso 5 s ['90.ts', '91.ts']
+atraso 10 s ['90.ts', '91.ts']
+atraso 15 s ['90.ts', '91.ts']
+atraso 20 s ['90.ts', '91.ts']
+atraso 25 s ['90.ts', '91.ts', '92.ts']
+reinicio 0 s ['90.ts', '91.ts']
+reinicio 5 s ['90.ts', '91.ts']
+reinicio 10 s ['90.ts', '91.ts']
+reinicio 15 s ['90.ts', '91.ts']
+reinicio 20 s ['90.ts', '91.ts']
+reinicio 25 s ['90.ts', '91.ts']
+nueva 25 s ['4.ts', '5.ts']
+umbral 20 s ['3.ts', '4.ts']
+5650277f8bdb12a88536b7eaa0b4b86912c12211
+Watch LOADING 1 1 7 15000 timeout_startup OK
+Watch PLAYING 0 1 7 15000 timeout_startup FALLO
+Watch PLAYING 2 1 7 15001 timeout_startup FALLO
+Watch PLAYING 2 2 7 35000 timeout_buffering OK
+Watch PLAYING 2 1 6 35001 - OK
+Watch IDLE 0 1 7 35002 - OK
+Transition RECOVERING 4 3 7 35050 retry FALLO
+Transition RECOVERING 4 4 7 35051 retry OK
+Transition RECOVERING 0 4 7 35052 retry FALLO
+Ready LOADING 6 5 7 35053 proxy FALLO
+Error LOADING 6 5 7 35054 direct FALLO
+Ready LOADING 6 6 7 35055 proxy OK
+Error LOADING 6 6 7 35056 direct OK
+Ready LOADING 6 5 6 35057 - OK
+Error IDLE 0 6 7 35058 direct FALLO
+actual
+Watch LOADING 1 1 7 15000 timeout_startup OK
+Watch PLAYING 0 1 7 15000 - OK
+Watch PLAYING 2 1 7 15001 - OK
+Watch PLAYING 2 2 7 35000 timeout_buffering OK
+Watch PLAYING 2 1 6 35001 - OK
+Watch IDLE 0 1 7 35002 - OK
+Transition RECOVERING 4 3 7 35050 - OK
+Transition RECOVERING 4 4 7 35051 retry OK
+Transition RECOVERING 0 4 7 35052 - OK
+Ready LOADING 6 5 7 35053 - OK
+Error LOADING 6 5 7 35054 - OK
+Ready LOADING 6 6 7 35055 proxy OK
+Error LOADING 6 6 7 35056 direct OK
+Ready LOADING 6 5 6 35057 - OK
+Error IDLE 0 6 7 35058 - OK
+Diferencias [15000, 15001, 35050, 35052, 35053, 35054, 35058] []
+python3 -B research/session_stop.py
+{'played': 'old', 'sid': '', 'url': 'http://changed/stop'}
+5650277f8bdb12a88536b7eaa0b4b86912c12211 d519b43c686de441862fdf21a0c52da719a2e2397fd9d8d800d72e3a470d5ee7
+parada atrasada HTTP 200 productor vigente False
+parada global HTTP 200 EOF 2 hijos retirados 2
+{'played': 'new', 'sid': 's1', 'url': 'http://producer/stop'}
+actual bca0a711ce88a0a31551c5aad76e9a4318dfffa262b750a3103c9e33fb841754
+parada atrasada HTTP 409 productor vigente True
+parada global HTTP 200 EOF 3 hijos retirados 2
+python3 -B research/quality.py
+60dde2aeaad7579c85d13ed84d5016ab170926f2 11 casos correctos ['540', '900', '2160', '1440', '1080', '720', '480', '0', 'Español · HD · AVC', '720p', 'Pista principal']
+Actual 11 casos correctos ['540', '900', '2160', '1440', '1080', '720', '480', '0', 'Español · HD · AVC', '720p', 'Pista principal']
+python3 -B research/subtitles.py
+69f16dbf8b92c69e951904a8552827864980c98d
+FAIL release
+FAIL stale-first
+OK current
+FAIL stale-last
+FAIL hide-old
+FAIL cached
+FAIL same-url
+FAIL off
+FAIL retry
+FAIL stop
+:-:0
+read:primary:0
+missing:backup:0
+fallback:backup:0
+empty:-:0
+invalid:-:0
+Actual
+OK release
+OK stale-first
+OK current
+OK stale-last
+OK hide-old
+OK cached
+OK same-url
+OK off
+OK retry
+OK stop
+:-:0
+read:primary:1
+missing:backup:1
+fallback:backup:1
+empty:-:1
+invalid:-:1

@@ -110,7 +110,7 @@ def verify(dest):
             modules=("dnfile",), files=(package, compiler) if compiler else (package,))
         for script in ("languages", "lab", "restart", "reach", "managed", "provenance",
                        "partial_read", "selection_order", "device_order", "epochs", "selector",
-                       "session_race", "session_stop"):
+                       "session_race", "session_stop", "player_integration", "duration", "ts_proxy"):
             run(script, [py, "-B", f"research/{script}.py"])
         run("workspace", [py, "-B", "research/workspace.py", "--baseline", "HEAD"], tools=("git",))
         run("workspace_tests", [py, "-B", "-m", "unittest", "research/test_workspace.py"])

@@ -1,0 +1,852 @@
+{
+  "Bridge": {
+    "audio_BD": {
+      "0600000b": {
+        "BD": "same_bytes",
+        "method": "HandleSession"
+      },
+      "0600000c": {
+        "BD": "same_bytes",
+        "method": "SanitizeIsoLang"
+      },
+      "0600000d": {
+        "BD": "same_bytes",
+        "method": "ClassifyAudioTrack"
+      },
+      "0600000e": {
+        "BD": "same_bytes",
+        "method": "ProbeAudioTracks"
+      },
+      "0600000f": {
+        "BD": "same_bytes",
+        "method": "LaunchTranscode"
+      },
+      "06000010": {
+        "BD": "same_bytes",
+        "method": "HandleHlsFile"
+      }
+    },
+    "delta": {
+      "06000001": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "Main",
+        "role": "Habilita estilos y entra al bucle de mensajes con BridgeForm."
+      },
+      "06000003": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "InitializeUi",
+        "role": "Configura formulario, botones de escucha, corte y firewall y panel de diagnóstico."
+      },
+      "06000004": {
+        "BD": "same_bytes",
+        "contract_C": "MakeBtn",
+        "level": 6,
+        "owner": "MakeBtn",
+        "role": "Fabrica un botón con posición, tamaño, color, fuente y texto dados."
+      },
+      "0600001b": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnFirewall_Click",
+        "role": "Tras clic explícito solicita cambio de firewall al sistema y notifica éxito o excepción."
+      },
+      "0600001c": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "DetectLanIp",
+        "role": "Examina adaptadores y direcciones IPv4 para elegir la dirección anunciada."
+      },
+      "0600001d": {
+        "BD": "same_bytes",
+        "contract_C": "FindFfmpeg",
+        "level": 6,
+        "owner": "FindFfmpeg",
+        "role": "Busca FFmpeg junto a la aplicación, en PATH y en directorios conocidos."
+      },
+      "06000029": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "palette",
+        "role": "Inicializa una vez la paleta compartida para los controles del formulario."
+      },
+      "06000033": {
+        "BD": "same_bytes",
+        "contract_C": "HandleClient",
+        "level": 6,
+        "owner": "HandleClient",
+        "role": "Forma una descripción textual de los cinco valores."
+      },
+      "06000034": {
+        "BD": "same_bytes",
+        "contract_C": "HandleClient",
+        "level": 6,
+        "owner": "HandleClient",
+        "role": "Compara los cinco miembros por valor ante otro objeto del mismo tipo."
+      },
+      "06000035": {
+        "BD": "same_bytes",
+        "contract_C": "HandleClient",
+        "level": 6,
+        "owner": "HandleClient",
+        "role": "Combina los códigos hash de los cinco miembros."
+      },
+      "0600003c": {
+        "BD": "same_bytes",
+        "contract_C": "HandleSession",
+        "level": 6,
+        "owner": "HandleSession",
+        "role": "Forma una descripción textual de los cinco valores."
+      },
+      "0600003d": {
+        "BD": "same_bytes",
+        "contract_C": "HandleSession",
+        "level": 6,
+        "owner": "HandleSession",
+        "role": "Compara los cinco miembros por valor ante otro objeto del mismo tipo."
+      },
+      "0600003e": {
+        "BD": "same_bytes",
+        "contract_C": "HandleSession",
+        "level": 6,
+        "owner": "HandleSession",
+        "role": "Combina los códigos hash de los cinco miembros."
+      },
+      "0600004a": {
+        "BD": "same_bytes",
+        "contract_C": "SetStreamLabel",
+        "level": 6,
+        "owner": "SetStreamLabel",
+        "role": "Escribe el texto capturado cuando la cola gráfica despacha la acción."
+      },
+      "0600004c": {
+        "BD": "same_bytes",
+        "contract_C": "Log",
+        "level": 6,
+        "owner": "Log",
+        "role": "Entrega la línea capturada a AppendLog al recibir turno en la interfaz."
+      }
+    },
+    "historical_levels": {
+      "5": 57,
+      "6": 19
+    },
+    "pe": {
+      "B": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "D": "20f8b71ce0450e81ca24d41b7383e88ff2341fe1fdfedd8b58a5f5af77431c41"
+    },
+    "source_sha256": {
+      "BtnFirewall_Click": {
+        "A": "ec3b6cbc917a74d4d86b0223e9675e1f717e31bb7da511a7ab53f9440eeb60c4",
+        "C": "ec3b6cbc917a74d4d86b0223e9675e1f717e31bb7da511a7ab53f9440eeb60c4",
+        "D": "ec3b6cbc917a74d4d86b0223e9675e1f717e31bb7da511a7ab53f9440eeb60c4"
+      },
+      "DetectLanIp": {
+        "A": "29b61f960eecc6b65fc56843cf149ca951ac2adb7534673a81a3ee95cc4fb1fe",
+        "C": "29b61f960eecc6b65fc56843cf149ca951ac2adb7534673a81a3ee95cc4fb1fe",
+        "D": "29b61f960eecc6b65fc56843cf149ca951ac2adb7534673a81a3ee95cc4fb1fe"
+      },
+      "FindFfmpeg": {
+        "A": "0790b5f4fc22ca2721cd380dd242f1b616d2583fa79d43ecb7a75a0d4dcb1d1b",
+        "C": "0790b5f4fc22ca2721cd380dd242f1b616d2583fa79d43ecb7a75a0d4dcb1d1b",
+        "D": "0790b5f4fc22ca2721cd380dd242f1b616d2583fa79d43ecb7a75a0d4dcb1d1b"
+      },
+      "HandleClient": {
+        "A": "51b9d45b328ad65511118c955a172bf8d45c8d97d6393a5cb6d180c7281cfd91",
+        "C": "d3e7836f5b85fc7a82378efbad2eef7df61bc4726e0ec0d147edcb4e05a0e92b",
+        "D": "51b9d45b328ad65511118c955a172bf8d45c8d97d6393a5cb6d180c7281cfd91"
+      },
+      "HandleSession": {
+        "A": "70920e690a3ae31be5baf28bd478ab6e97d70b683f1e9b74129d22970955fc22",
+        "C": "e99149ce2ca9dd84ed2f49048ebc97fbcf067ebd4d99983c6d882bffaded227d",
+        "D": "f55db752d50318618c3e6a4e0023d20a27a577e7e26000341b728c471cfe9a4e"
+      },
+      "InitializeUi": {
+        "A": "1cb7c53c109bc97d0c863dbfaddc39dc438f069d96901af33301f981d33d1f78",
+        "C": "1cb7c53c109bc97d0c863dbfaddc39dc438f069d96901af33301f981d33d1f78",
+        "D": "ac6c6952a7674dbdc80023b9506c417272f7b7a9595e1d5ad9a52cfc5383afbd"
+      },
+      "Log": {
+        "A": "ce9e4475370c6de2f09b57970979a3e00f51c6bf8c70f26da8514baf1571e075",
+        "C": "ce9e4475370c6de2f09b57970979a3e00f51c6bf8c70f26da8514baf1571e075",
+        "D": "ce9e4475370c6de2f09b57970979a3e00f51c6bf8c70f26da8514baf1571e075"
+      },
+      "Main": {
+        "A": "99d8d7fd47201e8981270e473fbf9c86a55478ec3884914907bdf9a91c8f85e9",
+        "C": "99d8d7fd47201e8981270e473fbf9c86a55478ec3884914907bdf9a91c8f85e9",
+        "D": "99d8d7fd47201e8981270e473fbf9c86a55478ec3884914907bdf9a91c8f85e9"
+      },
+      "MakeBtn": {
+        "A": "3506a6bb32a35b656b56525262be0776e64aa506825ad0493e098ad69c289699",
+        "C": "3506a6bb32a35b656b56525262be0776e64aa506825ad0493e098ad69c289699",
+        "D": "3506a6bb32a35b656b56525262be0776e64aa506825ad0493e098ad69c289699"
+      },
+      "SetStreamLabel": {
+        "A": "1fbe868885307537e6cc79e8d94d4d64d47b6850d013675233b2d987a132a470",
+        "C": "1fbe868885307537e6cc79e8d94d4d64d47b6850d013675233b2d987a132a470",
+        "D": "1fbe868885307537e6cc79e8d94d4d64d47b6850d013675233b2d987a132a470"
+      },
+      "palette": {
+        "A": "6cb0c328b6d5f350c840d6750171bd506bd2373276f710a5f8a5fd90169c9261",
+        "C": "6cb0c328b6d5f350c840d6750171bd506bd2373276f710a5f8a5fd90169c9261",
+        "D": "6cb0c328b6d5f350c840d6750171bd506bd2373276f710a5f8a5fd90169c9261"
+      }
+    }
+  },
+  "Installer": {
+    "audio_BD": {},
+    "delta": {
+      "06000014": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "InitializeUi",
+        "role": "Crea controles y enlaza selección, visibilidad, consulta, instalación y apertura"
+      },
+      "06000015": {
+        "BD": "same_bytes",
+        "contract_C": "CreateCard",
+        "level": 6,
+        "owner": "CreateCard",
+        "role": "Crea y ubica el panel contenedor solicitado con el fondo compartido"
+      },
+      "06000016": {
+        "BD": "same_bytes",
+        "contract_C": "CreateStepBadge",
+        "level": 6,
+        "owner": "CreateStepBadge",
+        "role": "Convierte texto y posición en etiqueta de paso con estilo compartido"
+      },
+      "06000017": {
+        "BD": "same_bytes",
+        "contract_C": "CreateTextBox",
+        "level": 6,
+        "owner": "CreateTextBox",
+        "role": "Crea la entrada editable, define tamaño, borde, fuente y colores"
+      },
+      "06000018": {
+        "BD": "same_bytes",
+        "contract_C": "CreateButton",
+        "level": 6,
+        "owner": "CreateButton",
+        "role": "Crea botón con texto, geometría y estilo. El llamador conecta el evento"
+      },
+      "06000023": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "DiscoverRokus",
+        "role": "Recoge candidatos de la red local, deduplica, espera lotes y filtra respuestas de identificación"
+      },
+      "06000024": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "GetLocalSubnets",
+        "role": "Enumera interfaces activas y deduplica prefijos IPv4 locales elegibles"
+      },
+      "06000027": {
+        "BD": "same_bytes",
+        "contract_C": "ShowDeviceInfo",
+        "level": 6,
+        "owner": "ShowDeviceInfo",
+        "role": "Proyecta nombre, versión, disponibilidad y estimación multimedia en el estado visual"
+      },
+      "0600002a": {
+        "BD": "same_bytes",
+        "contract_C": "FinishInstallError",
+        "level": 6,
+        "owner": "FinishInstallError",
+        "role": "Difiere al hilo de ventana el aviso terminal de instalación fallida"
+      },
+      "0600002e": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "PostPluginInstall",
+        "role": "Envía el paquete y devuelve cuerpo y estado. Sin respuesta de error propaga la excepción"
+      },
+      "0600002f": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BuildDigestHeader",
+        "role": "Prepara metadatos de la solicitud autenticada a partir del contexto recibido"
+      },
+      "06000030": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "ParseDigestParam",
+        "role": "Recupera un parámetro textual del encabezado o devuelve ausencia"
+      },
+      "06000031": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "Md5Hex",
+        "role": "Convierte una entrada textual en resumen hexadecimal y libera el objeto de cálculo"
+      },
+      "06000039": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnScan_Click",
+        "role": "El trabajador obtiene resultados y encola su presentación en la ventana"
+      },
+      "0600003b": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "CheckGitHubUpdate",
+        "role": "Inicializa el objeto de cierre que recibirá formulario y modo manual"
+      },
+      "0600003d": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "CheckGitHubUpdate",
+        "role": "Inicializa el objeto de cierre que recibirá versión remota y contexto de consulta"
+      },
+      "0600003f": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "CheckGitHubUpdate",
+        "role": "Inicializa el objeto de cierre que recibirá bytes de la descarga retenidos hasta el aviso"
+      },
+      "06000040": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "CheckGitHubUpdate",
+        "role": "Inicializa el objeto de cierre que recibirá ruta temporal y enlaces a bytes, versión y ventana"
+      },
+      "06000042": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "CheckGitHubUpdate",
+        "role": "Inicializa el objeto de cierre que recibirá excepción y consulta que la originó"
+      },
+      "06000044": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnScan_Click",
+        "role": "Inicializa el objeto de cierre que recibirá lista obtenida y ventana de destino"
+      },
+      "06000045": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnScan_Click",
+        "role": "Reemplaza la colección y el selector, activa la primera fila o avisa ausencia y deja libre la interfaz"
+      },
+      "06000046": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "DiscoverRokus",
+        "role": "Inicializa el objeto de cierre que recibirá conjunto compartido de direcciones"
+      },
+      "06000047": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "DiscoverRokus",
+        "role": "Inicializa el objeto de cierre que recibirá monitor compartido por el lote local"
+      },
+      "06000048": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "DiscoverRokus",
+        "role": "Inicializa el objeto de cierre que recibirá una dirección y enlaces al conjunto y al monitor"
+      },
+      "06000049": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "DiscoverRokus",
+        "role": "Registra bajo exclusión el resultado local válido y señala fin del intento incluso si falla"
+      },
+      "0600004a": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnTest_Click",
+        "role": "Inicializa el objeto de cierre que recibirá instantánea de entradas y ventana de prueba"
+      },
+      "0600004c": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnTest_Click",
+        "role": "Inicializa el objeto de cierre que recibirá equipo, resultado, explicación y contexto de prueba"
+      },
+      "0600004e": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnInstall_Click",
+        "role": "Inicializa el objeto de cierre que recibirá entradas, nombre, bytes del paquete y ventana"
+      },
+      "0600004f": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnInstall_Click",
+        "role": "Comprueba equipo y condiciones, transfiere el paquete, clasifica respuesta y distribuye salidas"
+      },
+      "06000052": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnInstall_Click",
+        "role": "Inicializa el objeto de cierre que recibirá equipo, resumen, decisión y solicitud de instalación"
+      },
+      "06000054": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnInstall_Click",
+        "role": "Publica resultado positivo o advertencia, abre diálogo y restaura las acciones"
+      },
+      "06000055": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "FinishInstallError",
+        "role": "Inicializa el objeto de cierre que recibirá mensaje de error y formulario receptor"
+      },
+      "06000056": {
+        "BD": "same_bytes",
+        "contract_C": "FinishInstallError",
+        "level": 6,
+        "owner": "FinishInstallError",
+        "role": "Registra error, modifica estado, restablece controles y muestra aviso terminal"
+      },
+      "06000057": {
+        "BD": "same_bytes",
+        "contract_C": null,
+        "level": 5,
+        "owner": "BtnLaunch_Click",
+        "role": "Inicializa el objeto de cierre que recibirá destino de apertura y ventana para la bitácora"
+      }
+    },
+    "historical_levels": {
+      "5": 73,
+      "6": 15
+    },
+    "pe": {
+      "B": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "D": "65fccdc056b3eae6cfb4306de8dffe3cd92e53b7cb37ff501c804e35fb635528"
+    },
+    "source_sha256": {
+      "BtnInstall_Click": {
+        "A": "ffb3ba4d0cd908f2566ae4ef95682ebbfdf0f24bff17ea81bff013f233fb56dc",
+        "C": "f1dc893bfdc5b9afd2ee354ab744279319944bf0c7adfd133ab4b3f02cf13b7e",
+        "D": "ffb3ba4d0cd908f2566ae4ef95682ebbfdf0f24bff17ea81bff013f233fb56dc"
+      },
+      "BtnLaunch_Click": {
+        "A": "cd16f05e3ddea8a044463f669067041f52a9c33aa63ff54792b2cfc9fca336cc",
+        "C": "c6a9dc1d6675383019ef5c111ab5cfcae876c0042a899891e3cb017acc8ddf7f",
+        "D": "cd16f05e3ddea8a044463f669067041f52a9c33aa63ff54792b2cfc9fca336cc"
+      },
+      "BtnScan_Click": {
+        "A": "5ad43e1a85438c657435b132a04abedd3889b5a0d0e3ba2b9c661bcc81baca45",
+        "C": "5ad43e1a85438c657435b132a04abedd3889b5a0d0e3ba2b9c661bcc81baca45",
+        "D": "5ad43e1a85438c657435b132a04abedd3889b5a0d0e3ba2b9c661bcc81baca45"
+      },
+      "BtnTest_Click": {
+        "A": "5eeeeb1c86adbe7edbbc2811ddf7fd490518763eb1965176b6c32d1273928396",
+        "C": "4eb8985408260521d795bce0eaf4120ad6501fa3c53ab1c2d56ddaed2905236a",
+        "D": "5eeeeb1c86adbe7edbbc2811ddf7fd490518763eb1965176b6c32d1273928396"
+      },
+      "BuildDigestHeader": {
+        "A": "07883d63baee45b9866c948c926e8e025e03219427299687756f0da40eae0c1d",
+        "C": "07883d63baee45b9866c948c926e8e025e03219427299687756f0da40eae0c1d",
+        "D": "07883d63baee45b9866c948c926e8e025e03219427299687756f0da40eae0c1d"
+      },
+      "CheckGitHubUpdate": {
+        "A": "feaf0704001ae08f7322084285a45ed299d33f5e32bb89dac2c4035c1a166fea",
+        "C": "eb5f59d854898c9dc94a4a3f537d9b8a6f3ee0ac9505ac8dd84f6a86334c6a2b",
+        "D": "feaf0704001ae08f7322084285a45ed299d33f5e32bb89dac2c4035c1a166fea"
+      },
+      "CreateButton": {
+        "A": "a399957524ea18e4b7510e765a87df197dfb65b13a96d49cd7745d1372605f21",
+        "C": "a399957524ea18e4b7510e765a87df197dfb65b13a96d49cd7745d1372605f21",
+        "D": "a399957524ea18e4b7510e765a87df197dfb65b13a96d49cd7745d1372605f21"
+      },
+      "CreateCard": {
+        "A": "7415fc3e17e69e26ea716af039adfee6b130bf3240273517cfc01cea35c14a10",
+        "C": "7415fc3e17e69e26ea716af039adfee6b130bf3240273517cfc01cea35c14a10",
+        "D": "7415fc3e17e69e26ea716af039adfee6b130bf3240273517cfc01cea35c14a10"
+      },
+      "CreateStepBadge": {
+        "A": "9a0beca46118e206edb5ea19e994a12e131444bd80de0ddf47edb6307e85d974",
+        "C": "9a0beca46118e206edb5ea19e994a12e131444bd80de0ddf47edb6307e85d974",
+        "D": "9a0beca46118e206edb5ea19e994a12e131444bd80de0ddf47edb6307e85d974"
+      },
+      "CreateTextBox": {
+        "A": "fa94224956682c0ec14590f00a417df9212bc106e431e0fc0380a278ba8c21f4",
+        "C": "fa94224956682c0ec14590f00a417df9212bc106e431e0fc0380a278ba8c21f4",
+        "D": "fa94224956682c0ec14590f00a417df9212bc106e431e0fc0380a278ba8c21f4"
+      },
+      "DiscoverRokus": {
+        "A": "e376bbda67fc2354d31aebdaa90bd3bb6fae8d4fb090541733344af63d091309",
+        "C": "e376bbda67fc2354d31aebdaa90bd3bb6fae8d4fb090541733344af63d091309",
+        "D": "e376bbda67fc2354d31aebdaa90bd3bb6fae8d4fb090541733344af63d091309"
+      },
+      "FinishInstallError": {
+        "A": "ee87943d23abdcf676f04e10f4f36d3666c2e124ec47b27d53db5da751c15ebb",
+        "C": "ee87943d23abdcf676f04e10f4f36d3666c2e124ec47b27d53db5da751c15ebb",
+        "D": "ee87943d23abdcf676f04e10f4f36d3666c2e124ec47b27d53db5da751c15ebb"
+      },
+      "GetLocalSubnets": {
+        "A": "764299dd84b134c0a4f60a359fbcf2a4eec722f633e3d52b57d33b399f56b555",
+        "C": "764299dd84b134c0a4f60a359fbcf2a4eec722f633e3d52b57d33b399f56b555",
+        "D": "764299dd84b134c0a4f60a359fbcf2a4eec722f633e3d52b57d33b399f56b555"
+      },
+      "InitializeUi": {
+        "A": "c5269fcdd30ce8d591ba103c76dcb24986a17bf9ab60a4d9f336f294127b020e",
+        "C": "69547993da1cfd10c94201cb51d7927b9fb5e4381a08b571c2149ab123b2c424",
+        "D": "b9e93a29e3897e7cbc76483a15be663fe63edd83d7b7b6576d910544de21fecd"
+      },
+      "Md5Hex": {
+        "A": "64a1020d757033b6fc4c6dc1b0c2e8a6d44745e47d35676b5365b7c7e439ca9d",
+        "C": "64a1020d757033b6fc4c6dc1b0c2e8a6d44745e47d35676b5365b7c7e439ca9d",
+        "D": "64a1020d757033b6fc4c6dc1b0c2e8a6d44745e47d35676b5365b7c7e439ca9d"
+      },
+      "ParseDigestParam": {
+        "A": "35a637905740109cdcf19307803661d7879bd5d27fa2aa3034741c728e7bdc70",
+        "C": "35a637905740109cdcf19307803661d7879bd5d27fa2aa3034741c728e7bdc70",
+        "D": "35a637905740109cdcf19307803661d7879bd5d27fa2aa3034741c728e7bdc70"
+      },
+      "PostPluginInstall": {
+        "A": "c99d237c128695ffbea7599f98b682c03269b4bc4afbbc2d12a51127d73c5d8c",
+        "C": "c99d237c128695ffbea7599f98b682c03269b4bc4afbbc2d12a51127d73c5d8c",
+        "D": "c99d237c128695ffbea7599f98b682c03269b4bc4afbbc2d12a51127d73c5d8c"
+      },
+      "ShowDeviceInfo": {
+        "A": "c72b553fc3a16086a7dd26397c5c63107b9ffd23efce42ea651b637d502c02cd",
+        "C": "c72b553fc3a16086a7dd26397c5c63107b9ffd23efce42ea651b637d502c02cd",
+        "D": "c72b553fc3a16086a7dd26397c5c63107b9ffd23efce42ea651b637d502c02cd"
+      }
+    }
+  },
+  "audio": {
+    "C": [
+      [
+        "null",
+        "",
+        "und",
+        "und",
+        "4",
+        ""
+      ],
+      [
+        "",
+        "",
+        "und",
+        "und",
+        "4",
+        ""
+      ],
+      [
+        "spa",
+        "",
+        "spa",
+        "spa",
+        "1",
+        ""
+      ],
+      [
+        "eng",
+        "",
+        "eng",
+        "eng",
+        "3",
+        ""
+      ],
+      [
+        "FRE",
+        "",
+        "fra",
+        "fra",
+        "4",
+        ""
+      ],
+      [
+        "es-MX",
+        "",
+        "spa",
+        "spa",
+        "0",
+        ""
+      ],
+      [
+        "pt_BR",
+        "",
+        "por",
+        "por",
+        "5",
+        ""
+      ],
+      [
+        "de",
+        "",
+        "deu",
+        "deu",
+        "4",
+        ""
+      ],
+      [
+        "jp",
+        "",
+        "jpn",
+        "jpn",
+        "4",
+        ""
+      ],
+      [
+        "en",
+        "",
+        "eng",
+        "eng",
+        "3",
+        ""
+      ],
+      [
+        "latino",
+        "",
+        "spa",
+        "spa",
+        "0",
+        ""
+      ],
+      [
+        "ES",
+        "",
+        "spa",
+        "spa",
+        "1",
+        ""
+      ],
+      [
+        "fra",
+        "",
+        "fra",
+        "fra",
+        "4",
+        ""
+      ],
+      [
+        "qaa",
+        "",
+        "qaa",
+        "qaa",
+        "4",
+        ""
+      ],
+      [
+        "12",
+        "",
+        "und",
+        "und",
+        "4",
+        ""
+      ],
+      [
+        "español",
+        "",
+        "spa",
+        "spa",
+        "1",
+        ""
+      ],
+      [
+        "eng",
+        "American English",
+        "eng",
+        "eng",
+        "3",
+        ""
+      ],
+      [
+        "deu",
+        "Africa",
+        "deu",
+        "deu",
+        "4",
+        ""
+      ]
+    ],
+    "D": [
+      [
+        "null",
+        "",
+        "und",
+        "und",
+        "4",
+        "Audio 1"
+      ],
+      [
+        "",
+        "",
+        "und",
+        "und",
+        "4",
+        "Audio 1"
+      ],
+      [
+        "spa",
+        "",
+        "spa",
+        "spa",
+        "1",
+        "Español"
+      ],
+      [
+        "eng",
+        "",
+        "eng",
+        "eng",
+        "3",
+        "English"
+      ],
+      [
+        "FRE",
+        "",
+        "fre",
+        "fra",
+        "4",
+        "Français"
+      ],
+      [
+        "es-MX",
+        "",
+        "esm",
+        "spa",
+        "1",
+        "Español"
+      ],
+      [
+        "pt_BR",
+        "",
+        "ptb",
+        "ptb",
+        "4",
+        "PTB"
+      ],
+      [
+        "de",
+        "",
+        "deu",
+        "deu",
+        "4",
+        "DEU"
+      ],
+      [
+        "jp",
+        "",
+        "jp",
+        "jp",
+        "4",
+        "JP"
+      ],
+      [
+        "en",
+        "",
+        "eng",
+        "eng",
+        "3",
+        "English"
+      ],
+      [
+        "latino",
+        "",
+        "lat",
+        "spa",
+        "0",
+        "Español Latino"
+      ],
+      [
+        "ES",
+        "",
+        "spa",
+        "spa",
+        "1",
+        "Español"
+      ],
+      [
+        "fra",
+        "",
+        "fra",
+        "fra",
+        "4",
+        "Français"
+      ],
+      [
+        "qaa",
+        "",
+        "qaa",
+        "qaa",
+        "4",
+        "QAA"
+      ],
+      [
+        "12",
+        "",
+        "und",
+        "und",
+        "4",
+        "Audio 1"
+      ],
+      [
+        "español",
+        "",
+        "esp",
+        "spa",
+        "1",
+        "Español"
+      ],
+      [
+        "eng",
+        "American English",
+        "eng",
+        "spa",
+        "0",
+        "Español Latino"
+      ],
+      [
+        "deu",
+        "Africa",
+        "deu",
+        "fra",
+        "4",
+        "Français"
+      ]
+    ],
+    "columns": [
+      "tag",
+      "title",
+      "normalized",
+      "classified",
+      "priority",
+      "name"
+    ]
+  },
+  "revisions": {
+    "A": "8656d3bb872afe61fb414027eef11d229d849767",
+    "C": "9f85e2c8405b5632a595e0c3146fb6f9da3b4cff",
+    "D": "3c40d67900dc63969b6144611c33dfb6d30b9a0f"
+  }
+}

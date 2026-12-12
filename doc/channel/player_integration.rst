@@ -1,0 +1,62 @@
+Integración de VideoPlayer con las tareas VOD
+====================================================
+
+XPR-EXEC-05. La fusión de tres vías entre 9f85e2c y la línea D usó
+8656d3b como ancestro. VideoPlayer.xml incorporó la carátula, el panel
+de progreso y los controles de reproducción. En 5ac93.brs se resolvieron
+siete conflictos de texto. El selector de calidad distingue alturas
+desde 360p y ordena por resolución y puntuación. El menú de audio
+conserva las etiquetas cortas de :doc:`selector` y el filtro de
+identificadores vacíos o duplicados. Se admite también el campo Id.
+
+La clasificación reconoce es-MX y es-LA y conserva el control negativo
+para American English. Una pista sin idioma o con valor und admite
+una sugerencia posicional de la variante. Una pista explícita en francés
+no debe convertirse en español por ese mecanismo. Se descartó el registro
+completo de pistas y la decisión definitiva al recibir una lista inicial
+sin español. El descubrimiento puede continuar tras esa notificación.
+
+Ciclo de reproducción
+---------------------
+
+El sondeo entrega URL y cabeceras a LaunchVodStream. Para TS por HTTP
+con idiomas múltiples se puede solicitar un índice manual o activar
+el proxy al detectar español en una pista posterior. El índice solicitado
+queda separado del índice comunicado por la tarea. El reproductor
+conserva la posición al cambiar pista y vuelve a la URL directa al
+fallar el proxy. Las rutas HTTPS, el puente y los otros formatos quedan
+fuera de ese selector por índice. Las opciones inferidas de audioInfo
+son provisionales hasta que se obtienen los datos de la tabla PMT.
+
+El cambio de variante puede reemplazar tareas sin cambiar vodGen.
+Por ello el reproductor comprueba también el nodo emisor antes de aceptar
+la URL local, las pistas, el error, el resultado del sondeo o la duración.
+RetireVodSelection retira observadores, señala la cancelación y descarta
+el temporizador anterior. Si existe un SID, solicita la parada al puente
+que lo emitió antes de perder la referencia. Una respuesta antigua de un
+temporizador tampoco puede iniciar la variante nueva.
+
+Reproducción de los controles
+-----------------------------
+
+Desde la raíz del proyecto, con :doc:`toolchain` disponible::
+
+   source build/env.sh
+   python3 -B research/player_integration.py
+   for control in audio selector epochs session_stop quality subtitles
+   do
+       python3 -B research/"$control".py || exit 1
+   done
+
+La captura en ``research/runs/exec05/player.txt`` conserva las filas del
+ensayo y sus regresiones. Las dos primeras inyectan nodo y generación
+anteriores. Las dos siguientes aceptan la tarea vigente y comprueban el
+retorno directo tras el error y una notificación tardía. Las filas 5 a 7
+contrastan HTTPS y HTTP y el cambio manual en el segundo 42. Las tres
+últimas verifican prioridad manual, selección con Id y orden de calidad.
+
+El ensayo ejecuta las funciones BrightScript con eventos simulados.
+Sustituye la reproducción, la creación de tareas y la interfaz gráfica.
+Quedan por validar en SceneGraph el descubrimiento real de pistas, la
+continuidad audible al cambiar índice y el momento efectivo de cierre
+de sockets. La simulación no acredita N5.

@@ -19,22 +19,23 @@
   <script type="text/brightscript" uri="pkg:/source/8ce21.brs" />
   <script type="text/brightscript" uri="pkg:/components/17c82.brs" />
   <children>
-    <Rectangle id="background" width="1920" height="1080" color="0x050914FF" />
+    <Rectangle id="background" width="1920" height="1080" color="0x06070BFF" />
     <Group id="content" translation="[300,0]">
       <Group id="header" translation="[40,26]">
-        <Label id="eyebrow" text="Inicio" color="0x56CCF2FF" width="660" height="44">
+        <Label id="eyebrow" text="Inicio" color="0xD8B4FEFF" width="660" height="44">
           <Font role="font" uri="font:BoldSystemFontFile" size="31" />
         </Label>
-        <Poster id="titleAccent" uri="pkg:/images/ui/badge_pill.9.png" width="4" height="36" translation="[-14,53]" blendColor="0x0EA5E9FF" visible="false" />
+        <Poster id="titleAccent" uri="pkg:/images/ui/badge_pill.9.png" width="4" height="36" translation="[-14,53]" blendColor="0x4F01A3FF" visible="false" />
         <Label id="sectionTitle" text="Recomendados" color="0xF8FAFCFF" translation="[0,44]" width="980" height="54">
           <Font role="font" uri="font:BoldSystemFontFile" size="42" />
         </Label>
-        <Label id="sectionSub" text="" translation="[0,100]" width="1200" height="30" color="0x94A3B8FF" visible="true">
+        <Label id="sectionSub" text="" translation="[0,100]" width="1200" height="30" color="0x9CA3B8FF" visible="true">
           <Font role="font" uri="font:SystemFontFile" size="19" />
         </Label>
 
-        <Poster id="clockPill" uri="pkg:/images/ui/badge_pill.9.png" width="116" height="38" translation="[1424,0]" blendColor="0x111E38E6" />
-        <Label id="clockLabel" text="" translation="[1424,0]" width="116" height="38" horizAlign="center" vertAlign="center" color="0xF8FAFCFF" visible="true">
+        <Poster id="clockPillBorder" uri="pkg:/images/ui/badge_pill.9.png" width="160" height="42" translation="[1382,-2]" blendColor="0xFFFFFF38" />
+        <Poster id="clockPill" uri="pkg:/images/ui/badge_pill.9.png" width="156" height="38" translation="[1384,0]" blendColor="0x161B26D8" />
+        <Label id="clockLabel" text="" translation="[1384,0]" width="156" height="38" horizAlign="center" vertAlign="center" color="0xF8FAFCFF" visible="true">
           <Font role="font" uri="font:BoldSystemFontFile" size="20" />
         </Label>
 
@@ -91,17 +92,19 @@
     <VideoPlayer id="player" visible="false" />
 
     <Group id="rail">
-      <Rectangle id="railBg" width="300" height="1080" color="0x060B18FF" />
-      <Rectangle id="railLine" width="1" height="1080" translation="[299,0]" color="0x162645FF" />
+      <Rectangle id="railBg" width="300" height="1080" color="0x06070BFF" />
+      <Rectangle id="railLine" width="1" height="1080" translation="[299,0]" color="0x00000000" />
       <Rectangle id="railShadow" width="24" height="1080" translation="[300,0]" color="0x00000044" />
+      <Poster id="railGlassBorder" uri="pkg:/images/ui/card_white.9.png" width="278" height="1050" translation="[11,15]" blendColor="0xFFFFFF2E" />
+      <Poster id="railGlass" uri="pkg:/images/ui/card_white.9.png" width="274" height="1046" translation="[13,17]" blendColor="0x121624EB" />
       <Group id="brandGroup" translation="[44,34]" visible="true">
         <Poster uri="pkg:/images/brand_rail.png" width="196" height="56" loadWidth="196" loadHeight="56" loadDisplayMode="scaleToFit" />
       </Group>
       <Group id="brandMini" visible="false" />
 
       <Group id="navRow0" translation="[26,126]">
-        <Poster id="navBg0" uri="pkg:/images/ui/pill_white.9.png" width="248" height="54" blendColor="0x0F294AFF" />
-        <Poster id="navFocus0" uri="pkg:/images/ui/badge_pill.9.png" width="4" height="24" translation="[8,15]" blendColor="0x0EA5E9FF" />
+        <Poster id="navBg0" uri="pkg:/images/ui/pill_white.9.png" width="248" height="54" blendColor="0x4F01A3FF" />
+        <Poster id="navFocus0" uri="pkg:/images/ui/badge_pill.9.png" width="4" height="24" translation="[8,15]" blendColor="0xFFFFFFFF" />
         <Poster id="navIcon0" uri="pkg:/images/nav/home.png" width="28" height="28" loadWidth="28" loadHeight="28" translation="[22,13]" loadDisplayMode="scaleToFit" />
         <Label id="navLabel0" text="Inicio" translation="[62,0]" width="180" height="54" vertAlign="center" color="0xFFFFFFFF"><Font role="font" uri="font:BoldSystemFontFile" size="24" /></Label>
       </Group>

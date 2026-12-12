@@ -199,7 +199,7 @@ end sub
 sub UpdateClock()
     t = CreateObject("roDateTime")
     t.ToLocalTime()
-    m.clockLabel.text = Right("0" + t.GetHours().ToStr(), 2) + ":" + Right("0" + t.GetMinutes().ToStr(), 2)
+    m.clockLabel.text = FormatClock12h(t)
 end sub
 sub OnStart(event as Object)
     if event.GetData() <> true then return
@@ -925,7 +925,9 @@ sub RenderRail()
     railOn = (m.region = "nav")
     w = RAIL_W_EXPANDED()
     m.top.FindNode("railBg").width  = w
+    m.top.FindNode("railBg").color  = THEME_BG()
     m.top.FindNode("railLine").translation = [w - 1, 0]
+    m.top.FindNode("railLine").color = "0x00000000"
     shadow = m.top.FindNode("railShadow")
     shadow.translation = [w, 0]
     shadow.visible = true
@@ -941,21 +943,21 @@ sub RenderRail()
         lbl = m.navLabels[i]
         isFavNav = (m.NAV[i].id = "favs")
         if focused
-            focus.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT())
-            bg.blendColor = Tern(isFavNav, "0x362A10FF", "0x11325EFF")
+            focus.blendColor = Tern(isFavNav, THEME_GOLD(), "0xFFFFFFFF")
+            bg.blendColor = Tern(isFavNav, "0x362A10FF", THEME_ACCENT())
             icon.blendColor = "0xFFFFFFFF"
             icon.opacity = 1.0
             lbl.color = "0xFFFFFFFF"
         else if active
-            focus.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT())
-            bg.blendColor = "0x0D1A33FF"
+            focus.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT_LT())
+            bg.blendColor = Tern(isFavNav, "0x241E0ED8", "0x2E1065AA")
             icon.blendColor = Tern(isFavNav, THEME_GOLD(), THEME_ACCENT_LT())
             icon.opacity = 1.0
             lbl.color = Tern(isFavNav, THEME_GOLD(), THEME_TEXT())
         else
             focus.blendColor = "0x00000000"
             bg.blendColor = "0x00000000"
-            icon.blendColor = Tern(isFavNav and m.favList.Count() > 0, "0xFFE08AFF", "0x94A3B8FF")
+            icon.blendColor = Tern(isFavNav and m.favList.Count() > 0, "0xFFE08AFF", "0x9CA3B8FF")
             icon.opacity = Tern(isFavNav and m.favList.Count() > 0, 0.95, 0.85)
             lbl.color = Tern(isFavNav and m.favList.Count() > 0, "0xFFE08AFF", "0xCBD5E1FF")
         end if
@@ -1129,7 +1131,14 @@ sub RenderCategories()
                 ring.width = w + 8
                 ring.height = CHIP_H + 8
                 ring.translation = [-4, -4]
-                ring.blendColor = "0x7DD3FCFF"
+                ring.blendColor = "0xD8B4FEFF"
+            else
+                borderChip = chip.CreateChild("Poster")
+                borderChip.uri = "pkg:/images/ui/pill_white.9.png"
+                borderChip.width = w + 2
+                borderChip.height = CHIP_H + 2
+                borderChip.translation = [-1, -1]
+                borderChip.blendColor = Tern(selected, "0xD8B4FE66", "0xFFFFFF2A")
             end if
             bg = chip.CreateChild("Poster")
             bg.uri = "pkg:/images/ui/pill_white.9.png"
@@ -1138,14 +1147,14 @@ sub RenderCategories()
             if focused
                 bg.blendColor = THEME_ACCENT()
             else if selected
-                bg.blendColor = "0x1B335EFF"
+                bg.blendColor = "0x2E1065EA"
             else
-                bg.blendColor = "0x0E1930FF"
+                bg.blendColor = "0x161B26D4"
             end if
             txt = chip.CreateChild("Label")
             txt.text = label
             txt.font = ThemeFont(FS, focused or selected)
-            txt.color = Tern(focused or selected, "0xFFFFFFFF", "0x94A3B8FF")
+            txt.color = Tern(focused or selected, "0xFFFFFFFF", "0xCBD5E1FF")
             txt.width = w
             txt.height = CHIP_H
             txt.horizAlign = "center"
@@ -1170,34 +1179,36 @@ sub RenderLiveCategories()
     overlayShade.height = 1080
     overlayShade.translation = [300, 0]
     overlayShade.color = "0x00000099"
-    panel = m.liveCatOverlay.CreateChild("Rectangle")
-    panel.width = 476
-    panel.height = 1080
-    panel.translation = [300, 0]
-    panel.color = "0x070E1FF7"
-    borderR = m.liveCatOverlay.CreateChild("Rectangle")
-    borderR.width = 2
-    borderR.height = 1080
-    borderR.translation = [774, 0]
-    borderR.color = "0x1B335EFF"
+    panelBorder = m.liveCatOverlay.CreateChild("Poster")
+    panelBorder.uri = "pkg:/images/ui/card_white.9.png"
+    panelBorder.width = 456
+    panelBorder.height = 1044
+    panelBorder.translation = [309, 18]
+    panelBorder.blendColor = "0xFFFFFF36"
+    panel = m.liveCatOverlay.CreateChild("Poster")
+    panel.uri = "pkg:/images/ui/card_white.9.png"
+    panel.width = 452
+    panel.height = 1040
+    panel.translation = [311, 20]
+    panel.blendColor = "0x121624EE"
     accent = m.liveCatOverlay.CreateChild("Rectangle")
     accent.width = 5
     accent.height = 50
-    accent.translation = [330, 54]
+    accent.translation = [334, 54]
     accent.color = THEME_ACCENT()
     heading = m.liveCatOverlay.CreateChild("Label")
     heading.text = "CATEGORÍAS"
     heading.font = ThemeFont(28, true)
     heading.color = THEME_TEXT()
-    heading.translation = [352, 54]
-    heading.width = 390
+    heading.translation = [356, 54]
+    heading.width = 385
     heading.height = 50
     help = m.liveCatOverlay.CreateChild("Label")
     help.text = "↑↓ Elegir carpeta   ·   OK Abrir   ·   Atrás Volver"
     help.font = ThemeFont(15, false)
     help.color = THEME_MUTED()
-    help.translation = [330, 112]
-    help.width = 420
+    help.translation = [334, 112]
+    help.width = 415
     help.height = 32
     if lastI < startI then return
     for i = startI to lastI
@@ -1207,15 +1218,23 @@ sub RenderLiveCategories()
         selected = (i = m.catIdx)
         focused = (i = m.liveCatCursor) and m.region = "cats"
         row = m.liveCatOverlay.CreateChild("Group")
-        row.translation = [322, y]
-        bg = row.CreateChild("Rectangle")
-        bg.width = 430
+        row.translation = [328, y]
+        if focused and not isFavEntry
+            rb = row.CreateChild("Poster")
+            rb.uri = "pkg:/images/ui/pill_white.9.png"
+            rb.width = 422 : rb.height = 62 : rb.translation = [-1, -1]
+            rb.blendColor = "0xFFFFFF66"
+        end if
+        bg = row.CreateChild("Poster")
+        bg.uri = "pkg:/images/ui/pill_white.9.png"
+        bg.width = 420
         bg.height = 60
-        bg.color = Tern(focused, Tern(isFavEntry, THEME_GOLD(), THEME_ACCENT()), Tern(selected, "0x122648FF", "0x0C162CFF"))
+        bg.blendColor = Tern(focused, Tern(isFavEntry, THEME_GOLD(), THEME_ACCENT()), Tern(selected, "0x2E1065D8", "0x1A2033D8"))
         bar = row.CreateChild("Rectangle")
         bar.width = 5
-        bar.height = 60
-        bar.color = Tern(selected and not focused, Tern(isFavEntry, THEME_GOLD(), THEME_ACCENT()), "0x00000000")
+        bar.height = 38
+        bar.translation = [0, 11]
+        bar.color = Tern(selected and not focused, Tern(isFavEntry, THEME_GOLD(), THEME_ACCENT_LT()), "0x00000000")
         textX = 18
         if isFavEntry
             starIc = row.CreateChild("Poster")
@@ -1300,13 +1319,16 @@ sub RenderFullLivePanel()
     ROW_X = 44
     ROW_W = PANEL_W - 40
     shade = m.liveCatOverlay.CreateChild("Rectangle")
-    shade.width = 1920 : shade.height = 1080 : shade.color = "0x00000066"
-    panel = m.liveCatOverlay.CreateChild("Rectangle")
-    panel.translation = [PANEL_X, PANEL_Y] : panel.width = PANEL_W : panel.height = PANEL_H : panel.color = "0x060C1BF2"
-    borderTop = m.liveCatOverlay.CreateChild("Rectangle")
-    borderTop.translation = [PANEL_X, PANEL_Y] : borderTop.width = PANEL_W : borderTop.height = 2 : borderTop.color = "0x1E3A6AFF"
+    shade.width = 1920 : shade.height = 1080 : shade.color = "0x00000070"
+    panelBorder = m.liveCatOverlay.CreateChild("Poster")
+    panelBorder.uri = "pkg:/images/ui/card_white.9.png"
+    panelBorder.translation = [PANEL_X - 2, PANEL_Y - 2] : panelBorder.width = PANEL_W + 4 : panelBorder.height = PANEL_H + 4
+    panelBorder.blendColor = "0xFFFFFF38"
+    panel = m.liveCatOverlay.CreateChild("Poster")
+    panel.uri = "pkg:/images/ui/card_white.9.png"
+    panel.translation = [PANEL_X, PANEL_Y] : panel.width = PANEL_W : panel.height = PANEL_H : panel.blendColor = "0x121624EE"
     accent = m.liveCatOverlay.CreateChild("Rectangle")
-    accent.translation = [PANEL_X, PANEL_Y] : accent.width = 5 : accent.height = PANEL_H : accent.color = THEME_ACCENT()
+    accent.translation = [PANEL_X + 12, PANEL_Y + 24] : accent.width = 4 : accent.height = 54 : accent.color = THEME_ACCENT()
     eyebrow = m.liveCatOverlay.CreateChild("Label")
     eyebrow.translation = [ROW_X, 98] : eyebrow.width = ROW_W : eyebrow.height = 26
     eyebrow.font = ThemeFont(13, true) : eyebrow.color = THEME_ACCENT_LT()
@@ -1352,16 +1374,24 @@ sub RenderFullLivePanel()
         row.translation = [ROW_X, 194 + (i - startI) * 74]
         focusedRow = (i = m.fullPanelCursor)
         mainW = Tern(m.fullPanelMode = "channels", ROW_W - 64, ROW_W)
-        bg = row.CreateChild("Rectangle")
+        focusedPill = (focusedRow and not (m.fullPanelMode = "channels" and m.fullPanelFavFocus))
+        isFavCatRow = (m.fullPanelMode = "categories" and IsFavCat(entry))
+        if focusedPill
+            bgBorder = row.CreateChild("Poster")
+            bgBorder.uri = "pkg:/images/ui/pill_white.9.png"
+            bgBorder.width = mainW + 2 : bgBorder.height = 66 : bgBorder.translation = [-1, -1]
+            bgBorder.blendColor = "0xFFFFFF55"
+        end if
+        bg = row.CreateChild("Poster")
+        bg.uri = "pkg:/images/ui/pill_white.9.png"
         bg.width = mainW : bg.height = 64
         active = (m.fullPanelMode = "channels" and i = m.gridIdx)
-        isFavCatRow = (m.fullPanelMode = "categories" and IsFavCat(entry))
-        if focusedRow and not (m.fullPanelMode = "channels" and m.fullPanelFavFocus)
-            bg.color = Tern(isFavCatRow, THEME_GOLD(), THEME_ACCENT())
+        if focusedPill
+            bg.blendColor = Tern(isFavCatRow, THEME_GOLD(), THEME_ACCENT())
         else if active
-            bg.color = "0x102A4EFF"
+            bg.blendColor = "0x2E1065D8"
         else
-            bg.color = "0x0D172EEB"
+            bg.blendColor = "0x1A2033D8"
         end if
         marker = row.CreateChild("Rectangle")
         marker.width = 4 : marker.height = 64
@@ -1542,17 +1572,17 @@ sub MakeLiveBrowser()
     previewBorder.width = 1052
     previewBorder.height = 804
     previewBorder.translation = [-4, -4]
-    previewBorder.color = Tern(m.region = "preview", THEME_ACCENT(), "0x162848FF")
+    previewBorder.color = Tern(m.region = "preview", THEME_ACCENT(), "0xFFFFFF30")
 
     previewBg = preview.CreateChild("Rectangle")
     previewBg.width = 1044
     previewBg.height = 796
-    previewBg.color = "0x091122FF"
+    previewBg.color = "0x121624EE"
 
     frame = preview.CreateChild("Rectangle")
     frame.width = 1044
     frame.height = 588
-    frame.color = "0x03060DFF"
+    frame.color = "0x06070BFF"
 
     art = preview.CreateChild("Poster")
     art.translation = [307, 149]
@@ -1562,13 +1592,13 @@ sub MakeLiveBrowser()
     shade.width = 1044
     shade.height = 208
     shade.translation = [0, 588]
-    shade.color = "0x0B152AFF"
+    shade.color = "0x121624F2"
 
     divider = preview.CreateChild("Rectangle")
     divider.width = 1044
     divider.height = 2
     divider.translation = [0, 588]
-    divider.color = "0x1B345EFF"
+    divider.color = "0xFFFFFF2E"
 
     livePill = preview.CreateChild("Rectangle")
     livePill.width = 112
@@ -2078,7 +2108,8 @@ sub MakeTileGrid(isPoster as Boolean)
         for each rt in m.renderedTiles
             focused = (m.region = "grid") and (rt.idx = m.gridIdx)
             rt.ring.visible = focused
-            rt.wrap.blendColor = Tern(focused, "0x152546FF", "0x0B1326FF")
+            if rt.innerRing <> invalid then rt.innerRing.visible = focused
+            rt.wrap.blendColor = Tern(focused, "0x1C1433F2", "0x121624E6")
             if rt.nameLbl <> invalid then rt.nameLbl.color = Tern(focused, "0xFFFFFFFF", "0xCBD5E1FF")
         end for
         if isPoster then ScheduleGridCodecProbe()
@@ -2099,17 +2130,25 @@ sub MakeTileGrid(isPoster as Boolean)
 
         ring = tile.CreateChild("Poster")
         ring.uri = "pkg:/images/ui/focus_ring.9.png"
-        ring.width  = TILE_W() + 10
-        ring.height = tileH + labelH + 10
-        ring.translation = [-5, -5]
+        ring.width  = TILE_W() + 12
+        ring.height = tileH + labelH + 12
+        ring.translation = [-6, -6]
         ring.blendColor = THEME_ACCENT()
         ring.visible = focused
+
+        innerRing = tile.CreateChild("Poster")
+        innerRing.uri = "pkg:/images/ui/card_white.9.png"
+        innerRing.width = TILE_W() + 4
+        innerRing.height = tileH + labelH + 4
+        innerRing.translation = [-2, -2]
+        innerRing.blendColor = "0xD8B4FEAA"
+        innerRing.visible = focused
 
         wrap = tile.CreateChild("Poster")
         wrap.uri = "pkg:/images/ui/card_white.9.png"
         wrap.width = TILE_W()
         wrap.height = tileH + labelH
-        wrap.blendColor = Tern(focused, "0x152546FF", "0x0B1326FF")
+        wrap.blendColor = Tern(focused, "0x1C1433F2", "0x121624E6")
 
         ph = tile.CreateChild("Poster")
         ph.uri = "pkg:/images/ui/poster_placeholder.png"
@@ -2200,6 +2239,7 @@ sub MakeTileGrid(isPoster as Boolean)
             code: code,
             key: VodCodecKey(it),
             ring: ring,
+            innerRing: innerRing,
             wrap: wrap,
             nameLbl: name,
             codecBg: codecBg,
@@ -2742,12 +2782,33 @@ function VodTextValue(primary as Dynamic, secondary as Dynamic, keys as Object) 
     return SafeStr(value)
 end function
 function VodSynopsis(item as Object, data as Dynamic) as String
-    return VodTextValue(data, item, ["synopsis", "summary", "description", "introduce", "introduction", "plot", "programDesc"])
+    synKeys = ["synopsis", "summary", "description", "introduce", "introduction", "plot", "programDesc", "brief", "story", "remark"]
+    txt = VodTextValue(data, item, synKeys)
+    if txt = "" and m.vodDetailMode = "episode"
+        txt = VodTextValue(m.vodDetailSeriesData, m.vodDetailSeries, synKeys)
+    end if
+    if txt = ""
+        vp = VodTextValue(data, item, ["viewPoint"])
+        if Len(vp) > 12 then txt = vp
+    end if
+    if txt = ""
+        srcDir = VodTextValue(data, item, ["director"])
+        srcCast = VodTextValue(data, item, ["actorDisplay", "actors"])
+        if srcDir <> "" or srcCast <> ""
+            parts = []
+            if srcDir <> "" then parts.Push("Dirección: " + srcDir)
+            if srcCast <> "" then parts.Push("Reparto: " + srcCast)
+            txt = parts[0]
+            if parts.Count() > 1 then txt = txt + "  ·  " + parts[1]
+        end if
+    end if
+    return txt
 end function
 function VodSecondaryLine(item as Object, data as Dynamic) as String
     out = ""
-    year = VodTextValue(data, item, ["releaseYear", "year", "premiereYear", "publishYear"])
-    genre = VodTextValue(data, item, ["genres", "genre", "genreName", "categoryName"])
+    year = VodTextValue(data, item, ["releaseYear", "year", "premiereYear", "publishYear", "releaseTime"])
+    if Len(year) > 4 and Mid(year, 5, 1) = "-" then year = Left(year, 4)
+    genre = VodTextValue(data, item, ["genres", "genre", "genreName", "categoryName", "tags"])
     duration = VodTextValue(data, item, ["duration", "timeLen", "totalTime", "playTime", "length"])
     for each value in [year, genre, duration]
         if value <> ""
@@ -2757,10 +2818,13 @@ function VodSecondaryLine(item as Object, data as Dynamic) as String
     end for
     return out
 end function
-function AddVodTag(root as Object, text as String, x as Integer, y as Integer, bgColor = "0x132444FF" as String, txtColor = "0xE8EAF0FF" as String) as Integer
+function AddVodTag(root as Object, text as String, x as Integer, y as Integer, bgColor = "0x1A2033E8" as String, txtColor = "0xE8EAF0FF" as String) as Integer
     if text = "" then return x
     width = TextW(text, 15) + 36
     if width < 92 then width = 92
+    border = root.CreateChild("Poster")
+    border.uri = "pkg:/images/ui/badge_pill.9.png"
+    border.translation = [x - 1, y - 1] : border.width = width + 2 : border.height = 40 : border.blendColor = "0xFFFFFF2E"
     bg = root.CreateChild("Poster")
     bg.uri = "pkg:/images/ui/badge_pill.9.png"
     bg.translation = [x, y] : bg.width = width : bg.height = 38 : bg.blendColor = bgColor
@@ -2778,17 +2842,17 @@ sub AddVodTechnicalTags(root as Object, item as Object, data as Dynamic, x as In
     duration = VodTextValue(data, item, ["duration", "timeLen", "totalTime", "playTime", "length"])
     hevcSupported = (m.top.hardwareInfo <> invalid and m.top.hardwareInfo.hevc = true)
     if codec = "H.264/AVC"
-        x = AddVodTag(root, "H.264/AVC · Compatible ✓", x, y, "0x0A3628FF", "0x34D399FF")
+        x = AddVodTag(root, "H.264/AVC · Compatible ✓", x, y, "0x2E1065EA", "0xD8B4FEFF")
     else if codec = "H.265/HEVC"
         if hevcSupported
-            x = AddVodTag(root, "H.265/HEVC · Compatible ✓", x, y, "0x0A3628FF", "0x34D399FF")
+            x = AddVodTag(root, "H.265/HEVC · Compatible ✓", x, y, "0x2E1065EA", "0xD8B4FEFF")
         else
             x = AddVodTag(root, "H.265/HEVC · Solo Roku 4K ✕", x, y, "0x45121CFF", "0xFF6B7DFF")
         end if
     else if codec <> ""
         x = AddVodTag(root, codec, x, y)
     else if m.vodDetailMode = "movie" or m.vodDetailMode = "episode"
-        x = AddVodTag(root, "Verificando códec...", x, y, "0x152342FF", "0x94A3B8FF")
+        x = AddVodTag(root, "Verificando códec...", x, y, "0x1A2033E8", "0x9CA3B8FF")
     end if
     x = AddVodTag(root, resolution, x, y)
     x = AddVodTag(root, audio, x, y)
@@ -2831,7 +2895,12 @@ sub OpenVodDetail(item as Object)
     m.vodDetailSeasonIdx = 0
     m.vodDetailEpisodeIdx = 0
     m.vodDetailRetried = false
+    m.vodDetailTypeFlipped = false
     m.vodDetailMode = Tern(IsSeries(item), "series", "movie")
+    m.vodDetailReqType = Tern(m.vodDetailMode = "series", "0", "1")
+    if SafeStr(item.type) = "0" or SafeStr(item.type) = "1"
+        if m.vodDetailMode = "series" then m.vodDetailReqType = "0" else m.vodDetailReqType = SafeStr(item.type)
+    end if
     if m.vodDetailMode = "series" then m.vodDetailSeries = item
     m.vodDetailRegion = Tern(m.vodDetailMode = "series", "seasons", "play")
     m.vodDetailLoading = true
@@ -2841,7 +2910,7 @@ sub OpenVodDetail(item as Object)
     RenderVodDetail()
     ProbeDetailItemCodec(item, false, "")
     if m.detailTask <> invalid then m.detailTask.control = "STOP"
-    m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(item.contentId) })
+    m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(item.contentId), itemType: m.vodDetailReqType })
     if m.detailTask = invalid
         m.vodDetailLoading = false
         RenderVodDetail()
@@ -2853,6 +2922,18 @@ sub OpenVodDetail(item as Object)
 end sub
 sub OnVodDetailResp(event as Object)
     data = Api_ParseOp(event.GetData())
+    if data = invalid and m.vodDetailTypeFlipped <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
+        m.vodDetailTypeFlipped = true
+        m.vodDetailReqType = Tern(m.vodDetailReqType = "0", "1", "0")
+        if m.detailTask <> invalid then m.detailTask.control = "STOP"
+        m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(m.vodDetailItem.contentId), itemType: m.vodDetailReqType })
+        if m.detailTask <> invalid
+            m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
+            m.detailTask.ObserveField("error", "OnVodDetailError")
+            m.detailTask.control = "RUN"
+            return
+        end if
+    end if
     if data <> invalid
         ad = data.assetData
         if ad = invalid then ad = data
@@ -2873,7 +2954,7 @@ sub OnVodDetailError(event as Object)
     if m.vodDetailRetried <> true and m.vodDetailItem <> invalid and m.vodDetailMode <> ""
         m.vodDetailRetried = true
         if m.detailTask <> invalid then m.detailTask.control = "STOP"
-        m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(m.vodDetailItem.contentId) })
+        m.detailTask = Api_OpTask("itemData", { contentId: SafeStr(m.vodDetailItem.contentId), itemType: SafeStr(m.vodDetailReqType) })
         if m.detailTask <> invalid
             m.detailTask.ObserveField("rawResp", "OnVodDetailResp")
             m.detailTask.ObserveField("error", "OnVodDetailError")
@@ -2907,10 +2988,13 @@ sub RenderVodDetail()
     if m.vodDetailMode = "" then g.visible = false : return
     g.visible = true
     bg = g.CreateChild("Rectangle")
-    bg.width = 1920 : bg.height = 1080 : bg.color = "0x040814FF"
+    bg.width = 1920 : bg.height = 1080 : bg.color = THEME_BG()
+    cardBorder = g.CreateChild("Poster")
+    cardBorder.uri = "pkg:/images/ui/card_white.9.png"
+    cardBorder.translation = [62, 52] : cardBorder.width = 1796 : cardBorder.height = 976 : cardBorder.blendColor = "0xFFFFFF36"
     card = g.CreateChild("Poster")
     card.uri = "pkg:/images/ui/card_white.9.png"
-    card.translation = [64, 54] : card.width = 1792 : card.height = 972 : card.blendColor = "0x0A1326FF"
+    card.translation = [64, 54] : card.width = 1792 : card.height = 972 : card.blendColor = "0x121624EB"
     if m.vodDetailMode = "series"
         RenderVodSeriesDetail(g)
     else
@@ -3003,6 +3087,13 @@ end sub
 sub RenderVodPlayableDetail(g as Object)
     item = m.vodDetailItem
     data = m.vodDetailData
+    pRing = g.CreateChild("Poster")
+    pRing.uri = "pkg:/images/ui/card_white.9.png"
+    pRing.translation = [97, 85] : pRing.width = 414 : pRing.height = 614 : pRing.blendColor = "0xFFFFFF66"
+    pPurp = g.CreateChild("Rectangle")
+    pPurp.translation = [100, 88] : pPurp.width = 408 : pPurp.height = 608 : pPurp.color = "0x4F01A3DD"
+    pBg = g.CreateChild("Rectangle")
+    pBg.translation = [103, 91] : pBg.width = 402 : pBg.height = 602 : pBg.color = "0x080B14FF"
     poster = g.CreateChild("Poster")
     poster.translation = [104, 92]
     SetupPoster(poster, item, 400, 600, "scaleToFill")
@@ -3012,12 +3103,14 @@ sub RenderVodPlayableDetail(g as Object)
     title.ellipsisText = "..."
     meta = g.CreateChild("Label")
     meta.translation = [560, 180] : meta.width = 1190 : meta.height = 38
-    meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(19, false) : meta.color = THEME_MUTED()
+    meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(19, false) : meta.color = THEME_ACCENT_LT()
     synopsis = g.CreateChild("Label")
     synopsis.translation = [560, 238] : synopsis.width = 1190 : synopsis.height = 300
-    synopsis.text = VodSynopsis(item, data)
-    if synopsis.text = "" then synopsis.text = "Sin sinopsis disponible."
-    synopsis.font = ThemeFont(20, false) : synopsis.color = "0xD5D8E0FF"
+    synText = VodSynopsis(item, data)
+    if synText = "" and m.vodDetailLoading = true then synText = "Cargando sinopsis..."
+    if synText = "" then synText = "Sin sinopsis disponible."
+    synopsis.text = synText
+    synopsis.font = ThemeFont(20, false) : synopsis.color = "0xE2E8F0FF"
     synopsis.wrap = true : synopsis.maxLines = 10
     AddVodTechnicalTags(g, item, data, 560, 570)
     if m.vodDetailMode = "episode"
@@ -3032,10 +3125,16 @@ sub RenderVodPlayableDetail(g as Object)
         info.translation = [560, 650] : info.width = 1000 : info.height = 42
         info.text = episodeLine : info.font = ThemeFont(20, true) : info.color = THEME_MUTED()
     end if
+    if m.vodDetailRegion = "play"
+        playRing = g.CreateChild("Poster")
+        playRing.uri = "pkg:/images/ui/pill_white.9.png"
+        playRing.translation = [558, 818] : playRing.width = 344 : playRing.height = 76
+        playRing.blendColor = "0xFFFFFF77"
+    end if
     playBg = g.CreateChild("Poster")
     playBg.uri = "pkg:/images/ui/pill_white.9.png"
     playBg.translation = [560, 820] : playBg.width = 340 : playBg.height = 72
-    playBg.blendColor = Tern(m.vodDetailRegion = "play", THEME_ACCENT(), "0x152544FF")
+    playBg.blendColor = Tern(m.vodDetailRegion = "play", THEME_ACCENT(), "0x1A2033E8")
     playIc = g.CreateChild("Poster")
     playIc.uri = "pkg:/images/ui/play.png"
     playIc.translation = [632, 842] : playIc.width = 28 : playIc.height = 28
@@ -3051,6 +3150,13 @@ end sub
 sub RenderVodSeriesDetail(g as Object)
     item = m.vodDetailSeries
     data = m.vodDetailData
+    pRing = g.CreateChild("Poster")
+    pRing.uri = "pkg:/images/ui/card_white.9.png"
+    pRing.translation = [97, 85] : pRing.width = 274 : pRing.height = 404 : pRing.blendColor = "0xFFFFFF66"
+    pPurp = g.CreateChild("Rectangle")
+    pPurp.translation = [100, 88] : pPurp.width = 268 : pPurp.height = 398 : pPurp.color = "0x4F01A3DD"
+    pBg = g.CreateChild("Rectangle")
+    pBg.translation = [103, 91] : pBg.width = 262 : pBg.height = 392 : pBg.color = "0x080B14FF"
     poster = g.CreateChild("Poster")
     poster.translation = [104, 92]
     SetupPoster(poster, item, 260, 390, "scaleToFill")
@@ -3059,20 +3165,22 @@ sub RenderVodSeriesDetail(g as Object)
     title.text = SafeStr(item.name) : title.font = ThemeFont(38, true) : title.color = THEME_TEXT()
     meta = g.CreateChild("Label")
     meta.translation = [410, 164] : meta.width = 1340 : meta.height = 34
-    meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(18, false) : meta.color = THEME_MUTED()
+    meta.text = VodSecondaryLine(item, data) : meta.font = ThemeFont(18, false) : meta.color = THEME_ACCENT_LT()
     synopsis = g.CreateChild("Label")
     synopsis.translation = [410, 212] : synopsis.width = 1340 : synopsis.height = 190
-    synopsis.text = VodSynopsis(item, data)
-    if synopsis.text = "" then synopsis.text = "Sin sinopsis disponible."
-    synopsis.font = ThemeFont(19, false) : synopsis.color = "0xD5D8E0FF"
+    synText = VodSynopsis(item, data)
+    if synText = "" and m.vodDetailLoading = true then synText = "Cargando sinopsis..."
+    if synText = "" then synText = "Sin sinopsis disponible."
+    synopsis.text = synText
+    synopsis.font = ThemeFont(19, false) : synopsis.color = "0xE2E8F0FF"
     synopsis.wrap = true : synopsis.maxLines = 6
     AddVodTechnicalTags(g, item, data, 410, 420)
     seasonsTitle = g.CreateChild("Label")
     seasonsTitle.translation = [104, 520] : seasonsTitle.width = 330 : seasonsTitle.height = 40
-    seasonsTitle.text = "TEMPORADAS" : seasonsTitle.font = ThemeFont(20, true) : seasonsTitle.color = THEME_TEXT()
+    seasonsTitle.text = "TEMPORADAS" : seasonsTitle.font = ThemeFont(20, true) : seasonsTitle.color = THEME_ACCENT_LT()
     episodesTitle = g.CreateChild("Label")
     episodesTitle.translation = [470, 520] : episodesTitle.width = 1240 : episodesTitle.height = 40
-    episodesTitle.text = "EPISODIOS" : episodesTitle.font = ThemeFont(20, true) : episodesTitle.color = THEME_TEXT()
+    episodesTitle.text = "EPISODIOS" : episodesTitle.font = ThemeFont(20, true) : episodesTitle.color = THEME_ACCENT_LT()
     if m.vodDetailLoading
         loading = g.CreateChild("Label")
         loading.translation = [104, 590] : loading.width = 900 : loading.height = 48
@@ -3090,11 +3198,17 @@ sub RenderVodSeriesDetail(g as Object)
     lastSeason = firstSeason + 6
     if lastSeason >= m.vodDetailSeasons.Count() then lastSeason = m.vodDetailSeasons.Count() - 1
     for i = firstSeason to lastSeason
+        focused = (m.vodDetailRegion = "seasons" and i = m.vodDetailSeasonIdx)
+        if focused
+            sRing = g.CreateChild("Poster")
+            sRing.uri = "pkg:/images/ui/pill_white.9.png"
+            sRing.translation = [102, 568 + (i - firstSeason) * 58] : sRing.width = 324 : sRing.height = 54
+            sRing.blendColor = "0xFFFFFF66"
+        end if
         row = g.CreateChild("Poster")
         row.uri = "pkg:/images/ui/pill_white.9.png"
         row.translation = [104, 570 + (i - firstSeason) * 58] : row.width = 320 : row.height = 50
-        focused = (m.vodDetailRegion = "seasons" and i = m.vodDetailSeasonIdx)
-        row.blendColor = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x14305CFF", "0x0E1B34FF"))
+        row.blendColor = Tern(focused, THEME_ACCENT(), Tern(i = m.vodDetailSeasonIdx, "0x2E1065E8", "0x1A2033DC"))
         label = g.CreateChild("Label")
         label.translation = [122, 570 + (i - firstSeason) * 58] : label.width = 282 : label.height = 50
         label.text = SafeStr(m.vodDetailSeasons[i].name) : label.font = ThemeFont(17, focused) : label.color = "0xFFFFFFFF"
@@ -3109,11 +3223,17 @@ sub RenderVodSeriesDetail(g as Object)
     for i = firstEp to lastEp
         ep = eps[i]
         y = 570 + (i - firstEp) * 70
+        focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx)
+        if focused
+            eRing = g.CreateChild("Poster")
+            eRing.uri = "pkg:/images/ui/card_white.9.png"
+            eRing.translation = [468, y - 2] : eRing.width = 1244 : eRing.height = 66
+            eRing.blendColor = "0xFFFFFF66"
+        end if
         row = g.CreateChild("Poster")
         row.uri = "pkg:/images/ui/card_white.9.png"
         row.translation = [470, y] : row.width = 1240 : row.height = 62
-        focused = (m.vodDetailRegion = "episodes" and i = m.vodDetailEpisodeIdx)
-        row.blendColor = Tern(focused, THEME_ACCENT(), "0x0E1B34FF")
+        row.blendColor = Tern(focused, THEME_ACCENT(), "0x1A2033DC")
         thumb = g.CreateChild("Poster")
         thumb.translation = [482, y + 6]
         SetupPoster(thumb, ep, 86, 50, "scaleToFill")
@@ -3387,7 +3507,19 @@ sub StartVodPlayback(it as Object, seriesMode as Boolean, seriesId as String)
     m.vodDetailOverlay.visible = false
     m.player.visible = true
     m.player.channelName = SafeStr(it.name)
-    m.player.channelLogo = FirstImageUrl(it)
+    rawUrls = ImageUrlsForItem(it)
+    if rawUrls.Count() = 0 and m.vodDetailData <> invalid
+        rawUrls = ImageUrlsForItem(m.vodDetailData)
+    end if
+    if rawUrls.Count() = 0 and seriesMode
+        if m.vodDetailSeries <> invalid then rawUrls = ImageUrlsForItem(m.vodDetailSeries)
+        if rawUrls.Count() = 0 and SafeStr(m.seriesPoster) <> "" then rawUrls.Push(SafeStr(m.seriesPoster))
+    end if
+    posterUrls = ExpandPosterFallbacks(rawUrls)
+    posterUri = ""
+    if posterUrls.Count() > 0 then posterUri = posterUrls[0]
+    m.player.vodPosterUrls = posterUrls
+    m.player.channelLogo = posterUri
     m.player.channelCategory = m.sectionTitle.text
     m.player.channelNumber = ""
     m.player.columnId = Tern(seriesMode, 0, 87026)
@@ -4417,11 +4549,11 @@ function HandleRemoteKey(key as String) as Boolean
         else if isVod and key = "left"
             m.player.transport = "seekback"
         else if isVod and (key = "up" or key = "down")
-            m.player.transport = "cyclesub"
+            m.player.poke = true
         else if isVod and key = "rewind"
-            m.player.transport = "subearlier"
+            m.player.transport = "seekback"
         else if isVod and key = "fastforward"
-            m.player.transport = "sublater"
+            m.player.transport = "seekfwd"
         else if key = "OK"
             m.player.CallFunc("OpenPlayerMenu", "live")
         else if key = "play"

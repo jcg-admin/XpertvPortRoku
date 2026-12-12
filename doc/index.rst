@@ -41,3 +41,8 @@ XpertvPortRoku
    channel/epochs
    channel/selector
    channel/session_race
+   channel/external
+   channel/desktop_delta
+   channel/player_integration
+   channel/ts_proxy
+   channel/duration

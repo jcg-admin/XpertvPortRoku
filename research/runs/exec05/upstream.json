@@ -1,0 +1,224 @@
+{
+  "inputs": [
+    "8656d3bb872afe61fb414027eef11d229d849767",
+    "9f85e2c8405b5632a595e0c3146fb6f9da3b4cff",
+    "3c40d67900dc63969b6144611c33dfb6d30b9a0f"
+  ],
+  "files": {
+    "XuperTV Roku vmanguangua fixed/components/17c82.brs": {
+      "added": "215",
+      "removed": "83",
+      "conflict": false,
+      "blobs": [
+        "533c3360fdf821f4bc3a8659f086831c6a899c2c",
+        "2b226a8cf2537ff528d61bf283e184886c9b09cb",
+        "a71103d06918392262ac9e0840b529a853651269"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/29bd4.brs": {
+      "added": "1",
+      "removed": "12",
+      "conflict": false,
+      "blobs": [
+        "479c8622c6065cc794528443a59f350ac7b3b0ad",
+        "5b06534de8fe655000651572e3de4a7610caf661",
+        "9aacf634e12ada9ea129ab904743bd49bae974ff"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "added": "627",
+      "removed": "72",
+      "conflict": true,
+      "blobs": [
+        "b74f3db0e6747e172b4e13ffa898c3f792c2c491",
+        "1b1a730b3fa58eb7dde1fdff077b994f80f60878",
+        "fe4716e304f7f707d07caa9fbe6f9ab0d0f00010"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml": {
+      "added": "13",
+      "removed": "10",
+      "conflict": false,
+      "blobs": [
+        "cbe66c1a10884d67e09c6fb77c462c2191c2744c",
+        "f456cd447c75e14635a16618e06d83bd159b22ce",
+        "859b151307d5216bc7d76d80252dae966348e2ce"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": {
+      "added": "819",
+      "removed": "0",
+      "conflict": false,
+      "blobs": [
+        null,
+        null,
+        "2ad52eea4543f3140f07b1675acdb7952b47d716"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml": {
+      "added": "18",
+      "removed": "0",
+      "conflict": false,
+      "blobs": [
+        null,
+        null,
+        "e695d31846e2e03233ea142d280b42d31209a658"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs": {
+      "added": "160",
+      "removed": "0",
+      "conflict": false,
+      "blobs": [
+        null,
+        null,
+        "c80efde05dba0b6a6d3e6ed33b6663fd1dac5ef8"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml": {
+      "added": "11",
+      "removed": "0",
+      "conflict": false,
+      "blobs": [
+        null,
+        null,
+        "2477da92245152566e012fc8b7da73a91e32da1b"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml": {
+      "added": "82",
+      "removed": "32",
+      "conflict": false,
+      "blobs": [
+        "e7e596ba979020717549b01d6456e6677d795e12",
+        "e7e596ba979020717549b01d6456e6677d795e12",
+        "f355bbc229b1f5ed16fb7963ea6e2bb2c141409b"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs": {
+      "added": "288",
+      "removed": "29",
+      "conflict": true,
+      "blobs": [
+        "0edda5ddad414710bbf8d4a91c96f5085834eb43",
+        "42395c097a1ca4341f01c3475806e55c823e70fc",
+        "ed758a063e82e05130686a4635242a580585f4d4"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs": {
+      "added": "5",
+      "removed": "5",
+      "conflict": true,
+      "blobs": [
+        "8355f6b73915e877ee23d6a0c7030c86cb53da0b",
+        "7f7ef668808b8ebbefee74a6bdbfc81a5759d43b",
+        "70d3ad87aa1396166a70dba6846a2d9a25251612"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py": {
+      "added": "36",
+      "removed": "1",
+      "conflict": false,
+      "blobs": [
+        "eddd23793e28630b88cc8082098289eafff5f9ce",
+        "0287422ff5d0e6bc2367ac11dc099f4ef4b364d1",
+        "3292918c030da7d19dad9c12fc8c5ea83c39eddd"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/source/72ab4.brs": {
+      "added": "8",
+      "removed": "1",
+      "conflict": false,
+      "blobs": [
+        "2950f322518a5862e27c370d6bbdcc5ee2cfb2e9",
+        "2950f322518a5862e27c370d6bbdcc5ee2cfb2e9",
+        "63a86770ba1834df1e5736fdb9e7601896583293"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/source/b540f.brs": {
+      "added": "10",
+      "removed": "10",
+      "conflict": false,
+      "blobs": [
+        "fb6ed365867e7c5fab09a0833e3bf394c2dff8fd",
+        "fb6ed365867e7c5fab09a0833e3bf394c2dff8fd",
+        "f486980592be7297c04fda552439ccf5165d8181"
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/source/d29a3.brs": {
+      "added": "14",
+      "removed": "0",
+      "conflict": false,
+      "blobs": [
+        "8349022af084062f7a95bcf53c434c8bfdf27cee",
+        "8349022af084062f7a95bcf53c434c8bfdf27cee",
+        "909b8bd3897f3acad7c80351a5ee12cc5bb166a3"
+      ]
+    },
+    "XuperTV-Instalador.exe": {
+      "added": "-",
+      "removed": "-",
+      "conflict": false,
+      "blobs": [
+        "fb738008500082a21d60ebce6a055b05233b0c5d",
+        "fb738008500082a21d60ebce6a055b05233b0c5d",
+        "f594c796379f491adf4c1c90147c06c31aca99f5"
+      ]
+    },
+    "XuperTV-Puente-PC.exe": {
+      "added": "-",
+      "removed": "-",
+      "conflict": false,
+      "blobs": [
+        "8ff78d9b412e67444394ac7e3023f897bae8c29a",
+        "8ff78d9b412e67444394ac7e3023f897bae8c29a",
+        "2c741967193bc75e67289c88c0defa171407bba4"
+      ]
+    },
+    "XuperTV-v3-fixed.zip": {
+      "added": "-",
+      "removed": "-",
+      "conflict": false,
+      "blobs": [
+        "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+        "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+        "287f57a826a886cc3bb5c291cbe26d268853322f"
+      ]
+    },
+    "XuperTV-vManguangua-fixed.zip": {
+      "added": "-",
+      "removed": "-",
+      "conflict": false,
+      "blobs": [
+        "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+        "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+        "287f57a826a886cc3bb5c291cbe26d268853322f"
+      ]
+    }
+  },
+  "simulated": [
+    "pull --rebase origin main",
+    "copy XuperTV-Instalador.exe",
+    "copy XuperTV-Puente-PC.exe",
+    "copy XuperTV-vManguangua-fixed.zip",
+    "copy manifest",
+    "remove source",
+    "tree source",
+    "remove components",
+    "tree components",
+    "remove images",
+    "tree images",
+    "remove rsc",
+    "tree rsc",
+    "add -A",
+    "status --porcelain",
+    "commit -m fixture",
+    "push origin main"
+  ],
+  "cases": [
+    "dirty",
+    "clean",
+    "pull-error",
+    "commit-error"
+  ]
+}

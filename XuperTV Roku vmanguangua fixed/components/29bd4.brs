@@ -36,21 +36,10 @@ end sub
 sub PlayStartupIntro()
     if m.introTimer <> invalid then m.introTimer.control = "stop"
     m.introTimer = CreateObject("roSGNode", "Timer")
-    m.introTimer.duration = 4.2
+    m.introTimer.duration = 0.5
     m.introTimer.repeat   = false
     m.introTimer.ObserveField("fire", "OnIntroTimeout")
     m.introTimer.control  = "start"
-
-    if m.introAudio = invalid
-        FinishIntro()
-        return
-    end if
-    content = CreateObject("roSGNode", "ContentNode")
-    content.url          = "pkg:/rsc/intro.mp3"
-    content.streamformat = "mp3"
-    m.introAudio.ObserveField("state", "OnIntroAudioState")
-    m.introAudio.content = content
-    m.introAudio.control = "play"
 end sub
 sub OnIntroAudioState(event as Object)
     st = SafeStr(event.GetData())

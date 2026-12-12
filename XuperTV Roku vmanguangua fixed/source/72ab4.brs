@@ -205,7 +205,14 @@ function v4a32(op as String, args as Object) as String
     if k = invalid then return q9([],53)
     entry = k.ops[op]
     if entry = invalid then return q9([],70)
-    return v4a04(v4a28(entry.tpl, v4a31(args)), k.key)
+    payload = v4a28(entry.tpl, v4a31(args))
+    if op = "itemData" and args <> invalid and args.itemType <> invalid
+        itType = JsonEsc(SafeStr(args.itemType))
+        if itType <> ""
+            payload = payload.Replace(Chr(34) + "type" + Chr(34) + ":" + Chr(34) + "0" + Chr(34), Chr(34) + "type" + Chr(34) + ":" + Chr(34) + itType + Chr(34))
+        end if
+    end if
+    return v4a04(payload, k.key)
 end function
 function v4a33(op as String) as String
     k = v4a21()

@@ -127,6 +127,9 @@ end sub
 def player(ref):
     text = source("5ac93.brs", ref)
     names = ["SubOff", "LoadSub", "OnSrtParsed", "CurPos", "RenderSubAt", "OnControlChanged"]
+    for task in ("StopTsProxy", "StopVodDurTask"):
+        if f"sub {task}(" in text:
+            names.append(task)
     if "sub ResetSubContent(" in text:
         names.append("ResetSubContent")
         for name in ["OnVodContentSet", "OnChannelCodeSet", "OnControlChanged"]:

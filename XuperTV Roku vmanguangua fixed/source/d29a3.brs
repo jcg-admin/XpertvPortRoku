@@ -32,6 +32,20 @@ function SafeStr(val as Dynamic) as String
     if val = invalid then return ""
     return val.ToStr()
 end function
+function FormatClock12h(dt = invalid as Dynamic) as String
+    t = dt
+    if t = invalid
+        t = CreateObject("roDateTime")
+        t.ToLocalTime()
+    end if
+    hr = t.GetHours()
+    mn = t.GetMinutes()
+    ampm = "AM"
+    if hr >= 12 then ampm = "PM"
+    h12 = hr mod 12
+    if h12 = 0 then h12 = 12
+    return h12.ToStr() + ":" + Right("0" + mn.ToStr(), 2) + " " + ampm
+end function
 function CanPlayVod() as Boolean
     m.hevcOk = true
     return true
