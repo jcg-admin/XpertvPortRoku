@@ -1,0 +1,10 @@
+{
+  "kind": "TCP loopback + proposal model; not C#",
+  "response": "write_failed",
+  "accepted_without_client_sid": true,
+  "old_cancel_preserves_successor": true,
+  "source_observation": "HandleSession publishes activeSid then SendJson; HandleClient catch does not retire on write failure",
+  "proposal": "Client request ID scoped to client/session; stop before SID checks request identity; bounded tombstones and idempotence; preserve SID and legacy global behavior; coordinator approval required",
+  "production_change": false,
+  "next": "Run actual bridge with gated SendJson and synthetic FFmpeg; verify 409, 503, EOF, owner, child and directory."
+}

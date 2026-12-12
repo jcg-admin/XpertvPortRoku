@@ -1,0 +1,241 @@
+{
+  "groups": [
+    {
+      "component": "Bridge",
+      "group": "HLS",
+      "level": 6,
+      "methods": 3
+    },
+    {
+      "component": "Bridge",
+      "group": "HTTP",
+      "level": 5,
+      "methods": 3
+    },
+    {
+      "component": "Bridge",
+      "group": "HTTP",
+      "level": 6,
+      "methods": 2
+    },
+    {
+      "component": "Bridge",
+      "group": "JSON ping",
+      "level": 5,
+      "methods": 6
+    },
+    {
+      "component": "Bridge",
+      "group": "JSON ping",
+      "level": 6,
+      "methods": 3
+    },
+    {
+      "component": "Bridge",
+      "group": "JSON sesión",
+      "level": 5,
+      "methods": 6
+    },
+    {
+      "component": "Bridge",
+      "group": "JSON sesión",
+      "level": 6,
+      "methods": 3
+    },
+    {
+      "component": "Bridge",
+      "group": "audio",
+      "level": 5,
+      "methods": 8
+    },
+    {
+      "component": "Bridge",
+      "group": "audio",
+      "level": 6,
+      "methods": 2
+    },
+    {
+      "component": "Bridge",
+      "group": "escucha",
+      "level": 5,
+      "methods": 6
+    },
+    {
+      "component": "Bridge",
+      "group": "inicio",
+      "level": 5,
+      "methods": 7
+    },
+    {
+      "component": "Bridge",
+      "group": "inicio",
+      "level": 6,
+      "methods": 1
+    },
+    {
+      "component": "Bridge",
+      "group": "interfaz",
+      "level": 5,
+      "methods": 10
+    },
+    {
+      "component": "Bridge",
+      "group": "interfaz",
+      "level": 6,
+      "methods": 3
+    },
+    {
+      "component": "Bridge",
+      "group": "medios",
+      "level": 5,
+      "methods": 4
+    },
+    {
+      "component": "Bridge",
+      "group": "medios",
+      "level": 6,
+      "methods": 1
+    },
+    {
+      "component": "Bridge",
+      "group": "red",
+      "level": 5,
+      "methods": 1
+    },
+    {
+      "component": "Bridge",
+      "group": "sesión",
+      "level": 5,
+      "methods": 2
+    },
+    {
+      "component": "Bridge",
+      "group": "sesión",
+      "level": 6,
+      "methods": 1
+    },
+    {
+      "component": "Bridge",
+      "group": "temporales",
+      "level": 5,
+      "methods": 4
+    },
+    {
+      "component": "Installer",
+      "group": "actualización",
+      "level": 5,
+      "methods": 10
+    },
+    {
+      "component": "Installer",
+      "group": "actualización",
+      "level": 6,
+      "methods": 2
+    },
+    {
+      "component": "Installer",
+      "group": "apertura",
+      "level": 5,
+      "methods": 2
+    },
+    {
+      "component": "Installer",
+      "group": "apertura",
+      "level": 6,
+      "methods": 1
+    },
+    {
+      "component": "Installer",
+      "group": "descubrimiento",
+      "level": 5,
+      "methods": 10
+    },
+    {
+      "component": "Installer",
+      "group": "dispositivo",
+      "level": 5,
+      "methods": 1
+    },
+    {
+      "component": "Installer",
+      "group": "dispositivo",
+      "level": 6,
+      "methods": 3
+    },
+    {
+      "component": "Installer",
+      "group": "inicio",
+      "level": 5,
+      "methods": 3
+    },
+    {
+      "component": "Installer",
+      "group": "instalación",
+      "level": 5,
+      "methods": 9
+    },
+    {
+      "component": "Installer",
+      "group": "instalación",
+      "level": 6,
+      "methods": 3
+    },
+    {
+      "component": "Installer",
+      "group": "interfaz",
+      "level": 5,
+      "methods": 4
+    },
+    {
+      "component": "Installer",
+      "group": "interfaz",
+      "level": 6,
+      "methods": 4
+    },
+    {
+      "component": "Installer",
+      "group": "modelo",
+      "level": 5,
+      "methods": 18
+    },
+    {
+      "component": "Installer",
+      "group": "paquete",
+      "level": 5,
+      "methods": 3
+    },
+    {
+      "component": "Installer",
+      "group": "paquete",
+      "level": 6,
+      "methods": 1
+    },
+    {
+      "component": "Installer",
+      "group": "preferencias",
+      "level": 5,
+      "methods": 3
+    },
+    {
+      "component": "Installer",
+      "group": "prueba",
+      "level": 5,
+      "methods": 4
+    },
+    {
+      "component": "Installer",
+      "group": "prueba",
+      "level": 6,
+      "methods": 1
+    },
+    {
+      "component": "Installer",
+      "group": "transporte",
+      "level": 5,
+      "methods": 6
+    }
+  ],
+  "method_graph": "method_contracts.json: callers, calls, fields, exceptions, conditions",
+  "historical_edges": 1175,
+  "group_count": 24
+}

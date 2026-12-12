@@ -1,0 +1,24 @@
+@startuml
+skinparam monochrome true
+participant "UI Windows Forms" as UI
+participant "ThreadPool / AcceptLoop" as Worker
+participant "BridgeForm / MainForm" as Owner
+participant "FFmpeg / HTTP" as Resource
+UI -> Owner: InitializeUi / BeginSetup / Shown
+Owner -> Worker: aceptar / consultar / instalar
+Worker -> Resource: adquirir proceso o respuesta
+Resource --> Worker: resultado o error
+Worker -> UI: BeginInvoke(callback)
+alt solicitud vigente y formulario abierto (propuesta)
+  UI -> Owner: aplicar resultado
+else cierre / generación obsoleta
+  UI -> Owner: descartar (verificar)
+end
+UI -> Owner: FormClosing / FormClosed
+Owner -> Resource: ShutdownAll / RetireDownload
+note over UI, Resource
+PostPackage ya controla packageEpoch.
+Los otros callbacks requieren pruebas nativas.
+La cancelación remota anterior al SID requiere coordinación.
+end note
+@enduml

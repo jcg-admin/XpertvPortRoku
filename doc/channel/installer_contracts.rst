@@ -63,3 +63,19 @@ el cierre durante operaciones en curso y la limpieza del ZIP temporal
 de actualización. Se mantienen las pruebas de :doc:`installer` para
 comparación de versiones y tratamiento de errores de actualización.
 No se ejecutaron los instaladores, una actualización OTA ni un despliegue.
+
+Reverificación independiente de recurso y pendientes de ciclo de vida
+-------------------------------------------------------------------
+
+El recurso CLR único del instalador histórico coincide byte a byte con
+XuperTV-vManguangua-fixed.zip. El CRC de todas las entradas pasó y el
+manifiesto integrado declara build_version 49. El oráculo Python rechazó
+versiones inválidas, desbordamiento y ZIP corrupto; no sustituye el método
+C# ReadEmbeddedBuildVersion.
+
+Se identificaron dos rutas para pruebas dirigidas: RetireDownload descarta
+la identidad de la ruta aun cuando falla la eliminación; PostPluginInstall
+cierra el StreamReader de la respuesta HTTP excepcional, pero no muestra
+un using explícito para la respuesta como en el camino exitoso. Deben
+reproducirse con inyección de fallas y observación de recursos; no se
+declaran fugas confirmadas. Véase ``research/worker02/windows-native.rst``.

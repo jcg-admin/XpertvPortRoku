@@ -1,0 +1,44 @@
+{
+  "baseline": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "commands": [
+    {
+      "command": "python research/worker02/audit.py ../input",
+      "exit": 0,
+      "result": "448 manifest / 113 authority references / 12 historical inputs / 164 method bodies"
+    },
+    {
+      "command": "python research/worker02/test_contracts.py",
+      "exit": 1,
+      "result": "initial harness error: PID absent in playlist FFprobe response",
+      "log": "contract-tests-red.log"
+    },
+    {
+      "command": "python research/worker02/test_contracts.py",
+      "exit": 0,
+      "result": "8/8",
+      "log": "contract-tests.log"
+    },
+    {
+      "command": "python research/worker02/test_contracts.py",
+      "exit": 0,
+      "result": "8/8 after adding grouped four/six comparison and version 47/49 controls",
+      "log": "contract-tests.log"
+    },
+    {
+      "command": "python -B -m unittest research/test_git_gate.py research/test_publication.py",
+      "exit": 0,
+      "log": "git-tests.log",
+      "result": "passed"
+    }
+  ],
+  "checks_not_run": [
+    ".NET runtime and ILSpy regeneration",
+    "C# historical L6 functional regressions",
+    "Sphinx and PlantUML rendering",
+    "Windows Forms native",
+    "global verification suite",
+    "physical Roku",
+    "real OTA"
+  ],
+  "limits": "No C# functional promotion. RED log is harness issue, not product defect."
+}

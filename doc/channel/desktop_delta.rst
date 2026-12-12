@@ -98,3 +98,21 @@ Con el SDK y las bibliotecas del entorno y los tres commits de
    source build/env.sh
    python3 -B research/desktop_delta.py > /tmp/desktop-check.json
    cmp /tmp/desktop-check.json research/runs/exec05/desktop.json
+
+Incremento Worker-02 inc-0001
+-----------------------------
+
+Se conciliaron los 164 tokens MethodDef con las matrices EXEC-04 y EXEC-05.
+Un inspector independiente PE/CLR leyó directamente las imágenes históricas
+como datos y comprobó las 164 huellas de cuerpo CIL, incluyendo secciones
+de excepciones. Se conservan los 57 L5 y 19 L6 del puente, así como los 73
+L5 y 15 L6 del instalador. No se promovió ningún método a L6. Las firmas
+se contrastaron con las matrices y los nombres y RVA de los registros PE;
+no se decodificaron independientemente todos los tipos de las firmas.
+
+Las aristas de llamadas, consumidores, campos, condiciones y recursos se
+preservan en ``research/runs/worker02/inc-0001/method_contracts.json``.
+La recuperación de decompilaciones y la ejecución de C# se encuentran
+bloqueadas por falta de SDK y dependencias; no se sustituyeron las fuentes
+mantenibles ni se publicó material privado. El procedimiento nativo y los
+diagramas propuestos se conservan en ``research/worker02/``.

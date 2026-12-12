@@ -1,0 +1,15 @@
+test_audio_hls_six_tones (__main__.ContractTests.test_audio_hls_six_tones) ... ok
+test_embedded_resource (__main__.ContractTests.test_embedded_resource) ... ok
+test_ffmpeg_child_reaped (__main__.ContractTests.test_ffmpeg_child_reaped) ... ok
+test_pe_mutation_detected (__main__.ContractTests.test_pe_mutation_detected) ... ok
+test_pending_sid_model (__main__.ContractTests.test_pending_sid_model) ... ok
+test_response_lost_tcp_model (__main__.ContractTests.test_response_lost_tcp_model) ... ok
+test_ui_epoch_model (__main__.ContractTests.test_ui_epoch_model) ... ok
+test_version_negative_oracle (__main__.ContractTests.test_version_negative_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.362s
+
+OK
+Entrada PID ['0x101', '0x102', '0x103', '0x104', '0x105', '0x106'] canales [1, 1, 6, 1, 1, 1]
+Actual LaunchTranscode -map 0:v:0 -map 0:a? -vf "scale=-2:min(1080\,ih),format=yuv420p" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 -c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename "seg_%05d.ts" "index.m3u8"

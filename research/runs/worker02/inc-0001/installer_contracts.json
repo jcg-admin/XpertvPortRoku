@@ -1,0 +1,29 @@
+{
+  "kind": "direct embedded bytes and independent version oracle; not C#",
+  "resource_sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+  "resource_size": 1480538,
+  "matching_reference_zip": [
+    "XuperTV-vManguangua-fixed.zip"
+  ],
+  "build_version": 49,
+  "reference_versions": {
+    "XuperTV-vManguangua-fixed.zip": 49,
+    "XuperTV-v3-fixed.zip": 47
+  },
+  "historical_resource_metadata_matches": true,
+  "zip_crc": "passed",
+  "findings": [
+    {
+      "id": "D04-H01",
+      "source": "PostPluginInstall WebException branch",
+      "observation": "StreamReader is disposed; response itself lacks explicit using unlike success path",
+      "status": "candidate for runtime discrimination, not proven leak"
+    },
+    {
+      "id": "D04-H02",
+      "source": "RetireDownload",
+      "observation": "path cleared after IOException/UnauthorizedAccessException",
+      "status": "candidate for failure-injection and retry policy; no change"
+    }
+  ]
+}
