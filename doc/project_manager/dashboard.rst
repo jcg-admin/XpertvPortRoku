@@ -287,3 +287,19 @@ XPR-COORD-01 · Integración provisional coord-0003
   bloqueado; informe W03 localizado, Delta no recibido.
 * N5 integral no acreditado; no se modifica el estado canónico.
 * Véase :doc:`lessons-learned/continuous-integration`.
+
+XPR-COORD-01 · Integración provisional coord-0004
+--------------------------------------------------
+
+* Se incorporaron W02 inc-0002 y W01 inc-0003 con su genealogía
+  original. Ninguno modifica código productivo.
+* X01: binding candidato único XPR-X01-0001 1.1.0 adjudicado para
+  cualificación dirigida. F01--F04 corresponden a modelos Python;
+  la prueba productiva y la conformidad de los Workers siguen abiertas.
+* El arnés C# debe distinguir pérdida HTTP de cancelación autorizada.
+  El lote prioritario Desktop es D01=8, D02=8, D03=11. Conservados
+  130 L5 y 34 L6, sin promociones.
+* X02: informe y procedimiento offline de W03 recuperados; Delta y
+  distribuciones reales no recibidos. No se acredita ejecución nativa.
+* Referencia provisional ``xpr-integrated-0002``; identidades y Quality
+  Gates en el expediente de coordinación. Sin promoción canónica.

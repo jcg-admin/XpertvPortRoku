@@ -1,0 +1,301 @@
+{
+  "contract_id": "XPR-X01-0001",
+  "version": "1.1.0",
+  "binding_id": "XPR-X01-BINDING-0001",
+  "issuer": "XPR-COORD-01",
+  "status": "adjudicated_single_candidate_binding_for_directed_verification_not_production_qualified",
+  "prior_authority": {
+    "version": "1.0.0",
+    "sha256": "0f47bc19b65901d7be59bef618c7ed20d836f178c805b222f3adb2966085e818"
+  },
+  "subordinate_proposal": {
+    "id": "XPR-X01-PROPOSAL-0001",
+    "version": "0.1.0",
+    "sha256": "49267c09680ac90e98adf036ed9f92071a0dfbd8d1f96ac9f6190c1c4ef68cf8",
+    "disposition": "adopt targeted cancellation, explicit version, echoed identity, statuses and atomic publication; extend with authenticated issuance, server epoch, stable intent, owner domain, renew and capacity; no parallel binding"
+  },
+  "draft_sha256": "51ff28cae4bdf15f0e0001a071378c6edfc23a0562ac70934864387cba069393",
+  "sources": {
+    "direction_W01": "33ea66fa899608d06627b40d87c06dea043e733058d1c14ead0fe47d5f95b1d9",
+    "direction_W02": "0afb6ada8658896291b8f5c6392772eba9ddb4212ad812c384c1b80610dfbdb7",
+    "W01_response": "65c8847a8972f421e05f9d1f1d83aea72c609fea9b995648a1f8f80d26efce32",
+    "model_findings": "23efd2a63a16b16f7a95952d6545101b6e0e8ee24100ae4c08c6bb2be9588027"
+  },
+  "finding_dispositions": {
+    "F01": "stable identity; order immutable metadata; exact retry only",
+    "F02": "one exclusive producer per actual Bridge instance; same key for owner, reservation and fence; no implicit cross-client replacement",
+    "F03": "server-issued epoch-bound ticket; retain issuance/retirement ledger for epoch independent of deadline; rotate only after drain with old epoch rejected, fail closed at capacity",
+    "F04": "authorize order before admission: authenticated client intent sequence and server-issued monotonic fence; reject stale intent issue and stale reservation/publication; no arrival-only fence"
+  },
+  "scope": {
+    "producer_domain": "Bridge process instance + exclusive producer slot default; current activeFfmpeg/activeSid/activeDir/sessionEpoch/procLock shared, not Host header. No assumption of multi-producer support.",
+    "authentication": "Version 1 only negotiated over authenticated, integrity-protected channel bound to enrolled principal, canonical server identity and epoch. Enrollment/credential provisioning and secure transport must be qualified before deployment. No clientInstanceId, Host or raw sequence is proof of ownership. Synthetic loopback credentials for tests only.",
+    "ownership": "One enrolled owner per domain; only same authenticated principal may supersede its own producer with a newer admitted intent. Cross-client takeover denied 403 unless explicit operator-authorized atomic transfer; revoke former authorization and outstanding tickets. Do not expose operator authority through untrusted request.",
+    "identity": "(server instance, epoch, authenticated principal, opaque client intentId); server-issued opaque requestId/ticket bound to immutable intentId, intentSequence, canonical payload digest, principal, epoch, fence, acceptanceDeadline. No client-supplied extension; replay returns original disposition or 409; identity not derived from sequence/deadline. Request ID never accepted from caller without ticket.",
+    "ordering": "Client increments intentSequence before asynchronous dispatch in an authenticated enrollment epoch; server checks strictly increasing high-water for new intents and exact duplicates first. Server assigns monotonic domain fence at issue before start. New intent invalidates earlier uncommitted reservations; active predecessor can remain until valid successor admission; revalidate owner+fence at reserve and publish. Counter reset only by re-enrollment after old epoch invalidation or explicit transfer; no untrusted order across clients.",
+    "retention": "Server monotonic clock; acceptance 60 seconds from issue; lease 90 seconds renewable every 30 seconds by matching owner/ticket/SID. Values fixed for initial directed qualification, not measured playback limits. Active playback not capped by acceptance deadline. Retain immutable identity and final disposition for entire server epoch; max 4096 rows per exclusive domain for initial test profile, fail closed 503, no eviction to accept replay. Operator rotates epoch only when drained; fresh unpredictable epoch at restart, invalidate old credentials/tickets, do not transparently reissue retired intents. Real restart must reconcile child processes and directories before accepting new intent. Values may change only via versioned adjudication.",
+    "atomicity": "Under procLock check owner/fence and reserve or detach identity; prepare outside lock cooperatively; recheck at publish; cleanup matching producer and directory exactly once outside lock where safe, never successor. Cancellation of old own ticket is idempotent and does not advance fence. HTTP disconnect alone no cancel. Explicit cancel or defined expiry releases resources."
+  },
+  "wire": {
+    "encoding": "UTF-8 JSON, content-type application/json; protocolVersion=1; canonical payload digest SHA-256 on deterministic UTF-8 JSON canonicalization RFC 8785 subset with existing payload semantics; reject duplicate JSON keys/noncanonical unsupported numbers; no secret logging",
+    "negotiate": {
+      "method": "GET",
+      "route": "/ping",
+      "response_additive": [
+        "x01Versions:[1]",
+        "serverInstanceId",
+        "serverEpoch",
+        "producerDomain",
+        "authRequired:true"
+      ],
+      "rule": "Legacy ping remains compatible; advertise version only after qualified auth; if unavailable fail closed on v1; never fallback to global stop."
+    },
+    "issue": {
+      "method": "POST",
+      "route": "/x01/intent",
+      "request": [
+        "protocolVersion",
+        "serverEpoch",
+        "clientInstanceId",
+        "intentId",
+        "intentSequence",
+        "payloadDigest"
+      ],
+      "response": [
+        "protocolVersion",
+        "serverEpoch",
+        "requestId",
+        "ticket",
+        "fence",
+        "acceptanceDeadline",
+        "status"
+      ],
+      "status": "200 issued or identical replay; 409 conflict/stale/retired; 403 unauthorized; 503 full"
+    },
+    "start": {
+      "method": "POST",
+      "route": "/session",
+      "request": [
+        "protocolVersion",
+        "serverEpoch",
+        "clientInstanceId",
+        "requestId",
+        "ticket",
+        "existing_session_payload"
+      ],
+      "response": [
+        "protocolVersion",
+        "serverEpoch",
+        "requestId",
+        "sid",
+        "playUrl",
+        "encoder",
+        "status"
+      ],
+      "status": "200 accepted or same active SID; 202 pending (no new producer); 409 invalid/stale/retired/expired; 403 unauthorized; 503 capacity or existing unavailable; 502 existing transcode failure"
+    },
+    "cancel": {
+      "method": "POST",
+      "route": "/cancel",
+      "request": [
+        "protocolVersion",
+        "serverEpoch",
+        "clientInstanceId",
+        "requestId",
+        "ticket",
+        "sid (optional)"
+      ],
+      "response": [
+        "protocolVersion",
+        "serverEpoch",
+        "requestId",
+        "status"
+      ],
+      "status": "200 authorized cancellation/idempotent acknowledgment; 409 unknown/mismatched ticket or SID; 403 unauthorized. Cancel before admission requires issued ticket; client cancel-before-issue suppresses issue/start and cancels any late returned ticket at captured endpoint."
+    },
+    "renew": {
+      "method": "POST",
+      "route": "/x01/renew",
+      "request": [
+        "protocolVersion",
+        "serverEpoch",
+        "clientInstanceId",
+        "requestId",
+        "ticket",
+        "sid"
+      ],
+      "response": [
+        "protocolVersion",
+        "serverEpoch",
+        "requestId",
+        "status",
+        "leaseRemainingSeconds"
+      ],
+      "status": "200 active owner; 409 not current; 403 unauthorized"
+    },
+    "errors": {
+      "400": "malformed fields",
+      "403": "unauthorized",
+      "409": "invalid identity, epoch, stale, mismatch, expiry",
+      "503": "capacity/temporary unavailable; never evict replay state"
+    },
+    "legacy": "Preserve explicitly authorized SID-qualified stop and existing 409/503. No v1-to-global-stop fallback. Legacy unqualified stop only separately authorized policy; no implicit preemption of v1 owner by unauthenticated legacy path. Interop regression required before enablement."
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "case": "cancel before accepted",
+      "oracle": "late acceptance cannot allocate producer"
+    },
+    {
+      "id": "S02",
+      "case": "accepted before response",
+      "oracle": "cancel by request retires only matching producer even when response lost; child and directory disposition observed"
+    },
+    {
+      "id": "S03",
+      "case": "late response",
+      "oracle": "retired node/generation/request cannot bind SID; targeted cancellation only"
+    },
+    {
+      "id": "S04",
+      "case": "host changed",
+      "oracle": "new host is unaffected by old-host cancellation; origin binding and authorization enforced"
+    },
+    {
+      "id": "S05",
+      "case": "replacement on same host",
+      "oracle": "successor survives delayed predecessor stop and delayed predecessor acceptance"
+    },
+    {
+      "id": "S06",
+      "case": "duplicate cancel",
+      "oracle": "idempotent result, no repeated resource side effects and no cross-client effect"
+    },
+    {
+      "id": "S07",
+      "case": "cancel after SID",
+      "oracle": "SID and request resolve to same owner; mismatched identity cannot stop successor"
+    },
+    {
+      "id": "S08",
+      "case": "server expiry",
+      "oracle": "producer release and tombstone/fence protection across retry and restart; bounded retention justified"
+    },
+    {
+      "id": "S09",
+      "finding": "F01",
+      "case": "Cancel I at order a; attempt start I at order b or changed deadline while tombstone exists",
+      "oracle": "Reject conflicting metadata; no producer/SID allocation; tombstone unchanged"
+    },
+    {
+      "id": "S10",
+      "finding": "F01",
+      "case": "Repeat active I with same payload and original metadata, then vary order, deadline or payload",
+      "oracle": "Identical replay returns original disposition/SID; mutations rejected; same producer remains"
+    },
+    {
+      "id": "S11",
+      "finding": "F01",
+      "case": "Expire I; retry with later deadline/order, repeat across server restart and epoch rotation",
+      "oracle": "Reject retired identity or old authenticated epoch; no reallocation; retained protection bounded and justified; no invented TTL"
+    },
+    {
+      "id": "S12",
+      "finding": "F02",
+      "case": "Client B starts in same exclusive producer domain while A is pending or active without replacement authority",
+      "oracle": "Proposed conservative policy: reject without modifying A, fence, SID or resources; exact status pending"
+    },
+    {
+      "id": "S13",
+      "finding": "F02",
+      "case": "B attempts authorized handoff in same domain; compare delayed accept/publish/stop from A",
+      "oracle": "Only if explicit authority and policy permit: atomic transfer, monotonic domain fence; predecessor cannot publish or retire successor; observe release exactly once"
+    },
+    {
+      "id": "S14",
+      "finding": "F02",
+      "case": "A and B start concurrently in one exclusive domain with barriers around reservation/publication",
+      "oracle": "At most one authorized owner; deterministic linearization, no orphan; loser cannot invalidate winner; test both interleavings"
+    },
+    {
+      "id": "S15",
+      "finding": "F01/F02",
+      "case": "Foreign or altered cancellation uses same opaque id/order or SID; include cancel-before-accept and forged client",
+      "oracle": "Reject unauthorized/mismatched fields without touching other domain, fence or owner; valid owner cancellation idempotent"
+    },
+    {
+      "id": "S16",
+      "finding": "F02",
+      "case": "Independent hosts/server instances or explicitly independent resource domains, concurrent starts and late cancels",
+      "oracle": "No cross-domain replacement; domain keys for active owner and fencing coincide; verify canonical endpoint/instance and authority"
+    },
+    {
+      "id": "S17",
+      "finding": "F04",
+      "case": "older intent arrives at issue after successor intent",
+      "oracle": "409, unchanged high-water/owner/producer; reject stale sequence before server fence issuance"
+    },
+    {
+      "id": "S18",
+      "finding": "F03",
+      "case": "epoch ledger full after retired entries",
+      "oracle": "503 for new identity, no eviction; retired identity remains rejected"
+    },
+    {
+      "id": "S19",
+      "finding": "OBS02",
+      "case": "drop HTTP response/connection without targeted cancel; then explicit cancel or lease expires",
+      "oracle": "disconnect alone no cancellation; observe owner and resources unchanged until authorized cancel/defined expiry; exactly one retirement"
+    },
+    {
+      "id": "S20",
+      "finding": "F02/F03",
+      "case": "unauthorized lease renewal, then expiry",
+      "oracle": "403, lease unchanged; retire only matching producer on expiry"
+    }
+  ],
+  "authorization": {
+    "binding": "one candidate for directed qualification; no competing wire changes",
+    "implementation": "Use same binding, first obtain discriminatory actual runtime RED for changed paths (X02). Require W01/W02 acknowledgment and record incompatibility before product changes; no deployment, no activation in legacy traffic, no native qualification implied. Coordinator may revise only through new version.",
+    "oracle_limits": "Executable abstract reference oracle checks outcomes only; cannot establish actual authentication, concurrency, process, filesystem, network, clocks or restart cleanup. Real tests required before acceptance."
+  },
+  "scenario_findings": {
+    "F01": [
+      "S09",
+      "S10",
+      "S15"
+    ],
+    "F02": [
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S20"
+    ],
+    "F03": [
+      "S08",
+      "S09",
+      "S11",
+      "S18"
+    ],
+    "F04": [
+      "S05",
+      "S14",
+      "S17"
+    ],
+    "OBS02": [
+      "S02",
+      "S08",
+      "S19"
+    ]
+  },
+  "oracle_evidence": {
+    "script_sha256": "47d6fcb893975c6450591e6ed5ec3ca392f6296111a95f37698e009bcacd3fdf",
+    "model_sha256": "0d4b322c886ecdeadcf09859c7777ce06d2edc0a960be8daff8ed47afb45d92d",
+    "green_sha256": "749b5eee084ecc2d14bd3d0de97530ba0f39954e0feb744d84bda8dc58e98855",
+    "passed": 20,
+    "scope": "abstract oracle only; historical probes F01-F04 reproduced independently"
+  }
+}

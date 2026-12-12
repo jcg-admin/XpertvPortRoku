@@ -1,0 +1,44 @@
+{
+  "scope": "Python historical models only",
+  "sources": {
+    "historical_w01": {
+      "revision": "f98d73a3a4a01d18647638850edab90f7550d0e6",
+      "path": "research/worker01/inc-0002/test_directed.py",
+      "sha256": "0057c393758d985e3764c86e53b45cd255c0a866c0a8215c653b097631425cd3"
+    },
+    "historical_w02": {
+      "revision": "86e0111e86b90697dc68064cba1d69e8da3dd822",
+      "path": "research/worker02/inc-0002/x01_model.py",
+      "sha256": "a821a96daa981f4f8ae1e00839ab6e45c4c8147c2172b2834f262a4e46a767eb"
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "observed": true,
+      "expected": false
+    },
+    {
+      "id": "F02",
+      "observed": "client2",
+      "expected": "client1"
+    },
+    {
+      "id": "F03",
+      "observed": [
+        200,
+        "sid-1"
+      ],
+      "expected": "409; zero allocations"
+    },
+    {
+      "id": "F04",
+      "observed": {
+        "status": 200,
+        "successor_survives": false,
+        "old_sid": "sid-2"
+      },
+      "expected": "409; successor survives"
+    }
+  ]
+}

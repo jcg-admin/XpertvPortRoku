@@ -1,0 +1,7 @@
+{
+  "source": "research/worker02/inc-0002/prepare_bridge_probe.py",
+  "scope": "Static review only; no C# executed",
+  "observed": "BeforeResponse barrier plus lost response; Check(activeSid!=sid || activeFfmpeg==null) asserts orphan without an authenticated cancellation event",
+  "disposition": "Do not use as discriminating RED for X01. Preserve original. Split transport loss (no cancel), authenticated ticket cancel (one retirement), lease expiry (retirement), late publication/successor, bad credential/foreign SID (no mutation).",
+  "required": ["same real C# methods before and after, record exact extraction and shim identities", "observe owner, fence, process identity and exit, directory lifecycle, successor, cancellation signal and timing", "controlled barriers, no arbitrary sleep or fabricated SID", "exit 77 means blocked; compilation or fixture failure inconclusive; CoreCLR shim not Windows Forms"]
+}

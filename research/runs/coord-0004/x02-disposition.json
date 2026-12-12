@@ -1,0 +1,38 @@
+{
+  "status": "open_P0",
+  "W03": {
+    "receipt": "report and offline procedure only; original Delta not located",
+    "expected_sha256": "b2579a7f86931592bd55dab90b2bec0aaa69cd8923b17a01599f91350431c45e",
+    "products_reported": {
+      "npm_tarballs": 249,
+      "wheel_candidates": 41,
+      "binary_distributions": 4
+    },
+    "actual_payloads_verified": 0
+  },
+  "decision": "Prioritize exact W03 archive and original payloads; authorize preparation of manifest and request for upstream originals, no installation before integrity/license/compatibility checks, no restricted redistributions. Host versions and distribution hashes require adjudication; no changes to locks. No repeated download under unchanged conditions.",
+  "batches": [
+    {
+      "id": "B01",
+      "priority": "P0",
+      "scope": "W03 authentic inc-0001 and subsequent original Deltas; preserve parent chain and manifest"
+    },
+    {
+      "id": "B02",
+      "priority": "P0",
+      "scope": "Node 24/npm11, brs 0.45.0, bsc 0.73.9; Python 3.12 and uv 0.13.9, pinned originals and wheel hashes"
+    },
+    {
+      "id": "B03",
+      "priority": "P0",
+      "scope": ".NET SDK 8.0.428, net48, ILSpy custody and FFmpeg; validate compiler and references"
+    },
+    {
+      "id": "B04",
+      "priority": "P1",
+      "scope": "Sphinx Furo PlantUML strace, integrated regression"
+    }
+  ],
+  "actual_tools": "evidence/x02-capabilities.log",
+  "limits": "No actual W03 archive, no verified payloads; no runtime production execution or N5. W03 original report not treated as independent receipt."
+}
