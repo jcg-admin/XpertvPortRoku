@@ -1,0 +1,31 @@
+{
+  "windows": [
+    "a92",
+    "b90",
+    "b92"
+  ],
+  "originals_verified": 9,
+  "same_playlist_at_equal_sequence": true,
+  "same_segment_uri_different_bytes": true,
+  "segment_sha256": [
+    "c80ef24c0cb1bde1aa169fb79711750c336c41d18345aa9572ab91db835d235d",
+    "96ba9283717ec827edf0ba259d34fb407e7c847bf9837d1733de345e7528141f"
+  ],
+  "http_delivery_order": [
+    "b90",
+    "a92"
+  ],
+  "http_status": [
+    200,
+    200
+  ],
+  "producer_sequence_reset": [
+    92,
+    90
+  ],
+  "response_hashes": [
+    "5bfaf6cf6a8f83bf83f4c78229a3e975958c1d2aaf3c615e141441a1caba31a5",
+    "b8c250fa9ad4fc9a351105c6968f1af931ac14bfbbdf0ef4fa14f32b962f1662"
+  ],
+  "limit": "FFmpeg live windows and actual delayed fixture HTTP; no ManifestProxy or Roku execution"
+}

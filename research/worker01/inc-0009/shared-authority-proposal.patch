@@ -1,0 +1,68 @@
+--- a/doc/channel/build-engineering.rst
++++ b/doc/channel/build-engineering.rst
+@@ -166,3 +166,17 @@
+ No se generan asignaciones nuevas: las tareas refinan R01--R05,
+ D01--D05 y Q01--Q03. La ausencia de SDK bloquea compilaciones, no la
+ preparación independiente de contratos, inventarios y empaquetado.
++
++BLD01/BLD04 · Evidencia de Worker-01
++----------------------------------
++
++Inc-0009: dos reproducciones por original, usando 72/72 blobs
++históricos y metadatos de cada ZIP original, DEFLATE nivel 6. ART-003
++coincide con 69e04d3; ART-004 con 60dde2a, 8656d3b y 6bcb550. Los
++cuatro empaquetados son idénticos a sus originales. No se identifica
++el entorno histórico exacto ni se reconstruye desde fuentes solas.
++Dos empaquetados experimentales por revisión local e integrada
++coinciden dentro de la revisión; 76 entradas, CRC, XML, rutas y
++recursos aprobados. Los alias experimentales siguen siendo copias
++de Channel.zip; bsc/brs y PE pendientes. Ver :doc:`reach` y
++``research/worker01/inc-0009/package-results.json``.
+--- a/doc/channel/build-dependencies.rst
++++ b/doc/channel/build-dependencies.rst
+@@ -56,3 +56,14 @@
+    :language: json
+ 
+ Consultar :doc:`build-engineering` para la arquitectura y las tareas.
++
++Disposición BLD04 de Worker-01
++-----------------------------
++
++El empaquetado Python es independiente de MSBuild, Roslyn, NuGet,
++Locator, Workspace, Source Link y GitVersioning. El target candidato
++puede invocar el empaquetador actual y transmitir su SHA-256 al
++Installer sin requerir SDK para crear el ZIP. No se justifica un
++bootstrap de fuentes ni MicroBuild para esta tarea. Las cinco
++referencias de Dirección se verificaron por identidad; no se
++instalaron ni ejecutaron. Véase :doc:`reach`.
+--- a/doc/project_manager/dashboard.rst
++++ b/doc/project_manager/dashboard.rst
+@@ -367,3 +367,12 @@
+ expediente verificable. W01 inc-0006, W02 inc-0007, W03 inc-0005 son los
+ últimos padres recibidos formalmente; no sustituir entregas posteriores.
+ X01--X03 abiertas; N5 integral no acreditado, sin promoción canónica.
++
++Continuidad BLD01/BLD04 · Worker-01 inc-0009
++------------------------------------------
++
++Dos ZIP históricos reconstruidos byte a byte dos veces con metadatos
++originales y blobs históricos; dos empaquetados por revisión local e
++integrada, sin ejecución de bsc/brs. El recurso CLR candidato y la
++compilación siguen pendientes. R01--R05 abiertas. Véase
++:doc:`../channel/reach`.
+--- a/.agents/workspace/build-engineering/findings/result.md
++++ b/.agents/workspace/build-engineering/findings/result.md
+@@ -24,3 +24,13 @@
+   coordinación posterior. No se acredita render Sphinx sin herramientas.
+ 
+ Disposición: evidencia preservada, propuestas pendientes, X01--X03 abiertas.
++
++- BLD-W01-01 (hecho, inc-0009): 72/72 blobs de cada ZIP histórico
++  recuperados; dos empaquetados por original idénticos usando metadatos
++  conservados y DEFLATE 6. No se identifica el ambiente histórico.
++- BLD-W01-02 (hecho): cuatro empaquetados experimentales (dos por
++  revisión), 76 entradas, CRC/XML/rutas/recursos correctos; bsc/brs no
++  ejecutados. Siete pruebas del verificador de recepción pasan tras RED.
++- Evidencia: research/worker01/inc-0009/package-results.json; autoridad
++  doc/channel/reach.rst. Próxima prueba: target separado W03 y recurso
++  CLR W02; W01 bsc/brs y R01--R05 según precondiciones.

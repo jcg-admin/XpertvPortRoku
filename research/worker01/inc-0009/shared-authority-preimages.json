@@ -1,0 +1,22 @@
+{
+  "doc/channel/build-engineering.rst": {
+    "sha256": "dec300bf20120bc51cc72a549d4669576a5f7b54856ee65e37b29c58294012b9",
+    "blob": "5258acf406b55b673005745952d29cdb990824d2",
+    "proposed_sha256": "3df49ac779802618387dd84244c5f9af16b0bc594ef2f6f0d198084ebcf86ba2"
+  },
+  "doc/channel/build-dependencies.rst": {
+    "sha256": "a2654794cd1c142f71b3b68f5bba85c751b797d7c3b3d9b5c8459e9667344cca",
+    "blob": "306bdb9781657d6cfd9af05652f4b57ab01f0751",
+    "proposed_sha256": "1cbd9b6ef8cd011c634d1256227e93e1bc1522f343fb9e82a4379f38f5e0a19e"
+  },
+  "doc/project_manager/dashboard.rst": {
+    "sha256": "6ce9424783cb4a4adb7137de1295f406d9afa88dd2916c906b5b2362235f0067",
+    "blob": "3fffb0c130f97ab65d66e94599398532bc2cb890",
+    "proposed_sha256": "7a42dbdf5399814843376c0a34c0a940967d24202f7b0194d789de7a83e59836"
+  },
+  ".agents/workspace/build-engineering/findings/result.md": {
+    "sha256": "0290617fbd3fbd2c22e482aa97b4b89448ee6274ca1b22c58025f804546bc80c",
+    "blob": "4a2e5eb31f2208a1be8488adddc22bf71f41406a",
+    "proposed_sha256": "1369bc74a716480f59e0f40ed015b76091ec15ef2aae9f7b6eb9a655c15499fc"
+  }
+}

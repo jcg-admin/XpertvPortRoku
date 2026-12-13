@@ -1,0 +1,12 @@
+test_bad_crc (__main__.PackageGateTests.test_bad_crc) ... ok
+test_changed_valid_crc (__main__.PackageGateTests.test_changed_valid_crc) ... ok
+test_duplicate (__main__.PackageGateTests.test_duplicate) ... ok
+test_exact (__main__.PackageGateTests.test_exact) ... ok
+test_extra (__main__.PackageGateTests.test_extra) ... ok
+test_missing (__main__.PackageGateTests.test_missing) ... ok
+test_unsafe (__main__.PackageGateTests.test_unsafe) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK

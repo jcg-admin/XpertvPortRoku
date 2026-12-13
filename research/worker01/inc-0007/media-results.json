@@ -1,0 +1,155 @@
+{
+  "R01": {
+    "files_equal": 5,
+    "hashes": {
+      "index.m3u8": "bd332c0aa99ac26779f37671d35166e3489e7fd11a59491c29dea1b3fe9b62aa",
+      "s090.ts": "6b47d067eb3b1d8cac22740c49453053ba08eefe5c18e0dafe64bc4eccf22fe6",
+      "s091.ts": "21d37756227e1d08c13dd0c4854fcd2fbac94fc5afd1bc48bac17e38bb3f45c7",
+      "s092.ts": "ed91aa547a59294dc7716cef16124ebb1e6ab7ffad30abfe54564376f2217684",
+      "s093.ts": "f0c2fe4a6190fdfcb56e68b389c0c22a8664fc9ca9bef5e74c0e006d5a75edea"
+    },
+    "limit": "finite HLS output; no live restart or Roku execution",
+    "playlist": "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:92\n#EXTINF:0.960000,\ns092.ts\n#EXTINF:0.640000,\ns093.ts\n#EXT-X-ENDLIST\n",
+    "separate_ffmpeg_invocations": 2
+  },
+  "R03_R05": {
+    "crc_valid": true,
+    "limit": "FFprobe and PSI inspection; no proxy or audio selection executed",
+    "packet_offsets": [
+      376,
+      564
+    ],
+    "pmt_pid": 4096,
+    "section_bytes": 236,
+    "tracks": [
+      {
+        "language": "eng",
+        "pid": 256
+      },
+      {
+        "language": "spa",
+        "pid": 257
+      },
+      {
+        "language": "por",
+        "pid": 258
+      },
+      {
+        "language": "fra",
+        "pid": 259
+      },
+      {
+        "language": "deu",
+        "pid": 260
+      },
+      {
+        "language": "ita",
+        "pid": 261
+      },
+      {
+        "language": "jpn",
+        "pid": 262
+      },
+      {
+        "language": "spa",
+        "pid": 263
+      },
+      {
+        "language": "kor",
+        "pid": 264
+      },
+      {
+        "language": "zho",
+        "pid": 265
+      },
+      {
+        "language": "rus",
+        "pid": 266
+      },
+      {
+        "language": "ara",
+        "pid": 267
+      },
+      {
+        "language": "pol",
+        "pid": 268
+      },
+      {
+        "language": "nld",
+        "pid": 269
+      },
+      {
+        "language": "swe",
+        "pid": 270
+      },
+      {
+        "language": "dan",
+        "pid": 271
+      },
+      {
+        "language": "fin",
+        "pid": 272
+      },
+      {
+        "language": "nor",
+        "pid": 273
+      },
+      {
+        "language": "ces",
+        "pid": 274
+      },
+      {
+        "language": "hun",
+        "pid": 275
+      }
+    ]
+  },
+  "R04": {
+    "coded_frame_seconds": 8,
+    "decoded_frames": 200,
+    "discontinuity_packet_offsets": [
+      748804
+    ],
+    "endpoint_delta_floor_seconds": 93,
+    "first_pts": 3600,
+    "fps": "25/1",
+    "last_pts": 8456400,
+    "limit": "frame count is not wall-clock presentation duration; FFprobe and local HTTP only",
+    "packets_with_pts": 200,
+    "pts_jumps": [
+      [
+        100,
+        7740000
+      ]
+    ],
+    "ranges": [
+      {
+        "bytes": 65536,
+        "etag": "\"7673cb60ae6289c975c9431d2d3cf51b1276ae66e71eb506bfb27124edad97f8\"",
+        "range": [
+          0,
+          65535
+        ],
+        "sha256": "7100df0c27e9645e0dec9408676aa748b7cfebd867d1e42cc2be70527dc2d1ad",
+        "status": 206
+      },
+      {
+        "bytes": 131072,
+        "etag": "\"7673cb60ae6289c975c9431d2d3cf51b1276ae66e71eb506bfb27124edad97f8\"",
+        "range": [
+          1365408,
+          1496479
+        ],
+        "sha256": "5362ec3be4aa168416164ce46b09b8c35e699c0b50542d67953c0c53dc3215c3",
+        "status": 206
+      }
+    ],
+    "sample_packet_counts": [
+      10,
+      15
+    ],
+    "video_pid": 256
+  },
+  "original_files": 14,
+  "scope": "independent media, transport and PSI; no product RED"
+}

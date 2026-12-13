@@ -1,0 +1,15 @@
+389 http fetch GET https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz attempt 1 failed with EAI_AGAIN
+390 http fetch GET https://registry.npmjs.org/xtend/-/xtend-4.0.2.tgz attempt 1 failed with EAI_AGAIN
+391 http fetch GET https://registry.npmjs.org/which-typed-array/-/which-typed-array-1.1.24.tgz attempt 1 failed with EAI_AGAIN
+392 http fetch GET https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz attempt 1 failed with EAI_AGAIN
+393 http fetch GET https://registry.npmjs.org/xmldoc/-/xmldoc-1.3.0.tgz attempt 1 failed with EAI_AGAIN
+394 http fetch GET https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz attempt 1 failed with EAI_AGAIN
+395 http fetch GET https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz attempt 1 failed with EAI_AGAIN
+396 http fetch GET https://registry.npmjs.org/utf8-byte-length/-/utf8-byte-length-1.0.5.tgz attempt 1 failed with EAI_AGAIN
+397 http fetch GET https://registry.npmjs.org/urix/-/urix-0.1.0.tgz attempt 1 failed with EAI_AGAIN
+398 http fetch GET https://registry.npmjs.org/use/-/use-3.1.1.tgz attempt 1 failed with EAI_AGAIN
+399 http fetch GET https://registry.npmjs.org/unset-value/-/unset-value-1.0.0.tgz attempt 1 failed with EAI_AGAIN
+400 http fetch GET https://registry.npmjs.org/truncate-utf8-bytes/-/truncate-utf8-bytes-1.0.2.tgz attempt 1 failed with EAI_AGAIN
+401 http fetch GET https://registry.npmjs.org/union-value/-/union-value-1.0.1.tgz attempt 1 failed with EAI_AGAIN
+402 http fetch GET https://registry.npmjs.org/unbzip2-stream/-/unbzip2-stream-1.4.3.tgz attempt 1 failed with EAI_AGAIN
+403 http fetch GET https://registry.npmjs.org/typed-array-buffer/-/typed-array-buffer-1.0.3.tgz attempt 1 failed with EAI_AGAIN
