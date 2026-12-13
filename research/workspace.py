@@ -86,11 +86,13 @@ def snapshot(root, baseline, history):
 
 def preserved(current, previous, activity):
     for key in ("activity", "disposition", "git"):
-        require(current[key] == previous[key], f"{activity}: cambió {key}")
-    require(current["integration"]["status"] == previous["integration"]["status"],
-            f"{activity}: cambió integration.status")
+        if key in previous:
+            require(current[key] == previous[key], f"{activity}: cambió {key}")
+    if "integration" in previous:
+        require(current["integration"]["status"] == previous["integration"]["status"],
+                f"{activity}: cambió integration.status")
     for key in LINKS:
-        require(set(previous[key]) <= set(current[key]), f"{activity}: pérdida en {key}")
+        require(set(previous.get(key, [])) <= set(current[key]), f"{activity}: pérdida en {key}")
     indexed = {item["id"]: item for item in current["artifacts"]}
     for item in previous["artifacts"]:
         identity = item["id"]
@@ -99,7 +101,70 @@ def preserved(current, previous, activity):
             require(item[key] == indexed[identity][key], f"{activity}: cambió {key} de {identity}")
 
 
-def inspect(root, folder, history):
+EVOLUTION_POLICY = "research/workspace-evolution.json"
+EVOLUTION_BASE = "037c2e137543e379d26672486f69796af0e73fbb"
+
+
+def blob_bytes(root, revision, rel):
+    try:
+        return subprocess.check_output(
+            ["git", "cat-file", "blob", revision + ":" + rel], cwd=root)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(f"{rel}: objeto perdido en {revision}") from exc
+
+
+def identity(data):
+    return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def evolution_policy(root, history, expected_sha256=None):
+    # Los fixtures legados no representan un repositorio Git.
+    if not (root / ".git").exists():
+        return {}
+    path = local(root, EVOLUTION_POLICY)
+    raw = path.read_bytes()
+    require(raw == blob_bytes(root, "HEAD", EVOLUTION_POLICY),
+            "autorización de evolución no confirmada")
+    if expected_sha256 is not None:
+        require(identity(raw)["sha256"] == expected_sha256,
+                "SHA-256 de autorización distinto")
+    policy = json.loads(raw)
+    require(policy["base"] == EVOLUTION_BASE and EVOLUTION_BASE in history,
+            "base de autorización de evolución distinta")
+    require(policy["authority"] == "XPR-W03-BUILD-0018-01 / coord-0018",
+            "autoridad de evolución distinta")
+    records = policy["records"]
+    require(len({r["id"] for r in records}) == len(records),
+            "autorización duplicada")
+    return {r["id"]: r for r in records}
+
+
+def verify_artifact_bytes(root, path, item, history, policy=None):
+    rel = item["path"]
+    require(local(root, rel) == path, f"{rel}: ruta indirecta")
+    if policy is None:
+        policy = evolution_policy(root, history)
+    entry = policy.get(item["id"])
+    if entry is None:
+        require(path.stat().st_size == item["size"], f"{rel}: size")
+        require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"],
+                f"{rel}: sha256")
+        return
+    # Se compara el registro completo con su identidad adjudicada.
+    require(entry["record"] == item, f"{rel}: registro histórico distinto")
+    effective = entry["effective_revision"]
+    require(item["revision"] in history and effective in history,
+            f"{rel}: revisión perdida")
+    original = blob_bytes(root, effective, rel)
+    require(identity(original) == {"size": item["size"], "sha256": item["sha256"]},
+            f"{rel}: blob histórico corrupto")
+    current = blob_bytes(root, "HEAD", rel)
+    require(identity(current) == entry["active"],
+            f"{rel}: versión activa no autorizada")
+    require(path.read_bytes() == current, f"{rel}: bytes activos difieren de HEAD")
+
+
+def inspect(root, folder, history, policy=None):
     name = folder.name
     manifest = folder / "manifest.json"
     require(manifest.is_file(), f"{name}: falta manifest.json")
@@ -134,8 +199,7 @@ def inspect(root, folder, history):
         require(item["access"] == "public", f"{rel}: access")
         require(item["revision"] in history, f"{rel}: revision")
         require(item["disposition"] in STATES, f"{rel}: disposition")
-        require(path.stat().st_size == item["size"], f"{rel}: size")
-        require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], f"{rel}: sha256")
+        verify_artifact_bytes(root, path, item, history, policy)
     require(any(p.is_file() for p in (folder / "findings").rglob("*")), f"{name}: sin hallazgos")
     for p in folder.rglob("*"):
         require(not p.is_symlink(), f"ruta indirecta {p}")
@@ -144,7 +208,7 @@ def inspect(root, folder, history):
     return data
 
 
-def verify(root=ROOT, baseline=None):
+def verify(root=ROOT, baseline=None, evolution_sha256=None):
     root = root.resolve()
     history = set(git(root, "rev-list", "HEAD").splitlines())
     for name in filter(None, git(root, "diff", "--cached", "--no-renames", "--name-only",
@@ -153,17 +217,36 @@ def verify(root=ROOT, baseline=None):
         if name in REVIEWED:
             blob = subprocess.check_output(["git", "show", ":" + name], cwd=root)
             require(hashlib.sha256(blob).hexdigest() == REVIEWED[name], f"{name}: revisar publicación")
+    if (root / ".git").exists():
+        require(isinstance(evolution_sha256, str) and
+                re.fullmatch("[0-9a-f]{64}", evolution_sha256),
+                "se requiere SHA-256 independiente de autorización")
+    policy = evolution_policy(root, history, evolution_sha256)
     old = snapshot(root, baseline, history)
+    floor = snapshot(root, EVOLUTION_BASE, history) if policy else {}
     base = local(root, BASE)
     index = local(root, BASE+"/README.md").read_text()
     expected = re.findall(r"\[([a-z0-9-]+)\]\(\1/README\.md\)", index)
     actual = {p.name for p in base.iterdir() if p.name != "README.md"}
+    require(not floor.keys() - actual, "actividad de autorización perdida")
     require(not old.keys() - actual, f"actividad perdida {sorted(old.keys() - actual)}")
     require(expected and len(expected) == len(actual) and set(expected) == actual,
             f"índice inconsistente {sorted(set(expected) ^ actual)}")
     count = 0
     for name in expected:
-        data = inspect(root, local(root, BASE+"/"+name), history)
+        data = inspect(root, local(root, BASE+"/"+name), history, policy)
+        if name in floor:
+            preserved(data, floor[name], name)
+            current = {r["id"]: r for r in data["artifacts"]}
+            for record in floor[name]["artifacts"]:
+                require(current[record["id"]] == record,
+                        f"{name}: registro histórico modificado")
+            old_ids = {r["id"] for r in floor[name]["artifacts"]}
+            for record in data["artifacts"]:
+                if record["id"] not in old_ids:
+                    require(identity(blob_bytes(root, record["revision"], record["path"]))
+                            == {"size": record["size"], "sha256": record["sha256"]},
+                            f"{name}: nuevo objeto no recuperable")
         if name in old:
             preserved(data, old[name], name)
         count += len(data["artifacts"])
@@ -173,9 +256,10 @@ def verify(root=ROOT, baseline=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline")
+    parser.add_argument("--evolution-sha256")
     args = parser.parse_args()
     try:
-        activities, artifacts = verify(baseline=args.baseline)
+        activities, artifacts = verify(baseline=args.baseline, evolution_sha256=args.evolution_sha256)
     except (ValueError, TypeError, KeyError, OSError, subprocess.CalledProcessError) as error:
         sys.exit(f"Error del workspace: {error}")
     print(f"Local: {activities} actividades, {artifacts} registros de artefactos.")

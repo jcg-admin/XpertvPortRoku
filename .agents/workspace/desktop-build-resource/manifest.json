@@ -503,5 +503,32 @@
       "recovery": "git show e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4:research/worker02/inc-0011/workspace-proposal.json",
       "access": "public"
     }
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "a3981faaf5d2f7868a47d081df048f70688ef306"
+  },
+  "reproduction": "Recuperar registros de coord-0016 y consultar resource-replay.json.",
+  "limitations": "Sin compilación ni ejecución C#; XPR-BLD-CLR-F02 abierta; no N4 integral ni N5.",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "33 registros preservados antes de coord-0021; recurso CLR histórico, staging y controles PE32, sin PE emitido.",
+  "references": [
+    "doc/channel/build-engineering.rst",
+    "doc/channel/desktop_delta.rst"
+  ],
+  "dependencies": [
+    "research/worker02/inc-0010/resource_contract.py"
+  ],
+  "evidence": [
+    "research/runs/coord-0016/resource-replay.json",
+    "research/runs/coord-0016/resource-build-contract.json"
+  ],
+  "target_authorities": [
+    "doc/channel/build-engineering.rst",
+    "doc/channel/desktop_delta.rst"
+  ],
+  "recovery": [
+    ".agents/workspace/desktop-build-resource/README.md",
+    "research/runs/coord-0016/disposition.json"
   ]
 }

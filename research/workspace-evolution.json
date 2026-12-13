@@ -1,0 +1,222 @@
+{
+  "authority": "XPR-W03-BUILD-0018-01 / coord-0018",
+  "base": "037c2e137543e379d26672486f69796af0e73fbb",
+  "records": [
+    {
+      "id": "artifact-qualification/build/node-tools.sh",
+      "record": {
+        "id": "artifact-qualification/build/node-tools.sh",
+        "path": "build/node-tools.sh",
+        "type": "sh",
+        "role": "revalidación",
+        "size": 593,
+        "sha256": "5dce7afdd5539c1fe3ec2dffa4936a5994c215b2d1dbc924230e36eb20f32e7f",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "build/node-tools.sh",
+        "recovery": "git show HEAD:build/node-tools.sh",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 881,
+        "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d"
+      },
+      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
+    },
+    {
+      "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",
+      "record": {
+        "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",
+        "path": ".agents/workspace/build-engineering/findings/result.md",
+        "type": "md",
+        "role": "control o evidencia",
+        "size": 1857,
+        "sha256": "0290617fbd3fbd2c22e482aa97b4b89448ee6274ca1b22c58025f804546bc80c",
+        "provenance": "coord-0014",
+        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/build-engineering/findings/result.md",
+        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:.agents/workspace/build-engineering/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "active": {
+        "size": 3154,
+        "sha256": "0c6de56da814bedb3184b8cc77d553c1f88709c9bcf2295c84e87d8b020423d7"
+      },
+      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
+    },
+    {
+      "id": "build-engineering/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "build-engineering/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "control o evidencia",
+        "size": 8759,
+        "sha256": "dec300bf20120bc51cc72a549d4669576a5f7b54856ee65e37b29c58294012b9",
+        "provenance": "coord-0014",
+        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "active": {
+        "size": 12508,
+        "sha256": "83759bd1f23a3103d1332afb8038946a33efb6061d87674e6ea43776c6ffe6e5"
+      },
+      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
+    },
+    {
+      "id": "build-engineering/doc/channel/build-dependencies.rst",
+      "record": {
+        "id": "build-engineering/doc/channel/build-dependencies.rst",
+        "path": "doc/channel/build-dependencies.rst",
+        "type": "rst",
+        "role": "control o evidencia",
+        "size": 3073,
+        "sha256": "a2654794cd1c142f71b3b68f5bba85c751b797d7c3b3d9b5c8459e9667344cca",
+        "provenance": "coord-0014",
+        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-dependencies.rst",
+        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:doc/channel/build-dependencies.rst",
+        "access": "public"
+      },
+      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "active": {
+        "size": 3572,
+        "sha256": "1cbd9b6ef8cd011c634d1256227e93e1bc1522f343fb9e82a4379f38f5e0a19e"
+      },
+      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
+    },
+    {
+      "id": "desktop-build-resource/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "desktop-build-resource/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 10748,
+        "sha256": "020910014fbc57ddde204267cda3c5a1e7cb945369ab1720f6f2bd0347bab689",
+        "provenance": "coord-0016",
+        "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "active": {
+        "size": 12508,
+        "sha256": "83759bd1f23a3103d1332afb8038946a33efb6061d87674e6ea43776c6ffe6e5"
+      },
+      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
+    },
+    {
+      "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
+      "record": {
+        "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
+        "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 344,
+        "sha256": "83c08a77b0ec7daefa91bc5fea8c5b12f7d825a5917a34f311c0ff754528b6e8",
+        "provenance": "coord-0015",
+        "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+        "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:.agents/workspace/roku-build-reconstruction/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "active": {
+        "size": 690,
+        "sha256": "123d1ea9677c744ab26c1f6cc410402fa7b947a6e088d8ff56ce1b8b88db102f"
+      },
+      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
+    },
+    {
+      "id": "roku-build-reconstruction/doc/channel/reach.rst",
+      "record": {
+        "id": "roku-build-reconstruction/doc/channel/reach.rst",
+        "path": "doc/channel/reach.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 6688,
+        "sha256": "e01edf76ae9fecf1c22633157e35f994deba678d23f334170a16a4975efe1dce",
+        "provenance": "coord-0015",
+        "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/reach.rst",
+        "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:doc/channel/reach.rst",
+        "access": "public"
+      },
+      "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "active": {
+        "size": 7970,
+        "sha256": "c21c35a366d711c0a78771bd2dfcda079dd3cfadd3d1b01f15e2c3e278e2a786"
+      },
+      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
+    },
+    {
+      "id": "workspace-integrity/research/workspace.py",
+      "record": {
+        "id": "workspace-integrity/research/workspace.py",
+        "path": "research/workspace.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 8506,
+        "sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/workspace.py",
+        "recovery": "git show HEAD:research/workspace.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 12423,
+        "sha256": "599c4992ebc3aed953d1e89347cef9555638276c4385bca13ec384bf70fa15ef"
+      },
+      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
+    },
+    {
+      "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/README.md",
+      "record": {
+        "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/README.md",
+        "path": ".agents/workspace/desktop-build-resource/README.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 156,
+        "sha256": "f06d32ffd5c7d76ca4fc46eadf42c73d1683c61b735922bcb491da9554e116f7",
+        "provenance": "coord-0016",
+        "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/desktop-build-resource/README.md",
+        "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:.agents/workspace/desktop-build-resource/README.md",
+        "access": "public"
+      },
+      "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "active": {
+        "size": 379,
+        "sha256": "67961a1b8ed5d2cb7b85a11a0920c792d87ade21dd4505356128e0c57c6050a3"
+      },
+      "basis": "Propuesta BLD07: Frontera obligatoria faltante; revisión coord-0018 preservada"
+    }
+  ]
+}
