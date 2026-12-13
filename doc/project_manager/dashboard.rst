@@ -376,3 +376,18 @@ originales y blobs históricos; dos empaquetados por revisión local e
 integrada, sin ejecución de bsc/brs. El recurso CLR candidato y la
 compilación siguen pendientes. R01--R05 abiertas. Véase
 :doc:`../channel/reach`.
+
+Recepción formal coord-0015
+---------------------------
+
+Worker-01 inc-0007, inc-0008 e inc-0009 recibidos; 50 altas y una
+modificación. Se reproducen los ocho empaquetados y siete contratos
+de recepción. BLD01/BLD04: dos ZIP históricos iguales byte a byte con
+metadatos originales; falta perfil declarativo autónomo. No equiparar
+la búsqueda de bytes del recurso con la tabla CLR. Los experimentos
+HLS de inc-0007/0008 se preservan, no se repitieron. Los manifiestos
+HLS iguales a secuencia 92 pueden corresponder a segmentos distintos;
+los resultados de FFmpeg/HTTP no acreditan comportamiento Roku.
+BLD03/BLD05: PE pendientes. BLD07: discrepancia histórica abierta.
+Últimos padres recibidos: W01 inc-0009, W02 inc-0007, W03 inc-0005.
+Los padres locales posteriores publicados deben preservarse.

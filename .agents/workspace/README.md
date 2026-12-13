@@ -17,3 +17,5 @@ Desde la raíz usa `source build/env.sh` y `python3 -B research/workspace.py --b
 - [workspace-integrity](workspace-integrity/README.md) · Detectar pérdidas e inclusiones indebidas
 
 - [build-engineering](build-engineering/README.md) · Ingeniería inversa del build y perfiles declarativos
+
+- [roku-build-reconstruction](roku-build-reconstruction/README.md) · Reconstrucción y empaquetado de ART-003/004

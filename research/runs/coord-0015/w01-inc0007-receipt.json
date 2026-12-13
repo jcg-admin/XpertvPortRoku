@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "archive_sha256": "577579bfd8b76d50a608144e177d4aa28765365dd019455e49284fc2fd893159",
+  "parent": "e48984e7649e08b6c54ef9e2029e387c1f53f374",
+  "head": "6993dc4d12910783f988366b8dc4ff6784f1976c",
+  "tree": "e0807ea113b841c5de8764dd7b3eb9d89c691f11",
+  "changes": 21,
+  "checksums": 6,
+  "ownership": "pass"
+}
