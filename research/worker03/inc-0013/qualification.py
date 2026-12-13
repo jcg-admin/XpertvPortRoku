@@ -130,6 +130,9 @@ def trace_notices(inventory, receipt, followup, decisions, proposals):
                 raise ValueError('Evidencia de aviso pendiente inconsistente')
             state = 'pending_exact_notice'
         elif names:
+            if any(proposals[lot]['entries'][path]['notice_reference'] != names
+                   for lot in original['lots']):
+                raise ValueError('Referencia de aviso no coincide con propuesta')
             state = 'named_candidate_only'
         else:
             # Los dos casos de README se reconocen únicamente por la
@@ -137,7 +140,7 @@ def trace_notices(inventory, receipt, followup, decisions, proposals):
             if (record['name'], record['version']) not in (('errno', '0.1.8'), ('isarray', '1.0.0')):
                 raise ValueError('Aviso sin disposición')
             references = [proposals[lot]['entries'][path] for lot in original['lots']]
-            if not all(x['notice_reference'] and x['notice_status'] != 'pending_exact_notice'
+            if not all(x['notice_reference'] == ['package/README.md'] and x['notice_status'] != 'pending_exact_notice'
                        for x in references):
                 raise ValueError('Falta referencia README')
             state = 'readme_text_previously_accepted'

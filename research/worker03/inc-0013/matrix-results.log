@@ -1,0 +1,15 @@
+{
+  "licenses": {
+    "named_candidate_only": 240,
+    "pending_exact_notice": 6,
+    "readme_text_previously_accepted": 2
+  },
+  "distribution_counts": {
+    "ilspy": 1,
+    "plantuml": 1,
+    "python_docs": 29,
+    "python_analysis": 4,
+    "python_diagnostics": 2
+  },
+  "remaining": 37
+}

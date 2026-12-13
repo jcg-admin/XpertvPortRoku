@@ -1,0 +1,40 @@
+{
+  "reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "state": "proposal_only",
+  "paths": [
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "before": {
+        "sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+        "size": 6724
+      },
+      "after": {
+        "sha256": "77240a68b88fd1f5c1fee1a4982ff7782737888ac07ea3fc5653b0e9d5f27ace",
+        "size": 6989
+      }
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "before": {
+        "sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+        "size": 7847
+      },
+      "after": {
+        "sha256": "1e358e9c9ac912faa51153cb927d6d0473c0fcf037fa7976279d8254199c799b",
+        "size": 8291
+      }
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "before": {
+        "sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+        "size": 23038
+      },
+      "after": {
+        "sha256": "88c875663990d959f34742e6f52c78502f791675e2283b1722960699b38cf762",
+        "size": 23434
+      }
+    }
+  ],
+  "patch_sha256": "2b9438f845721f841a6e4ddd28236152cfd04d62f097db855b98578f21b12327"
+}

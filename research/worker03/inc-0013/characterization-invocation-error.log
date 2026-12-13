@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c31/local/research/worker03/inc-0013/test_characterization.py", line 24, in <module>
+    import acquire_x02 as ac
+ModuleNotFoundError: No module named 'acquire_x02'

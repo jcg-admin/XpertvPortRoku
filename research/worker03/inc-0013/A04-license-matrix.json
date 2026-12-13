@@ -1,0 +1,5360 @@
+{
+  "sources": {
+    "plan": {
+      "path": "build/toolchain/x02-lots.json",
+      "sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e"
+    },
+    "npm": {
+      "path": "research/runs/coord-0024/npm-complete-receipt.json",
+      "sha256": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f"
+    },
+    "dotnet": {
+      "path": "research/runs/coord-0031/dotnet-lot-receipt.json",
+      "sha256": "b2e808f7a837ee592c8611bd51bf6fa46fda3fffdd0221c41cf64285ca4a9205"
+    },
+    "licenses": {
+      "path": "research/runs/coord-0025/npm-license-inventory.json",
+      "sha256": "82418b495aade1d6f3401427120e552023502378efd6dc07b27da2b1b7df1550"
+    },
+    "followup": {
+      "path": "research/worker03/inc-0012/evidence/notice-followup.json",
+      "sha256": "d34f0be166c59c712540f813e755f2751f20832713e7e52414671c0393e45570"
+    },
+    "decisions": {
+      "path": "research/runs/coord-0031/direction-decisions.json",
+      "sha256": "2df6803532f3be72482be2a24f8ea6a49f4db082c4194073feeba4adb59690e3"
+    },
+    "brs": {
+      "path": "research/worker03/inc-0012/evidence/brs-admission-proposal-v2.json",
+      "sha256": "c0fd5bd9086e77664c4e38e2d234e54ae4e2f8d9e799662505611ae128b6e1e4"
+    },
+    "bsc": {
+      "path": "research/worker03/inc-0012/evidence/bsc-admission-proposal-v2.json",
+      "sha256": "063d5bc457b3d00ce94d9a40ee8d98b2e46adfb5d0849d08d9e01bcab5c2a9f1"
+    }
+  },
+  "counts": {
+    "named_candidate_only": 240,
+    "pending_exact_notice": 6,
+    "readme_text_previously_accepted": 2
+  },
+  "rows": [
+    {
+      "path": "npm/0086f001c6b3a8fdd1eb9746/is-accessor-descriptor-1.0.2.tgz",
+      "name": "is-accessor-descriptor",
+      "version": "1.0.2",
+      "sha256": "cb36da42ec45da05fdecd09999290df531c69640ae1541072bf3bb60145b570d",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/00a1abe2abc78abcb145bd7d/require-relative-0.8.7.tgz",
+      "name": "require-relative",
+      "version": "0.8.7",
+      "sha256": "d3f51f15b25309fe88c7e3b88ddfc5b4d8a02b3a90bd57d6109e9c19438b4723",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "pending_exact_notice",
+      "notice_candidates": [],
+      "proposal_references": {
+        "bsc": []
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/00a71d4e71525804dde7f182/cache-base-1.0.1.tgz",
+      "name": "cache-base",
+      "version": "1.0.1",
+      "sha256": "e870d5b8a27320468651257576c9d5503c60b05aa274980653a5a36b231fdec6",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/00aa5a6251e7f2de1255b387/base64-js-1.5.1.tgz",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "sha256": "b1b7a945b52685269083425216d6597e33d97bf21699d656e92fdb3eb5210a85",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/00e22049009ea62258c0fdc0/glob-parent-5.1.2.tgz",
+      "name": "glob-parent",
+      "version": "5.1.2",
+      "sha256": "9616afebd18b93592a79d48cce6a841604593ae90563f0ec5554a07b6952d6d5",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/0141a16db7a65f1ad92510f9/get-stream-2.3.1.tgz",
+      "name": "get-stream",
+      "version": "2.3.1",
+      "sha256": "f83d9701de3c09aed28994c022ec395b681cfef63a8a986cbafdcc1270f1c62f",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/026d68bac02148b05e07d706/urix-0.1.0.tgz",
+      "name": "urix",
+      "version": "0.1.0",
+      "sha256": "75ddd09b350185294372b4334af8ceff2bfb9893943414e571cc249519c215a7",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/0706396f9425e3ea99a1e7e0/extend-shallow-3.0.2.tgz",
+      "name": "extend-shallow",
+      "version": "3.0.2",
+      "sha256": "a01acad649571a4afc14ac53871ba89c362664c17b65d1a3ebd949bad8647109",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/085b074208ed5b550285d5e0/buffer-alloc-1.2.0.tgz",
+      "name": "buffer-alloc",
+      "version": "1.2.0",
+      "sha256": "98bdbfedcf3375f1d60ecbc715a2ea8b6ed37cf82d4f05f8517cbb3d16599d8c",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "pending_exact_notice",
+      "notice_candidates": [],
+      "proposal_references": {
+        "brs": []
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/09e87eee8c79a9eecb26e2c7/binary-extensions-2.3.0.tgz",
+      "name": "binary-extensions",
+      "version": "2.3.0",
+      "sha256": "c661f6ad0f10b0c5d6de1630276a3958786dc474b39c9c7caac1507272770114",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/0b716c54d1f5b9d4845f8f20/pify-3.0.0.tgz",
+      "name": "pify",
+      "version": "3.0.0",
+      "sha256": "591cd1f9937cb8e65dba3c319acafd6892e38d4acdfe4ab896f74f040199043c",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/0beaf478a25421f88321fc09/vscode-jsonrpc-8.2.0.tgz",
+      "name": "vscode-jsonrpc",
+      "version": "8.2.0",
+      "sha256": "3da44531c398f1545074cb728e359a822f35b9f8ac7171c847f42f0728b9c7cb",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/License.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/License.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/0c40ed8a4e18ba94be9ce838/vscode-languageserver-types-3.18.6.tgz",
+      "name": "vscode-languageserver-types",
+      "version": "3.18.6",
+      "sha256": "6060109abc144d5179a4fbac98344d53e4cf10e928d6059f703f6f3ae0f62ed8",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/License.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/License.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/0f214fdc133fdd81d340e094/get-caller-file-2.0.5.tgz",
+      "name": "get-caller-file",
+      "version": "2.0.5",
+      "sha256": "7b13e1c81949ff4c1baae4ac4e34990492d5e8a86dab7e3b90027b1f5126935f",
+      "lots": [
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/0f96bf6ced0a75a94e137abc/thenby-1.4.1.tgz",
+      "name": "thenby",
+      "version": "1.4.1",
+      "sha256": "bd0e8f7b66ec6801953e3f5ffb4764559e0137e6a207395e6d1aacbc9d350d86",
+      "lots": [
+        "bsc"
+      ],
+      "license": "Apache-2.0",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.TXT"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.TXT"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/10773220f050e0148696f8c1/buffer-5.7.1.tgz",
+      "name": "buffer",
+      "version": "5.7.1",
+      "sha256": "98bfac55b7a37ade644f5eccbcf94a59269afd13e1f9af597e61fd06c057c0bc",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/10f0f9ab5b97c85c49a42acb/util-deprecate-1.0.2.tgz",
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "sha256": "79a1de983c1b393180c47456d6b73caab278a00ea6e37d5c6675f2dcdec2a3e5",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/1329094ff4352a34d672da69/has-flag-4.0.0.tgz",
+      "name": "has-flag",
+      "version": "4.0.0",
+      "sha256": "77a7eb1411d927bb8a5ca7069dbe168886d63c88f446f0b81500a2cf23ddb5b1",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/156b6578d02d67f2a2daab6a/to-regex-3.0.2.tgz",
+      "name": "to-regex",
+      "version": "3.0.2",
+      "sha256": "86831805bd821f826f2c77fe1add74855b63801c95a52f41f032cbe73112340d",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/16a51843ef28d79f06c864eb/decode-uri-component-0.2.2.tgz",
+      "name": "decode-uri-component",
+      "version": "0.2.2",
+      "sha256": "c123eb79b76a5474327e07341702892e6d0c16271dbd14917a0ecd9031cd1263",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/16dc8e9d637fc021d355738c/snapdragon-0.8.2.tgz",
+      "name": "snapdragon",
+      "version": "0.8.2",
+      "sha256": "783fd6b53fd9a8289872e766fffd889eddbd1718580140b617fc4905d68ad7aa",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/1776acbf8d94b97721773b7e/pend-1.2.0.tgz",
+      "name": "pend",
+      "version": "1.2.0",
+      "sha256": "a12f279b25a9df710b52a9892bad00bdeeb862a9b5d1e4f4db77131129436d7f",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/18168cc300152bda9b40ddd2/object-visit-1.0.1.tgz",
+      "name": "object-visit",
+      "version": "1.0.1",
+      "sha256": "545feba3c3f1b32996f96431e92179645da5d88205555cc56c80602f0fd41717",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/18c0406d6f5a9ed07c899447/fragment-cache-0.2.1.tgz",
+      "name": "fragment-cache",
+      "version": "0.2.1",
+      "sha256": "e63cac91ed9159f180a4856278525147e3f037f19638784410e5ef8b4b759284",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/19dd94641243917958ec66c9/safe-buffer-5.1.2.tgz",
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "sha256": "e09206c60fccafb952c854af7629cbb031a98d6da2e143fb3aa3c8a48402aa22",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/1a956498cf2f176bd05248f6/commander-2.20.3.tgz",
+      "name": "commander",
+      "version": "2.20.3",
+      "sha256": "3c02903de017a98d4dc3fe2bed4900beb0d04cf7b679dca0915fd8c759652b55",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/1d6701a0de8d8a57aab52c9d/es-object-atoms-1.1.2.tgz",
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "sha256": "f295c5df6751c65b4b9492b03c88fab5e13419de28a51ecdf17e693b4a421af0",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/1edcfe467b175a4e7e3f6b25/source-map-resolve-0.5.3.tgz",
+      "name": "source-map-resolve",
+      "version": "0.5.3",
+      "sha256": "44b6cdf8ae8f4b6317508a633e5ce8fc4b866f7a40b81191b2b57f8bbd9b3ea9",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/1fc8ef933d4ee742f774c642/jsonc-parser-2.3.1.tgz",
+      "name": "jsonc-parser",
+      "version": "2.3.1",
+      "sha256": "b0a8126281d0bfca3a647661f6aacf9630d658adfc15b196fff58c81e3f1ab8c",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/2015e4e064ec2d8750ed1bed/has-value-1.0.0.tgz",
+      "name": "has-value",
+      "version": "1.0.0",
+      "sha256": "29f7c52387889aeef39b66c717db0d79a47b208f3ae17431b683d7189c5b77c6",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/22ad6727a0f6fb220ee1cf07/file-type-5.2.0.tgz",
+      "name": "file-type",
+      "version": "5.2.0",
+      "sha256": "b51f6143fbd77144349e14abe4113ee1ae88f705f0e1a08b11524825dfb2ea0b",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/24e0b139e28b9b60804bbdf2/strip-dirs-2.1.0.tgz",
+      "name": "strip-dirs",
+      "version": "2.1.0",
+      "sha256": "f8c40b9cf86678f37e08d7c3bd236a0e55f46c84b0476d058d268ebead6988d4",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/25d24c682ac6a41e5f112572/decompress-tar-4.1.1.tgz",
+      "name": "decompress-tar",
+      "version": "4.1.1",
+      "sha256": "5537ff363bdcc95e29028a8abcc514dd3ff58ae7e2e0e4233bdf23f94fecb52b",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/2711dcd7078237af30458d1f/set-value-2.0.1.tgz",
+      "name": "set-value",
+      "version": "2.0.1",
+      "sha256": "80e6254de6a2f04793c034edfbccd82c1da9249a54247fa2b1b562d19b157761",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/27a4838d4803c508f936eb27/regex-not-1.0.2.tgz",
+      "name": "regex-not",
+      "version": "1.0.2",
+      "sha256": "fa4448bb964e8f97905f8e557d529884f08dea1a5e61e88d7589819967bef276",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/27c4b4704756b906ea0fdfff/has-values-0.1.4.tgz",
+      "name": "has-values",
+      "version": "0.1.4",
+      "sha256": "a6826e9f6b99687fd5d655374a5a6e9a1dd99af24c8f9a71ec9d025e3817d7d2",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/28837f9c3241411717c3430b/dunder-proto-1.0.1.tgz",
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "sha256": "ed1342228c82c10df9921c59d684df516a0cd6ed25b61e5f9d6330895326cfdb",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/28c45e154af4078b7e0fe381/anymatch-3.1.3.tgz",
+      "name": "anymatch",
+      "version": "3.1.3",
+      "sha256": "bb629d6c832b73a127f1623867a2bf2f161fa0bb185dbecb632a878621b8f78f",
+      "lots": [
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/2c6873c99d745c0aa035eccf/logger-0.4.2.tgz",
+      "name": "@rokucommunity/logger",
+      "version": "0.4.2",
+      "sha256": "d76672ff18c35457092e48962b688e19ef8725c7f2f520c7b553e8bfdd677d5b",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/2ca614d620172575200179fd/xtend-4.0.2.tgz",
+      "name": "xtend",
+      "version": "4.0.2",
+      "sha256": "bd22a01d43c799be7bb53dfa9e775b132045e39525e51efb977528a00041ba48",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/2dbae624e31449d115c482af/source-map-0.5.7.tgz",
+      "name": "source-map",
+      "version": "0.5.7",
+      "sha256": "e1de289bc493154f00a11cb4e363e0bb37619537d44b36b8112bba4924116b67",
+      "lots": [
+        "brs"
+      ],
+      "license": "BSD-3-Clause",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/2ddd557a536e5fda5d177f61/vscode-languageserver-types-3.17.5.tgz",
+      "name": "vscode-languageserver-types",
+      "version": "3.17.5",
+      "sha256": "d673f9e7f8bbe51351be51c58f32d4dcfa97a670ebb86bc633368394c609cac0",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/License.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/License.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/2e7d144039711f505aa4cbb7/get-value-2.0.6.tgz",
+      "name": "get-value",
+      "version": "2.0.6",
+      "sha256": "54006eb984cd6bde4583f72fd3de97bdb9bfb552eb235053f98ffea33cf8fc14",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/3004c9759a7cb0ba8397febc/setimmediate-1.0.5.tgz",
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "sha256": "5cb9fc22698364ed42c02d6aa3dc50ffeafa68452ae84699672e3dfd74922c9e",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/3128d8cdc58d380d1ec001e9/emoji-regex-8.0.0.tgz",
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "sha256": "b5ccd9fbfb08098eefbeb6b6b4b40db6db3acf9243e327e039925aa8661cb107",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE-MIT.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE-MIT.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/32752e1327007a6b5269e152/pinkie-2.0.4.tgz",
+      "name": "pinkie",
+      "version": "2.0.4",
+      "sha256": "79a858c25e63ade9eb3e65b2aa2a491cc9e1d2fe671c0168f9291b3ba7da3d83",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/32d8be7fd96924d730178b56/chalk-2.4.2.tgz",
+      "name": "chalk",
+      "version": "2.4.2",
+      "sha256": "d0884e52e616cba08dead7b848b06b86c2d7a279eaa17091154bb2572c85c671",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/34714851873e7d04c546bcf3/p-settle-2.1.0.tgz",
+      "name": "p-settle",
+      "version": "2.1.0",
+      "sha256": "84e4938c042cf045c5c84e0fd1e9a8eab20417e520b8b057754e6efff931d3f7",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/34e5bd4105cca191a0fe8aa7/kind-of-3.2.2.tgz",
+      "name": "kind-of",
+      "version": "3.2.2",
+      "sha256": "78a42e34fb8ba2b9459207e6003bd3cb082333591b488f2071c5d93086b65d47",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/35c7402f0a579139b966fbdb/is-buffer-1.1.6.tgz",
+      "name": "is-buffer",
+      "version": "1.1.6",
+      "sha256": "3d1ad8c0a086873150d3dc69e6c6e628a3729e04e954f90ba6c0f7407272880e",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/36a00307c5633c52ccd95d15/has-tostringtag-1.0.2.tgz",
+      "name": "has-tostringtag",
+      "version": "1.0.2",
+      "sha256": "dc1c74e3f1179a6271f84747d72c89f258aa46ad3e6464fae0e41737a7f0ef7b",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/36df592635d3bf947c3076ea/yargs-16.2.2.tgz",
+      "name": "yargs",
+      "version": "16.2.2",
+      "sha256": "e53243c7e81b9202012a259d03ebac05df2428886c9c331f8539fd8059030a7f",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/36e68d49ae9f94a4f925a498/queue-microtask-1.2.3.tgz",
+      "name": "queue-microtask",
+      "version": "1.2.3",
+      "sha256": "ffaf0a20a201865e143aa27e57a83bf69a75547729a65cd3180bcba4f0f29ecd",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/3733558490d8a7071e5558a2/split-string-3.1.0.tgz",
+      "name": "split-string",
+      "version": "3.1.0",
+      "sha256": "ca1a04195a16c5113ba19dfa474499d8a4ce0df08713805a694b10f5d6b1a5af",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/3836190bae2eab39ad7c6304/has-values-1.0.0.tgz",
+      "name": "has-values",
+      "version": "1.0.0",
+      "sha256": "8caff002766ef426bae3d98dfa2ac180fa7adbf54bc1bd6de7b2c682e057efa5",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/39c444ebc70eb15317a7562f/cliui-7.0.4.tgz",
+      "name": "cliui",
+      "version": "7.0.4",
+      "sha256": "a7f4835b8683e8826a4313c1022ee78f1fd94f77806995be5e5e6daaca5403bb",
+      "lots": [
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/3d7c1f06162ed210423f0f03/micromatch-4.0.8.tgz",
+      "name": "micromatch",
+      "version": "4.0.8",
+      "sha256": "c78d05f20aff3bc95f024b19e53f72998cfc5f69c42b126c49dff8b1b271bc46",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/3dc036b6cb86485f5c9f248b/unset-value-1.0.0.tgz",
+      "name": "unset-value",
+      "version": "1.0.0",
+      "sha256": "53638214a6c65f1d8fcf8b7b718a7c2526b4b9a51cfb0f9c2685a13fdf435286",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/41f014b5dfaf15d02d150702/color-convert-1.9.3.tgz",
+      "name": "color-convert",
+      "version": "1.9.3",
+      "sha256": "12c413e46434f562cf3aa9a76080b71cfde72e0ce39c0df7a7fce1b0b56e0baa",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/423563c1d5c8b78d3c308880/supports-color-5.5.0.tgz",
+      "name": "supports-color",
+      "version": "5.5.0",
+      "sha256": "058a32ad244fcf4b4a7240c3ec9afc14ff78c3f9beba691922695460c9a4e0aa",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/43e242ed686ef078664dd069/assign-symbols-1.0.0.tgz",
+      "name": "assign-symbols",
+      "version": "1.0.0",
+      "sha256": "4b7571316a051e6b9c816119fecabc1c23f2d3d72ece4150a28436f89f59ecd2",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/44ba2a4d713cfef3e632e4c8/file-type-3.9.0.tgz",
+      "name": "file-type",
+      "version": "3.9.0",
+      "sha256": "8a362fac0fb7ec8421717486eceb00e15b77fddebd72721a55aef49ca55abbc4",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4511023ec8fb8aeff16f9a0a/color-convert-2.0.1.tgz",
+      "name": "color-convert",
+      "version": "2.0.1",
+      "sha256": "920fa43538c019a085dbbf04cb6f72cc337624e5f5217519f0e7b2ef784e7ce1",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/46484f3e9db3aea0c0400ff6/fs.stat-2.0.5.tgz",
+      "name": "@nodelib/fs.stat",
+      "version": "2.0.5",
+      "sha256": "d8f8533551f21aca87b3fc2d4bc2e2cc7ab221104902c07da3df20baaf52136b",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/46bec00e34197a771e54e00a/define-property-0.2.5.tgz",
+      "name": "define-property",
+      "version": "0.2.5",
+      "sha256": "d317d5d4dc0ba4cc92daa979be09f9f7e98bf84a870e9a43049bdf7a90e64fe4",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/49b29b00d90deb4dd58b88c4/is-extglob-2.1.1.tgz",
+      "name": "is-extglob",
+      "version": "2.1.1",
+      "sha256": "8c5d4286146ad62fc1096981700ce1c22a167708926fca01f9ca74f9bb50bc19",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/49c7981965ef76a9566bf3a7/is-descriptor-0.1.8.tgz",
+      "name": "is-descriptor",
+      "version": "0.1.8",
+      "sha256": "0364e4f4aa0d6a08d896de314ef0f0eae43b7c246d922bfca82e5816d8a37285",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4a57915a387d254b9ddb01f5/array-unique-0.3.2.tgz",
+      "name": "array-unique",
+      "version": "0.3.2",
+      "sha256": "2fbdcf30f58eda555408afc8d61f763c988061e27f11589ac227661c1059792e",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4a9d5a6e52748af0e44b38dc/call-bind-apply-helpers-1.0.2.tgz",
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "sha256": "073e9ff9dbabedf5c128020a677381e9f92c90188d118830b30a7656a7c37d2c",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4c433688c20441d276ca33c9/buffer-alloc-unsafe-1.1.0.tgz",
+      "name": "buffer-alloc-unsafe",
+      "version": "1.1.0",
+      "sha256": "7edd593f063d0e46d8dacc4f47dbe0ac77fcca161beea9c8e1948293ea5d8092",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "pending_exact_notice",
+      "notice_candidates": [],
+      "proposal_references": {
+        "brs": []
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4d3958a5af8e2febcc30d1b6/ret-0.1.15.tgz",
+      "name": "ret",
+      "version": "0.1.15",
+      "sha256": "4a7462b50b3184e14d3518cc0438624ad20aa21bafeb30568aede82f07ef69fe",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4e9a7ad0fe885090d3b8eabf/ms-2.0.0.tgz",
+      "name": "ms",
+      "version": "2.0.0",
+      "sha256": "362152ab8864181fc3359a3c440eec58ce3e18f773b0dde4d88a84fe13d73ecb",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4f4f9b6ab5124114d44004a1/component-emitter-1.3.1.tgz",
+      "name": "component-emitter",
+      "version": "1.3.1",
+      "sha256": "f65c306d4a782baa8535616a4593104806fa2d0c2957d3a605366c37cd0db3c9",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4f517aa2a67e295cbb877dc1/roku-deploy-3.18.5.tgz",
+      "name": "roku-deploy",
+      "version": "3.18.5",
+      "sha256": "1ab884a817749fa6f5b244b34e8bf1ce86befd4acec9d813d6843dacb586bcd7",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4f651b7db044177db089ea57/hasown-2.0.4.tgz",
+      "name": "hasown",
+      "version": "2.0.4",
+      "sha256": "e9d2b03f95573600e1c13124ce618e3142ed2c538d164595bedcd4408b8a4e4c",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/4fbcdec4d0708a26823860e0/buffer-fill-1.0.0.tgz",
+      "name": "buffer-fill",
+      "version": "1.0.0",
+      "sha256": "8177e3071eb122bf82db0c85130c063dd7341ff18a53d5dcf045b492b17b97ee",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "pending_exact_notice",
+      "notice_candidates": [],
+      "proposal_references": {
+        "brs": []
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/51a88c27379646512e8f302e/lie-3.3.0.tgz",
+      "name": "lie",
+      "version": "3.3.0",
+      "sha256": "2db8461cd4a10e2fc3588c8c55da34d33465ff81cc19c72416bbcaec7ee6a36e",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license.md"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5357ad358b8c268233dd95d2/p-try-1.0.0.tgz",
+      "name": "p-try",
+      "version": "1.0.0",
+      "sha256": "99fed4a8c1a77b52c3ca3fed495182ec87b98f82125161ee56bfe359c40254de",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/53a2bbc1ad6df234d97fb7a8/vscode-jsonrpc-10.0.2.tgz",
+      "name": "vscode-jsonrpc",
+      "version": "10.0.2",
+      "sha256": "353a714a8db21f2e015a0cbbf3bd97a848650822845b8f71b447b38de2ea16a5",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/License.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/License.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/54b82121634ce842d0ce8ef3/isarray-1.0.0.tgz",
+      "name": "isarray",
+      "version": "1.0.0",
+      "sha256": "e23c76f14f5222e07e39d89858b61e8e33f96956de9e0df3659cbdf8db950c87",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "readme_text_previously_accepted",
+      "notice_candidates": [],
+      "proposal_references": {
+        "brs": [
+          "package/README.md"
+        ],
+        "bsc": [
+          "package/README.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/54ef47b7ffa9dd237b48a5aa/buffer-crc32-0.2.13.tgz",
+      "name": "buffer-crc32",
+      "version": "0.2.13",
+      "sha256": "27d1154427f0131259994c6849888411be7d43723589e383487fd5886f53c66d",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/553d1923a91945d4e1f18c89/ansi-styles-3.2.1.tgz",
+      "name": "ansi-styles",
+      "version": "3.2.1",
+      "sha256": "7318625e1aa6768258ca472572b254711de4ac35f1ee49c4c1a9044c1f020df3",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/57bfaf404274e99f9ce6d4b2/picomatch-2.3.2.tgz",
+      "name": "picomatch",
+      "version": "2.3.2",
+      "sha256": "4c843ba015bec815ac52116162559ab7b4b4efbd3b86f7fcf38f3d770decace6",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/591a039fffe65c1889d47e34/mixin-deep-1.3.2.tgz",
+      "name": "mixin-deep",
+      "version": "1.3.2",
+      "sha256": "389a23a01feb1e0a17a8dd0e9a77584fb0c3944ff04bd7e457eeb292051cbc4d",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5948f6aa5c5a42d3b883a3ea/escalade-3.2.0.tgz",
+      "name": "escalade",
+      "version": "3.2.0",
+      "sha256": "ba2755afc0e6c6705326711fd218ebe107a527eccbd6485155fde98ed000bee7",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5a107dcc292eec41938ff1d0/isobject-3.0.1.tgz",
+      "name": "isobject",
+      "version": "3.0.1",
+      "sha256": "3cc6c92b005a644c93fbc9e3eb450b6a642bbca3443cc9dcc169152961367d37",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5a6eae92868e1898bfef7a7f/atob-2.1.2.tgz",
+      "name": "atob",
+      "version": "2.1.2",
+      "sha256": "e52d2ad4b7dc244be956d0c3512b66bb3470c8e0762274494c49a5f7afb3b9da",
+      "lots": [
+        "brs"
+      ],
+      "license": "(MIT OR Apache-2.0)",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE",
+        "package/LICENSE.DOCS"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE",
+          "package/LICENSE.DOCS"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5c75dfbbfc8e411cbdbd83ad/pascalcase-0.1.1.tgz",
+      "name": "pascalcase",
+      "version": "0.1.1",
+      "sha256": "556c9cd92f0374592aa0ba702e6c3c402bdb0b0145ffde060a8343a7b3f4a241",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5cabf99e72ecea72c5ef5360/fastq-1.20.3.tgz",
+      "name": "fastq",
+      "version": "1.20.3",
+      "sha256": "cdcbf6387484c524461ddc4c338d2acb25276c4072ecea495959178d28367fef",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5d7385b72a838cd0c043155f/immediate-3.0.6.tgz",
+      "name": "immediate",
+      "version": "3.0.6",
+      "sha256": "98c792f39650b00818c05dcc407902034dc4092f368596b37658d44f28739d11",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5e0674a4571a9045256f0404/copy-descriptor-0.1.1.tgz",
+      "name": "copy-descriptor",
+      "version": "0.1.1",
+      "sha256": "e010f2a9224a6c270ff834d740ab7ea508b5c7a086d329eb0cd641029e79b4b6",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/5e7d30dccb6243ace8cf6bc5/utf8-byte-length-1.0.5.tgz",
+      "name": "utf8-byte-length",
+      "version": "1.0.5",
+      "sha256": "afb0f76e4271dbe3bfeae359804c0149ca533254db40c59cc22f5fdd6a4b93b1",
+      "lots": [
+        "brs"
+      ],
+      "license": "(WTFPL OR MIT)",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.MIT.txt",
+        "package/LICENSE.WTFPL.txt"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE.MIT.txt",
+          "package/LICENSE.WTFPL.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6090da0896449c199c6f0d77/fs-extra-7.0.1.tgz",
+      "name": "fs-extra",
+      "version": "7.0.1",
+      "sha256": "8b28f93ef16ffc8b83e57cf3e5ce4a8124c85c27ee9cd420cf6dbe469e5d08b8",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/60d20f6e6affec294fa56ca4/parser-1.0.12.tgz",
+      "name": "@xml-tools/parser",
+      "version": "1.0.12",
+      "sha256": "cd301c11544f5f4da0272f6d3623ea39cfa68c85efe92e696d6d0be0fe629a84",
+      "lots": [
+        "bsc"
+      ],
+      "license": "Apache-2.0",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/60f71304357ed939b456a8f2/file-type-6.2.0.tgz",
+      "name": "file-type",
+      "version": "6.2.0",
+      "sha256": "2c691da5fa6cb6d1e5f8c5996979864956fd59e01f53694594e2b7ede5822077",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6151888f691a98b493c70e8d/wrap-ansi-7.0.0.tgz",
+      "name": "wrap-ansi",
+      "version": "7.0.0",
+      "sha256": "0795b3510bd2e938f6a415396de3d4f58fd76ef1f8249a07196444eaf85ca42f",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/615210f368193c605e6d057f/arr-diff-4.0.0.tgz",
+      "name": "arr-diff",
+      "version": "4.0.0",
+      "sha256": "ddb3765f2b759692dff2f3db49ba693bc14a120180149bf6c43bd76db05f659c",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/619a372bcd920fb462ca2d04/safer-buffer-2.1.2.tgz",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "sha256": "78812f65ae3b98071ce1c9bacbe0666f4220d0b2753c2a11530eb27df440a3b3",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/62c1a97b75872caf19622e2d/fill-range-7.1.1.tgz",
+      "name": "fill-range",
+      "version": "7.1.1",
+      "sha256": "1a6c3a3446cb1d693cf6b62785e2f6d8f9596305aff474dd2b31b2d8d427593c",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/637f153d21dcaa416b0a9167/strip-ansi-6.0.1.tgz",
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "sha256": "9bdb75d0bff49f156dd8c3bcb0e06b3fa96c3d88ddd4c342a4345866a40c08ca",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6382d36a631ed030d0208025/is-natural-number-4.0.1.tgz",
+      "name": "is-natural-number",
+      "version": "4.0.1",
+      "sha256": "152928ef6a0a16bbb12f9dd4f5138bc28fb55cff9dc8144053b48ee7487a5ce0",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/64c11161eb3aa43c9dcae1a2/is-binary-path-2.1.0.tgz",
+      "name": "is-binary-path",
+      "version": "2.1.0",
+      "sha256": "a076b203c5bd01082c17de903fd872d282d223aca47830047183228010c64def",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/64d2f55e1601ea75d2965c6a/brighterscript-0.73.9.tgz",
+      "name": "brighterscript",
+      "version": "0.73.9",
+      "sha256": "8c52e3df140525af2bf67654b1b26e75df2181b68bb5b8ff5ff0a06f3b60d952",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/65006f8b50dca49e060ea6a7/core-util-is-1.0.3.tgz",
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "sha256": "4430fdc71f2cf3b5e297113b9a692da2d6cff96cf84da00f0ecef5e5a6e74d0c",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/65429187afe4505a0089302d/gopd-1.2.0.tgz",
+      "name": "gopd",
+      "version": "1.2.0",
+      "sha256": "d536d0de4dd285dc1468fbb7f39334a47ee0eec9c27f9b626a6e71466c9fda82",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/658bcf3ce32a5303e80ec6c9/long-3.2.0.tgz",
+      "name": "long",
+      "version": "3.2.0",
+      "sha256": "a5b10daf8eaa2e6507a3e9e648016cdc9777857ad501917316a5228aa5f3d9cb",
+      "lots": [
+        "brs"
+      ],
+      "license": "Apache-2.0",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/65fe47d8ac6ddb18d3bdb26f/es-errors-1.3.0.tgz",
+      "name": "es-errors",
+      "version": "1.3.0",
+      "sha256": "d14dd1c35b4bd3b8aca3219fd3627eb7f3eb49cf6b4c8a7ca58b91fd7a190993",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/66e179e6155441a69cce0388/resolve-url-0.2.1.tgz",
+      "name": "resolve-url",
+      "version": "0.2.1",
+      "sha256": "88e9cb578b6373125c416cacb9f42c4896fe3e072e4b94ba6948cba70e551824",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6895dc89fe319da354cef52e/safe-regex-1.1.0.tgz",
+      "name": "safe-regex",
+      "version": "1.1.0",
+      "sha256": "621289fa8cba8059e2e73a8d916b71b03fc7aef591c0e66373765c5951f96cd2",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6ab9d73314f5861a0aa3d935/is-extendable-1.0.1.tgz",
+      "name": "is-extendable",
+      "version": "1.0.1",
+      "sha256": "42ebd9d5d0cafcb3ce0bef5f579d0ada4233772386e4f9078169e3d232082658",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6bf872fa936c1544d1f88cfc/call-bind-1.0.9.tgz",
+      "name": "call-bind",
+      "version": "1.0.9",
+      "sha256": "05d8d0c559ee3207fb9bd6de835633bfac5339c31b50968ed976d78251823f75",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6c2ec496b7496899cf6c03fe/debug-2.6.9.tgz",
+      "name": "debug",
+      "version": "2.6.9",
+      "sha256": "34ae48c66698f1f81e2a2e6e322f34e8a88b0986a3fa7b74bb5ea14c0edb1c98",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6dce0d9420e20abdbc538684/is-data-descriptor-1.0.1.tgz",
+      "name": "is-data-descriptor",
+      "version": "1.0.1",
+      "sha256": "d8ca4f59c1270346fe7cf4d37efa4ae40a28d8b38a4958c58cbef4ca55f8c005",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/6efe73f795b4743b4b7cac03/is-descriptor-1.0.4.tgz",
+      "name": "is-descriptor",
+      "version": "1.0.4",
+      "sha256": "13021c81795addbfb86e6687c5a0e2ae24a1b6f421ccddac190e8a1f8abe0e4b",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/704d6ab01fd5c32428cd9faa/fd-slicer-1.1.0.tgz",
+      "name": "fd-slicer",
+      "version": "1.1.0",
+      "sha256": "cc6823aeeb271bed49f83d2f9a47f889127554bd970503a17faa29351baf8823",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/70f8853932d42af245220e12/source-map-url-0.4.1.tgz",
+      "name": "source-map-url",
+      "version": "0.4.1",
+      "sha256": "8c05859ff55314e08ff073486a1e552a4b223fbb5e45ea5bb26746d070008281",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/7194d82855aca6df6366c32c/define-property-1.0.0.tgz",
+      "name": "define-property",
+      "version": "1.0.0",
+      "sha256": "a61a958973b476aec5401e5ceb5e3ef40ef2a24093ec2f91680f920336a98794",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/71d6b824a0b145e0d715746a/memory-fs-0.4.1.tgz",
+      "name": "memory-fs",
+      "version": "0.4.1",
+      "sha256": "2bd91d722af49b652d69c466dba2a3fcf935e35a40b69e1043a20054e61d46df",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "pending_exact_notice",
+      "notice_candidates": [],
+      "proposal_references": {
+        "brs": [
+          {
+            "path": "package/README.md",
+            "sha256": "d25b39e52c84a0748d6435fa9308e7fd0004fdb23e4bfb0407507294a9c95fc8",
+            "line": 25
+          },
+          {
+            "path": "package/README.md",
+            "sha256": "d25b39e52c84a0748d6435fa9308e7fd0004fdb23e4bfb0407507294a9c95fc8",
+            "line": 27
+          },
+          {
+            "path": "package/lib/MemoryFileSystem.js",
+            "sha256": "e4fd1a3ea5d0431732a9ee7cc9ecb4500e1249076ad255d49b3f11ce2929c14e",
+            "line": 2
+          }
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/73011255794edeeae5f585a5/use-3.1.1.tgz",
+      "name": "use",
+      "version": "3.1.1",
+      "sha256": "36ca5dde378558108ca18fa19f2719feaeaad4602262a1aa05fa88b4f05719db",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/749ea806be5243555277daa4/errno-0.1.8.tgz",
+      "name": "errno",
+      "version": "0.1.8",
+      "sha256": "5b355ab5171eb98bd3dc02700106ff43c97f9b65a9176684573b816e7964f7d5",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "readme_text_previously_accepted",
+      "notice_candidates": [],
+      "proposal_references": {
+        "brs": [
+          "package/README.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/74ac75d9e442548cea0b1146/for-each-0.3.5.tgz",
+      "name": "for-each",
+      "version": "0.3.5",
+      "sha256": "4bd2cfc8e674c93cf7abb3bd3d6fd8e388fa10324bec011223a8fa4f287185d1",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/74ecbedc0b96ddadb035b647/color-name-1.1.4.tgz",
+      "name": "color-name",
+      "version": "1.1.4",
+      "sha256": "507b7c4461e8eb941355af9a59e9a7e02cd0e7c6176b48d1809766344f3f1708",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/75bd04dd42637058690e1005/to-buffer-1.2.2.tgz",
+      "name": "to-buffer",
+      "version": "1.2.2",
+      "sha256": "fb7f547d563da95ad5f6ce742e28defe340ed78dfd6a0751cec3c9a441bbe73c",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/75c4b5ba5fbdb66783f794fe/kind-of-6.0.3.tgz",
+      "name": "kind-of",
+      "version": "6.0.3",
+      "sha256": "6c24443b5b6ca52d3dce399c1e2c27c4591c7529765513eeaa0c265b0c0e63da",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/75ccaa843bd7d42e3a95765c/ieee754-1.2.1.tgz",
+      "name": "ieee754",
+      "version": "1.2.1",
+      "sha256": "8ef14b9b397e339db89db97881fb714f49319d8f0eb1275901f45567b28f9dac",
+      "lots": [
+        "brs"
+      ],
+      "license": "BSD-3-Clause",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/76b3c59e44098a4fcefae3ca/xml2js-0.5.0.tgz",
+      "name": "xml2js",
+      "version": "0.5.0",
+      "sha256": "a4271e30f64b25b9dd10d8493ca200db842cb63325756cbb6ca4e94f9996d431",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/7972b55089ead9b3e68f25fa/is-windows-1.0.2.tgz",
+      "name": "is-windows",
+      "version": "1.0.2",
+      "sha256": "7b1128270d2aafc5a03af6e5cc5336eab331dd7cfbae805f76da6867fe8731a2",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/7b542d3f760be6d5b0c3cb8a/seek-bzip-1.0.6.tgz",
+      "name": "seek-bzip",
+      "version": "1.0.6",
+      "sha256": "88a4ec5d27846d9efbe7730d5048b4fc14c88ffd8347e439a3c190c362914648",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/7b79d17e07d4678acd18bdb7/es-define-property-1.0.1.tgz",
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "sha256": "5986b8b13121340a8b0d5c7d8f0f961aa80ef3a74515ca9cb7a78d86ed0385f7",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/7b8f2473622353ed99c3c713/decompress-4.2.1.tgz",
+      "name": "decompress",
+      "version": "4.2.1",
+      "sha256": "43c4a69712b86350d861cce7515035d50dc4b915c0ee018713ce2d999e830b1a",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/7c396c23f905131ee02ef6de/xmlbuilder-11.0.1.tgz",
+      "name": "xmlbuilder",
+      "version": "11.0.1",
+      "sha256": "8af7744b545bc3c8883589dafd5536b06194edb6ea667d5fd7f2cfee4c121c94",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/7c6c4423bfb0b06f71aef763/require-directory-2.1.1.tgz",
+      "name": "require-directory",
+      "version": "2.1.1",
+      "sha256": "703bee0844360383fe4a8792d4a5a562647426a053e7597a1d272ac554f386c8",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/7e9a1ed93d116c7c014c150e/nanomatch-1.2.13.tgz",
+      "name": "nanomatch",
+      "version": "1.2.13",
+      "sha256": "1fbce3643fc3ba1fef4a7e80ad4e3476b41b12ac7d2ef74cf4f4edafceec8eb8",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/8181c06b5f3498aacd214242/luxon-1.28.1.tgz",
+      "name": "luxon",
+      "version": "1.28.1",
+      "sha256": "51e8f5b9d80a43795d18fabe62e05403cdee8497091a06fdd23dc1dc42b1de00",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/8291bddfa8fcfcccda7880f9/has-value-0.3.1.tgz",
+      "name": "has-value",
+      "version": "0.3.1",
+      "sha256": "de562805d0b419b653f2ca54cf89d71ebdc4424ea294001490f7eb9cf2b78dc0",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/83a4147dfd38a19a47b34786/reusify-1.1.0.tgz",
+      "name": "reusify",
+      "version": "1.1.0",
+      "sha256": "2460004412100eea8e96b98f14d3dfb4e22a6628654e5431d14f974c6201ca18",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/84e4b4f3da27f1176ea9d6e1/readdirp-3.6.0.tgz",
+      "name": "readdirp",
+      "version": "3.6.0",
+      "sha256": "f1d3b6f146a9f11a0f07827b9bbfa3017d7fb1a420d37acd321ef56ba77099ca",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/86c053354a904c3c245ad71d/ignore-5.3.2.tgz",
+      "name": "ignore",
+      "version": "5.3.2",
+      "sha256": "8e9652205f5fca36dec78e11650ed998e639f5744600e1dbfc024cd627eed8bd",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE-MIT"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE-MIT"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/8793e98179168ad737f0104c/is-plain-object-2.0.4.tgz",
+      "name": "is-plain-object",
+      "version": "2.0.4",
+      "sha256": "4893fd94b7cf23cc0c936fdea4ada5d174e53adba6c72e7334b8cec0804ffdc6",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/8aec86176138a1a7d07cfb11/graceful-fs-4.2.12.tgz",
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "sha256": "4ce49e6df444e0e984000530452b68dae551d7f9aefe832dc6fbfbf583b0cc6a",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "BlueOak-1.0.0",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE.md"
+        ],
+        "bsc": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/8b9bafb7c0b78a489678d652/source-map-0.7.6.tgz",
+      "name": "source-map",
+      "version": "0.7.6",
+      "sha256": "a846beb72106a0aff68f93e5850e54523d90328d5a57ac93cb8c9f63cbebc16b",
+      "lots": [
+        "bsc"
+      ],
+      "license": "BSD-3-Clause",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/8da4323ca2a4d98a241eb120/needle-3.5.0.tgz",
+      "name": "needle",
+      "version": "3.5.0",
+      "sha256": "3090e95e3191664d98026043cad0fec9d91e428d53208c0b1a5e2fc757bcc192",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/8f02b6515e1c9cfa5b706efe/define-property-2.0.2.tgz",
+      "name": "define-property",
+      "version": "2.0.2",
+      "sha256": "0ade8d2e984ecfcdbaafc3eb236fc61d5ea71e49580676cee1a399e37d1d1d55",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/93fbc6697e3f6256b75b3c8c/inherits-2.0.4.tgz",
+      "name": "inherits",
+      "version": "2.0.4",
+      "sha256": "d94dbc6c1bb3c5ac0fb12a73ade187108fc60de273a1b754f55044eb5e24afaf",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/94d689808fb643951140191c/once-1.4.0.tgz",
+      "name": "once",
+      "version": "1.4.0",
+      "sha256": "cf51460ba370c698f68b976e514d113497339ba018b6003e8e8eb569c6fccfcf",
+      "lots": [
+        "brs"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/94d90abf311e3010635061d9/collection-visit-1.0.0.tgz",
+      "name": "collection-visit",
+      "version": "1.0.0",
+      "sha256": "86b0559c14662f08944683804c780fcef44c1a4c5e4d7a3799db4937143a5818",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/9784a9fc346c7a8afdc0be84/wrappy-1.0.2.tgz",
+      "name": "wrappy",
+      "version": "1.0.2",
+      "sha256": "aff3730d91b7b1e143822956d14608f563163cf11b9d0ae602df1fe1e430fdfb",
+      "lots": [
+        "brs"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/99bd5bbd124df125739c00d2/vscode-languageserver-protocol-3.17.5.tgz",
+      "name": "vscode-languageserver-protocol",
+      "version": "3.17.5",
+      "sha256": "7473eb2d2163f3f8bea09644f9d803789a195e596b65d3946c4157e583e3ccc8",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/License.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/License.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/9a5131196e30ef579b0c9be2/unbzip2-stream-1.4.3.tgz",
+      "name": "unbzip2-stream",
+      "version": "1.4.3",
+      "sha256": "0e762a05b919825fec9546cb5e735eda85c3b0c4bd959f748f4cb72af2da6a9f",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/9b6817a376e7d06d644fd227/vscode-uri-3.2.0.tgz",
+      "name": "vscode-uri",
+      "version": "3.2.0",
+      "sha256": "12fa4a47728ca404c3a679e351eda6c54030c8ed3dd9bc6762ab0be1bf04014b",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/9ba175477cfc8e395fda2990/jsonfile-4.0.0.tgz",
+      "name": "jsonfile",
+      "version": "4.0.0",
+      "sha256": "5fb99597f70008b05f401d4d0d522a9c18e019be5e780fa17f7bd13a3c0be0e8",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/9c0618c1f637aa7cd7df4224/typed-array-buffer-1.0.3.tgz",
+      "name": "typed-array-buffer",
+      "version": "1.0.3",
+      "sha256": "0feb415846d1ae52a89710494bfbabdef311988d9a239a29fa917d6663e561ad",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/9ff4a19ef0e2e851db6d57ef/string_decoder-1.1.1.tgz",
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "sha256": "af8262434508fa8292407f7fef4690d19eabb73387ca230b41f2a1155216963a",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a0607e53196059c810920c28/fs.walk-1.2.8.tgz",
+      "name": "@nodelib/fs.walk",
+      "version": "1.2.8",
+      "sha256": "cbf9621f69b822ce97f71e842fea8e7bf9c7e986f01285689ede282092727d3d",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a0a9db845c91217a54b9ecfc/chalk-4.1.2.tgz",
+      "name": "chalk",
+      "version": "4.1.2",
+      "sha256": "e84c643aa53e87ace6c3d368b3cddda24a2d1434a06b6dfbdb628ad2107df90a",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a2810673a1cfdbac57abf37e/end-of-stream-1.4.5.tgz",
+      "name": "end-of-stream",
+      "version": "1.4.5",
+      "sha256": "6d9c2a6030dc642b77b3a4979dfa82138cdb426d2c0e5b09626ad063e384a309",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a43a3796ef0985f8ea96ce86/lodash.isequal-4.5.0.tgz",
+      "name": "lodash.isequal",
+      "version": "4.5.0",
+      "sha256": "a3b534a55485caad0c28ce56779eb4faea13d3c23a55691eaedca6a0b9834278",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a6045ce21278fec363582492/set-function-length-1.2.2.tgz",
+      "name": "set-function-length",
+      "version": "1.2.2",
+      "sha256": "a339df70dfa3507a3fe2137464915212d69a9585d201c253b90f0c13fd952b4a",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a6f70da5ad1453af544f7e35/bl-1.2.3.tgz",
+      "name": "bl",
+      "version": "1.2.3",
+      "sha256": "1cb0f2ff94310735825f6fd032219073e77918b5ad1254d32b472af0ff5e9df1",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a7711cb227178e2b7b49ab24/is-typed-array-1.1.15.tgz",
+      "name": "is-typed-array",
+      "version": "1.1.15",
+      "sha256": "d1ef6229208ce395c816f88637e45b970f6d742d616d3c980fb0dbb679cb7690",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a786bd23a5fa9eee888681a6/yauzl-2.10.0.tgz",
+      "name": "yauzl",
+      "version": "2.10.0",
+      "sha256": "550f31835d7b64007309033dfb33571825b4ccfd92d31729749139b504c26cb1",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a8e84f6bf163eece9363c1fc/class-utils-0.3.6.tgz",
+      "name": "class-utils",
+      "version": "0.3.6",
+      "sha256": "503aa70f2c48c67a536df3379fd38bbf60b26e9335bb90643e7425992055c714",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/a9e344b8e8bd6b7aa4a917fb/vscode-languageserver-textdocument-1.0.16.tgz",
+      "name": "vscode-languageserver-textdocument",
+      "version": "1.0.16",
+      "sha256": "3d00e3f62041ffb10b220a14b057116a9812ee41e04cc7eef12a78ca46302599",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/License.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/License.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/aa9080bd197db2db8e1ef78a/supports-color-7.2.0.tgz",
+      "name": "supports-color",
+      "version": "7.2.0",
+      "sha256": "f16acafd1634624e60c24a5538004c4e168c82607f10dbe28395e9df3e7d5e4a",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/aae2505e54d25062f62c7f52/ansi-regex-5.0.1.tgz",
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "sha256": "0e0eadcdaada805db5d85b53ad5cdca0760b996ee199ec9658e7b34aa6c8e0d9",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ac125e2390970259b2d6957e/universalify-0.1.2.tgz",
+      "name": "universalify",
+      "version": "0.1.2",
+      "sha256": "8c2ab1faef3d3e88b210515b37e56bcdd39e0d02363f8b357872ca5de75dd353",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ac132f23396903cbfa13e489/define-data-property-1.1.4.tgz",
+      "name": "define-data-property",
+      "version": "1.1.4",
+      "sha256": "16304ad73df1364ca8623c28a8969de01cd7189b4f9b05668fadb598f110e4d2",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ac98134279149c7d6c170f32/object-assign-4.1.1.tgz",
+      "name": "object-assign",
+      "version": "4.1.1",
+      "sha256": "782d726a263ba7b26cced612af97b80035516df4b0cd788524e7b2cebc4e29ed",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ad91dc80191b61abc1783f5e/debounce-promise-3.1.2.tgz",
+      "name": "debounce-promise",
+      "version": "3.1.2",
+      "sha256": "1092728d090834532b5f4a7ae528f2202ba66b71493bfb3145ec858f5ebb13d1",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ae59e0292f845f79ef23bc48/p-reflect-1.0.0.tgz",
+      "name": "p-reflect",
+      "version": "1.0.0",
+      "sha256": "1ff74c6febc470117fe12bf252ad819b29c6ca6a2b4f0dfdca564f1c3a9bcc05",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ae9dd2a34eca71d9a629b1af/safe-buffer-5.2.1.tgz",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "sha256": "5d181804516c4a693a384272a7bd0e42d17e0d4b301ccfbe408669ccafdcb3e8",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/af34b485e88d7fc5e7eff9a9/tar-stream-1.6.2.tgz",
+      "name": "tar-stream",
+      "version": "1.6.2",
+      "sha256": "273adadac99e55bc458f33a16927cd815967d13021b76906e375972cfbd4e2b5",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b0a25fd7e71e401af848c92f/has-flag-3.0.0.tgz",
+      "name": "has-flag",
+      "version": "3.0.0",
+      "sha256": "ed4b713220dc22ae02d063c210225ee2274a7905c9cd7db041ba6ef511a9e0ea",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b0aa72784459d36bf515e099/arr-union-3.1.0.tgz",
+      "name": "arr-union",
+      "version": "3.1.0",
+      "sha256": "77b44fdf330e520dee618cef90a37f6c8d2dd876ff267aed5e7474db0d762ccb",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b1349f063a17069f3d26f20a/get-proto-1.0.1.tgz",
+      "name": "get-proto",
+      "version": "1.0.1",
+      "sha256": "eb2cc52afb1f1fd82c5fc2a58c2380f0f16fdcdb5631538f3c66887435d70681",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b3cf312f37f5afcd480972c0/decompress-tarbz2-4.1.1.tgz",
+      "name": "decompress-tarbz2",
+      "version": "4.1.1",
+      "sha256": "89adaa23de225dd12c791178f5fbd51e3787f5be8bcf630a4f47cf290e8b3c18",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b497d79b131e5989dccc256c/union-value-1.0.1.tgz",
+      "name": "union-value",
+      "version": "1.0.1",
+      "sha256": "e5c8fb011e6aeadb3d8d68db81c356a6e7e48dedebe31465de45dabe21e13203",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b656c9a9c3079cf288f734ab/regexp-to-ast-0.5.0.tgz",
+      "name": "regexp-to-ast",
+      "version": "0.5.0",
+      "sha256": "19a7f98b1610fb450eb0f584374ecae2d200f84c102f1ea6860c249b2c910c08",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b6a6bf50ccbf082a189a3f87/object.pick-1.3.0.tgz",
+      "name": "object.pick",
+      "version": "1.3.0",
+      "sha256": "8000226024d4532fbe482d4b9631e9562ecbcc496d7869d52eebc7b9d3f3ee0b",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b903e6f2472ce3b8f1dfc6ad/is-stream-1.1.0.tgz",
+      "name": "is-stream",
+      "version": "1.1.0",
+      "sha256": "9dd833c75e16693641970a1c2c0aa6dd5f5da392424e23494ed9ba20311c381f",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/b9d82c018f9f4e7befee423b/pify-2.3.0.tgz",
+      "name": "pify",
+      "version": "2.3.0",
+      "sha256": "74a52c931eea5d226f6a04deb6e138f1a9896abcc64fc1c597f83d19a7b20530",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/bdb468ac1e455105af95ad7a/escape-string-regexp-1.0.5.tgz",
+      "name": "escape-string-regexp",
+      "version": "1.0.5",
+      "sha256": "e50c792e76763d0c74506297add779755967ca9bbd288e2677966a6b7394c347",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/beadb806adf29b91c4426d8d/fs.scandir-2.1.5.tgz",
+      "name": "@nodelib/fs.scandir",
+      "version": "2.1.5",
+      "sha256": "a924bfa317c78e8bdbb0bd361522aba431fffe0878bf3699a8cb35a6e50cf94c",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/bef717b0b009f43af9ad038f/p-limit-1.3.0.tgz",
+      "name": "p-limit",
+      "version": "1.3.0",
+      "sha256": "c2fdcbbe99cec5a0ef58f887e690f8dd5dff21f5fbad138a9a3f1121c50cc150",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c0ac90450a63274b08a7ad84/string-width-4.2.3.tgz",
+      "name": "string-width",
+      "version": "4.2.3",
+      "sha256": "adbb4fb1b26e8069af99adff0079369c93f17cf887b91086691d671ddbd52934",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c24e0c7f8a51e6644fede62e/which-typed-array-1.1.24.tgz",
+      "name": "which-typed-array",
+      "version": "1.1.24",
+      "sha256": "3e402092eb6a3415a2744c2da78fdbfaec7cbbe8159aaf16b2d743daf516c4f7",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c280721773c3a641c552b794/vscode-languageserver-9.0.1.tgz",
+      "name": "vscode-languageserver",
+      "version": "9.0.1",
+      "sha256": "6cd7f463ae7872e588a4dd5ed5149475fe32e53517509a81e715eb0540602412",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/License.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/License.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c2f52306d48637bfbb4a3369/available-typed-arrays-1.0.7.tgz",
+      "name": "available-typed-arrays",
+      "version": "1.0.7",
+      "sha256": "8b140e0fa3fede3d81d1dffcc400c9755d7388e8a4add228487f5e20c9cf7863",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c32de60b5c78c9ef8ef90904/chevrotain-7.1.1.tgz",
+      "name": "chevrotain",
+      "version": "7.1.1",
+      "sha256": "9cbea943f1aef15a1054d3e3d8f0cfb3736720ae77a926df9a83207f6bf522af",
+      "lots": [
+        "bsc"
+      ],
+      "license": "Apache-2.0",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c3cf6a83b3c8f3001dbd7eb4/through-2.3.8.tgz",
+      "name": "through",
+      "version": "2.3.8",
+      "sha256": "16b27a8c0fb13e5727356b328d72dbbc5f20bd909252f14d19da344e9354573e",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.APACHE2",
+        "package/LICENSE.MIT"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE.APACHE2",
+          "package/LICENSE.MIT"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c478e10ebddc3412b4073754/isarray-2.0.5.tgz",
+      "name": "isarray",
+      "version": "2.0.5",
+      "sha256": "72bae463b81a604b4a118c00012c76ee9b8d155b9da62d1f362876c9f8b5f793",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c5e9526b21c7dfa66013b656/is-glob-4.0.3.tgz",
+      "name": "is-glob",
+      "version": "4.0.3",
+      "sha256": "3fe453fb193bb58f6f0505dfb1151230935380b5b55e1f9864261c2aafc1bec6",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c8fc384a78358168211d05a3/prr-1.0.1.tgz",
+      "name": "prr",
+      "version": "1.0.1",
+      "sha256": "2b8e3e77385e7f4e938e8e5f37cbe12a384adb9d95cac13f81f98a6e9b4c6752",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/c906d780efce499543d88b22/braces-3.0.3.tgz",
+      "name": "braces",
+      "version": "3.0.3",
+      "sha256": "1cd18e862c8640b4568b1425a7df4ee030ff201d45b2da8f9f222d2987494ffc",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ca1950800ea69ce25428eb11/fs-extra-8.1.0.tgz",
+      "name": "fs-extra",
+      "version": "8.1.0",
+      "sha256": "00ec4773cc69539a5afe617a867ca846dfe8e9ecd8bd8838e2575a24b95eb158",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/cb5d67184953215f824f766f/yargs-parser-20.2.9.tgz",
+      "name": "yargs-parser",
+      "version": "20.2.9",
+      "sha256": "994046f2e604573b22425e39a926f60fc53f778020144de461d3b2b6a8ac1105",
+      "lots": [
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/cba380c284887fb1728cc22f/fs-constants-1.0.0.tgz",
+      "name": "fs-constants",
+      "version": "1.0.0",
+      "sha256": "e7936d7e1b24475bd59312c4005f30d42539627dfc1c4f5dfe2326d7b7c7c5fa",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/cbb211596e8fbc49d8419359/xmldoc-1.3.0.tgz",
+      "name": "xmldoc",
+      "version": "1.3.0",
+      "sha256": "3ac6d877165eb356f3024dd7203443b92cfd656e400c22c7d78b8fd914c09dae",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/cc29d3b65c4da0088373782a/extend-shallow-2.0.1.tgz",
+      "name": "extend-shallow",
+      "version": "2.0.1",
+      "sha256": "1b7c9a6b7c7a3d812460eaee0561d0b367ece710fcdc8a2b1e3c078ee8ed6a25",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/cdb07dac22404f5adb8e2543/ansi-styles-4.3.0.tgz",
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "sha256": "2c539a46d85ab6033183997434d2d9a5ca2ceefc12b4db9022f564784cd7987f",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/cf29a6e7ebbeb02b125b20fd/is-fullwidth-code-point-3.0.0.tgz",
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0",
+      "sha256": "6f415dae5dc6070f1b42daee6165eab941a97101982305facc8bafdaf300bc4a",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/d069e2e83e1470b4dbbfd739/pinkie-promise-2.0.1.tgz",
+      "name": "pinkie-promise",
+      "version": "2.0.1",
+      "sha256": "92b6c810617351cb03c62b39fa6241003e5da043074561448b9f08ff4f93ad14",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/d297c5cde81e0d6247248026/y18n-5.0.8.tgz",
+      "name": "y18n",
+      "version": "5.0.8",
+      "sha256": "d43743bad3a7cb3af5d3b6bf70fd32fe3923ea86e4148109c6dd0126deada769",
+      "lots": [
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/d410b40551614bfa74aadc3a/is-callable-1.2.7.tgz",
+      "name": "is-callable",
+      "version": "1.2.7",
+      "sha256": "1b5c6e4e8ab142a6857fca2fb79d880ba64f2c4ad87907b583934d04b503c3a1",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/d5c0cd77027625aa2199bdec/has-symbols-1.1.0.tgz",
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "sha256": "4460c7532f28b8df2ddc9a1ec17816d43c24d4b9591dc6c5936b82f7f86ae7c5",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/d5fa9e96ebf18279fce8c3a1/decompress-unzip-4.0.1.tgz",
+      "name": "decompress-unzip",
+      "version": "4.0.1",
+      "sha256": "d252447776fd1928a1e8d8379ff57653dc1d649f930d3af96d6dfbeefa78c643",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/da8c7a1142fe513b5c7136c3/bslib-0.1.1.tgz",
+      "name": "@rokucommunity/bslib",
+      "version": "0.1.1",
+      "sha256": "b1167e914bc7e3ae69ec84dff7186fd733eb89b09eda4333312a7c2a7ba9fb89",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/db0df547b489b6278926742d/make-dir-1.3.0.tgz",
+      "name": "make-dir",
+      "version": "1.3.0",
+      "sha256": "c1b63fed665db11f6d87b9e2417be61ea9b915cd16f90f7075689563d647b5be",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/db85ec0b19846d1c040dbcff/kind-of-4.0.0.tgz",
+      "name": "kind-of",
+      "version": "4.0.0",
+      "sha256": "d5c72f5a2a7a520b74e67779387d75ce6d7ed16cf0c9931303f4e4038079dc29",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/de5fab6f5e48396b54854d07/jszip-3.10.2.tgz",
+      "name": "jszip",
+      "version": "3.10.2",
+      "sha256": "4ee15dcb3f5433b736a41d091bcad37facee4a4aa96f9e21194789da886ac226",
+      "lots": [
+        "bsc"
+      ],
+      "license": "(MIT OR GPL-3.0-or-later)",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/lib/license_header.js",
+        "package/LICENSE.markdown"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/lib/license_header.js",
+          "package/LICENSE.markdown"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/de8b943a9421b60adb39ad7b/process-nextick-args-2.0.1.tgz",
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "sha256": "425bf8c725d23bc5ac76bcedd10d9cdbbd6354c7273dd7def44417cfbca8889b",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license.md"
+        ],
+        "bsc": [
+          "package/license.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e1c6e80aa2299621fe980bc5/is-number-3.0.0.tgz",
+      "name": "is-number",
+      "version": "3.0.0",
+      "sha256": "c4ad5fbaebeb2e367b73366a71016c31d7f0554a955f0017127e749f4b5c37a7",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e1f0a4efdc2c84c773329dab/iconv-lite-0.6.3.tgz",
+      "name": "iconv-lite",
+      "version": "0.6.3",
+      "sha256": "7127ec148f994f031eff658a50dc0629f6010775a8202213b0526ec5e30fc8f4",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e212c1f0fcb8cd971ee6ce32/pako-1.0.11.tgz",
+      "name": "pako",
+      "version": "1.0.11",
+      "sha256": "0d4028dc0352a740c30cbfd772917f2744986d42bfa0b06ec7642bffe7ad3941",
+      "lots": [
+        "bsc"
+      ],
+      "license": "(MIT AND Zlib)",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e32eee1aff1b77659d33dbe9/map-visit-1.0.0.tgz",
+      "name": "map-visit",
+      "version": "1.0.0",
+      "sha256": "f16e5cdde4bf6b419826fdd7657b5ff599b424b866251db4187dea2a41f6d0a5",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e33f356677ebe9c8569d10cd/decompress-targz-4.1.1.tgz",
+      "name": "decompress-targz",
+      "version": "4.1.1",
+      "sha256": "8273f5414324802953f2a067f0fa3f5e09d5e88ce8b3af92e7999e34817689b5",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/license"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/license"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e350a27e483a7bc4f2952a5d/is-number-7.0.0.tgz",
+      "name": "is-number",
+      "version": "7.0.0",
+      "sha256": "7b75c1057198cf97696909a9bee176c9c5e9bcb5b03bf3ecef2f484defadd51e",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e36b415702d69da42f5b9cdc/sax-1.6.1.tgz",
+      "name": "sax",
+      "version": "1.6.1",
+      "sha256": "6e9abf03478608b80894bb8b6421271a0e583504f785f749a700d6bb35be85bd",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "BlueOak-1.0.0",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE.md"
+        ],
+        "bsc": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e413142cda1bd6f8055fa123/is-extendable-0.1.1.tgz",
+      "name": "is-extendable",
+      "version": "0.1.1",
+      "sha256": "eb342b3dbc0586b3b0fecbb75f1758ee70f8c340c3f54ca5e0306d06030fc989",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e53e8fe313e0a69d180c5bd2/base-0.11.2.tgz",
+      "name": "base",
+      "version": "0.11.2",
+      "sha256": "40b19256da00763327b8a914f013c4df34d3b7b89be0d84ae804a321ce580372",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e65e15c9947ce8b67f943c59/run-parallel-1.2.0.tgz",
+      "name": "run-parallel",
+      "version": "1.2.0",
+      "sha256": "6ba231f5377e0b18ef7ab0c65ca895708e21f1abff5999b24629436b0ff77ac8",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e6822d4990d34de85ed335f3/vscode-languageserver-protocol-3.18.7.tgz",
+      "name": "vscode-languageserver-protocol",
+      "version": "3.18.7",
+      "sha256": "bea7ad2832c19817803aa1dee7fe5e5052f9c6d055289f3598a64e13db6fbbf1",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/License.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/License.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e7924d2ae216fafab829ed41/has-property-descriptors-1.0.2.tgz",
+      "name": "has-property-descriptors",
+      "version": "1.0.2",
+      "sha256": "0219bbd8f32e268eeb6efff55a2c6ff2d502098f49c583ff023b2d9d5a8bfa87",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/e9e66ce4bb375ad0a2b075a9/normalize-path-3.0.0.tgz",
+      "name": "normalize-path",
+      "version": "3.0.0",
+      "sha256": "0b983cca55c555cdc0e919ed5ecd0e4648f6e303f9dffeb449f1ad760d4f84fe",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/eb93fb8b3e97e7212bd5cc1c/to-regex-range-5.0.1.tgz",
+      "name": "to-regex-range",
+      "version": "5.0.1",
+      "sha256": "a63a255ec20a935c3a3334a6645f9245db36e2319ddf1eb6bc0eab2bfe5b42d7",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ec4c265eb3a3c8bf82871321/for-in-1.0.2.tgz",
+      "name": "for-in",
+      "version": "1.0.2",
+      "sha256": "4e7da30d44cd6cf66e4883328d6ced16fa83a5da11bbe46b4837ddfd526fa85e",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ecca6d2fc53472a705773233/fast-glob-3.3.3.tgz",
+      "name": "fast-glob",
+      "version": "3.3.3",
+      "sha256": "5571ed1750bd1e77a0e4b5fea6e9afb3f2eb390a9576358c9aaacd04d3f60de8",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ed54f5ddf9a3a2d2a91a2a42/chokidar-3.6.0.tgz",
+      "name": "chokidar",
+      "version": "3.6.0",
+      "sha256": "39f16d8239687a4d250ab91a96e10d946f82e1d9d039258fb35597c087daf7e2",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ed71cdc47eea5fdc46e66230/function-bind-1.1.2.tgz",
+      "name": "function-bind",
+      "version": "1.1.2",
+      "sha256": "704402651b02a1454f17d445fc7dd716efc282d059407126d58ef30a47e807aa",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ef613dfae2dcdbb32def5f29/static-extend-0.1.2.tgz",
+      "name": "static-extend",
+      "version": "0.1.2",
+      "sha256": "d49ef864ff022866341aa57a8a9bb3a67b61ca1044562fdac1e6cd81633b8fc3",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ef67d27a784cc361d9313547/color-name-1.1.3.tgz",
+      "name": "color-name",
+      "version": "1.1.3",
+      "sha256": "b0ef3371fb2563cbeb6379f1639dc2a8c0a895d1d48ac72c7ad43c5ff409784e",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/efd2d89fa5406fadf382d980/object-copy-0.1.0.tgz",
+      "name": "object-copy",
+      "version": "0.1.0",
+      "sha256": "1cb8c20150d427b2fec17bd68d09632f950a60991e5e3e25fc6d822f06bea9ac",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f20b870590b02a716161d1eb/eventemitter3-4.0.7.tgz",
+      "name": "eventemitter3",
+      "version": "4.0.7",
+      "sha256": "703cdecfa6951d9ad258f615ab96895750add3cb2d95e3727837b78709975de8",
+      "lots": [
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f29d00524e173838087b04a2/readable-stream-2.3.8.tgz",
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "sha256": "1648613948f68ac9cbbe8f72a3f93a67ecdb862ffb57946a2c0bbb5a1479a532",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f2aed51203095b827cb5c7d5/merge2-1.4.1.tgz",
+      "name": "merge2",
+      "version": "1.4.1",
+      "sha256": "b8381291c9b3c859c5b58e75da8bdde64b424344054893c774c68c3c443d7881",
+      "lots": [
+        "brs",
+        "bsc"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ],
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f32fde57d4106428b29f54a9/map-cache-0.2.2.tgz",
+      "name": "map-cache",
+      "version": "0.2.2",
+      "sha256": "41c29927cd11bedb0b997af2117d65842f22287db9c4da9c13f4848e7c004f3d",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f5b42c5d543b500bf332cee2/chevrotain-7.1.2.tgz",
+      "name": "chevrotain",
+      "version": "7.1.2",
+      "sha256": "a289054ae4a59bb2275593bb2cb2837372baac5e840b525a32586d4f4987d77f",
+      "lots": [
+        "bsc"
+      ],
+      "license": "Apache-2.0",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.txt"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE.txt"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f5f4a349aa2cfdf448548a7e/get-intrinsic-1.3.0.tgz",
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "sha256": "662e27e54e00fe46fbb08f9f4aacb054e3695dbe72cc14b436613fbcfb780544",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f65a52494e0c972de6aedaee/semver-7.8.6.tgz",
+      "name": "semver",
+      "version": "7.8.6",
+      "sha256": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+      "lots": [
+        "bsc"
+      ],
+      "license": "ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "bsc": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f66587767191ba1de89e871a/to-object-path-0.3.0.tgz",
+      "name": "to-object-path",
+      "version": "0.3.0",
+      "sha256": "c830bc5c3e8538866d41d5e4e952e52509c3af04df33737319a662dad106c406",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f793eed505d0bebb86121bfa/truncate-utf8-bytes-1.0.2.tgz",
+      "name": "truncate-utf8-bytes",
+      "version": "1.0.2",
+      "sha256": "317ae6326a50e6c63b6325e9d7d90881382fd22b6351c546c3f36be58eabeb64",
+      "lots": [
+        "brs"
+      ],
+      "license": "WTFPL",
+      "state": "pending_exact_notice",
+      "notice_candidates": [],
+      "proposal_references": {
+        "brs": []
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f7def0b71d7abe8acc44d7ce/brs-0.45.0.tgz",
+      "name": "brs",
+      "version": "0.45.0",
+      "sha256": "e1b55d9775407ddd53566b0ce60081892899ead36cc69b5830b3a329044903fa",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f8d62cd9078c5b2f86585384/uuid-8.3.2.tgz",
+      "name": "uuid",
+      "version": "8.3.2",
+      "sha256": "f630703647a5821c735a542edcf8d26c989724efe9d9912ab6f6836a1e79924a",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f8e51d1899608ce0590dfc67/isobject-2.1.0.tgz",
+      "name": "isobject",
+      "version": "2.1.0",
+      "sha256": "626c7518d53309aa1e0ef7cdb5f27bbc4fa80b3158074140a2157e26af0eae91",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/f9d540a6de3afe80055913f4/sanitize-filename-1.6.5.tgz",
+      "name": "sanitize-filename",
+      "version": "1.6.5",
+      "sha256": "5a19e1f363451b9245ef8ffd6e7d942da0ac66a526b85f68dab37f4eb70de27d",
+      "lots": [
+        "brs"
+      ],
+      "license": "WTFPL OR ISC",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE.md"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE.md"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/fb2b3df7b53dea9a382b1fc0/call-bound-1.0.4.tgz",
+      "name": "call-bound",
+      "version": "1.0.4",
+      "sha256": "32086f492fedf1b9b34811f2ee50ca2cca53da5c783f7cd5f939d3f1e86bbd32",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/fc85ed6f0124e474cfc84c32/math-intrinsics-1.1.0.tgz",
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "sha256": "b8c2c35575493dc086df88cfc468a9e2651b6617336480ab3f00fcf853f443a7",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    },
+    {
+      "path": "npm/ffee55153721243a158f76e1/possible-typed-array-names-1.1.0.tgz",
+      "name": "possible-typed-array-names",
+      "version": "1.1.0",
+      "sha256": "c29791211b8e2f181c049247214843292380e4134c140c5105376b7c6ae3e3c7",
+      "lots": [
+        "brs"
+      ],
+      "license": "MIT",
+      "state": "named_candidate_only",
+      "notice_candidates": [
+        "package/LICENSE"
+      ],
+      "proposal_references": {
+        "brs": [
+          "package/LICENSE"
+        ]
+      },
+      "use_authorization": "pending",
+      "redistribution": "pending"
+    }
+  ],
+  "legal_approval": false
+}

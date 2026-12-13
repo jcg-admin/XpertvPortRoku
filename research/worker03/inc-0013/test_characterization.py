@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / 'research/worker03/inc-0012/evidence'))
 import acquire_x02 as ac
 import offline_provision as op
 import native_activation as na
+import private_node_restore as pn
 import audit_inputs as ai
 
 
@@ -92,6 +93,45 @@ class A02(unittest.TestCase):
             restore.assert_called_once()
             self.assertEqual(restore.call_args.args[3],dest)
             self.assertFalse(dest.exists())
+
+    def test_private_receipt_rejects_tampered_bytes_with_fixed_digest(self):
+        # La identidad fijada se proporciona como parámetro, pero el documento
+        # sintético no coincide. El gate real no observa el anfitrión.
+        self.fixture.write_bytes(b'{"synthetic":true}')
+        dest=self.base/'new'
+        with patch.object(op,'observe_host') as host, patch.object(op,'restore_node') as restore:
+            with self.assertRaisesRegex(ValueError,'adjudicación incorrecta'):
+                pn.restore('brs', self.base, self.fixture, pn.RECEIPT_SHA256, dest)
+            host.assert_not_called(); restore.assert_not_called()
+        self.assertFalse(dest.exists())
+
+    def test_normal_entry_gate_composition_with_pending_operation(self):
+        # Documento sintético sin autoridad real. Se ejecutan los gates de
+        # bytes, perfil y anfitrión; se sustituyen sólo las sondas externas y
+        # el restaurador, que no instala ni escribe en el destino.
+        original=self.base/'original'; original.write_bytes(b'fixture')
+        plan={'required_unique':1,'entries':[{'file':'original','hashes':{'sha256':digest(b'fixture')}}],
+              'lots':{'brs':{'files':['original']}}}
+        planpath=self.base/'plan.json'; planpath.write_text(json.dumps(plan))
+        snap={'platform':'linux-x86_64','os_id':'debian','os_version':'13','libc':['glibc','2.41'],
+              'tools':{'node':{'path':'/fixture/node','sha256':'a'*64}, 'npm':{'path':'/fixture/npm','sha256':'b'*64}}}
+        doc={'synthetic_non_operational':True,'plan_sha256':op.sha(planpath),
+             'requested_decisions':{'internal_use':'approved','host':'approved','normal_installation':'pending',
+                                    'redistribution':'pending','activation':'pending'},
+             'entries':{'original':{'sha256':digest(b'fixture'),'disposition':'approved_for_internal_use',
+                                    'license':'fixture','notice_reference':'fixture'}},
+             'hosts':{'brs':{'disposition':'approved_for_installation','abi_evidence_sha256':'c'*64,
+                       'provenance_evidence_sha256':'d'*64,'snapshot':snap,'profile_id':op.OP_NODE,
+                       'profile_contract_sha256':op.PROFILE_CONTRACT_SHA256}}}
+        self.fixture.write_text(json.dumps(doc)); dest=self.base/'new'
+        argv=['offline_provision.py','brs',str(self.base),str(self.fixture),str(dest),
+              '--approval-sha256',op.sha(self.fixture),'--profile',op.OP_NODE]
+        with patch.object(op,'PLAN',planpath), patch.object(op,'observe_host',return_value=snap), \
+             patch.object(op,'require_version'), patch.object(op.platform,'libc_ver',return_value=('glibc','2.41')), \
+             patch.object(op,'restore_node') as restore, patch.object(sys,'argv',argv):
+            with self.assertRaises(FileNotFoundError): op.main()
+            restore.assert_called_once()
+        self.assertFalse(dest.exists())
 
     def test_proposal_decisions_do_not_grant_activation(self):
         for lot in ('brs','bsc'):
@@ -177,6 +217,27 @@ class A03(unittest.TestCase):
         self.assertTrue(result['matched'])
         self.assertEqual(result['writable_by_group_or_other'],1)
 
+    def test_symlink_substituted_after_path_check_rejected(self):
+        # Barrera justo después de safe_path, antes de abrir el descriptor.
+        real=ac.safe_path
+        def barrier(root,name):
+            path=real(root,name)
+            if path==self.file:
+                external=self.base/'external'; external.write_bytes(b'ABCD')
+                path.unlink(); path.symlink_to(external)
+            return path
+        with patch.object(ac,'safe_path',side_effect=barrier):
+            with self.assertRaises(OSError): ac.verify(self.row,self.root)
+
+    def test_directory_rename_after_open_pins_descriptor(self):
+        # El descriptor abierto conserva el inode; no garantiza que la ruta
+        # conserve su identidad para un consumidor que la reabra más tarde.
+        with ac.open_original(self.root,'node') as stream:
+            self.root.rename(self.base/'old'); self.root.mkdir()
+            (self.root/'node').write_bytes(b'WXYZ')
+            self.assertEqual(stream.read(),b'ABCD')
+        self.assertEqual(self.file.read_bytes(),b'WXYZ')
+
     def test_activation_interval_executable_swap_observed_by_double(self):
         # El doble de subprocess lee bytes; nunca ejecuta el archivo sustituido.
         dest=self.base/'dest'; cli=dest/'node_modules/.bin/brs'; cli.parent.mkdir(parents=True)
@@ -221,6 +282,10 @@ class A04(unittest.TestCase):
     def test_generic_notice_not_a_version_specific_reference(self):
         a=list(notice_authorities()); a[0]['records'][0]['notice_candidates']=['MIT']
         with self.assertRaisesRegex(ValueError,'específica'): trace_notices(*a)
+
+    def test_generic_package_notice_substituted(self):
+        a=list(notice_authorities()); a[0]['records'][0]['notice_candidates']=['package/GENERIC-LICENSE']
+        with self.assertRaisesRegex(ValueError,'no coincide'): trace_notices(*a)
 
     def test_missing_pending(self):
         a=list(notice_authorities()); a[2]['records'].pop()
@@ -280,6 +345,12 @@ class A06(unittest.TestCase):
         (self.payload/'a').write_bytes(b'aaaa'); self.plan['entries'][0]['hashes']={}
         p,r=self.cli(); self.assertEqual(p.returncode,2); self.assertEqual(r['verified'],0)
         self.assertEqual(r['entries'][0]['status'],'failed')
+    def test_invalid_path_has_failed_status(self):
+        self.plan['entries'][0]['file']='../outside'; self.plan['lots']['fixture']['files'][0]='../outside'
+        p,r=self.cli(); self.assertEqual(p.returncode,2)
+        self.assertEqual(next(x['status'] for x in r['entries'] if x['file']=='../outside'),'failed')
+        self.assertFalse((self.base/'outside').exists())
+
     def test_report_no_overwrite(self):
         self.report.write_bytes(b'previous'); self.planfile.write_text(json.dumps(self.plan))
         p=subprocess.run([sys.executable,'-B',str(ROOT/'build/toolchain/acquire_x02.py'),str(self.planfile),str(self.payload),'verify','fixture','--report',str(self.report)],capture_output=True)

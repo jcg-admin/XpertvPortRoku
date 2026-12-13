@@ -1,0 +1,55 @@
+{
+  "reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "sources": [
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+      "blob": "a24c4522991efe8d23d91e3fa8d01a90c01f07c7"
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "blob": "ebe27ca7413ef48b569dd998e249c8c4c033e096"
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "blob": "427408e1d1fdd5c46b264a3e70365f6c0dbabe41"
+    },
+    {
+      "path": "build/toolchain/private_node_restore.py",
+      "sha256": "ce842d1231ead9bb0d3fe256a4174478d14e70411981d7da49b14f5482c58274",
+      "blob": "db85e5ec0a6f49fe6f0be933e3b6f3e053f6eea7"
+    },
+    {
+      "path": "research/worker03/inc-0012/evidence/audit_inputs.py",
+      "sha256": "dc089b6221b3e2f0a8039de79ccd8a2bd8704cbecb64d001faebc51d6c4bb3cd",
+      "blob": "479b1dde6fb93ee628ff0579488d43df2a571052"
+    },
+    {
+      "path": "research/worker03/inc-0012/evidence/test_admission_proposals.py",
+      "sha256": "e160ac81fb39641d8dc6b21b6c12c2fdf824a498f10ee6ef16e9613dcefa6bfc",
+      "blob": "adf92c084f0c02eb6eb62a133ee2887ef85db8c1"
+    },
+    {
+      "path": "research/runs/coord-0030/receive.py",
+      "sha256": "43b9416739502fadb817de3f362ae272d6d4b89226ec6d8a2002d04ce5a64e38",
+      "blob": "2182a38ecf55648c5ff97f3622a76f235e3973cd"
+    },
+    {
+      "path": "research/workspace-evolution.json",
+      "sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+      "blob": "8ff876199d0139a291514ef2dbfec52b5b4636a8"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "blob": "74a1daaf7378a8c18e29f06398d954fd44084da5"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "blob": "3751091c55d4067578b10113c8e151b1c3fd3e1f"
+    }
+  ]
+}

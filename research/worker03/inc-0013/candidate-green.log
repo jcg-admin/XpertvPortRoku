@@ -1,0 +1,12 @@
+test_reject_ambiguous_document (__main__.Contract.test_reject_ambiguous_document) ... ok
+test_reject_duplicate_inventory_rows (__main__.Contract.test_reject_duplicate_inventory_rows) ... ok
+test_reject_duplicate_lot_membership (__main__.Contract.test_reject_duplicate_lot_membership) ... ok
+test_reject_mutation_during_cli_probe_before_export (__main__.Contract.test_reject_mutation_during_cli_probe_before_export) ... ok
+test_reject_nonobject_document (__main__.Contract.test_reject_nonobject_document) ... ok
+test_reject_swap_before_cli_probe (__main__.Contract.test_reject_swap_before_cli_probe) ... ok
+test_validated_stage_before_consumer_still_independent (__main__.Contract.test_validated_stage_before_consumer_still_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+OK

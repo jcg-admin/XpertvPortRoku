@@ -1,0 +1,74 @@
+diff --git a/build/toolchain/acquire_x02.py b/build/toolchain/acquire_x02.py
+index a24c452..7021a18 100644
+--- a/build/toolchain/acquire_x02.py
++++ b/build/toolchain/acquire_x02.py
+@@ -22,8 +22,13 @@ def sha(path, algorithm='sha256'):
+ 
+ def selected(plan, lots):
+     entries = {r['file']: r for r in plan['entries']}
+-    if len(entries) != plan['required_unique']:
++    if (len(entries) != plan['required_unique'] or
++            len(entries) != len(plan['entries'])):
+         raise ValueError('Inventario inconsistente')
++    for lot in plan['lots'].values():
++        files = lot['files']
++        if len(files) != len(set(files)) or not set(files) <= entries.keys():
++            raise ValueError('Pertenencia de lote inconsistente')
+     names = (set(entries) if 'all' in lots else
+              set().union(*(set(plan['lots'][lot]['files']) for lot in lots)))
+     return [entries[n] for n in sorted(names)]
+diff --git a/build/toolchain/native_activation.py b/build/toolchain/native_activation.py
+index 427408e..2d75d14 100644
+--- a/build/toolchain/native_activation.py
++++ b/build/toolchain/native_activation.py
+@@ -64,8 +64,14 @@ def exports(approval):
+             expected_tree = record.get('installed_tree_sha256', '')
+             if not re.fullmatch('[0-9a-f]{64}', expected_tree):
+                 raise ValueError('Falta identidad del árbol instalado')
+-            if node_tree_identity(root)['sha256'] != expected_tree:
+-                raise ValueError('Identidad del árbol instalado incorrecta')
++            def revalidate():
++                # Acota intervalos de cambio observables. No fija descriptores
++                # de ejecución ni demuestra resistencia a carreras hostiles.
++                if (sha(node.resolve(strict=True)) != record['node_sha256'] or
++                        sha(path.resolve(strict=True)) != record['executable_sha256'] or
++                        node_tree_identity(root)['sha256'] != expected_tree):
++                    raise ValueError('Identidad del árbol instalado incorrecta')
++            revalidate()
+             bound['node'] = node.resolve()
+             bound[lot] = path.resolve()
+             node_version = 'v22.16.0' if profile == OP_NODE else 'v24.22.3'
+@@ -76,7 +82,9 @@ def exports(approval):
+             node_pair = (node.resolve(), profile)
+             expected = {'brs': '0.45.0', 'bsc': '0.73.9'}[lot]
+             cli_env = dict(os.environ, PATH=str(node.parent) + os.pathsep + os.environ.get('PATH', ''))
++            revalidate()
+             version = subprocess.check_output([str(path), '--version'], text=True, env=cli_env, cwd=root).strip()
++            revalidate()
+             if record.get('version') != expected or not re.search(r'(?<![0-9.])' + re.escape(expected) + r'(?![0-9.])', version):
+                 raise ValueError('CLI incompatible con perfil')
+             # Los arneses históricos aún usan rutas hermanas; no crear enlaces automáticamente.
+diff --git a/build/toolchain/offline_provision.py b/build/toolchain/offline_provision.py
+index ebe27ca..6fca347 100644
+--- a/build/toolchain/offline_provision.py
++++ b/build/toolchain/offline_provision.py
+@@ -87,7 +87,18 @@ def load_approval(path, expected):
+         raw = stream.read()
+     if hashlib.sha256(raw).hexdigest() != expected:
+         raise ValueError('Identidad de adjudicación incorrecta')
+-    return json.loads(raw)
++    def unique_pairs(pairs):
++        result = {}
++        for key, value in pairs:
++            if key in result:
++                raise ValueError('Clave duplicada en adjudicación: ' + key)
++            result[key] = value
++        return result
++
++    data = json.loads(raw, object_pairs_hook=unique_pairs)
++    if not isinstance(data, dict):
++        raise ValueError('La adjudicación debe ser un objeto JSON')
++    return data
+ 
+ 
+ @contextmanager
