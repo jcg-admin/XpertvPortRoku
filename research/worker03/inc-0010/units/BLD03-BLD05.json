@@ -1,0 +1,80 @@
+{
+  "id": "BLD03-BLD05",
+  "head": "8d7b9184ccb448ec190f3d6b4b0e9a32815e2a0b",
+  "experimental_head": "c7d67240e569cc2aede2b38e0dfba05d4204de6f",
+  "patch_sha256": "35f3b18ceaeac9800bc8dc443d383fc9ab807e937e6b052e1cd60713116345d8",
+  "changes": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0010-managed.md",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "055d0dfdd0d57ce7467abeff68a0166a96371465",
+        "size": 634,
+        "sha256": "2f3e43fcac36c58fd58cfb1a27394e3fa942a9a074d6f4047c44986c33ec79a1"
+      }
+    },
+    {
+      "path": "build/declarative/managed_build.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "29865af270276f3554ca847586606e5ea557204e",
+        "size": 4807,
+        "sha256": "0592f392740e6f7955575a84042677899f88b913661707257b27d390cdcce651"
+      }
+    },
+    {
+      "path": "build/declarative/test_managed_integration.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "40696d48acf25bb91ffc66e76273c6307b55ea66",
+        "size": 3150,
+        "sha256": "ab823338b564f5513e6f0fc99df3503dc79c209e436ab3519edfb031603864c2"
+      }
+    },
+    {
+      "path": "doc/channel/managed-build-admission.rst",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "6dc84b65aea92041491c6fc468809deb347c797b",
+        "size": 1478,
+        "sha256": "4e58dbe1c9cf0758056129d927f1f1702255e98ff061c7232f1a637325af3173"
+      }
+    },
+    {
+      "path": "research/worker02/inc-0011/output_contract.py",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+        "size": 3198,
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "33473cf2b0ba52e27e3b171a0318ed65030153d2",
+        "size": 4277,
+        "sha256": "a30ec8ded92007ae99dda92c7756cc57878ae6ff30597f827277b58a0b463d61"
+      }
+    }
+  ],
+  "register": [
+    ".agents/workspace/build-engineering/findings/worker03-inc0010-managed.md",
+    "build/declarative/managed_build.py",
+    "build/declarative/test_managed_integration.py",
+    "doc/channel/managed-build-admission.rst"
+  ],
+  "provenance": "XPR-WORKER-03 / XPR-W03-BUILD-0021-01 / inc-0010",
+  "tests": {
+    "new": 7,
+    "regression": 10
+  },
+  "status": "candidate_not_integrated"
+}

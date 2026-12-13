@@ -1,0 +1,70 @@
+{
+  "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "configuration": "optimized",
+  "state": "staged_not_compiled",
+  "inputs": {
+    "NuGet.Config": {
+      "bytes": 113,
+      "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+    },
+    "Bridge/Version.cs": {
+      "bytes": 170,
+      "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+    },
+    "Bridge/XuperTvBridge.cs": {
+      "bytes": 45434,
+      "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+    },
+    "Bridge/Bridge.csproj": {
+      "bytes": 2365,
+      "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+    },
+    "Installer/Version.cs": {
+      "bytes": 170,
+      "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+    },
+    "Installer/XuperTvInstaller.cs": {
+      "bytes": 50593,
+      "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+    },
+    "Installer/Installer.csproj": {
+      "bytes": 2626,
+      "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+    },
+    "Installer/Channel.zip": {
+      "bytes": 1498949,
+      "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+    }
+  },
+  "references": {
+    "Bridge": [
+      "refs/mscorlib.dll",
+      "refs/System.dll",
+      "refs/System.Core.dll",
+      "refs/System.Drawing.dll",
+      "refs/System.Windows.Forms.dll",
+      "refs/System.Web.Extensions.dll"
+    ],
+    "Installer": [
+      "refs/mscorlib.dll",
+      "refs/System.dll",
+      "refs/System.Core.dll",
+      "refs/System.Drawing.dll",
+      "refs/System.Windows.Forms.dll",
+      "refs/System.Xml.dll",
+      "refs/System.IO.Compression.dll"
+    ]
+  },
+  "channel": {
+    "bytes": 1498949,
+    "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+  },
+  "limits": [
+    "SDK, refs and authorization must be qualified independently",
+    "Installer blocked without qualified exact Channel.zip",
+    "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+    "Compare evaluated Csc command, not only project XML",
+    "No package restore, imports, targets or executable run"
+  ],
+  "selected_project": "Installer/Installer.csproj"
+}

@@ -1,0 +1,269 @@
+diff --git a/.agents/workspace/build-engineering/findings/worker03-inc0010-managed.md b/.agents/workspace/build-engineering/findings/worker03-inc0010-managed.md
+new file mode 100644
+index 0000000..055d0df
+--- /dev/null
++++ b/.agents/workspace/build-engineering/findings/worker03-inc0010-managed.md
+@@ -0,0 +1,10 @@
++# BLD03/BLD05 — F02 y receta administrada
++
++Hecho: cuatro mutantes de tamaño de #~ pasaban check_bridge. La propuesta
++modifica el único output_contract de W02 y usa su lector existente. Siete
++contratos nuevos y diez regresiones satisfactorias. Se prepararon entradas
++Installer optimized/diagnostic de coord-0020 y Bridge sin recurso. Se
++conserva la identidad histórica del verificador mediante una propuesta de
++evolución separada; W02 y Coordinación deben adjudicarla. Sin compilación
++ni ejecución C#, PE nuevo, N4 integral o N5. Frontera: SDK, net48,
++propiedades evaluadas, Csc, recursos reales y ejecuciones independientes.
+diff --git a/build/declarative/managed_build.py b/build/declarative/managed_build.py
+new file mode 100644
+index 0000000..29865af
+--- /dev/null
++++ b/build/declarative/managed_build.py
+@@ -0,0 +1,106 @@
++"""Admite entradas y delega la comprobación de PE/CLR a Worker-02."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++
++ROOT=Path(__file__).resolve().parents[2]
++W02=ROOT/'research/worker02'
++for version in ('inc-0009','inc-0010','inc-0011'):
++    sys.path.insert(0,str(W02/version))
++import stage_sdk
++import output_contract
++
++
++def identity(data):
++    return {'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
++
++
++def approved_resource(revision, profile, contract, digest):
++    contract=Path(contract).absolute()
++    if contract.resolve()!=contract or not contract.is_file():
++        raise ValueError('Autorización indirecta o ausente')
++    raw=contract.read_bytes()
++    if identity(raw)['sha256']!=digest:
++        raise ValueError('Autorización no admitida')
++    value=json.loads(raw)
++    if (value['id']!='XPR-BLD-RESOURCE-0001-COORD-0020' or
++            (value['revision'],value['profile'])!=(revision,profile) or
++            profile not in ('optimized','diagnostic')):
++        raise ValueError('Revisión o perfil no autorizado')
++    contract_raw=(ROOT/'research/runs/coord-0020/resource-build-contract.json').read_bytes()
++    if identity(contract_raw)['sha256']!=value['contract_sha256']:
++        raise ValueError('Contrato transversal distinto')
++    profile_raw=stage_sdk.blob(revision,'build/profile.json')
++    if identity(profile_raw)!=value['channel_profile'] or json.loads(profile_raw)['version']!=value['channel_version']:
++        raise ValueError('Perfil de canal distinto')
++    return value['channel']
++
++
++def validate_input(channel, expected):
++    path=Path(channel).absolute()
++    if path.resolve()!=path or not path.is_file():
++        raise ValueError('Recurso ausente o indirecto')
++    raw=path.read_bytes()
++    if identity(raw)!=expected:
++        raise ValueError('Identidad de Channel.zip distinta')
++    return raw
++
++
++def prepare(program, revision, profile, output, channel=None, contract=None, digest=None):
++    subprocess.run(['git','-C',str(ROOT),'merge-base','--is-ancestor',revision,'HEAD'],check=True)
++    output=Path(output).absolute()
++    if output.resolve()!=output or output.exists():
++        raise ValueError('Destino indirecto o ocupado')
++    if program=='Bridge':
++        if any((channel,contract,digest)):
++            raise ValueError('Bridge no admite recurso')
++        expected=None
++    elif program=='Installer' and all((channel,contract,digest)):
++        expected=approved_resource(revision,profile,contract,digest)
++        validate_input(channel,expected)
++    else:
++        raise ValueError('Installer requiere recurso adjudicado')
++    result=stage_sdk.stage(revision,profile,Path(output),Path(channel) if channel else None,
++                           expected['sha256'] if expected else None)
++    if result['channel']!=expected:
++        raise ValueError('Identidad staged distinta')
++    result['selected_project']=f'{program}/{program}.csproj'
++    return result
++
++
++def check_emitted(program, exe, channel=None, expected=None):
++    if program=='Bridge':
++        if channel is not None or expected is not None:
++            raise ValueError('Bridge no admite recurso')
++        return output_contract.check_bridge(exe)
++    if program!='Installer' or channel is None or expected is None or identity(channel)!=expected:
++        raise ValueError('Installer requiere canal autorizado')
++    return output_contract.check_output(exe,channel)
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--program',choices=('Bridge','Installer'),required=True)
++    p.add_argument('--revision',required=True)
++    p.add_argument('--profile',choices=('optimized','diagnostic'),required=True)
++    mode=p.add_mutually_exclusive_group(required=True)
++    mode.add_argument('--output',type=Path); mode.add_argument('--emitted',type=Path)
++    p.add_argument('--channel',type=Path); p.add_argument('--authorization',type=Path); p.add_argument('--authorization-sha256')
++    a=p.parse_args()
++    if a.output:
++        value=prepare(a.program,a.revision,a.profile,a.output,a.channel,a.authorization,a.authorization_sha256)
++    else:
++        if a.emitted.absolute().resolve()!=a.emitted.absolute():
++            p.error('PE indirecto')
++        if a.program=='Installer':
++            if not all((a.channel,a.authorization,a.authorization_sha256)): p.error('Recurso no adjudicado')
++            expected=approved_resource(a.revision,a.profile,a.authorization,a.authorization_sha256)
++            channel=validate_input(a.channel,expected)
++        else:
++            if any((a.channel,a.authorization,a.authorization_sha256)): p.error('Bridge no admite recurso')
++            expected=channel=None
++        value=check_emitted(a.program,a.emitted.read_bytes(),channel,expected)
++    print(json.dumps(value,indent=2))
+diff --git a/build/declarative/test_managed_integration.py b/build/declarative/test_managed_integration.py
+new file mode 100644
+index 0000000..40696d4
+--- /dev/null
++++ b/build/declarative/test_managed_integration.py
+@@ -0,0 +1,70 @@
++"""Verifica F02 y la delegación en el único contrato CLR de W02."""
++import hashlib
++import json
++from pathlib import Path
++import struct
++import tempfile
++import unittest
++from unittest.mock import patch
++import managed_build as target
++from output_contract import check_bridge, managed
++from resource_contract import BASE, blob
++
++ROOT = target.ROOT
++REV = '74992ee0e19e53abe13d359ea3be6316f422666b'
++
++
++class ManagedTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.bridge = blob(BASE,'XuperTV-Puente-PC.exe')
++        cls.image = managed(cls.bridge)
++        clr=cls.image.offset(cls.image.u32(cls.image.pe+24+96+14*8))
++        meta=cls.image.offset(cls.image.u32(clr+8))
++        pos=meta+16+cls.image.u32(meta+12)+4
++        while True:
++            end=cls.bridge.index(0,pos+8)
++            if cls.bridge[pos+8:end]==b'#~': break
++            pos=(end+4)&~3
++        cls.length_offset=pos+4
++
++    def test_f02_stream_lengths(self):
++        for size in (0,23,24,0xffffffff):
++            with self.subTest(size=size):
++                raw=bytearray(self.bridge)
++                struct.pack_into('<I',raw,self.length_offset,size)
++                with self.assertRaisesRegex(ValueError,'stream|tabla|metadatos'):
++                    check_bridge(bytes(raw))
++
++    def test_original_bridge_still_valid(self):
++        self.assertEqual(check_bridge(self.bridge)['manifest_resources'],0)
++
++    def test_bridge_delegates(self):
++        with patch.object(target.output_contract,'check_bridge',return_value={'ok':True}) as check:
++            self.assertEqual(target.check_emitted('Bridge',self.bridge),{'ok':True})
++            check.assert_called_once_with(self.bridge)
++
++    def test_installer_delegates(self):
++        channel=b'fixture'
++        with patch.object(target.output_contract,'check_output',return_value={'ok':True}) as check:
++            self.assertEqual(target.check_emitted('Installer',b'fixture',channel,target.identity(channel)),{'ok':True})
++            check.assert_called_once_with(b'fixture',channel)
++
++    def test_authorized_profiles(self):
++        for profile in ('optimized','diagnostic'):
++            file=ROOT/f'research/runs/coord-0020/channel-authorization-{profile}.json'
++            digest=target.identity(file.read_bytes())['sha256']
++            expected=target.approved_resource(REV,profile,file,digest)
++            self.assertEqual(expected['bytes'],1498949)
++            self.assertEqual(expected['sha256'],'a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39')
++            for rev,kind in ((BASE,profile),(REV,'wrong')):
++                with self.assertRaises(ValueError): target.approved_resource(rev,kind,file,digest)
++            with self.assertRaises(ValueError): target.approved_resource(REV,profile,file,'0'*64)
++
++    def test_wrong_channel_rejected(self):
++        with self.assertRaises(ValueError): target.check_emitted('Installer',b'fixture',b'wrong',target.identity(b'right'))
++
++    def test_bridge_never_admits_channel(self):
++        with self.assertRaises(ValueError): target.check_emitted('Bridge',self.bridge,b'channel',target.identity(b'channel'))
++
++if __name__=='__main__': unittest.main()
+diff --git a/doc/channel/managed-build-admission.rst b/doc/channel/managed-build-admission.rst
+new file mode 100644
+index 0000000..6dc84b6
+--- /dev/null
++++ b/doc/channel/managed-build-admission.rst
+@@ -0,0 +1,28 @@
++:orphan:
++
++Admisión de entradas y salidas administradas
++==========================================
++
++XPR-W03-BUILD-0021-01, propuesta BLD03/BLD05. Los cuatro proyectos,
++las propiedades, la receta y el staging pertenecen a Worker-02.
++``managed_build.py`` sólo vincula las autorizaciones de coord-0020 y
++reutiliza stage_sdk.py y output_contract.py. No crea otro lector PE/CLR.
++
++XPR-BLD-CLR-F02: el Bridge histórico mutado con longitud de #~ de cero,
++23, 24 o 0xffffffff era admitido. Se propone corregir el mismo método
++managed de W02, comprobando el rango del directorio de metadatos, de sus
++streams, de la cabecera de tablas y de MethodDef. Se preserva la versión
++histórica de output_contract.py; el cambio requiere autorización de
++Coordinación y conciliación con W02. No se afirma cobertura completa
++de todas las estructuras PE/CLR malformadas.
++
++Los staging optimized y diagnostic de Installer usan exclusivamente
++la autorización de coord-0020 para 74992ee0e19e53abe13d359ea3be6316f422666b,
++versión 2.0.50 y Channel.zip de 1,498,949 bytes. Bridge se prepara sin
++recurso. El staging no acredita incorporación CLR ni compilación.
++
++Pendientes: disponer de SDK y net48 autorizados; registrar evaluaciones
++MSBuild y Csc, PE/CIL, atributos, referencias, recursos y dos ejecuciones
++independientes por perfil. No se ejecutan originales ni se exige que
++nuevos PE repliquen offsets históricos. X02 y F02 siguen abiertas hasta
++la aceptación y cualificación correspondiente.
+diff --git a/research/worker02/inc-0011/output_contract.py b/research/worker02/inc-0011/output_contract.py
+index 2380faa..33473cf 100644
+--- a/research/worker02/inc-0011/output_contract.py
++++ b/research/worker02/inc-0011/output_contract.py
+@@ -11,7 +11,25 @@ from resource_contract import ManagedImage, check_output as read_output, identit
+ 
+ def managed(data):
+     try:
+-        return ManagedImage(data)
++        image = ManagedImage(data)
++        # F02: los streams declarados deben caber en el directorio CLR.
++        clr = image.offset(image.u32(image.pe + 24 + 96 + 14*8))
++        meta_rva, meta_size = image.u32(clr+8), image.u32(clr+12)
++        meta = image.offset(meta_rva)
++        if meta_size < 20 or meta + meta_size > len(data):
++            raise ValueError('Límites de metadatos CLR inválidos')
++        if image.offset(meta_rva + meta_size - 1) != meta + meta_size - 1:
++            raise ValueError('Metadatos CLR no contiguos')
++        for name, (start, length) in image.streams.items():
++            if start < meta or start + length > meta + meta_size:
++                raise ValueError('Límites del stream de metadatos: ' + name)
++        table, length = image.streams['#~']
++        if length < 24 + 4*len(image.rows):
++            raise ValueError('Límites de cabecera de tabla #~ inválidos')
++        method_end = image.method_start + image.method_size*image.rows.get(6,0)
++        if method_end > table + length:
++            raise ValueError('Filas MethodDef fuera de tabla #~')
++        return image
+     except (AssertionError, IndexError, struct.error, UnicodeError, KeyError) as exc:
+         raise ValueError('Imagen PE/CLR no admitida') from exc
+ 

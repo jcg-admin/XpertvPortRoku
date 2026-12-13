@@ -1,0 +1,2838 @@
+{
+  "authority": "XPR-COORD-0021 / BLD07",
+  "base": "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd",
+  "records": [
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/README.md",
+      "record": {
+        "id": "artifact-qualification/.agents/workspace/artifact-qualification/README.md",
+        "path": ".agents/workspace/artifact-qualification/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 751,
+        "sha256": "1104d5eed18b168a8e000f80cf1a178848fa2cbbdbaf7d09d756c22c3431d380",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/artifact-qualification/README.md",
+        "recovery": "git show HEAD:.agents/workspace/artifact-qualification/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 751,
+        "sha256": "1104d5eed18b168a8e000f80cf1a178848fa2cbbdbaf7d09d756c22c3431d380"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/assignment.md",
+      "record": {
+        "id": "artifact-qualification/.agents/workspace/artifact-qualification/assignment.md",
+        "path": ".agents/workspace/artifact-qualification/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 559,
+        "sha256": "5f5be8485da1ec3fa53007dd4fa2d9ef385f8e046ba85f66bee48caa30b57380",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/artifact-qualification/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/artifact-qualification/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 559,
+        "sha256": "5f5be8485da1ec3fa53007dd4fa2d9ef385f8e046ba85f66bee48caa30b57380"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/result.md",
+      "record": {
+        "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/result.md",
+        "path": ".agents/workspace/artifact-qualification/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 319,
+        "sha256": "9fb364e85fb390dfe9d0132d21734fbeb3866c73c3bb42ce45da849872ced014",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/artifact-qualification/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 319,
+        "sha256": "9fb364e85fb390dfe9d0132d21734fbeb3866c73c3bb42ce45da849872ced014"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/build/node-tools.sh",
+      "record": {
+        "id": "artifact-qualification/build/node-tools.sh",
+        "path": "build/node-tools.sh",
+        "type": "sh",
+        "role": "revalidación",
+        "size": 593,
+        "sha256": "5dce7afdd5539c1fe3ec2dffa4936a5994c215b2d1dbc924230e36eb20f32e7f",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "build/node-tools.sh",
+        "recovery": "git show HEAD:build/node-tools.sh",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 359,
+        "sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "artifact-qualification/build/toolchain/brs/package.json",
+      "record": {
+        "id": "artifact-qualification/build/toolchain/brs/package.json",
+        "path": "build/toolchain/brs/package.json",
+        "type": "json",
+        "role": "revalidación",
+        "size": 49,
+        "sha256": "bd99d62156619d8b7241465f4dffba5ad1077c168cdb8e6a16d18811bb18a4f8",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "build/toolchain/brs/package.json",
+        "recovery": "git show HEAD:build/toolchain/brs/package.json",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 49,
+        "sha256": "bd99d62156619d8b7241465f4dffba5ad1077c168cdb8e6a16d18811bb18a4f8"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/build/toolchain/brs/package-lock.json",
+      "record": {
+        "id": "artifact-qualification/build/toolchain/brs/package-lock.json",
+        "path": "build/toolchain/brs/package-lock.json",
+        "type": "json",
+        "role": "revalidación",
+        "size": 78952,
+        "sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "build/toolchain/brs/package-lock.json",
+        "recovery": "git show HEAD:build/toolchain/brs/package-lock.json",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 78952,
+        "sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/build/toolchain/bsc/package.json",
+      "record": {
+        "id": "artifact-qualification/build/toolchain/bsc/package.json",
+        "path": "build/toolchain/bsc/package.json",
+        "type": "json",
+        "role": "revalidación",
+        "size": 59,
+        "sha256": "898e25db9fdcd183bfdab7cf2109c4358e672b4108f96d896320a4b6a80b3606",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "build/toolchain/bsc/package.json",
+        "recovery": "git show HEAD:build/toolchain/bsc/package.json",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 59,
+        "sha256": "898e25db9fdcd183bfdab7cf2109c4358e672b4108f96d896320a4b6a80b3606"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/build/toolchain/bsc/package-lock.json",
+      "record": {
+        "id": "artifact-qualification/build/toolchain/bsc/package-lock.json",
+        "path": "build/toolchain/bsc/package-lock.json",
+        "type": "json",
+        "role": "revalidación",
+        "size": 42239,
+        "sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "build/toolchain/bsc/package-lock.json",
+        "recovery": "git show HEAD:build/toolchain/bsc/package-lock.json",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 42239,
+        "sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/revalidation.md",
+      "record": {
+        "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/revalidation.md",
+        "path": ".agents/workspace/artifact-qualification/findings/revalidation.md",
+        "type": "md",
+        "role": "revalidación",
+        "size": 217,
+        "sha256": "e236297663ae7721cb5f425bfc853c40dfd41cb62804055a02ed6525bc147362",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/artifact-qualification/findings/revalidation.md",
+        "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/revalidation.md",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 217,
+        "sha256": "e236297663ae7721cb5f425bfc853c40dfd41cb62804055a02ed6525bc147362"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/qualification.py",
+      "record": {
+        "id": "artifact-qualification/research/qualification.py",
+        "path": "research/qualification.py",
+        "location": "research/qualification.py",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 1377,
+        "sha256": "187c422ef995105fdee5e5587c2582f4a3073548c867c67aeadbd87b39fe5e8c",
+        "type": "py",
+        "recovery": "git show HEAD:research/qualification.py",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 1377,
+        "sha256": "187c422ef995105fdee5e5587c2582f4a3073548c867c67aeadbd87b39fe5e8c"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/qualification.log",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec04/qualification.log",
+        "path": "research/runs/exec04/qualification.log",
+        "location": "research/runs/exec04/qualification.log",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 431,
+        "sha256": "c6486e22064a549baffe1c4f5ed72207644ba102c92ee899f27cdc64235f7e7f",
+        "type": "log",
+        "recovery": "git show HEAD:research/runs/exec04/qualification.log",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 431,
+        "sha256": "c6486e22064a549baffe1c4f5ed72207644ba102c92ee899f27cdc64235f7e7f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/optimized.json",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec04/optimized.json",
+        "path": "research/runs/exec04/optimized.json",
+        "location": "research/runs/exec04/optimized.json",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 961,
+        "sha256": "f29b0bcda491142325f9741a7a94f3eddff816d7a2b4c1a5b3264f9c2aede460",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec04/optimized.json",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 961,
+        "sha256": "f29b0bcda491142325f9741a7a94f3eddff816d7a2b4c1a5b3264f9c2aede460"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/diagnostic.json",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec04/diagnostic.json",
+        "path": "research/runs/exec04/diagnostic.json",
+        "location": "research/runs/exec04/diagnostic.json",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 962,
+        "sha256": "4a7ec8c3d5a3a972c8bfc7cee67f867424fb0cd9feeb2418ce55ce1c89486d44",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec04/diagnostic.json",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 962,
+        "sha256": "4a7ec8c3d5a3a972c8bfc7cee67f867424fb0cd9feeb2418ce55ce1c89486d44"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/status.json",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec04/status.json",
+        "path": "research/runs/exec04/status.json",
+        "location": "research/runs/exec04/status.json",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 805,
+        "sha256": "6dcfb9db0667cc9cd21dd0c956b67d951520767a32222dab77d39564dca941df",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec04/status.json",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 805,
+        "sha256": "6dcfb9db0667cc9cd21dd0c956b67d951520767a32222dab77d39564dca941df"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec04/outcomes.json",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec04/outcomes.json",
+        "path": "research/runs/exec04/outcomes.json",
+        "location": "research/runs/exec04/outcomes.json",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 1130,
+        "sha256": "d7c5757cb72a15b3d1c78fac92ed45db7cc808e2ba1911bd57f4a4431265b4b5",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec04/outcomes.json",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 1130,
+        "sha256": "d7c5757cb72a15b3d1c78fac92ed45db7cc808e2ba1911bd57f4a4431265b4b5"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+      "record": {
+        "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+        "path": ".agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+        "location": ".agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 240,
+        "sha256": "d032b705711dabcc9a28f294afcf6d1fff05c938494bc47eabe8a16a1a563989",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/semantic-reconstruction.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 240,
+        "sha256": "d032b705711dabcc9a28f294afcf6d1fff05c938494bc47eabe8a16a1a563989"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/optimized.json",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec05/optimized.json",
+        "path": "research/runs/exec05/optimized.json",
+        "location": "research/runs/exec05/optimized.json",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 961,
+        "sha256": "e00f6a5539e71719ba28461d50dbfd04bca7856ff1f967635ba6de96fa87d3a9",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec05/optimized.json",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5795734e13b269114da8686d9a7e92aa33e799b7",
+      "active": {
+        "size": 961,
+        "sha256": "e00f6a5539e71719ba28461d50dbfd04bca7856ff1f967635ba6de96fa87d3a9"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/diagnostic.json",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec05/diagnostic.json",
+        "path": "research/runs/exec05/diagnostic.json",
+        "location": "research/runs/exec05/diagnostic.json",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 962,
+        "sha256": "8166bea8dd6e05f78c0f9a09ca7ddacb28b534d69bb03ad4a35b86385cc737ea",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec05/diagnostic.json",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5795734e13b269114da8686d9a7e92aa33e799b7",
+      "active": {
+        "size": 962,
+        "sha256": "8166bea8dd6e05f78c0f9a09ca7ddacb28b534d69bb03ad4a35b86385cc737ea"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/status.json",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec05/status.json",
+        "path": "research/runs/exec05/status.json",
+        "location": "research/runs/exec05/status.json",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 889,
+        "sha256": "af07052a8ab1c5d04dfa90960531857da1368b823a51bc3f8013fbe6a9244786",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec05/status.json",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 889,
+        "sha256": "af07052a8ab1c5d04dfa90960531857da1368b823a51bc3f8013fbe6a9244786"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/outcomes.json",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec05/outcomes.json",
+        "path": "research/runs/exec05/outcomes.json",
+        "location": "research/runs/exec05/outcomes.json",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 1242,
+        "sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec05/outcomes.json",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 1242,
+        "sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/research/runs/exec05/recovery.log",
+      "record": {
+        "id": "artifact-qualification/research/runs/exec05/recovery.log",
+        "path": "research/runs/exec05/recovery.log",
+        "location": "research/runs/exec05/recovery.log",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 375,
+        "sha256": "9c4bb060f9d83844a0a398514c3c509693f21e47a9887ba1b420df38d8f2510e",
+        "type": "log",
+        "recovery": "git show HEAD:research/runs/exec05/recovery.log",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 375,
+        "sha256": "9c4bb060f9d83844a0a398514c3c509693f21e47a9887ba1b420df38d8f2510e"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/upstream-integration.md",
+      "record": {
+        "id": "artifact-qualification/.agents/workspace/artifact-qualification/findings/upstream-integration.md",
+        "path": ".agents/workspace/artifact-qualification/findings/upstream-integration.md",
+        "location": ".agents/workspace/artifact-qualification/findings/upstream-integration.md",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 235,
+        "sha256": "1867263479f3c6249f9085b29dcf791b577c8a1c769e25113ebde3abb1f20e4a",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/artifact-qualification/findings/upstream-integration.md",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 235,
+        "sha256": "1867263479f3c6249f9085b29dcf791b577c8a1c769e25113ebde3abb1f20e4a"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/README.md",
+      "record": {
+        "id": "audio-equivalence/.agents/workspace/audio-equivalence/README.md",
+        "path": ".agents/workspace/audio-equivalence/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 704,
+        "sha256": "d394da0b1b8ddc8fcae491b8d5ca9c4f1759009ad7c6747f8cac1de9588c5a1f",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/audio-equivalence/README.md",
+        "recovery": "git show HEAD:.agents/workspace/audio-equivalence/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 704,
+        "sha256": "d394da0b1b8ddc8fcae491b8d5ca9c4f1759009ad7c6747f8cac1de9588c5a1f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/assignment.md",
+      "record": {
+        "id": "audio-equivalence/.agents/workspace/audio-equivalence/assignment.md",
+        "path": ".agents/workspace/audio-equivalence/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 540,
+        "sha256": "6ec0198f2affe0d1bf65e5b4b37690b0745b60c648ba1bea457169df7a6daccd",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/audio-equivalence/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/audio-equivalence/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 540,
+        "sha256": "6ec0198f2affe0d1bf65e5b4b37690b0745b60c648ba1bea457169df7a6daccd"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/result.md",
+      "record": {
+        "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/result.md",
+        "path": ".agents/workspace/audio-equivalence/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 286,
+        "sha256": "fb0878ceb05f955cd5f7d15f3010fba3fb3d84764713b4cb4bd570ae4c024445",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/audio-equivalence/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/audio-equivalence/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 286,
+        "sha256": "fb0878ceb05f955cd5f7d15f3010fba3fb3d84764713b4cb4bd570ae4c024445"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+      "record": {
+        "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+        "path": ".agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+        "location": ".agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 275,
+        "sha256": "8cfb6b0a0a115cc6d022fce066dc74114bff9ac3c0c8a291cbbf4e0a434af1e7",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/audio-equivalence/findings/semantic-reconstruction.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 275,
+        "sha256": "8cfb6b0a0a115cc6d022fce066dc74114bff9ac3c0c8a291cbbf4e0a434af1e7"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/upstream-integration.md",
+      "record": {
+        "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/upstream-integration.md",
+        "path": ".agents/workspace/audio-equivalence/findings/upstream-integration.md",
+        "location": ".agents/workspace/audio-equivalence/findings/upstream-integration.md",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 237,
+        "sha256": "325629f9741f0d5a02d15840fd599e6974921091d4efcd1224e65a20b002a334",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/audio-equivalence/findings/upstream-integration.md",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 237,
+        "sha256": "325629f9741f0d5a02d15840fd599e6974921091d4efcd1224e65a20b002a334"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/README.md",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/README.md",
+        "path": ".agents/workspace/bridge-decompilation/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 834,
+        "sha256": "2fa1d9ed9a69afd8e91f1d45597eb7eb2af8465bddc05666ae913aae0a10a447",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/bridge-decompilation/README.md",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 834,
+        "sha256": "2fa1d9ed9a69afd8e91f1d45597eb7eb2af8465bddc05666ae913aae0a10a447"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/assignment.md",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/assignment.md",
+        "path": ".agents/workspace/bridge-decompilation/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 571,
+        "sha256": "7b463de72aab6c58a2566ed877f62d2c8f07bba28d85f0f1c01d5d0df969d4ff",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/bridge-decompilation/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 571,
+        "sha256": "7b463de72aab6c58a2566ed877f62d2c8f07bba28d85f0f1c01d5d0df969d4ff"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/configuration/input.json",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/configuration/input.json",
+        "path": ".agents/workspace/bridge-decompilation/configuration/input.json",
+        "type": "json",
+        "role": "control",
+        "size": 445,
+        "sha256": "8fb70cfca7c7f1b8f097a4d3ba1ac69f15ffccca07df04f91435b2e77e71bcfc",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/bridge-decompilation/configuration/input.json",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/configuration/input.json",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 445,
+        "sha256": "8fb70cfca7c7f1b8f097a4d3ba1ac69f15ffccca07df04f91435b2e77e71bcfc"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/findings/result.md",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/findings/result.md",
+        "path": ".agents/workspace/bridge-decompilation/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 384,
+        "sha256": "c51917c48e771473211d87033499757e1877a0a33296121863a28b9788b3bdba",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/bridge-decompilation/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 384,
+        "sha256": "c51917c48e771473211d87033499757e1877a0a33296121863a28b9788b3bdba"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/results/coverage.json",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/results/coverage.json",
+        "path": ".agents/workspace/bridge-decompilation/results/coverage.json",
+        "type": "json",
+        "role": "control",
+        "size": 31082,
+        "sha256": "ea3e4915bdbe1a5e21f3f67507ac2ae4f5b0434b7621ae7cd97ead075c82c8c5",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/bridge-decompilation/results/coverage.json",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/results/coverage.json",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 31082,
+        "sha256": "ea3e4915bdbe1a5e21f3f67507ac2ae4f5b0434b7621ae7cd97ead075c82c8c5"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+        "path": ".agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+        "type": "sh",
+        "role": "control",
+        "size": 229,
+        "sha256": "ae72ef41f29b98e9a7d41e034247cee845144c48aab51c900578c4dc2ac15235",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 229,
+        "sha256": "ae72ef41f29b98e9a7d41e034247cee845144c48aab51c900578c4dc2ac15235"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/verification/check.md",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/verification/check.md",
+        "path": ".agents/workspace/bridge-decompilation/verification/check.md",
+        "type": "md",
+        "role": "control",
+        "size": 344,
+        "sha256": "ae590e683b86847ee28f1c2bb0025d51b7acc26d91f453d78afb577357ae821f",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/bridge-decompilation/verification/check.md",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/verification/check.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 344,
+        "sha256": "ae590e683b86847ee28f1c2bb0025d51b7acc26d91f453d78afb577357ae821f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/decompile.py",
+      "record": {
+        "id": "bridge-decompilation/research/decompile.py",
+        "path": "research/decompile.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 6910,
+        "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/decompile.py",
+        "recovery": "git show HEAD:research/decompile.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 6910,
+        "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/check_context.py",
+      "record": {
+        "id": "bridge-decompilation/research/check_context.py",
+        "path": "research/check_context.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 2640,
+        "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/check_context.py",
+        "recovery": "git show HEAD:research/check_context.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 2640,
+        "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/method_context.py",
+      "record": {
+        "id": "bridge-decompilation/research/method_context.py",
+        "path": "research/method_context.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 1702,
+        "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/method_context.py",
+        "recovery": "git show HEAD:research/method_context.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 1702,
+        "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/ilspy/Fixture.cs",
+      "record": {
+        "id": "bridge-decompilation/research/ilspy/Fixture.cs",
+        "path": "research/ilspy/Fixture.cs",
+        "type": "cs",
+        "role": "evidencia o reproducción",
+        "size": 360,
+        "sha256": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/ilspy/Fixture.cs",
+        "recovery": "git show HEAD:research/ilspy/Fixture.cs",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 360,
+        "sha256": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/ilspy/Methods.cs",
+      "record": {
+        "id": "bridge-decompilation/research/ilspy/Methods.cs",
+        "path": "research/ilspy/Methods.cs",
+        "type": "cs",
+        "role": "evidencia o reproducción",
+        "size": 911,
+        "sha256": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/ilspy/Methods.cs",
+        "recovery": "git show HEAD:research/ilspy/Methods.cs",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 911,
+        "sha256": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/semantics.py",
+      "record": {
+        "id": "bridge-decompilation/research/semantics.py",
+        "path": "research/semantics.py",
+        "location": "research/semantics.py",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 5812,
+        "sha256": "9aed9ae8af462d477ec0341df7cd9468467059945d9cff99f83fb27f07a87f5f",
+        "type": "py",
+        "recovery": "git show HEAD:research/semantics.py",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 5812,
+        "sha256": "9aed9ae8af462d477ec0341df7cd9468467059945d9cff99f83fb27f07a87f5f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/runs/exec04/semantics.json",
+      "record": {
+        "id": "bridge-decompilation/research/runs/exec04/semantics.json",
+        "path": "research/runs/exec04/semantics.json",
+        "location": "research/runs/exec04/semantics.json",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 413423,
+        "sha256": "999cd438da680d60a1fa2130f0a8a39be233b5257d442464301e54f88daf5c80",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec04/semantics.json",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 413423,
+        "sha256": "999cd438da680d60a1fa2130f0a8a39be233b5257d442464301e54f88daf5c80"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/runs/exec04/baseline.json",
+      "record": {
+        "id": "bridge-decompilation/research/runs/exec04/baseline.json",
+        "path": "research/runs/exec04/baseline.json",
+        "location": "research/runs/exec04/baseline.json",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 67340,
+        "sha256": "fc9705af2ad4b9e9e8285c5f1d37ba47047e47592b2a512869b03d81470dde7f",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec04/baseline.json",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 67340,
+        "sha256": "fc9705af2ad4b9e9e8285c5f1d37ba47047e47592b2a512869b03d81470dde7f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/research/runs/exec04/current.json",
+      "record": {
+        "id": "bridge-decompilation/research/runs/exec04/current.json",
+        "path": "research/runs/exec04/current.json",
+        "location": "research/runs/exec04/current.json",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 68388,
+        "sha256": "f8a84a708c16c189635084b03ab9cb2c3e595642d636f50bab73306e47315379",
+        "type": "json",
+        "recovery": "git show HEAD:research/runs/exec04/current.json",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 68388,
+        "sha256": "f8a84a708c16c189635084b03ab9cb2c3e595642d636f50bab73306e47315379"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+        "path": ".agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+        "location": ".agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 246,
+        "sha256": "48fc60832964cd47c46486bca56e0ccff94f5ec9f94395830c4b2ba863be782d",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/findings/semantic-reconstruction.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 246,
+        "sha256": "48fc60832964cd47c46486bca56e0ccff94f5ec9f94395830c4b2ba863be782d"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+      "record": {
+        "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+        "path": ".agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+        "location": ".agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 243,
+        "sha256": "2535dd088dffc4ac629c71416cb8de3067c03081f2e4cc1193ccc452cc5e70ae",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/bridge-decompilation/findings/upstream-integration.md",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 243,
+        "sha256": "2535dd088dffc4ac629c71416cb8de3067c03081f2e4cc1193ccc452cc5e70ae"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",
+      "record": {
+        "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",
+        "path": ".agents/workspace/build-engineering/findings/result.md",
+        "type": "md",
+        "role": "control o evidencia",
+        "size": 1857,
+        "sha256": "0290617fbd3fbd2c22e482aa97b4b89448ee6274ca1b22c58025f804546bc80c",
+        "provenance": "coord-0014",
+        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/build-engineering/findings/result.md",
+        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:.agents/workspace/build-engineering/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "active": {
+        "size": 3154,
+        "sha256": "0c6de56da814bedb3184b8cc77d553c1f88709c9bcf2295c84e87d8b020423d7"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "build-engineering/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "build-engineering/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "control o evidencia",
+        "size": 8759,
+        "sha256": "dec300bf20120bc51cc72a549d4669576a5f7b54856ee65e37b29c58294012b9",
+        "provenance": "coord-0014",
+        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "active": {
+        "size": 16057,
+        "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "build-engineering/doc/channel/build-dependencies.rst",
+      "record": {
+        "id": "build-engineering/doc/channel/build-dependencies.rst",
+        "path": "doc/channel/build-dependencies.rst",
+        "type": "rst",
+        "role": "control o evidencia",
+        "size": 3073,
+        "sha256": "a2654794cd1c142f71b3b68f5bba85c751b797d7c3b3d9b5c8459e9667344cca",
+        "provenance": "coord-0014",
+        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-dependencies.rst",
+        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:doc/channel/build-dependencies.rst",
+        "access": "public"
+      },
+      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "active": {
+        "size": 3572,
+        "sha256": "1cbd9b6ef8cd011c634d1256227e93e1bc1522f343fb9e82a4379f38f5e0a19e"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/README.md",
+      "record": {
+        "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/README.md",
+        "path": ".agents/workspace/connection-lifecycle/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 786,
+        "sha256": "8db158514bc99d1189fc170402fd0dd0f2768cabdca0277900a5be9b40b9110b",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/connection-lifecycle/README.md",
+        "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 786,
+        "sha256": "8db158514bc99d1189fc170402fd0dd0f2768cabdca0277900a5be9b40b9110b"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/assignment.md",
+      "record": {
+        "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/assignment.md",
+        "path": ".agents/workspace/connection-lifecycle/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 565,
+        "sha256": "6723fbbe9939d77edf8c326dd5de4f715c6a4de1341c2cec2984030b21efb12d",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/connection-lifecycle/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 565,
+        "sha256": "6723fbbe9939d77edf8c326dd5de4f715c6a4de1341c2cec2984030b21efb12d"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/result.md",
+      "record": {
+        "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/result.md",
+        "path": ".agents/workspace/connection-lifecycle/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 349,
+        "sha256": "200c2b1b0dfda7ececb8e82239f1841136d376e84e4404e425017e4e02a3d636",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/connection-lifecycle/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 349,
+        "sha256": "200c2b1b0dfda7ececb8e82239f1841136d376e84e4404e425017e4e02a3d636"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+      "record": {
+        "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+        "path": ".agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+        "location": ".agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 274,
+        "sha256": "17f7da3d8c869390731944872a282ca3615fce70b7357a221acd52babae54374",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/findings/semantic-reconstruction.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 274,
+        "sha256": "17f7da3d8c869390731944872a282ca3615fce70b7357a221acd52babae54374"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+      "record": {
+        "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+        "path": ".agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+        "location": ".agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 227,
+        "sha256": "d3b501a10c407673e909a8c3f8c45b697f5cef643311733fcc29bc9858a23dfb",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/connection-lifecycle/findings/upstream-integration.md",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 227,
+        "sha256": "d3b501a10c407673e909a8c3f8c45b697f5cef643311733fcc29bc9858a23dfb"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/README.md",
+      "record": {
+        "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/README.md",
+        "path": ".agents/workspace/desktop-build-resource/README.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 156,
+        "sha256": "f06d32ffd5c7d76ca4fc46eadf42c73d1683c61b735922bcb491da9554e116f7",
+        "provenance": "coord-0016",
+        "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/desktop-build-resource/README.md",
+        "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:.agents/workspace/desktop-build-resource/README.md",
+        "access": "public"
+      },
+      "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "active": {
+        "size": 379,
+        "sha256": "67961a1b8ed5d2cb7b85a11a0920c792d87ade21dd4505356128e0c57c6050a3"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/findings/result.md",
+      "record": {
+        "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/findings/result.md",
+        "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 185,
+        "sha256": "3e981a72c742dfe3d928fd4ab13033dab83e55d81e45f40910f3ae1df13ba9f8",
+        "provenance": "coord-0016",
+        "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/desktop-build-resource/findings/result.md",
+        "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:.agents/workspace/desktop-build-resource/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "active": {
+        "size": 757,
+        "sha256": "687204835ebb9e35d0e755a1c0c7094fcbe774005ea887864888794245e86c2d"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "desktop-build-resource/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "desktop-build-resource/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 10748,
+        "sha256": "020910014fbc57ddde204267cda3c5a1e7cb945369ab1720f6f2bd0347bab689",
+        "provenance": "coord-0016",
+        "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "active": {
+        "size": 16057,
+        "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "desktop-build-resource/doc/channel/desktop_delta.rst",
+      "record": {
+        "id": "desktop-build-resource/doc/channel/desktop_delta.rst",
+        "path": "doc/channel/desktop_delta.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 12372,
+        "sha256": "d29453b4bbad6e0c5ba812c9ec39f78f4bdee36b798fa81f77684d4447649fdc",
+        "provenance": "coord-0016",
+        "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/desktop_delta.rst",
+        "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:doc/channel/desktop_delta.rst",
+        "access": "public"
+      },
+      "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "active": {
+        "size": 14299,
+        "sha256": "1f3c8ceecd6c2dbb0284e9c0d3d3739ccce060086747f9fd13c8218f3bedade5"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "desktop-build-resource/coord-0019/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "desktop-build-resource/coord-0019/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 13443,
+        "sha256": "31de346a5ffcf8fe9708b8c60d56e56454ca9bb006b534872a68a01e252e97ff",
+        "provenance": "coord-0019",
+        "revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+      "active": {
+        "size": 16057,
+        "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "desktop-build-resource/coord-0019/doc/project_manager/dashboard.rst",
+      "record": {
+        "id": "desktop-build-resource/coord-0019/doc/project_manager/dashboard.rst",
+        "path": "doc/project_manager/dashboard.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 25906,
+        "sha256": "7b593fcdc7f68c30d9ab47ba08328a8907d86b5035d57e4c12cfc442ab744edb",
+        "provenance": "coord-0019",
+        "revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/dashboard.rst",
+        "recovery": "git show e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4:doc/project_manager/dashboard.rst",
+        "access": "public"
+      },
+      "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+      "active": {
+        "size": 27403,
+        "sha256": "fb5c2db39e5fc7ebc2d2dd472e4185ded8eb6bdbf7afe94c9a53a333b457d1c4"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/README.md",
+      "record": {
+        "id": "hls-characterization/.agents/workspace/hls-characterization/README.md",
+        "path": ".agents/workspace/hls-characterization/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 778,
+        "sha256": "65d89d7621a9d0119780c978b9cfc584fabb20d6c5345782f25321c4b8e42aa0",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/hls-characterization/README.md",
+        "recovery": "git show HEAD:.agents/workspace/hls-characterization/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 778,
+        "sha256": "65d89d7621a9d0119780c978b9cfc584fabb20d6c5345782f25321c4b8e42aa0"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/assignment.md",
+      "record": {
+        "id": "hls-characterization/.agents/workspace/hls-characterization/assignment.md",
+        "path": ".agents/workspace/hls-characterization/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 552,
+        "sha256": "f1f5b3523815d7449f8c070b0c3458f3b072aef949b2a76422ddeff48f563ab6",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/hls-characterization/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/hls-characterization/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 552,
+        "sha256": "f1f5b3523815d7449f8c070b0c3458f3b072aef949b2a76422ddeff48f563ab6"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/findings/result.md",
+      "record": {
+        "id": "hls-characterization/.agents/workspace/hls-characterization/findings/result.md",
+        "path": ".agents/workspace/hls-characterization/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 328,
+        "sha256": "860a2979fefe18f814a681af7f1f2addcdda1ee555261375723a31a566df110f",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/hls-characterization/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 328,
+        "sha256": "860a2979fefe18f814a681af7f1f2addcdda1ee555261375723a31a566df110f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/research/channel_contracts.py",
+      "record": {
+        "id": "hls-characterization/research/channel_contracts.py",
+        "path": "research/channel_contracts.py",
+        "type": "py",
+        "role": "revalidación",
+        "size": 2727,
+        "sha256": "35ab2b60e4a43c91a8b74ceee7f8a54938e5f0e48ff26f04167b5cb6a20c9f0f",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/channel_contracts.py",
+        "recovery": "git show HEAD:research/channel_contracts.py",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 2727,
+        "sha256": "35ab2b60e4a43c91a8b74ceee7f8a54938e5f0e48ff26f04167b5cb6a20c9f0f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/research/dispatch_history.py",
+      "record": {
+        "id": "hls-characterization/research/dispatch_history.py",
+        "path": "research/dispatch_history.py",
+        "type": "py",
+        "role": "revalidación",
+        "size": 2594,
+        "sha256": "c6260d46396d70636a1f51b282bf99ec739c54c0288e9f2954b099a8e555a884",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/dispatch_history.py",
+        "recovery": "git show HEAD:research/dispatch_history.py",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 2594,
+        "sha256": "c6260d46396d70636a1f51b282bf99ec739c54c0288e9f2954b099a8e555a884"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec03/channel.log",
+      "record": {
+        "id": "hls-characterization/research/runs/exec03/channel.log",
+        "path": "research/runs/exec03/channel.log",
+        "type": "log",
+        "role": "revalidación",
+        "size": 331,
+        "sha256": "b394aa12b5fe91d5a77e332c1a61dc86a3d643cb6d01b6e1c71ffcc083086aaa",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/exec03/channel.log",
+        "recovery": "git show HEAD:research/runs/exec03/channel.log",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 331,
+        "sha256": "b394aa12b5fe91d5a77e332c1a61dc86a3d643cb6d01b6e1c71ffcc083086aaa"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec03/dispatch.tsv",
+      "record": {
+        "id": "hls-characterization/research/runs/exec03/dispatch.tsv",
+        "path": "research/runs/exec03/dispatch.tsv",
+        "type": "tsv",
+        "role": "revalidación",
+        "size": 2380,
+        "sha256": "91efe1a50d2b3e8ed6f1ef858e203beb19f5a4919672d30a4c96b90758478d08",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/exec03/dispatch.tsv",
+        "recovery": "git show HEAD:research/runs/exec03/dispatch.tsv",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 2380,
+        "sha256": "91efe1a50d2b3e8ed6f1ef858e203beb19f5a4919672d30a4c96b90758478d08"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/findings/revalidation.md",
+      "record": {
+        "id": "hls-characterization/.agents/workspace/hls-characterization/findings/revalidation.md",
+        "path": ".agents/workspace/hls-characterization/findings/revalidation.md",
+        "type": "md",
+        "role": "revalidación",
+        "size": 233,
+        "sha256": "991f9f6a1e1bcffb76a702eaffc88d6aa2cab2f150adf6d77d56527940a732ca",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/hls-characterization/findings/revalidation.md",
+        "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/revalidation.md",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 233,
+        "sha256": "991f9f6a1e1bcffb76a702eaffc88d6aa2cab2f150adf6d77d56527940a732ca"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+      "record": {
+        "id": "hls-characterization/.agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+        "path": ".agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+        "location": ".agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 250,
+        "sha256": "786bb021e82f70aab599756f5525488d28e35ac6dbed525e2387ec74cc4b4d21",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/semantic-reconstruction.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 250,
+        "sha256": "786bb021e82f70aab599756f5525488d28e35ac6dbed525e2387ec74cc4b4d21"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec05/epochs.log",
+      "record": {
+        "id": "hls-characterization/research/runs/exec05/epochs.log",
+        "path": "research/runs/exec05/epochs.log",
+        "location": "research/runs/exec05/epochs.log",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 2019,
+        "sha256": "bfe39aa920f165a35da181b4ca407b37c8bb30acdb7b1f4623dbb956ca87b95f",
+        "type": "log",
+        "recovery": "git show HEAD:research/runs/exec05/epochs.log",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 2019,
+        "sha256": "bfe39aa920f165a35da181b4ca407b37c8bb30acdb7b1f4623dbb956ca87b95f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/research/runs/exec05/optimized-channel.log",
+      "record": {
+        "id": "hls-characterization/research/runs/exec05/optimized-channel.log",
+        "path": "research/runs/exec05/optimized-channel.log",
+        "location": "research/runs/exec05/optimized-channel.log",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 165,
+        "sha256": "82c5ec488a8561fd44dfb6b8465ca7a56c04fdb4804d3f80964b351122e70270",
+        "type": "log",
+        "recovery": "git show HEAD:research/runs/exec05/optimized-channel.log",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5795734e13b269114da8686d9a7e92aa33e799b7",
+      "active": {
+        "size": 165,
+        "sha256": "82c5ec488a8561fd44dfb6b8465ca7a56c04fdb4804d3f80964b351122e70270"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "hls-characterization/.agents/workspace/hls-characterization/findings/upstream-integration.md",
+      "record": {
+        "id": "hls-characterization/.agents/workspace/hls-characterization/findings/upstream-integration.md",
+        "path": ".agents/workspace/hls-characterization/findings/upstream-integration.md",
+        "location": ".agents/workspace/hls-characterization/findings/upstream-integration.md",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 242,
+        "sha256": "9297682569d4e7628b5dde8131bd08a39b82eb8d7078dc4d7315347130168c78",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/hls-characterization/findings/upstream-integration.md",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 242,
+        "sha256": "9297682569d4e7628b5dde8131bd08a39b82eb8d7078dc4d7315347130168c78"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/README.md",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/README.md",
+        "path": ".agents/workspace/installer-decompilation/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 842,
+        "sha256": "33fea09feeeed9ebe8db710528fa4eca6a76bbd5449c15b451f0c8627edc42c9",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/installer-decompilation/README.md",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 842,
+        "sha256": "33fea09feeeed9ebe8db710528fa4eca6a76bbd5449c15b451f0c8627edc42c9"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/assignment.md",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/assignment.md",
+        "path": ".agents/workspace/installer-decompilation/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 583,
+        "sha256": "2395b1de76f8ffe8dcef84a68072a605bf77145a65bb01a342af7c949c4147fe",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/installer-decompilation/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 583,
+        "sha256": "2395b1de76f8ffe8dcef84a68072a605bf77145a65bb01a342af7c949c4147fe"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/configuration/input.json",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/configuration/input.json",
+        "path": ".agents/workspace/installer-decompilation/configuration/input.json",
+        "type": "json",
+        "role": "control",
+        "size": 445,
+        "sha256": "1dfdafbb343412605bc03818cf4bd155c7e8f2f1ca5ed4bf5487d49f3e429983",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/installer-decompilation/configuration/input.json",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/configuration/input.json",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 445,
+        "sha256": "1dfdafbb343412605bc03818cf4bd155c7e8f2f1ca5ed4bf5487d49f3e429983"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/findings/result.md",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/findings/result.md",
+        "path": ".agents/workspace/installer-decompilation/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 380,
+        "sha256": "bc76acf9a8dfc6446f882f71e2cc1fcfca1d9882388594e02c34f5d2c6afd03b",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/installer-decompilation/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 380,
+        "sha256": "bc76acf9a8dfc6446f882f71e2cc1fcfca1d9882388594e02c34f5d2c6afd03b"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/results/coverage.json",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/results/coverage.json",
+        "path": ".agents/workspace/installer-decompilation/results/coverage.json",
+        "type": "json",
+        "role": "control",
+        "size": 36312,
+        "sha256": "7779538322fc611b957b6565b2b2feb12d346b3384fafc75af9b843da4dffa02",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/installer-decompilation/results/coverage.json",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/results/coverage.json",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 36312,
+        "sha256": "7779538322fc611b957b6565b2b2feb12d346b3384fafc75af9b843da4dffa02"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/scripts/regenerate.sh",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/scripts/regenerate.sh",
+        "path": ".agents/workspace/installer-decompilation/scripts/regenerate.sh",
+        "type": "sh",
+        "role": "control",
+        "size": 235,
+        "sha256": "7ce38e762cf918ad098129ae6304bd54604a1c01cca132d55a3fcfdee11f41a4",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/installer-decompilation/scripts/regenerate.sh",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/scripts/regenerate.sh",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 235,
+        "sha256": "7ce38e762cf918ad098129ae6304bd54604a1c01cca132d55a3fcfdee11f41a4"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/verification/check.md",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/verification/check.md",
+        "path": ".agents/workspace/installer-decompilation/verification/check.md",
+        "type": "md",
+        "role": "control",
+        "size": 350,
+        "sha256": "9305a8df7f2b56b90cb43ed3a87b8844afc3e80bdd894caa64cb9ecb9bc290fd",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/installer-decompilation/verification/check.md",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/verification/check.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 350,
+        "sha256": "9305a8df7f2b56b90cb43ed3a87b8844afc3e80bdd894caa64cb9ecb9bc290fd"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/research/decompile.py",
+      "record": {
+        "id": "installer-decompilation/research/decompile.py",
+        "path": "research/decompile.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 6910,
+        "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/decompile.py",
+        "recovery": "git show HEAD:research/decompile.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 6910,
+        "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/research/check_context.py",
+      "record": {
+        "id": "installer-decompilation/research/check_context.py",
+        "path": "research/check_context.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 2640,
+        "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/check_context.py",
+        "recovery": "git show HEAD:research/check_context.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 2640,
+        "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/research/method_context.py",
+      "record": {
+        "id": "installer-decompilation/research/method_context.py",
+        "path": "research/method_context.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 1702,
+        "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/method_context.py",
+        "recovery": "git show HEAD:research/method_context.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 1702,
+        "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/research/ilspy/Fixture.cs",
+      "record": {
+        "id": "installer-decompilation/research/ilspy/Fixture.cs",
+        "path": "research/ilspy/Fixture.cs",
+        "type": "cs",
+        "role": "evidencia o reproducción",
+        "size": 360,
+        "sha256": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/ilspy/Fixture.cs",
+        "recovery": "git show HEAD:research/ilspy/Fixture.cs",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 360,
+        "sha256": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/research/ilspy/Methods.cs",
+      "record": {
+        "id": "installer-decompilation/research/ilspy/Methods.cs",
+        "path": "research/ilspy/Methods.cs",
+        "type": "cs",
+        "role": "evidencia o reproducción",
+        "size": 911,
+        "sha256": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/ilspy/Methods.cs",
+        "recovery": "git show HEAD:research/ilspy/Methods.cs",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 911,
+        "sha256": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/research/differential.py",
+      "record": {
+        "id": "installer-decompilation/research/differential.py",
+        "path": "research/differential.py",
+        "location": "research/differential.py",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 4533,
+        "sha256": "788112b5cb3a2de61c10b4bf8aa9387ee8c5d69f66c44d1b01bbc6d5b0d46806",
+        "type": "py",
+        "recovery": "git show HEAD:research/differential.py",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 4533,
+        "sha256": "788112b5cb3a2de61c10b4bf8aa9387ee8c5d69f66c44d1b01bbc6d5b0d46806"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/research/runs/exec04/differential.log",
+      "record": {
+        "id": "installer-decompilation/research/runs/exec04/differential.log",
+        "path": "research/runs/exec04/differential.log",
+        "location": "research/runs/exec04/differential.log",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 1219,
+        "sha256": "d91e6e6e6868c4f3b9e6eeba21ca8e84c7c3cf8b344f87223d4edd3ba8f245cd",
+        "type": "log",
+        "recovery": "git show HEAD:research/runs/exec04/differential.log",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 1219,
+        "sha256": "d91e6e6e6868c4f3b9e6eeba21ca8e84c7c3cf8b344f87223d4edd3ba8f245cd"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+        "path": ".agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+        "location": ".agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 271,
+        "sha256": "7744b048778eccee356b896ba8f91ae2df1d40112b7f3d9817fe33fe746cf933",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/findings/semantic-reconstruction.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 271,
+        "sha256": "7744b048778eccee356b896ba8f91ae2df1d40112b7f3d9817fe33fe746cf933"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "installer-decompilation/.agents/workspace/installer-decompilation/findings/upstream-integration.md",
+      "record": {
+        "id": "installer-decompilation/.agents/workspace/installer-decompilation/findings/upstream-integration.md",
+        "path": ".agents/workspace/installer-decompilation/findings/upstream-integration.md",
+        "location": ".agents/workspace/installer-decompilation/findings/upstream-integration.md",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 251,
+        "sha256": "dd176bce1de8c8a960b2ceea5ed4fc99f72d14082b498300e3932dfbdb47e0fc",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/installer-decompilation/findings/upstream-integration.md",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 251,
+        "sha256": "dd176bce1de8c8a960b2ceea5ed4fc99f72d14082b498300e3932dfbdb47e0fc"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/README.md",
+      "record": {
+        "id": "recovery-inventory/.agents/workspace/recovery-inventory/README.md",
+        "path": ".agents/workspace/recovery-inventory/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 737,
+        "sha256": "2bb52b13c42b845021d1a522e4142083c7bbb0b60590deb4729f06b732aa8b4f",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/recovery-inventory/README.md",
+        "recovery": "git show HEAD:.agents/workspace/recovery-inventory/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 737,
+        "sha256": "2bb52b13c42b845021d1a522e4142083c7bbb0b60590deb4729f06b732aa8b4f"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/assignment.md",
+      "record": {
+        "id": "recovery-inventory/.agents/workspace/recovery-inventory/assignment.md",
+        "path": ".agents/workspace/recovery-inventory/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 562,
+        "sha256": "38ad77c92aba2caab3355a8ffb8439d46875dab2f4ab87e01b9023f23bde5332",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/recovery-inventory/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/recovery-inventory/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 562,
+        "sha256": "38ad77c92aba2caab3355a8ffb8439d46875dab2f4ab87e01b9023f23bde5332"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/result.md",
+      "record": {
+        "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/result.md",
+        "path": ".agents/workspace/recovery-inventory/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 294,
+        "sha256": "bdc37e49cdb8e75f18f18f19537ffcf955dfd5dafeb7b8dce4ec029b5ff41fe6",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/recovery-inventory/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/recovery-inventory/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 294,
+        "sha256": "bdc37e49cdb8e75f18f18f19537ffcf955dfd5dafeb7b8dce4ec029b5ff41fe6"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+      "record": {
+        "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+        "path": ".agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+        "location": ".agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 248,
+        "sha256": "a64d4e050a57121a7e93db8e4967d3b55ed300df978792956b3b235cd1bb41dd",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/recovery-inventory/findings/semantic-reconstruction.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 248,
+        "sha256": "a64d4e050a57121a7e93db8e4967d3b55ed300df978792956b3b235cd1bb41dd"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/upstream-integration.md",
+      "record": {
+        "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/upstream-integration.md",
+        "path": ".agents/workspace/recovery-inventory/findings/upstream-integration.md",
+        "location": ".agents/workspace/recovery-inventory/findings/upstream-integration.md",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 225,
+        "sha256": "cd93ddd6e42326713e978da9f303fa679d689a3eea5a78fff1a42528d7c2f9d0",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/recovery-inventory/findings/upstream-integration.md",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 225,
+        "sha256": "cd93ddd6e42326713e978da9f303fa679d689a3eea5a78fff1a42528d7c2f9d0"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/README.md",
+      "record": {
+        "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/README.md",
+        "path": ".agents/workspace/resource-lifecycle/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 771,
+        "sha256": "27b1515a9cb76f40387c462cb717e0b2e7379a1ce4fdd3975ca98c327234ad63",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/resource-lifecycle/README.md",
+        "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 771,
+        "sha256": "27b1515a9cb76f40387c462cb717e0b2e7379a1ce4fdd3975ca98c327234ad63"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/assignment.md",
+      "record": {
+        "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/assignment.md",
+        "path": ".agents/workspace/resource-lifecycle/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 575,
+        "sha256": "2d7768f1036b7953dbc7ff1c4285a86bfeed93ea87e74af1ba3b002c952d4f6a",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/resource-lifecycle/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 575,
+        "sha256": "2d7768f1036b7953dbc7ff1c4285a86bfeed93ea87e74af1ba3b002c952d4f6a"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/result.md",
+      "record": {
+        "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/result.md",
+        "path": ".agents/workspace/resource-lifecycle/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 332,
+        "sha256": "9dc0a09f8df4e7dcd49b7f76e1e6b80ff9d7b04ea358afd8e18b26e71e3ee752",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/resource-lifecycle/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 332,
+        "sha256": "9dc0a09f8df4e7dcd49b7f76e1e6b80ff9d7b04ea358afd8e18b26e71e3ee752"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+      "record": {
+        "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+        "path": ".agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+        "location": ".agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 270,
+        "sha256": "7f63bea132387a12a277b73558b2492b7c3a73d8e8bb9ba09e2e321768b7465c",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/findings/semantic-reconstruction.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+      "active": {
+        "size": 270,
+        "sha256": "7f63bea132387a12a277b73558b2492b7c3a73d8e8bb9ba09e2e321768b7465c"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/research/turnover.py",
+      "record": {
+        "id": "resource-lifecycle/research/turnover.py",
+        "path": "research/turnover.py",
+        "location": "research/turnover.py",
+        "role": "retención con recambio",
+        "revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+        "size": 1437,
+        "sha256": "af5f172b73d07e1a7130faa89aa6e2e32b73df93b124c93cb801fc4b88c33cb5",
+        "type": "py",
+        "recovery": "git show HEAD:research/turnover.py",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "9f85e2c8405b5632a595e0c3146fb6f9da3b4cff",
+      "active": {
+        "size": 1437,
+        "sha256": "af5f172b73d07e1a7130faa89aa6e2e32b73df93b124c93cb801fc4b88c33cb5"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec04/turnover.log",
+      "record": {
+        "id": "resource-lifecycle/research/runs/exec04/turnover.log",
+        "path": "research/runs/exec04/turnover.log",
+        "location": "research/runs/exec04/turnover.log",
+        "role": "retención con recambio",
+        "revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+        "size": 684,
+        "sha256": "2e0b1e2b73e5817cf085eb36e4cdccfb74b0bb2a6166f3a9f3a3b2d10e16fa4c",
+        "type": "log",
+        "recovery": "git show HEAD:research/runs/exec04/turnover.log",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "9f85e2c8405b5632a595e0c3146fb6f9da3b4cff",
+      "active": {
+        "size": 684,
+        "sha256": "2e0b1e2b73e5817cf085eb36e4cdccfb74b0bb2a6166f3a9f3a3b2d10e16fa4c"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/turnover.md",
+      "record": {
+        "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/turnover.md",
+        "path": ".agents/workspace/resource-lifecycle/findings/turnover.md",
+        "location": ".agents/workspace/resource-lifecycle/findings/turnover.md",
+        "role": "retención con recambio",
+        "revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
+        "size": 256,
+        "sha256": "3bbf85df9d2dde3a6a49134e42ad38810770397c1a1cd27131589b238a100c44",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/findings/turnover.md",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "9f85e2c8405b5632a595e0c3146fb6f9da3b4cff",
+      "active": {
+        "size": 256,
+        "sha256": "3bbf85df9d2dde3a6a49134e42ad38810770397c1a1cd27131589b238a100c44"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/research/legacy_stop.py",
+      "record": {
+        "id": "resource-lifecycle/research/legacy_stop.py",
+        "path": "research/legacy_stop.py",
+        "location": "research/legacy_stop.py",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 818,
+        "sha256": "5dd3e4a9ee0dfb59e8313ae5842fc65212c3269cf639a2b025b38ae553811762",
+        "type": "py",
+        "recovery": "git show HEAD:research/legacy_stop.py",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5795734e13b269114da8686d9a7e92aa33e799b7",
+      "active": {
+        "size": 818,
+        "sha256": "5dd3e4a9ee0dfb59e8313ae5842fc65212c3269cf639a2b025b38ae553811762"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec05/session_stop.log",
+      "record": {
+        "id": "resource-lifecycle/research/runs/exec05/session_stop.log",
+        "path": "research/runs/exec05/session_stop.log",
+        "location": "research/runs/exec05/session_stop.log",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 490,
+        "sha256": "0eb74f4494990dcb0ebf1c751ee4554ab347df8cb19214ca755e3280e2570878",
+        "type": "log",
+        "recovery": "git show HEAD:research/runs/exec05/session_stop.log",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 490,
+        "sha256": "0eb74f4494990dcb0ebf1c751ee4554ab347df8cb19214ca755e3280e2570878"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/research/runs/exec05/legacy.log",
+      "record": {
+        "id": "resource-lifecycle/research/runs/exec05/legacy.log",
+        "path": "research/runs/exec05/legacy.log",
+        "location": "research/runs/exec05/legacy.log",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 262,
+        "sha256": "0d926a7df0fb406584aad64fe8fbb202c1d9811595bb734bca62940ebc44ed4e",
+        "type": "log",
+        "recovery": "git show HEAD:research/runs/exec05/legacy.log",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "5795734e13b269114da8686d9a7e92aa33e799b7",
+      "active": {
+        "size": 262,
+        "sha256": "0d926a7df0fb406584aad64fe8fbb202c1d9811595bb734bca62940ebc44ed4e"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+      "record": {
+        "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+        "path": ".agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+        "location": ".agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 240,
+        "sha256": "f36cdd467f68698c6428f210440c6e615910ced44273a8588287af597b5694f9",
+        "type": "md",
+        "recovery": "git show HEAD:.agents/workspace/resource-lifecycle/findings/upstream-integration.md",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "98b562a50d8247630985091e04ea4d63ac952346",
+      "active": {
+        "size": 240,
+        "sha256": "f36cdd467f68698c6428f210440c6e615910ced44273a8588287af597b5694f9"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
+      "record": {
+        "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
+        "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 344,
+        "sha256": "83c08a77b0ec7daefa91bc5fea8c5b12f7d825a5917a34f311c0ff754528b6e8",
+        "provenance": "coord-0015",
+        "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+        "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:.agents/workspace/roku-build-reconstruction/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "active": {
+        "size": 1712,
+        "sha256": "41fd8d9c76f47ec2db0e8668a779ded186e1b4275795ec8df8b235ebbd07e98d"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "roku-build-reconstruction/doc/channel/reach.rst",
+      "record": {
+        "id": "roku-build-reconstruction/doc/channel/reach.rst",
+        "path": "doc/channel/reach.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 6688,
+        "sha256": "e01edf76ae9fecf1c22633157e35f994deba678d23f334170a16a4975efe1dce",
+        "provenance": "coord-0015",
+        "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/reach.rst",
+        "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:doc/channel/reach.rst",
+        "access": "public"
+      },
+      "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "active": {
+        "size": 9471,
+        "sha256": "cb0a34cb8b4e3d99e14a9b4fd52150a59229b3e5d8cdb2b69ee3242867cbc905"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0020/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0020/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 15214,
+        "sha256": "03ada600bd887a647cd9f98c81575d176100089cf3250119b69eec3968a7f73e",
+        "provenance": "coord-0020",
+        "revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
+      "active": {
+        "size": 16057,
+        "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0020/doc/project_manager/dashboard.rst",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0020/doc/project_manager/dashboard.rst",
+        "path": "doc/project_manager/dashboard.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 26868,
+        "sha256": "05e13e6eb9df958da0b7f421c4f728f828a5a1bb0cc397e92bbff1625815a2a6",
+        "provenance": "coord-0020",
+        "revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/dashboard.rst",
+        "recovery": "git show f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf:doc/project_manager/dashboard.rst",
+        "access": "public"
+      },
+      "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
+      "active": {
+        "size": 27403,
+        "sha256": "fb5c2db39e5fc7ebc2d2dd472e4185ded8eb6bdbf7afe94c9a53a333b457d1c4"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "workspace-integrity/.agents/workspace/workspace-integrity/README.md",
+      "record": {
+        "id": "workspace-integrity/.agents/workspace/workspace-integrity/README.md",
+        "path": ".agents/workspace/workspace-integrity/README.md",
+        "type": "md",
+        "role": "control",
+        "size": 806,
+        "sha256": "9aa584bc9b00457d3c4b0eb8c7823aa36515372027383a4458502614c0809b72",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/workspace-integrity/README.md",
+        "recovery": "git show HEAD:.agents/workspace/workspace-integrity/README.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 806,
+        "sha256": "9aa584bc9b00457d3c4b0eb8c7823aa36515372027383a4458502614c0809b72"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "workspace-integrity/.agents/workspace/workspace-integrity/assignment.md",
+      "record": {
+        "id": "workspace-integrity/.agents/workspace/workspace-integrity/assignment.md",
+        "path": ".agents/workspace/workspace-integrity/assignment.md",
+        "type": "md",
+        "role": "control",
+        "size": 573,
+        "sha256": "d3e4316d1303f482574a5ff65c2fe9b941fbbf7afe4b1a5fbfe5020892cddb54",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/workspace-integrity/assignment.md",
+        "recovery": "git show HEAD:.agents/workspace/workspace-integrity/assignment.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 573,
+        "sha256": "d3e4316d1303f482574a5ff65c2fe9b941fbbf7afe4b1a5fbfe5020892cddb54"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "workspace-integrity/.agents/workspace/workspace-integrity/findings/result.md",
+      "record": {
+        "id": "workspace-integrity/.agents/workspace/workspace-integrity/findings/result.md",
+        "path": ".agents/workspace/workspace-integrity/findings/result.md",
+        "type": "md",
+        "role": "control",
+        "size": 333,
+        "sha256": "73a63def1b8b3f166135eea2939b9848acaf603bf6e8a40b5903ecf0d6083b39",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/workspace-integrity/findings/result.md",
+        "recovery": "git show HEAD:.agents/workspace/workspace-integrity/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 333,
+        "sha256": "73a63def1b8b3f166135eea2939b9848acaf603bf6e8a40b5903ecf0d6083b39"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "workspace-integrity/research/workspace.py",
+      "record": {
+        "id": "workspace-integrity/research/workspace.py",
+        "path": "research/workspace.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 8506,
+        "sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/workspace.py",
+        "recovery": "git show HEAD:research/workspace.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 13825,
+        "sha256": "4e644e4fefcccc1c163d3732c70c1443694e21cc6bd7b77688a2b2335e8d0736"
+      },
+      "basis": "explicit recovery/evolution adjudication coord-0021"
+    },
+    {
+      "id": "workspace-integrity/research/test_workspace.py",
+      "record": {
+        "id": "workspace-integrity/research/test_workspace.py",
+        "path": "research/test_workspace.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 5631,
+        "sha256": "05970366e62bc4f45c9706685a8345d34d9a78bbea3ac3e9bf7a6eff40baaf99",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/test_workspace.py",
+        "recovery": "git show HEAD:research/test_workspace.py",
+        "access": "public"
+      },
+      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "active": {
+        "size": 5631,
+        "sha256": "05970366e62bc4f45c9706685a8345d34d9a78bbea3ac3e9bf7a6eff40baaf99"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "workspace-integrity/research/runs/exec03/status.json",
+      "record": {
+        "id": "workspace-integrity/research/runs/exec03/status.json",
+        "path": "research/runs/exec03/status.json",
+        "type": "json",
+        "role": "revalidación",
+        "size": 665,
+        "sha256": "eb7f62805ee52eb3b38f4f5ac8692e7a02287e6470f5b29c1e1f3459734afcf0",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/exec03/status.json",
+        "recovery": "git show HEAD:research/runs/exec03/status.json",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 665,
+        "sha256": "eb7f62805ee52eb3b38f4f5ac8692e7a02287e6470f5b29c1e1f3459734afcf0"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "workspace-integrity/research/runs/exec03/outcomes.json",
+      "record": {
+        "id": "workspace-integrity/research/runs/exec03/outcomes.json",
+        "path": "research/runs/exec03/outcomes.json",
+        "type": "json",
+        "role": "revalidación",
+        "size": 941,
+        "sha256": "a5fea831f67ae77a3da59f136b7624f1e0d8355d3c4c25318954b955e3b810d3",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/exec03/outcomes.json",
+        "recovery": "git show HEAD:research/runs/exec03/outcomes.json",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 941,
+        "sha256": "a5fea831f67ae77a3da59f136b7624f1e0d8355d3c4c25318954b955e3b810d3"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "workspace-integrity/research/runs/exec03/context.log",
+      "record": {
+        "id": "workspace-integrity/research/runs/exec03/context.log",
+        "path": "research/runs/exec03/context.log",
+        "type": "log",
+        "role": "revalidación",
+        "size": 321,
+        "sha256": "827eeb45bbca563d3e62d49ab46bf1c2b9ebf101db09411ee04e6427ee84a31b",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/exec03/context.log",
+        "recovery": "git show HEAD:research/runs/exec03/context.log",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 321,
+        "sha256": "827eeb45bbca563d3e62d49ab46bf1c2b9ebf101db09411ee04e6427ee84a31b"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "workspace-integrity/research/runs/exec03/workspace.log",
+      "record": {
+        "id": "workspace-integrity/research/runs/exec03/workspace.log",
+        "path": "research/runs/exec03/workspace.log",
+        "type": "log",
+        "role": "revalidación",
+        "size": 124,
+        "sha256": "74e568cee93e2c1bc25b0874a63461f0a271fa521aa51619a5e8a59a98dd5ba8",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/exec03/workspace.log",
+        "recovery": "git show HEAD:research/runs/exec03/workspace.log",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 124,
+        "sha256": "74e568cee93e2c1bc25b0874a63461f0a271fa521aa51619a5e8a59a98dd5ba8"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "workspace-integrity/.agents/workspace/workspace-integrity/findings/revalidation.md",
+      "record": {
+        "id": "workspace-integrity/.agents/workspace/workspace-integrity/findings/revalidation.md",
+        "path": ".agents/workspace/workspace-integrity/findings/revalidation.md",
+        "type": "md",
+        "role": "revalidación",
+        "size": 221,
+        "sha256": "f45aa2858b992b844b84754980109f7b5c961ac225e0433365c449d046c8f871",
+        "provenance": "XPR-EXEC-03",
+        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/workspace-integrity/findings/revalidation.md",
+        "recovery": "git show HEAD:.agents/workspace/workspace-integrity/findings/revalidation.md",
+        "access": "public"
+      },
+      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+      "active": {
+        "size": 221,
+        "sha256": "f45aa2858b992b844b84754980109f7b5c961ac225e0433365c449d046c8f871"
+      },
+      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "desktop-build-resource/coord-0019/research/worker02/inc-0011/output_contract.py",
+      "record": {
+        "id": "desktop-build-resource/coord-0019/research/worker02/inc-0011/output_contract.py",
+        "path": "research/worker02/inc-0011/output_contract.py",
+        "type": "py",
+        "role": "evidence",
+        "size": 3198,
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+        "provenance": "coord-0019",
+        "revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/worker02/inc-0011/output_contract.py",
+        "recovery": "git show e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4:research/worker02/inc-0011/output_contract.py",
+        "access": "public"
+      },
+      "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+      "active": {
+        "size": 4277,
+        "sha256": "a30ec8ded92007ae99dda92c7756cc57878ae6ff30597f827277b58a0b463d61"
+      },
+      "basis": "Propuesta W03 inc-0010 F02; requiere adjudicacion W02 y Coordinacion"
+    }
+  ]
+}

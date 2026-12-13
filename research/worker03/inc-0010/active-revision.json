@@ -1,0 +1,46 @@
+{
+  "id": "xpr-integrated-0019",
+  "status": "provisional_active_not_canonical",
+  "checkpoint": "coord-0021",
+  "parent_coordination": "coord-0020",
+  "historical_baseline": "xpr-base-0001",
+  "historical_head": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "previous_integrated_head": "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd",
+  "head": "8d7b9184ccb448ec190f3d6b4b0e9a32815e2a0b",
+  "tree": "8e8dea3ac0c36ded7b35bf19326fe85372a7f288",
+  "ref": "refs/heads/coord-0021-provisional",
+  "parents": [
+    "2075153d115a0003d518511887fbe90ccd2cd289"
+  ],
+  "worker_local_heads": {
+    "W01": "fe9a883e8cad53415a716e5a06559ab9873a16ac",
+    "W02": "fe17dd17306b1b713a41c9bc22fbe98eef02f1a4",
+    "W03": "e10c7ceab23c132b079ddd6507c147031d2d9b21"
+  },
+  "bundle": {
+    "path": "coord-0021-integrated.bundle",
+    "sha256": "64a0a42ba46a069508d655a535984fdcc5c6d2f3b673c36e1dda8cc02d50db66",
+    "prerequisite": "1c03939ffd9e06398843fd80c1218ef7a98b277f"
+  },
+  "canonical_promoted": false,
+  "limits": [
+    "BLD07 active provisionally; 12 activities, 298 local records; external policy SHA-256 required, no remote custody qualification",
+    "Other three units not activated; W01 historical target remains active",
+    "XPR-BLD-CLR-F02 remains open; no new PE or runtime execution",
+    "No new X02 installation or Python 3.13 lock; no canonical promotion"
+  ],
+  "workspace_policy": {
+    "id": "XPR-COORD-0021-BLD07",
+    "baseline": "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd",
+    "policy_path": "research/workspace-evolution.json",
+    "policy_sha256": "51e035d3ebece63cb7692f02fd37b055ca169ef118b47cb70a152788f7f65786",
+    "policy_records": 117,
+    "effective_commit": "39ecba2d0ff063557871c0017f7face6ec499a10",
+    "prior_records": 279,
+    "old_policy_sha256": "70589ff462a3a2fe46f51c5d0bf9f41edd1a305710cafee81af99192df45ac28",
+    "prior_combined_policy_sha256": "02ce424dfe619d0766ff249a0f44506546514c77509e5e81b2d5a0139946ab51",
+    "transition": "obsolete preimage; AP not activated; new independent adjudication required",
+    "node_tools_active_sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d",
+    "boundaries": "local Git and exact bytes; recovered storage revision is not provenance of generation; no external custody or runtime qualification"
+  }
+}

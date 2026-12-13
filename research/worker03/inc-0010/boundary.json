@@ -1,0 +1,41 @@
+{
+  "instruction": "XPR-W03-BUILD-0021-01 1.0.0",
+  "reference": "xpr-integrated-0019",
+  "parent": "worker-03-inc-0009",
+  "Q01": "partial",
+  "Q02": "partial",
+  "Q03": "partial",
+  "X01": "disabled",
+  "X02": "open_P0",
+  "X03": "open",
+  "W03-C5-04": "open",
+  "F02": "candidate correction pending W02 and Coordination",
+  "tests": {
+    "new": 26,
+    "regressions": 29,
+    "total": 55,
+    "adapted_fixture_mode": true
+  },
+  "workspace": {
+    "active": 298,
+    "candidate_ap": 312,
+    "candidate_bld04": 303,
+    "candidate_pe": 302,
+    "candidate_combined": 321,
+    "activities": 12
+  },
+  "originals": {
+    "historical_required": 287,
+    "private_count": 34,
+    "reverified": false,
+    "new": 0,
+    "transferred": 0
+  },
+  "new_historical_zip_builds": 0,
+  "experimental_zip_builds": 1,
+  "PE_new": 0,
+  "new_installations": 0,
+  "canonical": false,
+  "N4_integral": false,
+  "N5": false
+}

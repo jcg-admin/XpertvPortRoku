@@ -1,0 +1,246 @@
+{
+  "id": "AP01-AP05",
+  "head": "8d7b9184ccb448ec190f3d6b4b0e9a32815e2a0b",
+  "experimental_head": "22d6774cb0ea491c9aa48d186e13ba401caa7a33",
+  "patch_sha256": "530778725e1f44c6028a6aff75029a9f47c282b605661cf6350f3a3ec6e0ee5f",
+  "changes": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0010-profiles.md",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "58577bd9661d9608c147e8fcae3c8357e4f6d690",
+        "size": 633,
+        "sha256": "5fce37fffe1bb3618196fabab59159fa39e6d199ae77009813ae3f361aca4495"
+      }
+    },
+    {
+      "path": "build/env.sh",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "ed7e27bf56ed4ad759c4509648e5e0150d7082c2",
+        "size": 929,
+        "sha256": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "86e3813589d03127d953d0d07dd60824b46c17f5",
+        "size": 1356,
+        "sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237"
+      }
+    },
+    {
+      "path": "build/node-tools.sh",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "837c2aa6c71accf08bd6bfdc450f28ccb7fcadaf",
+        "size": 881,
+        "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "94d44fc97dc51077ef8b9a4a301b984515fc3d11",
+        "size": 359,
+        "sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93"
+      }
+    },
+    {
+      "path": "build/provision.sh",
+      "operation": "M",
+      "before": {
+        "mode": "100755",
+        "blob": "6c3a6eab3b6403add9e2de596f447a2bd0666873",
+        "size": 4158,
+        "sha256": "e2150f8e9539b57c97bbc67ced7188ccad08a04f9cf2c76c39fabe3b507ab4e3"
+      },
+      "after": {
+        "mode": "100755",
+        "blob": "050d543bc66a56f62258eb48f84d5c702f0c4098",
+        "size": 1354,
+        "sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78"
+      }
+    },
+    {
+      "path": "build/recover.sh",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "bc9c5ba8853fd557f6a018c7b64e455459c6637a",
+        "size": 1249,
+        "sha256": "fbf344a0ab1feecc6a7e52b6af91a8fb8a8aa1fff31da82ec15b838d97cb5103"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "36382a9d0f0c8e6fcd2c19618e3625a9a7afadc0",
+        "size": 1728,
+        "sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f"
+      }
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "b5f4cf748b7ceeeb0f94b2a391208bd2fd45d78e",
+        "size": 7185,
+        "sha256": "5d4697925a9f107c1eff53967f60864da1e3e83fff020a03d4a2335989dba6e1"
+      }
+    },
+    {
+      "path": "build/toolchain/native_discovery.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "05b92f3e1776394099b26a452e3109bdb2e2133c",
+        "size": 5565,
+        "sha256": "a9fdad4846a04924d18da6b59519521998cbc73234dc3a4fd76359d2bd0217fb"
+      }
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "63560809d3ce140607e171ac8d60e287515200bc",
+        "size": 12207,
+        "sha256": "8339d0724fda7f4a59d2b631bae2bf90068e0943b9b3c385c8a0608ebf702a6f"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "58ecab49b65f06dda68d6ec35b61bfe38e0820f6",
+        "size": 17318,
+        "sha256": "686820de737940033811c615ff913d999211942b49f4fa1cbe3be141adc20204"
+      }
+    },
+    {
+      "path": "build/toolchain/test_legacy_interfaces.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "ad2e51adfdaba4e6e1fc24dcf8bb28c597f7eea9",
+        "size": 5710,
+        "sha256": "09e18d86999f840eaafe64135a157ee49c3ccddc1624c202349d0116a744432a"
+      }
+    },
+    {
+      "path": "doc/channel/build.rst",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "b584e002129fe663d85b2bc7c1e85ff90af83435",
+        "size": 10303,
+        "sha256": "970f6496b2b7cc68d48661faf5577aee33ad01e615c27a023951a6459217c730"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "ce32ae80abb13039f492ff8d396cbdf4de798c80",
+        "size": 10435,
+        "sha256": "f3091a23164b2454336b5bdefec793a5334ee31635750e62f53922ca629896d8"
+      }
+    },
+    {
+      "path": "doc/channel/operational-profiles.rst",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "560835fe604ef6958262bd4b6bbed59c73896c4a",
+        "size": 1608,
+        "sha256": "ae0c01f35b63dc9551e28d146ad6e208c778675c47275e5af4cada9e3cfeadcb"
+      }
+    },
+    {
+      "path": "doc/channel/toolchain.rst",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "1f7b5ecf2ef484ef4d77906e344ff6a80cdf569a",
+        "size": 13299,
+        "sha256": "0e941bb8db938c97752df55a994240c39eed2c9900e2dbcd77ef4d001cd91c05"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "2079a814a688e47b7885b448b3b5a2788e391626",
+        "size": 13930,
+        "sha256": "5cae8b8f7d07c34fe7fe0f833cf651e58aacdafa238ab77ce09d8d8da2f67a6c"
+      }
+    },
+    {
+      "path": "doc/channel/windows_hls.rst",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "f09a109a8592f0ef07e88e4a202cd4d4815f622c",
+        "size": 5809,
+        "sha256": "b289c70d4bfec2fc85307d87801504147fa1b142c467b4c2e7d3c1b196c0ed7e"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "5acb1b02cb0703d8d50d21bc707f89b9d6cdf959",
+        "size": 5831,
+        "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a"
+      }
+    },
+    {
+      "path": "doc/project_manager/continuity/verify.rst",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "97f15ba24207f1208a72157d0f4c0644962ec5f1",
+        "size": 5024,
+        "sha256": "782a355b6c7250bec6b47eb2df796357e55cbcbf42f9ff2476ab1b1bc0ae214b"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "ca73a65433cf046cb59720cf2212ea21c13d63f0",
+        "size": 5123,
+        "sha256": "baba36cd61d1c49a303a42c1618f97d247d79e5fddb597fdb00239c59bc9f6bd"
+      }
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "a7225f6a129ba6e65291de9263a664a0447c2a96",
+        "size": 78,
+        "sha256": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "85b2998a7fbd860bd2b25da9603b22f3cbb6e1eb",
+        "size": 83,
+        "sha256": "2965ed4b655fb6b6e5b092986b8de7f484ea8e4f11ae98fbb1dc40235560d843"
+      }
+    }
+  ],
+  "register": [
+    ".agents/workspace/build-engineering/findings/worker03-inc0010-profiles.md",
+    "build/env.sh",
+    "build/provision.sh",
+    "build/recover.sh",
+    "build/toolchain/native_activation.py",
+    "build/toolchain/native_discovery.py",
+    "build/toolchain/offline_provision.py",
+    "build/toolchain/test_legacy_interfaces.py",
+    "doc/channel/build.rst",
+    "doc/channel/operational-profiles.rst",
+    "doc/channel/toolchain.rst",
+    "doc/channel/windows_hls.rst",
+    "doc/project_manager/continuity/verify.rst",
+    "research/bootstrap.sh"
+  ],
+  "provenance": "XPR-WORKER-03 / XPR-W03-BUILD-0021-01 / inc-0010",
+  "tests": {
+    "new": 8,
+    "regression": 19,
+    "regression_fixture_mode_adapted": true
+  },
+  "status": "candidate_not_integrated"
+}
