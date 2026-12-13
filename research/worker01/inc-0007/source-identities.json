@@ -1,0 +1,30 @@
+{
+  "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs": {
+    "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+    "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7"
+  },
+  "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+    "sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+    "blob": "528b5ae66a56d21efb7719a5237c580043d48768"
+  },
+  "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": {
+    "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+    "blob": "1a505054b65a4e67c19e14666f023f4d1615f015"
+  },
+  "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs": {
+    "sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+    "blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a"
+  },
+  "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": {
+    "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+    "blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1"
+  },
+  "XuperTV Roku vmanguangua fixed/components/41e70.brs": {
+    "sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+    "blob": "666cf0ee4e9f6ac34ce00f5e67d343a3a50d187d"
+  },
+  "XuperTV Roku vmanguangua fixed/source/19d6e.brs": {
+    "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+    "blob": "0cee6bb20cc919ccd49c3f71c9d263051d72dbdc"
+  }
+}
