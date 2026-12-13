@@ -1,0 +1,298 @@
+{
+  "baseline": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "input_revision": "8599c5ec5c7964354010552d0cd44871ddff28b4",
+  "integrated_revision": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+  "artifacts": {
+    "Installer": {
+      "original": "XuperTV-Instalador.exe",
+      "original_git_blob": "fb738008500082a21d60ebce6a055b05233b0c5d",
+      "direct_metadata": {
+        "bytes": 1519104,
+        "sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+        "machine": 332,
+        "coff_flags": 258,
+        "timestamp": 1795716987,
+        "magic": 267,
+        "linker": [
+          11,
+          0
+        ],
+        "subsystem": 2,
+        "dll_flags": 34112,
+        "certificate_bytes": 0,
+        "debug_directory": [
+          0,
+          0
+        ],
+        "clr_flags": 1,
+        "entry_token": "06000033",
+        "entry_name": "Main",
+        "runtime": "v4.0.30319",
+        "methods": 88,
+        "assembly_refs": 6,
+        "manifest_resources": 1,
+        "clr_resource_directory": [
+          20960,
+          1480542
+        ],
+        "sections": {
+          ".text": "c8cad48cc765b5c8ffbe7e12a5ac61c9ce82b36bc1cc2a9a3c6f0fe6dbf17964",
+          ".rsrc": "6b7cf2fca5b5f3934c9530d4713c67a4fbabdc8deae4523244e53a70a85936b5",
+          ".reloc": "c9b9f359fa739c107f95fde187d91fdfb1c4f8c100f74de1af1db3f0759c40a6"
+        }
+      },
+      "recorded_assembly": "XuperTV-Instalador@0.0.0.0",
+      "recorded_mvid": "46206dbf-dcdb-4670-b3bb-cc6a65d44b46",
+      "recorded_entry": "XuperTvInstaller.MainForm::Main()->void",
+      "recorded_refs": [
+        "System.Core@4.0.0.0",
+        "System.Drawing@4.0.0.0",
+        "System.Windows.Forms@4.0.0.0",
+        "System.Xml@4.0.0.0",
+        "System@4.0.0.0",
+        "mscorlib@4.0.0.0"
+      ],
+      "recorded_cil_metrics": {
+        "bodies": 88,
+        "call_sites": 934,
+        "constructors": 18,
+        "delegate_sites": 28,
+        "event_subscriptions": 10,
+        "exception_regions": 42,
+        "generated_types": 15,
+        "instructions": 3805,
+        "methods": 88
+      },
+      "resource": {
+        "bytes": 1480538,
+        "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+        "equal_originals": {
+          "XuperTV-v3-fixed.zip": false,
+          "XuperTV-vManguangua-fixed.zip": true
+        },
+        "logical_name_recorded": [
+          "XuperTV-v3-fixed.zip"
+        ],
+        "version": "2.0.49"
+      },
+      "experimental": {
+        "assembly": "Installer",
+        "version": "2.0.50.0",
+        "explicit_references": [
+          "mscorlib",
+          "System",
+          "System.Core",
+          "System.Drawing",
+          "System.Windows.Forms",
+          "System.Xml",
+          "System.IO.Compression"
+        ],
+        "explicit_not_observed_in_original": [
+          "System.IO.Compression"
+        ],
+        "options": [
+          "-nologo",
+          "-nostdlib+",
+          "-target:winexe",
+          "-deterministic+",
+          "-platform:anycpu",
+          "-langversion:5",
+          "-debug-"
+        ],
+        "optimization": {
+          "optimized": "-optimize+",
+          "diagnostic": "-optimize-"
+        },
+        "historical_build_recipe_unknown": true
+      }
+    },
+    "Bridge": {
+      "original": "XuperTV-Puente-PC.exe",
+      "original_git_blob": "8ff78d9b412e67444394ac7e3023f897bae8c29a",
+      "direct_metadata": {
+        "bytes": 39424,
+        "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+        "machine": 332,
+        "coff_flags": 258,
+        "timestamp": 1795716987,
+        "magic": 267,
+        "linker": [
+          11,
+          0
+        ],
+        "subsystem": 2,
+        "dll_flags": 34112,
+        "certificate_bytes": 0,
+        "debug_directory": [
+          0,
+          0
+        ],
+        "clr_flags": 1,
+        "entry_token": "06000001",
+        "entry_name": "Main",
+        "runtime": "v4.0.30319",
+        "methods": 76,
+        "assembly_refs": 5,
+        "manifest_resources": 0,
+        "clr_resource_directory": [
+          0,
+          0
+        ],
+        "sections": {
+          ".text": "5186242d8cd30df970c05d1f99d8032bb1979835da36656f82a3b5497e88eb5d",
+          ".rsrc": "cf14beb4867d075043f9ba9411f8f391ef56c9c669c82c346285399043e6d957",
+          ".reloc": "2a57e4bcee13b7ef2345aef5c075934924ea3a6923908201090f22d419f76ce6"
+        }
+      },
+      "recorded_assembly": "XuperTV-Puente-PC@0.0.0.0",
+      "recorded_mvid": "53ca9e99-de82-4f98-b658-93d3ba4ee187",
+      "recorded_entry": "XuperTvBridge.Program::Main()->void",
+      "recorded_refs": [
+        "System.Drawing@4.0.0.0",
+        "System.Web.Extensions@4.0.0.0",
+        "System.Windows.Forms@4.0.0.0",
+        "System@4.0.0.0",
+        "mscorlib@4.0.0.0"
+      ],
+      "recorded_cil_metrics": {
+        "bodies": 76,
+        "call_sites": 911,
+        "constructors": 13,
+        "delegate_sites": 17,
+        "event_subscriptions": 8,
+        "exception_regions": 49,
+        "generated_types": 10,
+        "instructions": 4410,
+        "methods": 76
+      },
+      "resource": null,
+      "experimental": {
+        "assembly": "Bridge",
+        "version": "2.0.50.0",
+        "explicit_references": [
+          "mscorlib",
+          "System",
+          "System.Core",
+          "System.Drawing",
+          "System.Windows.Forms",
+          "System.Web.Extensions"
+        ],
+        "explicit_not_observed_in_original": [
+          "System.Core"
+        ],
+        "options": [
+          "-nologo",
+          "-nostdlib+",
+          "-target:winexe",
+          "-deterministic+",
+          "-platform:anycpu",
+          "-langversion:5",
+          "-debug-"
+        ],
+        "optimization": {
+          "optimized": "-optimize+",
+          "diagnostic": "-optimize-"
+        },
+        "historical_build_recipe_unknown": true
+      }
+    }
+  },
+  "experimental_profile": {
+    "version": "2.0.50",
+    "channel": "experimental",
+    "sdk": "8.0.428",
+    "references": "Microsoft.NETFramework.ReferenceAssemblies.net48/1.0.3",
+    "options": [
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-"
+    ],
+    "profiles": {
+      "optimized": "-optimize+",
+      "diagnostic": "-optimize-"
+    },
+    "shared": [
+      "mscorlib",
+      "System",
+      "System.Core",
+      "System.Drawing",
+      "System.Windows.Forms"
+    ],
+    "Bridge": [
+      "System.Web.Extensions"
+    ],
+    "Installer": [
+      "System.Xml",
+      "System.IO.Compression"
+    ],
+    "bsc": "0.73.9"
+  },
+  "historical_qualification": "9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized",
+  "input_parity": {
+    "build/profile.json": {
+      "local": {
+        "bytes": 553,
+        "sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841"
+      },
+      "integrated": {
+        "bytes": 553,
+        "sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841"
+      },
+      "identical": true
+    },
+    "build/candidates.py": {
+      "local": {
+        "bytes": 13694,
+        "sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672"
+      },
+      "integrated": {
+        "bytes": 13694,
+        "sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672"
+      },
+      "identical": true
+    },
+    "global.json": {
+      "local": {
+        "bytes": 78,
+        "sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc"
+      },
+      "integrated": {
+        "bytes": 78,
+        "sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc"
+      },
+      "identical": true
+    },
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs": {
+      "local": {
+        "bytes": 50589,
+        "sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95"
+      },
+      "integrated": {
+        "bytes": 50589,
+        "sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95"
+      },
+      "identical": true
+    },
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs": {
+      "local": {
+        "bytes": 45405,
+        "sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a"
+      },
+      "integrated": {
+        "bytes": 45405,
+        "sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a"
+      },
+      "identical": true
+    }
+  },
+  "limits": [
+    "PE headers and entry metadata read from original bytes, no executable loaded",
+    "assembly identity, references and CIL evidence reused from EXEC04",
+    "compiler exact version, original flags and projects not established",
+    "experimental recipe not historical; no new build or N4/N5"
+  ]
+}
