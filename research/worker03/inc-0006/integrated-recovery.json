@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "e5cc1fd04b047bf45d2ddd99c98071bb4082bd0271e5c4b3964264c6c8b55f6a",
+  "members": 28,
+  "checksums": 27,
+  "manifest_entries": 26,
+  "tree_entries_verified": 758,
+  "head": "6f192941f42904803a1acb4fec3afc3db3fde61c",
+  "tree": "ad6005b622e38857096a80039503feb1dc62cf08",
+  "bundle_sha256": "577ef1d000c18c96cc0a71f1ef13e9c66c586e97b7b85384c14b59a7b9c98078",
+  "parent_archive_verified": true,
+  "worker_inc0005_ancestor": true,
+  "fsck": "pass",
+  "clean": true,
+  "instruction_sha256": "597ef41e9a0f43d5b63e3fa702e48844ac4ccacd111a55737bddfdeea4f5dc30",
+  "profiles_sha256": "dc9135419e8cf3b99cfd54ddf2ccd8efcee0545775e5cd8e014c8a3648f1f814"
+}

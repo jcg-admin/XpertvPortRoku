@@ -1,0 +1,8 @@
+test_changed_lock_fails (__main__.CandidateTests.test_changed_lock_fails) ... ok
+test_group_selection_and_private_environment (__main__.CandidateTests.test_group_selection_and_private_environment) ... ok
+test_locked_failure_is_not_success (__main__.CandidateTests.test_locked_failure_is_not_success) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK

@@ -1,0 +1,12 @@
+test_changed_binary_rejected (__main__.ActivationTests.test_changed_binary_rejected) ... ok
+test_discovery_only_is_not_activation (__main__.ActivationTests.test_discovery_only_is_not_activation) ... ok
+test_legacy_does_not_replace_existing (__main__.ActivationTests.test_legacy_does_not_replace_existing) ... ok
+test_legacy_only_selected_consumer (__main__.ActivationTests.test_legacy_only_selected_consumer) ... ok
+test_missing_functional_evidence (__main__.ActivationTests.test_missing_functional_evidence) ... ok
+test_operational_activation (__main__.ActivationTests.test_operational_activation) ... ok
+test_wrong_cli_version (__main__.ActivationTests.test_wrong_cli_version) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.008s
+
+OK
