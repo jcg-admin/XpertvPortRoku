@@ -1,0 +1,55 @@
+{
+  "id": "XPR-X02-SOURCE-REFERENCES-0001",
+  "checkpoint": "coord-0013",
+  "purpose": "Auxiliary source references supplied by Direction; not executable distributions or approved SDKs",
+  "sources": [
+    {
+      "name": "runtime-10.0.16.tar.gz",
+      "library_path": "/Roku/runtime-10.0.16.tar.gz",
+      "size_bytes": 95337940,
+      "sha256": "314c0ee671b40c6eaf6c04e299164a5e35a8c8bf00ef1d67afef334859c9d172",
+      "roundtrip_verified": true,
+      "declared_version": "10.0.16",
+      "archive_members": 71322,
+      "regular_files": 60895,
+      "symlinks": 1,
+      "bootstrap_sdk_declared": "10.0.115",
+      "license_root": "MIT",
+      "classification": "source_archive",
+      "dotnet_binary": false,
+      "csc_dll": false,
+      "eligible_for_installation": false,
+      "count_as_X02_original": false,
+      "permitted_initial_use": "Read-only targeted reference; safe selective inspection; no automatic extraction or build",
+      "symlink_path": "runtime-10.0.16/src/native/external/libunwind/README.md",
+      "symlink_target": "README"
+    },
+    {
+      "name": "roslyn-4.0.1.tar.gz",
+      "library_path": "/Roku/roslyn-4.0.1.tar.gz",
+      "size_bytes": 44761310,
+      "sha256": "fcd5794179e9732c6bf088a7bb0ea9438dadc1e135034d08a5fa9cd8c431532e",
+      "roundtrip_verified": true,
+      "declared_version": "4.0.1",
+      "archive_members": 19638,
+      "regular_files": 16576,
+      "symlinks": 0,
+      "bootstrap_sdk_declared": "6.0.100",
+      "license_root": "MIT",
+      "classification": "source_archive",
+      "dotnet_binary": false,
+      "csc_dll": false,
+      "eligible_for_installation": false,
+      "count_as_X02_original": false,
+      "permitted_initial_use": "Read-only targeted reference; safe selective inspection; no automatic extraction or build",
+      "binary_fixture_note": "Contains src/Dependencies/Microsoft.NetFX20/mscorlib.dll; not a .NET Framework 4.8 reference set."
+    }
+  ],
+  "limitations": [
+    "No upstream provenance or signed release identity independently verified",
+    "No source code executed or compiled",
+    "No original SDK or net48 package supplied",
+    "No automatic activation or substitution of historical lock identities",
+    "MIT root license observed; third-party notices and component licenses require review before redistribution or derived builds"
+  ]
+}
