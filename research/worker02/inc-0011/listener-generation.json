@@ -1,0 +1,14 @@
+{
+  "adapted_sha256": "438c43269ba2a3591dfd5d8a501bc3792cd11498edc21c5e141fd76ffc7ee78b",
+  "compile": "pending",
+  "execution": "pending",
+  "harness_sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+  "revision": "97c00892b5e299a5991aab0befc6a3c06ffb2378",
+  "runtime": "Windows net48 STA; network namespace/host isolated; no Show/Load",
+  "source": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+  "source_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+  "substitution": [
+    "new TcpListener(IPAddress.Any, DefaultPort)",
+    "new TcpListener(IPAddress.Loopback, 0)"
+  ]
+}

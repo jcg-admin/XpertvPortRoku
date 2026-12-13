@@ -1,0 +1,8 @@
+{
+  "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+  "reference": "ee7d9045e4cb419a083a4b05ed835467e4b03000",
+  "preimage_sha256": "3e981a72c742dfe3d928fd4ab13033dab83e55d81e45f40910f3ae1df13ba9f8",
+  "append_text": "\nW02 inc-0011: el verificador anterior admite flags distintos de 1 y un\ndirectorio CLR desbordado. RED: seis fallas y dos controles Bridge\nausentes; GREEN: nueve contratos y despu\u00e9s diez con autorizaci\u00f3n por\nrevisi\u00f3n/perfil. S\u00f3lo PE32 hist\u00f3rico y mutaciones de fixtures; no\ncompilaci\u00f3n, no publicaci\u00f3n de PE candidato. Ver desktop_delta.rst y\nresearch/worker02/inc-0011/.\n",
+  "proposed_sha256": "39f5f47f4f83b6bccb6fe3b1f6586c015d628106e782bdc0a33d4a449863c93b",
+  "disposition": "pending coordinator; update activity manifest with committed evidence"
+}

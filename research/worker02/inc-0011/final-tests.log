@@ -1,0 +1,15 @@
+test_bridge_inconsistent_directory (__main__.OutputContract.test_bridge_inconsistent_directory) ... ok
+test_bridge_no_resource (__main__.OutputContract.test_bridge_no_resource) ... ok
+test_directory_bounds (__main__.OutputContract.test_directory_bounds) ... ok
+test_duplicate (__main__.OutputContract.test_duplicate) ... ok
+test_exact_original (__main__.OutputContract.test_exact_original) ... ok
+test_external (__main__.OutputContract.test_external) ... ok
+test_flags (__main__.OutputContract.test_flags) ... ok
+test_offset (__main__.OutputContract.test_offset) ... ok
+test_pair_authorization (__main__.OutputContract.test_pair_authorization) ... ok
+test_payload (__main__.OutputContract.test_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.139s
+
+OK
