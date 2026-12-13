@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "archive_sha256": "0a7b28fa99085d66191a5505ba2cb6918e6681c81814c8e365b096a6ac8e8710",
+  "head": "85ee489a898a96a3712f766db85d1d3e10a35de9",
+  "tree": "41ce14c48b421fbf033996296d8df6efd43bba0b",
+  "parent": "0730d303553a9ea496f40621bc7cd6ac56018317",
+  "postimages": 89,
+  "checksums": 6,
+  "assignment": "verified",
+  "instruction": "verified",
+  "ownership": "verified",
+  "actual_library_path": "/xpr-worker-03-inc-0011-delta.tar.xz",
+  "external_verification_file": "not materialized",
+  "fsck": "pass",
+  "parent_archive_sha256": "9f0de52e9b5fdc1d46fbb182760850fc0f39c95a298ae83932aa573fe5381675",
+  "reference_archive_sha256": "669b94ff5e13c783b6e3468b799b398c2867f8737447e997eb26e314bf723f5d"
+}

@@ -72,3 +72,12 @@ histórica ni emitir PE. Los mensajes de tres subcasos F02 se ajustan al
 diagnóstico v2, no los estímulos. AP pendiente: toolchain evolucionado,
 transición obsoleta y validación efectiva de su nuevo aprovisionador.
 248 originales comprobados y ocho sin aviso identificado por nombre.
+
+## Recepción coord-0027
+
+W03 inc-0011, 89 altas, AP 18 postimágenes. Se reproducen 71 contratos y
+73 tras corregir sondas npm y activación Node ante variables heredadas.
+Ambos árboles instalados coinciden exactamente con W03. Se conservan
+las propuestas pendientes: seis avisos exactos, procedencia anfitriona
+y autorizaciones externas. No se evalúan exportaciones de fixtures ni
+se emiten permisos compartidos. Nueva transición BLD07 sobre coord-0026.

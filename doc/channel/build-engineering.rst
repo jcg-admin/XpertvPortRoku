@@ -340,3 +340,13 @@ Véase :doc:`managed-build-admission`. AP01--AP05 conserva su condición
 de candidata: toolchain.rst evolucionó, falta probar su ruta efectiva
 de instalación y activación sobre los originales y resolver avisos
 de licencia; ninguna transición AP de inc-0010 está autorizada.
+
+Recepción AP01--AP05 (coord-0027)
+---------------------------------
+
+Se acepta el mecanismo condicionado de W03 inc-0011, con prueba real
+npm y rechazo de propuestas de admisión pendientes. Se incorpora el
+control de entorno Node previo a las sondas de versión y activación.
+La restauración privada no equivale a admisión de licencias, procedencia
+anfitriona ni activación compartida. BLD04 y la fachada PE32 v2 conservan
+sus identidades; no se ejecutó MSBuild ni Roslyn. Véase :doc:`operational-profiles`.

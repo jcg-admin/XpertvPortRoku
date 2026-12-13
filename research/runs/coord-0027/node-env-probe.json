@@ -1,0 +1,9 @@
+{
+  "synthetic_activation_fixture_only": true,
+  "probe": "controlled local preload writes marker outside authorized tree",
+  "node_version_preload_runs": 0,
+  "npm_version_preload_runs": 1,
+  "activation_cli_preload_runs": 1,
+  "disposition": "new environment isolation gap",
+  "no_activation_applied": true
+}

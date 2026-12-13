@@ -9,7 +9,7 @@ Falta medir el efecto en reproducción continua en Roku.
 Reproducción
 ------------
 
-Desde la raíz, con brs 0.45.0 de ``research/bootstrap.sh``, ejecutar
+Desde la raíz, con brs 0.45.0 cualificado mediante el lote independiente ``brs``, ejecutar
 por separado los dos comandos. El primero lee el proxy de 69f16db con
 Git y devuelve 1 por 20 incumplimientos en 23 casos. El segundo lee el
 archivo actual y devuelve 0 para el conjunto ampliado de 31 casos. Se comprobó que el registro se repite sin

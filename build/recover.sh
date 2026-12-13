@@ -10,8 +10,17 @@ mode=${3:-build}
 id=$revision-$profile
 expected="$root/build/manifests/$id/checksums.sha256"
 test -s "$expected"
-source "$root/build/env.sh"
-export BSC="${BSC:-$root/../.roku-tools/node_modules/.bin/bsc}"
+# La preparación de fuentes no activa herramientas ni requiere runtimes.
+if [[ $mode == build ]]; then
+    : "${XPR_ACTIVATION:?Se requiere adjudicación explícita de activación}"
+    : "${XPR_ACTIVATION_SHA256:?Se requiere SHA-256 adjudicado}"
+    source "$root/build/env.sh"
+    : "${DOTNET_ROOT:?SDK no activado}" "${XPR_NET48:?net48 no activado}"
+    : "${BSC:?BrighterScript no activado}"
+    : "${XPR_PYTHON_ANALYSIS:?Grupo analysis no activado}"
+    [[ $(command -v dotnet) -ef "$DOTNET_ROOT/dotnet" ]] || exit 2
+    export BSC
+fi
 base=$(mktemp -d)
 echo "Directorio de recuperación $base"
 git -C "$root" cat-file -e "$revision^{commit}"
@@ -25,8 +34,8 @@ if [[ $mode = prepare ]]; then
     echo "Fuentes recuperadas; construcción no ejecutada"
     exit 0
 fi
-python3 -B build/candidates.py --profile "$profile" --output "$base/$id"
-python3 -B build/contracts.py "$base/$id"
+"$XPR_PYTHON_ANALYSIS" -B build/candidates.py --profile "$profile" --output "$base/$id"
+"$XPR_PYTHON_ANALYSIS" -B build/contracts.py "$base/$id"
 cd "$base/$id"
 cmp checksums.sha256 "$expected"
 sha256sum -c "$expected"

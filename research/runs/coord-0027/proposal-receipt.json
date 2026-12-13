@@ -1,0 +1,161 @@
+{
+  "reference": "0223bb885b12078b1bc9ca9277374be141f4a7d0",
+  "actual_base": "2ee618bf774ba5f15d9a013ddba1b32bf974fa14",
+  "original_preimages_and_postimages_verified": 18,
+  "patch_sha256": "7cbb645b3598b8f1e315c510879c5445f569f36efd704a78d7d395c5e04132c1",
+  "paths": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0011-profiles.md",
+      "candidate_sha256": "4059f96ec3ee2c219f8cb24f206714dd48d91a37b55de9a2c7e6663ba36914c2",
+      "integrated_sha256": "4059f96ec3ee2c219f8cb24f206714dd48d91a37b55de9a2c7e6663ba36914c2",
+      "candidate_exact": true,
+      "size": 982,
+      "mode": "100644"
+    },
+    {
+      "path": "build/env.sh",
+      "candidate_sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+      "integrated_sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+      "candidate_exact": true,
+      "size": 1356,
+      "mode": "100644"
+    },
+    {
+      "path": "build/node-tools.sh",
+      "candidate_sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+      "integrated_sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+      "candidate_exact": true,
+      "size": 359,
+      "mode": "100644"
+    },
+    {
+      "path": "build/provision.sh",
+      "candidate_sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+      "integrated_sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+      "candidate_exact": true,
+      "size": 1354,
+      "mode": "100755"
+    },
+    {
+      "path": "build/recover.sh",
+      "candidate_sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+      "integrated_sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+      "candidate_exact": true,
+      "size": 1728,
+      "mode": "100644"
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "candidate_sha256": "a510b2ae2f858d5aa6a8881702964c50ae7969a7ec6af964c5df4720a425b186",
+      "integrated_sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "candidate_exact": false,
+      "size": 7847,
+      "mode": "100644"
+    },
+    {
+      "path": "build/toolchain/native_discovery.py",
+      "candidate_sha256": "a9fdad4846a04924d18da6b59519521998cbc73234dc3a4fd76359d2bd0217fb",
+      "integrated_sha256": "a9fdad4846a04924d18da6b59519521998cbc73234dc3a4fd76359d2bd0217fb",
+      "candidate_exact": true,
+      "size": 5565,
+      "mode": "100644"
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "candidate_sha256": "14f6575f3ebac657723d3e08b8d6da6d60b005f055f3b10fe90f06d3ca61c5c7",
+      "integrated_sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "candidate_exact": false,
+      "size": 23038,
+      "mode": "100644"
+    },
+    {
+      "path": "build/toolchain/private_node_restore.py",
+      "candidate_sha256": "ce842d1231ead9bb0d3fe256a4174478d14e70411981d7da49b14f5482c58274",
+      "integrated_sha256": "ce842d1231ead9bb0d3fe256a4174478d14e70411981d7da49b14f5482c58274",
+      "candidate_exact": true,
+      "size": 4040,
+      "mode": "100644"
+    },
+    {
+      "path": "build/toolchain/test_legacy_interfaces.py",
+      "candidate_sha256": "de484085de8843389e581872c43147e1beb880066772d8520ef964c7a4cfaf80",
+      "integrated_sha256": "de484085de8843389e581872c43147e1beb880066772d8520ef964c7a4cfaf80",
+      "candidate_exact": true,
+      "size": 5905,
+      "mode": "100644"
+    },
+    {
+      "path": "build/toolchain/test_node_restore.py",
+      "candidate_sha256": "660cfb787d773169efb713bbddf5e9807d1894027791352ebcf31e660316889a",
+      "integrated_sha256": "660cfb787d773169efb713bbddf5e9807d1894027791352ebcf31e660316889a",
+      "candidate_exact": true,
+      "size": 6746,
+      "mode": "100644"
+    },
+    {
+      "path": "doc/channel/build.rst",
+      "candidate_sha256": "f3091a23164b2454336b5bdefec793a5334ee31635750e62f53922ca629896d8",
+      "integrated_sha256": "f3091a23164b2454336b5bdefec793a5334ee31635750e62f53922ca629896d8",
+      "candidate_exact": true,
+      "size": 10435,
+      "mode": "100644"
+    },
+    {
+      "path": "doc/channel/operational-profiles.rst",
+      "candidate_sha256": "da480f0fb3e84fdff764a0407545d0f209e5b8ff9e10897639d62ff0dace4578",
+      "integrated_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+      "candidate_exact": false,
+      "size": 3332,
+      "mode": "100644"
+    },
+    {
+      "path": "doc/channel/toolchain.rst",
+      "candidate_sha256": "313d57538fe9c4e5cb4968f8af5af747f078e951749f249b813307058028cc9a",
+      "integrated_sha256": "4225da25bdb0a81aa7b61292ab3863286fd7eb30a220990615d78c647ea13530",
+      "candidate_exact": false,
+      "size": 18614,
+      "mode": "100644"
+    },
+    {
+      "path": "doc/channel/windows_hls.rst",
+      "candidate_sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a",
+      "integrated_sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a",
+      "candidate_exact": true,
+      "size": 5831,
+      "mode": "100644"
+    },
+    {
+      "path": "doc/index.rst",
+      "candidate_sha256": "2017e7b82e6278bb8273ed0708f4085f5729c554ec980f7940314d9f1db9c7c8",
+      "integrated_sha256": "2017e7b82e6278bb8273ed0708f4085f5729c554ec980f7940314d9f1db9c7c8",
+      "candidate_exact": true,
+      "size": 1131,
+      "mode": "100644"
+    },
+    {
+      "path": "doc/project_manager/continuity/verify.rst",
+      "candidate_sha256": "baba36cd61d1c49a303a42c1618f97d247d79e5fddb597fdb00239c59bc9f6bd",
+      "integrated_sha256": "baba36cd61d1c49a303a42c1618f97d247d79e5fddb597fdb00239c59bc9f6bd",
+      "candidate_exact": true,
+      "size": 5123,
+      "mode": "100644"
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "candidate_sha256": "2965ed4b655fb6b6e5b092986b8de7f484ea8e4f11ae98fbb1dc40235560d843",
+      "integrated_sha256": "2965ed4b655fb6b6e5b092986b8de7f484ea8e4f11ae98fbb1dc40235560d843",
+      "candidate_exact": true,
+      "size": 83,
+      "mode": "100644"
+    }
+  ],
+  "changes_by_coordination": [
+    "preserve W01 toolchain.rst addition",
+    "sanitize node/npm version checks",
+    "reject inherited Node preload/path before activation",
+    "document admission boundary",
+    "add test_node_environment.py"
+  ],
+  "transition": "original AP-transition.patch not applied; new policy required",
+  "shared_activation": false
+}

@@ -2,29 +2,32 @@ Herramientas para construcción y análisis
 =========================================
 
 Usar Bash desde la raíz de un clon Linux x86-64 con directorio padre
-nuevo y escribible. La imagen debe aportar Node 24, npm 11, Python 3.12 y
-uv 0.13.9 (MIT o Apache-2.0). En Debian 13 instalar con apt bash, coreutils,
-diffutils, curl, ca-certificates, tar, gzip, git, ffmpeg, graphviz,
-openjdk-21-jre-headless, strace, iproute2, binutils, libicu76, libssl3t64,
-libstdc++6, zlib1g, dpkg y libc-bin. Ejecutar sin privilegios::
+nuevo y escribible. Distinguir el perfil histórico exacto de
+:doc:`operational-profiles`. Node 24/npm 11, Python 3.12 y uv 0.13.9
+corresponden al histórico; Node 22.16.0/npm 10.9.2 ya permiten la
+restauración privada de brs y bsc con los locks intactos. El uso de
+otros consumidores requiere sus propias precondiciones.
 
-   bash build/provision.sh
+Las interfaces candidatas seleccionan un lote explícito, sin instalar
+conjuntamente otros consumidores::
+
+   bash build/provision.sh --discover dotnet_and_net48
+   bash build/provision.sh --discover brs
+   # Tras recepción, instalación y cualificación adjudicadas:
    source build/env.sh
-   uv run --locked --no-build python -B research/crossbuild.py
-   uv run --locked --no-build python -I -B build/toolchain/inventory.py > /tmp/tools.tsv
+   "$XPR_PYTHON_ANALYSIS" -B research/crossbuild.py
+   "$XPR_PYTHON_ANALYSIS" -I -B build/toolchain/inventory.py > /tmp/tools.tsv
 
-El alias histórico research/bootstrap.sh delega al mismo script.
-Antes de ejecutar se pueden exportar rutas absolutas para XPR_TOOLS
-(predeterminada ../.xpr-build), XPR_CACHE (uv y consultas npm) y TMPDIR
-(temporales). La instalación Node mantiene su caché bajo el destino de
-herramientas. En cada sesión volver a cargar build/env.sh. Se configuran
-DOTNET_ROOT, XPR_NET48, UV_PROJECT_ENVIRONMENT y PATH. Para sesiones
-anteriores sin venv se conserva el acceso a analysis. La ruta nueva
-elimina PYTHONPATH y PYTHONHOME.
+research/bootstrap.sh propaga los argumentos. Las invocaciones sin
+argumentos o con un destino Node único se rechazan con código 2 antes
+de instalar. XPR_TOOLS, XPR_CACHE y TMPDIR permiten seleccionar áreas
+privadas. El ambiente sólo activa XPR_ACTIVATION con su digest
+XPR_ACTIVATION_SHA256 adjudicado independientemente; no activa un SDK
+sólo descubierto. Para Python se exportan XPR_PYTHON_ANALYSIS,
+XPR_PYTHON_DIAGNOSTICS y XPR_PYTHON_DOCS. Seleccionar explícitamente
+XPR_PYTHON_GROUP para consumidores legacy de python3. Los enlaces
+hermanos .roku-tools y .xpr requieren autorización y nunca se sustituyen.
 
-Se crean enlaces hermanos .roku-tools y .xpr para consumidores históricos.
-Si ya existen se conservan y se avisa cuando apuntan a otra instalación.
-En ese caso repetir en un padre nuevo para acreditar aislamiento.
 La custodia ../.xpr-private debe quedar fuera de Git. Esperar al fin del
 aprovisionamiento antes de iniciar decompilaciones paralelas. En una prueba,
 iniciar los lectores durante la descarga del paquete compartido provocó
@@ -282,6 +285,22 @@ No se acredita SceneGraph nativo, auditoría de vulnerabilidades ni
 activación compartida AP01--AP05. X02 continúa abierta para otros lotes.
 Evidencia: research/runs/coord-0024/.
 
+Conciliación candidata AP01--AP05 (coord-0025)
+----------------------------------------------
+
+XPR-W03-BUILD-0025-01 autoriza reproducir la restauración privada de
+coord-0024, no activar herramientas compartidas. El núcleo común del
+instalador usa el sembrador de caché adjudicado, staging privado y npm
+ci offline con engine-strict, ignore-scripts, no-audit y no-fund.
+El perfil operativo separa las configuraciones privadas global y de
+usuario de npm: dos referencias a /dev/null causaban un error real de
+npm 10.9.2. Se verifica cada versión instalada y se fija la identidad del
+árbol de dependencias antes de admitir una activación. Los registros
+propuestos de custodia, anfitrión y activación requieren una adjudicación
+externa; las restauraciones privadas no son una autorización de uso
+compartido. Se conservan íntegros los resultados de coord-0023 y
+coord-0024 anteriores. X02 permanece P0 para los componentes pendientes.
+
 
 Worker-01 · BUILD-0024-01
 -------------------------
@@ -293,3 +312,26 @@ activación compartida AP01--AP05. Bsc valida el canal sin desplegar.
 El intérprete tiene una limitación FormatJson con cadenas JSON anidadas;
 se corrigió la observación en una copia aislada, no el intérprete.
 Véase ``research/worker01/inc-0013/qualification.rst``.
+
+Integración de interfaces AP (coord-0027)
+-----------------------------------------
+
+Se integra provisionalmente el mecanismo AP01--AP05 de W03 inc-0011,
+con conciliación de los hechos de W01. El núcleo restaura ambos lotes
+por separado y conserva los locks históricos. Se verifican 2046 y
+2643 entradas de sus árboles, con huellas idénticas a las del Worker.
+No se emite todavía ninguna autorización real de instalación normal
+ni activación compartida; ambas propuestas pendientes se rechazan.
+
+Las sondas de versión de Node/npm eliminan NODE_OPTIONS, NODE_PATH y
+variables npm_config heredadas. La activación Node rechaza NODE_OPTIONS
+o NODE_PATH no vacías antes de ejecutar herramientas. Para una sesión
+cualificada, se requiere un entorno limpio y una autorización externa
+vinculada al anfitrión y al árbol efectivo. No se acredita protección
+contra toda modificación concurrente del anfitrión.
+
+Se comprueban 240 avisos nominales y dos referencias MIT completas en
+README (errno e isarray). Los seis avisos exactos restantes requieren
+revisión; truncate-utf8-bytes declara WTFPL, no MIT. Los recibos npm
+acreditan identidad de los originales, no procedencia del anfitrión.
+Véanse los resultados de research/runs/coord-0027/.

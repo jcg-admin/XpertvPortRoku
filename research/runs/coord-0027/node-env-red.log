@@ -1,0 +1,40 @@
+FFE
+======================================================================
+ERROR: test_version_probe_strips_node_and_npm_settings (test_node_environment.NodeEnvironmentTests.test_version_probe_strips_node_and_npm_settings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0027/repo/build/toolchain/test_node_environment.py", line 19, in test_version_probe_strips_node_and_npm_settings
+    env = run.call_args.kwargs['env']
+          ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+KeyError: 'env'
+
+======================================================================
+FAIL: test_node_activation_rejects_inherited_options_before_execution (test_node_environment.NodeEnvironmentTests.test_node_activation_rejects_inherited_options_before_execution) (key='NODE_OPTIONS')
+----------------------------------------------------------------------
+ValueError: Consumidor no cualificado
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0027/repo/build/toolchain/test_node_environment.py", line 28, in test_node_activation_rejects_inherited_options_before_execution
+    with self.assertRaisesRegex(ValueError, 'Entorno Node'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Entorno Node" does not match "Consumidor no cualificado"
+
+======================================================================
+FAIL: test_node_activation_rejects_inherited_options_before_execution (test_node_environment.NodeEnvironmentTests.test_node_activation_rejects_inherited_options_before_execution) (key='NODE_PATH')
+----------------------------------------------------------------------
+ValueError: Consumidor no cualificado
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0027/repo/build/toolchain/test_node_environment.py", line 28, in test_node_activation_rejects_inherited_options_before_execution
+    with self.assertRaisesRegex(ValueError, 'Entorno Node'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "Entorno Node" does not match "Consumidor no cualificado"
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=2, errors=1)

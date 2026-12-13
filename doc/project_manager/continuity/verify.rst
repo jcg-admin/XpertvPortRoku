@@ -41,7 +41,8 @@ Herramientas
   de los dispositivos. Para reproducir la instalación usar el script
   de entorno o ejecutar desde la raíz::
 
-     bash research/bootstrap.sh
+     bash research/bootstrap.sh --discover python_docs
+     # Cualificar y activar los lotes de documentación antes de continuar.
      XDG_CACHE_HOME=/tmp/xpr-cache java -jar /workspace/.roku-tools/plantuml.jar -tsvg -nometadata doc/channel/channel.puml
      /workspace/.roku-tools/venv/bin/sphinx-build -W -n -E -b html doc /tmp/xpr-html
 

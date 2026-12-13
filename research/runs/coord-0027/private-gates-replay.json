@@ -1,0 +1,33 @@
+{
+  "scope": "private restore and ephemeral gate probes, not authorization or shared activation",
+  "results": {
+    "brs": {
+      "tree_entries": 2046,
+      "tree_sha256": "3d5a5e74a85933078ba21c65ecde557d7634c252f58337f0ec1e7afca7d33eb3",
+      "lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+      "instances": 187,
+      "host_matches_worker": true,
+      "version": "0.45.0",
+      "pending_admission_rejection": "Licencia/custodia pendiente: npm/0086f001c6b3a8fdd1eb9746/is-accessor-descriptor-1.0.2.tgz",
+      "pending_activation_rejection": "Consumidor no cualificado",
+      "synthetic_gate_fixture": "pass; no exports evaluated",
+      "inherited_preload_rejection": "pass; marker unchanged"
+    },
+    "bsc": {
+      "tree_entries": 2643,
+      "tree_sha256": "aed2cae39926b5c0316bd982c3d9b12af947e01610e74b2df29691a6b83c7f77",
+      "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+      "instances": 103,
+      "host_matches_worker": true,
+      "version": "0.73.9",
+      "pending_admission_rejection": "Licencia/custodia pendiente: npm/00a1abe2abc78abcb145bd7d/require-relative-0.8.7.tgz",
+      "pending_activation_rejection": "Consumidor no cualificado",
+      "synthetic_gate_fixture": "pass; no exports evaluated",
+      "inherited_preload_rejection": "pass; marker unchanged"
+    },
+    "tree_mutation_rejection": "Identidad del \u00e1rbol instalado incorrecta"
+  },
+  "preload_marker_runs_before_correction": 2,
+  "preload_marker_total_after_corrected_restores": 2,
+  "preload_marker_new_runs_after_correction": 0
+}

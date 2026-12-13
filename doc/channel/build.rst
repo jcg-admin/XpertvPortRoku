@@ -13,8 +13,9 @@ Recuperación desde objetos Git locales
 
 Con los prerrequisitos de :doc:`toolchain`, desde la raíz en Bash::
 
-   bash research/bootstrap.sh
-   bash build/provision.sh
+   # Adjudicar e instalar los lotes necesarios según toolchain.
+   bash research/bootstrap.sh --discover dotnet_and_net48
+   # XPR_ACTIVATION y XPR_ACTIVATION_SHA256: valores adjudicados.
    source build/env.sh
    rev=977f4dad21ab4b706a2e883cf3ead0f6d82cc866
    bash build/recover.sh "$rev" optimized

@@ -29,6 +29,7 @@ XpertvPortRoku
    channel/languages
    channel/lab
    channel/toolchain
+   channel/operational-profiles
    channel/build
    channel/build-engineering
    channel/package-admission

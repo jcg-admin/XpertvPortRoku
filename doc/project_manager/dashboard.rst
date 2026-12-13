@@ -541,3 +541,15 @@ continuidad PTS y HTTP nativo pendientes. CurPos seis resultados y siete
 incompatibilidades brs. L01--L07 sin precondiciones. BLD07 verificada en
 coord-0024, X01 deshabilitada, X02 P0 (otros lotes/AP), X03 abierta.
 No N4/N5 ni promoción canónica.
+
+Recepción formal coord-0027
+---------------------------
+
+W03 inc-0011: 89 altas auténticas. Se reproducen 71 contratos originales,
+73 tras conciliar aislamiento del entorno Node. Dos instalaciones
+privadas con 248 originales y árboles exactos; bsc valida el canal.
+Se integra provisionalmente el mecanismo AP; no se emiten permisos
+reales de activación. Seis avisos exactos y procedencia/autorización de
+anfitrión pendientes. F02 y fachadas BLD04/BLD03 conservadas, cuatro PE
+pendientes. W01 inc-0013, W02 inc-0012, W03 inc-0011. X01 deshabilitada,
+X02 P0, X03 abierta, W03-C5-04 abierta. Sin N4 integral, N5 ni promoción.
