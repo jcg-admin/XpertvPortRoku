@@ -1,0 +1,97 @@
+{
+  "id": "W02-ADD0001-C02-LEXICAL",
+  "source_corpus_sha256": "23ed1e98338c14338e7b0359bed555c68a7663306da8422a0a547b343f3e61b8",
+  "source_case": "V01",
+  "scope": "reference only, separate from original corpus; candidate lexical subset",
+  "cases": [
+    {
+      "id": "LX-01",
+      "token": "0",
+      "expected": {
+        "accept": 0
+      }
+    },
+    {
+      "id": "LX-02",
+      "token": "1",
+      "expected": {
+        "accept": 1
+      }
+    },
+    {
+      "id": "LX-03",
+      "token": "3",
+      "expected": {
+        "accept": 3
+      }
+    },
+    {
+      "id": "LX-04",
+      "token": "4",
+      "expected": {
+        "accept": 4
+      }
+    },
+    {
+      "id": "LX-05",
+      "token": "2147483647",
+      "expected": {
+        "accept": 2147483647
+      }
+    },
+    {
+      "id": "LX-06",
+      "token": "2147483648",
+      "expected": {
+        "reject": "integer_range"
+      }
+    },
+    {
+      "id": "LX-07",
+      "token": "1.0",
+      "expected": {
+        "reject": "integer_token"
+      }
+    },
+    {
+      "id": "LX-08",
+      "token": "1e0",
+      "expected": {
+        "reject": "integer_token"
+      }
+    },
+    {
+      "id": "LX-09",
+      "token": "-0",
+      "expected": {
+        "reject": "integer_token"
+      }
+    },
+    {
+      "id": "LX-10",
+      "token": "-1",
+      "expected": {
+        "reject": "integer_token"
+      }
+    },
+    {
+      "id": "LX-11",
+      "token": "1.5",
+      "expected": {
+        "reject": "integer_token"
+      }
+    },
+    {
+      "id": "LX-12",
+      "token": "true",
+      "expected": {
+        "reject": "payload_types"
+      }
+    }
+  ],
+  "extra_utf8_case": {
+    "id": "LX-13",
+    "mutation": "replace first Caf prefix with invalid leading byte FF",
+    "expected": "invalid_utf8"
+  }
+}

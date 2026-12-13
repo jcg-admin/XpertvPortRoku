@@ -1,0 +1,14 @@
+LX-01 PASS {"accept": 0}
+LX-02 PASS {"accept": 1}
+LX-03 PASS {"accept": 3}
+LX-04 PASS {"accept": 4}
+LX-05 PASS {"accept": 2147483647}
+LX-06 PASS {"reject": "integer_range"}
+LX-07 PASS {"reject": "integer_token"}
+LX-08 PASS {"reject": "integer_token"}
+LX-09 PASS {"reject": "integer_token"}
+LX-10 PASS {"reject": "integer_token"}
+LX-11 PASS {"reject": "integer_token"}
+LX-12 PASS {"reject": "payload_types"}
+LX-13 PASS invalid_utf8
+13 reference checks; no C# or BrightScript executed

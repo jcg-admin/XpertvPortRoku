@@ -1,0 +1,497 @@
+{
+  "id": "W02-ADD0001-CONFIRMATION",
+  "assignment": "XPR-W02-A0001",
+  "parent": "worker-02-inc-0004",
+  "parent_head": "a1fc820dac1b97e9fd6bc9e55a7001ae454d7cfd",
+  "reference": {
+    "id": "xpr-integrated-0006",
+    "head": "830f6cfb7e9169fbe717a22ae580f01a282cdcb5",
+    "tree": "05fc7e41326522604f7eba9912af08633bafbbd7"
+  },
+  "authorities": {
+    "binding_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+    "annex_sha256": "629b3f641491623f4c6a990c01e452add02d3d3b4d138d0177b84d42ed02b05e",
+    "corpus_sha256": "23ed1e98338c14338e7b0359bed555c68a7663306da8422a0a547b343f3e61b8",
+    "disposition_sha256": "7fdeb4be97118d462ba16b7926a5a9582667ebb69d89d2164bee15e4a31fffc9",
+    "instruction_sha256": "6dac5120da8953f8d2c742628765f0d6012f455e2e3c9386323d2e741405cccf"
+  },
+  "C02": {
+    "decision": "conform_candidate_strict_lexical_subset",
+    "vectors": [
+      {
+        "id": "V01",
+        "result": "pass_reference",
+        "observed": "V01 PASS Python/Node 50fc3f20851c28817df8c1785586835e419dc7e4f647a2a7031f818c2d660dbf",
+        "runtime_executed": false
+      },
+      {
+        "id": "V02",
+        "result": "pass_reference",
+        "observed": "V02 PASS Python/Node 50fc3f20851c28817df8c1785586835e419dc7e4f647a2a7031f818c2d660dbf",
+        "runtime_executed": false
+      },
+      {
+        "id": "V03",
+        "result": "pass_reference",
+        "observed": "V03 PASS Python/Node 2e34ef8e458b8bf5207e2e6e0b2706c20f54cc465db42d0a3c59bf5bf3eae518",
+        "runtime_executed": false
+      },
+      {
+        "id": "V04",
+        "result": "pass_reference",
+        "observed": "V04 PASS Python/Node ddce959a35fd6c7c97b175c7ee1029d4c0cc1cd2d91cf3c718baddbbe04fb8c1",
+        "runtime_executed": false
+      },
+      {
+        "id": "V05",
+        "result": "pass_reference",
+        "observed": "V05 PASS Python/Node 7036066121bad83bd64cd2ce920ac2900f19682bafdd26221e0bdd5ae0d720ff",
+        "runtime_executed": false
+      },
+      {
+        "id": "V06",
+        "result": "pass_reference",
+        "observed": "V06 PASS Python/Node adeb155445d432485490a52eba6e435c4e1af466c79b0d6cc02d2b0a9e6b4884",
+        "runtime_executed": false
+      },
+      {
+        "id": "V07",
+        "result": "pass_reference",
+        "observed": "V07 PASS reject duplicate_key",
+        "runtime_executed": false
+      },
+      {
+        "id": "V08",
+        "result": "pass_reference",
+        "observed": "V08 PASS reject header_collision",
+        "runtime_executed": false
+      },
+      {
+        "id": "V09",
+        "result": "pass_reference",
+        "observed": "V09 PASS reject start_sec",
+        "runtime_executed": false
+      },
+      {
+        "id": "V10",
+        "result": "pass_reference",
+        "observed": "V10 PASS reject start_sec",
+        "runtime_executed": false
+      },
+      {
+        "id": "V11",
+        "result": "pass_reference",
+        "observed": "V11 PASS reject start_sec",
+        "runtime_executed": false
+      },
+      {
+        "id": "V12",
+        "result": "pass_reference",
+        "observed": "V12 PASS reject payload_fields",
+        "runtime_executed": false
+      },
+      {
+        "id": "V13",
+        "result": "pass_reference",
+        "observed": "V13 PASS reject payload_fields",
+        "runtime_executed": false
+      },
+      {
+        "id": "V14",
+        "result": "pass_reference",
+        "observed": "V14 PASS reject header_types",
+        "runtime_executed": false
+      },
+      {
+        "id": "V15",
+        "result": "pass_reference",
+        "observed": "V15 PASS reject malformed_unicode",
+        "runtime_executed": false
+      }
+    ],
+    "relations": [
+      {
+        "left": "V01",
+        "right": "V02",
+        "equal": true,
+        "result": "pass_reference"
+      },
+      {
+        "left": "V01",
+        "right": "V03",
+        "equal": false,
+        "result": "pass_reference"
+      },
+      {
+        "left": "V01",
+        "right": "V04",
+        "equal": false,
+        "result": "pass_reference"
+      }
+    ],
+    "additional_lexical": {
+      "passed": 13,
+      "scope": "Python reference only",
+      "fixture": "lexical-vectors.json"
+    }
+  },
+  "C03": {
+    "decision": "conform_conditional_renew_503_and_preissue_error_shape",
+    "status_pairs": [
+      {
+        "route": "GET /ping",
+        "http": 200,
+        "expected": "capabilities (existing legacy fields may remain; v1 requires authenticated context)",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/intent",
+        "http": 200,
+        "expected": "issued (including identical replay)",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/intent",
+        "http": 400,
+        "expected": "invalid_request",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/intent",
+        "http": 403,
+        "expected": "unauthorized",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/intent",
+        "http": 409,
+        "expected": "conflict",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/intent",
+        "http": 503,
+        "expected": "unavailable",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /session",
+        "http": 200,
+        "expected": "accepted",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /session",
+        "http": 202,
+        "expected": "pending",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /session",
+        "http": 400,
+        "expected": "invalid_request",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /session",
+        "http": 403,
+        "expected": "unauthorized",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /session",
+        "http": 409,
+        "expected": "conflict",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /session",
+        "http": 502,
+        "expected": "transcode_failed",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /session",
+        "http": 503,
+        "expected": "unavailable",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /cancel",
+        "http": 200,
+        "expected": "cancelled (idempotent)",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /cancel",
+        "http": 400,
+        "expected": "invalid_request",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /cancel",
+        "http": 403,
+        "expected": "unauthorized",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /cancel",
+        "http": 409,
+        "expected": "conflict",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/renew",
+        "http": 200,
+        "expected": "renewed",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/renew",
+        "http": 400,
+        "expected": "invalid_request",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/renew",
+        "http": 403,
+        "expected": "unauthorized",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/renew",
+        "http": 409,
+        "expected": "conflict",
+        "conditional": false,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      },
+      {
+        "route": "POST /x01/renew",
+        "http": 503,
+        "expected": "unavailable only if explicitly confirmed as temporary; never extend lease on 503",
+        "conditional": true,
+        "result": "match_exact_annex_reference",
+        "runtime_executed": false
+      }
+    ],
+    "response_cases": [
+      {
+        "id": "W01",
+        "expected_client_disposition": "accept only with current authenticated captured context and protected playUrl",
+        "disposition": "Conforme: accepted completo y correlacionado; no playback hasta renew inicial confirmado.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W02",
+        "expected_client_disposition": "never play; retry exact request only while admissible",
+        "disposition": "Conforme: omitir sid/playUrl/encoder; no vacíos; retry exacto dentro de admisión.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W03",
+        "expected_client_disposition": "protocol_error_no_playback",
+        "disposition": "Conforme: HTTP 200 con pending es error de protocolo.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W04",
+        "expected_client_disposition": "protocol_error_no_playback",
+        "disposition": "Conforme: HTTP 202 con accepted es error de protocolo.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W05",
+        "expected_client_disposition": "legacy_body_not_v1_no_playback",
+        "disposition": "Conforme: ok legacy no acredita v1.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W06",
+        "expected_client_disposition": "reject_no_successor_mutation",
+        "disposition": "Conforme: identidad retirada; no mutar sucesor.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W07",
+        "expected_client_disposition": "reject_no_successor_mutation",
+        "disposition": "Conforme: epoch ajeno; no mutar sucesor.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W08",
+        "expected_client_disposition": "reject_no_playback",
+        "disposition": "Conforme: versión distinta; no reproducir.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W09",
+        "expected_client_disposition": "reject_no_playback",
+        "disposition": "Conforme: SID vacío; no reproducir.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W10",
+        "expected_client_disposition": "reject_downgrade_no_playback",
+        "disposition": "Conforme: downgrade HTTP rechazado.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W11",
+        "expected_client_disposition": "renew_current_only_conservative_elapsed_bound",
+        "disposition": "Conforme condicionado: operación fresca, bound positivo y no vencido, R calculado nuevamente.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W12",
+        "expected_client_disposition": "no_extension; bounded_retry_if_authorized",
+        "disposition": "Conforme condicionado: 503 transitorio sólo tras adjudicación; no extensión y retry acotado.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W13",
+        "expected_client_disposition": "retire_local_context_no_successor_mutation",
+        "disposition": "Conforme: 409 correlacionado retira contexto propio; no muta sucesor.",
+        "review": "static_only",
+        "runtime_executed": false
+      },
+      {
+        "id": "W14",
+        "expected_client_disposition": "idempotent_ack_for_matching_context_only",
+        "disposition": "Conforme: acuse idempotente sólo para contexto correspondiente; no ampliar vigencia.",
+        "review": "static_only",
+        "runtime_executed": false
+      }
+    ]
+  },
+  "C06": {
+    "decision": "conditional_feasibility_no_wire_change",
+    "reserve": "requestId alone cannot distinguish old renew response for same identity; require qualified transport operation correlation and fresh server remainder; otherwise versioned correction through coordinator",
+    "margin": "unmeasured; no numeric value adopted",
+    "cases": [
+      {
+        "id": "L01",
+        "condition": "accepted delayed or replayed beyond initial bound",
+        "expected": "no playback or revival",
+        "feasibility": "conditional",
+        "procedure": "Demorar/repetir accepted después de t0+90-margin; capturar ausencia de reproducción y de nuevo renew; verificar cancel dirigido.",
+        "runtime_executed": false
+      },
+      {
+        "id": "L02",
+        "condition": "accepted within bound, first renew success with fresh remainder",
+        "expected": "playback only after correlation and positive conservative bound",
+        "feasibility": "conditional",
+        "procedure": "Accepted antes del límite; renew inmediato; medir floor al serializar y asociar callback a operación; no playback antes del éxito vigente.",
+        "runtime_executed": false
+      },
+      {
+        "id": "L03",
+        "condition": "first renew returns 503 or timeout",
+        "expected": "no playback or extension; bounded retry only",
+        "feasibility": "conditional",
+        "procedure": "Inyectar 503 antes de mutación y timeout con resultado remoto desconocido por separado; comprobar límite local intacto y retry acotado.",
+        "runtime_executed": false
+      },
+      {
+        "id": "L04",
+        "condition": "replayed renewal response or late response for retired identity",
+        "expected": "no extension or successor mutation",
+        "feasibility": "conditional",
+        "procedure": "Repetir callback consumido y entregar respuesta tardía de grupo/identidad retirada; comprobar operación local, epoch, propietario y sucesor. Condicionado a correlación verificable, cuerpo solo insuficiente.",
+        "runtime_executed": false
+      },
+      {
+        "id": "L05",
+        "condition": "renewal response arrives after calculated local deadline",
+        "expected": "retire and targeted reconciliation",
+        "feasibility": "conditional",
+        "procedure": "Liberar barrera después del límite previo o del calculado para renewed; comprobar retiro local y cancel dirigido, sin revivir.",
+        "runtime_executed": false
+      },
+      {
+        "id": "L06",
+        "condition": "renew returns 403/409",
+        "expected": "retire; no playback",
+        "feasibility": "conditional",
+        "procedure": "Inyectar 403 y 409 correlacionados; comprobar retiro local y que no se modifica productor sucesor.",
+        "runtime_executed": false
+      },
+      {
+        "id": "L07",
+        "condition": "retry dispatched later than original renew",
+        "expected": "earliest dispatch retained; no extension from retry time",
+        "feasibility": "conditional",
+        "procedure": "Forzar retry posterior al primer tr; devolver remanente fresco; verificar límite con tr inicial, no con envío posterior ni recepción.",
+        "runtime_executed": false
+      }
+    ]
+  },
+  "X03": "conditional on authenticated origin, enrollment, credentials and trust; no activation",
+  "X02": {
+    "dotnet_path": null,
+    "state": "blocked_not_executed"
+  },
+  "preserved": {
+    "F01_F04": true,
+    "S01_S20": true,
+    "D01_D05": true,
+    "L5": 130,
+    "L6": 34,
+    "new_promotions": 0
+  },
+  "production_changed": false,
+  "canonical_promoted": false
+}
