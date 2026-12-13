@@ -82,7 +82,7 @@ namespace XuperTvInstaller
             try { ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072 | SecurityProtocolType.Tls; } catch { }
             InitializeUi();
             LoadSavedConfig();
-            this.FormClosed += (s, e) => { packageEpoch++; RetireDownload(); };
+            this.FormClosed += (s, e) => { Interlocked.Increment(ref packageEpoch); RetireDownload(); };
             this.Shown += (s, e) => CheckGitHubUpdate(false);
         }
 
@@ -256,7 +256,7 @@ namespace XuperTvInstaller
             btnUseBuiltIn.Visible = HasEmbeddedZip();
             btnUseBuiltIn.Click += (s, e) =>
             {
-                packageEpoch++;
+                Interlocked.Increment(ref packageEpoch);
                 customZipPath = null;
                 lblZipInfo.Text = "Paquete integrado: " + BuildLabel + " · Manguangua";
                 lblZipInfo.ForeColor = SuccessGreen;
@@ -471,7 +471,7 @@ namespace XuperTvInstaller
                 dlg.Title = "Selecciona el archivo .zip de la aplicación Roku";
                 if (dlg.ShowDialog() == DialogResult.OK)
                 {
-                    packageEpoch++;
+                    Interlocked.Increment(ref packageEpoch);
                     customZipPath = dlg.FileName;
                     lblZipInfo.Text = "Paquete externo: " + Path.GetFileName(customZipPath);
                     lblZipInfo.ForeColor = AccentBlue;
@@ -482,6 +482,368 @@ namespace XuperTvInstaller
         private long packageEpoch;
         private string downloadedZip;
 
+        // La autoridad de actualización debe ser suministrada por un mecanismo
+        // independiente y autenticado. No existe una raíz de confianza admitida.
+        private sealed class UpdateAuthority
+        {
+            internal readonly int Version;
+            internal readonly int Size;
+            internal readonly string Sha256, Revision, ManifestUrl, PackageUrl;
+
+            internal UpdateAuthority(int version, int size, string sha256,
+                string revision, string manifestUrl, string packageUrl)
+            {
+                Version = version;
+                Size = size;
+                Sha256 = sha256;
+                Revision = revision;
+                ManifestUrl = manifestUrl;
+                PackageUrl = packageUrl;
+            }
+        }
+
+        private sealed class AdmissionLimits
+        {
+            internal readonly int Archive, Expanded, Entries, Member, Ratio, Manifest;
+
+            internal AdmissionLimits(int archive, int expanded, int entries,
+                int member, int ratio, int manifest)
+            {
+                Archive = archive;
+                Expanded = expanded;
+                Entries = entries;
+                Member = member;
+                Ratio = ratio;
+                Manifest = manifest;
+            }
+        }
+
+        private static readonly AdmissionLimits UpdateLimits = new AdmissionLimits(
+            8 * 1024 * 1024, 8 * 1024 * 1024, 128, 2 * 1024 * 1024, 64, 64 * 1024);
+        private volatile UpdateAuthority updateAuthority = null;
+        private long updateEpoch;
+
+        private static void RequireUpdate(bool condition, string reason)
+        {
+            if (!condition) throw new InvalidDataException(reason);
+        }
+
+        private static bool IsAdmittedUpdateSource(string source)
+        {
+            Uri uri;
+            return Uri.TryCreate(source, UriKind.Absolute, out uri) &&
+                uri.Scheme == Uri.UriSchemeHttps && uri.UserInfo.Length == 0 &&
+                uri.Query.Length == 0 && uri.Fragment.Length == 0;
+        }
+
+        private bool HasUpdateAuthority(UpdateAuthority authority)
+        {
+            return authority != null && authority.Version > EmbeddedBuildVersion &&
+                authority.Size > 0 && authority.Size <= UpdateLimits.Archive &&
+                authority.Sha256 != null && Regex.IsMatch(authority.Sha256, "\\A[0-9a-f]{64}\\z") &&
+                authority.Revision != null && Regex.IsMatch(authority.Revision, "\\A[0-9a-f]{40}\\z") &&
+                authority.ManifestUrl == GitHubManifestUrl &&
+                Array.IndexOf(GitHubZipUrls, authority.PackageUrl) >= 0 &&
+                IsAdmittedUpdateSource(authority.ManifestUrl) &&
+                IsAdmittedUpdateSource(authority.PackageUrl);
+        }
+
+        private static byte[] ReadUpdateBytes(Stream source, int limit)
+        {
+            using (MemoryStream output = new MemoryStream())
+            {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = source.Read(buffer, 0, buffer.Length)) != 0)
+                {
+                    RequireUpdate(output.Length + count <= limit, "Límite de descarga");
+                    output.Write(buffer, 0, count);
+                }
+                return output.ToArray();
+            }
+        }
+
+        private static byte[] DownloadUpdateBytes(string url, int limit, int timeout,
+            string bust)
+        {
+            HttpWebRequest req = (HttpWebRequest)WebRequest.Create(url + "?_t=" + bust);
+            req.UserAgent = "XuperTV-Installer-OTA/1.0";
+            req.Timeout = timeout;
+            req.ReadWriteTimeout = timeout;
+            req.AllowAutoRedirect = false;
+            using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse())
+            {
+                RequireUpdate(resp.StatusCode == HttpStatusCode.OK &&
+                    resp.ResponseUri == req.RequestUri, "Origen o estado HTTP no admitido");
+                RequireUpdate(resp.ContentLength <= limit, "Límite de descarga");
+                using (Stream stream = resp.GetResponseStream())
+                {
+                    byte[] bytes = ReadUpdateBytes(stream, limit);
+                    RequireUpdate(resp.ContentLength < 0 || resp.ContentLength == bytes.Length,
+                        "Longitud HTTP inconsistente");
+                    return bytes;
+                }
+            }
+        }
+
+        private static int UpdateManifestVersion(byte[] bytes, int limit)
+        {
+            RequireUpdate(bytes.Length <= limit, "Límite de manifest");
+            string text = new UTF8Encoding(false, true).GetString(bytes);
+            int version = 0, count = 0;
+            foreach (string line in text.Split('\n'))
+            {
+                int separator = line.IndexOf('=');
+                string key = (separator < 0 ? line : line.Substring(0, separator)).Trim();
+                if (!key.Equals("build_version", StringComparison.OrdinalIgnoreCase)) continue;
+                count++;
+                string value = separator < 0 ? "" : line.Substring(separator + 1).Trim();
+                RequireUpdate(key == "build_version" && Regex.IsMatch(value, "\\A[0-9]+\\z") &&
+                    int.TryParse(value, out version) && version > 0, "build_version inválido");
+            }
+            RequireUpdate(count == 1, "build_version ausente o ambiguo");
+            return version;
+        }
+
+        private sealed class UpdateMember
+        {
+            internal string Name;
+            internal int Local, End, Length, Compressed;
+            internal uint Crc;
+        }
+
+        private static int ZipRange(byte[] bytes, long start, long length, long end)
+        {
+            RequireUpdate(start >= 0 && length >= 0 && end <= bytes.Length &&
+                start <= end && length <= end - start, "Rango ZIP inválido");
+            return (int)(start + length);
+        }
+
+        private static ushort ZipU16(byte[] bytes, int offset)
+        {
+            ZipRange(bytes, offset, 2, bytes.Length);
+            return (ushort)(bytes[offset] | bytes[offset + 1] << 8);
+        }
+
+        private static uint ZipU32(byte[] bytes, int offset)
+        {
+            ZipRange(bytes, offset, 4, bytes.Length);
+            return (uint)bytes[offset] | (uint)bytes[offset + 1] << 8 |
+                (uint)bytes[offset + 2] << 16 | (uint)bytes[offset + 3] << 24;
+        }
+
+        private static string ZipName(byte[] bytes, int start, int length, int flags)
+        {
+            ZipRange(bytes, start, length, bytes.Length);
+            RequireUpdate(length > 0, "Nombre ZIP vacío");
+            if ((flags & 0x800) == 0)
+                for (int i = start; i < start + length; i++)
+                    RequireUpdate(bytes[i] < 128, "Codificación ZIP no admitida");
+            string name = new UTF8Encoding(false, true).GetString(bytes, start, length);
+            RequireUpdate(name == name.Normalize(NormalizationForm.FormC) &&
+                !name.StartsWith("/", StringComparison.Ordinal) && name.IndexOf('\\') < 0,
+                "Ruta ZIP inválida");
+            string path = name.EndsWith("/", StringComparison.Ordinal)
+                ? name.Substring(0, name.Length - 1) : name;
+            foreach (string part in path.Split('/'))
+            {
+                RequireUpdate(part.Length > 0 && part != "." && part != ".." &&
+                    !part.EndsWith(".", StringComparison.Ordinal) &&
+                    !part.EndsWith(" ", StringComparison.Ordinal) &&
+                    !Regex.IsMatch(part, "[\\x00-\\x1f\\x7f:<>\"|?*]") &&
+                    !Regex.IsMatch(part, @"\A(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|\z)",
+                        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant), "Ruta ZIP inválida");
+            }
+            return name;
+        }
+
+        private static List<UpdateMember> ReadZipDirectory(byte[] bytes, AdmissionLimits limits)
+        {
+            RequireUpdate(bytes.Length >= 22 && bytes.Length <= limits.Archive, "Límite de contenedor");
+            // Subconjunto acotado: sin ZIP64, múltiples discos, descriptor de datos,
+            // cifrado ni campos extra que puedan redefinir nombre o tamaño.
+            int end = -1;
+            for (int p = bytes.Length - 22; p >= Math.Max(0, bytes.Length - 65557); p--)
+                if (ZipU32(bytes, p) == 0x06054b50 && p + 22 + ZipU16(bytes, p + 20) == bytes.Length)
+                {
+                    RequireUpdate(end < 0, "Fin ZIP ambiguo");
+                    end = p;
+                }
+            RequireUpdate(end >= 0 && ZipU16(bytes, end + 4) == 0 && ZipU16(bytes, end + 6) == 0,
+                "Fin ZIP ausente o múltiples discos");
+            int count = ZipU16(bytes, end + 10);
+            RequireUpdate(count > 0 && count <= limits.Entries && ZipU16(bytes, end + 8) == count,
+                "Límite o cardinalidad de entradas ZIP");
+            long start = ZipU32(bytes, end + 16), size = ZipU32(bytes, end + 12);
+            RequireUpdate(ZipRange(bytes, start, size, end) == end, "Directorio ZIP inconsistente");
+            int pos = (int)start;
+            long total = 0;
+            var members = new List<UpdateMember>();
+            var paths = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+            var spellings = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < count; i++)
+            {
+                ZipRange(bytes, pos, 46, end);
+                RequireUpdate(ZipU32(bytes, pos) == 0x02014b50, "Directorio ZIP malformado");
+                int flags = ZipU16(bytes, pos + 8), method = ZipU16(bytes, pos + 10);
+                int nameLength = ZipU16(bytes, pos + 28), extra = ZipU16(bytes, pos + 30);
+                int comment = ZipU16(bytes, pos + 32);
+                long compressed = ZipU32(bytes, pos + 20), expanded = ZipU32(bytes, pos + 24);
+                uint crc = ZipU32(bytes, pos + 16), attrs = ZipU32(bytes, pos + 38);
+                long local = ZipU32(bytes, pos + 42);
+                int next = ZipRange(bytes, pos, 46L + nameLength + extra + comment, end);
+                RequireUpdate((flags & ~0x800) == 0 && (method == 0 || method == 8) &&
+                    ZipU16(bytes, pos + 6) <= 20 && extra == 0 && ZipU16(bytes, pos + 34) == 0,
+                    "Entrada ZIP no admitida");
+                int kind = (int)((attrs >> 16) & 0xf000);
+                RequireUpdate((kind == 0 || kind == 0x8000 || kind == 0x4000) &&
+                    (attrs & 0x400) == 0, "Tipo de entrada ZIP no admitido");
+                RequireUpdate(expanded <= limits.Member && compressed <= limits.Archive &&
+                    (method != 0 || compressed == expanded), "Límite o tamaño de entrada ZIP");
+                RequireUpdate(expanded <= compressed * limits.Ratio, "Relación de expansión ZIP");
+                total += expanded;
+                RequireUpdate(total <= limits.Expanded, "Límite de expansión total ZIP");
+                string name = ZipName(bytes, pos + 46, nameLength, flags);
+                bool dir = name.EndsWith("/", StringComparison.Ordinal);
+                RequireUpdate((kind != 0x4000 || dir) && (kind != 0x8000 || !dir) &&
+                    (!dir || (expanded == 0 && compressed == 0)), "Tipo de entrada ZIP inconsistente");
+                string path = dir ? name.Substring(0, name.Length - 1) : name;
+                RequireUpdate(!paths.ContainsKey(path), "Colisión ZIP");
+                paths.Add(path, dir);
+                // Incluye los directorios implícitos para detectar colisiones de escritura.
+                string current = path;
+                while (current.Length > 0)
+                {
+                    string known;
+                    RequireUpdate(!spellings.TryGetValue(current, out known) || known == current,
+                        "Colisión de nombres ZIP");
+                    spellings[current] = current;
+                    int slash = current.LastIndexOf('/');
+                    current = slash < 0 ? "" : current.Substring(0, slash);
+                }
+                ZipRange(bytes, local, 30, start);
+                int lp = (int)local;
+                RequireUpdate(ZipU32(bytes, lp) == 0x04034b50 &&
+                    ZipU16(bytes, lp + 4) == ZipU16(bytes, pos + 6) &&
+                    ZipU16(bytes, lp + 6) == flags && ZipU16(bytes, lp + 8) == method &&
+                    ZipU32(bytes, lp + 14) == crc && ZipU32(bytes, lp + 18) == compressed &&
+                    ZipU32(bytes, lp + 22) == expanded && ZipU16(bytes, lp + 26) == nameLength &&
+                    ZipU16(bytes, lp + 28) == 0, "Encabezado local ZIP inconsistente");
+                int dataStart = ZipRange(bytes, local, 30L + nameLength, start);
+                for (int j = 0; j < nameLength; j++)
+                    RequireUpdate(bytes[lp + 30 + j] == bytes[pos + 46 + j], "Nombre local ZIP inconsistente");
+                int dataEnd = ZipRange(bytes, dataStart, compressed, start);
+                if (name == "manifest") RequireUpdate(!dir && expanded <= limits.Manifest,
+                    "Límite de manifest");
+                members.Add(new UpdateMember { Name = name, Local = lp, End = dataEnd,
+                    Length = (int)expanded, Compressed = (int)compressed, Crc = crc });
+                pos = next;
+            }
+            RequireUpdate(pos == end && total <= (long)bytes.Length * limits.Ratio,
+                "Directorio o expansión ZIP inconsistente");
+            bool manifest;
+            RequireUpdate(paths.TryGetValue("manifest", out manifest) && !manifest &&
+                spellings["manifest"] == "manifest", "Manifest raíz ausente o ambiguo");
+            foreach (string path in paths.Keys)
+            {
+                int slash = path.LastIndexOf('/');
+                while (slash >= 0)
+                {
+                    string parent = path.Substring(0, slash);
+                    bool isDir;
+                    RequireUpdate(!paths.TryGetValue(parent, out isDir) || isDir, "Archivo utilizado como directorio");
+                    slash = parent.LastIndexOf('/');
+                }
+            }
+            var ordered = new List<UpdateMember>(members);
+            ordered.Sort((a, b) => a.Local.CompareTo(b.Local));
+            int cursor = 0;
+            foreach (UpdateMember member in ordered)
+            {
+                RequireUpdate(member.Local == cursor, "Entradas ZIP superpuestas o discontinuas");
+                cursor = member.End;
+            }
+            RequireUpdate(cursor == start, "Bytes ZIP sin entrada");
+            return members;
+        }
+
+        private static readonly uint[] UpdateCrcTable = CreateUpdateCrcTable();
+
+        private static uint[] CreateUpdateCrcTable()
+        {
+            var table = new uint[256];
+            for (uint value = 0; value < table.Length; value++)
+            {
+                uint crc = value;
+                for (int bit = 0; bit < 8; bit++)
+                    crc = (crc >> 1) ^ ((crc & 1) != 0 ? 0xedb88320u : 0u);
+                table[value] = crc;
+            }
+            return table;
+        }
+
+        private static uint UpdateCrc(uint crc, byte[] buffer, int count)
+        {
+            for (int i = 0; i < count; i++)
+                crc = (crc >> 8) ^ UpdateCrcTable[(crc ^ buffer[i]) & 255];
+            return crc;
+        }
+
+        private static void ValidateUpdatePackage(byte[] bytes, int version, AdmissionLimits limits)
+        {
+            List<UpdateMember> members = ReadZipDirectory(bytes, limits);
+            using (var stream = new MemoryStream(bytes, false))
+            using (var archive = new ZipArchive(stream, ZipArchiveMode.Read))
+            {
+                RequireUpdate(archive.Entries.Count == members.Count, "Cardinalidad ZIP inconsistente");
+                byte[] buffer = new byte[8192];
+                for (int i = 0; i < members.Count; i++)
+                {
+                    UpdateMember member = members[i];
+                    ZipArchiveEntry entry = archive.Entries[i];
+                    RequireUpdate(entry.FullName == member.Name && entry.Length == member.Length &&
+                        entry.CompressedLength == member.Compressed, "Interpretación ZIP inconsistente");
+                    uint crc = 0xffffffffu;
+                    int length = 0;
+                    using (Stream input = entry.Open())
+                    using (MemoryStream manifest = new MemoryStream())
+                    {
+                        int n;
+                        while ((n = input.Read(buffer, 0, buffer.Length)) != 0)
+                        {
+                            RequireUpdate(n <= member.Length - length, "Tamaño expandido ZIP inconsistente");
+                            length += n;
+                            crc = UpdateCrc(crc, buffer, n);
+                            if (member.Name == "manifest") manifest.Write(buffer, 0, n);
+                        }
+                        RequireUpdate(length == member.Length && (crc ^ 0xffffffffu) == member.Crc,
+                            "CRC o longitud ZIP incorrectos");
+                        if (member.Name == "manifest")
+                            RequireUpdate(UpdateManifestVersion(manifest.ToArray(), limits.Manifest) == version,
+                                "Versión ZIP incorrecta");
+                    }
+                }
+            }
+        }
+
+        private static void VerifyUpdateIdentity(byte[] bytes, UpdateAuthority authority)
+        {
+            RequireUpdate(bytes.Length == authority.Size, "Tamaño autorizado incorrecto");
+            using (SHA256 sha = SHA256.Create())
+            {
+                string digest = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+                RequireUpdate(digest == authority.Sha256, "SHA-256 autorizado incorrecto");
+            }
+        }
+
+        private bool CurrentUpdate(long request, long selection, UpdateAuthority authority)
+        {
+            return Interlocked.Read(ref updateEpoch) == request &&
+                Interlocked.Read(ref packageEpoch) == selection &&
+                object.ReferenceEquals(updateAuthority, authority);
+        }
+
+
         private void RetireDownload()
         {
             if (downloadedZip == null) return;
@@ -491,13 +853,13 @@ namespace XuperTvInstaller
             downloadedZip = null;
         }
 
-        private void PostPackage(long request, Action apply)
+        private void PostPackage(long request, long selection, UpdateAuthority authority, Action apply)
         {
             try
             {
                 BeginInvoke(new Action(() =>
                 {
-                    if (request == packageEpoch) apply();
+                    if (CurrentUpdate(request, selection, authority)) apply();
                 }));
             }
             catch (InvalidOperationException) { } // El formulario ya no admite mensajes.
@@ -505,104 +867,69 @@ namespace XuperTvInstaller
 
         private void CheckGitHubUpdate(bool manual)
         {
-            if (EmbeddedBuildVersion <= 0)
+            UpdateAuthority authority = updateAuthority;
+            if (!HasUpdateAuthority(authority))
             {
-                if (manual) Log("No se pudo leer la versión del paquete integrado. Se omite la comparación OTA.");
+                if (manual) Log("No existe una identidad de actualización autorizada. Se conserva el paquete seleccionado.");
                 return;
             }
-            if (manual) Log("Buscando actualización en GitHub (XpertvPortRoku)...");
-            long request = ++packageEpoch;
+            long selection = Interlocked.Read(ref packageEpoch);
+            long request = Interlocked.Increment(ref updateEpoch);
             ThreadPool.QueueUserWorkItem(_ =>
             {
                 try
                 {
+                    if (!CurrentUpdate(request, selection, authority)) return;
                     string bust = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
-                    HttpWebRequest req = (HttpWebRequest)WebRequest.Create(GitHubManifestUrl + "?_t=" + bust);
-                    req.UserAgent = "XuperTV-Installer-OTA/1.0";
-                    req.Timeout = 8000;
-                    string man = "";
-                    using (HttpWebResponse resp = (HttpWebResponse)req.GetResponse())
-                    using (StreamReader sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
+                    byte[] manifest = DownloadUpdateBytes(authority.ManifestUrl,
+                        UpdateLimits.Manifest, 8000, bust);
+                    RequireUpdate(UpdateManifestVersion(manifest, UpdateLimits.Manifest) == authority.Version,
+                        "Versión remota no autorizada");
+                    if (!CurrentUpdate(request, selection, authority)) return;
+                    byte[] zipBytes = DownloadUpdateBytes(authority.PackageUrl, authority.Size, 25000, bust);
+                    VerifyUpdateIdentity(zipBytes, authority);
+                    ValidateUpdatePackage(zipBytes, authority.Version, UpdateLimits);
+                    if (!CurrentUpdate(request, selection, authority)) return;
+                    PostPackage(request, selection, authority, new Action(() =>
                     {
-                        man = sr.ReadToEnd();
-                    }
-                    Match m = Regex.Match(man, @"build_version=(\d+)");
-                    int remoteBuild = m.Success ? int.Parse(m.Groups[1].Value) : 0;
-                    if (remoteBuild > EmbeddedBuildVersion)
-                    {
-                        byte[] zipBytes = null;
-                        foreach (string zurl in GitHubZipUrls)
+                        // El callback propietario vuelve a comprobar época y autoridad.
+                        string outZip = Path.Combine(Path.GetTempPath(), "XuperTV-GitHub-v" + authority.Version + "-" + Guid.NewGuid().ToString("N") + ".zip");
+                        bool created = false;
+                        try
                         {
-                            try
+                            using (var output = new FileStream(outZip, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                             {
-                                HttpWebRequest zreq = (HttpWebRequest)WebRequest.Create(zurl + "?_t=" + bust);
-                                zreq.UserAgent = "XuperTV-Installer-OTA/1.0";
-                                zreq.Timeout = 25000;
-                                using (HttpWebResponse zresp = (HttpWebResponse)zreq.GetResponse())
-                                using (Stream zs = zresp.GetResponseStream())
-                                using (MemoryStream ms = new MemoryStream())
-                                {
-                                    zs.CopyTo(ms);
-                                    byte[] tmp = ms.ToArray();
-                                    if (tmp.Length > 100000 && tmp[0] == 0x50 && tmp[1] == 0x4B)
-                                    {
-                                        zipBytes = tmp;
-                                        break;
-                                    }
-                                }
+                                created = true;
+                                output.Write(zipBytes, 0, zipBytes.Length);
                             }
-                            catch (WebException ex)
-                            {
-                                if (ex.Response != null) ex.Response.Dispose();
-                            }
-                            catch { }
                         }
-                        if (zipBytes != null)
+                        catch (Exception error)
                         {
-                            PostPackage(request, new Action(() =>
+                            if (created)
                             {
-                                string outZip = Path.Combine(Path.GetTempPath(), "XuperTV-GitHub-v" + remoteBuild + "-" + Guid.NewGuid().ToString("N") + ".zip");
-                                try { File.WriteAllBytes(outZip, zipBytes); }
-                                catch (Exception error)
-                                {
-                                    try { File.Delete(outZip); } catch (IOException) { }
-                                    Log("No se pudo guardar el paquete: " + error.Message);
-                                    return;
-                                }
-                                RetireDownload();
-                                downloadedZip = outZip;
-                                customZipPath = outZip;
-                                lblZipInfo.Text = string.Format("GitHub OTA listo: v{0} (actualizado desde GitHub)", remoteBuild);
-                                lblZipInfo.ForeColor = SuccessGreen;
-                                Log(string.Format("Actualización v{0} descargada de GitHub ({1:N0} bytes).", remoteBuild, zipBytes.Length));
-                            }));
+                                try { File.Delete(outZip); }
+                                catch (IOException) { }
+                                catch (UnauthorizedAccessException) { }
+                            }
+                            Log("No se pudo guardar el paquete: " + error.Message);
                             return;
                         }
-                        if (manual)
-                        {
-                            PostPackage(request, new Action(() =>
-                                Log("No se pudo descargar la actualización v" + remoteBuild + ". Se conserva el paquete seleccionado.")));
-                        }
-                        return;
-                    }
-                    if (manual)
-                    {
-                        PostPackage(request, new Action(() =>
-                        {
-                            Log(remoteBuild > 0
-                                ? string.Format("Tu paquete ya está al día (local v{0}, GitHub v{1}).", EmbeddedBuildVersion, remoteBuild)
-                                : "No se pudo leer build_version en GitHub.");
-                        }));
-                    }
+                        RetireDownload();
+                        downloadedZip = outZip;
+                        customZipPath = outZip;
+                        Interlocked.Increment(ref packageEpoch);
+                        lblZipInfo.Text = string.Format("GitHub OTA listo: v{0} (actualizado desde GitHub)", authority.Version);
+                        lblZipInfo.ForeColor = SuccessGreen;
+                        Log(string.Format("Actualización v{0} validada ({1:N0} bytes).", authority.Version, zipBytes.Length));
+                    }));
                 }
                 catch (Exception ex)
                 {
                     WebException webError = ex as WebException;
                     if (webError != null && webError.Response != null) webError.Response.Dispose();
                     if (manual)
-                    {
-                        PostPackage(request, new Action(() => Log("Error consultando GitHub OTA: " + ex.Message)));
-                    }
+                        PostPackage(request, selection, authority, new Action(() =>
+                            Log("Actualización rechazada; se conserva el paquete: " + ex.Message)));
                 }
             });
         }
@@ -883,7 +1210,7 @@ namespace XuperTvInstaller
                 MessageBox.Show("Ingresa la contraseña de desarrollador del Roku.", "Falta contraseña", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            packageEpoch++;
+            Interlocked.Increment(ref packageEpoch);
             string pkgName;
             byte[] pkgBytes = GetPackageBytes(out pkgName);
             if (pkgBytes == null)

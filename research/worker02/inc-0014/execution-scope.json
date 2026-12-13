@@ -1,0 +1,37 @@
+{
+  "instruction": "XPR-W02-BUILD-0030-01 1.0.0, communication in chat; standalone Markdown not located",
+  "expected_instruction_sha256": "54c42df6a384f9c7b6e466e3fe5977db268af8ff592f6ee6dad37353958eb6ab",
+  "policy": "XPR-COORD-0030-D04-0001",
+  "policy_sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+  "source_changes": {
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs": {
+      "before_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+      "after_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "integrated_before_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a"
+    },
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs": {
+      "before_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+      "after_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "integrated_before_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95"
+    }
+  },
+  "reproduction_revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "media_fixture_sha256": "fafb37edbc15659433edd8d02cc1a4eaa1f5a9c10025c050226b9c47a9a158ec",
+  "private_sdk": "/mnt/data/xpr-worker-02/exec0028/sdk",
+  "private_xdg_mode": "0o2700",
+  "incidents": [
+    "Initial streamed container invocation unsupported; normal invocation succeeded.",
+    "Initial BLD07 command used unset shell path; rerun from integrated root returned zero.",
+    "Refactor runner stopped at execution timeout after 47/49 recorded cases; remaining two executed with same DLL and fixtures; result concatenated without repeating passed cases.",
+    "One loopback media connection reset during GREEN; Bridge contract passed; final refactor server accounts for such disconnects explicitly.",
+    "RED duplicate-manifest small fixture passed old length predicate; final candidate large duplicate also rejected.",
+    "No independent instruction Markdown available; verified coord-0030 authorities used."
+  ],
+  "limits": [
+    "No native Windows/STA, no real OTA or physical devices; no new trust root.",
+    "D04 authority object is unset in maintained product. Test-only injection supplies explicit identity and adapts HTTPS predicate to HTTP loopback. Fixture budgets for 11 prior cases not product limits. ZIP validator bounded supported subset, no general ZIP64/descriptors/extra fields.",
+    "F04 CAS fence covers session requests that have observed epoch in HandleSession; cannot infer intent ordering for legacy requests not yet observed or authorize transfer. No X01.",
+    "Changed complete sources compile against net48; no new resource/build authorization assigned to corrected revision. Build comparison is solely authorized revision 74992ee.",
+    "Preserve raw MSBuild diagnostic logs privately; public evidence contains exact relevant properties and Csc lines. No binary in Git."
+  ]
+}

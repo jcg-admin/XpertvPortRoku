@@ -1,0 +1,38 @@
+[
+  {
+    "name": "XuperTV-v3-fixed.zip",
+    "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+    "archive_bytes": 1473212,
+    "entries": 72,
+    "total_expanded": 2135530,
+    "max_entry": 776453,
+    "max_entry_name": "rsc/vod_codecs.json",
+    "max_ratio": 6.515252621544328,
+    "crc_ok": true,
+    "manifest": "title=XuperTV\nsubtitle=Compilaci\u00f3n v47 \u00b7 Edici\u00f3n Manguangua (by wastrike)\nmajor_version=2\nminor_version=0\nbuild_version=47\ncopyright=Edici\u00f3n Manguangua (by wastrike)\n\nmm_icon_focus_hd=pkg:/images/icon_focus_hd.png\nmm_icon_side_hd=pkg:/images/icon_side_hd.png\nsplash_screen_hd=pkg:/images/splash_hd.jpg\nsplash_screen_fhd=pkg:/images/splash_fhd.jpg\nsplash_color=#040816\nsplash_min_time=1200\n\nui_resolutions=fhd\nrsg_version=1.2\nbs_const=CONST_DEBUG=false\n"
+  },
+  {
+    "name": "XuperTV-vManguangua-fixed.zip",
+    "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+    "archive_bytes": 1480538,
+    "entries": 72,
+    "total_expanded": 2171866,
+    "max_entry": 776453,
+    "max_entry_name": "rsc/vod_codecs.json",
+    "max_ratio": 6.661465721040189,
+    "crc_ok": true,
+    "manifest": "title=XuperTV\nsubtitle=Compilaci\u00f3n v49 \u00b7 Edici\u00f3n Manguangua (by wastrike)\nmajor_version=2\nminor_version=0\nbuild_version=49\ncopyright=Edici\u00f3n Manguangua (by wastrike)\n\nmm_icon_focus_hd=pkg:/images/icon_focus_hd.png\nmm_icon_side_hd=pkg:/images/icon_side_hd.png\nsplash_screen_hd=pkg:/images/splash_hd.jpg\nsplash_screen_fhd=pkg:/images/splash_fhd.jpg\nsplash_color=#040816\nsplash_min_time=1200\n\nui_resolutions=fhd\nrsg_version=1.2\nbs_const=CONST_DEBUG=false\n"
+  },
+  {
+    "name": "Channel.zip",
+    "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39",
+    "archive_bytes": 1498949,
+    "entries": 76,
+    "total_expanded": 2250045,
+    "max_entry": 776453,
+    "max_entry_name": "rsc/vod_codecs.json",
+    "max_ratio": 6.619501133786848,
+    "crc_ok": true,
+    "manifest": "title=XpertvPortRoku EXP\nsubtitle=Experimental 2.0.50 74992ee0e19e\nmajor_version=2\nminor_version=0\nbuild_version=50\ncopyright=Edici\u00f3n Manguangua (by wastrike)\n\nmm_icon_focus_hd=pkg:/images/icon_focus_hd.png\nmm_icon_side_hd=pkg:/images/icon_side_hd.png\nsplash_screen_hd=pkg:/images/splash_hd.jpg\nsplash_screen_fhd=pkg:/images/splash_fhd.jpg\nsplash_color=#040816\nsplash_min_time=1200\n\nui_resolutions=fhd\nrsg_version=1.2\nbs_const=CONST_DEBUG=false\n"
+  }
+]

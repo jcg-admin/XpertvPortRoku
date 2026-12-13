@@ -1,0 +1,794 @@
+[
+  {
+    "label": "Bridge-optimized-1",
+    "cil_records": 76,
+    "matches_coord0030": true,
+    "matches_roslyn_cil": true,
+    "msbuild_csc_command": "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet exec \"/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll\" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /platform:AnyCPU /errorreport:prompt /warn:4 /define:TRACE;DEBUG;NETFRAMEWORK;NET48;NET20_OR_GREATER;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER;NET461_OR_GREATER;NET462_OR_GREATER;NET47_OR_GREATER;NET471_OR_GREATER;NET472_OR_GREATER;NET48_OR_GREATER /highentropyva+ /nullable:disable /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-1/Bridge/refs/mscorlib.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-1/Bridge/refs/System.Core.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-1/Bridge/refs/System.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-1/Bridge/refs/System.Drawing.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-1/Bridge/refs/System.Web.Extensions.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-1/Bridge/refs/System.Windows.Forms.dll /debug- /filealign:512 /optimize+ /out:obj/linux/amd64/Debug/Bridge.exe /subsystemversion:6.00 /target:winexe /warnaserror- /utf8output /deterministic+ /langversion:5 /skipanalyzers+ /analyzerconfig:obj/linux/amd64/Debug/Bridge.GeneratedMSBuildEditorConfig.editorconfig Version.cs XuperTvBridge.cs /warnaserror+:NU1605 (TaskId:38)",
+    "direct_roslyn_command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-",
+      "-optimize+",
+      "-out:Bridge.exe",
+      "-r:refs/mscorlib.dll",
+      "-r:refs/System.dll",
+      "-r:refs/System.Core.dll",
+      "-r:refs/System.Drawing.dll",
+      "-r:refs/System.Windows.Forms.dll",
+      "-r:refs/System.Web.Extensions.dll",
+      "Version.cs",
+      "XuperTvBridge.cs"
+    ],
+    "msbuild_pe": {
+      "bytes": 37376,
+      "sha256": "b37ec40a588725844e0413a1065252c77f8f462addc955d412408a7e46fd3be6",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 4259546854,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        42492,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 76,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "bb303b801962335c509415c06b88bcd2673600b05976aa72a69cc7e1d9d39828",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "e8032ee4c69dd3cf328ef997ddb8d108ee9ebdd00c1b76cbd36a507a8cddfae0"
+      }
+    },
+    "direct_roslyn_pe": {
+      "bytes": 37376,
+      "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 2509776339,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34112,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        42492,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 76,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "9500930ba0c63d46db8062f7b713e15a59729cbcc755cb78125e4a10fed3d09b",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "e8032ee4c69dd3cf328ef997ddb8d108ee9ebdd00c1b76cbd36a507a8cddfae0"
+      }
+    }
+  },
+  {
+    "label": "Bridge-optimized-2",
+    "cil_records": 76,
+    "matches_coord0030": true,
+    "matches_roslyn_cil": true,
+    "msbuild_csc_command": "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet exec \"/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll\" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /platform:AnyCPU /errorreport:prompt /warn:4 /define:TRACE;DEBUG;NETFRAMEWORK;NET48;NET20_OR_GREATER;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER;NET461_OR_GREATER;NET462_OR_GREATER;NET47_OR_GREATER;NET471_OR_GREATER;NET472_OR_GREATER;NET48_OR_GREATER /highentropyva+ /nullable:disable /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-2/Bridge/refs/mscorlib.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-2/Bridge/refs/System.Core.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-2/Bridge/refs/System.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-2/Bridge/refs/System.Drawing.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-2/Bridge/refs/System.Web.Extensions.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-2/Bridge/refs/System.Windows.Forms.dll /debug- /filealign:512 /optimize+ /out:obj/linux/amd64/Debug/Bridge.exe /subsystemversion:6.00 /target:winexe /warnaserror- /utf8output /deterministic+ /langversion:5 /skipanalyzers+ /analyzerconfig:obj/linux/amd64/Debug/Bridge.GeneratedMSBuildEditorConfig.editorconfig Version.cs XuperTvBridge.cs /warnaserror+:NU1605 (TaskId:38)",
+    "direct_roslyn_command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-",
+      "-optimize+",
+      "-out:Bridge.exe",
+      "-r:refs/mscorlib.dll",
+      "-r:refs/System.dll",
+      "-r:refs/System.Core.dll",
+      "-r:refs/System.Drawing.dll",
+      "-r:refs/System.Windows.Forms.dll",
+      "-r:refs/System.Web.Extensions.dll",
+      "Version.cs",
+      "XuperTvBridge.cs"
+    ],
+    "msbuild_pe": {
+      "bytes": 37376,
+      "sha256": "b37ec40a588725844e0413a1065252c77f8f462addc955d412408a7e46fd3be6",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 4259546854,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        42492,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 76,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "bb303b801962335c509415c06b88bcd2673600b05976aa72a69cc7e1d9d39828",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "e8032ee4c69dd3cf328ef997ddb8d108ee9ebdd00c1b76cbd36a507a8cddfae0"
+      }
+    },
+    "direct_roslyn_pe": {
+      "bytes": 37376,
+      "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 2509776339,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34112,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        42492,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 76,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "9500930ba0c63d46db8062f7b713e15a59729cbcc755cb78125e4a10fed3d09b",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "e8032ee4c69dd3cf328ef997ddb8d108ee9ebdd00c1b76cbd36a507a8cddfae0"
+      }
+    }
+  },
+  {
+    "label": "Installer-optimized-1",
+    "cil_records": 94,
+    "matches_coord0030": true,
+    "matches_roslyn_cil": true,
+    "msbuild_csc_command": "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet exec \"/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll\" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /platform:AnyCPU /errorreport:prompt /warn:4 /define:TRACE;DEBUG;NETFRAMEWORK;NET48;NET20_OR_GREATER;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER;NET461_OR_GREATER;NET462_OR_GREATER;NET47_OR_GREATER;NET471_OR_GREATER;NET472_OR_GREATER;NET48_OR_GREATER /highentropyva+ /nullable:disable /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/Installer/refs/mscorlib.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/Installer/refs/System.Core.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/Installer/refs/System.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/Installer/refs/System.Drawing.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/Installer/refs/System.IO.Compression.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/Installer/refs/System.Windows.Forms.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/Installer/refs/System.Xml.dll /debug- /filealign:512 /optimize+ /out:obj/linux/amd64/Debug/Installer.exe /subsystemversion:6.00 /resource:Channel.zip,XuperTV-v3-fixed.zip /target:winexe /warnaserror- /utf8output /deterministic+ /langversion:5 /skipanalyzers+ /analyzerconfig:obj/linux/amd64/Debug/Installer.GeneratedMSBuildEditorConfig.editorconfig Version.cs XuperTvInstaller.cs /warnaserror+:NU1605 (TaskId:39)",
+    "direct_roslyn_command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-",
+      "-optimize+",
+      "-out:Installer.exe",
+      "-r:refs/mscorlib.dll",
+      "-r:refs/System.dll",
+      "-r:refs/System.Core.dll",
+      "-r:refs/System.Drawing.dll",
+      "-r:refs/System.Windows.Forms.dll",
+      "-r:refs/System.Xml.dll",
+      "-r:refs/System.IO.Compression.dll",
+      "-resource:Channel.zip,XuperTV-v3-fixed.zip",
+      "Version.cs",
+      "XuperTvInstaller.cs"
+    ],
+    "msbuild_pe": {
+      "bytes": 1539584,
+      "sha256": "6fdbd9adfddef477a059ed1ee942a307fa1879249a44fe184936f53306f79b50",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3634772672,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1544764,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        45804,
+        1498960
+      ],
+      "sections": {
+        ".text": "98e99f998f99e019048fc275cbbab8d4e364cadb793dc23d0bea140307fbf0ca",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "3840787cb09694918df4adf129476ebf173c2e847ba97b19ddcc5a52e596505b"
+      }
+    },
+    "direct_roslyn_pe": {
+      "bytes": 1539584,
+      "sha256": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3187348944,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34112,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1544764,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        45804,
+        1498960
+      ],
+      "sections": {
+        ".text": "478e14e6b1bfd1c110f8e450cd7f1138b160abbb27fa03767c0507887355c5d9",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "3840787cb09694918df4adf129476ebf173c2e847ba97b19ddcc5a52e596505b"
+      }
+    }
+  },
+  {
+    "label": "Installer-optimized-2",
+    "cil_records": 94,
+    "matches_coord0030": true,
+    "matches_roslyn_cil": true,
+    "msbuild_csc_command": "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet exec \"/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll\" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /platform:AnyCPU /errorreport:prompt /warn:4 /define:TRACE;DEBUG;NETFRAMEWORK;NET48;NET20_OR_GREATER;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER;NET461_OR_GREATER;NET462_OR_GREATER;NET47_OR_GREATER;NET471_OR_GREATER;NET472_OR_GREATER;NET48_OR_GREATER /highentropyva+ /nullable:disable /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/Installer/refs/mscorlib.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/Installer/refs/System.Core.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/Installer/refs/System.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/Installer/refs/System.Drawing.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/Installer/refs/System.IO.Compression.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/Installer/refs/System.Windows.Forms.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/Installer/refs/System.Xml.dll /debug- /filealign:512 /optimize+ /out:obj/linux/amd64/Debug/Installer.exe /subsystemversion:6.00 /resource:Channel.zip,XuperTV-v3-fixed.zip /target:winexe /warnaserror- /utf8output /deterministic+ /langversion:5 /skipanalyzers+ /analyzerconfig:obj/linux/amd64/Debug/Installer.GeneratedMSBuildEditorConfig.editorconfig Version.cs XuperTvInstaller.cs /warnaserror+:NU1605 (TaskId:39)",
+    "direct_roslyn_command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-",
+      "-optimize+",
+      "-out:Installer.exe",
+      "-r:refs/mscorlib.dll",
+      "-r:refs/System.dll",
+      "-r:refs/System.Core.dll",
+      "-r:refs/System.Drawing.dll",
+      "-r:refs/System.Windows.Forms.dll",
+      "-r:refs/System.Xml.dll",
+      "-r:refs/System.IO.Compression.dll",
+      "-resource:Channel.zip,XuperTV-v3-fixed.zip",
+      "Version.cs",
+      "XuperTvInstaller.cs"
+    ],
+    "msbuild_pe": {
+      "bytes": 1539584,
+      "sha256": "6fdbd9adfddef477a059ed1ee942a307fa1879249a44fe184936f53306f79b50",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3634772672,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1544764,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        45804,
+        1498960
+      ],
+      "sections": {
+        ".text": "98e99f998f99e019048fc275cbbab8d4e364cadb793dc23d0bea140307fbf0ca",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "3840787cb09694918df4adf129476ebf173c2e847ba97b19ddcc5a52e596505b"
+      }
+    },
+    "direct_roslyn_pe": {
+      "bytes": 1539584,
+      "sha256": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3187348944,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34112,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1544764,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        45804,
+        1498960
+      ],
+      "sections": {
+        ".text": "478e14e6b1bfd1c110f8e450cd7f1138b160abbb27fa03767c0507887355c5d9",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "3840787cb09694918df4adf129476ebf173c2e847ba97b19ddcc5a52e596505b"
+      }
+    }
+  },
+  {
+    "label": "Bridge-diagnostic-1",
+    "cil_records": 77,
+    "matches_coord0030": true,
+    "matches_roslyn_cil": true,
+    "msbuild_csc_command": "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet exec \"/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll\" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /platform:AnyCPU /errorreport:prompt /warn:4 /define:TRACE;DEBUG;NETFRAMEWORK;NET48;NET20_OR_GREATER;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER;NET461_OR_GREATER;NET462_OR_GREATER;NET47_OR_GREATER;NET471_OR_GREATER;NET472_OR_GREATER;NET48_OR_GREATER /highentropyva+ /nullable:disable /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-1/Bridge/refs/mscorlib.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-1/Bridge/refs/System.Core.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-1/Bridge/refs/System.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-1/Bridge/refs/System.Drawing.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-1/Bridge/refs/System.Web.Extensions.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-1/Bridge/refs/System.Windows.Forms.dll /debug- /filealign:512 /optimize- /out:obj/linux/amd64/Debug/Bridge.exe /subsystemversion:6.00 /target:winexe /warnaserror- /utf8output /deterministic+ /langversion:5 /skipanalyzers+ /analyzerconfig:obj/linux/amd64/Debug/Bridge.GeneratedMSBuildEditorConfig.editorconfig Version.cs XuperTvBridge.cs /warnaserror+:NU1605 (TaskId:38)",
+    "direct_roslyn_command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-",
+      "-optimize-",
+      "-out:Bridge.exe",
+      "-r:refs/mscorlib.dll",
+      "-r:refs/System.dll",
+      "-r:refs/System.Core.dll",
+      "-r:refs/System.Drawing.dll",
+      "-r:refs/System.Windows.Forms.dll",
+      "-r:refs/System.Web.Extensions.dll",
+      "Version.cs",
+      "XuperTvBridge.cs"
+    ],
+    "msbuild_pe": {
+      "bytes": 39424,
+      "sha256": "4ef4f9f1eaedf7af8d70a6ecc2a5289cb0cb6aa48bd8c9b949eb0d0e7050f6ae",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 4165884048,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        44828,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 77,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "74c325814c4adb147d74a8d4d0a018c495b8964f11bc27368c0f56aa99824489",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "f854eb7e15f8bcbca0fc860ad410a0caaa755a07588b74d1d25083ac5c5b03f0"
+      }
+    },
+    "direct_roslyn_pe": {
+      "bytes": 39424,
+      "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 2167365127,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34112,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        44828,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 77,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "8c994d6dd245e8fb1b94484d7da806a607f3b544a3ef8775df345fa54f3797af",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "f854eb7e15f8bcbca0fc860ad410a0caaa755a07588b74d1d25083ac5c5b03f0"
+      }
+    }
+  },
+  {
+    "label": "Bridge-diagnostic-2",
+    "cil_records": 77,
+    "matches_coord0030": true,
+    "matches_roslyn_cil": true,
+    "msbuild_csc_command": "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet exec \"/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll\" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /platform:AnyCPU /errorreport:prompt /warn:4 /define:TRACE;DEBUG;NETFRAMEWORK;NET48;NET20_OR_GREATER;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER;NET461_OR_GREATER;NET462_OR_GREATER;NET47_OR_GREATER;NET471_OR_GREATER;NET472_OR_GREATER;NET48_OR_GREATER /highentropyva+ /nullable:disable /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-2/Bridge/refs/mscorlib.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-2/Bridge/refs/System.Core.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-2/Bridge/refs/System.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-2/Bridge/refs/System.Drawing.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-2/Bridge/refs/System.Web.Extensions.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-2/Bridge/refs/System.Windows.Forms.dll /debug- /filealign:512 /optimize- /out:obj/linux/amd64/Debug/Bridge.exe /subsystemversion:6.00 /target:winexe /warnaserror- /utf8output /deterministic+ /langversion:5 /skipanalyzers+ /analyzerconfig:obj/linux/amd64/Debug/Bridge.GeneratedMSBuildEditorConfig.editorconfig Version.cs XuperTvBridge.cs /warnaserror+:NU1605 (TaskId:38)",
+    "direct_roslyn_command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-",
+      "-optimize-",
+      "-out:Bridge.exe",
+      "-r:refs/mscorlib.dll",
+      "-r:refs/System.dll",
+      "-r:refs/System.Core.dll",
+      "-r:refs/System.Drawing.dll",
+      "-r:refs/System.Windows.Forms.dll",
+      "-r:refs/System.Web.Extensions.dll",
+      "Version.cs",
+      "XuperTvBridge.cs"
+    ],
+    "msbuild_pe": {
+      "bytes": 39424,
+      "sha256": "4ef4f9f1eaedf7af8d70a6ecc2a5289cb0cb6aa48bd8c9b949eb0d0e7050f6ae",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 4165884048,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        44828,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 77,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "74c325814c4adb147d74a8d4d0a018c495b8964f11bc27368c0f56aa99824489",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "f854eb7e15f8bcbca0fc860ad410a0caaa755a07588b74d1d25083ac5c5b03f0"
+      }
+    },
+    "direct_roslyn_pe": {
+      "bytes": 39424,
+      "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 2167365127,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34112,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        44828,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 77,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "8c994d6dd245e8fb1b94484d7da806a607f3b544a3ef8775df345fa54f3797af",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "f854eb7e15f8bcbca0fc860ad410a0caaa755a07588b74d1d25083ac5c5b03f0"
+      }
+    }
+  },
+  {
+    "label": "Installer-diagnostic-1",
+    "cil_records": 94,
+    "matches_coord0030": true,
+    "matches_roslyn_cil": true,
+    "msbuild_csc_command": "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet exec \"/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll\" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /platform:AnyCPU /errorreport:prompt /warn:4 /define:TRACE;DEBUG;NETFRAMEWORK;NET48;NET20_OR_GREATER;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER;NET461_OR_GREATER;NET462_OR_GREATER;NET47_OR_GREATER;NET471_OR_GREATER;NET472_OR_GREATER;NET48_OR_GREATER /highentropyva+ /nullable:disable /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/Installer/refs/mscorlib.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/Installer/refs/System.Core.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/Installer/refs/System.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/Installer/refs/System.Drawing.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/Installer/refs/System.IO.Compression.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/Installer/refs/System.Windows.Forms.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/Installer/refs/System.Xml.dll /debug- /filealign:512 /optimize- /out:obj/linux/amd64/Debug/Installer.exe /subsystemversion:6.00 /resource:Channel.zip,XuperTV-v3-fixed.zip /target:winexe /warnaserror- /utf8output /deterministic+ /langversion:5 /skipanalyzers+ /analyzerconfig:obj/linux/amd64/Debug/Installer.GeneratedMSBuildEditorConfig.editorconfig Version.cs XuperTvInstaller.cs /warnaserror+:NU1605 (TaskId:39)",
+    "direct_roslyn_command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-",
+      "-optimize-",
+      "-out:Installer.exe",
+      "-r:refs/mscorlib.dll",
+      "-r:refs/System.dll",
+      "-r:refs/System.Core.dll",
+      "-r:refs/System.Drawing.dll",
+      "-r:refs/System.Windows.Forms.dll",
+      "-r:refs/System.Xml.dll",
+      "-r:refs/System.IO.Compression.dll",
+      "-resource:Channel.zip,XuperTV-v3-fixed.zip",
+      "Version.cs",
+      "XuperTvInstaller.cs"
+    ],
+    "msbuild_pe": {
+      "bytes": 1541120,
+      "sha256": "95c8fec0abf5d9fc08353c381d712ec88f7dbd656cd65d35832593c5a93638c8",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3107375360,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1546452,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        47492,
+        1498960
+      ],
+      "sections": {
+        ".text": "d994b479b88fbb271e83d55db218017417a4d34c8ccef7c8320d3df3fe63035b",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "7bdd87458622a5db1e310e8bc7f3c3731e77501a047d1f4f924083952034614d"
+      }
+    },
+    "direct_roslyn_pe": {
+      "bytes": 1541120,
+      "sha256": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 2211722434,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34112,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1546452,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        47492,
+        1498960
+      ],
+      "sections": {
+        ".text": "407807ab2fcd6775a83f075172ff14fd1f3a324bf25a0df092aaed8b857ee4b6",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "7bdd87458622a5db1e310e8bc7f3c3731e77501a047d1f4f924083952034614d"
+      }
+    }
+  },
+  {
+    "label": "Installer-diagnostic-2",
+    "cil_records": 94,
+    "matches_coord0030": true,
+    "matches_roslyn_cil": true,
+    "msbuild_csc_command": "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet exec \"/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll\" /noconfig /unsafe- /checked- /nowarn:1701,1702,1701,1702 /fullpaths /nostdlib+ /platform:AnyCPU /errorreport:prompt /warn:4 /define:TRACE;DEBUG;NETFRAMEWORK;NET48;NET20_OR_GREATER;NET30_OR_GREATER;NET35_OR_GREATER;NET40_OR_GREATER;NET45_OR_GREATER;NET451_OR_GREATER;NET452_OR_GREATER;NET46_OR_GREATER;NET461_OR_GREATER;NET462_OR_GREATER;NET47_OR_GREATER;NET471_OR_GREATER;NET472_OR_GREATER;NET48_OR_GREATER /highentropyva+ /nullable:disable /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/Installer/refs/mscorlib.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/Installer/refs/System.Core.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/Installer/refs/System.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/Installer/refs/System.Drawing.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/Installer/refs/System.IO.Compression.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/Installer/refs/System.Windows.Forms.dll /reference:/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/Installer/refs/System.Xml.dll /debug- /filealign:512 /optimize- /out:obj/linux/amd64/Debug/Installer.exe /subsystemversion:6.00 /resource:Channel.zip,XuperTV-v3-fixed.zip /target:winexe /warnaserror- /utf8output /deterministic+ /langversion:5 /skipanalyzers+ /analyzerconfig:obj/linux/amd64/Debug/Installer.GeneratedMSBuildEditorConfig.editorconfig Version.cs XuperTvInstaller.cs /warnaserror+:NU1605 (TaskId:39)",
+    "direct_roslyn_command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-",
+      "-optimize-",
+      "-out:Installer.exe",
+      "-r:refs/mscorlib.dll",
+      "-r:refs/System.dll",
+      "-r:refs/System.Core.dll",
+      "-r:refs/System.Drawing.dll",
+      "-r:refs/System.Windows.Forms.dll",
+      "-r:refs/System.Xml.dll",
+      "-r:refs/System.IO.Compression.dll",
+      "-resource:Channel.zip,XuperTV-v3-fixed.zip",
+      "Version.cs",
+      "XuperTvInstaller.cs"
+    ],
+    "msbuild_pe": {
+      "bytes": 1541120,
+      "sha256": "95c8fec0abf5d9fc08353c381d712ec88f7dbd656cd65d35832593c5a93638c8",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3107375360,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1546452,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        47492,
+        1498960
+      ],
+      "sections": {
+        ".text": "d994b479b88fbb271e83d55db218017417a4d34c8ccef7c8320d3df3fe63035b",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "7bdd87458622a5db1e310e8bc7f3c3731e77501a047d1f4f924083952034614d"
+      }
+    },
+    "direct_roslyn_pe": {
+      "bytes": 1541120,
+      "sha256": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 2211722434,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34112,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1546452,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        47492,
+        1498960
+      ],
+      "sections": {
+        ".text": "407807ab2fcd6775a83f075172ff14fd1f3a324bf25a0df092aaed8b857ee4b6",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "7bdd87458622a5db1e310e8bc7f3c3731e77501a047d1f4f924083952034614d"
+      }
+    }
+  }
+]

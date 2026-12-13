@@ -1365,10 +1365,10 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 21292,
-        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb"
+        "size": 25624,
+        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
     },
     {
       "id": "desktop-build-resource/coord-0019/doc/channel/build-engineering.rst",
@@ -2661,10 +2661,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 14382,
-        "sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771"
+        "size": 15484,
+        "sha256": "dc20535a7213c458766e3e29ad0f318542be4e01f822533346172565c8aca99c"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
     },
     {
       "id": "workspace-integrity/research/test_workspace.py",
@@ -2877,10 +2877,10 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 21292,
-        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb"
+        "size": 25624,
+        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
       },
-      "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
+      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
     },
     {
       "id": "roku-build-reconstruction/coord-0020/.agents/workspace/roku-build-reconstruction/findings/result.md",
@@ -3621,10 +3621,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 21292,
-        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb"
+        "size": 25624,
+        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
       },
-      "basis": "coord-0030 exact historic evidence and authorized evolution"
+      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
     },
     {
       "id": "desktop-build-resource/coord-0022/.agents/workspace/desktop-build-resource/findings/result.md",
@@ -3669,10 +3669,10 @@
       },
       "effective_revision": "e32b756f287a3418198478d5692a74daa140474e",
       "active": {
-        "size": 21292,
-        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb"
+        "size": 25624,
+        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
       },
-      "basis": "coord-0030 exact historic evidence and authorized evolution"
+      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/project_manager/dashboard.rst",
@@ -3717,10 +3717,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 14382,
-        "sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771"
+        "size": 15484,
+        "sha256": "dc20535a7213c458766e3e29ad0f318542be4e01f822533346172565c8aca99c"
       },
-      "basis": "coord-0030 review source and authorized evolution"
+      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
     },
     {
       "id": "roku-build-reconstruction/worker-01-inc-0013/XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
@@ -3841,6 +3841,54 @@
         "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
       },
       "basis": "proposed exact active transition; original provenance preserved"
+    },
+    {
+      "id": "build-engineering/coord-0030-review/research/workspace.py",
+      "record": {
+        "id": "build-engineering/coord-0030-review/research/workspace.py",
+        "path": "research/workspace.py",
+        "type": "py",
+        "role": "evidence",
+        "size": 14382,
+        "sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771",
+        "provenance": "coord-0030-review",
+        "revision": "46e56782b6558d48e39e000c0d445af107ac10de",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/workspace.py",
+        "recovery": "git show 46e56782b6558d48e39e000c0d445af107ac10de:research/workspace.py",
+        "access": "public"
+      },
+      "effective_revision": "46e56782b6558d48e39e000c0d445af107ac10de",
+      "active": {
+        "size": 15484,
+        "sha256": "dc20535a7213c458766e3e29ad0f318542be4e01f822533346172565c8aca99c"
+      },
+      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+    },
+    {
+      "id": "desktop-build-resource/coord-0030/doc/channel/desktop_delta.rst",
+      "record": {
+        "id": "desktop-build-resource/coord-0030/doc/channel/desktop_delta.rst",
+        "path": "doc/channel/desktop_delta.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 21292,
+        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb",
+        "provenance": "coord-0030",
+        "revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/desktop_delta.rst",
+        "recovery": "git show 86cde62f3a7a3d9eea0bae1fcb62b8e236febc89:doc/channel/desktop_delta.rst",
+        "access": "public"
+      },
+      "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
+      "active": {
+        "size": 25624,
+        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
+      },
+      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
     }
   ]
 }

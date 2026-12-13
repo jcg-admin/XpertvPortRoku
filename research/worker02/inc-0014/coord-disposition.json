@@ -1,0 +1,20 @@
+{
+  "authority": "XPR-COORD-0030",
+  "worker_head": "e32b756f287a3418198478d5692a74daa140474e",
+  "acceptance": "provisional technical evidence; no product correction from W02 in this increment",
+  "accepted": [
+    "61 postimages, one preimage, six checksums, original assignment, authentic Git ancestry",
+    "eight Roslyn PE evidence records match actual coord-0028 artifacts; 682 CIL records match",
+    "five Bridge and fourteen lexical controls independently replayed; F04 reproduced, not X01 activation",
+    "InstallerUpdateDirected 2 pass, 9 contract failures replay byte-identically; no real OTA",
+    "five native probes compiled per verified worker records, not independently recompiled or executed",
+    "MSBuild normal CLI restored and compiled 8/8 after correcting invalid inherited XDG_RUNTIME_DIR; four identical pairs, PE32 v2 8/8, 682 CIL records equal, different complete PE hashes"
+  ],
+  "adjudication": [
+    "XPR-COORD-0030-D04-0001: localized TDD allowed; structural/integrity, candidate resource limits, independently authenticated identity; fixture numbers not production criteria; no live OTA",
+    "F04 directed legacy ownership correction allowed within ownership, no X01 binding activation",
+    "XPR-COORD-0030-NUGET-MUTEX: correct environment, no SDK modifications or fabricated assets, no deletion of shared mutex dirs"
+  ],
+  "worker_contract_inconsistency": "Result Contract QG03 and limits include stale no C# execution/no PE language; specific tests and limitations plus replay take precedence as scoped evidence; original contract retained unchanged. Correct future reporting; do not rewrite historical contract.",
+  "limitations": "no native Windows/STA or Roku; no new direct Roslyn product compilation in coord-0030; not historical PE equivalence; no shared AP activation; no promotion"
+}
