@@ -1,0 +1,75 @@
+EEEEEEE
+======================================================================
+ERROR: test_actual_global_workspace (research.test_workspace_history.HistoricalRecordTest.test_actual_global_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c14/integrated/research/test_workspace_history.py", line 22, in test_actual_global_workspace
+    activities, records = ws.verify(self.root, 'HEAD')
+                          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-c14/integrated/research/workspace.py", line 166, in verify
+    data = inspect(root, local(root, BASE+"/"+name), history)
+  File "/mnt/data/xpr-c14/integrated/research/workspace.py", line 137, in inspect
+    require(path.stat().st_size == item["size"], f"{rel}: size")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-c14/integrated/research/workspace.py", line 34, in require
+    raise ValueError(message)
+ValueError: build/node-tools.sh: size
+
+======================================================================
+ERROR: test_corrupted_current_bytes (research.test_workspace_history.HistoricalRecordTest.test_corrupted_current_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c14/integrated/research/test_workspace_history.py", line 56, in test_corrupted_current_bytes
+    ws.verify_artifact_bytes(self.root, self.path, self.item, self.history)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'workspace' has no attribute 'verify_artifact_bytes'
+
+======================================================================
+ERROR: test_corrupted_historical_blob (research.test_workspace_history.HistoricalRecordTest.test_corrupted_historical_blob)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c14/integrated/research/test_workspace_history.py", line 47, in test_corrupted_historical_blob
+    ws.verify_artifact_bytes(self.root, self.path, self.item, self.history)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'workspace' has no attribute 'verify_artifact_bytes'
+
+======================================================================
+ERROR: test_exact_record (research.test_workspace_history.HistoricalRecordTest.test_exact_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c14/integrated/research/test_workspace_history.py", line 27, in test_exact_record
+    ws.verify_artifact_bytes(self.root, self.path, self.item, self.history)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'workspace' has no attribute 'verify_artifact_bytes'
+
+======================================================================
+ERROR: test_missing_historical_revision (research.test_workspace_history.HistoricalRecordTest.test_missing_historical_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c14/integrated/research/test_workspace_history.py", line 36, in test_missing_historical_revision
+    ws.verify_artifact_bytes(self.root, self.path, self.item,
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'workspace' has no attribute 'verify_artifact_bytes'
+
+======================================================================
+ERROR: test_unrelated_record_cannot_use_exception (research.test_workspace_history.HistoricalRecordTest.test_unrelated_record_cannot_use_exception)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c14/integrated/research/test_workspace_history.py", line 61, in test_unrelated_record_cannot_use_exception
+    ws.verify_artifact_bytes(self.root, self.path, item, self.history)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'workspace' has no attribute 'verify_artifact_bytes'
+
+======================================================================
+ERROR: test_wrong_declared_revision (research.test_workspace_history.HistoricalRecordTest.test_wrong_declared_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c14/integrated/research/test_workspace_history.py", line 32, in test_wrong_declared_revision
+    ws.verify_artifact_bytes(self.root, self.path, item, self.history)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'workspace' has no attribute 'verify_artifact_bytes'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.071s
+
+FAILED (errors=7)

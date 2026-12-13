@@ -1,0 +1,14 @@
+# XPR-W03-BUILD-0014-01 — Build and Quality Engineering
+Versión 1.0.0
+
+Conserva XPR-W03-A0001, Q01–Q03. Último incremento recibido inc-0005 (7a68319d90c54021047d4541eed20929b6f4fb1c).
+
+Referencia: xpr-integrated-0012 (coord-0014), 792 archivos. Recupera Library/Roku/xpr-coord-0014-delta.tar.xz; verifica el SHA-256 publicado, active-revision.json y el manifiesto. HEAD 6815806fabc30afd7ca6c1588b4521e9b872d566; Git Tree 4fcf72ee4803f5d3f321132219792e7483c1f9e7. Conserva el padre local efectivo más reciente y el Assignment Contract original; no reescribir incrementos posteriores a los recibidos por Coordinación.
+
+Lee AGENTS.md, .agents/context/common.md, Skills pertinentes, doc/channel/build-engineering.rst, doc/channel/build-dependencies.rst, doc/project_manager/dashboard.rst y la nueva actividad .agents/workspace/build-engineering/. Cada hito debe actualizar la autoridad documental y preservar hallazgos, SHA, evidencia y frontera en su propio workspace; si la ruta es compartida presenta propuesta con preimagen. Ejecuta las actividades independientes sin esperar todos los lotes. No ejecutar originales, OTA, Roku físico, publicación remota o promoción canónica. Distinguir resultados estáticos, simulados y funcionales.
+
+Cinco archivos de Dirección están en Library/Roku; consultar research/runs/coord-0014/build-reference-receipt.json para nombres, SHA-256 e identidades. Dos dependencias net46 de Locator coinciden, MicroBuild no coincide, Source Link y GitVersioning son fuentes. No instalar ni ejecutar targets sin verificar licencias, firma/procedencia, identidad y dependencias. No introducir una cadena obligatoria de bootstrap de fuentes. Mantener XPR-X02-PROFILES-0001 y el histórico.
+
+Dirige BLD01–BLD07. Completa AP01–AP05 y cualifica herramientas por perfil. En paralelo diseña un candidato SDK-style separado por programa y un target de empaquetado que invoque el código Python existente. Contrasta fuentes, opciones de Roslyn directo, net48, C# 5, AnyCPU, WinExe, atributos, recurso exacto y perfiles. Prepara contratos discriminantes y restaura/compila cuando sea viable. No migres ni alteres la vía histórica hasta que el candidato se verifique. No impongas Locator ni Source Link/GitVersioning al build si no son necesarios; evalúa sus contratos de trazabilidad separadamente. Mantén seis identidades ZIP reproducidas; aborda los cuatro PE pendientes individualmente y dos construcciones independientes por nuevo perfil.
+
+BLD07: propone corrección TDD del verificador de workspace para preservar la identidad histórica, recuperar el blob de build/node-tools.sh en 5650277f8bdb12a88536b7eaa0b4b86912c12211 y verificar independientemente la versión vigente. No reemplazar los hashes ni aceptar indiscriminadamente archivos alterados. Incluye controles negativos de pérdida, revisión incorrecta y corrupción. Coordina rutas compartidas. Prioriza la ejecución real y documenta límites.

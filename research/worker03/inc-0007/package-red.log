@@ -1,0 +1,14 @@
+..F....
+======================================================================
+FAIL: test_partial_write_not_published (test_contracts.PackageTest.test_partial_write_not_published)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c14/integrated/build/declarative/test_contracts.py", line 71, in test_partial_write_not_published
+    self.assertFalse(self.target.exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.014s
+
+FAILED (failures=1)

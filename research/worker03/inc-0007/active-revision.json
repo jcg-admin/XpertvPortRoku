@@ -1,0 +1,33 @@
+{
+  "id": "xpr-integrated-0012",
+  "status": "provisional_active_not_canonical",
+  "checkpoint": "coord-0014",
+  "parent_coordination": "coord-0013",
+  "historical_baseline": "xpr-base-0001",
+  "historical_head": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "previous_integrated_head": "813c6d8b502fbbba6d437d64f091b8ca40bba360",
+  "head": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+  "tree": "4fcf72ee4803f5d3f321132219792e7483c1f9e7",
+  "ref": "refs/heads/coord-0014-provisional",
+  "parents": [
+    "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341"
+  ],
+  "worker_local_heads": {
+    "W01": "e48984e7649e08b6c54ef9e2029e387c1f53f374",
+    "W02": "e06348b7d7bd314c7046adfdfabfca10a0ac3239",
+    "W03": "7a68319d90c54021047d4541eed20929b6f4fb1c"
+  },
+  "bundle": {
+    "path": "coord-0014-integrated.bundle",
+    "sha256": "1cf538e8d73788011ca6c779147e3c8b9419dffe0786c72bf44c708a77158851",
+    "prerequisite": "1c03939ffd9e06398843fd80c1218ef7a98b277f"
+  },
+  "canonical_promoted": false,
+  "limits": [
+    "Five third-party build references separately in Library, not qualified or installed",
+    "New declarative build proposal and documented task BLD01–BLD07; no new build or runtime qualification",
+    "Global workspace verification fails at preexisting historical record; new activity verified",
+    "Sphinx/Furo unavailable; only static document checks",
+    "No remote publication, N5 or canonical promotion"
+  ]
+}
