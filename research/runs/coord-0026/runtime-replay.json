@@ -1,0 +1,38 @@
+{
+  "npm_verified": 248,
+  "runtime": {
+    "brs": {
+      "cli_sha256": "fb7709e25fcca7184051c377f0b381d0ecda1783ca364e96f7279c6f6e82569d",
+      "version": "0.45.0",
+      "lock_unchanged": true,
+      "npm_ci_exit": 0,
+      "npm_ls_exit": 0
+    },
+    "bsc": {
+      "cli_sha256": "618109b9de3f6feacad0a1d35b68f52682428e37a2ae9440d3d2d14699e16a08",
+      "version": "0.73.9",
+      "lock_unchanged": true,
+      "npm_ci_exit": 0,
+      "npm_ls_exit": 0
+    }
+  },
+  "observation_tests": 14,
+  "audio_logs_and_report_byte_identical": true,
+  "audio_controls": 8,
+  "audio_boundary_mismatches": 6,
+  "A09": "observation",
+  "R04_red": [
+    90,
+    90,
+    0
+  ],
+  "R04_green": [
+    90,
+    0,
+    0
+  ],
+  "R04_report_byte_identical": true,
+  "duration_regression_observations": 28,
+  "bsc_exit": 0,
+  "limits": "Selective independent replay; callback, CurPos, R01 and PMT/PTS probes preserved from worker, not all independently replayed. No native Roku or PE."
+}

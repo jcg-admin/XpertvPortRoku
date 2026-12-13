@@ -1,0 +1,29 @@
+{
+  "reference": "213b230ac5b2ddea6bdc5532ee2cec5a4bbc3a03",
+  "paths": [
+    {
+      "path": "doc/channel/toolchain.rst",
+      "source_before": "f1421fb324665f0dc9700002002705999fff21f73af2baeba41ee7066d7cfec1",
+      "source_after": "b9803312d8ffe8220eb4c8f81ff5c058864fe3264f771309e1d7ec8b4868111a",
+      "current_before": "f1421fb324665f0dc9700002002705999fff21f73af2baeba41ee7066d7cfec1",
+      "current_after": "b9803312d8ffe8220eb4c8f81ff5c058864fe3264f771309e1d7ec8b4868111a",
+      "method": "append verified content; preserve later coordination"
+    },
+    {
+      "path": "doc/project_manager/dashboard.rst",
+      "source_before": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542",
+      "source_after": "adfaab09dea2e3adce542e0f7265354ed95a0bc5419ca739bd463e0e9f8162b2",
+      "current_before": "38972b48f208a0b0fdfb777cdc7db78f92702108912ac2e33a55dcc1aceb2225",
+      "current_after": "25b5481e53159ceed5b6e202befb592a36016c8cf72007b5083d3fdda31852ae",
+      "method": "append verified content; preserve later coordination"
+    },
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "source_before": "6a6d298440bfec3be261db08207c2c488bc3b8a30c781de7a010f5e1bcb9c2e9",
+      "source_after": "519ee3ce0e6556d571f940a6fa15d92288372569483a4cf6dd120a4d2b627f43",
+      "current_before": "6a6d298440bfec3be261db08207c2c488bc3b8a30c781de7a010f5e1bcb9c2e9",
+      "current_after": "6bb94c5857abc5789c8e26949136cf6f815e72a241a926b294b005c94466435d",
+      "method": "append verified content; preserve later coordination"
+    }
+  ]
+}

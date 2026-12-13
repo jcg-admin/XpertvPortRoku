@@ -251,3 +251,13 @@ Player_integration pasa diez controles; selector compuesto requiere SDK
 ``observations/qualification-results.json`` del mismo directorio.
 X01 deshabilitada, X02 P0 por los demás lotes y AP, X03 abierta;
 no N4 integral, N5 ni promoción canónica.
+
+Adjudicación de Coordinación 0026
+---------------------------------
+
+Los 15 casos de audio se reprodujeron con observación estructurada.
+A02--A05 son discrepancias de frontera: HandleMenuKey reconstruye el
+inventario; debe comprobarse la intención de selección ante reordenamiento
+entre renderizado y confirmación. P02/P03 requieren comprobar transición
+real de PMT y generación, sin usar ordinal, PID o versión como identidad
+universal. A09 permanece observación. X01 sigue deshabilitada.

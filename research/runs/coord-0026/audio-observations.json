@@ -1,0 +1,366 @@
+{
+  "controls": [
+    {
+      "id": "A01",
+      "pass": true
+    },
+    {
+      "id": "A06",
+      "pass": true
+    },
+    {
+      "id": "A07",
+      "pass": true
+    },
+    {
+      "id": "A08",
+      "pass": true
+    },
+    {
+      "id": "A10",
+      "pass": true
+    },
+    {
+      "id": "P01",
+      "pass": true
+    },
+    {
+      "id": "P04",
+      "pass": true
+    },
+    {
+      "id": "P05",
+      "pass": true
+    }
+  ],
+  "limit": "Log validation only; qualify runtime separately and adjudicate candidates. No SceneGraph claim.",
+  "observations": {
+    "A01": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [
+        {
+          "active": true,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-b"
+        },
+        {
+          "active": false,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-a"
+        }
+      ],
+      "generation": 8,
+      "id": "A01-native-reorder",
+      "launches": 0,
+      "manual": true,
+      "nativeId": "native-b",
+      "renders": 0,
+      "target": -1,
+      "tsTracks": null
+    },
+    "A02": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [
+        {
+          "active": true,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-b"
+        }
+      ],
+      "generation": 8,
+      "id": "A02-native-disappearance",
+      "launches": 0,
+      "manual": true,
+      "nativeId": "native-a",
+      "renders": 0,
+      "target": -1,
+      "tsTracks": null
+    },
+    "A03": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [
+        {
+          "active": true,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-a"
+        },
+        {
+          "active": false,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-b"
+        }
+      ],
+      "generation": 9,
+      "id": "A03-native-reused-id-generation",
+      "launches": 0,
+      "manual": true,
+      "nativeId": "native-a",
+      "renders": 0,
+      "target": -1,
+      "tsTracks": null
+    },
+    "A04": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [
+        {
+          "active": true,
+          "idx": 0,
+          "kind": "tsidx",
+          "label": "Espa\u00f1ol (Pista 1)"
+        },
+        {
+          "active": false,
+          "idx": 1,
+          "kind": "tsidx",
+          "label": "Espa\u00f1ol (Pista 2)"
+        }
+      ],
+      "generation": 8,
+      "id": "A04-ts-reordered-snapshot",
+      "launches": 1,
+      "manual": true,
+      "nativeId": "",
+      "renders": 2,
+      "target": 0,
+      "tsTracks": [
+        {
+          "idx": 0,
+          "lang": "spa",
+          "pid": 263
+        },
+        {
+          "idx": 1,
+          "lang": "spa",
+          "pid": 257
+        }
+      ]
+    },
+    "A05": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [
+        {
+          "active": true,
+          "kind": "none",
+          "label": "Por defecto (AAC)",
+          "trackId": ""
+        }
+      ],
+      "generation": 8,
+      "id": "A05-ts-disappeared-snapshot",
+      "launches": 1,
+      "manual": true,
+      "nativeId": "",
+      "renders": 2,
+      "target": 0,
+      "tsTracks": [
+        {
+          "idx": 0,
+          "lang": "spa",
+          "pid": 263
+        }
+      ]
+    },
+    "A06": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [
+        {
+          "active": true,
+          "idx": 0,
+          "kind": "tsidx",
+          "label": "Espa\u00f1ol (Pista 1)"
+        },
+        {
+          "active": false,
+          "idx": 1,
+          "kind": "tsidx",
+          "label": "Espa\u00f1ol (Pista 2)"
+        }
+      ],
+      "generation": 8,
+      "id": "A06-ts-retired-node",
+      "launches": 0,
+      "manual": false,
+      "nativeId": "",
+      "renders": 1,
+      "target": -1,
+      "tsTracks": [
+        {
+          "idx": 0,
+          "lang": "spa",
+          "pid": 257
+        },
+        {
+          "idx": 1,
+          "lang": "spa",
+          "pid": 263
+        }
+      ]
+    },
+    "A07": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [
+        {
+          "active": true,
+          "idx": 0,
+          "kind": "tsidx",
+          "label": "Espa\u00f1ol (Pista 1)"
+        },
+        {
+          "active": false,
+          "idx": 1,
+          "kind": "tsidx",
+          "label": "Espa\u00f1ol (Pista 2)"
+        }
+      ],
+      "generation": 9,
+      "id": "A07-ts-retired-generation",
+      "launches": 0,
+      "manual": false,
+      "nativeId": "",
+      "renders": 1,
+      "target": -1,
+      "tsTracks": [
+        {
+          "idx": 0,
+          "lang": "spa",
+          "pid": 257
+        },
+        {
+          "idx": 1,
+          "lang": "spa",
+          "pid": 263
+        }
+      ]
+    },
+    "A08": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [],
+      "generation": 8,
+      "id": "A08-native-no-content",
+      "launches": 0,
+      "manual": false,
+      "nativeId": "",
+      "renders": 0,
+      "target": -1,
+      "tsTracks": null
+    },
+    "A09": {
+      "activeTs": 0,
+      "auto": true,
+      "choices": [
+        {
+          "active": true,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-a"
+        },
+        {
+          "active": false,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-b"
+        }
+      ],
+      "generation": 9,
+      "id": "A09-native-late-with-successor",
+      "launches": 0,
+      "manual": false,
+      "nativeId": "native-a",
+      "renders": 1,
+      "target": -1,
+      "tsTracks": null
+    },
+    "A10": {
+      "activeTs": 0,
+      "auto": false,
+      "choices": [
+        {
+          "active": false,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-a"
+        },
+        {
+          "active": true,
+          "kind": "native",
+          "label": "Espa\u00f1ol",
+          "trackId": "native-b"
+        }
+      ],
+      "generation": 8,
+      "id": "A10-native-manual-guard",
+      "launches": 0,
+      "manual": true,
+      "nativeId": "native-b",
+      "renders": 1,
+      "target": -1,
+      "tsTracks": null
+    },
+    "P01": {
+      "pids": [
+        257
+      ],
+      "report_pids": [
+        257,
+        263
+      ],
+      "reported": true,
+      "selected": 0
+    },
+    "P02": {
+      "pids": [
+        263
+      ],
+      "report_pids": [
+        257,
+        263
+      ],
+      "reported": true,
+      "selected": 0
+    },
+    "P03": {
+      "pids": [
+        263
+      ],
+      "report_pids": [
+        257,
+        263
+      ],
+      "reported": true,
+      "selected": 0
+    },
+    "P04": {
+      "pids": [
+        263
+      ],
+      "report_pids": [
+        263,
+        257
+      ],
+      "reported": true,
+      "selected": 0
+    },
+    "P05": {
+      "pids": [
+        263
+      ],
+      "report_pids": [],
+      "reported": false,
+      "selected": -1
+    }
+  },
+  "state": "observations_for_adjudication"
+}

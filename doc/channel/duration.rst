@@ -78,3 +78,11 @@ VodVideoPts y VodPtsSeconds aisladas da PID 256, PTS 3600/8456400 y
 93 s. La identidad de representación no demuestra continuidad PTS
 intermedia. Esto es una estimación, no duración de presentación. Véase
 ``research/worker01/inc-0013/observations/qualification-results.json``.
+
+Recepción de Coordinación 0026
+------------------------------
+
+Se reprodujeron RED [90,90,0], GREEN [90,0,0] y las 28 regresiones
+con brs 0.45.0; bsc 0.73.9 validó el canal integrado. La corrección
+rechaza ETag explícitamente contradictorios, sin demostrar adquisición
+nativa de cabeceras, validez de ETag débiles ni continuidad de PTS.

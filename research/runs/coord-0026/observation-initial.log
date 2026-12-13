@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0026/repo/research/worker01/inc-0013/test_observation.py", line 12, in <module>
+    import evaluate_audio_probes as sut
+  File "/mnt/data/xpr-intake-0026/observation/research/worker01/inc-0012/evaluate_audio_probes.py", line 5, in <module>
+    from inspect_audio_transition import section
+  File "/mnt/data/xpr-intake-0026/observation/research/worker01/inc-0012/inspect_audio_transition.py", line 14, in <module>
+    SPEC.loader.exec_module(MEDIA)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 1022, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1159, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1217, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/xpr-intake-0026/observation/research/worker01/inc-0007/media_characterize.py'

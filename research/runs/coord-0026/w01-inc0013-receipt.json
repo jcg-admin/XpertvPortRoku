@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "archive_sha256": "30965d4bb3dddb37b1ce57e103cd1c04d2f33c76b6760bc11759520f990860c6",
+  "verification_sha256": "91dfd41852faff4319a8fa403c1f28ce4a2560d26241aed5ac21d542ea44c7c5",
+  "head": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+  "tree": "defed625812d8b673459c86d881e60984b7ea485",
+  "parent": "917b42caf6edb7692de80f31612ff97ad5b7ae4d",
+  "checksums": 6,
+  "postimages": 168,
+  "preimages": 3,
+  "worker_workspace_records": 167,
+  "assignment": "verified",
+  "instruction": "verified",
+  "ownership": "verified",
+  "actual_library_path": "/xpr-worker-01-inc-0013-delta.tar.xz",
+  "fsck": "pass"
+}

@@ -281,3 +281,15 @@ sin escape en cuatro observaciones PMT. Cinco controles A pasan.
 No se acredita SceneGraph nativo, auditoría de vulnerabilidades ni
 activación compartida AP01--AP05. X02 continúa abierta para otros lotes.
 Evidencia: research/runs/coord-0024/.
+
+
+Worker-01 · BUILD-0024-01
+-------------------------
+
+Se restauraron de forma privada los lotes brs/bsc con 248 originales
+verificados y locks históricos intactos; 187/103 instancias, brs 0.45.0 y
+bsc 0.73.9 con Node 22.16.0/npm 10.9.2. Sin scripts, auditoría online ni
+activación compartida AP01--AP05. Bsc valida el canal sin desplegar.
+El intérprete tiene una limitación FormatJson con cadenas JSON anidadas;
+se corrigió la observación en una copia aislada, no el intérprete.
+Véase ``research/worker01/inc-0013/qualification.rst``.

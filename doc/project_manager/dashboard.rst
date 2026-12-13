@@ -528,3 +528,16 @@ continúa candidata, npm 248/248 y ejecución privada previa acreditada.
 Inventario de avisos npm: 248 declaraciones, ocho sin archivo de aviso
 identificado por nombre; no constituye adjudicación jurídica.
 W01/W02 inc-0012; W03 inc-0010. X01 deshabilitada, X02 P0, X03 abierta.
+
+
+Worker-01 · BUILD-0024-01 (recepción verificada)
+----------------------------------------------
+
+Aprovisionamiento privado 248 originales, bsc/brs ejecutados. R01 contratos
+HLS y epochs satisfechos; R02 cuatro discrepancias candidato X01, guarda
+SID comprobada; R03/R05 ocho controles y seis discrepancias aisladas,
+A09 observación. R04 corrección de ETag contradictorios con TDD;
+continuidad PTS y HTTP nativo pendientes. CurPos seis resultados y siete
+incompatibilidades brs. L01--L07 sin precondiciones. BLD07 verificada en
+coord-0024, X01 deshabilitada, X02 P0 (otros lotes/AP), X03 abierta.
+No N4/N5 ni promoción canónica.
