@@ -1,0 +1,12 @@
+TMPDIR only
+unnamed: acquired=True
+XPR-Mutex-Probe-0030: acquired=True
+NuGet-Migrations: acquired=True
+XDG_RUNTIME_DIR only
+unnamed: acquired=True
+XPR-Mutex-Probe-0030: acquired=True
+NuGet-Migrations: acquired=True
+neither
+unnamed: acquired=True
+XPR-Mutex-Probe-0030: acquired=True
+NuGet-Migrations: acquired=True

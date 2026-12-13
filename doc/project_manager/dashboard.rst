@@ -600,3 +600,20 @@ El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
 referencia histórica con tres diferencias; versión actual sin ellas.
 No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
 Consultar ``research/runs/coord-0029/disposition.json``.
+
+Adjudicación de Coordinación 0030
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se integra inc-0013 de Desktop: evidencia de ocho PE Roslyn y 682
+registros CIL conciliados con coord-0028. El consumidor Bridge
+reproduce cinco controles y F04; se reproducen catorce controles
+léxicos. El Installer reproduce dos controles y nueve fallas del
+contrato de fixture. Se autoriza TDD localizado según la autoridad
+XPR-COORD-0030-D04-0001, sin activar OTA ni X01.
+El mutex falla cuando XDG_RUNTIME_DIR hereda /run/oai inexistente.
+Un directorio privado existente permite la CLI normal, Restore y
+Build: ocho construcciones MSBuild, cuatro pares idénticos y ocho
+admisiones PE32 v2. Los 682 registros CIL coinciden con Roslyn;
+las huellas de los PE completos difieren. No se modifica el SDK
+ni se fabrican assets. No se acredita ejecución Windows nativa.
+Consultar ``research/runs/coord-0030/disposition.json``.

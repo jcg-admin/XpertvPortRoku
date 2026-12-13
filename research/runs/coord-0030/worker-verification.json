@@ -1,0 +1,18 @@
+{
+  "checkpoint": "worker-02-inc-0013",
+  "archive_sha256": "aab5c364f99939ee9e619b16c6d92d3476105a82b43b8750498fd91fa2eca8ca",
+  "archive_bytes": 83448,
+  "members": 7,
+  "checksums_verified": 6,
+  "parent_git": "4d9da58c6e6146baff31d33153a0988da9b6efff",
+  "head": "e32b756f287a3418198478d5692a74daa140474e",
+  "tree": "2bd7fcb77ce55dd5c6df9d7fa6ec73542256d820",
+  "postimages_verified": 61,
+  "preimages_verified": 1,
+  "bundle_verified": true,
+  "new_commit_absent_before_recovery": true,
+  "independent_recovery": true,
+  "clean": true,
+  "scope": "Recovery verified from integrated reference containing authentic parent. Functional logs inspected and preserved; no claim of replay of all consumers in the recovered clone.",
+  "reproduction": "8 Roslyn outputs and 682 CIL records compared during execution, not repeated during bundle recovery"
+}

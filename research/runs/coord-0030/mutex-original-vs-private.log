@@ -1,0 +1,26 @@
+original XDG_RUNTIME_DIR=/run/oai
+ls: cannot access '/run/oai': No such file or directory
+ls: cannot access '/run/oai/.dotnet': No such file or directory
+unnamed: acquired=True
+XPR-Mutex-Probe-0030: System.IO.IOException: The system cannot open the device or file specified. : 'XPR-Mutex-Probe-0030'
+   at System.Threading.Mutex.CreateMutexCore(Boolean initiallyOwned, String name, Boolean& createdNew)
+   at System.Threading.Mutex..ctor(Boolean initiallyOwned, String name)
+   at Probe.Main()
+NuGet-Migrations: System.IO.IOException: The system cannot open the device or file specified. : 'NuGet-Migrations'
+   at System.Threading.Mutex.CreateMutexCore(Boolean initiallyOwned, String name, Boolean& createdNew)
+   at System.Threading.Mutex..ctor(Boolean initiallyOwned, String name)
+   at Probe.Main()
+original XDG with private TMPDIR
+unnamed: acquired=True
+XPR-Mutex-Probe-0030: System.IO.IOException: The system cannot open the device or file specified. : 'XPR-Mutex-Probe-0030'
+   at System.Threading.Mutex.CreateMutexCore(Boolean initiallyOwned, String name, Boolean& createdNew)
+   at System.Threading.Mutex..ctor(Boolean initiallyOwned, String name)
+   at Probe.Main()
+NuGet-Migrations: System.IO.IOException: The system cannot open the device or file specified. : 'NuGet-Migrations'
+   at System.Threading.Mutex.CreateMutexCore(Boolean initiallyOwned, String name, Boolean& createdNew)
+   at System.Threading.Mutex..ctor(Boolean initiallyOwned, String name)
+   at Probe.Main()
+private XDG only
+unnamed: acquired=True
+XPR-Mutex-Probe-0030: acquired=True
+NuGet-Migrations: acquired=True

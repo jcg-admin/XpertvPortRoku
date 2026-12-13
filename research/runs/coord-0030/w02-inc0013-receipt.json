@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "head": "e32b756f287a3418198478d5692a74daa140474e",
+  "tree": "2bd7fcb77ce55dd5c6df9d7fa6ec73542256d820",
+  "parent": "4d9da58c6e6146baff31d33153a0988da9b6efff",
+  "archive_sha256": "aab5c364f99939ee9e619b16c6d92d3476105a82b43b8750498fd91fa2eca8ca",
+  "checksums": 6,
+  "postimages": 61,
+  "preimages": 1,
+  "ownership": "pass",
+  "assignment": "pass",
+  "result_contract_external_equal": true,
+  "verification_sha256": "e690cd23377824f269549beec5320815b0727429fdbee76310b5b40b06f0257e",
+  "instruction_boundary": "Worker used authenticated communication, standalone Markdown not recovered by Worker; do not assert worker hash verification.",
+  "fsck": "pass"
+}

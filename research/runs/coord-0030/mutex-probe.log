@@ -1,0 +1,15 @@
+uid=0(root) gid=0(root) groups=0(root)
+drwxrwxrwt root root /tmp
+drwxrwxrwt root root /dev/shm
+ls: cannot access '/tmp/.dotnet': No such file or directory
+ls: cannot access '/tmp/.dotnet/shm': No such file or directory
+ls: cannot access '/tmp/.dotnet/lockfiles': No such file or directory
+unnamed: acquired=True
+XPR-Mutex-Probe-0030: System.IO.IOException: The system cannot open the device or file specified. : 'XPR-Mutex-Probe-0030'
+   at System.Threading.Mutex.CreateMutexCore(Boolean initiallyOwned, String name, Boolean& createdNew)
+   at System.Threading.Mutex..ctor(Boolean initiallyOwned, String name)
+   at Probe.Main()
+NuGet-Migrations: System.IO.IOException: The system cannot open the device or file specified. : 'NuGet-Migrations'
+   at System.Threading.Mutex.CreateMutexCore(Boolean initiallyOwned, String name, Boolean& createdNew)
+   at System.Threading.Mutex..ctor(Boolean initiallyOwned, String name)
+   at Probe.Main()

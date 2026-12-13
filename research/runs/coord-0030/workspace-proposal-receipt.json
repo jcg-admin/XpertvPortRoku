@@ -1,0 +1,8 @@
+{
+  "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+  "original_preimage": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18",
+  "proposal": "c493b957d6b96e0bb27c8be8e0526c497226bb59e0c6506112cd5da27deb7a2c",
+  "current_preimage": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18",
+  "reconciled": "c493b957d6b96e0bb27c8be8e0526c497226bb59e0c6506112cd5da27deb7a2c",
+  "status": "pass"
+}

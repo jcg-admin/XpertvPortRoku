@@ -1,0 +1,28 @@
+InstallerDirected.cs(16,50): warning SYSLIB0014: 'WebRequest.Create(string)' is obsolete: 'WebRequest, HttpWebRequest, ServicePoint, and WebClient are obsolete. Use HttpClient instead.' (https://aka.ms/dotnet-warnings/SYSLIB0014)
+127.0.0.1 - - [13/Dec/2026 22:21:31] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 22:21:31] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 22:21:31] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 22:21:32] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 22:21:33] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 22:21:33] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 22:21:33] "GET /fixture.mkv HTTP/1.1" 200 -
+{"audio_count": 6, "tags": [{"language": "por", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"language": "eng", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"language": "spa", "title": "Latino", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"language": "spa", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"language": "fra", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}], "boundary": "fixture only, not ProbeAudioTracks execution"}
+PASS BR-DICT
+PASS BR-AUDIO
+PASS BR-PROBE
+Solicitud Roku (1 fuentes)
+Listo [libx264]
+OBS BR-LOSS owner_preserved=True
+PASS BR-CANCEL-ABSENT
+PASS BR-SID
+Solicitud Roku (1 fuentes)
+Solicitud Roku (1 fuentes)
+Listo [libx264]
+Listo [libx264]
+OBS BR-OLD-ACCEPT status=200 successor_preserved=False
+CASE INSTALL-200-False OBS INSTALL status=200 OK body=Zml4dHVyZS1yZXNwb25zZQ==
+ 
+CASE INSTALL-503-False OBS INSTALL status=503 Service Unavailable body=Zml4dHVyZS1yZXNwb25zZQ==
+ 
+CASE INSTALL-503-True OBS INSTALL exception=System.Net.Http.HttpIOException status=503 Service Unavailable
+ 

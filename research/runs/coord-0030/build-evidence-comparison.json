@@ -1,0 +1,47 @@
+{
+  "images": [
+    {
+      "label": "Bridge-optimized-1",
+      "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+      "bytes": 37376
+    },
+    {
+      "label": "Bridge-optimized-2",
+      "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+      "bytes": 37376
+    },
+    {
+      "label": "Installer-optimized-1",
+      "sha256": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+      "bytes": 1539584
+    },
+    {
+      "label": "Installer-optimized-2",
+      "sha256": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+      "bytes": 1539584
+    },
+    {
+      "label": "Bridge-diagnostic-1",
+      "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+      "bytes": 39424
+    },
+    {
+      "label": "Bridge-diagnostic-2",
+      "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+      "bytes": 39424
+    },
+    {
+      "label": "Installer-diagnostic-1",
+      "sha256": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+      "bytes": 1541120
+    },
+    {
+      "label": "Installer-diagnostic-2",
+      "sha256": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+      "bytes": 1541120
+    }
+  ],
+  "worker_coord_records_equal": true,
+  "cil_records_equal": 682,
+  "scope": "compared worker evidence with actual prior coord-0028 PE files and inventory; no new compilation of products"
+}

@@ -348,3 +348,20 @@ recursos administrados. MSBuild inicia y evalúa el proyecto, pero Restore
 falla por el mutex NuGet-Migrations del entorno. No se ejecutó Windows,
 no se acreditó equivalencia histórica ni se activó AP compartida.
 Consultar ``research/runs/coord-0028/build-summary.json``.
+
+Adjudicación de Coordinación 0030
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se integra inc-0013 de Desktop: evidencia de ocho PE Roslyn y 682
+registros CIL conciliados con coord-0028. El consumidor Bridge
+reproduce cinco controles y F04; se reproducen catorce controles
+léxicos. El Installer reproduce dos controles y nueve fallas del
+contrato de fixture. Se autoriza TDD localizado según la autoridad
+XPR-COORD-0030-D04-0001, sin activar OTA ni X01.
+El mutex falla cuando XDG_RUNTIME_DIR hereda /run/oai inexistente.
+Un directorio privado existente permite la CLI normal, Restore y
+Build: ocho construcciones MSBuild, cuatro pares idénticos y ocho
+admisiones PE32 v2. Los 682 registros CIL coinciden con Roslyn;
+las huellas de los PE completos difieren. No se modifica el SDK
+ni se fabrican assets. No se acredita ejecución Windows nativa.
+Consultar ``research/runs/coord-0030/disposition.json``.

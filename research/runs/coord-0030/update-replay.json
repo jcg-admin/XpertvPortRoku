@@ -1,0 +1,148 @@
+{
+  "profile": "XPR-COORD-0028-DOTNET-RECEIPT",
+  "cases": [
+    {
+      "case": "valid",
+      "stale": false,
+      "expected": true,
+      "exit": 0,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (110,242 bytes).\nPASS UPDATE accept current\n",
+      "stderr": "",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "pass"
+    },
+    {
+      "case": "truncated",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (110,220 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "bad-crc",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (110,242 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "wrong-version",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (110,242 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "parent-path",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (110,347 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "drive-path",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (110,347 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "collision",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (110,341 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "file-parent",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (110,353 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "entry-count",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (111,582 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "oversize-entry",
+      "stale": false,
+      "expected": false,
+      "exit": -6,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nOBS Actualizaci\u00f3n v50 descargada de GitHub (180,230 bytes).\n",
+      "stderr": "Unhandled exception. System.Exception: CONTRACT invalid or stale replaced selected package\n   at InstallerUpdateDirected.Check(Boolean value, String reason)\n   at InstallerUpdateDirected.Main(String[] args)\n",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "contract_failure"
+    },
+    {
+      "case": "valid-stale",
+      "stale": true,
+      "expected": false,
+      "exit": 0,
+      "stdout": "OBS Buscando actualizaci\u00f3n en GitHub (XpertvPortRoku)...\nPASS UPDATE accept stale\n",
+      "stderr": "",
+      "requests": [
+        "/manifest",
+        "/package"
+      ],
+      "state": "pass"
+    }
+  ]
+}

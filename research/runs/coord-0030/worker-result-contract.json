@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "assignment_id": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "checkpoint": "worker-02-inc-0013",
+  "parent": "worker-02-inc-0012",
+  "parent_git": "4d9da58c6e6146baff31d33153a0988da9b6efff",
+  "parent_archive_sha256": "485bf1b7fd100bd1c136952e78751c86fffaf5958fb62736da3f04d174cc2f21",
+  "git_head": "e32b756f287a3418198478d5692a74daa140474e",
+  "git_tree": "2bd7fcb77ce55dd5c6df9d7fa6ec73542256d820",
+  "integrated_reference": {
+    "id": "xpr-integrated-0026",
+    "checkpoint": "coord-0028",
+    "head": "a6e6a15c1e55a3c30c3bb39dd7ff1b90099c44cc",
+    "tree": "ab6a8bc03ce306cd086b1cdb3246416f528b0fff",
+    "archive_sha256": "0ae20558663781ebb84d56de90a2cdc30f7629116280c80d99f8ff716324db04",
+    "recovered_files": 1654,
+    "reference_only": true
+  },
+  "status": "partially_verified",
+  "canonical_promotion": false,
+  "coordinator_acceptance": "pending",
+  "change_counts": {
+    "add": 60,
+    "modify": 1,
+    "delete": 0
+  },
+  "methods": {
+    "historical_total": 164,
+    "L5": 130,
+    "priority_L5": 27,
+    "groups_corrected": {
+      "D01": 8,
+      "D02": 8,
+      "D03": 11
+    },
+    "remaining_L5": 103,
+    "preserved_L6": 34,
+    "new_L6_promotions": 0,
+    "csharp_runtime_executed": 0,
+    "prepared": 27,
+    "remaining_without_new_executable_preparation": 0,
+    "new_semantic_successor_preparations": 2,
+    "new_maintained_entrypoint_preparations": 1,
+    "historical_generated_equivalence": false,
+    "csharp_runtime_executed_scope": "Adapted extracted maintained methods executed under CoreCLR; no count credited to historical identities"
+  },
+  "tests": {
+    "roslyn_direct": {
+      "compilations": 8,
+      "identical_pairs": 4,
+      "matches_coord_0028": 8,
+      "pe32_v2_pass": 8,
+      "cil_records": 682,
+      "assembly_attribute_inspections": 4
+    },
+    "msbuild": {
+      "evaluation_pass": 4,
+      "restore_failed": 8,
+      "builds": 0,
+      "blocker": "NuGet-Migrations mutex IOException"
+    },
+    "directed": {
+      "exit": 0,
+      "bridge_pass": 5,
+      "observations": "BR-LOSS owner_preserved=True; BR-OLD-ACCEPT status=200 successor_preserved=False",
+      "installer_http_observations": 3,
+      "scope": "CoreCLR adaptations, no X01 activation"
+    },
+    "lexical": {
+      "pass": 14,
+      "scope": "ReadHttpRequest and harness oracle"
+    },
+    "installer_update": {
+      "cases": 11,
+      "pass": 2,
+      "contract_failure": 9,
+      "exit": 4,
+      "green_product": false
+    },
+    "native_sta": {
+      "compiled": 5,
+      "executed": 0
+    },
+    "bld07": {
+      "activities": 12,
+      "records": 698,
+      "exit": 0
+    }
+  },
+  "responsibilities": [
+    {
+      "id": "D01",
+      "state": "partially_verified",
+      "result": "27 preparations preserved, five native probes compile, zero historical method promotions"
+    },
+    {
+      "id": "D02",
+      "state": "partially_verified",
+      "result": "Directed and lexical probes executed in CoreCLR; F04 successor replacement reproduced; X01 disabled"
+    },
+    {
+      "id": "D03",
+      "state": "partially_verified",
+      "result": "BR-AUDIO, BR-PROBE, BR-SID passed with FFmpeg synthetic fixture"
+    },
+    {
+      "id": "D04",
+      "state": "partially_verified",
+      "result": "HTTP 200/503/truncated characterized; update RED nine invalid packages replace current selection; no production GREEN"
+    },
+    {
+      "id": "D05",
+      "state": "partially_verified",
+      "result": "Five native net48 probes compile; Windows/STA execution remains pending"
+    }
+  ],
+  "build_tasks": [
+    {
+      "id": "BLD03",
+      "state": "partial",
+      "evidence": "8 direct Roslyn builds; 4 evaluations; Restore blocked"
+    },
+    {
+      "id": "BLD05",
+      "state": "partial",
+      "evidence": "4 reproducible pairs; PE32 v2 and CIL inventories match; no MSBuild output"
+    },
+    {
+      "id": "BLD07",
+      "state": "partial",
+      "evidence": "12 activities, 698 records; shared proposal pending"
+    }
+  ],
+  "quality_gates": [
+    {
+      "gate": "QG01",
+      "status": "verified local intake"
+    },
+    {
+      "gate": "QG02",
+      "status": "verified differential integrity"
+    },
+    {
+      "gate": "QG03",
+      "status": "partial PE32 verifier and preparation tests; no C# execution"
+    },
+    {
+      "gate": "QG04",
+      "status": "pending integration and runtimes"
+    },
+    {
+      "gate": "QG05",
+      "status": "partial independent regression"
+    },
+    {
+      "gate": "QG06",
+      "status": "verified independent recovery"
+    },
+    {
+      "gate": "QG07",
+      "status": "open"
+    }
+  ],
+  "products": {
+    "root": "research/worker02/inc-0013/",
+    "build": "build-results.json",
+    "cil": "cil-inventory.json",
+    "consumer": "consumer-results.json",
+    "update": "update-results.json",
+    "native": "native-compile.json",
+    "admission": "private-admission.json",
+    "documentation": "doc/channel/desktop_delta.rst",
+    "shared_proposal": "workspace-proposal.json"
+  },
+  "document_changes": [
+    "doc/channel/desktop_delta.rst"
+  ],
+  "dependencies": [
+    {
+      "id": "X01",
+      "state": "open_disabled"
+    },
+    {
+      "id": "X02",
+      "state": "open_P0",
+      "result": "exact SDK and net48 privately qualified; other components and shared admission pending"
+    },
+    {
+      "id": "X03",
+      "state": "open"
+    }
+  ],
+  "production_changes": 0,
+  "limits": [
+    "PE32 bounded metadata preflight and prior resource contract; no general CLR semantic verification.",
+    "No evaluated MSBuild properties, Csc invocation, C# compilation, native Windows or candidate PE emitted.",
+    "27/27 preparation only: two generated identities mapped to semantic successors, not historic member equivalence. Callback dispatch instrumented; Installer configuration/OTA omitted.",
+    "Previous ZIP/HLS/HTTP evidence preserved, not repeated.",
+    "No new N4/N5, production changes, remote writes or canonical promotion."
+  ],
+  "limitations": [
+    "No native Windows/STA execution or product EXE launch",
+    "No successful MSBuild Restore or Build; no fabricated assets",
+    "No new L6, N4 integral, N5 or canonical promotion",
+    "No production change, no shared AP activation",
+    "Standalone instruction Markdown not located; executed explicit communication and authenticated coord-0028",
+    "Prior directed runner deletes transient assemblies; execution logs and inputs retained; update assembly identity recorded"
+  ]
+}

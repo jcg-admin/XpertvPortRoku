@@ -85,3 +85,7 @@ se emiten permisos compartidos. Nueva transición BLD07 sobre coord-0026.
 ## coord-0028
 
 SDK/net48 originales recibidos y recuperados de Library. Ocho builds Roslyn, cuatro pares idénticos, ocho admisiones PE32, Restore MSBuild bloqueado por NuGet-Migrations. Evidencia en research/runs/coord-0028/. Sin ejecución Windows ni promoción.
+
+## coord-0030
+
+XDG_RUNTIME_DIR privado resuelve NuGet-Migrations en este ambiente; Restore y Build 8/8, cuatro pares, 682 CIL iguales, PE distintos de Roslyn. Se preservan F04 y RED del Installer, con autoridad dirigida D04. No OTA ni X01. Ver research/runs/coord-0030/.

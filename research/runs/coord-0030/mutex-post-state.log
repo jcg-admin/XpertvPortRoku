@@ -1,0 +1,7 @@
+XDG_RUNTIME_DIR=/run/oai
+ls: cannot access '/tmp/.dotnet': No such file or directory
+ls: cannot access '/tmp/.dotnet/shm': No such file or directory
+ls: cannot access '/tmp/.dotnet/lockfiles': No such file or directory
+ls: cannot access '/tmp/.dotnet/shm/*': No such file or directory
+2700 /mnt/data/xpr-intake-0030/mutex/private-tmp
+2700 /mnt/data/xpr-intake-0030/mutex/private-xdg

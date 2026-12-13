@@ -1,0 +1,14 @@
+import hashlib,json,subprocess
+from pathlib import Path
+D=Path('/mnt/data/xpr-intake-0030');R=D/'repo';I=D/'incoming';E=D/'evidence'
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def g(*a):return subprocess.check_output(['git','-C',str(R),*a])
+m=json.loads((I/'delta_manifest.json').read_bytes()); r=json.loads((I/'result_contract.json').read_bytes()); p=m['parent_git']; h=m['head']; v=json.loads((D/'xpr-worker-02-inc-0013-verification.json').read_bytes()); assert p=='4d9da58c6e6146baff31d33153a0988da9b6efff' and h=='e32b756f287a3418198478d5692a74daa140474e'; assert g('rev-parse',h+'^').decode().strip()==p;assert g('rev-parse',h+'^{tree}').decode().strip()==m['tree']==r['git_tree']==v['tree']; assert sha((I/'assignment.json').read_bytes())==r['assignment_sha256']=='22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979';assert sha(Path('/mnt/data/xpr-intake-0022/xpr-worker-02-inc-0012-delta.tar.xz').read_bytes())==m['parent_archive_sha256'];assert sha(Path('/mnt/data/xpr-coord-0028-delta.tar.xz').read_bytes())==m['integrated_reference']['archive_sha256'];assert g('rev-parse',m['integrated_reference']['head']+'^{tree}').decode().strip()==m['integrated_reference']['tree'];assert (I/'result_contract.json').read_bytes()==(D/'xpr-worker-02-inc-0013-result-contract.json').read_bytes(); assert sha((I/m['bundle']['path']).read_bytes())==m['bundle']['sha256']; assert v['archive_sha256']==sha((D/v['checkpoint'].replace('worker-','xpr-worker-') if False else D/'xpr-worker-02-inc-0013-delta.tar.xz').read_bytes())
+s=g('diff','--name-status','--no-renames','-z',p,h).decode().strip('\0').split('\0'); actual=dict(zip(s[1::2],s[::2]));assert len(actual)==61 and list(actual.values()).count('A')==60 and list(actual.values()).count('M')==1
+for c in m['changes']:
+ path=c['path'];assert actual[path]==c['status'];assert path=='doc/channel/desktop_delta.rst' or path.startswith('research/worker02/inc-0013/')
+ for n,rev in [('before',p),('after',h)]:
+  if not c[n]:continue
+  x=c[n];b=g('show',rev+':'+path);assert sha(b)==x['sha256'] and len(b)==x['size_bytes']; t=g('ls-tree',rev,'--',path).decode().split();assert t[0]==x['mode'] and t[2]==x['git_blob']
+assert set(actual)=={c['path'] for c in m['changes']};g('fsck','--full','--strict')
+(E/'w02-inc0013-receipt.json').write_text(json.dumps({'status':'pass','head':h,'tree':m['tree'],'parent':p,'archive_sha256':v['archive_sha256'],'checksums':6,'postimages':61,'preimages':1,'ownership':'pass','assignment':'pass','result_contract_external_equal':True,'verification_sha256':sha((D/'xpr-worker-02-inc-0013-verification.json').read_bytes()),'instruction_boundary':'Worker used authenticated communication, standalone Markdown not recovered by Worker; do not assert worker hash verification.','fsck':'pass'},indent=2)+'\n');print('Receipt verified')
