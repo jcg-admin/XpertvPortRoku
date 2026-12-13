@@ -259,3 +259,53 @@ relación indirecta y Main del Installer requiere un entorno STA
 controlado con supresión del Load/OTA; no se cuentan como preparados.
 Total: 24/27 preparados, tres brechas pendientes, sin ejecución C#.
 Se preservan los contratos ZIP, HLS y NativeOwnerProbe anteriores.
+
+Límites estructurales de metadatos PE32
+---------------------------------------
+
+XPR-BLD-CLR-F02, coord-0019: la mutación del campo de tamaño del
+stream ``#~`` en offset 14576 de ART-002, de 5472 a cero, fue aceptada
+por el verificador anterior; se reprodujo el informe original byte
+por byte. No se modificó el EXE. Inc-0012 incorpora
+``research/worker02/inc-0012/output_contract_v2.py`` y
+``metadata_bounds.py``. La validación previa exige encabezados PE32,
+secciones respaldadas, encabezado/directorio CLR, raíz de metadatos,
+streams únicos, delimitados, no superpuestos, encabezado ``#~`` y
+cardinalidades y tamaños de filas dentro del stream declarado.
+Reutiliza ManagedImage y el control de recursos previo; los tamaños de
+filas acotan la lectura, sin reinterpretar firmas o CIL. No constituye
+un validador semántico CLR general. Se limita a PE32 con streams y
+encabezados admitidos por el perfil actual. No infiere ausencia de
+recursos de una imagen que no supera esa validación.
+
+RED: 12 pruebas, 14 fallas de aserción en subcasos; GREEN: 12/12.
+Los diez contratos de inc-0011 se ejecutaron contra la interfaz nueva
+sin modificar sus evidencias. Ambas baterías pasan también con
+``python -O``; las condiciones nuevas usan excepciones explícitas.
+La prueba de check_pair rechaza el Bridge con F02 aun si Installer y
+Channel.zip son correctos. Check_pair no acredita procedencia del
+ensamblado, que requiere el registro de revisión, perfil, entradas,
+compilador, Csc y build efectivo. No se ejecutó MSBuild ni C#; no se
+acredita un PE candidato, N4 nuevo o N5. Las cuatro declaraciones de
+inc-0009 y sus consumidores conservan la identidad recibida.
+
+Preparación dirigida de las tres identidades restantes
+------------------------------------------------------
+
+Se verificaron las tres identidades CIL pendientes y AcceptLoop como
+relación de contexto. NativeCallbackProbe.cs observa el WaitCallback
+real de la copia mantenible adaptada, dos clientes distintos, captura de
+propietario y cliente, barreras independientes, join del hilo de
+aceptación y retiro de cada socket tras invocación. No acredita el retiro
+automático por StopServer ni el dispatch sin instrumentación. Las dos
+identidades generadas tienen preparación por sucesor semántico, no
+identidad CIL acreditada. NativeEntryProbe.cs llama el Main mantenible
+intacto en STA y prepara message loop, callback de UI y cierre acotado;
+omite lectura de configuración y OTA de forma explícita. Se generaron
+ambas copias y arneses de forma reproducible, sin compilación o ejecución.
+Ver ``research/worker02/inc-0012/native-contracts.rst`` y
+``method-gap-resolution.json``. Preparación acumulada: 27/27 (24 previas,
+dos sucesores semánticos y un entrypoint mantenible); no implica cierre
+de las tres identidades históricas por evidencia funcional. Se conservan
+130 L5 y 34 L6 sin promoción. Contratos ZIP/HLS/HTTP anteriores intactos;
+X01 deshabilitada, X02 P0 y X03 abierta.

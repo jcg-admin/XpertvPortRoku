@@ -1,0 +1,188 @@
+test_bad_stream_name (__main__.MetadataContract.test_bad_stream_name) ... ok
+test_duplicate_stream (__main__.MetadataContract.test_duplicate_stream) ... FAIL
+test_f02_exact (__main__.MetadataContract.test_f02_exact) ... FAIL
+test_metadata_directory_truncated (__main__.MetadataContract.test_metadata_directory_truncated) ... FAIL
+test_originals (__main__.MetadataContract.test_originals) ... ok
+test_overlap (__main__.MetadataContract.test_overlap) ... FAIL
+test_pair_rejects_malformed_bridge (__main__.MetadataContract.test_pair_rejects_malformed_bridge) ... FAIL
+test_pe32_explicit (__main__.MetadataContract.test_pe32_explicit) ... ok
+test_row_count_outside_stream (__main__.MetadataContract.test_row_count_outside_stream) ... FAIL
+test_stream_outside_metadata (__main__.MetadataContract.test_stream_outside_metadata) ... FAIL
+test_table_mask_unsupported (__main__.MetadataContract.test_table_mask_unsupported) ... FAIL
+test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) ...
+  test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=1) ... FAIL
+  test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=23) ... FAIL
+  test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=24) ... FAIL
+  test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=28) ... FAIL
+  test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=128) ... FAIL
+  test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=5440) ... FAIL
+
+======================================================================
+FAIL: test_duplicate_stream (__main__.MetadataContract.test_duplicate_stream)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 78, in test_duplicate_stream
+    self.reject(bytes(data))
+    ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_f02_exact (__main__.MetadataContract.test_f02_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 53, in test_f02_exact
+    self.reject(changed(self.bridge, 14576, 0))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_metadata_directory_truncated (__main__.MetadataContract.test_metadata_directory_truncated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 81, in test_metadata_directory_truncated
+    self.reject(changed(self.bridge, self.clr + 12, 16))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_overlap (__main__.MetadataContract.test_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 72, in test_overlap
+    self.reject(changed(self.bridge, self.headers['#Blob'], self.table - self.meta))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pair_rejects_malformed_bridge (__main__.MetadataContract.test_pair_rejects_malformed_bridge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 58, in test_pair_rejects_malformed_bridge
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_row_count_outside_stream (__main__.MetadataContract.test_row_count_outside_stream)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 85, in test_row_count_outside_stream
+    self.reject(changed(self.bridge, self.table + 24, 0xffffffff))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_stream_outside_metadata (__main__.MetadataContract.test_stream_outside_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 68, in test_stream_outside_metadata
+    self.reject(changed(self.bridge, self.headers['#Blob'] + 4, 0xffffffff))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_table_mask_unsupported (__main__.MetadataContract.test_table_mask_unsupported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 94, in test_table_mask_unsupported
+    self.reject(changed(self.bridge, self.table + 8, mask | (1 << 63), '<Q'))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 65, in test_truncated_table_header_and_rows
+    self.reject(changed(self.bridge, self.headers['#~'] + 4, size))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=23)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 65, in test_truncated_table_header_and_rows
+    self.reject(changed(self.bridge, self.headers['#~'] + 4, size))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=24)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 65, in test_truncated_table_header_and_rows
+    self.reject(changed(self.bridge, self.headers['#~'] + 4, size))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=28)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 65, in test_truncated_table_header_and_rows
+    self.reject(changed(self.bridge, self.headers['#~'] + 4, size))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=128)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 65, in test_truncated_table_header_and_rows
+    self.reject(changed(self.bridge, self.headers['#~'] + 4, size))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) (size=5440)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 65, in test_truncated_table_header_and_rows
+    self.reject(changed(self.bridge, self.headers['#~'] + 4, size))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py", line 43, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.087s
+
+FAILED (failures=14)
