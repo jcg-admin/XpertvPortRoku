@@ -1,0 +1,64 @@
+............EE..E...........
+======================================================================
+ERROR: test_actual_global_workspace (test_workspace_history.HistoricalRecordTest.test_actual_global_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0021/repo/research/test_workspace_history.py", line 21, in test_actual_global_workspace
+    activities, records = ws.verify(self.root, 'HEAD', ws.identity(
+                          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (self.root / ws.EVOLUTION_POLICY).read_bytes())['sha256'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0021/repo/research/workspace.py", line 237, in verify
+    data = inspect(root, local(root, BASE+"/"+name), history, policy)
+  File "/mnt/data/xpr-intake-0021/repo/research/workspace.py", line 202, in inspect
+    verify_artifact_bytes(root, path, item, history, policy)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0021/repo/research/workspace.py", line 162, in verify_artifact_bytes
+    require(identity(current) == entry["active"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{rel}: versión activa no autorizada")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0021/repo/research/workspace.py", line 34, in require
+    raise ValueError(message)
+ValueError: doc/channel/build-engineering.rst: versión activa no autorizada
+
+======================================================================
+ERROR: test_all_adjudicated_records (test_workspace_history.HistoricalRecordTest.test_all_adjudicated_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0021/repo/research/test_workspace_history.py", line 104, in test_all_adjudicated_records
+    ws.verify_artifact_bytes(self.root, self.root / item['path'],
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             item, self.history, policy)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0021/repo/research/workspace.py", line 162, in verify_artifact_bytes
+    require(identity(current) == entry["active"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{rel}: versión activa no autorizada")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0021/repo/research/workspace.py", line 34, in require
+    raise ValueError(message)
+ValueError: doc/channel/build-engineering.rst: versión activa no autorizada
+
+======================================================================
+ERROR: test_evolved_document_records (test_workspace_history.HistoricalRecordTest.test_evolved_document_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0021/repo/research/test_workspace_history.py", line 86, in test_evolved_document_records
+    ws.verify_artifact_bytes(self.root, self.root / item['path'],
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             item, self.history)
+                             ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0021/repo/research/workspace.py", line 162, in verify_artifact_bytes
+    require(identity(current) == entry["active"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{rel}: versión activa no autorizada")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0021/repo/research/workspace.py", line 34, in require
+    raise ValueError(message)
+ValueError: doc/channel/build-engineering.rst: versión activa no autorizada
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.291s
+
+FAILED (errors=3)

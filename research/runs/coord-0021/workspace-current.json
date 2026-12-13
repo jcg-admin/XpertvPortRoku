@@ -1,0 +1,110 @@
+{
+  "activities": 12,
+  "records": 279,
+  "duplicates": [
+    {
+      "activity": "desktop-build-resource",
+      "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+      "count": 2
+    },
+    {
+      "activity": "desktop-build-resource",
+      "path": "doc/channel/build-engineering.rst",
+      "count": 2
+    },
+    {
+      "activity": "desktop-build-resource",
+      "path": "doc/channel/desktop_delta.rst",
+      "count": 2
+    },
+    {
+      "activity": "roku-build-reconstruction",
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "count": 2
+    },
+    {
+      "activity": "roku-build-reconstruction",
+      "path": "doc/channel/reach.rst",
+      "count": 2
+    }
+  ],
+  "evolution_missing": [
+    {
+      "activity": "desktop-build-resource",
+      "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/findings/result.md",
+      "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+      "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "sha256": "3e981a72c742dfe3d928fd4ab13033dab83e55d81e45f40910f3ae1df13ba9f8",
+      "active_sha256": "687204835ebb9e35d0e755a1c0c7094fcbe774005ea887864888794245e86c2d"
+    },
+    {
+      "activity": "desktop-build-resource",
+      "id": "desktop-build-resource/doc/channel/desktop_delta.rst",
+      "path": "doc/channel/desktop_delta.rst",
+      "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "sha256": "d29453b4bbad6e0c5ba812c9ec39f78f4bdee36b798fa81f77684d4447649fdc",
+      "active_sha256": "1f3c8ceecd6c2dbb0284e9c0d3d3739ccce060086747f9fd13c8218f3bedade5"
+    },
+    {
+      "activity": "desktop-build-resource",
+      "id": "desktop-build-resource/coord-0019/doc/channel/build-engineering.rst",
+      "path": "doc/channel/build-engineering.rst",
+      "revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+      "sha256": "31de346a5ffcf8fe9708b8c60d56e56454ca9bb006b534872a68a01e252e97ff",
+      "active_sha256": "03ada600bd887a647cd9f98c81575d176100089cf3250119b69eec3968a7f73e"
+    },
+    {
+      "activity": "desktop-build-resource",
+      "id": "desktop-build-resource/coord-0019/doc/project_manager/dashboard.rst",
+      "path": "doc/project_manager/dashboard.rst",
+      "revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+      "sha256": "7b593fcdc7f68c30d9ab47ba08328a8907d86b5035d57e4c12cfc442ab744edb",
+      "active_sha256": "05e13e6eb9df958da0b7f421c4f728f828a5a1bb0cc397e92bbff1625815a2a6"
+    }
+  ],
+  "evolution_changed": [
+    {
+      "id": "build-engineering/doc/channel/build-engineering.rst",
+      "path": "doc/channel/build-engineering.rst",
+      "active_sha256": "03ada600bd887a647cd9f98c81575d176100089cf3250119b69eec3968a7f73e",
+      "policy_sha256": "83759bd1f23a3103d1332afb8038946a33efb6061d87674e6ea43776c6ffe6e5"
+    },
+    {
+      "id": "desktop-build-resource/doc/channel/build-engineering.rst",
+      "path": "doc/channel/build-engineering.rst",
+      "active_sha256": "03ada600bd887a647cd9f98c81575d176100089cf3250119b69eec3968a7f73e",
+      "policy_sha256": "83759bd1f23a3103d1332afb8038946a33efb6061d87674e6ea43776c6ffe6e5"
+    },
+    {
+      "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "active_sha256": "41fd8d9c76f47ec2db0e8668a779ded186e1b4275795ec8df8b235ebbd07e98d",
+      "policy_sha256": "123d1ea9677c744ab26c1f6cc410402fa7b947a6e088d8ff56ce1b8b88db102f"
+    },
+    {
+      "id": "roku-build-reconstruction/doc/channel/reach.rst",
+      "path": "doc/channel/reach.rst",
+      "active_sha256": "cb0a34cb8b4e3d99e14a9b4fd52150a59229b3e5d8cdb2b69ee3242867cbc905",
+      "policy_sha256": "c21c35a366d711c0a78771bd2dfcda079dd3cfadd3d1b01f15e2c3e278e2a786"
+    },
+    {
+      "id": "workspace-integrity/research/workspace.py",
+      "path": "research/workspace.py",
+      "active_sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+      "policy_sha256": "599c4992ebc3aed953d1e89347cef9555638276c4385bca13ec384bf70fa15ef"
+    },
+    {
+      "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/README.md",
+      "path": ".agents/workspace/desktop-build-resource/README.md",
+      "active_sha256": "f06d32ffd5c7d76ca4fc46eadf42c73d1683c61b735922bcb491da9554e116f7",
+      "policy_sha256": "67961a1b8ed5d2cb7b85a11a0920c792d87ade21dd4505356128e0c57c6050a3"
+    }
+  ],
+  "new_review_needed": [
+    {
+      "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+      "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+    }
+  ],
+  "legacy_revision_mismatch": []
+}

@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "archive_sha256": "adb0424331ceb572102c0908221a29708a91ba6dea43fbe2c58807bde23e8bb2",
+  "parent": "f94d12fa8e9f14a1738ba7db1169cfbf1cab5d75",
+  "head": "e10c7ceab23c132b079ddd6507c147031d2d9b21",
+  "tree": "78032dbe1b9189a6504498bf8781805863d368fa",
+  "changes": 59,
+  "checksums": 6,
+  "ownership": "scoped evidence additions; shared changes proposed only",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a"
+}

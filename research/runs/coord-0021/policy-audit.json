@@ -1,0 +1,12 @@
+{
+  "records": 279,
+  "policy_records": 117,
+  "counts": {
+    "declared_correct": 175,
+    "corrected_prior": 2,
+    "corrected_additional": 102,
+    "active_diff": 15
+  },
+  "sha256": "51e035d3ebece63cb7692f02fd37b055ca169ef118b47cb70a152788f7f65786",
+  "baseline": "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd"
+}

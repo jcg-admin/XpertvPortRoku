@@ -1,0 +1,36 @@
+{
+  "status": "pass_with_stated_boundaries",
+  "archive_sha256": "adb0424331ceb572102c0908221a29708a91ba6dea43fbe2c58807bde23e8bb2",
+  "parent_archive_sha256": "d5acf4d41de79bf8098477f42f8280194c16a6cac3284b2ab2ee6b3a02909564",
+  "members": 7,
+  "checksums_verified": 6,
+  "manifest_entries_verified": 59,
+  "head": "e10c7ceab23c132b079ddd6507c147031d2d9b21",
+  "tree": "78032dbe1b9189a6504498bf8781805863d368fa",
+  "parent": "f94d12fa8e9f14a1738ba7db1169cfbf1cab5d75",
+  "bundle_sha256": "d9567acfed97be6cad96105e746ec5f93d91243b5a91fcead23d947305447b02",
+  "unit_index_sha256": "a8112393deb981d6750885389227ac0d0dcd9443b315ee994dae2d54648e0c26",
+  "candidate_paths_verified": 28,
+  "unit_count": 4,
+  "transition_verified": true,
+  "independent_replay": {
+    "workspace": 28,
+    "packaging": 12,
+    "managed": 9,
+    "profiles": 19,
+    "total": 68,
+    "activities": 12,
+    "records": 223,
+    "experimental_head": "156ed4cf6133c9dc9a6bb7f00dbd42d99cdf0bdf"
+  },
+  "standalone_bld07": {
+    "activities": 12,
+    "records": 211
+  },
+  "ownership": "59 additions in research/worker03/inc-0009; no shared sources modified",
+  "git_fsck": "pass",
+  "git_diff_check": "applied candidate pass; patch artifacts preserve normal context whitespace (blank-at-eol disabled only for patch evidence)",
+  "recovered_clean": true,
+  "canonical_unchanged": true,
+  "functional_limits": "No real PE, MSBuild, BRS/BSC or new tool installations; X02 P0, W03-C5-04 open"
+}
