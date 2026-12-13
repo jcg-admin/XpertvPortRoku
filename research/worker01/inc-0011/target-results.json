@@ -1,0 +1,25 @@
+{
+  "invalid_artifact_exit": 2,
+  "invalid_artifact_output": false,
+  "patch_apply_check": "pass",
+  "positive": {
+    "acceptance": "historical identity verified independently",
+    "artifact": "ART-003",
+    "construction": {
+      "entries": 72,
+      "id": "ART-003",
+      "python": "3.13.5",
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+      "size": 1473212,
+      "zlib": "1.3.1"
+    },
+    "policy_sha256": "4e55286dca43cdde529f631082c545c67f82f6734224907970c898df2a5487a7",
+    "profile_sha256": "f27158ed1ccae38b27748b2bab98e9bfe1f2a7b56febc5348f16256aaa224b7a",
+    "publication": "local atomic no-replace",
+    "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+    "size": 1473212,
+    "source_revision": "69e04d3ae9c519274817bb598262a2339b47e17e",
+    "validation": "constructor verified"
+  },
+  "scope": "isolated proposal, not activated"
+}

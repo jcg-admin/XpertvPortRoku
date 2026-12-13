@@ -150,3 +150,31 @@ fronteras de cualificación del canal: cinco fuentes y siete medios
 reconciliados, dos programas de PMT distribuida y PTS preparados
 sin ejecución del runtime. R01--R05, X02 y X03 permanecen abiertos;
 X01 deshabilitada. No se acredita N4 integral ni N5.
+
+BLD04 · Admisión independiente (inc-0011)
+----------------------------------------
+
+XPR-W01-BUILD-0017-01. La identidad del perfil y la revisión Git se
+fijan fuera de historical_builder.py según la adjudicación coord-0017.
+El constructor se reutiliza en staging privado; la admisión comprueba
+el tamaño y SHA-256 efectivos del archivo antes de publicar sin
+sobrescritura. El cambio de fecha DOS demuestra que la validez ZIP no
+es identidad histórica. 13 contratos nuevos, 19 regresiones, dos
+admisiones reales y cuatro controles negativos verificados. El target
+independiente se propone a Coordinación y W03, sin activar rutas
+compartidas ni exigir .NET. Véase
+``research/worker01/inc-0011/admission-results.json``.
+
+Channel.zip experimental para la revisión 74992ee0 y el perfil 2.0.50:
+76 entradas, 1498949 bytes, SHA-256
+``a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39``.
+Identidad medida, pendiente de autorización; no PE compilado.
+XPR-BLD-RESOURCE-0001 exige verificar el recurso CLR de la revisión y
+perfil efectivos, no reutilizar el hash de otro build.
+
+R05: FFmpeg y FFprobe confirman que las pistas spa de PID 257 y 263
+pueden invertir su ordinal mediante remultiplexado. Es una observación
+multimedia, no ejecución de selección nativa ni de ApplyAudioChoice.
+Los dos derivados se preservan. Los programas PMT/PTS, callback, CurPos
+y L01--L07 siguen pendientes de sus precondiciones. R01--R05 y X02/X03
+abiertas, X01 deshabilitada. No N4 integral ni N5.

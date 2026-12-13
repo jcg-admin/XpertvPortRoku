@@ -1,0 +1,80 @@
+diff --git a/.agents/workspace/roku-build-reconstruction/findings/result.md b/.agents/workspace/roku-build-reconstruction/findings/result.md
+index 4dce0d1..f4e7507 100644
+--- a/.agents/workspace/roku-build-reconstruction/findings/result.md
++++ b/.agents/workspace/roku-build-reconstruction/findings/result.md
+@@ -13,3 +13,15 @@ comparación externa posterior. Informe reproducido byte por byte.
+ Control adicional: fecha DOS modificada, ZIP válido pero identidad
+ histórica distinta. Admisión independiente requerida. Dos programas
+ regenerados, no ejecutados. X02 y BLD07 abiertos.
++
++## Propuesta de recepción inc-0011
++
++Hecho BLD04-0011-01: admisión separada, perfil/revisión y salida fijados;
++13 contratos, 19 regresiones, dos admisiones y cuatro negativos.
++Resultado válido alterno rechazado aun con stdout aprobado simulado.
++Hecho BLD04-0011-02: target shell candidato y recurso experimental medido
++para la revisión 74992ee0; pendiente activación/autorización y PE.
++Hecho R05-0011-01: dos remultiplexados conservan PID/idioma e invierten
++ordinal. Límite: no SceneGraph, no runtime brs/bsc. Evidencia en
++research/worker01/inc-0011/. Actualizar manifiesto tras recepción del
++commit; preservar todos los registros anteriores. X02 y BLD07 abiertos.
+diff --git a/build/historical-zip.sh b/build/historical-zip.sh
+new file mode 100755
+index 0000000..b5ebb3c
+--- /dev/null
++++ b/build/historical-zip.sh
+@@ -0,0 +1,16 @@
++#!/bin/sh
++# Target histórico candidato: no depende de SDK .NET.
++set -eu
++if [ "$#" -ne 2 ]; then
++    printf '%s\n' 'Uso: historical-zip.sh ART-003|ART-004 OUTPUT' >&2
++    exit 2
++fi
++case "$1" in
++    ART-003|ART-004) artifact=$1 ;;
++    *) printf '%s\n' 'Artefacto histórico no admitido' >&2; exit 2 ;;
++esac
++root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
++exec "${PYTHON:-python3}" -B \
++    "$root/research/worker01/inc-0011/historical_admission.py" \
++    "$root" "$artifact" \
++    "$root/research/worker01/inc-0010/profiles/$artifact.json" "$2"
+diff --git a/doc/channel/build-engineering.rst b/doc/channel/build-engineering.rst
+index 3f22b57..17eb19c 100644
+--- a/doc/channel/build-engineering.rst
++++ b/doc/channel/build-engineering.rst
+@@ -220,3 +220,16 @@ La admisión histórica exige fijar perfil y verificar tamaño y SHA-256
+ antes de promover. Channel.zip experimental sigue sujeto a
+ XPR-BLD-RESOURCE-0001. No se identifica el entorno histórico exacto
+ ni se acredita N4 integral, N5 o ejecución Roku.
++
++Admisión histórica W01 (inc-0011)
++---------------------------------
++
++El candidato de admisión fija la política de coord-0017, perfil y
++revisión antes de construir. Verifica longitud y SHA-256 de los bytes
++emitidos en staging privado, independientemente de stdout. Publicación
++local atómica sin reemplazo sólo tras aceptación; 13 contratos nuevos,
++19 regresiones, dos admisiones reales y cuatro negativos. Se propone
++``build/historical-zip.sh ART-003|ART-004 OUTPUT`` sin dependencia .NET.
++No sustituye Channel.zip experimental ni activa el target compartido
++hasta adjudicación. Véase :doc:`reach` y
++``research/worker01/inc-0011/integration-contract.json``.
+diff --git a/doc/project_manager/dashboard.rst b/doc/project_manager/dashboard.rst
+index d9c1198..aa9bbe4 100644
+--- a/doc/project_manager/dashboard.rst
++++ b/doc/project_manager/dashboard.rst
+@@ -417,3 +417,12 @@ Se admite el contrato candidato histórico y se requiere admisión
+ independiente de perfil y salida. BLD07 abierto, PE pendientes.
+ Últimos padres recibidos: W01 inc-0010, W02 inc-0010, W03 inc-0005.
+ Preservar entregas posteriores. X01 deshabilitada, X02/X03 abiertas.
++
++Admisión histórica candidata W01 inc-0011
++----------------------------------------
++
++BLD04: 13 contratos, 19 regresiones, dos admisiones y cuatro controles
++negativos; target independiente propuesto. Identidad experimental
++medida por revisión 74992ee0, pendiente de autorización y PE. R05:
++remultiplexado invierte ordinales con los PID y el idioma preservados;
++SceneGraph pendiente. X01 deshabilitada, X02/X03 abiertas; no N4/N5.

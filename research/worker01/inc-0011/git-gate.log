@@ -1,0 +1,17 @@
+test_body (test_git_gate.GitGateTest.test_body) ... ok
+test_empty_range (test_git_gate.GitGateTest.test_empty_range) ... ok
+test_hook (test_git_gate.GitGateTest.test_hook) ... ok
+test_identities (test_git_gate.GitGateTest.test_identities) ... ok
+test_invalid_subject (test_git_gate.GitGateTest.test_invalid_subject) ... ok
+test_limits (test_git_gate.GitGateTest.test_limits) ... ok
+test_range (test_git_gate.GitGateTest.test_range) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+commit-msg Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.
+c Autor incorrecto
+b Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.

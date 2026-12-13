@@ -1,0 +1,111 @@
+{
+  "adjudication": {
+    "bytes": 2624,
+    "sha256": "5385fb9cdbd056989bd8f082155a99f00e929bc7ee93525c459c63a90198de60"
+  },
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "coord_recovery": {
+    "archive_sha256": "068bfe35712942ea6d91be6ac6afd5542847d88ca952e6df5a1f2b8987015028",
+    "canonical_unchanged": true,
+    "checksums_verified": 19,
+    "files_verified": 926,
+    "head": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "manifest_entries_verified": 18,
+    "members": 20,
+    "parent_archive_sha256": "ea4bf37546ba8c8bae7486d82d20e456e70f453ee485ef96f80a2c424e340e74",
+    "recovered_clean": true,
+    "status": "pass",
+    "tree": "26fe6a0e70e7bd64669b3ba5eb3da7996934b44b"
+  },
+  "instruction": {
+    "bytes": 3814,
+    "sha256": "730102665b8142c9db39a8e63e61a315f81f81b4c43221a9d2a52a7f0375cbd0"
+  },
+  "parent_head": "c52648c3d58fc224db22ec9c96d09a601068f5f4",
+  "preserved_probes": {
+    "fragmented-pmt": {
+      "bytes": 17308,
+      "sha256": "0e252f7b73134a2c107a48322722daa69440a4b6f006dfdcab6ca6d18dbe7d72",
+      "status": "preserved_not_executed"
+    },
+    "unsampled-pts": {
+      "bytes": 915819,
+      "sha256": "789d4990bea4339b983b10c4090c4a83649bd9f2e564267473cc31d51e3db284",
+      "status": "preserved_not_executed"
+    }
+  },
+  "profile_control": {
+    "bytes": 663,
+    "sha256": "38ea9c9952836896ff773c6e5504e571f4e9b9c75ad8d410821ae5eaa1bcee5c"
+  },
+  "remote_publication": "not performed; local Library delta only",
+  "reserved_paths_unchanged": [
+    "source/19d6e.brs",
+    "components/41e70.brs"
+  ],
+  "resource_contract": {
+    "bytes": 2310,
+    "sha256": "3c8516ee9b5a289a2e550233ffb584b7815aa71daef73105ce854b3f0dd1d323"
+  },
+  "runtime_discovery": {
+    "brs": null,
+    "bsc": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ffprobe": "/usr/bin/ffprobe",
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+    "plantuml": null,
+    "sphinx-build": null
+  },
+  "verified_source_and_fixture_identities": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "bytes": 112119,
+      "sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs": {
+      "bytes": 10012,
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": {
+      "bytes": 4435,
+      "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": {
+      "bytes": 30322,
+      "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs": {
+      "bytes": 6172,
+      "sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd"
+    },
+    "research/worker01/inc-0007/originals/gap.ts": {
+      "bytes": 1496480,
+      "sha256": "7673cb60ae6289c975c9431d2d3cf51b1276ae66e71eb506bfb27124edad97f8"
+    },
+    "research/worker01/inc-0007/originals/wide-pmt.ts": {
+      "bytes": 27072,
+      "sha256": "7dbe326843e1178ab6909170c52f0260afe1cb754363597abfc792c4d1df4ebc"
+    },
+    "research/worker01/inc-0008/originals/a92/index.m3u8": {
+      "bytes": 126,
+      "sha256": "b8c250fa9ad4fc9a351105c6968f1af931ac14bfbbdf0ef4fa14f32b962f1662"
+    },
+    "research/worker01/inc-0008/originals/a92/s092.ts": {
+      "bytes": 39480,
+      "sha256": "c80ef24c0cb1bde1aa169fb79711750c336c41d18345aa9572ab91db835d235d"
+    },
+    "research/worker01/inc-0008/originals/b90/index.m3u8": {
+      "bytes": 126,
+      "sha256": "5bfaf6cf6a8f83bf83f4c78229a3e975958c1d2aaf3c615e141441a1caba31a5"
+    },
+    "research/worker01/inc-0008/originals/b92/index.m3u8": {
+      "bytes": 126,
+      "sha256": "b8c250fa9ad4fc9a351105c6968f1af931ac14bfbbdf0ef4fa14f32b962f1662"
+    },
+    "research/worker01/inc-0008/originals/b92/s092.ts": {
+      "bytes": 2820,
+      "sha256": "96ba9283717ec827edf0ba259d34fb407e7c847bf9837d1733de345e7528141f"
+    }
+  },
+  "x02": "No qualified brs/bsc on PATH or discovered private bin paths; no new npm originals in consulted Library listing; no repeat of failed acquisitions."
+}

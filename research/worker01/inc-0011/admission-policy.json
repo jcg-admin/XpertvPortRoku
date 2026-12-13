@@ -1,0 +1,24 @@
+{
+  "approved_profiles": {
+    "ART-003": {
+      "expected_sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+      "expected_size": 1473212,
+      "profile_sha256": "f27158ed1ccae38b27748b2bab98e9bfe1f2a7b56febc5348f16256aaa224b7a",
+      "source_revision": "69e04d3ae9c519274817bb598262a2339b47e17e"
+    },
+    "ART-004": {
+      "expected_sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "expected_size": 1480538,
+      "profile_sha256": "f09eb6e68a02fd39404050ec5757b0872f429582dd6707550b10eac056eb976c",
+      "source_revision": "60dde2aeaad7579c85d13ed84d5016ab170926f2"
+    }
+  },
+  "authority": {
+    "checkpoint": "coord-0017",
+    "head": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "path": "research/runs/coord-0017/disposition.json",
+    "sha256": "5385fb9cdbd056989bd8f082155a99f00e929bc7ee93525c459c63a90198de60"
+  },
+  "id": "XPR-W01-HIST-ZIP-0001-admission-candidate",
+  "version": "1.0.0"
+}

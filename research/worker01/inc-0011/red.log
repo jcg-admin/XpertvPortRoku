@@ -1,0 +1,126 @@
+test_builder_success_cannot_publish_wrong_result (test_admission.AdmissionTests.test_builder_success_cannot_publish_wrong_result) ... FAIL
+test_existing_destination_preserved (test_admission.AdmissionTests.test_existing_destination_preserved) ... FAIL
+test_missing_staged_result (test_admission.AdmissionTests.test_missing_staged_result) ... FAIL
+test_other_authorized_profile_not_interchangeable (test_admission.AdmissionTests.test_other_authorized_profile_not_interchangeable) ... FAIL
+test_policy_substitution (test_admission.AdmissionTests.test_policy_substitution) ... FAIL
+test_publication_race_no_overwrite (test_admission.AdmissionTests.test_publication_race_no_overwrite) ... FAIL
+test_revision_pinned_independently (test_admission.AdmissionTests.test_revision_pinned_independently) ... FAIL
+test_same_length_wrong_digest (test_admission.AdmissionTests.test_same_length_wrong_digest) ... FAIL
+test_symlink_result_rejected (test_admission.AdmissionTests.test_symlink_result_rejected) ... FAIL
+test_timestamp_change_rejected_before_construction (test_admission.AdmissionTests.test_timestamp_change_rejected_before_construction) ... FAIL
+test_valid_hash_and_length (test_admission.AdmissionTests.test_valid_hash_and_length) ... ok
+test_wrong_length (test_admission.AdmissionTests.test_wrong_length) ... FAIL
+test_wrong_revision_resolution (test_admission.AdmissionTests.test_wrong_revision_resolution) ... FAIL
+
+======================================================================
+FAIL: test_builder_success_cannot_publish_wrong_result (test_admission.AdmissionTests.test_builder_success_cannot_publish_wrong_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 94, in test_builder_success_cannot_publish_wrong_result
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_existing_destination_preserved (test_admission.AdmissionTests.test_existing_destination_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 102, in test_existing_destination_preserved
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_staged_result (test_admission.AdmissionTests.test_missing_staged_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 125, in test_missing_staged_result
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_other_authorized_profile_not_interchangeable (test_admission.AdmissionTests.test_other_authorized_profile_not_interchangeable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 46, in test_other_authorized_profile_not_interchangeable
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_policy_substitution (test_admission.AdmissionTests.test_policy_substitution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 30, in test_policy_substitution
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_publication_race_no_overwrite (test_admission.AdmissionTests.test_publication_race_no_overwrite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 111, in test_publication_race_no_overwrite
+    with self.assertRaises(FileExistsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: FileExistsError not raised
+
+======================================================================
+FAIL: test_revision_pinned_independently (test_admission.AdmissionTests.test_revision_pinned_independently)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 54, in test_revision_pinned_independently
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_length_wrong_digest (test_admission.AdmissionTests.test_same_length_wrong_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 75, in test_same_length_wrong_digest
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_symlink_result_rejected (test_admission.AdmissionTests.test_symlink_result_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 120, in test_symlink_result_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_timestamp_change_rejected_before_construction (test_admission.AdmissionTests.test_timestamp_change_rejected_before_construction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 39, in test_timestamp_change_rejected_before_construction
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_length (test_admission.AdmissionTests.test_wrong_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 82, in test_wrong_length
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_revision_resolution (test_admission.AdmissionTests.test_wrong_revision_resolution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0011/test_admission.py", line 60, in test_wrong_revision_resolution
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.014s
+
+FAILED (failures=12)
