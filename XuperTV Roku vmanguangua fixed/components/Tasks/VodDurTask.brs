@@ -60,9 +60,17 @@ function ReadVodRange(ut as Object, port as Object, outPath as String, lo as Lon
             if msg.GetResponseCode() <> 206 then return invalid
             hdrs = msg.GetResponseHeaders()
             if hdrs = invalid then return invalid
+            ' Rechazar contradicciones visibles; no inferir cabeceras
+            ' que el mapa ya haya colapsado ni fuerza del validador.
             etag = ""
+            etagSeen = false
             for each hk in hdrs
-                if LCase(hk) = "etag" then etag = SafeStr(hdrs[hk])
+                if LCase(hk) = "etag"
+                    value = SafeStr(hdrs[hk])
+                    if etagSeen and etag <> value then return invalid
+                    etag = value
+                    etagSeen = true
+                end if
             end for
             for each hk in hdrs
                 if LCase(hk) = "content-range"

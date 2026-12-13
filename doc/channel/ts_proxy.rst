@@ -121,3 +121,17 @@ El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
 referencia histórica con tres diferencias; versión actual sin ellas.
 No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
 Consultar ``research/runs/coord-0029/disposition.json``.
+
+Primera PMT observada (inc-0015)
+---------------------------------
+
+T06 y T07 prueban, con dobles de socket, una primera PMT de una pista
+(PID 263) y otra de video sin audio (PID 256). RED 5/16; GREEN y
+REFACTOR 16/16 sobre el recorrido de transporte y consumidor. Se
+publica el inventario aunque tenga cero o una pista, con índice -1 o
+0 respectivamente. Una lista vacía observada no equivale a ausencia
+de observación. Las PMT permanecen intactas y sus CRC son válidos;
+las repeticiones no añaden publicaciones. El envío fallido T10 conserva
+la observación procesada, no acredita bytes entregados. Sin cambio de
+política de selección ni de interfaz XML. Véase
+``research/worker01/inc-0015/qualification-results.json``.

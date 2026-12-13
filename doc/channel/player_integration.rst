@@ -106,3 +106,13 @@ El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
 referencia histórica con tres diferencias; versión actual sin ellas.
 No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
 Consultar ``research/runs/coord-0029/disposition.json``.
+
+Inventario inicial observado (inc-0015)
+---------------------------------------
+
+Los reportes efectivos T06/T07 se entregan al consumidor real. El estado
+sin observación permite las opciones derivadas de metadatos; tras observar
+cero o una pista no se confirman esas opciones tsidx. En el arnés RED OK
+provoca un inicio; GREEN y REFACTOR no lo provocan y conservan la
+revalidación de inc-0014. No se modifica 5ac93.brs en este incremento;
+no se declara atomicidad nativa ni se reclasifican A02--A05 o A09.

@@ -1,0 +1,286 @@
+{
+  "green": {
+    "audio": {
+      "emitted_streams": {
+        "T06": [
+          [
+            15,
+            263
+          ]
+        ],
+        "T06-repeat": [
+          [
+            15,
+            263
+          ]
+        ],
+        "T07": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T07-repeat": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T08": [
+          [
+            15,
+            257
+          ]
+        ],
+        "T09": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T10-failed-send": [
+          [
+            15,
+            263
+          ]
+        ]
+      },
+      "passed": 16,
+      "publications": 5,
+      "tests": {
+        "T06": true,
+        "T06-repeat": true,
+        "T07": true,
+        "T07-repeat": true,
+        "T08": true,
+        "T09": true,
+        "T10-failed-send": true,
+        "menu-T06": true,
+        "menu-T06-OK": true,
+        "menu-T06-repeat": true,
+        "menu-T07": true,
+        "menu-T07-OK": true,
+        "menu-T07-repeat": true,
+        "menu-T08": true,
+        "menu-T09": true,
+        "processed-not-delivered": true
+      },
+      "total": 16
+    },
+    "headers": {
+      "passed": 13,
+      "tests": {
+        "H01-mixed-case": true,
+        "H02-missing": true,
+        "H03-weak": true,
+        "H04-conflicting-case-variants": true,
+        "H05-identical-case-variants": true,
+        "H06-status-200": true,
+        "H07-size-mismatch": true,
+        "H08-cancel-before-admission": true,
+        "H09-wrong-start": true,
+        "H10-oversize": true,
+        "H11-same-key-collapsed": true,
+        "H12-conflict-swapped": true,
+        "H13-case-sensitive-value": true
+      },
+      "total": 13
+    }
+  },
+  "limits": [
+    "actual routines with bounded doubles; no native SceneGraph or HTTP",
+    "inventory denotes processed PMT, not successful delivery",
+    "H11 collapsed key cannot be recovered",
+    "no selection fallback or universal identity"
+  ],
+  "red": {
+    "audio": {
+      "emitted_streams": {
+        "T06": [
+          [
+            15,
+            263
+          ]
+        ],
+        "T06-repeat": [
+          [
+            15,
+            263
+          ]
+        ],
+        "T07": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T07-repeat": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T08": [
+          [
+            15,
+            257
+          ]
+        ],
+        "T09": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T10-failed-send": [
+          [
+            15,
+            263
+          ]
+        ]
+      },
+      "passed": 5,
+      "publications": 2,
+      "tests": {
+        "T06": false,
+        "T06-repeat": false,
+        "T07": false,
+        "T07-repeat": false,
+        "T08": true,
+        "T09": true,
+        "T10-failed-send": false,
+        "menu-T06": false,
+        "menu-T06-OK": false,
+        "menu-T06-repeat": false,
+        "menu-T07": false,
+        "menu-T07-OK": false,
+        "menu-T07-repeat": false,
+        "menu-T08": true,
+        "menu-T09": true,
+        "processed-not-delivered": true
+      },
+      "total": 16
+    },
+    "headers": {
+      "passed": 10,
+      "tests": {
+        "H01-mixed-case": true,
+        "H02-missing": true,
+        "H03-weak": true,
+        "H04-conflicting-case-variants": false,
+        "H05-identical-case-variants": true,
+        "H06-status-200": true,
+        "H07-size-mismatch": true,
+        "H08-cancel-before-admission": true,
+        "H09-wrong-start": true,
+        "H10-oversize": true,
+        "H11-same-key-collapsed": true,
+        "H12-conflict-swapped": false,
+        "H13-case-sensitive-value": false
+      },
+      "total": 13
+    }
+  },
+  "refactor": {
+    "audio": {
+      "emitted_streams": {
+        "T06": [
+          [
+            15,
+            263
+          ]
+        ],
+        "T06-repeat": [
+          [
+            15,
+            263
+          ]
+        ],
+        "T07": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T07-repeat": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T08": [
+          [
+            15,
+            257
+          ]
+        ],
+        "T09": [
+          [
+            2,
+            256
+          ]
+        ],
+        "T10-failed-send": [
+          [
+            15,
+            263
+          ]
+        ]
+      },
+      "passed": 16,
+      "publications": 5,
+      "tests": {
+        "T06": true,
+        "T06-repeat": true,
+        "T07": true,
+        "T07-repeat": true,
+        "T08": true,
+        "T09": true,
+        "T10-failed-send": true,
+        "menu-T06": true,
+        "menu-T06-OK": true,
+        "menu-T06-repeat": true,
+        "menu-T07": true,
+        "menu-T07-OK": true,
+        "menu-T07-repeat": true,
+        "menu-T08": true,
+        "menu-T09": true,
+        "processed-not-delivered": true
+      },
+      "total": 16
+    },
+    "headers": {
+      "passed": 13,
+      "tests": {
+        "H01-mixed-case": true,
+        "H02-missing": true,
+        "H03-weak": true,
+        "H04-conflicting-case-variants": true,
+        "H05-identical-case-variants": true,
+        "H06-status-200": true,
+        "H07-size-mismatch": true,
+        "H08-cancel-before-admission": true,
+        "H09-wrong-start": true,
+        "H10-oversize": true,
+        "H11-same-key-collapsed": true,
+        "H12-conflict-swapped": true,
+        "H13-case-sensitive-value": true
+      },
+      "total": 13
+    }
+  },
+  "regressions": {
+    "audio_unchanged": 10,
+    "bsc_exit": 0,
+    "duration": 28,
+    "fragmented": 1,
+    "inter_response": [
+      90,
+      0,
+      0
+    ],
+    "pmt_intended_change": "P05 observed singleton; packet unchanged",
+    "pmt_unchanged": 5,
+    "ts_proxy": 14
+  }
+}
