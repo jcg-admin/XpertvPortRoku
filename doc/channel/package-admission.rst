@@ -17,9 +17,8 @@ fachada Package.proj es opcional y no se evaluó mediante MSBuild.
 
 Se obtuvo un ZIP experimental de 1,498,949 bytes para la revisión
 74992ee0e19e53abe13d359ea3be6316f422666b, versión 2.0.50. Su hash coincide
-con coord-0020. El manifiesto de entradas es una propuesta experimental,
-no una autorización independiente emitida por Coordinación. Pendientes:
-adjudicar entradas y ejecutar las validaciones del consumidor.
+con coord-0020. La propuesta original del Worker no constituía una
+autorización; la adjudicación independiente se registra a continuación.
 
 Adjudicación coord-0025
 -----------------------
@@ -27,3 +26,6 @@ Adjudicación coord-0025
 Se admite la fachada independiente. Las 76 entradas de optimized se
 verificaron desde los blobs de la revisión 74992ee0 y la salida coincide
 con la autorización coord-0020. No se repitieron ZIP históricos.
+Identidad del manifiesto de entradas autorizado: SHA-256
+70dcb1cc434808303f231d342efd3335291716bcd54dae1746085708687708e9.
+Sólo optimized de esa revisión; no autoriza otro perfil ni revisión.

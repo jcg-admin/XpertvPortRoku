@@ -62,3 +62,13 @@ brs de dos programas de audio y cinco controles A satisfactorios.
 Cuatro registros PMT no son JSON válido; sonda mínima reproduce el
 problema del intérprete. No acredita defectos nativos ni cierre X02.
 Se conservan los logs exactos y la frontera de AP01--AP05.
+
+## Recepción modular coord-0025
+
+Se preserva inc-0010 y se reproducen sus 55 contratos sobre coord-0021.
+Fachada BLD04 integrada tras contrastar 76 entradas y salida adjudicada.
+Fachada administrada conciliada con v2 de W02, sin modificar evidencia
+histórica ni emitir PE. Los mensajes de tres subcasos F02 se ajustan al
+diagnóstico v2, no los estímulos. AP pendiente: toolchain evolucionado,
+transición obsoleta y validación efectiva de su nuevo aprovisionador.
+248 originales comprobados y ocho sin aviso identificado por nombre.

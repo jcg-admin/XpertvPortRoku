@@ -1,0 +1,44 @@
+...FFF...
+======================================================================
+FAIL: test_f02_stream_lengths (test_managed_integration.ManagedTests.test_f02_stream_lengths) (size=0)
+----------------------------------------------------------------------
+ValueError: PE/CLR: encabezado #~ fuera de límites
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0025/candidate-new/build/declarative/test_managed_integration.py", line 37, in test_f02_stream_lengths
+    with self.assertRaisesRegex(ValueError,'stream|tabla|metadatos'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "stream|tabla|metadatos" does not match "PE/CLR: encabezado #~ fuera de límites"
+
+======================================================================
+FAIL: test_f02_stream_lengths (test_managed_integration.ManagedTests.test_f02_stream_lengths) (size=23)
+----------------------------------------------------------------------
+ValueError: PE/CLR: encabezado #~ fuera de límites
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0025/candidate-new/build/declarative/test_managed_integration.py", line 37, in test_f02_stream_lengths
+    with self.assertRaisesRegex(ValueError,'stream|tabla|metadatos'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "stream|tabla|metadatos" does not match "PE/CLR: encabezado #~ fuera de límites"
+
+======================================================================
+FAIL: test_f02_stream_lengths (test_managed_integration.ManagedTests.test_f02_stream_lengths) (size=24)
+----------------------------------------------------------------------
+ValueError: PE/CLR: cardinalidades #~ fuera de límites
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0025/candidate-new/build/declarative/test_managed_integration.py", line 37, in test_f02_stream_lengths
+    with self.assertRaisesRegex(ValueError,'stream|tabla|metadatos'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "stream|tabla|metadatos" does not match "PE/CLR: cardinalidades #~ fuera de límites"
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+FAILED (failures=3)

@@ -322,3 +322,21 @@ Dos sucesores semánticos de cierres y Main mantenible completan 27/27
 preparaciones; no acreditan ejecución ni equivalencia CIL individual.
 No se generan otros constructores, verificadores generales ni arneses
 equivalentes. X02 P0 condiciona ejecución real, no evidencia independiente.
+
+Integración modular coord-0025
+------------------------------
+
+W03 inc-0010: 59 altas, seis checksums y 25 postimágenes propuestas
+verificadas; 55 contratos reproducidos en su referencia coord-0021.
+BLD04: se integra la fachada sin duplicar admisión histórica. Las 76
+entradas del staging optimized coinciden con la propuesta y el ZIP de
+1498949 bytes coincide con la autorización coord-0020. Véase
+:doc:`package-admission`. No se repitieron construcciones históricas.
+BLD03/05: se integra la fachada conciliada con v2 de W02 inc-0012;
+se rechazan cuatro longitudes anómalas de F02, 7 contratos de fachada,
+22 regresiones v2 también bajo Python -O y cuatro staging. No hay PE
+emitido; no se aplica la modificación histórica ni PE-transition.
+Véase :doc:`managed-build-admission`. AP01--AP05 conserva su condición
+de candidata: toolchain.rst evolucionó, falta probar su ruta efectiva
+de instalación y activación sobre los originales y resolver avisos
+de licencia; ninguna transición AP de inc-0010 está autorizada.

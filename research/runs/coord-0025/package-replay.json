@@ -1,0 +1,15 @@
+{
+  "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "profile": "optimized",
+  "version": "2.0.50",
+  "source_blobs": 79,
+  "entries": 76,
+  "output": {
+    "bytes": 1498949,
+    "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+  },
+  "input_proposal_sha256": "70dcb1cc434808303f231d342efd3335291716bcd54dae1746085708687708e9",
+  "coord_authorization_sha256": "1383a462f2f3c465b9eb3b5f387159cf26fa83ec4bbe9a529e04164354fc2ef7",
+  "independent_input_comparison": "byte_identical",
+  "boundary": "exact revision and optimized only; no native runtime or PE, no other revision authorized"
+}

@@ -516,3 +516,15 @@ terminan; cinco controles A pasan; cuatro observaciones PMT inválidas
 por serialización FormatJson. No se declara RED funcional global.
 X02 sigue P0 para los demás consumidores; AP01--AP05 pendiente de
 integración. X01 deshabilitada; X03 abierta; sin PE ni promoción.
+
+Recepción formal coord-0025
+---------------------------
+
+W03 inc-0010 recibido: 59 altas. 55 contratos reproducidos sobre su
+referencia; 11 contratos de fachada ZIP y 7 de fachada PE conciliada
+sobre la revisión actual. Se incorpora BLD04 y la fachada de staging
+y comprobación PE32 v2, sin compilar. F02 no se reabre. AP01--AP05
+continúa candidata, npm 248/248 y ejecución privada previa acreditada.
+Inventario de avisos npm: 248 declaraciones, ocho sin archivo de aviso
+identificado por nombre; no constituye adjudicación jurídica.
+W01/W02 inc-0012; W03 inc-0010. X01 deshabilitada, X02 P0, X03 abierta.

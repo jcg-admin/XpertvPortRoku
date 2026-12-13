@@ -1,0 +1,50 @@
+{
+  "worker": "W03",
+  "increment": "inc-0010",
+  "head": "0730d303553a9ea496f40621bc7cd6ac56018317",
+  "received_paths": 59,
+  "patch_paths_verified": 25,
+  "reference_tests": 55,
+  "reference_fixture_mode_adaptation": true,
+  "BLD04": {
+    "status": "integrated_provisional",
+    "tests": 11,
+    "inputs": 76,
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "optimized",
+    "input_authorization_sha256": "70dcb1cc434808303f231d342efd3335291716bcd54dae1746085708687708e9",
+    "output_sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39",
+    "size": 1498949,
+    "historical_builds_repeated": 0
+  },
+  "BLD03-BLD05": {
+    "status": "integrated_facade_only",
+    "verifier": "research/worker02/inc-0012/output_contract_v2.py",
+    "historical_verifier_unchanged": true,
+    "tests": 7,
+    "v2_regressions": 22,
+    "v2_optimized_regressions": 22,
+    "staging": 4,
+    "emitted_pe": 0,
+    "F02": "resolved in verified PE32 scope",
+    "adaptation": "v2 diagnostic expectation expanded to accept #~; original stimuli unchanged",
+    "PE_transition": "not needed; rejected"
+  },
+  "AP01-AP05": {
+    "status": "not_activated",
+    "original_reference_tests": 27,
+    "stale_preimage": "doc/channel/toolchain.rst",
+    "cache_add_single_real_tarball_exit": 0,
+    "new_installation": false,
+    "npm_verified_originals": 248,
+    "no_named_notice_candidates": 8,
+    "transition": "obsolete; rebase on new external authority"
+  },
+  "limits": [
+    "No new full installation or shared activation",
+    "No MSBuild, Roslyn, C# or Windows/STA",
+    "No native Roku",
+    "Candidate tests on original reference do not qualify host",
+    "License inventory is metadata, not adjudication"
+  ]
+}
