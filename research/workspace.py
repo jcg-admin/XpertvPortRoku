@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ".agents/workspace"
 # Fuentes de prueba y extracción revisadas. Toda modificación exige revisar su contenido.
 REVIEWED = {
+    # Fuentes de pruebas revisadas en coord-0030, identidades exactas.
+    "research/worker02/inc-0013/inspect_attributes.cs": "73e1d876b90c7574effcd58595ffd81bdfd316eabebcaeeaba8ef5ff57ac20d3",
+    "research/runs/coord-0030/mutex-probe.cs": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
     "research/ilspy/Fixture.cs": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019",
     "research/ilspy/Methods.cs": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf",
     # Arnés STA revisado: loopback, puerto efímero, sin ejecución.

@@ -1,0 +1,7 @@
+{
+  "scope": "Two reviewed source probes only; no blanket exception. PEReader opens supplied PE read-only and does not execute it; mutex probe only acquires and releases named/unnamed test mutexes. Initial workspace check rejected unreviewed .cs.",
+  "sha256": {
+    "research/worker02/inc-0013/inspect_attributes.cs": "73e1d876b90c7574effcd58595ffd81bdfd316eabebcaeeaba8ef5ff57ac20d3",
+    "research/runs/coord-0030/mutex-probe.cs": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf"
+  }
+}
