@@ -1,0 +1,22 @@
+{
+  "authority": "XPR-W01-BUILD-0020-01",
+  "status": "prepared_not_executed",
+  "classification": "Probes of extracted real routines with associative-array boundary doubles; not SceneGraph or transport. Positive controls must pass before a mismatch is considered discriminating. Candidates involving an unresolved policy are observations, not adjudicated RED.",
+  "cases": [
+    {"id":"A01", "kind":"control", "criterion":"The saved native choice native-b is applied by its native identifier after order reversal; no TS restart.", "assertions":{"nativeId":"native-b","manual":true,"launches":0}},
+    {"id":"A02", "kind":"candidate", "criterion":"A missing native ID must not be represented as an acknowledged selection. Observe stale assignment and whether the menu marks a different track active; require adjudication for fallback.","observation":"nativeId, choices.active, manual"},
+    {"id":"A03", "kind":"candidate", "criterion":"A saved choice from an old generation must not authorize selection on a successor merely because an opaque ID is reused. Direct invocation tests the boundary only, not menu reachability.","observation":"generation, nativeId, manual"},
+    {"id":"A04", "kind":"candidate", "criterion":"A saved TS ordinal must not silently authorize a different track after reordering. Observe ordinal/launch at the ApplyAudioChoice boundary; not actual selected PID.","observation":"target, launches, tsTracks, choices"},
+    {"id":"A05", "kind":"candidate", "criterion":"A missing selected track requires explicit disposition rather than reusing a stale ordinal. Observe restart request; no fallback policy invented.","observation":"target, launches, tsTracks, choices"},
+    {"id":"A06", "kind":"control", "criterion":"A callback from a retired node with the same generation leaves the accepted inventory unchanged.","assertions":{"activeTs":0,"renders":1,"tsTracks":[{"idx":0,"pid":257,"lang":"spa"},{"idx":1,"pid":263,"lang":"spa"}]}},
+    {"id":"A07", "kind":"control", "criterion":"A callback with the wrong generation leaves the accepted inventory unchanged.","assertions":{"activeTs":0,"renders":1,"tsTracks":[{"idx":0,"pid":257,"lang":"spa"},{"idx":1,"pid":263,"lang":"spa"}]}},
+    {"id":"A08", "kind":"control", "criterion":"A callback without current content does not auto-select or render.","assertions":{"nativeId":"","auto":false,"renders":0}},
+    {"id":"A09", "kind":"observation_pending_adjudication", "criterion":"Record the consequence of a stale native notification when successor content exists. The callback reads current Video data, not stale event data; triggering selection is not automatically a bug.","observation":"nativeId, auto, renders, generation"},
+    {"id":"A10", "kind":"control", "criterion":"The manual guard prevents automatic override on a late notification.","assertions":{"nativeId":"native-b","manual":true,"auto":false}},
+    {"id":"P01", "kind":"control", "criterion":"Fresh task on forward emits a valid patched PMT for target ordinal zero and reports forward inventory.","pids":[257],"selected":0,"reported":true,"report_pids":[257,263]},
+    {"id":"P02", "kind":"candidate", "criterion":"In the same synthetic task context, observe whether the PMT selected PID and the published inventory disagree after reordered PMT. This is a parser-boundary transition, not an actual same-producer transition.","observation":"PMT output PIDs, report PIDs, selected"},
+    {"id":"P03", "kind":"candidate", "criterion":"In the same synthetic task context, observe disappearance and whether report remains stale. No fallback decision is assumed.","observation":"PMT output PIDs, report PIDs, selected"},
+    {"id":"P04", "kind":"control", "criterion":"Fresh task on reverse emits valid patched PMT for target ordinal zero and reports reverse inventory.","pids":[263],"selected":0,"reported":true,"report_pids":[263,257]},
+    {"id":"P05", "kind":"control", "criterion":"Fresh task on one-track PMT leaves its sole entry intact; current parser early return does not emit multi-track report.","pids":[263],"selected":-1,"reported":false,"report_pids":[]}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "candidate_private_cli_paths": [],
+  "executables": {
+    "brs": null,
+    "bsc": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ffprobe": "/usr/bin/ffprobe",
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+    "plantuml": null,
+    "sphinx-build": null
+  },
+  "new_restore_attempts": 0,
+  "node": "v22.16.0",
+  "npm": "10.9.2",
+  "reason": "No new authorized installable npm originals located in recursive Library/Roku listing; no qualified private brs/bsc found. Previous operational npm restoration recorded EAI_AGAIN; no verified changed access condition.",
+  "runtime_execution": {
+    "CurPos": 0,
+    "L01-L07": 0,
+    "audio-choice": 0,
+    "audio-pmt-transition": 0,
+    "callback": 0,
+    "fragmented-pmt": 0,
+    "unsampled-pts": 0
+  }
+}

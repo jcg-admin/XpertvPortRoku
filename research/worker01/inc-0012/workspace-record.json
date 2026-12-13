@@ -1,0 +1,117 @@
+{
+  "activity": "roku-build-reconstruction",
+  "parent": "fe9a883e8cad53415a716e5a06559ab9873a16ac",
+  "integrated": "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "frontier": "Coordinator receive evidence and adjudicate stale-choice disposition, preserve 66 previous records; X02 actual runtime, R01-R05, BLD07, X03.",
+  "artifacts": [
+    {
+      "path": "doc/channel/reach.rst",
+      "size": 11567,
+      "sha256": "44be6e81d7bf5c65d42f3ddc86ea17bb41790f84caf92dfa405a9807ceac3207",
+      "recovery": "git show <checkpoint.git_head>:doc/channel/reach.rst"
+    },
+    {
+      "path": "research/worker01/inc-0012/audio-contracts.json",
+      "size": 4112,
+      "sha256": "d6593490c77c0d0ef06175c15cfc1d27fb015d4a69f6c007626135a42f56504a",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/audio-contracts.json"
+    },
+    {
+      "path": "research/worker01/inc-0012/audio-originals/manifest.json",
+      "size": 89,
+      "sha256": "55d5bebdc3d2a761ca0de423d163e8bb0b20372092802501dddc91d68923b07f",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/audio-originals/manifest.json"
+    },
+    {
+      "path": "research/worker01/inc-0012/audio-originals/remaining.ts",
+      "size": 1880,
+      "sha256": "825f701066138a43a2af80ca67fa9e0addcbe053586a6a24695f272bb6c4c4a0",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/audio-originals/remaining.ts"
+    },
+    {
+      "path": "research/worker01/inc-0012/audio-probe-manifest.json",
+      "size": 4231,
+      "sha256": "7657ecf28cfebe7f9f01d82a21a7eb91d64c58f2c1955859c38223142a5eef71",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/audio-probe-manifest.json"
+    },
+    {
+      "path": "research/worker01/inc-0012/audio-transition-results.json",
+      "size": 2689,
+      "sha256": "b6941b7713b120a6b8599fdb593291a5bec824e92b75d568352ad317aaf7b1d8",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/audio-transition-results.json"
+    },
+    {
+      "path": "research/worker01/inc-0012/evaluate_audio_probes.py",
+      "size": 3327,
+      "sha256": "ad20bc4d1d33c309c982c2b0f0f9d9af905e4c56658bcb3f4106c6eba6731a64",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/evaluate_audio_probes.py"
+    },
+    {
+      "path": "research/worker01/inc-0012/inspect_audio_transition.py",
+      "size": 5733,
+      "sha256": "10516eb019c7f2f995ed7060852c4c3d726b568cdd12ffdea853544dd5c23c0a",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/inspect_audio_transition.py"
+    },
+    {
+      "path": "research/worker01/inc-0012/intake.json",
+      "size": 3880,
+      "sha256": "2e55a12fba410adb5a7d873e0b49c75ec4773bf53bd1aa7cb5a4c92e08177e6c",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/intake.json"
+    },
+    {
+      "path": "research/worker01/inc-0012/player-harness.brs.txt",
+      "size": 5089,
+      "sha256": "ed99b56fd9ea1c1ff7976423002d2bdcdbcb711ba3093f837fcf89c8ade4bd94",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/player-harness.brs.txt"
+    },
+    {
+      "path": "research/worker01/inc-0012/prepare_audio_probes.py",
+      "size": 6384,
+      "sha256": "e0401312862ee000d9076acb86cf31b528e7431d53113713fdaa24b649772634",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/prepare_audio_probes.py"
+    },
+    {
+      "path": "research/worker01/inc-0012/programs/audio-choice.brs",
+      "size": 17189,
+      "sha256": "1ff4f4f797453c76346d9f85b42da717ad7da2e58c607b189fe45f81b9f865ce",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/programs/audio-choice.brs"
+    },
+    {
+      "path": "research/worker01/inc-0012/programs/audio-pmt-transition.brs",
+      "size": 25028,
+      "sha256": "b780fd90ac18cfcde352636581097dca271b28b9fee03cfc2901e02dcfda3535",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/programs/audio-pmt-transition.brs"
+    },
+    {
+      "path": "research/worker01/inc-0012/qualification.rst",
+      "size": 5991,
+      "sha256": "df18e8c0fd08670b31a43201f0a50aa892184451afa8ebbeb2e95475a61e293a",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/qualification.rst"
+    },
+    {
+      "path": "research/worker01/inc-0012/runtime-status.json",
+      "size": 812,
+      "sha256": "70a553dd187bc76f828f85a5d575919fea6ef5acc924485f1fd38a5140607bb4",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/runtime-status.json"
+    },
+    {
+      "path": "research/worker01/inc-0012/shared-authority-preimages.json",
+      "size": 1734,
+      "sha256": "448133d3532badddcbc1c93dd2fa23416a13610fb00f6681d74c3fa194dc23dc",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/shared-authority-preimages.json"
+    },
+    {
+      "path": "research/worker01/inc-0012/shared-authority-proposal.patch",
+      "size": 2887,
+      "sha256": "837a316b5779f7e6ded00a0e2bdf5e101da8599549d7d22e5a603799d30a0c45",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/shared-authority-proposal.patch"
+    },
+    {
+      "path": "research/worker01/inc-0012/git-gate.log",
+      "size": 351,
+      "sha256": "e807e558c073501890ba176cc6ba3db38a000017e17716fcc8c9c0d69567423a",
+      "recovery": "git show <checkpoint.git_head>:research/worker01/inc-0012/git-gate.log"
+    }
+  ]
+}
