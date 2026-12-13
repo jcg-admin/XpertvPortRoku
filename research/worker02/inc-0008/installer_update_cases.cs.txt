@@ -1,0 +1,50 @@
+    // Shim del propietario: retiene callbacks hasta que el fixture los despache.
+    class Label { public string Text; public int ForeColor; }
+    const int EmbeddedBuildVersion = 49, SuccessGreen = 1;
+    string GitHubManifestUrl;
+    string[] GitHubZipUrls;
+    string customZipPath;
+    Label lblZipInfo = new Label();
+    string fixtureRoot;
+    readonly Queue<Action> ownerQueue = new Queue<Action>();
+    void BeginInvoke(Action action) { ownerQueue.Enqueue(action); }
+    void Log(string message) { Console.WriteLine("OBS " + message); }
+    void RunWorker(Action action) { action(); } // Solo planificador del arnés.
+    void Pump() { while(ownerQueue.Count != 0) ownerQueue.Dequeue()(); }
+    static void Check(bool value, string reason) {
+        if (!value) throw new Exception("CONTRACT " + reason);
+    }
+    static void Main(string[] args) {
+        // El ejecutor debe crear únicamente endpoints loopback y un directorio propio.
+        Uri endpoint = new Uri(args[0]);
+        if (endpoint.Scheme != "http" || endpoint.Host != "127.0.0.1")
+            throw new ArgumentException("FIXTURE endpoint no local");
+        var probe = new InstallerUpdateDirected();
+        probe.fixtureRoot = Path.GetFullPath(args[1]);
+        probe.GitHubManifestUrl = args[0] + "/manifest";
+        probe.GitHubZipUrls = new [] { args[0] + "/package" };
+        string old = Path.Combine(probe.fixtureRoot, "previous.zip");
+        byte[] oldBytes = new byte[] { 1, 2, 3, 4 };
+        File.WriteAllBytes(old, oldBytes);
+        probe.customZipPath = probe.downloadedZip = old;
+        probe.lblZipInfo.Text = "previous";
+        probe.CheckGitHubUpdate(true);
+        Check(probe.customZipPath == old && File.Exists(old),
+              "publication before owner callback");
+        if (args[3] == "stale") probe.packageEpoch++;
+        probe.Pump();
+        bool expected = args[2] == "accept" && args[3] != "stale";
+        if (expected) {
+            Check(probe.customZipPath != old && !File.Exists(old), "valid publication");
+            Check(probe.downloadedZip == probe.customZipPath && File.Exists(probe.customZipPath), "ownership");
+        } else {
+            Check(probe.customZipPath == old && probe.downloadedZip == old,
+                  "invalid or stale replaced selected package");
+            Check(File.Exists(old) && Convert.ToBase64String(File.ReadAllBytes(old)) ==
+                  Convert.ToBase64String(oldBytes), "previous bytes lost");
+            Check(probe.lblZipInfo.Text == "previous", "invalid publication label");
+            Check(Directory.GetFiles(probe.fixtureRoot).Length == 1, "orphan package");
+        }
+        Console.WriteLine("PASS UPDATE " + args[2] + " " + args[3]);
+    }
+}

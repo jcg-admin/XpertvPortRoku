@@ -1,0 +1,90 @@
+{
+  "limits_fixture_only": {
+    "bytes": 250000,
+    "expanded": 300000,
+    "entries": 16,
+    "entry": 180000
+  },
+  "cases": [
+    {
+      "id": "valid",
+      "sha256": "b665efb0ae1ff789f396af9ae80b49e90c91a7f2e842d1f3599f4c717fcaffc6",
+      "size": 110242,
+      "expected": true,
+      "independent_oracle": true,
+      "literal_predicate": true
+    },
+    {
+      "id": "truncated",
+      "sha256": "daa5f135989103e00329ba2906eb234ed44ca41d3d93308eb531037485e0059a",
+      "size": 110220,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    },
+    {
+      "id": "bad-crc",
+      "sha256": "4370e8d91d3b5a6431078d0224744ea1cd5d1e7cb4678989da4279218cdfd2dc",
+      "size": 110242,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    },
+    {
+      "id": "wrong-version",
+      "sha256": "11044201737e16c5f7dfad8bb7a1b98b6c365f1f434c16729e008702e54d59e7",
+      "size": 110242,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    },
+    {
+      "id": "parent-path",
+      "sha256": "e92cb73e3da56585c3571ec30cb392409154e3d72086bd2589619203b095aea2",
+      "size": 110347,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    },
+    {
+      "id": "drive-path",
+      "sha256": "68a60db9dd6c2da88049883bee2bac52fd2cb7ba06865c948e44c97c4fd691bd",
+      "size": 110347,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    },
+    {
+      "id": "collision",
+      "sha256": "dcd17116961d23921423a231c2a543b0f2c4669aceb3360a67dbe9e1189e3043",
+      "size": 110341,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    },
+    {
+      "id": "file-parent",
+      "sha256": "6acfef074a3e5da5a91decee7861d57319a4a9633008f185f0fa5974860b6a10",
+      "size": 110353,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    },
+    {
+      "id": "entry-count",
+      "sha256": "ea130c2580c679819aaa91ede3b9807a49934f5de7dba6ce3acc26e58ffa3f5d",
+      "size": 111582,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    },
+    {
+      "id": "oversize-entry",
+      "sha256": "e867ec8a71d9c7347e40465cb8406fabc4938eb238659f4cc21c6d8bc1521eb4",
+      "size": 180230,
+      "expected": false,
+      "independent_oracle": false,
+      "literal_predicate": true
+    }
+  ]
+}

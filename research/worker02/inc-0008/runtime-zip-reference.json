@@ -1,0 +1,23 @@
+{
+  "archive_sha256": "314c0ee671b40c6eaf6c04e299164a5e35a8c8bf00ef1d67afef334859c9d172",
+  "member": "runtime-10.0.16/src/libraries/System.IO.Compression/src/System/IO/Compression/ZipArchiveEntry.cs",
+  "member_sha256": "7e43ef556b72e03ec1b5894dceba86bbc104f5bd81adf0d9e4fd7a187bfe0993",
+  "lines": [
+    {
+      "start": 70,
+      "end": 80,
+      "text": "            _lastModified = new DateTimeOffset(ZipHelper.DosTimeToDateTime(cd.LastModified));\n            _compressedSize = cd.CompressedSize;\n            _uncompressedSize = cd.UncompressedSize;\n            _externalFileAttr = cd.ExternalFileAttributes;\n            _offsetOfLocalHeader = cd.RelativeOffsetOfLocalHeader;\n            // we don't know this yet: should be _offsetOfLocalHeader + 30 + _storedEntryNameBytes.Length + extrafieldlength\n            // but entryname/extra length could be different in LH\n            _storedOffsetOfCompressedData = null;\n            _crc32 = cd.Crc32;\n\n            _compressedBytes = null;"
+    },
+    {
+      "start": 165,
+      "end": 170,
+      "text": "        /// </summary>\n        public ZipArchive Archive => _archive;\n\n        [CLSCompliant(false)]\n        public uint Crc32 => _crc32;\n"
+    },
+    {
+      "start": 743,
+      "end": 778,
+      "text": "        private Stream GetDataDecompressor(Stream compressedStreamToRead)\n        {\n            Stream? uncompressedStream;\n            switch (CompressionMethod)\n            {\n                case CompressionMethodValues.Deflate:\n                    uncompressedStream = new DeflateStream(compressedStreamToRead, CompressionMode.Decompress, _uncompressedSize);\n                    break;\n                case CompressionMethodValues.Deflate64:\n                    uncompressedStream = new DeflateManagedStream(compressedStreamToRead, CompressionMethodValues.Deflate64, _uncompressedSize);\n                    break;\n                case CompressionMethodValues.Stored:\n                default:\n                    // we can assume that only deflate/deflate64/stored are allowed because we assume that\n                    // IsOpenable is checked before this function is called\n                    Debug.Assert(CompressionMethod == CompressionMethodValues.Stored);\n\n                    uncompressedStream = compressedStreamToRead;\n                    break;\n            }\n\n            return uncompressedStream;\n        }\n\n        private Stream OpenInReadMode(bool checkOpenable)\n        {\n            if (checkOpenable)\n                ThrowIfNotOpenable(needToUncompress: true, needToLoadIntoMemory: false);\n            return OpenInReadModeGetDataCompressor(GetOffsetOfCompressedData());\n        }\n\n        private Stream OpenInReadModeGetDataCompressor(long offsetOfCompressedData)\n        {\n            Stream compressedStream = new SubReadStream(_archive.ArchiveStream, offsetOfCompressedData, _compressedSize);\n            return GetDataDecompressor(compressedStream);\n        }"
+    }
+  ],
+  "disposition": "Reference source .NET 10 only; OpenInReadMode returns decompression stream, no explicit comparison with central CRC in this path. Not net48 qualification. No compilation or execution; use explicit CRC contract and verify actual runtime."
+}

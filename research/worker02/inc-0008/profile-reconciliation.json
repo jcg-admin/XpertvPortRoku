@@ -1,0 +1,70 @@
+{
+  "profile_sha256": "dc9135419e8cf3b99cfd54ddf2ccd8efcee0545775e5cd8e014c8a3648f1f814",
+  "previous_diagnostic_sha256": "698c8d13386ed9579c8fb4b81b74cc1539f0ebd99586792ccf390fba9c839e4d",
+  "W03_native_candidate_sha256": "1d2ff20e2742c5f1c20b413baf9cad0b43ec64b331356ad7c11911b74967055b",
+  "W03_group_candidate_sha256": "8e3616390de6a895b5157ec83ba5fbf806d2028d734cec8b265cd47aec469d7f",
+  "AP01": "lot separation accepted; W03 owns shared script",
+  "AP02": "native_profile is historical diagnostic only; candidate --select-dotnet must not activate merely discovered exact SDK; operational profile separate approval and verification",
+  "AP03": "independent consumer selection; no automatic change",
+  "AP04": "historical hash match only in historical mode; alternative SDK requires recorded Roslyn and refs identities and tests",
+  "AP05": "Python group actual uv/wheel compatibility remains W03; no duplicate implementation",
+  "roots": [
+    {
+      "root": "/usr/share/dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    },
+    {
+      "root": "/usr/lib/dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    },
+    {
+      "root": "/usr/lib64/dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    },
+    {
+      "root": "/usr/local/share/dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    },
+    {
+      "root": "/usr/local/lib/dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    },
+    {
+      "root": "/opt/dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    },
+    {
+      "root": "/home/oai/.dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    },
+    {
+      "root": "/home/oai/.local/share/dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    },
+    {
+      "root": "/mnt/data/xpr-worker-02/add0001-work/.xpr-build/dotnet",
+      "dotnet": false,
+      "sdk_versions": []
+    }
+  ],
+  "commands": {
+    "dotnet": null,
+    "mono": null,
+    "csc": null,
+    "mcs": null
+  },
+  "status": "no discovered compatible executable, no new acquisition attempted under unchanged DNS",
+  "source_references": {
+    "runtime": "targeted ZIP entry source read only; hash verified",
+    "roslyn": "not retrieved: no concrete compiler source need, not bootstrap SDK"
+  },
+  "installation_or_qualification": false
+}

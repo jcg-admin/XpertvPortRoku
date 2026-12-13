@@ -1,0 +1,12 @@
+{
+  "instruction_sha256": "a2d0abaf082a8fae1dde3b471fa00a1e67d3bcce8fd1b5b354da583c96d6f5cb",
+  "coord_sha256": "f661aabc95fe77ed6a8a57a321b59b68ffa8c380f2beae2bc86b78589a1855e7",
+  "local_parent": "e06348b7d7bd314c7046adfdfabfca10a0ac3239",
+  "receipts": {
+    "w02-inc0006-receipt.json": "2ea9ede8b4a8d5fbc1e08062e93157dfd30ed80ce003c24df889f371830b061c",
+    "w02-inc0007-receipt.json": "dd83ce59299ffc69abf83b210e8713c206d878dd6869e20e0a4f9338187e9794",
+    "x02-source-references.json": "39f6d3ad395c45a9e19f3b7fa35eee6ec781769c929bd99257626102b7fb4d12"
+  },
+  "reference": "xpr-integrated-0011",
+  "source_scope": "runtime selected member; Roslyn not required; no construction"
+}
