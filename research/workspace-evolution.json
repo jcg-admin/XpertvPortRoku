@@ -2661,8 +2661,8 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 14072,
-        "sha256": "df4649a25767e5e543df983f6623e2b1eff256bae017ed14940f6111673ef92a"
+        "size": 14382,
+        "sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -3697,6 +3697,30 @@
         "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "coord-0030 exact historic evidence and authorized evolution"
+    },
+    {
+      "id": "build-engineering/coord-0022/research/workspace.py",
+      "record": {
+        "id": "build-engineering/coord-0022/research/workspace.py",
+        "path": "research/workspace.py",
+        "type": "py",
+        "role": "evidence",
+        "size": 14072,
+        "sha256": "df4649a25767e5e543df983f6623e2b1eff256bae017ed14940f6111673ef92a",
+        "provenance": "coord-0022",
+        "revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/workspace.py",
+        "recovery": "git show 6969a1a3035d50051f5882a5d71bb133a2b902c6:research/workspace.py",
+        "access": "public"
+      },
+      "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+      "active": {
+        "size": 14382,
+        "sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771"
+      },
+      "basis": "coord-0030 review source and authorized evolution"
     }
   ]
 }

@@ -3757,6 +3757,36 @@
       "location": ".agents/workspace/build-engineering/findings/result.md",
       "recovery": "git show 86cde62f3a7a3d9eea0bae1fcb62b8e236febc89:.agents/workspace/build-engineering/findings/result.md",
       "access": "public"
+    },
+    {
+      "id": "build-engineering/coord-0030-review/research/workspace.py",
+      "path": "research/workspace.py",
+      "type": "py",
+      "role": "evidence",
+      "size": 14382,
+      "sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771",
+      "provenance": "coord-0030-review",
+      "revision": "46e56782b6558d48e39e000c0d445af107ac10de",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/workspace.py",
+      "recovery": "git show 46e56782b6558d48e39e000c0d445af107ac10de:research/workspace.py",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/coord-0030-review/research/runs/coord-0030/reviewed-sources.json",
+      "path": "research/runs/coord-0030/reviewed-sources.json",
+      "type": "json",
+      "role": "evidence",
+      "size": 507,
+      "sha256": "2ba58e60d82fdb41227a01710963f92a343f135f679116ae1ceaaca44304be57",
+      "provenance": "coord-0030-review",
+      "revision": "46e56782b6558d48e39e000c0d445af107ac10de",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/coord-0030/reviewed-sources.json",
+      "recovery": "git show 46e56782b6558d48e39e000c0d445af107ac10de:research/runs/coord-0030/reviewed-sources.json",
+      "access": "public"
     }
   ],
   "integration": {
