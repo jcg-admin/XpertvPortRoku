@@ -1,0 +1,50 @@
+    // Extensión dirigida: transporte real extraído y oráculo léxico del arnés.
+    // No se llama HandleSession ni se habilita X01. No es un codec productivo.
+    static void UniqueKeys(JsonElement value) {
+        if (value.ValueKind == JsonValueKind.Object) {
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var p in value.EnumerateObject()) {
+                if (!keys.Add(p.Name)) throw new FormatException("duplicate_key");
+                UniqueKeys(p.Value);
+            }
+        } else if (value.ValueKind == JsonValueKind.Array) {
+            foreach (var e in value.EnumerateArray()) UniqueKeys(e);
+        }
+    }
+    static int RawStartSec(byte[] raw) {
+        // Conserva el token antes de convertirlo a un entero.
+        string text = new UTF8Encoding(false, true).GetString(raw);
+        using var doc = JsonDocument.Parse(text);
+        UniqueKeys(doc.RootElement);
+        var value = doc.RootElement.GetProperty("startSec");
+        if (value.ValueKind != JsonValueKind.Number) throw new FormatException("payload_types");
+        string token = value.GetRawText();
+        if (!Regex.IsMatch(token, @"\A(?:0|[1-9][0-9]*)\z"))
+            throw new FormatException("integer_token");
+        if (!int.TryParse(token, System.Globalization.NumberStyles.None,
+                          System.Globalization.CultureInfo.InvariantCulture, out int result))
+            throw new FormatException("integer_range");
+        return result;
+    }
+    void RawProbe(string id, string base64, string expected) {
+        byte[] raw = Convert.FromBase64String(base64);
+        using var listener = new TcpListener(IPAddress.Loopback, 0);
+        listener.Start();
+        using var client = new TcpClient();
+        client.Connect(IPAddress.Loopback, ((IPEndPoint)listener.LocalEndpoint).Port);
+        using var acceptedClient = listener.AcceptTcpClient();
+        acceptedClient.ReceiveTimeout = 5000;
+        var sender = client.GetStream();
+        byte[] head = Encoding.ASCII.GetBytes("POST /session HTTP/1.1\r\nHost: localhost\r\nContent-Length: " + raw.Length + "\r\n\r\n");
+        sender.Write(head,0,head.Length); sender.Write(raw,0,raw.Length);
+        Check(ReadHttpRequest(acceptedClient.GetStream(), out string method, out string path,
+                             out var headers, out byte[] actual), "FIXTURE raw transport");
+        Check(method == "POST" && path == "/session" && Convert.ToBase64String(actual) == base64,
+              "CONTRACT raw bytes changed");
+        string observed;
+        try { observed = "accept:" + RawStartSec(actual); }
+        catch (DecoderFallbackException) { observed = "reject:invalid_utf8"; }
+        catch (FormatException e) { observed = "reject:" + e.Message; }
+        Check(observed == expected, "ORACLE " + id + " expected=" + expected + " observed=" + observed);
+        Pass("RAW-" + id);
+    }

@@ -1,0 +1,14 @@
+test_fallback_33_audio_tracks (__main__.IndependentGaps.test_fallback_33_audio_tracks) ... FALLBACK 33 distinct PID
+ok
+test_http_out_of_order_fixture (__main__.IndependentGaps.test_http_out_of_order_fixture) ... ok
+test_mixed_channel_mapping (__main__.IndependentGaps.test_mixed_channel_mapping) ... MIXED [2, 2, 2] [660, 770, 440]
+ok
+test_no_audio_optional_map (__main__.IndependentGaps.test_no_audio_optional_map) ... ok
+test_retire_only_owned_process_and_directory (__main__.IndependentGaps.test_retire_only_owned_process_and_directory) ... ok
+test_zip_prefix_is_not_integrity (__main__.IndependentGaps.test_zip_prefix_is_not_integrity) ... ZIP 110233 110211 both prefix predicate true
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.008s
+
+OK
