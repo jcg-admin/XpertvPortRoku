@@ -1,0 +1,98 @@
+{
+  "base": {
+    "BridgeDirected": {
+      "source_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+      "generated_sha256": "e86d582a79afd0c46dea96bc7b3fcc500d8535b3617637073fc9128120ce8f9e",
+      "compiled": false,
+      "executed": false
+    },
+    "InstallerDirected": {
+      "source_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+      "generated_sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+      "compiled": false,
+      "executed": false
+    },
+    "boundary": "actual extracted methods; CoreCLR serializer/UI shims; not native Windows; only loopback",
+    "bridge_edits": {
+      "long owner = KillActiveStream();": "BeforeAdmission(title); long owner = KillActiveStream();",
+      "SendJson(ns, 200, okJson);": "BeforeResponse(title); SendJson(ns, 200, okJson);",
+      "Path.Combine(Path.GetTempPath(), \"XuperTvBridge\")": "fixtureRoot"
+    }
+  },
+  "extended_sha256": "46840bb9145613f1e1956fd7368db94fe33f3e0c9e37fb9bbcd412fdd0cfccd4",
+  "inputs": [
+    {
+      "id": "LX-01",
+      "sha256": "89a3f0acba327798693e0018b5dd85e0d91f65af3f2cdd5474ce189132a7d3d7",
+      "expected": "accept:0"
+    },
+    {
+      "id": "LX-02",
+      "sha256": "681c588fbbbadb0cf69c9ab69cced6dbba184f4e2f49cd04706458acb47f039a",
+      "expected": "accept:1"
+    },
+    {
+      "id": "LX-03",
+      "sha256": "1c248d956c2b1b3da3ef563bc46eb95e617b768c7b178fb4c6a5218262a5fe41",
+      "expected": "accept:3"
+    },
+    {
+      "id": "LX-04",
+      "sha256": "83287f5f5a064fb2b84d69e4586851a8780d37239e44f4ea2c0f47aa2653a505",
+      "expected": "accept:4"
+    },
+    {
+      "id": "LX-05",
+      "sha256": "e2ce68ffa37436f42a7e41acbd147899303e316f76a1dc9479fd56982c5e94a2",
+      "expected": "accept:2147483647"
+    },
+    {
+      "id": "LX-06",
+      "sha256": "dc8e2ac5eb76e66d40d2dbe752fca27c174a1f6e8657d0eabb2fac6eea16ff59",
+      "expected": "reject:integer_range"
+    },
+    {
+      "id": "LX-07",
+      "sha256": "e3bd5857f5b36b4273fdca76463caaac6c3f9d11959af88d9a768675704b7b0a",
+      "expected": "reject:integer_token"
+    },
+    {
+      "id": "LX-08",
+      "sha256": "6fdf1a34a387059c0732c3b8ba0bf4dbb59d230c79a15ffda0a2d51832708d31",
+      "expected": "reject:integer_token"
+    },
+    {
+      "id": "LX-09",
+      "sha256": "24a699831ecb5d728cd40287f0c6d9870df65d3a0e9d7738081b5778e85bb3d9",
+      "expected": "reject:integer_token"
+    },
+    {
+      "id": "LX-10",
+      "sha256": "2f14b8cab0d2d77479f6a687fbcf116cfa2a2dedf34fe88286030f4b545505ee",
+      "expected": "reject:integer_token"
+    },
+    {
+      "id": "LX-11",
+      "sha256": "0409c0463fffd682c6d58dc3f454e32a0f43853fd23f96c77e1a133fa0536c50",
+      "expected": "reject:integer_token"
+    },
+    {
+      "id": "LX-12",
+      "sha256": "80fa1366b6ffcc5ebbd30bf5eb2ce5a64c2444f16d25770d55340b98c11ec243",
+      "expected": "reject:payload_types"
+    },
+    {
+      "id": "LX-13",
+      "sha256": "9e65d0feb7fb57e64db3ed3c1d01b1bda6e07c9195481b2527dacf6db71595b4",
+      "expected": "reject:invalid_utf8"
+    },
+    {
+      "id": "DUP-STARTSEC",
+      "sha256": "900b81c3589598241bfbd3d7ba839522869312d8166386612bf2cca486f92d40",
+      "expected": "reject:duplicate_key"
+    }
+  ],
+  "scope": "actual ReadHttpRequest extracted + test-only lexical oracle; not product validation, compiler absent; no session execution",
+  "compiled": false,
+  "executed": false
+}

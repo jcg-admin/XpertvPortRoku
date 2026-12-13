@@ -1,0 +1,62 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "commands": {
+    "dotnet": null,
+    "csc": null,
+    "mcs": null,
+    "mono": null,
+    "python3.12": null,
+    "ilspycmd": null,
+    "strace": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ffprobe": "/usr/bin/ffprobe"
+  },
+  "python_distributions_observed_not_qualified": {
+    "dncil": null,
+    "dnfile": null,
+    "networkx": "3.6.1",
+    "pefile": null,
+    "m3u8": null,
+    "psutil": "7.2.2"
+  },
+  "ffmpeg": {
+    "ffmpeg": {
+      "sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a",
+      "version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    "ffprobe": {
+      "sha256": "cefc5f81c0b18429cdbf8fa5a89e1e9c759235e10f93f9b329ff1b2fdff26f46",
+      "version": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers"
+    }
+  },
+  "X02": {
+    "library_path": "/Roku/toolchain/x02",
+    "lookup": "path not found; no authorized originals recovered",
+    "required_originals": 9,
+    "received": 0,
+    "installed": 0,
+    "acquisition": "no changed authorized custody or host route; no repeated network acquisition"
+  },
+  "X03": {
+    "source_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+    "observations": {
+      "plain_listener": true,
+      "plain_stream": true,
+      "SslStream_present": false,
+      "Authorization_present": false,
+      "x01_intent_present": false,
+      "x01_renew_present": false
+    },
+    "scope": "static only; no auth/transport qualified; no enrollment or credentials fabricated; P01/P02 reserved"
+  },
+  "sources": {
+    "bridge": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+    "installer": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95"
+  }
+}

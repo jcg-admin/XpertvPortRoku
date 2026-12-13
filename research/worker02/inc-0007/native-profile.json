@@ -1,0 +1,199 @@
+{
+  "profile": {
+    "version": "8.0.428",
+    "rollForward": "disable",
+    "allowPrerelease": false
+  },
+  "lock_sha256": {
+    "global.json": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+    "build/toolchain/compiler.sha256": "81271a0035dfd1f38516263facc74e4b45ef9a3eaf083b1aaabde859c3df7aa6",
+    "build/toolchain/downloads.sha256": "63811d3043ce9cf8d0fee8387a592a5b72a982644306baf449309d7ee229f83c"
+  },
+  "candidates": [
+    {
+      "executable": "/mnt/data/xpr-worker-02/add0001-work/.xpr-build/dotnet/dotnet",
+      "exists": false,
+      "executable_bit": false,
+      "compiler_files": [
+        {
+          "path": "/mnt/data/xpr-worker-02/add0001-work/.xpr-build/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "expected": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "actual": null,
+          "match": false
+        },
+        {
+          "path": "/mnt/data/xpr-worker-02/add0001-work/.xpr-build/dotnet/sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "expected": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "actual": null,
+          "match": false
+        }
+      ],
+      "compiler_hashes_match": false
+    },
+    {
+      "executable": "/home/oai/.dotnet/dotnet",
+      "exists": false,
+      "executable_bit": false,
+      "compiler_files": [
+        {
+          "path": "/home/oai/.dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "expected": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "actual": null,
+          "match": false
+        },
+        {
+          "path": "/home/oai/.dotnet/sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "expected": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "actual": null,
+          "match": false
+        }
+      ],
+      "compiler_hashes_match": false
+    },
+    {
+      "executable": "/usr/share/dotnet/dotnet",
+      "exists": false,
+      "executable_bit": false,
+      "compiler_files": [
+        {
+          "path": "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "expected": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "actual": null,
+          "match": false
+        },
+        {
+          "path": "/usr/share/dotnet/sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "expected": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "actual": null,
+          "match": false
+        }
+      ],
+      "compiler_hashes_match": false
+    },
+    {
+      "executable": "/usr/lib/dotnet/dotnet",
+      "exists": false,
+      "executable_bit": false,
+      "compiler_files": [
+        {
+          "path": "/usr/lib/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "expected": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "actual": null,
+          "match": false
+        },
+        {
+          "path": "/usr/lib/dotnet/sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "expected": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "actual": null,
+          "match": false
+        }
+      ],
+      "compiler_hashes_match": false
+    },
+    {
+      "executable": "/usr/lib64/dotnet/dotnet",
+      "exists": false,
+      "executable_bit": false,
+      "compiler_files": [
+        {
+          "path": "/usr/lib64/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "expected": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "actual": null,
+          "match": false
+        },
+        {
+          "path": "/usr/lib64/dotnet/sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "expected": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "actual": null,
+          "match": false
+        }
+      ],
+      "compiler_hashes_match": false
+    },
+    {
+      "executable": "/usr/local/share/dotnet/dotnet",
+      "exists": false,
+      "executable_bit": false,
+      "compiler_files": [
+        {
+          "path": "/usr/local/share/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "expected": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "actual": null,
+          "match": false
+        },
+        {
+          "path": "/usr/local/share/dotnet/sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "expected": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "actual": null,
+          "match": false
+        }
+      ],
+      "compiler_hashes_match": false
+    },
+    {
+      "executable": "/usr/local/lib/dotnet/dotnet",
+      "exists": false,
+      "executable_bit": false,
+      "compiler_files": [
+        {
+          "path": "/usr/local/lib/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "expected": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "actual": null,
+          "match": false
+        },
+        {
+          "path": "/usr/local/lib/dotnet/sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "expected": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "actual": null,
+          "match": false
+        }
+      ],
+      "compiler_hashes_match": false
+    },
+    {
+      "executable": "/opt/dotnet/dotnet",
+      "exists": false,
+      "executable_bit": false,
+      "compiler_files": [
+        {
+          "path": "/opt/dotnet/sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "expected": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "actual": null,
+          "match": false
+        },
+        {
+          "path": "/opt/dotnet/sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "expected": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "actual": null,
+          "match": false
+        }
+      ],
+      "compiler_hashes_match": false
+    }
+  ],
+  "archives": [
+    {
+      "name": "dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "path": "/mnt/data/xpr-worker-02/add0001-work/.xpr-build/downloads/dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "actual": null,
+      "expected": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe",
+      "match": false
+    },
+    {
+      "name": "net48.nupkg",
+      "path": "/mnt/data/xpr-worker-02/add0001-work/.xpr-build/downloads/net48.nupkg",
+      "actual": null,
+      "expected": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+      "match": false
+    },
+    {
+      "name": "net48.nupkg",
+      "path": "/home/oai/.nuget/packages/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg",
+      "actual": null,
+      "expected": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+      "match": false
+    }
+  ],
+  "runtime_qualified": false,
+  "authorization": "not inferred; external approval required"
+}

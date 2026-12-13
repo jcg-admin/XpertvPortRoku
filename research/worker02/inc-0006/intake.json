@@ -1,0 +1,22 @@
+{
+  "instruction_sha256": "9093a846bea9a26bf4fbca52f5202618fd3f728fed1176cf5109727372d2f1be",
+  "local_parent": "2cb673cdcd3a72ba952e57480384dcc76d3deb12",
+  "integrated_reference": {
+    "status": "pass",
+    "archive_sha256": "ade873bb2c0ecf9260652f9f5647e75bd7ae594dd7a22e6049a2ff959f82c370",
+    "parent_archive_sha256": "71437f169f3be662d5906ed964cc797c19e8030f63fe956a6ee59b3db46ec921",
+    "members": 18,
+    "checksums_verified": 17,
+    "manifest_entries_verified": 16,
+    "files_verified": 719,
+    "head": "43ee0c134b077022a2fd040e75dabf980eca6a04",
+    "tree": "ad9d0e3173ae8c189980006e9cf2906b11d52712",
+    "canonical_unchanged": true,
+    "recovered_clean": true
+  },
+  "w01_confirmation_sha256": "5ddbcb0584a35d296bb845d16412a25b961738d44ca1ac2d746a1431d7357239",
+  "w01_renewal_sha256": "3084690e75ea0f7a1223014b42f66bd0034f255f1e823f63a3f76b546c6cf740",
+  "coord0010_disposition_sha256": "bf4507e36b57cb3b9d86ab588c2d4c0e762a557ecb3c204899f761cad34b3eed",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "preserve": "F01-F04, S01-S20, L01-L07, R02, D01-D05, 130 L5, 34 L6"
+}
