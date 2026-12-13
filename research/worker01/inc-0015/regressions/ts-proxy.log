@@ -1,0 +1,46 @@
+{
+  "cases": [
+    "auto",
+    "manual",
+    "tei",
+    "scrambled",
+    "bad_pat",
+    "bad_pmt",
+    "short",
+    "misaligned",
+    "extra_section",
+    "descriptor",
+    "es_length",
+    "next_table",
+    "bad_pointer",
+    "bad_adaptation"
+  ],
+  "packets": 113,
+  "before": [
+    [
+      "0x100",
+      "eng"
+    ],
+    [
+      "0x101",
+      "spa"
+    ]
+  ],
+  "after": [
+    [
+      "0x101",
+      "spa"
+    ]
+  ],
+  "crc": "0376e6e7",
+  "reads": [
+    189,
+    190,
+    0
+  ],
+  "max_send": 17,
+  "skip": 7,
+  "input_sha256": "685a05a058e21c6cbb78ef07f0957a4262826476997e04daa1f5b69e0ac0381c",
+  "output_sha256": "bdeab4659d882178713c65eb44bcc50b41728042223935555d168bc45c005bf1",
+  "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+}

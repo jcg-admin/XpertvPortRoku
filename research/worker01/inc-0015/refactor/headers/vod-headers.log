@@ -1,0 +1,13 @@
+@{"accepted":true,"cancelCalls":0,"etagBytes":[34,115,116,114,111,110,103,45,97,34],"headerKeys":["Content-Range","eTaG"],"id":"H01-mixed-case","ticks":1,"total":1000}
+@{"accepted":true,"cancelCalls":0,"etagBytes":[],"headerKeys":["content-range"],"id":"H02-missing","ticks":1,"total":1000}
+@{"accepted":true,"cancelCalls":0,"etagBytes":[87,47,34,119,101,97,107,45,97,34],"headerKeys":["ETag","content-range"],"id":"H03-weak","ticks":1,"total":1000}
+@{"accepted":false,"cancelCalls":0,"etagBytes":null,"headerKeys":["Content-Range","ETag","etag"],"id":"H04-conflicting-case-variants","ticks":1,"total":null}
+@{"accepted":true,"cancelCalls":0,"etagBytes":[34,115,116,114,111,110,103,45,97,34],"headerKeys":["Content-Range","ETag","etag"],"id":"H05-identical-case-variants","ticks":1,"total":1000}
+@{"accepted":false,"cancelCalls":0,"etagBytes":null,"headerKeys":["Content-Range","ETag","etag"],"id":"H12-conflict-swapped","ticks":1,"total":null}
+@{"accepted":false,"cancelCalls":0,"etagBytes":null,"headerKeys":["Content-Range","ETag","etag"],"id":"H13-case-sensitive-value","ticks":1,"total":null}
+@{"accepted":false,"cancelCalls":0,"etagBytes":null,"headerKeys":["ETag","content-range"],"id":"H06-status-200","ticks":1,"total":null}
+@{"accepted":false,"cancelCalls":0,"etagBytes":null,"headerKeys":["ETag","content-range"],"id":"H07-size-mismatch","ticks":1,"total":null}
+@{"accepted":false,"cancelCalls":1,"etagBytes":null,"headerKeys":["ETag","content-range"],"id":"H08-cancel-before-admission","ticks":1,"total":null}
+@{"accepted":false,"cancelCalls":0,"etagBytes":null,"headerKeys":["ETag","content-range"],"id":"H09-wrong-start","ticks":1,"total":null}
+@{"accepted":false,"cancelCalls":0,"etagBytes":null,"headerKeys":["ETag","content-range"],"id":"H10-oversize","ticks":1,"total":null}
+@{"accepted":true,"cancelCalls":0,"etagBytes":[34,115,116,114,111,110,103,45,98,34],"headerKeys":["content-range","etag"],"id":"H11-same-key-collapsed","ticks":1,"total":1000}

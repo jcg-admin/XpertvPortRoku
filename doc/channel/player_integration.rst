@@ -90,3 +90,13 @@ confirmación. Las opciones TS se basan en inventario observado cuando
 existe, sin reintroducir alternativas de metadatos de variante.
 Se preserva el ciclo rápido sobre inventario actual. Las pruebas usan
 rutinas reales con dobles de Video y Task; no prueban SceneGraph nativo.
+
+Inventario inicial observado (inc-0015)
+---------------------------------------
+
+Los reportes efectivos T06/T07 se entregan al consumidor real. El estado
+sin observación permite las opciones derivadas de metadatos; tras observar
+cero o una pista no se confirman esas opciones tsidx. En el arnés RED OK
+provoca un inicio; GREEN y REFACTOR no lo provocan y conservan la
+revalidación de inc-0014. No se modifica 5ac93.brs en este incremento;
+no se declara atomicidad nativa ni se reclasifican A02--A05 o A09.

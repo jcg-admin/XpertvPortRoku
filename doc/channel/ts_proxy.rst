@@ -105,3 +105,17 @@ pista tras un reporte previo. Una PMT repetida no genera otra publicación
 registrada y una PMT fragmentada se conserva sin reporte parcial.
 El consumidor acepta el reporte vigente del nodo y generación. No se
 acredita atomicidad de SceneGraph ni identidad estable entre productores.
+
+Primera PMT observada (inc-0015)
+---------------------------------
+
+T06 y T07 prueban, con dobles de socket, una primera PMT de una pista
+(PID 263) y otra de video sin audio (PID 256). RED 5/16; GREEN y
+REFACTOR 16/16 sobre el recorrido de transporte y consumidor. Se
+publica el inventario aunque tenga cero o una pista, con índice -1 o
+0 respectivamente. Una lista vacía observada no equivale a ausencia
+de observación. Las PMT permanecen intactas y sus CRC son válidos;
+las repeticiones no añaden publicaciones. El envío fallido T10 conserva
+la observación procesada, no acredita bytes entregados. Sin cambio de
+política de selección ni de interfaz XML. Véase
+``research/worker01/inc-0015/qualification-results.json``.

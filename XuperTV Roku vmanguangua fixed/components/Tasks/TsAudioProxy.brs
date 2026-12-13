@@ -692,8 +692,6 @@ sub PatchPmtPacket(buf as Object, pktOff as Integer)
 
     if curIdx <> esEnd then return
     audioCount = audioEntries.Count()
-    ' Un contexto nuevo con una sola pista conserva el comportamiento previo.
-    if audioCount <= 1 and not m.reportedPmt then return
     pickIdx = -1
     if audioCount = 1 then pickIdx = 0
     if audioCount > 1
@@ -739,8 +737,9 @@ sub PatchPmtPacket(buf as Object, pktOff as Integer)
         end for
     end if
 
-    ' Publicar el inventario de la PMT realmente procesada, incluso si
-    ' disminuye a una pista. No emitir avisos repetidos por la misma lista.
+    ' Publicar la PMT procesada, incluso si es la primera y tiene cero
+    ' o una pista. El inventario no acredita entrega por el socket.
+    ' No emitir avisos repetidos por la misma lista.
     trackList = []
     for i = 0 to audioEntries.Count() - 1
         ae = audioEntries[i]

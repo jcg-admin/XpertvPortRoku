@@ -88,3 +88,15 @@ conservar valores contradictorios en un mapa sensible a mayúsculas;
 el lector actual retiene el último. La representación nativa y política
 de repetición siguen pendientes. No se cambia la corrección de inc-0013
 ni se acredita identidad fuerte o continuidad PTS por ETag coincidente.
+
+Contradicciones dentro de una respuesta (inc-0015)
+--------------------------------------------------
+
+ReadVodRange rechaza ETag visibles distintos aunque los nombres de
+cabecera tengan capitalización diferente. RED 10/13, GREEN y REFACTOR
+13/13; H04, H12 y H13 discriminan. H05 (repetición idéntica) y H11
+(mapa que ya colapsó claves) se conservan. Se reproducen las 28
+observaciones anteriores y [90,0,0] inter-respuesta. Los dobles no
+acreditan representación nativa de cabeceras ni identidad fuerte;
+93 s permanece una estimación de muestras PTS extremas.
+Véase ``research/worker01/inc-0015/qualification-results.json``.

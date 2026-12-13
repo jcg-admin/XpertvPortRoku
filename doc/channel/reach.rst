@@ -269,3 +269,14 @@ positiva puede conservarse. No se acredita HTTP ni SceneGraph nativo.
 Véase ``research/worker01/inc-0014/qualification.rst`` y
 ``qualification-results.json`` del mismo directorio. X01 deshabilitada,
 X02 P0 restante, X03 abierta; no N4 integral, N5 ni promoción canónica.
+
+Cualificación BUILD-0029-01 (inc-0015)
+-------------------------------------
+
+T06/T07: publicación inicial de inventarios de cero o una pista;
+recorrido de transporte y confirmación, RED 5/16 y GREEN/REFACTOR 16/16.
+H04: rechazo de contradicción ETag visible dentro de una respuesta,
+RED 10/13 y GREEN/REFACTOR 13/13. Se preservan regresiones y BLD07
+12/826 de coord-0029. Sin cambio de binding, X01 deshabilitada,
+X02 restante P0, X03 abierta. Sin N4 integral/N5. Véase
+``research/worker01/inc-0015/qualification.rst``.
