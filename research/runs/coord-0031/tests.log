@@ -1,0 +1,16 @@
+test_changed_file (test_audit_inputs.AuditTests.test_changed_file) ... ok
+test_digest_rejection (test_audit_inputs.AuditTests.test_digest_rejection) ... ok
+test_identity (test_audit_inputs.AuditTests.test_identity) ... ok
+test_indirect_parent (test_audit_inputs.AuditTests.test_indirect_parent) ... ok
+test_net48_reference_missing (test_audit_inputs.AuditTests.test_net48_reference_missing) ... ok
+test_net48_wrong_identity (test_audit_inputs.AuditTests.test_net48_wrong_identity) ... ok
+test_npm_extra (test_audit_inputs.AuditTests.test_npm_extra) ... ok
+test_traversal (test_audit_inputs.AuditTests.test_traversal) ... ok
+test_license_description (test_admission_proposals.ProposalTests.test_license_description) ... ok
+test_net48_partial (test_admission_proposals.ProposalTests.test_net48_partial) ... ok
+test_proposals (test_admission_proposals.ProposalTests.test_proposals) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.018s
+
+OK

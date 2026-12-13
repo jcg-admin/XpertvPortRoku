@@ -1,0 +1,56 @@
+{
+  "authority": "XPR-COORD-0031",
+  "state": "request_only_not_authorization",
+  "proposals": {
+    "brs": {
+      "sha256": "c0fd5bd9086e77664c4e38e2d234e54ae4e2f8d9e799662505611ae128b6e1e4",
+      "entries": 176,
+      "pending_notices": [
+        "npm/085b074208ed5b550285d5e0/buffer-alloc-1.2.0.tgz",
+        "npm/4c433688c20441d276ca33c9/buffer-alloc-unsafe-1.1.0.tgz",
+        "npm/4fbcdec4d0708a26823860e0/buffer-fill-1.0.0.tgz",
+        "npm/71d6b824a0b145e0d715746a/memory-fs-0.4.1.tgz",
+        "npm/f793eed505d0bebb86121bfa/truncate-utf8-bytes-1.0.2.tgz"
+      ],
+      "technical_disposition": "corrected provenance pointer accepted as evidence only",
+      "decisions": {
+        "internal_use": "pending_direction",
+        "redistribution": "pending_direction",
+        "host": "pending_direction",
+        "normal_installation": "pending_direction",
+        "activation": "pending_direction"
+      },
+      "host_gate": "rejected_pending_as_expected"
+    },
+    "bsc": {
+      "sha256": "063d5bc457b3d00ce94d9a40ee8d98b2e46adfb5d0849d08d9e01bcab5c2a9f1",
+      "entries": 100,
+      "pending_notices": [
+        "npm/00a1abe2abc78abcb145bd7d/require-relative-0.8.7.tgz"
+      ],
+      "technical_disposition": "corrected provenance pointer accepted as evidence only",
+      "decisions": {
+        "internal_use": "pending_direction",
+        "redistribution": "pending_direction",
+        "host": "pending_direction",
+        "normal_installation": "pending_direction",
+        "activation": "pending_direction"
+      },
+      "host_gate": "rejected_pending_as_expected"
+    }
+  },
+  "host_provenance_sha256": "a73fff5fb9c9187e17ff756a16e1f81bc267f2749358b6ff6c2ee6b93d9bf7a8",
+  "host_limits": [
+    "unsigned catalog verification not performed",
+    "4807 writable regular files",
+    "15819 extras outside original",
+    "7 ELF identities match but provenance not established",
+    "new destination must be reverified"
+  ],
+  "dotnet": "bytes verified 2/2; preserve historical scoped PE results; no blanket license/custody approval",
+  "bld07": "existing authorized policy unchanged; index/dashboard evolution needs separate authority",
+  "w03_c5_04": "open",
+  "x01": "disabled",
+  "x02": "open_P0",
+  "x03": "open"
+}

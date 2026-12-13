@@ -1,0 +1,44 @@
+test_approved_matching_host (test_x02_host_gate.HostGateTests.test_approved_matching_host) ... ok
+test_changed_executable_rejected (test_x02_host_gate.HostGateTests.test_changed_executable_rejected) ... ok
+test_incompatible_libc (test_x02_host_gate.HostGateTests.test_incompatible_libc) ... ok
+test_installation_gate_precedes_consumer (test_x02_host_gate.HostGateTests.test_installation_gate_precedes_consumer) ... ok
+test_missing_executable_rejected (test_x02_host_gate.HostGateTests.test_missing_executable_rejected) ... ok
+test_missing_host_approval (test_x02_host_gate.HostGateTests.test_missing_host_approval) ... ok
+test_missing_provenance_identity (test_x02_host_gate.HostGateTests.test_missing_provenance_identity) ... ok
+test_pending_abi_disposition (test_x02_host_gate.HostGateTests.test_pending_abi_disposition) ... ok
+test_actual_plan_union (test_x02_lots.LotTests.test_actual_plan_union) ... ok
+test_aggregate_population_preserved (test_x02_lots.LotTests.test_aggregate_population_preserved) ... ok
+test_bad_hash_rejected (test_x02_lots.LotTests.test_bad_hash_rejected) ... ok
+test_complete_consumer_without_global_completion (test_x02_lots.LotTests.test_complete_consumer_without_global_completion) ... ok
+test_license_not_approved (test_x02_lots.LotTests.test_license_not_approved) ... ok
+test_missing_consumer_rejected (test_x02_lots.LotTests.test_missing_consumer_rejected) ... ok
+test_symlink_rejected (test_x02_lots.LotTests.test_symlink_rejected) ... ok
+test_wrong_approval_hash (test_x02_lots.LotTests.test_wrong_approval_hash) ... ok
+test_wrong_plan_identity (test_x02_lots.LotTests.test_wrong_plan_identity) ... ok
+test_exact_external_approval_identity (test_offline_custody.CustodyTests.test_exact_external_approval_identity) ... ok
+test_net48_reference_present (test_offline_custody.CustodyTests.test_net48_reference_present) ... ok
+test_net48_reference_required (test_offline_custody.CustodyTests.test_net48_reference_required) ... ok
+test_stage_independent_of_original (test_offline_custody.CustodyTests.test_stage_independent_of_original) ... ok
+test_stage_rejects_changed_original (test_offline_custody.CustodyTests.test_stage_rejects_changed_original) ... ok
+test_wrong_external_approval_identity (test_offline_custody.CustodyTests.test_wrong_external_approval_identity) ... ok
+test_body (test_git_gate.GitGateTest.test_body) ... ok
+test_empty_range (test_git_gate.GitGateTest.test_empty_range) ... ok
+test_hook (test_git_gate.GitGateTest.test_hook) ... ok
+test_identities (test_git_gate.GitGateTest.test_identities) ... ok
+test_invalid_subject (test_git_gate.GitGateTest.test_invalid_subject) ... ok
+test_limits (test_git_gate.GitGateTest.test_limits) ... ok
+test_range (test_git_gate.GitGateTest.test_range) ... ok
+test_extra_destination (test_publication.Publication.test_extra_destination) ... ok
+test_read_only (test_publication.Publication.test_read_only) ... ok
+test_rewrite (test_publication.Publication.test_rewrite) ... ok
+test_unprotected_remote (test_publication.Publication.test_unprotected_remote) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 15.899s
+
+OK
+commit-msg Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.
+c Autor incorrecto
+b Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.

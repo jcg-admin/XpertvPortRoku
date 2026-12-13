@@ -1,0 +1,98 @@
+{
+  "authority": "XPR-COORD-0031",
+  "worker": "XPR-WORKER-03",
+  "assignment": "XPR-W03-A0001",
+  "instruction": "XPR-W03-BUILD-0027-01",
+  "source_checkpoint": "coord-0027",
+  "coord_parent": "coord-0030",
+  "coord_parent_head": "76c45cc50e8407ba3599149e34bb99884c890f25",
+  "archive_sha256": "656bd2fe53e201891fffa1540ba9aa0a5f8dcd539c4176d2865109cbdaa01f07",
+  "parent_archive_sha256": "0a7b28fa99085d66191a5505ba2cb6918e6681c81814c8e365b096a6ac8e8710",
+  "worker_parent": "85ee489a898a96a3712f766db85d1d3e10a35de9",
+  "worker_head": "808c483e9977f19be8f7baaf78f83c879ceb988f",
+  "worker_tree": "3eef2d665e2cc08d7954f9d2f9217b07f6337e50",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "instruction_sha256": "f44248ec11a00cf481161692631af4143f555c46bdaa76d132f72aacd6e78f2e",
+  "verification": {
+    "tar_members": 7,
+    "checksums": 6,
+    "manifest_postimages": 33,
+    "add": 33,
+    "modify": 0,
+    "delete": 0,
+    "collisions": 0,
+    "git_fsck": "pass",
+    "worker_tests": 11,
+    "integrated_worker_tests": 11,
+    "regression_tests": 34
+  },
+  "merge_head": "036827373287dbe8c30781f650530acf219ae617",
+  "merge_tree": "2f0ecfcb7fa9aec43ed0edafa46499a95ec90d89",
+  "host_replay": {
+    "source_url": "https://nodejs.org/en/blog/release/v22.16.0",
+    "source_published_sha256_matched": true,
+    "signature_verified": false,
+    "archive_sha256": "fb870226119d47378fa9c92c4535389c72dae14fcc7b47e6fdcc82c43de5a547",
+    "archive_size": 54799832,
+    "replayed_json_sha256": "69439d39cce7a42958272278898af2ed383e6d3473687545e82ae13678d3a7fe",
+    "byte_identical_to_worker": true,
+    "files": 4807,
+    "links": 3,
+    "npm_files": 2379,
+    "extras": 15819,
+    "group_other_writable": 4807,
+    "native_libraries_byte_matched": 7,
+    "native_origin_established": false,
+    "private_trees_replayed": false,
+    "private_tree_reason": "rutas de coord-0025 ausentes en esta sesión"
+  },
+  "net48_replay": {
+    "byte_identical_to_worker": true,
+    "replayed_json_sha256": "f57b95fe1257d8cd4d5c24c5eb8356da98da772ea39ae96a2e4c64d6c8f3a746",
+    "members": 374,
+    "dlls": 237,
+    "unique_references": 8,
+    "signature_verified": false
+  },
+  "dotnet_lot": {
+    "plan_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+    "lots": [
+      "dotnet_and_net48"
+    ],
+    "required": 2,
+    "verified": 2,
+    "entries": [
+      {
+        "file": "binary/dotnet-sdk-8.0.428-linux-x64.tar.gz",
+        "sha256": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe",
+        "size_bytes": 217266728,
+        "status": "verified_bytes_only"
+      },
+      {
+        "file": "binary/net48.nupkg",
+        "sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+        "size_bytes": 20997929,
+        "status": "verified_bytes_only"
+      }
+    ],
+    "license_approval": "not_granted",
+    "installation": "not_executed"
+  },
+  "historical_originals": {
+    "npm_previously_verified": 248,
+    "verified_available": 250,
+    "required": 287,
+    "remaining": 37
+  },
+  "prior_compilation": {
+    "roslyn_profiles": 4,
+    "msbuild_profiles": 4,
+    "msbuild_builds": 8,
+    "msbuild_restores": 8,
+    "cil_equal": 682,
+    "whole_pe_equal": 0,
+    "new_builds": 0,
+    "native_windows": false
+  },
+  "canonical": false
+}

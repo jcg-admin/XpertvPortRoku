@@ -1,0 +1,10 @@
+{
+  "plan_sha256": "cc358d8570d60c1bad6e55b6fc7d2e63def5b67c2d65b3e51d60fb77e3c2a08f",
+  "patch_sha256": "505f2fad912d7ffbb3beb703eb4dc272ad3e84ad3084f2d9857bc90d6fda7973",
+  "postimages_verified": 2,
+  "preimages_absent_on_original_and_current": true,
+  "git_apply_check": "pass",
+  "original_patch_applied": false,
+  "reason": "SDK/PE statements obsolete; doc/index.rst and dashboard have historical BLD07 registrations. Preserve original proposal; reconcile before active registration and independent evolution authority.",
+  "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853"
+}
