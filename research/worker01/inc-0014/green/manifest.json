@@ -1,0 +1,27 @@
+{
+  "fixtures": {
+    "forward": {
+      "prefix_sha256": "24af82332f4b3012413d6ee01f971347d07e08fbc0abfcf9cda1c1db83613e44",
+      "sha256": "cfa61ee6e16e023be4cbe7cc91146093911229644f7633a9f1582b1c1bad3bfd"
+    },
+    "remaining": {
+      "prefix_sha256": "6cb8b243a958ae6a9f09a63393bc68678ad5ffbe90a448476688a4836860a7c6",
+      "sha256": "825f701066138a43a2af80ca67fa9e0addcbe053586a6a24695f272bb6c4c4a0"
+    },
+    "reverse": {
+      "prefix_sha256": "542825467ec6d73415ccaa688ac77ebc4a2be96987ecd9c0a01246a1df0a1b0b",
+      "sha256": "84bb0add17777e51eb5f44f005c4b815051ced5a7179d1f278c5b6f18db54ca2"
+    }
+  },
+  "programs": {
+    "menu.brs": "6a2ccecbc7f8d55446e03d598a270fb4a3748b50398a79b213acfd479b4ca722",
+    "transport.brs": "282d52b8cf1a8e5c1d5a854f9886796c8d1b3c7a28948b2cea449ecba29dc8ce"
+  },
+  "revision": "worktree",
+  "sources": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": "045af49f67954b7fe4603bfe55a89518e8b97d9ec4127999f03f03e5578e4020",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": "2b09ba470c9c747b39aeb9015574b61c02c0909ece4d47a96315ceda96216f4a",
+    "XuperTV Roku vmanguangua fixed/source/b540f.brs": "8be09681de0ccaa9f11233360246b7d7deaacf5b66e1b426f2ea799a3907ca82",
+    "XuperTV Roku vmanguangua fixed/source/d29a3.brs": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481"
+  }
+}

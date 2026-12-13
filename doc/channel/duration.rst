@@ -86,3 +86,13 @@ Se reprodujeron RED [90,90,0], GREEN [90,0,0] y las 28 regresiones
 con brs 0.45.0; bsc 0.73.9 validó el canal integrado. La corrección
 rechaza ETag explícitamente contradictorios, sin demostrar adquisición
 nativa de cabeceras, validez de ETag débiles ni continuidad de PTS.
+
+Frontera de cabeceras (inc-0014)
+--------------------------------
+
+Once casos con dobles de ReadVodRange preservan las observaciones de
+rango y cancelación. Nombres ETag con distinta capitalización pueden
+conservar valores contradictorios en un mapa sensible a mayúsculas;
+el lector actual retiene el último. La representación nativa y política
+de repetición siguen pendientes. No se cambia la corrección de inc-0013
+ni se acredita identidad fuerte o continuidad PTS por ETag coincidente.

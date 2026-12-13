@@ -1,0 +1,6 @@
+[[90m09:28:04:227 PM[39m] No bsconfig.json file found, using default options
+[[90m09:28:04:234 PM[39m] Loading 0 plugins for cwd "/mnt/data/xpr-worker-01/intake-0026" []
+[[90m09:28:04:245 PM[39m] Parsing files
+[[90m09:28:06:282 PM[39m] Parsing files finished. ([34m2s33.874ms[39m)
+[[90m09:28:06:287 PM[39m] Validating project
+[[90m09:28:06:973 PM[39m] Validating project finished. ([34m684.999ms[39m)

@@ -1,0 +1,79 @@
+function FakeWait(ms, port)
+    m.ticks = m.ticks + 1
+    if m.ticks = port.cancelAt then m.top.cancelled = true
+    if m.ticks = 1 then return port.event
+    return invalid
+end function
+function BeginTransfer(path)
+    return true
+end function
+sub CancelTransfer()
+    m.calls = m.calls + 1
+end sub
+function HeaderValues()
+    return m.hdrs
+end function
+function CodeValue()
+    return m.code
+end function
+sub HeaderCase(id, headers, code, size, cancelAt)
+    m.top = {cancelled:false}
+    m.ticks = 0
+    m.testInfo = {size:size}
+    m.testReadOk = true
+    m.testData = []
+    if size <= 131072
+        for i = 1 to size
+            m.testData.Push(0)
+        end for
+    end if
+    ut = {AsyncGetToFile:BeginTransfer, AsyncCancel:CancelTransfer, calls:0}
+    ev = {GetResponseCode:CodeValue, GetResponseHeaders:HeaderValues, code:code, hdrs:headers}
+    value = ReadVodRange(ut, {event:ev, cancelAt:cancelAt}, "synthetic", 0&, 65535&)
+    etag = invalid
+    total = invalid
+    if value <> invalid
+        etag = value.etag
+        total = value.total
+    end if
+    keys = []
+    for each key in headers
+        keys.Push(key)
+    end for
+    etagBytes = invalid
+    if etag <> invalid
+        etagBytes = []
+        for i = 1 to Len(etag)
+            etagBytes.Push(Asc(Mid(etag, i, 1)))
+        end for
+    end if
+    print "@" + FormatJson({id:id, accepted:value<>invalid, etagBytes:etagBytes, total:total, headerKeys:keys, cancelCalls:ut.calls, ticks:m.ticks})
+end sub
+sub Main()
+    h = {"Content-Range":"bytes 0-999/1000", "eTaG":Chr(34) + "strong-a" + Chr(34)}
+    HeaderCase("H01-mixed-case", h, 206, 1000, -1)
+    h = {"content-range":"bytes 0-999/1000"}
+    HeaderCase("H02-missing", h, 206, 1000, -1)
+    h = {"content-range":"bytes 0-999/1000", "ETag":"W/" + Chr(34) + "weak-a" + Chr(34)}
+    HeaderCase("H03-weak", h, 206, 1000, -1)
+    h = CreateObject("roAssociativeArray")
+    h.SetModeCaseSensitive()
+    h["Content-Range"] = "bytes 0-999/1000"
+    h["ETag"] = Chr(34) + "strong-a" + Chr(34)
+    h["etag"] = Chr(34) + "strong-b" + Chr(34)
+    HeaderCase("H04-conflicting-case-variants", h, 206, 1000, -1)
+    h["etag"] = Chr(34) + "strong-a" + Chr(34)
+    HeaderCase("H05-identical-case-variants", h, 206, 1000, -1)
+    h = {"content-range":"bytes 0-999/1000", "ETag":Chr(34) + "strong-a" + Chr(34)}
+    HeaderCase("H06-status-200", h, 200, 1000, -1)
+    HeaderCase("H07-size-mismatch", h, 206, 999, -1)
+    HeaderCase("H08-cancel-before-admission", h, 206, 1000, 1)
+    h = {"content-range":"bytes 1-1000/1000", "ETag":Chr(34) + "strong-a" + Chr(34)}
+    HeaderCase("H09-wrong-start", h, 206, 1000, -1)
+    h = {"content-range":"bytes 0-999/1000", "ETag":Chr(34) + "strong-a" + Chr(34)}
+    HeaderCase("H10-oversize", h, 206, 131073, -1)
+    h = {"content-range":"bytes 0-999/1000"}
+    h["etag"] = Chr(34) + "strong-a" + Chr(34)
+    h["etag"] = Chr(34) + "strong-b" + Chr(34)
+    HeaderCase("H11-same-key-collapsed", h, 206, 1000, -1)
+end sub

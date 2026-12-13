@@ -92,6 +92,9 @@ sub init()
     m.menuSubCursor = 0
     m.menuRows = []
     m.menuSubItems = []
+    m.menuAudioKey = ""
+    m.menuAudioDirty = false
+    m.audioMenuPlaybackSerial = 0
     m.screenModeIdx = LoadPlayerPrefInt("screen_mode", 0, 0, 4)
     m.subSizeIdx    = LoadPlayerPrefInt("sub_size", 1, 0, 2)
     m.hardwareInfo = Hardware_Detect()
@@ -1016,6 +1019,7 @@ sub StartTsAudioProxy(url as String, headers as Dynamic, audioInfo as String, ta
     t.ObserveField("error", "OnTsProxyError")
     t.ObserveField("detectedTracksJson", "OnTsProxyTracks")
     m.tsProxyTask = t
+    m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
     t.control = "RUN"
 end sub
 sub StopTsProxy()
@@ -1057,12 +1061,19 @@ sub OnTsProxyTracks(event as Object)
     if not src.isSameNode(m.tsProxyTask) then return
     if src.generation <> m.vodGen then return
     raw = SafeStr(event.GetData())
-    if raw <> ""
-        parsed = ParseJson(raw)
-        if type(parsed) = "roArray" then m.tsAudioTracks = parsed
-    end if
+    ' Una notificación anterior no debe mezclar inventario antiguo con
+    ' el índice actual. Los campos de Task no son una transacción nativa.
+    currentRaw = src.detectedTracksJson
+    if currentRaw = invalid or raw <> currentRaw then return
+    if raw = "" then return
+    parsed = ParseJson(raw)
+    if type(parsed) <> "roArray" then return
     selIdx = src.selectedAudioIdx
-    if selIdx <> invalid and selIdx >= 0 then m.tsActiveAudioIdx = selIdx
+    if raw <> src.detectedTracksJson then return
+    if selIdx = invalid then return
+    if selIdx < -1 or selIdx >= parsed.Count() then return
+    m.tsAudioTracks = parsed
+    m.tsActiveAudioIdx = selIdx
     if m.menuOpen then RenderPlayerMenu()
 end sub
 function TryNextVodVariant(reason as String) as Boolean
@@ -1579,6 +1590,7 @@ sub PlayUrl(url as String, headers = invalid as Dynamic, isLive = true as Boolea
     end if
     if isLive then m.acceptLiveVideoEvents = true
     if m.top.displayMode = "fullscreen" then ApplyScreenFormat()
+    m.audioMenuPlaybackSerial = m.audioMenuPlaybackSerial + 1
     m.video.content = content
     m.video.control = "play"
     if not m.menuOpen then ShowOSD()
@@ -2148,6 +2160,8 @@ function ClosePlayerMenu(dummy = "" as Dynamic) as Boolean
     end if
     m.menuOpen = false
     m.menuSubMode = ""
+    m.menuAudioKey = ""
+    m.menuAudioDirty = false
     m.top.menuOpen = false
     return true
 end function
@@ -2272,7 +2286,7 @@ function GetAudioChoices() as Object
     end if
     if items.Count() <= 1 and m.osdMode = "vod" and m.tsSelectable = true and m.playingBridge <> true
         tsList = m.tsAudioTracks
-        if tsList = invalid or tsList.Count() <= 1
+        if tsList = invalid
             vt = VodVariantAudioTokens()
             if vt.Count() > 1
                 tsList = []
@@ -2672,6 +2686,29 @@ sub QuickCycleRow(rowId as String, stepDir as Integer)
     end if
 end sub
 
+function AudioKeyPart(value as Dynamic) as String
+    raw = SafeStr(value)
+    return Len(raw).ToStr() + ":" + raw
+end function
+
+function AudioMenuKey(items as Object) as String
+    key = AudioKeyPart(m.osdMode) + AudioKeyPart(m.vodGen) + AudioKeyPart(m.liveGen)
+    key = key + AudioKeyPart(m.audioMenuPlaybackSerial)
+    key = key + AudioKeyPart(m.vodVariantIdx) + AudioKeyPart(m.vodUrlIdx)
+    for each item in items
+        key = key + AudioKeyPart(item.kind) + AudioKeyPart(item.trackId)
+        key = key + AudioKeyPart(item.idx) + AudioKeyPart(item.varIdx)
+        key = key + AudioKeyPart(item.mediaCode) + AudioKeyPart(item.label)
+    end for
+    key = key + "|"
+    if m.tsAudioTracks <> invalid
+        for each track in m.tsAudioTracks
+            key = key + AudioKeyPart(track.idx) + AudioKeyPart(track.pid) + AudioKeyPart(track.lang)
+        end for
+    end if
+    return key
+end function
+
 function HandleMenuKey(key as String) as Boolean
     if not m.menuOpen then return false
     m.menuRows = BuildPlayerMenuRows()
@@ -2681,6 +2718,15 @@ function HandleMenuKey(key as String) as Boolean
 
     if m.menuSubMode <> ""
         m.menuSubItems = GetSubListForMode(m.menuSubMode)
+        if m.menuSubMode = "audio" and key = "OK"
+            currentKey = AudioMenuKey(m.menuSubItems)
+            if m.menuAudioDirty or m.menuAudioKey <> currentKey
+                RenderPlayerMenu()
+                m.menuAudioDirty = false
+                return true
+            end if
+            if m.video = invalid or m.video.content = invalid then return true
+        end if
         if m.menuSubItems.Count() = 0
             m.menuSubMode = ""
             RenderPlayerMenu()
@@ -2696,10 +2742,12 @@ function HandleMenuKey(key as String) as Boolean
         else if key = "up"
             m.menuSubCursor = (m.menuSubCursor - 1 + m.menuSubItems.Count()) mod m.menuSubItems.Count()
             RenderPlayerMenu()
+            m.menuAudioDirty = false
             return true
         else if key = "down"
             m.menuSubCursor = (m.menuSubCursor + 1) mod m.menuSubItems.Count()
             RenderPlayerMenu()
+            m.menuAudioDirty = false
             return true
         else if key = "OK"
             chosen = m.menuSubItems[m.menuSubCursor]
@@ -2788,6 +2836,10 @@ sub RenderPlayerMenu()
     scrim.width = 1920 : scrim.height = 1080 : scrim.color = "0x05060C99"
 
     hasSub = (m.menuSubMode <> "")
+    if m.menuSubMode <> "audio"
+        m.menuAudioKey = ""
+        m.menuAudioDirty = false
+    end if
     MAIN_W = 810
     SUB_W  = 590
     GAP_X  = 24
@@ -2878,6 +2930,11 @@ sub RenderPlayerMenu()
 
     if hasSub
         m.menuSubItems = GetSubListForMode(m.menuSubMode)
+        if m.menuSubMode = "audio"
+            currentKey = AudioMenuKey(m.menuSubItems)
+            if m.menuAudioKey <> "" and m.menuAudioKey <> currentKey then m.menuAudioDirty = true
+            m.menuAudioKey = currentKey
+        end if
         SUB_X = PANEL_X + MAIN_W + GAP_X
         VISIBLE_SUB = 7
         if m.menuSubCursor >= m.menuSubItems.Count() then m.menuSubCursor = m.menuSubItems.Count() - 1

@@ -1,0 +1,55 @@
+{
+  "instruction_sha256": "04ff911858b1975964001b117cd58e5f7f96557de4b8557a0e4ace8dad05c718",
+  "coord_archive_sha256": "f357c2c421cd0d0b46f6be8fa8946e2cbd6f06a3b23e46c4ef067fdab5366700",
+  "recovery": {
+    "status": "pass",
+    "archive_sha256": "f357c2c421cd0d0b46f6be8fa8946e2cbd6f06a3b23e46c4ef067fdab5366700",
+    "parent_archive_sha256": "669b94ff5e13c783b6e3468b799b398c2867f8737447e997eb26e314bf723f5d",
+    "members": 37,
+    "checksums_verified": 36,
+    "manifest_entries_verified": 35,
+    "files_verified": 1507,
+    "head": "2ee618bf774ba5f15d9a013ddba1b32bf974fa14",
+    "tree": "8ba54c4763b7ccf744379919775fdb5881905e0b",
+    "canonical_unchanged": true,
+    "recovered_clean": true
+  },
+  "authority": {
+    "id": "XPR-COORD-0026-BLD07",
+    "baseline": "0223bb885b12078b1bc9ca9277374be141f4a7d0",
+    "policy_path": "research/workspace-evolution.json",
+    "policy_sha256": "a9d579105caff6314fe98d3321b1dc794f6e14d02827e10a41d9b58a38e9ca87",
+    "policy_records": 135,
+    "effective_commit": "2ee618bf774ba5f15d9a013ddba1b32bf974fa14",
+    "prior_records": 416,
+    "records": 605,
+    "prior_policy_sha256": "893e9900eb6a31222943a561b818c41a4432a13be7bf84b2f46ee38e9bdbfc6a",
+    "transition": "W01 R04 source and document evolution, preserving all historical records; AP and PE transitions not applied",
+    "boundaries": "local Git identity, no native Roku or PE"
+  },
+  "runtimes": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "brs": "0.45.0",
+    "bsc": "0.73.9",
+    "installation": "reused private verified installations inc-0013"
+  },
+  "sources": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "before_sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+      "after_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": {
+      "before_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+      "after_sha256": "47aa5242fd273f0ea52d049080c8336462d32c3e6ff9e1be7015b764453cc157"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs": {
+      "before_sha256": "4d245e503f2b0b888393a5841e503ae2550f37f8f78d03c664613800e379ec65",
+      "after_sha256": "4d245e503f2b0b888393a5841e503ae2550f37f8f78d03c664613800e379ec65"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml": {
+      "before_sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+      "after_sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7"
+    }
+  }
+}

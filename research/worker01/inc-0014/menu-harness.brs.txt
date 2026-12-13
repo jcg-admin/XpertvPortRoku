@@ -1,0 +1,108 @@
+function NewVisual(kind)
+    return {}
+end function
+function NoChildren(count, start)
+    return []
+end function
+sub DropChildren(children)
+end sub
+function FormatMenuText(s, px, bold)
+    return {}
+end function
+function THEME_ACCENT()
+    return "0xFFFFFFFF"
+end function
+function THEME_ACCENT_LT()
+    return "0xFFFFFFFF"
+end function
+function THEME_MUTED()
+    return "0xFFFFFFFF"
+end function
+sub InitMenu()
+    InitializeCase()
+    m.top = {channelName: "Synthetic", isFavorite: false}
+    m.playerMenu = {CreateChild: NewVisual, GetChildren: NoChildren, RemoveChildren: DropChildren}
+    m.menuMode = "vod"
+    m.menuCursor = 2
+    m.menuSubMode = "audio"
+    m.menuSubCursor = 0
+    m.menuSubItems = []
+    m.screenModeIdx = 0
+    m.subSizeIdx = 1
+    m.subOffset = 0
+    m.subLangIdx = -1
+    m.nativeSubTrack = ""
+    m.vodSubs = []
+    m.liveGen = 3
+    m.audioMenuPlaybackSerial = 1
+    m.menuAudioKey = ""
+    m.menuAudioDirty = false
+    m.video.availableAudioTracks = NativeForward()
+    m.video.audioTrack = "native-b"
+end sub
+sub ShowMenuCase(name)
+    print "@" + FormatJson({id: name, chosen: m.video.audioTrack, target: m.vodTargetAudioIdx, launches: m.launches, manual: m.manualAudioSet, submode: m.menuSubMode, cursor: m.menuSubCursor, count: m.menuSubItems.Count(), active: m.tsActiveAudioIdx})
+end sub
+sub Main()
+    InitMenu()
+    RenderPlayerMenu()
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M01")
+    InitMenu()
+    RenderPlayerMenu()
+    m.video.availableAudioTracks = NativeReverse()
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M02")
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M03")
+    InitMenu()
+    RenderPlayerMenu()
+    m.video.availableAudioTracks = [{Track: "native-b", Language: "spa"}]
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M04")
+    InitMenu()
+    RenderPlayerMenu()
+    m.vodGen = 9
+    m.video.content = {url: "successor"}
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M05")
+    InitMenu()
+    RenderPlayerMenu()
+    m.audioMenuPlaybackSerial = 2
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M06")
+    InitMenu()
+    m.video.availableAudioTracks = []
+    m.tsSelectable = true
+    m.tsProxyTask.detectedTracksJson = ForwardJson()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ForwardJson()))
+    RenderPlayerMenu()
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ReverseJson()))
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M07")
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M08")
+    InitMenu()
+    m.video.availableAudioTracks = []
+    m.tsSelectable = true
+    m.tsProxyTask.detectedTracksJson = ForwardJson()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ForwardJson()))
+    RenderPlayerMenu()
+    m.tsProxyTask.detectedTracksJson = RemainingJson()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, RemainingJson()))
+    handled = HandleMenuKey("OK")
+    ShowMenuCase("M09")
+    InitMenu()
+    m.tsSelectable = true
+    m.video.availableAudioTracks = []
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ReverseJson()))
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ForwardJson()))
+    print "@" + FormatJson({id:"M10", tracks:m.tsAudioTracks, active:m.tsActiveAudioIdx})
+    InitMenu()
+    m.menuSubMode = ""
+    RenderPlayerMenu()
+    QuickCycleRow("audio", 1)
+    ShowMenuCase("M11")
+end sub

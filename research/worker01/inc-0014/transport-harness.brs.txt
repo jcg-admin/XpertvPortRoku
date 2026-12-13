@@ -1,0 +1,37 @@
+function writeObserved(buf as Object, offset as Integer, amount as Integer) as Integer
+    packet = []
+    for i = offset + 376 to offset + 563
+        packet.Push(buf[i])
+    end for
+    tracks = []
+    if m.topref.detectedTracksJson <> "" then tracks = ParseJson(m.topref.detectedTracksJson)
+    print "@" + FormatJson({id: m.ids.Shift(), packet: packet, tracks: tracks, selected: m.topref.selectedAudioIdx})
+    return amount
+end function
+sub StreamCase(blocks as Object, ids as Object)
+    m.crcTable = BuildMpeg2CrcTable()
+    m.pmtPid = -1
+    m.targetAudioIdx = 0
+    m.varTokens = []
+    m.reportedPmt = false
+    m.stopFlag = false
+    m.top = {stopReq: false, selectedAudioIdx: -1, detectedTracksJson: ""}
+    m.listener = {isReadable: noEvent}
+    allBytes = []
+    sizes = []
+    for each block in blocks
+        sizes.Push(block.Count())
+        for each value in block
+            allBytes.Push(value)
+        end for
+    end for
+    sizes.Push(0)
+    c = {topref: m.top, ids: ids, send: writeObserved, isException: noEvent}
+    up = {sizes: sizes, cursor: 0, bytes: allBytes, isReadable: readable, receive: readChunk}
+    result = StreamAndPatch(c, up, [], 0, 0)
+    print "@" + FormatJson({id: "end", remaining: c.ids.Count(), consumed: up.cursor, failed: m.sendFailed})
+end sub
+sub Main()
+FIXTURE_ARRAYS
+    StreamCase([forward, reverse, remaining], ["T01", "T03", "T05"])
+end sub
