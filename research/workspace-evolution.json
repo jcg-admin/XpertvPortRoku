@@ -1101,8 +1101,8 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 3536,
-        "sha256": "40c1e0bd41af2d55eb87dac0fad845aedae08d7cc2496b75859861ce3621885b"
+        "size": 3983,
+        "sha256": "7052aab5178e10d4a9e2389c385056d2e7f0799b1c82aad1dac758fa9206d6ab"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1413,8 +1413,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 29167,
-        "sha256": "3105ac8d852f496c88ac6f32d98de1fb4d374c83c1de2c1f546e245220fd8776"
+        "size": 29715,
+        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2565,8 +2565,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 29167,
-        "sha256": "3105ac8d852f496c88ac6f32d98de1fb4d374c83c1de2c1f546e245220fd8776"
+        "size": 29715,
+        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2949,10 +2949,82 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 29167,
-        "sha256": "3105ac8d852f496c88ac6f32d98de1fb4d374c83c1de2c1f546e245220fd8776"
+        "size": 29715,
+        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542"
       },
       "basis": "coord-0023 adjudicated evolution; historical bytes preserved"
+    },
+    {
+      "id": "build-engineering/coord-0023/doc/channel/toolchain.rst",
+      "record": {
+        "id": "build-engineering/coord-0023/doc/channel/toolchain.rst",
+        "path": "doc/channel/toolchain.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 14849,
+        "sha256": "35fd30d9b10ea89ee12ec621ff0bf95694bb68b0feb2fae05e3e1a41c9a2e2c7",
+        "provenance": "coord-0023",
+        "revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/toolchain.rst",
+        "recovery": "git show e833fabe3f3d5ad6e85a203c825ec8f9399aa891:doc/channel/toolchain.rst",
+        "access": "public"
+      },
+      "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
+      "active": {
+        "size": 15804,
+        "sha256": "f1421fb324665f0dc9700002002705999fff21f73af2baeba41ee7066d7cfec1"
+      },
+      "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
+    },
+    {
+      "id": "build-engineering/coord-0023/doc/project_manager/dashboard.rst",
+      "record": {
+        "id": "build-engineering/coord-0023/doc/project_manager/dashboard.rst",
+        "path": "doc/project_manager/dashboard.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 29167,
+        "sha256": "3105ac8d852f496c88ac6f32d98de1fb4d374c83c1de2c1f546e245220fd8776",
+        "provenance": "coord-0023",
+        "revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/dashboard.rst",
+        "recovery": "git show e833fabe3f3d5ad6e85a203c825ec8f9399aa891:doc/project_manager/dashboard.rst",
+        "access": "public"
+      },
+      "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
+      "active": {
+        "size": 29715,
+        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542"
+      },
+      "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
+    },
+    {
+      "id": "build-engineering/coord-0023/.agents/workspace/build-engineering/findings/result.md",
+      "record": {
+        "id": "build-engineering/coord-0023/.agents/workspace/build-engineering/findings/result.md",
+        "path": ".agents/workspace/build-engineering/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 3536,
+        "sha256": "40c1e0bd41af2d55eb87dac0fad845aedae08d7cc2496b75859861ce3621885b",
+        "provenance": "coord-0023",
+        "revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/build-engineering/findings/result.md",
+        "recovery": "git show e833fabe3f3d5ad6e85a203c825ec8f9399aa891:.agents/workspace/build-engineering/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
+      "active": {
+        "size": 3983,
+        "sha256": "7052aab5178e10d4a9e2389c385056d2e7f0799b1c82aad1dac758fa9206d6ab"
+      },
+      "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
     }
   ]
 }
