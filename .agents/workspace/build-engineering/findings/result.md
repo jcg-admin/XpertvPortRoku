@@ -81,3 +81,7 @@ Ambos árboles instalados coinciden exactamente con W03. Se conservan
 las propuestas pendientes: seis avisos exactos, procedencia anfitriona
 y autorizaciones externas. No se evalúan exportaciones de fixtures ni
 se emiten permisos compartidos. Nueva transición BLD07 sobre coord-0026.
+
+## coord-0028
+
+SDK/net48 originales recibidos y recuperados de Library. Ocho builds Roslyn, cuatro pares idénticos, ocho admisiones PE32, Restore MSBuild bloqueado por NuGet-Migrations. Evidencia en research/runs/coord-0028/. Sin ejecución Windows ni promoción.

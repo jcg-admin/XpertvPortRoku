@@ -1,0 +1,219 @@
+{
+  "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "reference": "coord-0027",
+  "csc_builds": 8,
+  "distinct_profiles": 4,
+  "identical_pairs": 4,
+  "pe32_checks": 8,
+  "msbuild_restore_failed": 8,
+  "msbuild_compiles": 0,
+  "results": [
+    {
+      "program": "Bridge",
+      "profile": "optimized",
+      "csc_pe": {
+        "bytes": 37376,
+        "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+        "machine": 332,
+        "coff_flags": 34,
+        "timestamp": 2509776339,
+        "magic": 267,
+        "linker": [
+          48,
+          0
+        ],
+        "subsystem": 2,
+        "dll_flags": 34112,
+        "certificate_bytes": 0,
+        "debug_directory": [
+          42492,
+          28
+        ],
+        "clr_flags": 1,
+        "entry_token": "06000012",
+        "entry_name": "Main",
+        "runtime": "v4.0.30319",
+        "methods": 76,
+        "assembly_refs": 5,
+        "manifest_resources": 0,
+        "clr_resource_directory": [
+          0,
+          0
+        ],
+        "sections": {
+          ".text": "9500930ba0c63d46db8062f7b713e15a59729cbcc755cb78125e4a10fed3d09b",
+          ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+          ".reloc": "e8032ee4c69dd3cf328ef997ddb8d108ee9ebdd00c1b76cbd36a507a8cddfae0"
+        }
+      },
+      "csc_admission": {
+        "manifest_resources": 0,
+        "directory": [
+          0,
+          0
+        ],
+        "image": {
+          "bytes": 37376,
+          "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66"
+        }
+      }
+    },
+    {
+      "program": "Installer",
+      "profile": "optimized",
+      "csc_pe": {
+        "bytes": 1539584,
+        "sha256": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+        "machine": 332,
+        "coff_flags": 34,
+        "timestamp": 3187348944,
+        "magic": 267,
+        "linker": [
+          48,
+          0
+        ],
+        "subsystem": 2,
+        "dll_flags": 34112,
+        "certificate_bytes": 0,
+        "debug_directory": [
+          1544764,
+          28
+        ],
+        "clr_flags": 1,
+        "entry_token": "06000036",
+        "entry_name": "Main",
+        "runtime": "v4.0.30319",
+        "methods": 94,
+        "assembly_refs": 7,
+        "manifest_resources": 1,
+        "clr_resource_directory": [
+          45804,
+          1498960
+        ],
+        "sections": {
+          ".text": "478e14e6b1bfd1c110f8e450cd7f1138b160abbb27fa03767c0507887355c5d9",
+          ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+          ".reloc": "3840787cb09694918df4adf129476ebf173c2e847ba97b19ddcc5a52e596505b"
+        }
+      },
+      "csc_admission": {
+        "token": "28000001",
+        "row_file_offset": 20198,
+        "name": "XuperTV-v3-fixed.zip",
+        "flags": 1,
+        "implementation": 0,
+        "offset": 0,
+        "directory_rva": 45804,
+        "directory_bytes": 1498960,
+        "length_prefix_file_offset": 38124,
+        "payload_file_offset": 38128,
+        "bytes": 1498949,
+        "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+      }
+    },
+    {
+      "program": "Bridge",
+      "profile": "diagnostic",
+      "csc_pe": {
+        "bytes": 39424,
+        "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+        "machine": 332,
+        "coff_flags": 34,
+        "timestamp": 2167365127,
+        "magic": 267,
+        "linker": [
+          48,
+          0
+        ],
+        "subsystem": 2,
+        "dll_flags": 34112,
+        "certificate_bytes": 0,
+        "debug_directory": [
+          44828,
+          28
+        ],
+        "clr_flags": 1,
+        "entry_token": "06000012",
+        "entry_name": "Main",
+        "runtime": "v4.0.30319",
+        "methods": 77,
+        "assembly_refs": 5,
+        "manifest_resources": 0,
+        "clr_resource_directory": [
+          0,
+          0
+        ],
+        "sections": {
+          ".text": "8c994d6dd245e8fb1b94484d7da806a607f3b544a3ef8775df345fa54f3797af",
+          ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+          ".reloc": "f854eb7e15f8bcbca0fc860ad410a0caaa755a07588b74d1d25083ac5c5b03f0"
+        }
+      },
+      "csc_admission": {
+        "manifest_resources": 0,
+        "directory": [
+          0,
+          0
+        ],
+        "image": {
+          "bytes": 39424,
+          "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2"
+        }
+      }
+    },
+    {
+      "program": "Installer",
+      "profile": "diagnostic",
+      "csc_pe": {
+        "bytes": 1541120,
+        "sha256": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+        "machine": 332,
+        "coff_flags": 34,
+        "timestamp": 2211722434,
+        "magic": 267,
+        "linker": [
+          48,
+          0
+        ],
+        "subsystem": 2,
+        "dll_flags": 34112,
+        "certificate_bytes": 0,
+        "debug_directory": [
+          1546452,
+          28
+        ],
+        "clr_flags": 1,
+        "entry_token": "06000036",
+        "entry_name": "Main",
+        "runtime": "v4.0.30319",
+        "methods": 94,
+        "assembly_refs": 7,
+        "manifest_resources": 1,
+        "clr_resource_directory": [
+          47492,
+          1498960
+        ],
+        "sections": {
+          ".text": "407807ab2fcd6775a83f075172ff14fd1f3a324bf25a0df092aaed8b857ee4b6",
+          ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+          ".reloc": "7bdd87458622a5db1e310e8bc7f3c3731e77501a047d1f4f924083952034614d"
+        }
+      },
+      "csc_admission": {
+        "token": "28000001",
+        "row_file_offset": 21666,
+        "name": "XuperTV-v3-fixed.zip",
+        "flags": 1,
+        "implementation": 0,
+        "offset": 0,
+        "directory_rva": 47492,
+        "directory_bytes": 1498960,
+        "length_prefix_file_offset": 39812,
+        "payload_file_offset": 39816,
+        "bytes": 1498949,
+        "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+      }
+    }
+  ],
+  "limitations": "Experimental candidates for exact prior authorized revision; not latest Roku source, not original historical PE equality; no Windows execution; no MSBuild effective Csc command or equivalence; private operation only."
+}

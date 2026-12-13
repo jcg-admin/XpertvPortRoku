@@ -553,3 +553,16 @@ reales de activación. Seis avisos exactos y procedencia/autorización de
 anfitrión pendientes. F02 y fachadas BLD04/BLD03 conservadas, cuatro PE
 pendientes. W01 inc-0013, W02 inc-0012, W03 inc-0011. X01 deshabilitada,
 X02 P0, X03 abierta, W03-C5-04 abierta. Sin N4 integral, N5 ni promoción.
+
+coord-0028: recepción y prueba privada .NET
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se recibieron los dos originales SDK 8.0.428 y net48 1.0.3 con
+identidades históricas exactas y recuperación desde Library. Roslyn
+emitió los cuatro candidatos experimentales de la revisión 74992ee0,
+dos veces por perfil con identidades iguales; los ocho controles PE32
+pasaron. Installer contiene el recurso autorizado y Bridge carece de
+recursos administrados. MSBuild inicia y evalúa el proyecto, pero Restore
+falla por el mutex NuGet-Migrations del entorno. No se ejecutó Windows,
+no se acreditó equivalencia histórica ni se activó AP compartida.
+Consultar ``research/runs/coord-0028/build-summary.json``.

@@ -350,3 +350,16 @@ control de entorno Node previo a las sondas de versión y activación.
 La restauración privada no equivale a admisión de licencias, procedencia
 anfitriona ni activación compartida. BLD04 y la fachada PE32 v2 conservan
 sus identidades; no se ejecutó MSBuild ni Roslyn. Véase :doc:`operational-profiles`.
+
+coord-0028: recepción y prueba privada .NET
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se recibieron los dos originales SDK 8.0.428 y net48 1.0.3 con
+identidades históricas exactas y recuperación desde Library. Roslyn
+emitió los cuatro candidatos experimentales de la revisión 74992ee0,
+dos veces por perfil con identidades iguales; los ocho controles PE32
+pasaron. Installer contiene el recurso autorizado y Bridge carece de
+recursos administrados. MSBuild inicia y evalúa el proyecto, pero Restore
+falla por el mutex NuGet-Migrations del entorno. No se ejecutó Windows,
+no se acreditó equivalencia histórica ni se activó AP compartida.
+Consultar ``research/runs/coord-0028/build-summary.json``.

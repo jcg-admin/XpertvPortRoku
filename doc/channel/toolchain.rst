@@ -335,3 +335,16 @@ README (errno e isarray). Los seis avisos exactos restantes requieren
 revisión; truncate-utf8-bytes declara WTFPL, no MIT. Los recibos npm
 acreditan identidad de los originales, no procedencia del anfitrión.
 Véanse los resultados de research/runs/coord-0027/.
+
+coord-0028: recepción y prueba privada .NET
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se recibieron los dos originales SDK 8.0.428 y net48 1.0.3 con
+identidades históricas exactas y recuperación desde Library. Roslyn
+emitió los cuatro candidatos experimentales de la revisión 74992ee0,
+dos veces por perfil con identidades iguales; los ocho controles PE32
+pasaron. Installer contiene el recurso autorizado y Bridge carece de
+recursos administrados. MSBuild inicia y evalúa el proyecto, pero Restore
+falla por el mutex NuGet-Migrations del entorno. No se ejecutó Windows,
+no se acreditó equivalencia histórica ni se activó AP compartida.
+Consultar ``research/runs/coord-0028/build-summary.json``.
