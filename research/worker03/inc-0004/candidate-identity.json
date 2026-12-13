@@ -1,0 +1,7 @@
+{
+  "path": "build/toolchain/offline_provision.py",
+  "base_revision": "43ee0c134b077022a2fd040e75dabf980eca6a04",
+  "preimage_sha256": "8339d0724fda7f4a59d2b631bae2bf90068e0943b9b3c385c8a0608ebf702a6f",
+  "postimage_sha256": "61f28b11bccd17225c59518db5e1c1bafcda54036bf11b52276ca4b9f52bc25b",
+  "state": "candidate_pending_coordinator_and_real_runtime"
+}

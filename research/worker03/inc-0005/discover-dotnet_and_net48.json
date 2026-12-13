@@ -1,0 +1,23 @@
+{
+  "lot": "dotnet_and_net48",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "qualified": false,
+  "tools": {},
+  "dotnet": {
+    "required": "8.0.428",
+    "searched_roots": [
+      "/home/oai/.dotnet",
+      "/home/oai/.local/share/dotnet",
+      "/usr/share/dotnet",
+      "/usr/lib/dotnet",
+      "/usr/local/share/dotnet",
+      "/opt/dotnet"
+    ],
+    "candidates": [],
+    "selected": null
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "assignment": "XPR-W03-A0001",
+  "instruction": "XPR-W03-CONT-0011-01 1.0.0",
+  "integrated": "xpr-integrated-0009",
+  "local_parent": "51dfc34e0a3a370b62a1b6d28908656c6971ab24",
+  "Q01": "partial: cache originals recovered; metadata closure verified; candidate locked per group",
+  "Q02": "four pending; concrete dependencies and expected identities recorded; no builds",
+  "Q03": "cross-revision source and generated C# identity checks; no runtime execution",
+  "X01": "open",
+  "X02": "open_P0",
+  "X03": "open",
+  "W03-C5-04": "partial native inventory and declared tags; effective SDK/wheel/runtime qualification open",
+  "new_tests": {
+    "python_group_metadata": 6,
+    "candidate_integration_mocked": 3,
+    "total_pass": 9
+  },
+  "originals": {
+    "required": 287,
+    "verified_private": 34,
+    "not_recovered": 253,
+    "authorized": 0,
+    "installed": 0,
+    "groups": {
+      "brs": {
+        "required": 176,
+        "verified_private": 20,
+        "authorized": 0,
+        "installed": 0
+      },
+      "bsc": {
+        "required": 100,
+        "verified_private": 22,
+        "authorized": 0,
+        "installed": 0
+      },
+      "dotnet_and_net48": {
+        "required": 2,
+        "verified_private": 0,
+        "authorized": 0,
+        "installed": 0
+      },
+      "ilspy": {
+        "required": 1,
+        "verified_private": 0,
+        "authorized": 0,
+        "installed": 0
+      },
+      "plantuml": {
+        "required": 1,
+        "verified_private": 0,
+        "authorized": 0,
+        "installed": 0
+      },
+      "python_analysis": {
+        "required": 4,
+        "verified_private": 0,
+        "authorized": 0,
+        "installed": 0
+      },
+      "python_diagnostics": {
+        "required": 2,
+        "verified_private": 0,
+        "authorized": 0,
+        "installed": 0
+      },
+      "python_docs": {
+        "required": 29,
+        "verified_private": 0,
+        "authorized": 0,
+        "installed": 0
+      }
+    }
+  },
+  "N5": false,
+  "canonical": false
+}
