@@ -1,0 +1,68 @@
+{
+  "instructions": {
+    "XPR-W02-NATIVE-0011-01.md": "75b0a17b1c7f4011e44682f0645d3f11751195abffadc79d1c123ff414bcfef5",
+    "XPR-X02-NATIVE-0011-01.md": "d526046fef33c07fa27742897e57637c6a5b8b3e275bd92f81994fc032cb2e9c"
+  },
+  "parent": "worker-02-inc-0006",
+  "parent_head": "e8ddebba8f55f01a8cd5e1d621f38cccc20f334c",
+  "integrated_reference": "xpr-integrated-0009",
+  "discovery": {
+    "PATH": "/opt/apply_patch/bin:/opt/imagemagick/bin:/opt/pyvenv/bin:/usr/local/swift/usr/bin:/usr/local/go/bin:/opt/nvm/versions/node/v22.16.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/.sdkman/candidates/kotlin/current/bin",
+    "DOTNET_ROOT": null,
+    "XPR_TOOLS": null,
+    "home": "/home/oai",
+    "additional_search_roots": [
+      "/home/oai",
+      "/opt",
+      "/usr/share",
+      "/usr/local/share",
+      "/mnt/data",
+      "/tmp"
+    ],
+    "matching_dotnet_csc_or_archive_paths": 0,
+    "dotnet_info_executed": false
+  },
+  "acquisition": [
+    {
+      "name": "dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "curl_options": [
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "90",
+        "-fSL"
+      ],
+      "exit": 6,
+      "observed_error": "Could not resolve host: builds.dotnet.microsoft.com",
+      "bytes_recovered": 0,
+      "retry": false
+    },
+    {
+      "name": "net48.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg",
+      "curl_options": [
+        "--proto",
+        "=https",
+        "--proto-redir",
+        "=https",
+        "--connect-timeout",
+        "8",
+        "--max-time",
+        "90",
+        "-fSL"
+      ],
+      "exit": 6,
+      "observed_error": "Could not resolve host: api.nuget.org",
+      "bytes_recovered": 0,
+      "retry": false
+    }
+  ],
+  "installation": false,
+  "authorization": "official acquisition permitted by retrieved adenda; host installation authorization not inferred",
+  "shared_scripts_modified": false
+}

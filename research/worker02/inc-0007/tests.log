@@ -1,0 +1,10 @@
+test_private_path_and_pins (test_native_profile.NativeProfileTests.test_private_path_and_pins) ... ok
+test_event_playlist_retains_every_segment (test_media_package_gaps.IndependentContracts.test_event_playlist_retains_every_segment) ... ok
+test_zip_central_directory_not_sufficient_for_crc (test_media_package_gaps.IndependentContracts.test_zip_central_directory_not_sufficient_for_crc) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.348s
+
+OK
+HLS EVENT ['seg_00000.ts', 'seg_00001.ts', 'seg_00002.ts', 'seg_00003.ts'] [2.0, 2.0, 2.0, 1.0]
+ZIP CRC 110242 central directory intact; CRC fails
