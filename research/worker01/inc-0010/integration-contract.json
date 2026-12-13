@@ -1,0 +1,24 @@
+{
+  "id": "XPR-W01-HIST-ZIP-0001",
+  "version": "1.0.0",
+  "status": "candidate_for_coordinator_and_W03",
+  "historical": {
+    "command": "python -B research/worker01/inc-0010/historical_builder.py REPO PROFILE OUTPUT",
+    "inputs": ["Git repository with fixed source revisions and blobs", "ART-003.json or ART-004.json version 1.0.0"],
+    "parameters": {"compression": "DEFLATE", "level": 6, "runtime_tested": "Python 3.13.5 / zlib 1.3.1", "max_entries": 128, "historical_entries": 72, "max_member_bytes": 2097152, "max_total_bytes": 8388608, "max_archive_bytes": 8388608, "max_expansion_ratio": 64},
+    "outputs": ["one new ZIP at explicit destination", "JSON stdout: id, entries, size, sha256, python, zlib"],
+    "errors": {"0": "candidate verified", "1": "rejected; no new published output", "2": "CLI argument error"},
+    "acceptance": "Separate oracle and original ZIP; compare complete bytes only after construction",
+    "limitations": "Historical profile supports ASCII names, flags 0, empty local and central extras, ZIP version 20, non-ZIP64; no universal ZIP validator or historical toolchain attribution"
+  },
+  "experimental": {
+    "authority": "build/profile.json; build/candidates.py; research/packages.py",
+    "target": "Channel.zip, distinct from ART-003 and ART-004",
+    "profile_inputs": "fixed Git revision, existing experimental profile and staging parameters",
+    "installer_resource": "XuperTV-v3-fixed.zip",
+    "required_contract": "W02 checks resource-table bytes and SHA-256 equal to the exact Channel.zip produced for that same profile and revision; not an experimental alias or historical ZIP hash",
+    "W03": "Use independent target with no .NET prerequisite; preserve staging/exclusions; qualify bsc separately; no active script modification here"
+  },
+  "historical_originals_not_constructor_inputs": true,
+  "runtime_qualification": false
+}

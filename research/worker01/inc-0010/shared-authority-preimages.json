@@ -1,0 +1,17 @@
+{
+  "doc/channel/build-engineering.rst": {
+    "before_sha256": "3df49ac779802618387dd84244c5f9af16b0bc594ef2f6f0d198084ebcf86ba2",
+    "after_sha256": "ade16a606a16b32056eb448a295a69bbb921426b4ffc921c6e64dcd427165dbe",
+    "blob": "1e0bc344a3fb78fb3a6e3c8f770826067b0ad754"
+  },
+  "doc/project_manager/dashboard.rst": {
+    "before_sha256": "07813399895d620111880c3b63b2a8b9ee9d8ee5b7c849ff2c5aa0a072df82df",
+    "after_sha256": "c1a035f4a190d650667e37137e8ef482e689f76592c5f8aedf6ff99e7b4a262d",
+    "blob": "f9ccbdef1a564e7c69de9a89dc706df1d562e4b6"
+  },
+  ".agents/workspace/roku-build-reconstruction/findings/result.md": {
+    "before_sha256": "83c08a77b0ec7daefa91bc5fea8c5b12f7d825a5917a34f311c0ff754528b6e8",
+    "after_sha256": "1d7da430d4b3baeba618046f21be3848a5cee4d10def4da8233db2af522d7c15",
+    "blob": "8248d6923d2bb2a74e2e23a62bb11d36a765476f"
+  }
+}

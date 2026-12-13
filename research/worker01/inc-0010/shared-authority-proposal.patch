@@ -1,0 +1,51 @@
+diff --git a/.agents/workspace/roku-build-reconstruction/findings/result.md b/.agents/workspace/roku-build-reconstruction/findings/result.md
+index 8248d69..6c49180 100644
+--- a/.agents/workspace/roku-build-reconstruction/findings/result.md
++++ b/.agents/workspace/roku-build-reconstruction/findings/result.md
+@@ -5,3 +5,12 @@ Los 12 registros del Worker se verificaron contra su commit.
+ El patch de cuatro autoridades se admitió con pre/postimágenes.
+ No se ejecutaron originales, PE, bsc/brs ni Roku.
+ El resultado histórico usa metadatos del original; no es build autónomo.
++
++## Propuesta W01 inc-0010
++
++Hecho: cuatro ZIP históricos idénticos, construidos desde Git y perfil,
++con aceptación externa posterior. Evidencia: research/worker01/inc-0010/
++autonomous-results.json. El constructor no recibe originales ni oráculo.
++Frontera: target experimental W03 y recurso CLR W02; X02 pendiente.
++No se acredita entorno histórico exacto, N4 integral ni N5.
++Actualizar manifiesto al recibir el commit efectivo y sus huellas.
+diff --git a/doc/channel/build-engineering.rst b/doc/channel/build-engineering.rst
+index 1e0bc34..f15e471 100644
+--- a/doc/channel/build-engineering.rst
++++ b/doc/channel/build-engineering.rst
+@@ -180,3 +180,13 @@ coinciden dentro de la revisión; 76 entradas, CRC, XML, rutas y
+ recursos aprobados. Los alias experimentales siguen siendo copias
+ de Channel.zip; bsc/brs y PE pendientes. Ver :doc:`reach` y
+ ``research/worker01/inc-0009/package-results.json``.
++
++Reconstrucción autónoma W01 (inc-0010)
++-------------------------------------
++
++ART-003 y ART-004 se reconstruyeron dos veces desde Git y perfiles
++declarativos, sin consultar sus ZIP originales durante la construcción.
++Las cuatro salidas coinciden byte a byte con su original. La evidencia
++y el contrato independiente están en research/worker01/inc-0010.
++No se identifica el entorno histórico exacto ni se acredita N4 integral.
++El target experimental sigue separado; W02 verifica su recurso CLR.
+diff --git a/doc/project_manager/dashboard.rst b/doc/project_manager/dashboard.rst
+index f9ccbde..6b73c9c 100644
+--- a/doc/project_manager/dashboard.rst
++++ b/doc/project_manager/dashboard.rst
+@@ -391,3 +391,11 @@ los resultados de FFmpeg/HTTP no acreditan comportamiento Roku.
+ BLD03/BLD05: PE pendientes. BLD07: discrepancia histórica abierta.
+ Últimos padres recibidos: W01 inc-0009, W02 inc-0007, W03 inc-0005.
+ Los padres locales posteriores publicados deben preservarse.
++
++BLD01/BLD04 · W01 inc-0010 (propuesta de recepción)
++--------------------------------------------------
++
++Reconstrucción autónoma: cuatro salidas históricas idénticas, perfiles
++declarativos, doce pruebas nuevas y cuatro controles de integración.
++Se conservan R01--R05 y X01--X03 abiertos; no se ejecutó BrightScript.
++Adjudicar target independiente, recurso CLR y actualización de actividad.
