@@ -1,0 +1,41 @@
+InstallerDirected.cs(16,50): warning SYSLIB0014: 'WebRequest.Create(string)' is obsolete: 'WebRequest, HttpWebRequest, ServicePoint, and WebClient are obsolete. Use HttpClient instead.' (https://aka.ms/dotnet-warnings/SYSLIB0014)
+127.0.0.1 - - [13/Dec/2026 21:59:15] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 21:59:16] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 21:59:16] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 21:59:16] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 21:59:17] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 21:59:17] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 21:59:17] "GET /fixture.mkv HTTP/1.1" 200 -
+{"audio_count": 6, "tags": [{"language": "por", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"language": "eng", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"language": "spa", "title": "Latino", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"language": "spa", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}, {"language": "fra", "ENCODER": "Lavc61.19.101 aac", "DURATION": "00:00:18.023000000"}], "boundary": "fixture only, not ProbeAudioTracks execution"}
+PASS RAW-LX-01
+PASS RAW-LX-02
+PASS RAW-LX-03
+PASS RAW-LX-04
+PASS RAW-LX-05
+PASS RAW-LX-06
+PASS RAW-LX-07
+PASS RAW-LX-08
+PASS RAW-LX-09
+PASS RAW-LX-10
+PASS RAW-LX-11
+PASS RAW-LX-12
+PASS RAW-LX-13
+PASS RAW-DUP-STARTSEC
+PASS BR-DICT
+PASS BR-AUDIO
+PASS BR-PROBE
+Solicitud Roku (1 fuentes)
+Listo [libx264]
+OBS BR-LOSS owner_preserved=True
+PASS BR-CANCEL-ABSENT
+PASS BR-SID
+Solicitud Roku (1 fuentes)
+Solicitud Roku (1 fuentes)
+Listo [libx264]
+Listo [libx264]
+OBS BR-OLD-ACCEPT status=200 successor_preserved=False
+CASE INSTALL-200-False OBS INSTALL status=200 OK body=Zml4dHVyZS1yZXNwb25zZQ==
+
+CASE INSTALL-503-False OBS INSTALL status=503 Service Unavailable body=Zml4dHVyZS1yZXNwb25zZQ==
+
+CASE INSTALL-503-True OBS INSTALL exception=System.Net.Http.HttpIOException status=503 Service Unavailable

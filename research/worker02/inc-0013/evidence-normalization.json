@@ -1,0 +1,26 @@
+[
+  {
+    "file": "directed.log",
+    "raw_sha256": "371288ebed3c7699939969594255adc541c1ded7f7d832aacb2a5ab25df62b2b",
+    "normalized_sha256": "a3251035a7107d6dbe7f7ad8c0b7c350c77252e0b0f8b3a06ca84e5ee77e0344",
+    "normalization": "only trailing whitespace per line and CRLF to LF"
+  },
+  {
+    "file": "extended.log",
+    "raw_sha256": "40c2fba0ef7c5c04d4e4ae68c67424de4b694da918539cc9311f6fe81626660c",
+    "normalized_sha256": "34bc5c361325aed862d1d4bebc3ee640ddc74a30343e73502e3179deb9b471a2",
+    "normalization": "only trailing whitespace per line and CRLF to LF"
+  },
+  {
+    "file": "directed.log",
+    "previous_sha256": "a3251035a7107d6dbe7f7ad8c0b7c350c77252e0b0f8b3a06ca84e5ee77e0344",
+    "normalized_sha256": "70b444c1d9e8fdf9df07b9bcdbbe6a2832b5add28591c0bbfda701496392d338",
+    "normalization": "remove extra blank lines at EOF"
+  },
+  {
+    "file": "extended.log",
+    "previous_sha256": "34bc5c361325aed862d1d4bebc3ee640ddc74a30343e73502e3179deb9b471a2",
+    "normalized_sha256": "b9d46199fcbb2e0c8aa8af28b4ef6c1584e68f5d201e075c8e13f91b79daf45e",
+    "normalization": "remove extra blank lines at EOF"
+  }
+]

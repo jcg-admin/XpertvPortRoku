@@ -1,0 +1,8 @@
+{
+  "instruction": "XPR-W02-BUILD-0028-01 1.0.0 (communication provided in chat)",
+  "standalone_instruction": "not located by exact-name search; no independent Markdown identity asserted",
+  "parent": "4d9da58c6e6146baff31d33153a0988da9b6efff",
+  "integrated_reference": "a6e6a15c1e55a3c30c3bb39dd7ff1b90099c44cc",
+  "build_sources": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "boundaries": ["No remote write; local Git and differential Library publication only", "No execution of historical or candidate Windows product EXEs", "No native Windows/STA execution", "CoreCLR probes use preexisting extracted bodies and declared adaptations", "No X01 enablement, canonical promotion, or new L6 claim", "No installation globally, no shared AP activation", "No additional priority harnesses or equivalent projects"]
+}

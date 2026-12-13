@@ -1,0 +1,53 @@
+{
+  "compiled": false,
+  "executed": false,
+  "fixture_resource": {
+    "bytes": 131,
+    "logical_name": "XuperTV-v3-fixed.zip",
+    "purpose": "STA synthetic resource only; not an authorized channel build",
+    "sha256": "d71a46e93d9d7db753f2460e320d6de49d350e2e5a9233b30151dcd903e5ecc5"
+  },
+  "limits": [
+    "No equivalencia de identidad generada histórica por nombre/token.",
+    "Sin OTA, lectura de configuración, acción de dispositivo o binding productivo.",
+    "Control de callback adaptado; no acredita dispatch sin instrumentación."
+  ],
+  "products": {
+    "XuperTvBridge.cs": {
+      "adapted_sha256": "7c47e3ad257202004b69169ee1dba040d17fb9c52812e311261656aa38a60419",
+      "harness": "NativeCallbackProbe.cs",
+      "harness_sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "preimage_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+      "substitutions": [
+        [
+          "new TcpListener(IPAddress.Any, DefaultPort)",
+          "new TcpListener(IPAddress.Loopback, 0)"
+        ],
+        [
+          "ThreadPool.QueueUserWorkItem(_ => HandleClient(client));",
+          "NativeCallbackProbe.Dispatch(_ => HandleClient(client), client, this);"
+        ]
+      ]
+    },
+    "XuperTvInstaller.cs": {
+      "adapted_sha256": "381524e65d0074b8b4358bb5048b39bc0521a843986ec97e2b545fcd56df9da2",
+      "harness": "NativeEntryProbe.cs",
+      "harness_sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "preimage_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+      "substitutions": [
+        [
+          "LoadSavedConfig();",
+          "/* fixture: no lectura de configuración local */"
+        ],
+        [
+          "this.Shown += (s, e) => CheckGitHubUpdate(false);",
+          "this.Shown += (s, e) => NativeEntryProbe.OnShown(this);"
+        ]
+      ]
+    }
+  },
+  "revision": "4d9da58c6e6146baff31d33153a0988da9b6efff",
+  "runtime": "Windows net48 STA, usuario descartable, red aislada; watchdog externo por proceso"
+}

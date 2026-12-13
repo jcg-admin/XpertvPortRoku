@@ -1,0 +1,172 @@
+[
+  {
+    "name": "NativeLifecycleProbe",
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:exe",
+      "-langversion:5",
+      "-deterministic+",
+      "-main:NativeLifecycleProbe",
+      "-out:/mnt/data/xpr-worker-02/exec0028/probes/native-out/NativeLifecycleProbe.exe",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/mscorlib.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Core.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Drawing.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Windows.Forms.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Web.Extensions.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Xml.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.IO.Compression.dll",
+      "-resource:/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/Channel.zip,XuperTV-v3-fixed.zip",
+      "/mnt/data/xpr-worker-02/exec0028/local/XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "/mnt/data/xpr-worker-02/exec0028/local/XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "/mnt/data/xpr-worker-02/exec0028/local/research/worker02/inc-0006/NativeLifecycleProbe.cs"
+    ],
+    "exit": 0,
+    "inputs": {
+      "/mnt/data/xpr-worker-02/exec0028/local/XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+      "/mnt/data/xpr-worker-02/exec0028/local/XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+      "/mnt/data/xpr-worker-02/exec0028/local/research/worker02/inc-0006/NativeLifecycleProbe.cs": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/Channel.zip": "d71a46e93d9d7db753f2460e320d6de49d350e2e5a9233b30151dcd903e5ecc5"
+    },
+    "executed": false,
+    "scope": "compile only, no Windows/STA execution",
+    "output_sha256": "daeea954abea27df1b723cbb5f77b7901ef278deafc45b6854b3f779f0e2aad6"
+  },
+  {
+    "name": "NativeOwnerProbe",
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:exe",
+      "-langversion:5",
+      "-deterministic+",
+      "-main:NativeOwnerProbe",
+      "-out:/mnt/data/xpr-worker-02/exec0028/probes/native-out/NativeOwnerProbe.exe",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/mscorlib.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Core.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Drawing.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Windows.Forms.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Web.Extensions.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Xml.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.IO.Compression.dll",
+      "-resource:/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/Channel.zip,XuperTV-v3-fixed.zip",
+      "/mnt/data/xpr-worker-02/exec0028/local/XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "/mnt/data/xpr-worker-02/exec0028/local/XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "/mnt/data/xpr-worker-02/exec0028/local/research/worker02/inc-0008/NativeOwnerProbe.cs"
+    ],
+    "exit": 0,
+    "inputs": {
+      "/mnt/data/xpr-worker-02/exec0028/local/XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+      "/mnt/data/xpr-worker-02/exec0028/local/XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+      "/mnt/data/xpr-worker-02/exec0028/local/research/worker02/inc-0008/NativeOwnerProbe.cs": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/Channel.zip": "d71a46e93d9d7db753f2460e320d6de49d350e2e5a9233b30151dcd903e5ecc5"
+    },
+    "executed": false,
+    "scope": "compile only, no Windows/STA execution",
+    "output_sha256": "8e1ea342ca80dfbb7b831120efc676979e52fbd66e4f0e4bbba5c8883b784a31"
+  },
+  {
+    "name": "NativeListenerProbe",
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:exe",
+      "-langversion:5",
+      "-deterministic+",
+      "-main:NativeListenerProbe",
+      "-out:/mnt/data/xpr-worker-02/exec0028/probes/native-out/NativeListenerProbe.exe",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/mscorlib.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Core.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Drawing.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Windows.Forms.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Web.Extensions.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Xml.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.IO.Compression.dll",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-listener/XuperTvBridge.cs",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-listener/NativeListenerProbe.cs"
+    ],
+    "exit": 0,
+    "inputs": {
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-listener/XuperTvBridge.cs": "438c43269ba2a3591dfd5d8a501bc3792cd11498edc21c5e141fd76ffc7ee78b",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-listener/NativeListenerProbe.cs": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+    },
+    "executed": false,
+    "scope": "compile only, no Windows/STA execution",
+    "output_sha256": "efb04945ac01ee7dd84356ee90236f7bc501a4fc77369ff96f3ae24aad0885fe"
+  },
+  {
+    "name": "NativeCallbackProbe",
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:exe",
+      "-langversion:5",
+      "-deterministic+",
+      "-main:NativeCallbackProbe",
+      "-out:/mnt/data/xpr-worker-02/exec0028/probes/native-out/NativeCallbackProbe.exe",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/mscorlib.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Core.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Drawing.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Windows.Forms.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Web.Extensions.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Xml.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.IO.Compression.dll",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/XuperTvBridge.cs",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/NativeCallbackProbe.cs"
+    ],
+    "exit": 0,
+    "inputs": {
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/XuperTvBridge.cs": "7c47e3ad257202004b69169ee1dba040d17fb9c52812e311261656aa38a60419",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/NativeCallbackProbe.cs": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062"
+    },
+    "executed": false,
+    "scope": "compile only, no Windows/STA execution",
+    "output_sha256": "e9e616bc8eb9408cf1b24ff5de023c51365ecabd30c95eed1a1c866ee01d38f5"
+  },
+  {
+    "name": "NativeEntryProbe",
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+      "-nologo",
+      "-nostdlib+",
+      "-target:exe",
+      "-langversion:5",
+      "-deterministic+",
+      "-main:NativeEntryProbe",
+      "-out:/mnt/data/xpr-worker-02/exec0028/probes/native-out/NativeEntryProbe.exe",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/mscorlib.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Core.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Drawing.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Windows.Forms.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Web.Extensions.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.Xml.dll",
+      "-r:/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8/System.IO.Compression.dll",
+      "-resource:/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/Channel.zip,XuperTV-v3-fixed.zip",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/XuperTvInstaller.cs",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/NativeEntryProbe.cs"
+    ],
+    "exit": 0,
+    "inputs": {
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/XuperTvInstaller.cs": "381524e65d0074b8b4358bb5048b39bc0521a843986ec97e2b545fcd56df9da2",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/NativeEntryProbe.cs": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+      "/mnt/data/xpr-worker-02/exec0028/probes/native-callbacks/Channel.zip": "d71a46e93d9d7db753f2460e320d6de49d350e2e5a9233b30151dcd903e5ecc5"
+    },
+    "executed": false,
+    "scope": "compile only, no Windows/STA execution",
+    "output_sha256": "df932e99828cf236dac792823b3642b088c5df2fde597a296701edb9f73decde"
+  }
+]

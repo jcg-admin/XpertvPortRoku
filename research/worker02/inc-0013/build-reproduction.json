@@ -1,0 +1,72 @@
+{
+  "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "images": [
+    {
+      "label": "Bridge-optimized-1",
+      "bytes": 37376,
+      "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+      "method_records": 76,
+      "matches_coord_0028": true,
+      "pe32_v2": true
+    },
+    {
+      "label": "Bridge-optimized-2",
+      "bytes": 37376,
+      "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+      "method_records": 76,
+      "matches_coord_0028": true,
+      "pe32_v2": true
+    },
+    {
+      "label": "Installer-optimized-1",
+      "bytes": 1539584,
+      "sha256": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+      "method_records": 94,
+      "matches_coord_0028": true,
+      "pe32_v2": true
+    },
+    {
+      "label": "Installer-optimized-2",
+      "bytes": 1539584,
+      "sha256": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+      "method_records": 94,
+      "matches_coord_0028": true,
+      "pe32_v2": true
+    },
+    {
+      "label": "Bridge-diagnostic-1",
+      "bytes": 39424,
+      "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+      "method_records": 77,
+      "matches_coord_0028": true,
+      "pe32_v2": true
+    },
+    {
+      "label": "Bridge-diagnostic-2",
+      "bytes": 39424,
+      "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+      "method_records": 77,
+      "matches_coord_0028": true,
+      "pe32_v2": true
+    },
+    {
+      "label": "Installer-diagnostic-1",
+      "bytes": 1541120,
+      "sha256": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+      "method_records": 94,
+      "matches_coord_0028": true,
+      "pe32_v2": true
+    },
+    {
+      "label": "Installer-diagnostic-2",
+      "bytes": 1541120,
+      "sha256": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+      "method_records": 94,
+      "matches_coord_0028": true,
+      "pe32_v2": true
+    }
+  ],
+  "all_8_match_coord": true,
+  "method_inventories_match": true,
+  "scope": "direct Roslyn only; MSBuild evaluation, no Restore or Build success"
+}

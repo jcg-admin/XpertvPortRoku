@@ -1,0 +1,10 @@
+{
+  "id": "XPR-COORD-0028-BLD07",
+  "baseline": "5a982c389cec4dac49448b258f5254cdfce6db62",
+  "policy_path": "research/workspace-evolution.json",
+  "policy_sha256": "1b507631e31f65e355fd562502f42f6815cbe103eafd9fb021875a5feb737d70",
+  "policy_records": 143,
+  "effective_commit": "a6e6a15c1e55a3c30c3bb39dd7ff1b90099c44cc",
+  "prior_records": 668,
+  "records": 698
+}
