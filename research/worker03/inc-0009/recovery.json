@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "archive_sha256": "503042507410c02d0f5501230eb3e1489f615fe1d42959fbf08a2045b417b2ff",
+  "parent_archive_sha256": "068bfe35712942ea6d91be6ac6afd5542847d88ca952e6df5a1f2b8987015028",
+  "members": 30,
+  "checksums_verified": 29,
+  "manifest_entries_verified": 28,
+  "files_verified": 1014,
+  "head": "037c2e137543e379d26672486f69796af0e73fbb",
+  "tree": "ef5bddf3f46b72a2fabc27892b17d263128090a2",
+  "canonical_unchanged": true,
+  "recovered_clean": true
+}

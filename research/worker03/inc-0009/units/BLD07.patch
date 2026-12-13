@@ -1,0 +1,734 @@
+diff --git a/.agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md b/.agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md
+new file mode 100644
+index 0000000..055e1ae
+--- /dev/null
++++ b/.agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md
+@@ -0,0 +1,15 @@
++# BLD07 — Evolución explícita del workspace
++
++Hecho: coord-0018 contiene ocho discrepancias registradas; los blobs
++históricos se recuperan con seis revisiones declaradas y dos revisiones
++corregidas. Se identificó además el manifiesto Desktop incompleto y su
++Frontera ausente. El candidato agrega campos, conserva siete registros y
++fija una autorización de evolución del README. Se exige huella externa
++de la política y se verifica el registro anterior íntegro. No se declara
++admisión de rutas modificadas arbitrariamente ni cierre de X02.
++
++Política propuesta: research/workspace-evolution.json, SHA-256
++70589ff462a3a2fe46f51c5d0bf9f41edd1a305710cafee81af99192df45ac28.
++La política vigente se verifica con huella externa; este hallazgo fija
++su identidad histórica sin convertir una política mutable en registro
++ordinario de bytes activos.
+diff --git a/.agents/workspace/desktop-build-resource/README.md b/.agents/workspace/desktop-build-resource/README.md
+index 3e034e8..89e466d 100644
+--- a/.agents/workspace/desktop-build-resource/README.md
++++ b/.agents/workspace/desktop-build-resource/README.md
+@@ -1,3 +1,9 @@
+ # Conciliación del recurso CLR
+ 
+ BLD01/03/04/05/06; W02, W01 y W03. Contrato de recurso por perfil; compilación y comprobación del PE emitido pendientes.
++
++## Frontera
++
++Pendiente: compilar Bridge e Installer con SDK y referencias autorizados,
++verificar la tabla CLR emitida y ejecutar los consumidores. Responsables:
++Worker-02 y Worker-03; sin cualificación N4 integral ni N5.
+diff --git a/.agents/workspace/desktop-build-resource/manifest.json b/.agents/workspace/desktop-build-resource/manifest.json
+index 7f703ce..92c9601 100644
+--- a/.agents/workspace/desktop-build-resource/manifest.json
++++ b/.agents/workspace/desktop-build-resource/manifest.json
+@@ -113,5 +113,32 @@
+       "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:doc/channel/desktop_delta.rst",
+       "access": "public"
+     }
++  ],
++  "integration": {
++    "status": "PRESERVED_AS_EVIDENCE",
++    "commit": "a3981faaf5d2f7868a47d081df048f70688ef306"
++  },
++  "reproduction": "Recuperar registros de coord-0016 y consultar resource-replay.json.",
++  "limitations": "Sin compilación ni ejecución C#; no N4 integral ni N5.",
++  "disposition": "PRESERVED_AS_EVIDENCE",
++  "results": "Siete registros de evidencia existentes; recurso CLR histórico y staging, no PE emitido.",
++  "references": [
++    "doc/channel/build-engineering.rst",
++    "doc/channel/desktop_delta.rst"
++  ],
++  "dependencies": [
++    "research/worker02/inc-0010/resource_contract.py"
++  ],
++  "evidence": [
++    "research/runs/coord-0016/resource-replay.json",
++    "research/runs/coord-0016/resource-build-contract.json"
++  ],
++  "target_authorities": [
++    "doc/channel/build-engineering.rst",
++    "doc/channel/desktop_delta.rst"
++  ],
++  "recovery": [
++    ".agents/workspace/desktop-build-resource/README.md",
++    "research/runs/coord-0016/disposition.json"
+   ]
+ }
+diff --git a/doc/channel/workspace-evolution.rst b/doc/channel/workspace-evolution.rst
+new file mode 100644
+index 0000000..e35a936
+--- /dev/null
++++ b/doc/channel/workspace-evolution.rst
+@@ -0,0 +1,32 @@
++Integridad de evidencia y evolución de autoridades
++==================================================
++
++XPR-W03-BUILD-0018-01, propuesta BLD07 sobre coord-0018. Los registros
++históricos no se sustituyen por las versiones activas. Para las ocho
++discrepancias adjudicadas se verifica el registro completo, la revisión
++ancestral, el blob Git, su tamaño y SHA-256. Dos revisiones declaradas
++requieren las correcciones efectivas preservadas por Coordinación.
++La política ``research/workspace-evolution.json`` fija cada identidad
++activa autorizada; el archivo de trabajo debe coincidir con HEAD y con
++esa identidad. Agregar una evolución exige una nueva adjudicación.
++
++El manifiesto de desktop-build-resource carecía de diez campos y de la
++sección Frontera. Se propone completarlos sin sustituir sus siete
++registros; la novena autorización de evolución corresponde al README.
++Los registros legados no evolucionados conservan su comprobación de
++bytes y la comparación íntegra contra la base coord-0018: su campo
++revision no siempre identifica el commit que introdujo el archivo.
++No se atribuye recuperación de ese blob a una revisión incorrecta.
++Los registros agregados sí deben recuperar sus bytes de revision:path.
++
++Ejecutar, después de adjudicar e incorporar las postimágenes::
++
++   python -B research/workspace.py --baseline REVISION_ANTERIOR \
++       --evolution-sha256 SHA256_ADJUDICADO_INDEPENDIENTEMENTE
++
++La huella de la política se comunica por separado y no se autoautoriza
++calculándola desde una copia no verificada. Una modificación posterior de
++una autoridad exige su propia identidad activa adjudicada; HEAD por sí
++solo no basta. Registrar productos después del commit real mediante el
++registrador de Worker-03, preservando los registros de Coordinación.
++No copiar el manifiesto experimental. BLD07 es independiente de X02.
+diff --git a/doc/index.rst b/doc/index.rst
+index b3804d4..475c221 100644
+--- a/doc/index.rst
++++ b/doc/index.rst
+@@ -32,6 +32,7 @@ XpertvPortRoku
+    channel/build
+    channel/build-engineering
+    channel/build-dependencies
++   channel/workspace-evolution
+    channel/groups
+    channel/recovery
+    channel/pipes
+diff --git a/research/register_workspace_products.py b/research/register_workspace_products.py
+new file mode 100644
+index 0000000..234b271
+--- /dev/null
++++ b/research/register_workspace_products.py
+@@ -0,0 +1,60 @@
++"""Agrega productos adjudicados al manifiesto vigente, después del commit."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++
++MANIFEST = '.agents/workspace/build-engineering/manifest.json'
++
++
++def register(root, plan):
++    root = root.resolve()
++    def git(*args):
++        return subprocess.check_output(['git', *args], cwd=root)
++    head = git('rev-parse', 'HEAD').decode().strip()
++    subprocess.run(['git', 'merge-base', '--is-ancestor', plan['head'], head],
++                   cwd=root, check=True)
++    path = root / MANIFEST
++    old = git('show', head + ':' + MANIFEST)
++    if path.resolve() != path or path.read_bytes() != old:
++        raise ValueError('Manifiesto vigente distinto de HEAD')
++    record = json.loads(old)
++    existing = {r['path'] for r in record['artifacts']}
++    changes = {r['path']: r for r in plan['changes']}
++    for rel in plan['register']:
++        if rel in existing or rel not in changes:
++            raise ValueError('Registro duplicado o sin adjudicación: ' + rel)
++        file = root / rel
++        if file.resolve() != file or not file.is_file():
++            raise ValueError('Ruta indirecta o ausente: ' + rel)
++        data = git('show', head + ':' + rel)
++        digest = hashlib.sha256(data).hexdigest()
++        if data != file.read_bytes() or digest != changes[rel]['after']['sha256']:
++            raise ValueError('Postimagen distinta: ' + rel)
++        record['artifacts'].append(dict(
++            id='build-engineering/' + rel, path=rel,
++            type=file.suffix.lstrip('.') or 'text', role='evidencia W03 inc-0009',
++            size=len(data), sha256=digest, provenance='XPR-W03-BUILD-0018-01',
++            revision=head, status='verified_local_identity',
++            disposition='PRESERVED_AS_EVIDENCE', location=rel,
++            recovery='git show ' + head + ':' + rel, access='public'))
++        existing.add(rel)
++        if rel.startswith('doc/') and rel not in record['target_authorities']:
++            record['target_authorities'].append(rel)
++    path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n')
++    return {'revision': head, 'prior_records': len(json.loads(old)['artifacts']),
++            'new_records': len(plan['register']),
++            'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
++
++
++if __name__ == '__main__':
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('root', type=Path)
++    p.add_argument('plan', type=Path)
++    p.add_argument('--plan-sha256', required=True)
++    a = p.parse_args()
++    raw = a.plan.read_bytes()
++    if hashlib.sha256(raw).hexdigest() != a.plan_sha256:
++        p.error('Identidad de adjudicación distinta')
++    print(json.dumps(register(a.root, json.loads(raw)), indent=2))
+diff --git a/research/test_workspace_history.py b/research/test_workspace_history.py
+new file mode 100644
+index 0000000..6a6b34b
+--- /dev/null
++++ b/research/test_workspace_history.py
+@@ -0,0 +1,149 @@
++"""Contratos de recuperación versionada del registro BLD-F01."""
++import json
++import subprocess
++import unittest
++from unittest.mock import patch
++
++import workspace as ws
++
++
++class HistoricalRecordTest(unittest.TestCase):
++    def setUp(self):
++        self.root = ws.ROOT
++        self.folder = self.root / ws.BASE / 'artifact-qualification'
++        self.history = set(ws.git(self.root, 'rev-list', 'HEAD').splitlines())
++        data = json.loads((self.folder / 'manifest.json').read_text())
++        self.item = next(i for i in data['artifacts']
++                         if i['path'] == 'build/node-tools.sh')
++        self.path = self.root / self.item['path']
++
++    def test_actual_global_workspace(self):
++        activities, records = ws.verify(self.root, 'HEAD', ws.identity(
++            (self.root / ws.EVOLUTION_POLICY).read_bytes())['sha256'])
++        self.assertGreater(activities, 0)
++        self.assertGreater(records, 0)
++
++    def test_exact_record(self):
++        ws.verify_artifact_bytes(self.root, self.path, self.item, self.history)
++
++    def test_wrong_declared_revision(self):
++        item = dict(self.item, revision=ws.git(self.root, 'rev-parse', 'HEAD').strip())
++        with self.assertRaises(ValueError):
++            ws.verify_artifact_bytes(self.root, self.path, item, self.history)
++
++    def test_missing_historical_revision(self):
++        with self.assertRaises(ValueError):
++            ws.verify_artifact_bytes(self.root, self.path, self.item,
++                                     self.history - {'5650277f8bdb12a88536b7eaa0b4b86912c12211'})
++
++    def test_corrupted_historical_blob(self):
++        original = subprocess.check_output
++        def substitute(args, **kwargs):
++            if args[-1].startswith('5650277f8bdb12a88536b7eaa0b4b86912c12211:'):
++                return b'x' * self.item['size']
++            return original(args, **kwargs)
++        with patch.object(ws.subprocess, 'check_output', side_effect=substitute):
++            with self.assertRaises(ValueError):
++                ws.verify_artifact_bytes(self.root, self.path, self.item, self.history)
++
++    def test_corrupted_current_bytes(self):
++        original = type(self.path).read_bytes
++        def substitute(path):
++            data = original(path)
++            return b'x' * len(data) if path == self.path else data
++        with patch.object(type(self.path), 'read_bytes', substitute):
++            with self.assertRaises(ValueError):
++                ws.verify_artifact_bytes(self.root, self.path, self.item, self.history)
++
++    def test_verifier_historical_identity(self):
++        manifest = self.root / ws.BASE / 'workspace-integrity' / 'manifest.json'
++        item = next(i for i in json.loads(manifest.read_text())['artifacts']
++                    if i['path'] == 'research/workspace.py')
++        ws.verify_artifact_bytes(self.root, self.root / item['path'], item,
++                                 self.history)
++
++    def test_missing_current_file(self):
++        with patch.object(type(self.path), 'read_bytes',
++                          side_effect=FileNotFoundError('archivo perdido')):
++            with self.assertRaises(FileNotFoundError):
++                ws.verify_artifact_bytes(self.root, self.path, self.item,
++                                         self.history)
++
++    def test_unrelated_record_cannot_use_exception(self):
++        item = dict(self.item, id='other-record')
++        with self.assertRaises(ValueError):
++            ws.verify_artifact_bytes(self.root, self.path, item, self.history)
++
++    def test_evolved_document_records(self):
++        manifest = self.root / ws.BASE / 'build-engineering' / 'manifest.json'
++        items = json.loads(manifest.read_text())['artifacts']
++        for item in items:
++            if item['path'] in {
++                'doc/channel/build-engineering.rst',
++                'doc/channel/build-dependencies.rst',
++                '.agents/workspace/build-engineering/findings/result.md',
++            }:
++                ws.verify_artifact_bytes(self.root, self.root / item['path'],
++                                         item, self.history)
++
++    def test_evolved_document_wrong_revision(self):
++        manifest = self.root / ws.BASE / 'build-engineering' / 'manifest.json'
++        item = next(i for i in json.loads(manifest.read_text())['artifacts']
++                    if i['path'] == 'doc/channel/build-engineering.rst')
++        bad = dict(item, revision=ws.git(self.root, 'rev-parse', 'HEAD').strip())
++        with self.assertRaises(ValueError):
++            ws.verify_artifact_bytes(self.root, self.root / item['path'],
++                                     bad, self.history)
++
++
++    def test_all_adjudicated_records(self):
++        policy = ws.evolution_policy(self.root, self.history)
++        self.assertEqual(len(policy), 9)
++        for entry in policy.values():
++            item = entry['record']
++            ws.verify_artifact_bytes(self.root, self.root / item['path'],
++                                     item, self.history, policy)
++
++    def test_active_commit_not_automatically_admitted(self):
++        original = ws.blob_bytes
++        def substitute(root, rev, rel):
++            if rev == 'HEAD' and rel == self.item['path']:
++                return b'unapproved committed version'
++            return original(root, rev, rel)
++        with patch.object(ws, 'blob_bytes', side_effect=substitute):
++            with self.assertRaisesRegex(ValueError, 'no autorizada'):
++                ws.verify_artifact_bytes(self.root, self.path, self.item,
++                                         self.history)
++
++    def test_modified_historical_record(self):
++        for field, value in [('sha256', '0'*64), ('role', 'substituted')]:
++            with self.subTest(field=field), self.assertRaises(ValueError):
++                ws.verify_artifact_bytes(self.root, self.path,
++                                         dict(self.item, **{field: value}),
++                                         self.history)
++
++    def test_policy_not_committed(self):
++        original = ws.blob_bytes
++        def substitute(root, rev, rel):
++            if rel == ws.EVOLUTION_POLICY:
++                return b'{}'
++            return original(root, rev, rel)
++        with patch.object(ws, 'blob_bytes', side_effect=substitute):
++            with self.assertRaisesRegex(ValueError, 'no confirmada'):
++                ws.evolution_policy(self.root, self.history)
++
++    def test_indirect_path(self):
++        with self.assertRaisesRegex(ValueError, 'ruta indirecta'):
++            ws.verify_artifact_bytes(self.root, self.path.parent / '..' /
++                                     'build' / 'node-tools.sh', self.item,
++                                     self.history)
++
++    def test_independent_authorization_required(self):
++        with self.assertRaisesRegex(ValueError, 'independiente'):
++            ws.verify(self.root, 'HEAD')
++        with self.assertRaisesRegex(ValueError, 'autorización distinto'):
++            ws.verify(self.root, 'HEAD', '0'*64)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/research/workspace-evolution.json b/research/workspace-evolution.json
+new file mode 100644
+index 0000000..a54d432
+--- /dev/null
++++ b/research/workspace-evolution.json
+@@ -0,0 +1,222 @@
++{
++  "authority": "XPR-W03-BUILD-0018-01 / coord-0018",
++  "base": "037c2e137543e379d26672486f69796af0e73fbb",
++  "records": [
++    {
++      "id": "artifact-qualification/build/node-tools.sh",
++      "record": {
++        "id": "artifact-qualification/build/node-tools.sh",
++        "path": "build/node-tools.sh",
++        "type": "sh",
++        "role": "revalidación",
++        "size": 593,
++        "sha256": "5dce7afdd5539c1fe3ec2dffa4936a5994c215b2d1dbc924230e36eb20f32e7f",
++        "provenance": "XPR-EXEC-03",
++        "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
++        "status": "verified",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": "build/node-tools.sh",
++        "recovery": "git show HEAD:build/node-tools.sh",
++        "access": "public"
++      },
++      "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
++      "active": {
++        "size": 881,
++        "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d"
++      },
++      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++    },
++    {
++      "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",
++      "record": {
++        "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",
++        "path": ".agents/workspace/build-engineering/findings/result.md",
++        "type": "md",
++        "role": "control o evidencia",
++        "size": 1857,
++        "sha256": "0290617fbd3fbd2c22e482aa97b4b89448ee6274ca1b22c58025f804546bc80c",
++        "provenance": "coord-0014",
++        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": ".agents/workspace/build-engineering/findings/result.md",
++        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:.agents/workspace/build-engineering/findings/result.md",
++        "access": "public"
++      },
++      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
++      "active": {
++        "size": 3154,
++        "sha256": "0c6de56da814bedb3184b8cc77d553c1f88709c9bcf2295c84e87d8b020423d7"
++      },
++      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++    },
++    {
++      "id": "build-engineering/doc/channel/build-engineering.rst",
++      "record": {
++        "id": "build-engineering/doc/channel/build-engineering.rst",
++        "path": "doc/channel/build-engineering.rst",
++        "type": "rst",
++        "role": "control o evidencia",
++        "size": 8759,
++        "sha256": "dec300bf20120bc51cc72a549d4669576a5f7b54856ee65e37b29c58294012b9",
++        "provenance": "coord-0014",
++        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": "doc/channel/build-engineering.rst",
++        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:doc/channel/build-engineering.rst",
++        "access": "public"
++      },
++      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
++      "active": {
++        "size": 12508,
++        "sha256": "83759bd1f23a3103d1332afb8038946a33efb6061d87674e6ea43776c6ffe6e5"
++      },
++      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++    },
++    {
++      "id": "build-engineering/doc/channel/build-dependencies.rst",
++      "record": {
++        "id": "build-engineering/doc/channel/build-dependencies.rst",
++        "path": "doc/channel/build-dependencies.rst",
++        "type": "rst",
++        "role": "control o evidencia",
++        "size": 3073,
++        "sha256": "a2654794cd1c142f71b3b68f5bba85c751b797d7c3b3d9b5c8459e9667344cca",
++        "provenance": "coord-0014",
++        "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": "doc/channel/build-dependencies.rst",
++        "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:doc/channel/build-dependencies.rst",
++        "access": "public"
++      },
++      "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
++      "active": {
++        "size": 3572,
++        "sha256": "1cbd9b6ef8cd011c634d1256227e93e1bc1522f343fb9e82a4379f38f5e0a19e"
++      },
++      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++    },
++    {
++      "id": "desktop-build-resource/doc/channel/build-engineering.rst",
++      "record": {
++        "id": "desktop-build-resource/doc/channel/build-engineering.rst",
++        "path": "doc/channel/build-engineering.rst",
++        "type": "rst",
++        "role": "evidence",
++        "size": 10748,
++        "sha256": "020910014fbc57ddde204267cda3c5a1e7cb945369ab1720f6f2bd0347bab689",
++        "provenance": "coord-0016",
++        "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": "doc/channel/build-engineering.rst",
++        "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:doc/channel/build-engineering.rst",
++        "access": "public"
++      },
++      "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
++      "active": {
++        "size": 12508,
++        "sha256": "83759bd1f23a3103d1332afb8038946a33efb6061d87674e6ea43776c6ffe6e5"
++      },
++      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++    },
++    {
++      "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
++      "record": {
++        "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
++        "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
++        "type": "md",
++        "role": "evidence",
++        "size": 344,
++        "sha256": "83c08a77b0ec7daefa91bc5fea8c5b12f7d825a5917a34f311c0ff754528b6e8",
++        "provenance": "coord-0015",
++        "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": ".agents/workspace/roku-build-reconstruction/findings/result.md",
++        "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:.agents/workspace/roku-build-reconstruction/findings/result.md",
++        "access": "public"
++      },
++      "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
++      "active": {
++        "size": 690,
++        "sha256": "123d1ea9677c744ab26c1f6cc410402fa7b947a6e088d8ff56ce1b8b88db102f"
++      },
++      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++    },
++    {
++      "id": "roku-build-reconstruction/doc/channel/reach.rst",
++      "record": {
++        "id": "roku-build-reconstruction/doc/channel/reach.rst",
++        "path": "doc/channel/reach.rst",
++        "type": "rst",
++        "role": "evidence",
++        "size": 6688,
++        "sha256": "e01edf76ae9fecf1c22633157e35f994deba678d23f334170a16a4975efe1dce",
++        "provenance": "coord-0015",
++        "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": "doc/channel/reach.rst",
++        "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:doc/channel/reach.rst",
++        "access": "public"
++      },
++      "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
++      "active": {
++        "size": 7970,
++        "sha256": "c21c35a366d711c0a78771bd2dfcda079dd3cfadd3d1b01f15e2c3e278e2a786"
++      },
++      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++    },
++    {
++      "id": "workspace-integrity/research/workspace.py",
++      "record": {
++        "id": "workspace-integrity/research/workspace.py",
++        "path": "research/workspace.py",
++        "type": "py",
++        "role": "evidencia o reproducción",
++        "size": 8506,
++        "sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
++        "provenance": "XPR-EXEC-03",
++        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
++        "status": "verified",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": "research/workspace.py",
++        "recovery": "git show HEAD:research/workspace.py",
++        "access": "public"
++      },
++      "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
++      "active": {
++        "size": 12423,
++        "sha256": "599c4992ebc3aed953d1e89347cef9555638276c4385bca13ec384bf70fa15ef"
++      },
++      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++    },
++    {
++      "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/README.md",
++      "record": {
++        "id": "desktop-build-resource/.agents/workspace/desktop-build-resource/README.md",
++        "path": ".agents/workspace/desktop-build-resource/README.md",
++        "type": "md",
++        "role": "evidence",
++        "size": 156,
++        "sha256": "f06d32ffd5c7d76ca4fc46eadf42c73d1683c61b735922bcb491da9554e116f7",
++        "provenance": "coord-0016",
++        "revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": ".agents/workspace/desktop-build-resource/README.md",
++        "recovery": "git show a3981faaf5d2f7868a47d081df048f70688ef306:.agents/workspace/desktop-build-resource/README.md",
++        "access": "public"
++      },
++      "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
++      "active": {
++        "size": 379,
++        "sha256": "67961a1b8ed5d2cb7b85a11a0920c792d87ade21dd4505356128e0c57c6050a3"
++      },
++      "basis": "Propuesta BLD07: Frontera obligatoria faltante; revisión coord-0018 preservada"
++    }
++  ]
++}
+diff --git a/research/workspace.py b/research/workspace.py
+index b94614c..a6cf3c7 100644
+--- a/research/workspace.py
++++ b/research/workspace.py
+@@ -86,11 +86,13 @@ def snapshot(root, baseline, history):
+ 
+ def preserved(current, previous, activity):
+     for key in ("activity", "disposition", "git"):
+-        require(current[key] == previous[key], f"{activity}: cambió {key}")
+-    require(current["integration"]["status"] == previous["integration"]["status"],
+-            f"{activity}: cambió integration.status")
++        if key in previous:
++            require(current[key] == previous[key], f"{activity}: cambió {key}")
++    if "integration" in previous:
++        require(current["integration"]["status"] == previous["integration"]["status"],
++                f"{activity}: cambió integration.status")
+     for key in LINKS:
+-        require(set(previous[key]) <= set(current[key]), f"{activity}: pérdida en {key}")
++        require(set(previous.get(key, [])) <= set(current[key]), f"{activity}: pérdida en {key}")
+     indexed = {item["id"]: item for item in current["artifacts"]}
+     for item in previous["artifacts"]:
+         identity = item["id"]
+@@ -99,7 +101,70 @@ def preserved(current, previous, activity):
+             require(item[key] == indexed[identity][key], f"{activity}: cambió {key} de {identity}")
+ 
+ 
+-def inspect(root, folder, history):
++EVOLUTION_POLICY = "research/workspace-evolution.json"
++EVOLUTION_BASE = "037c2e137543e379d26672486f69796af0e73fbb"
++
++
++def blob_bytes(root, revision, rel):
++    try:
++        return subprocess.check_output(
++            ["git", "cat-file", "blob", revision + ":" + rel], cwd=root)
++    except subprocess.CalledProcessError as exc:
++        raise ValueError(f"{rel}: objeto perdido en {revision}") from exc
++
++
++def identity(data):
++    return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
++
++
++def evolution_policy(root, history, expected_sha256=None):
++    # Los fixtures legados no representan un repositorio Git.
++    if not (root / ".git").exists():
++        return {}
++    path = local(root, EVOLUTION_POLICY)
++    raw = path.read_bytes()
++    require(raw == blob_bytes(root, "HEAD", EVOLUTION_POLICY),
++            "autorización de evolución no confirmada")
++    if expected_sha256 is not None:
++        require(identity(raw)["sha256"] == expected_sha256,
++                "SHA-256 de autorización distinto")
++    policy = json.loads(raw)
++    require(policy["base"] == EVOLUTION_BASE and EVOLUTION_BASE in history,
++            "base de autorización de evolución distinta")
++    require(policy["authority"] == "XPR-W03-BUILD-0018-01 / coord-0018",
++            "autoridad de evolución distinta")
++    records = policy["records"]
++    require(len({r["id"] for r in records}) == len(records),
++            "autorización duplicada")
++    return {r["id"]: r for r in records}
++
++
++def verify_artifact_bytes(root, path, item, history, policy=None):
++    rel = item["path"]
++    require(local(root, rel) == path, f"{rel}: ruta indirecta")
++    if policy is None:
++        policy = evolution_policy(root, history)
++    entry = policy.get(item["id"])
++    if entry is None:
++        require(path.stat().st_size == item["size"], f"{rel}: size")
++        require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"],
++                f"{rel}: sha256")
++        return
++    # Se compara el registro completo con su identidad adjudicada.
++    require(entry["record"] == item, f"{rel}: registro histórico distinto")
++    effective = entry["effective_revision"]
++    require(item["revision"] in history and effective in history,
++            f"{rel}: revisión perdida")
++    original = blob_bytes(root, effective, rel)
++    require(identity(original) == {"size": item["size"], "sha256": item["sha256"]},
++            f"{rel}: blob histórico corrupto")
++    current = blob_bytes(root, "HEAD", rel)
++    require(identity(current) == entry["active"],
++            f"{rel}: versión activa no autorizada")
++    require(path.read_bytes() == current, f"{rel}: bytes activos difieren de HEAD")
++
++
++def inspect(root, folder, history, policy=None):
+     name = folder.name
+     manifest = folder / "manifest.json"
+     require(manifest.is_file(), f"{name}: falta manifest.json")
+@@ -134,8 +199,7 @@ def inspect(root, folder, history):
+         require(item["access"] == "public", f"{rel}: access")
+         require(item["revision"] in history, f"{rel}: revision")
+         require(item["disposition"] in STATES, f"{rel}: disposition")
+-        require(path.stat().st_size == item["size"], f"{rel}: size")
+-        require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], f"{rel}: sha256")
++        verify_artifact_bytes(root, path, item, history, policy)
+     require(any(p.is_file() for p in (folder / "findings").rglob("*")), f"{name}: sin hallazgos")
+     for p in folder.rglob("*"):
+         require(not p.is_symlink(), f"ruta indirecta {p}")
+@@ -144,7 +208,7 @@ def inspect(root, folder, history):
+     return data
+ 
+ 
+-def verify(root=ROOT, baseline=None):
++def verify(root=ROOT, baseline=None, evolution_sha256=None):
+     root = root.resolve()
+     history = set(git(root, "rev-list", "HEAD").splitlines())
+     for name in filter(None, git(root, "diff", "--cached", "--no-renames", "--name-only",
+@@ -153,17 +217,36 @@ def verify(root=ROOT, baseline=None):
+         if name in REVIEWED:
+             blob = subprocess.check_output(["git", "show", ":" + name], cwd=root)
+             require(hashlib.sha256(blob).hexdigest() == REVIEWED[name], f"{name}: revisar publicación")
++    if (root / ".git").exists():
++        require(isinstance(evolution_sha256, str) and
++                re.fullmatch("[0-9a-f]{64}", evolution_sha256),
++                "se requiere SHA-256 independiente de autorización")
++    policy = evolution_policy(root, history, evolution_sha256)
+     old = snapshot(root, baseline, history)
++    floor = snapshot(root, EVOLUTION_BASE, history) if policy else {}
+     base = local(root, BASE)
+     index = local(root, BASE+"/README.md").read_text()
+     expected = re.findall(r"\[([a-z0-9-]+)\]\(\1/README\.md\)", index)
+     actual = {p.name for p in base.iterdir() if p.name != "README.md"}
++    require(not floor.keys() - actual, "actividad de autorización perdida")
+     require(not old.keys() - actual, f"actividad perdida {sorted(old.keys() - actual)}")
+     require(expected and len(expected) == len(actual) and set(expected) == actual,
+             f"índice inconsistente {sorted(set(expected) ^ actual)}")
+     count = 0
+     for name in expected:
+-        data = inspect(root, local(root, BASE+"/"+name), history)
++        data = inspect(root, local(root, BASE+"/"+name), history, policy)
++        if name in floor:
++            preserved(data, floor[name], name)
++            current = {r["id"]: r for r in data["artifacts"]}
++            for record in floor[name]["artifacts"]:
++                require(current[record["id"]] == record,
++                        f"{name}: registro histórico modificado")
++            old_ids = {r["id"] for r in floor[name]["artifacts"]}
++            for record in data["artifacts"]:
++                if record["id"] not in old_ids:
++                    require(identity(blob_bytes(root, record["revision"], record["path"]))
++                            == {"size": record["size"], "sha256": record["sha256"]},
++                            f"{name}: nuevo objeto no recuperable")
+         if name in old:
+             preserved(data, old[name], name)
+         count += len(data["artifacts"])
+@@ -173,9 +256,10 @@ def verify(root=ROOT, baseline=None):
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--baseline")
++    parser.add_argument("--evolution-sha256")
+     args = parser.parse_args()
+     try:
+-        activities, artifacts = verify(baseline=args.baseline)
++        activities, artifacts = verify(baseline=args.baseline, evolution_sha256=args.evolution_sha256)
+     except (ValueError, TypeError, KeyError, OSError, subprocess.CalledProcessError) as error:
+         sys.exit(f"Error del workspace: {error}")
+     print(f"Local: {activities} actividades, {artifacts} registros de artefactos.")

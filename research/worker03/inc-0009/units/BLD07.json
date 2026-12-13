@@ -1,0 +1,133 @@
+{
+  "id": "BLD07",
+  "head": "037c2e137543e379d26672486f69796af0e73fbb",
+  "experimental_head": "b5eae8e6bc63e7c59ce2ef22aba5e48aea11d942",
+  "patch_sha256": "15a8bf84cd2cf76abfa490b36ab2b5b425703cf70b75a4478af9291c2f28d49f",
+  "changes": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "055e1ae768910db1804afc6968f54e1eabe6ae4b",
+        "sha256": "20442e9e49b20bbde784bfb1e3dc11dac4fd17fc05c3bcb31f3681c42784b339",
+        "size": 853
+      }
+    },
+    {
+      "path": ".agents/workspace/desktop-build-resource/README.md",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "3e034e87cdc078bf36ff79b4f5251c5826b73231",
+        "sha256": "f06d32ffd5c7d76ca4fc46eadf42c73d1683c61b735922bcb491da9554e116f7",
+        "size": 156
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "89e466db6e88b86e5ed51e917a82bb2715e2e4d2",
+        "sha256": "67961a1b8ed5d2cb7b85a11a0920c792d87ade21dd4505356128e0c57c6050a3",
+        "size": 379
+      }
+    },
+    {
+      "path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "7f703cea5f6658d2123e0511e87ebcf7f24be629",
+        "sha256": "4569578596ab3d6e5591697d8d101b07ae2f63d0a80197050d6323b36d40f25f",
+        "size": 5295
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "92c9601d245b63bc1ca33c07b6851680462e3514",
+        "sha256": "79d99281e308c36073d4810dc836546ab9954730510cc5a97e87b23fa32ce41c",
+        "size": 6277
+      }
+    },
+    {
+      "path": "doc/channel/workspace-evolution.rst",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "e35a936fafe5eccef8d2bc61c340393abf5e1395",
+        "sha256": "edebb7d06c0a616e3f5d2d9003b1148fe6c0db81f0185c422bae67f97f52f9e6",
+        "size": 1855
+      }
+    },
+    {
+      "path": "doc/index.rst",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "b3804d4e4193f9a1b87e9a00f4df127437f4c575",
+        "sha256": "535f511919fd3ced2cd36614e8d4cc9caeee623907fc43bb37d8e403b92f5243",
+        "size": 1004
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "475c221d83108cd3293eb8e2655aadaf0d02ce36",
+        "sha256": "818e8550fe2bbd0930a2ce92c4d3cd5ac09af77ceffb62d1c7ce3e79cbc17eae",
+        "size": 1035
+      }
+    },
+    {
+      "path": "research/register_workspace_products.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "234b271b61a802af2b6f4409604cb000cfb0d72d",
+        "sha256": "d3b1f6740250c874c62d09590146cfd86baeba1a5d086a20491372a6b44039e6",
+        "size": 2751
+      }
+    },
+    {
+      "path": "research/test_workspace_history.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "6a6b34bfb4d581530ea54440bfc56982ae9b6f81",
+        "sha256": "80cf4f68e2aeef72fcdd2b64d62281636f60bb50d4c95a9845f9e6702b078637",
+        "size": 6989
+      }
+    },
+    {
+      "path": "research/workspace-evolution.json",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "a54d432a794501f01ca27526d00ef9cf8f7d8b48",
+        "sha256": "70589ff462a3a2fe46f51c5d0bf9f41edd1a305710cafee81af99192df45ac28",
+        "size": 9816
+      }
+    },
+    {
+      "path": "research/workspace.py",
+      "operation": "M",
+      "before": {
+        "mode": "100644",
+        "blob": "b94614c2197827fced6978d16c9d07a4580a7c30",
+        "sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+        "size": 8506
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "a6cf3c7335c03aedd5ce7c97945ef79810036888",
+        "sha256": "599c4992ebc3aed953d1e89347cef9555638276c4385bca13ec384bf70fa15ef",
+        "size": 12423
+      }
+    }
+  ],
+  "register": [
+    "research/test_workspace_history.py",
+    "research/register_workspace_products.py",
+    "doc/channel/workspace-evolution.rst",
+    ".agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "checkpoint": "coord-0017",
+  "worker": "worker-01-inc-0010",
+  "receipt": "provisional integrated",
+  "contract": "XPR-W01-HIST-ZIP-0001",
+  "contract_version": "1.0.0",
+  "disposition": "accepted scoped constructor and interface for integration candidate; production activation pending",
+  "approved_profiles": {
+    "ART-003": {
+      "profile_sha256": "f27158ed1ccae38b27748b2bab98e9bfe1f2a7b56febc5348f16256aaa224b7a",
+      "expected_sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+      "expected_size": 1473212
+    },
+    "ART-004": {
+      "profile_sha256": "f09eb6e68a02fd39404050ec5757b0872f429582dd6707550b10eac056eb976c",
+      "expected_sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "expected_size": 1480538
+    }
+  },
+  "requirements": [
+    "Pin profile identity and source revision outside the constructor. Verify emitted archive SHA-256 and length against independently authorized acceptance data before historical admission.",
+    "Do not label a changed profile or valid candidate as historical merely because constructor exits 0. Preserve historical and experimental targets separately.",
+    "Do not overwrite existing output or publish failed historical identity. Coordinate shared build target without editing reserved paths.",
+    "Use XPR-BLD-RESOURCE-0001 for experimental Channel.zip identity per revision/profile.",
+    "Continue R01–R05 independently; runtime qualifications remain pending."
+  ],
+  "proposals": [
+    {
+      "path": "doc/channel/build-engineering.rst",
+      "historical_preimage_verified": true,
+      "proposed_postimage_verified": true,
+      "disposition": "accepted substance, reconciled against coord-0016"
+    },
+    {
+      "path": "doc/project_manager/dashboard.rst",
+      "historical_preimage_verified": true,
+      "proposed_postimage_verified": true,
+      "disposition": "accepted substance, reconciled against coord-0016"
+    },
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "historical_preimage_verified": true,
+      "proposed_postimage_verified": true,
+      "disposition": "accepted substance, reconciled against coord-0016"
+    }
+  ],
+  "tests": {
+    "new": 12,
+    "historical": 7,
+    "negative_integration": 4,
+    "autonomous_builds": 4,
+    "governance": 22,
+    "media_manifest_replay": "byte identical",
+    "additional_profile_control": 1
+  },
+  "limits": [
+    "No runtime BrightScript, bsc, C#, Sphinx or full regression",
+    "Exact historical environment not identified; no N4 integral or N5",
+    "BLD07 remains open"
+  ]
+}

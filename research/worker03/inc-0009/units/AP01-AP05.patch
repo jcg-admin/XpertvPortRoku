@@ -1,0 +1,711 @@
+diff --git a/.agents/workspace/build-engineering/findings/worker03-inc0009-profiles.md b/.agents/workspace/build-engineering/findings/worker03-inc0009-profiles.md
+new file mode 100644
+index 0000000..dc21c69
+--- /dev/null
++++ b/.agents/workspace/build-engineering/findings/worker03-inc0009-profiles.md
+@@ -0,0 +1,6 @@
++# AP01--AP05 — Separación del candidato
++
++Las siete postimágenes de código de inc-0006 se preservan como una
++unidad independiente de los otros candidatos. No se acredita instalación
++por el dry-run de npm ni se modifica el histórico Python. El cambio
++activo de node-tools.sh requiere una nueva adjudicación BLD07 si aplica.
+diff --git a/build/env.sh b/build/env.sh
+index ed7e27b..a34021d 100644
+--- a/build/env.sh
++++ b/build/env.sh
+@@ -1,17 +1,17 @@
+ #!/usr/bin/env bash
+-# Cargar con source desde Bash después del aprovisionamiento.
++# La detección no activa runtimes; se requiere una adjudicación independiente.
+ export XPR_TOOLS="${XPR_TOOLS:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/.xpr-build}"
+ export XPR_CACHE="${XPR_CACHE:-$XPR_TOOLS/cache}"
+-export DOTNET_ROOT="$XPR_TOOLS/dotnet"
+-export XPR_NET48="$XPR_TOOLS/downloads/net48.nupkg"
+ export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+-export DOTNET_CLI_HOME="$XPR_TOOLS/home"
+-export UV_PROJECT_ENVIRONMENT="$XPR_TOOLS/venv" UV_CACHE_DIR="$XPR_CACHE/uv"
+-export PATH="$DOTNET_ROOT:$XPR_TOOLS/node/.roku-tools/node_modules/.bin:$XPR_TOOLS/node/.xpr/node_modules/.bin:$PATH"
+-if [[ -x "$UV_PROJECT_ENVIRONMENT/bin/python" ]]; then
+-    unset PYTHONPATH PYTHONHOME
+-    export PATH="$UV_PROJECT_ENVIRONMENT/bin:$PATH"
+-elif [[ -d "$XPR_TOOLS/analysis" ]]; then
+-    # Transición para sesiones provisionadas con analysis.lock.
+-    export PYTHONPATH="$XPR_TOOLS/analysis${PYTHONPATH:+:$PYTHONPATH}"
++if [[ -n ${XPR_ACTIVATION:-} || -n ${XPR_ACTIVATION_SHA256:-} ]]; then
++    _xpr_here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++    if ! _xpr_exports=$(python3 -B "$_xpr_here/toolchain/native_activation.py" \
++        "${XPR_ACTIVATION:-}" "${XPR_ACTIVATION_SHA256:-}"); then
++        unset _xpr_here _xpr_exports
++        return 1 2>/dev/null || exit 1
++    fi
++    eval "$_xpr_exports"
++    unset _xpr_here _xpr_exports
+ fi
++# Las variables proporcionadas explícitamente por el operador se conservan;
++# no se añaden directorios privados detectados al PATH automáticamente.
+diff --git a/build/node-tools.sh b/build/node-tools.sh
+index 837c2aa..78dd592 100644
+--- a/build/node-tools.sh
++++ b/build/node-tools.sh
+@@ -1,22 +1,8 @@
+ #!/usr/bin/env bash
+-# Instalar en un directorio nuevo, sin alterar herramientas compartidas.
++# Seleccionar un consumidor; mantener la recepción autorizada común.
+ set -euo pipefail
+-# Entrada explícita de aprovisionamiento offline para brs o bsc.
+-if [[ ${1:-} == --offline-lot ]]; then
+-    shift
+-    [[ ${1:-} == brs || ${1:-} == bsc ]] || exit 2
+-    here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+-    exec python3 -B "$here/toolchain/offline_provision.py" "$@"
+-fi
+-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/toolchain" && pwd)
+-dest=${1:?Indicar un directorio nuevo}
+-mkdir "$dest"
+-export npm_config_cache="$(cd "$dest" && pwd)/.cache"
+-for item in bsc:.roku-tools brs:.xpr; do
+-    folder="$dest/${item#*:}"
+-    mkdir "$folder"
+-    cp "$root/${item%:*}"/package{,-lock}.json "$folder"
+-    (cd "$folder" && npm ci --ignore-scripts --no-audit --no-fund &&
+-     npm ls --all --json > installed.json &&
+-     "node_modules/.bin/${item%:*}" --version)
+-done
++[[ $# -ge 2 && ( $2 == brs || $2 == bsc ) ]] || {
++    echo 'Indicar operación explícita y consumidor brs o bsc' >&2; exit 2;
++}
++here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++exec bash "$here/provision.sh" "$@"
+diff --git a/build/provision.sh b/build/provision.sh
+index 6c3a6ea..2ffb79f 100755
+--- a/build/provision.sh
++++ b/build/provision.sh
+@@ -1,88 +1,32 @@
+ #!/usr/bin/env bash
+-# Linux x86-64. No ejecuta los artefactos del producto.
++# Operaciones independientes por lote: adquisición no equivale a instalación.
+ set -euo pipefail
+-# La recepción de un lote no exige completar el inventario global.
+-if [[ ${1:-} == --offline-lot ]]; then
+-    shift
+-    here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+-    exec python3 -B "$here/toolchain/offline_provision.py" "$@"
+-fi
+-[[ $(uname -sm) = 'Linux x86_64' ]] || { echo "Se requiere Linux x86-64" >&2; exit 1; }
+ here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+-locks="$here/toolchain"
+-root=$(cd "$here/.." && pwd)
+-parent=$(dirname "$root")
+-for tool in uv cmp curl tar gzip sha256sum sha512sum npm node ffmpeg ffprobe java dot strace ss objdump git; do
+-    command -v "$tool" >/dev/null || { echo "Falta $tool" >&2; exit 1; }
+-done
+-source "$here/env.sh"
+-[[ "$XPR_TOOLS" = /* ]] || { echo "XPR_TOOLS debe ser absoluto" >&2; exit 1; }
+-[[ "$XPR_CACHE" = /* ]] || { echo "XPR_CACHE debe ser absoluto" >&2; exit 1; }
+-[[ $(node --version) = v24.* && $(npm --version) = 11.* ]] || { echo "Se requieren Node 24 y npm 11" >&2; exit 1; }
+-ffmpeg -hide_banner -encoders | grep -w libx264
+-ffprobe -version | sed -n 1p
+-mkdir -p "$XPR_TOOLS"/{downloads,home}
+-cd "$XPR_TOOLS/downloads"
+-fetch() {
+-    local name=$1 url=$2 part
+-    if [[ ! -f "$name" ]]; then
+-        part=$(mktemp "$name.XXXXXXXX")
+-        curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "$url" -o "$part"
+-        echo "$(awk -v file="$name" '$2 == file {print $1}' "$locks/downloads.sha256")  $part" | sha256sum -c -
+-        mv "$part" "$name"
+-    fi
++usage() {
++    printf '%s\n' 'Uso: provision.sh --discover LOTE' \
++        '     provision.sh --acquire-lot LOTE PAYLOAD --report INFORME' \
++        '     provision.sh --verify-lot LOTE PAYLOAD --report INFORME' \
++        '     provision.sh --offline-lot LOTE PAYLOAD APROBACION DESTINO --approval-sha256 HASH [--check-only]' >&2
++    exit 2
+ }
+-archive=dotnet-sdk-8.0.428-linux-x64.tar.gz
+-fetch "$archive" "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/$archive"
+-fetch net48.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg
+-sha256sum -c "$locks/downloads.sha256"
+-echo "33212bb99a2bf003973d41106c7e8fe94208a12958ff601d4a476be379403c85a7dc9183a6ec64dfb44ded7102965be09f35add1758e68e9251bae7891d7b7bf  $archive" | sha512sum -c -
+-if [[ ! -d "$DOTNET_ROOT" ]]; then
+-    stage=$(mktemp -d "$XPR_TOOLS/sdk.XXXXXXXX")
+-    tar -xzf "$archive" --no-same-owner -C "$stage"
+-    mv -T "$stage" "$DOTNET_ROOT"
+-fi
+-(cd "$DOTNET_ROOT" && sha256sum -c "$locks/compiler.sha256")
+-cd "$root"
+-[[ $(dotnet --version) == 8.0.428 ]] || { echo "SDK incompatible" >&2; exit 1; }
+-dotnet "$DOTNET_ROOT/sdk/8.0.428/Roslyn/bincore/csc.dll" -version
+-unset PYTHONPATH PYTHONHOME VIRTUAL_ENV
+-uv sync --locked --no-build
+-source "$here/env.sh"
+-uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+-node_root="$XPR_TOOLS/node"
+-if [[ ! -d "$node_root" ]]; then
+-    stage=$(mktemp -d "$XPR_TOOLS/node.XXXXXXXX")
+-    bash "$here/node-tools.sh" "$stage/node"
+-    mv -T "$stage/node" "$node_root"
+-    rmdir "$stage"
+-fi
+-for item in bsc:.roku-tools brs:.xpr; do
+-    folder="$node_root/${item#*:}"
+-    for file in package.json package-lock.json; do
+-        cmp "$locks/${item%:*}/$file" "$folder/$file"
+-    done
+-    (cd "$folder" && npm ls --all --json --cache "$XPR_CACHE/npm" | cmp installed.json -)
+-    "$folder/node_modules/.bin/${item%:*}" --version
+-    target="$parent/${item#*:}"
+-    if [[ ! -e "$target" ]]; then
+-        ln -sT "$folder" "$target"
+-    elif [[ ! "$target" -ef "$folder" ]]; then
+-        echo "Se conserva $target previo. Para aislamiento completo usar un directorio padre nuevo." >&2
+-    fi
+-done
+-docs="$node_root/.roku-tools"
+-[[ -e "$docs/venv" ]] || ln -sT "$UV_PROJECT_ENVIRONMENT" "$docs/venv"
+-[[ "$docs/venv" -ef "$UV_PROJECT_ENVIRONMENT" ]]
+-jar=plantuml-1.2025.4.jar
+-digest=$(awk -v file="$jar" '$2 == file {print $1}' "$locks/support.sha256")
+-if [[ ! -e "$docs/plantuml.jar" ]]; then
+-    part=$(mktemp "$docs/jar.XXXXXXXX")
+-    curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/$jar" -o "$part"
+-    echo "$digest  $part" | sha256sum -c -
+-    mv "$part" "$docs/plantuml.jar"
+-fi
+-echo "$digest  $docs/plantuml.jar" | sha256sum -c -
+-java -jar "$docs/plantuml.jar" -testdot
+-uv run --locked --no-build python -I -B build/toolchain/verify.py
+-echo "Activar con source build/env.sh"
++[[ $# -ge 2 ]] || usage
++mode=$1
++lot=$2
++shift 2
++case "$lot" in
++    dotnet_and_net48|brs|bsc|python_analysis|python_diagnostics|python_docs|ilspy|plantuml) ;;
++    *) usage ;;
++esac
++case "$mode" in
++    --discover)
++        [[ $# -eq 0 ]] || usage
++        exec python3 -B "$here/toolchain/native_discovery.py" "$lot" ;;
++    --acquire-lot|--verify-lot)
++        [[ $# -eq 3 && $2 == --report ]] || usage
++        operation=${mode#--}; operation=${operation%-lot}
++        exec python3 -B "$here/toolchain/acquire_x02.py" \
++            "$here/toolchain/x02-lots.json" "$1" "$operation" "$lot" --report "$3" ;;
++    --offline-lot|--install-lot)
++        exec python3 -B "$here/toolchain/offline_provision.py" "$lot" "$@" ;;
++    *) usage ;;
++esac
+diff --git a/build/toolchain/native_activation.py b/build/toolchain/native_activation.py
+new file mode 100644
+index 0000000..861cc69
+--- /dev/null
++++ b/build/toolchain/native_activation.py
+@@ -0,0 +1,115 @@
++"""Activa únicamente destinos cualificados por una adjudicación independiente."""
++import argparse
++import os
++from pathlib import Path
++import shlex
++import re
++import subprocess
++
++from offline_provision import load_approval, sha, OP_NODE, PROFILE_CONTRACT_SHA256
++
++
++def exports(approval):
++    values = {}
++    paths = []
++    node_pair = None
++    records = approval.get('activation', {})
++    if not records:
++        raise ValueError('Falta adjudicación de activación')
++    for lot, record in sorted(records.items()):
++        if record.get('disposition') != 'qualified_for_activation':
++            raise ValueError('Consumidor no cualificado')
++        if not re.fullmatch('[0-9a-f]{64}', record.get('qualification_evidence_sha256', '')):
++            raise ValueError('Falta identidad de evidencia funcional')
++        if record.get('profile_contract_sha256') != PROFILE_CONTRACT_SHA256:
++            raise ValueError('Contrato de perfil incorrecto')
++        profile = record.get('profile')
++        if profile not in ('historical', OP_NODE) or (profile == OP_NODE and lot not in ('brs', 'bsc')):
++            raise ValueError('Perfil fuera del alcance')
++        path = Path(record['executable'])
++        if not path.is_absolute() or sha(path.resolve(strict=True)) != record['executable_sha256']:
++            raise ValueError('Identidad de ejecutable incorrecta')
++        if not Path(record['root']).is_absolute():
++            raise ValueError('Raíz no absoluta')
++        root = Path(record['root']).resolve(strict=True)
++        if lot == 'dotnet_and_net48':
++            if path.resolve() != (root / 'dotnet').resolve(strict=True):
++                raise ValueError('Ejecutable SDK ajeno a raíz')
++            refs = Path(record['net48'])
++            if not refs.is_absolute() or sha(refs) != record['net48_sha256']:
++                raise ValueError('Referencias net48 incorrectas')
++            version = subprocess.check_output([str(path), '--version'], text=True, cwd=root).strip()
++            if version != '8.0.428' or version != record['version']:
++                raise ValueError('SDK distinto del perfil histórico')
++            values.update(DOTNET_ROOT=str(root), XPR_NET48=str(refs))
++            paths.append(str(root))
++        elif lot in ('brs', 'bsc'):
++            if path != root / 'node_modules/.bin' / lot:
++                raise ValueError('CLI no corresponde al destino')
++            node = Path(record['node'])
++            if not node.is_absolute() or sha(node.resolve(strict=True)) != record['node_sha256']:
++                raise ValueError('Identidad Node incorrecta')
++            node_version = 'v22.16.0' if profile == OP_NODE else 'v24.22.3'
++            if subprocess.check_output([str(node), '--version'], text=True).strip() != node_version:
++                raise ValueError('Node incompatible con perfil')
++            if node_pair is not None and node_pair != (node.resolve(), profile):
++                raise ValueError('Perfiles Node mezclados en una sesión')
++            node_pair = (node.resolve(), profile)
++            expected = {'brs': '0.45.0', 'bsc': '0.73.9'}[lot]
++            cli_env = dict(os.environ, PATH=str(node.parent) + os.pathsep + os.environ.get('PATH', ''))
++            version = subprocess.check_output([str(path), '--version'], text=True, env=cli_env, cwd=root).strip()
++            if record.get('version') != expected or not re.search(r'(?<![0-9.])' + re.escape(expected) + r'(?![0-9.])', version):
++                raise ValueError('CLI incompatible con perfil')
++            # Los arneses históricos aún usan rutas hermanas; no crear enlaces automáticamente.
++            values[lot.upper()] = str(path)
++            paths.extend((str(node.parent), str(path.parent)))
++        elif lot in ('python_analysis', 'python_diagnostics', 'python_docs'):
++            if path != root / 'venv/bin/python':
++                raise ValueError('Intérprete no corresponde al grupo')
++            version = subprocess.check_output([str(path), '--version'], text=True).strip()
++            if version != 'Python 3.12.14' or record.get('version') != version:
++                raise ValueError('Python histórico incompatible')
++            values['XPR_' + lot.upper()] = str(path)
++            # No combinar venv independientes ni activar otro grupo implícitamente.
++        else:
++            raise ValueError('Activación aún no adjudicada para ' + lot)
++    values['PATH'] = os.pathsep.join(dict.fromkeys(paths + [os.environ.get('PATH', '')]))
++    return '\n'.join('export ' + key + '=' + shlex.quote(value) for key, value in values.items())
++
++
++def legacy_links(approval, repository):
++    """Crea sólo aliases explícitos y no reemplaza destinos anteriores."""
++    records = approval['activation']
++    links = []
++    for lot, name in (('brs', '.xpr'), ('bsc', '.roku-tools')):
++        if lot not in records:
++            continue
++        record = records[lot]
++        link = repository.resolve(strict=True).parent / name
++        target = Path(record['root']).resolve(strict=True)
++        if record.get('legacy_link') != str(link):
++            raise ValueError('Alias legacy no adjudicado: ' + str(link))
++        if link.is_symlink() or link.exists():
++            if link.resolve() != target:
++                raise ValueError('Alias legacy preexistente distinto: ' + str(link))
++        else:
++            links.append((link, target))
++    for link, target in links:
++        link.symlink_to(target, target_is_directory=True)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('approval', type=Path)
++    parser.add_argument('sha256')
++    parser.add_argument('--legacy-links', action='store_true')
++    args = parser.parse_args()
++    approval = load_approval(args.approval, args.sha256)
++    output = exports(approval)
++    if args.legacy_links:
++        legacy_links(approval, Path(__file__).resolve().parents[2])
++    print(output)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/build/toolchain/native_discovery.py b/build/toolchain/native_discovery.py
+new file mode 100644
+index 0000000..05b92f3
+--- /dev/null
++++ b/build/toolchain/native_discovery.py
+@@ -0,0 +1,131 @@
++"""Descubrimiento diagnóstico por consumidor, sin instalar ni autorizar."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import shutil
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[2]
++LOCKS = ROOT / 'build/toolchain'
++LOTS = {
++    'dotnet_and_net48': (), 'brs': ('node', 'npm', 'brs'),
++    'bsc': ('node', 'npm', 'bsc'), 'python_analysis': ('python3.12', 'uv'),
++    'python_diagnostics': ('python3.12', 'uv'),
++    'python_docs': ('python3.12', 'uv'), 'ilspy': (),
++    'plantuml': ('java', 'dot'),
++}
++EXPECTED = {'node': 'v24.22.3', 'npm': '11.19.1', 'brs': '0.45.0',
++            'bsc': '0.73.9', 'python3.12': 'Python 3.12.14',
++            'uv': 'uv 0.13.9'}
++
++
++def sha(path):
++    with path.open('rb') as stream:
++        return hashlib.file_digest(stream, 'sha256').hexdigest()
++
++
++def probe(executable, flag, env=None):
++    try:
++        proc = subprocess.run([str(executable), flag], cwd=ROOT, env=env,
++                              capture_output=True, text=True, timeout=15)
++        return {'exit': proc.returncode, 'stdout': proc.stdout.strip(),
++                'stderr': proc.stderr.strip()}
++    except (OSError, subprocess.TimeoutExpired) as error:
++        return {'exit': None, 'error': str(error)}
++
++
++def roots():
++    home = Path.home()
++    tools = os.environ.get('XPR_TOOLS', str(ROOT.parent/'.xpr-build'))
++    explicit = os.environ.get('DOTNET_ROOT')
++    found = shutil.which('dotnet')
++    paths = ([Path(explicit)] if explicit else [])
++    paths += [Path(found).resolve().parent] if found else []
++    paths += [Path(tools)/'dotnet'] if tools else []
++    paths += [home/'.dotnet', home/'.local/share/dotnet',
++              Path('/usr/share/dotnet'), Path('/usr/lib/dotnet'),
++              Path('/usr/local/share/dotnet'), Path('/opt/dotnet')]
++    return list(dict.fromkeys(p.resolve() for p in paths))
++
++
++def discover_dotnet():
++    version = json.loads((ROOT/'global.json').read_text())['sdk']['version']
++    locks = [line.split() for line in
++             (LOCKS/'compiler.sha256').read_text().splitlines() if line.strip()]
++    candidates = []
++    for root in roots():
++        exe = root/'dotnet'
++        if not exe.is_file() or not os.access(exe, os.X_OK):
++            continue
++        env = dict(os.environ, DOTNET_ROOT=str(root), DOTNET_NOLOGO='1',
++                   DOTNET_CLI_TELEMETRY_OPTOUT='1')
++        checks = []
++        for digest, name in locks:
++            path = root/name
++            actual = sha(path) if path.is_file() else None
++            checks.append({'path': name, 'expected': digest, 'actual': actual,
++                           'match': actual == digest})
++        probes = {flag: probe(exe, flag, env) for flag in
++                  ('--version', '--list-sdks', '--list-runtimes', '--info')}
++        exact = (probes['--version'].get('exit') == 0 and
++                 probes['--version'].get('stdout') == version and
++                 all(p.get('exit') == 0 for p in probes.values()) and
++                 any(line.split(' ', 1)[0] == version for line in
++                     probes['--list-sdks'].get('stdout', '').splitlines()) and
++                 bool(checks) and all(c['match'] for c in checks))
++        candidates.append({'root': str(root), 'executable': str(exe),
++                           'sha256': sha(exe), 'probes': probes,
++                           'compiler': checks, 'matches_locked_sdk': exact,
++                           'qualified': False})
++    return {'required': version, 'searched_roots': [str(p) for p in roots()],
++            'candidates': candidates,
++            'selected': next((c for c in candidates
++                              if c['matches_locked_sdk']), None)}
++
++
++def discover_tool(name):
++    found = shutil.which(name)
++    tools = Path(os.environ.get('XPR_TOOLS', ROOT.parent/'.xpr-build'))
++    paths = [Path(found)] if found else []
++    paths += [tools/'bin'/name, tools/'venv/bin'/name,
++              Path.home()/'.local/bin'/name]
++    if name in ('node', 'npm'):
++        paths += [tools/'node/bin'/name, Path('/usr/bin')/name,
++                  Path('/usr/local/bin')/name]
++        paths += [p/'bin'/name for p in sorted(
++            (Path.home()/'.nvm/versions/node').glob('v*'))]
++    if name in ('brs', 'bsc'):
++        folder = '.xpr' if name == 'brs' else '.roku-tools'
++        paths += [tools/'node'/folder/'node_modules/.bin'/name,
++                  tools/name/'node_modules/.bin'/name]
++    results = []
++    for path in dict.fromkeys(paths):
++        if not path.is_file() or not os.access(path, os.X_OK):
++            continue
++        result = probe(path, '-V' if name == 'dot' else '--version')
++        results.append({'path': str(path), 'realpath': str(path.resolve()),
++                        'sha256': sha(path.resolve()), 'probe': result,
++                        'exact_version_text': result.get('stdout') ==
++                        EXPECTED.get(name) if name in EXPECTED else None,
++                        'qualified': False})
++    return results
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('lot', choices=LOTS)
++    args = parser.parse_args()
++    report = {'lot': args.lot, 'platform': platform.platform(),
++              'libc': list(platform.libc_ver()), 'qualified': False,
++              'tools': {name: discover_tool(name) for name in LOTS[args.lot]}}
++    if args.lot in ('dotnet_and_net48', 'ilspy'):
++        report['dotnet'] = discover_dotnet()
++    print(json.dumps(report, indent=2, ensure_ascii=False))
++    return 0
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/build/toolchain/offline_provision.py b/build/toolchain/offline_provision.py
+index 6356080..58ecab4 100644
+--- a/build/toolchain/offline_provision.py
++++ b/build/toolchain/offline_provision.py
+@@ -17,14 +17,57 @@ from acquire_x02 import open_original, safe_path, selected, sha, verify
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ PLAN = ROOT / 'build/toolchain/x02-lots.json'
++PROFILE_CONTRACT_SHA256 = 'dc9135419e8cf3b99cfd54ddf2ccd8efcee0545775e5cd8e014c8a3648f1f814'
++OP_NODE = 'XPR-OP-NODE22-NPM10-0001'
+ 
+ 
+-def check_lot(plan, lot, payload, approval, plan_hash):
++def admit_profile(lot, approval, profile):
++    """La autorización candidata no sustituye la aprobación anfitriona."""
++    if profile == 'historical':
++        record = approval.get('hosts', {}).get(lot, {})
++        if record.get('profile_id', 'historical') != 'historical':
++            raise ValueError('Perfil histórico no adjudicado')
++        versions = ('v24.22.3', '11.19.1')
++    elif profile == OP_NODE and lot in ('brs', 'bsc'):
++        record = approval.get('hosts', {}).get(lot, {})
++        if (record.get('profile_id') != profile or
++                record.get('profile_contract_sha256') != PROFILE_CONTRACT_SHA256):
++            raise ValueError('Perfil operativo no adjudicado')
++        versions = ('v22.16.0', '10.9.2')
++    else:
++        raise ValueError('Perfil no autorizado para este lote')
++    if lot in ('brs', 'bsc'):
++        require_version(['node', '--version'], versions[0])
++        require_version(['npm', '--version'], versions[1])
++    return profile
++
++
++def node_options(cache):
++    return ['--offline', '--engine-strict', '--force=false', '--ignore-scripts', '--no-audit',
++            '--no-fund', '--cache', str(cache)]
++
++
++def auxiliary_wheel(plan, lot):
++    """Un auxiliar de verificación no exige el lote docs completo."""
++    if not lot.startswith('python_'):
++        return None
++    rows = [r for r in plan['entries'] if r.get('package') == 'packaging']
++    if len(rows) != 1:
++        raise ValueError('Identidad del verificador packaging no disponible')
++    return rows[0]
++
++
++
++def check_lot(plan, lot, payload, approval, plan_hash, *, auxiliary=False):
+     """La integridad de bytes y la disposición de licencia son independientes."""
+     if approval.get('plan_sha256') != plan_hash:
+         raise ValueError('La aprobación no corresponde al inventario')
+     decisions = approval.get('entries', {})
+     rows = selected(plan, [lot])
++    if auxiliary:
++        aux = auxiliary_wheel(plan, lot)
++        if aux and aux not in rows:
++            rows.append(aux)
+     for row in rows:
+         item = verify(row, payload)
+         if item is None:
+@@ -50,7 +93,7 @@ def load_approval(path, expected):
+ @contextmanager
+ def verified_stage(plan, lot, payload, approval, plan_hash):
+     """Copia a un área privada y reverifica los bytes antes de consumirlos."""
+-    rows = check_lot(plan, lot, payload, approval, plan_hash)
++    rows = check_lot(plan, lot, payload, approval, plan_hash, auxiliary=True)
+     with tempfile.TemporaryDirectory(prefix='xpr-verified-') as directory:
+         stage = Path(directory)
+         for row in rows:
+@@ -59,7 +102,7 @@ def verified_stage(plan, lot, payload, approval, plan_hash):
+             with open_original(payload, row['file']) as original:
+                 with dest.open('xb') as copied:
+                     shutil.copyfileobj(original, copied)
+-        check_lot(plan, lot, stage, approval, plan_hash)
++        check_lot(plan, lot, stage, approval, plan_hash, auxiliary=True)
+         yield stage
+ 
+ 
+@@ -133,8 +176,62 @@ def check_host_approval(lot, approval):
+     return actual
+ 
+ 
+-def provision(lot, payload, approval, dest):
+-    check_host_approval(lot, approval)
++def verify_locked_group(lot, dest, venv, env):
++    """Exige el lock original para un grupo sin depender de los otros."""
++    group = {'python_analysis': 'analysis', 'python_diagnostics': 'diagnostics',
++             'python_docs': 'docs'}[lot]
++    names = ('pyproject.toml', 'uv.lock', '.python-version')
++    project = dest / 'locked-project'
++    project.mkdir()
++    for name in names:
++        shutil.copyfile(ROOT / name, project / name)
++    before = [sha(ROOT / name) for name in names]
++    locked_env = dict(env, UV_PROJECT_ENVIRONMENT=str(venv.resolve()),
++                      UV_CACHE_DIR=str((dest / 'cache').resolve()))
++    for key in ('VIRTUAL_ENV', 'PYTHONHOME', 'PYTHONPATH'):
++        locked_env.pop(key, None)
++    try:
++        run(['uv', 'sync', '--locked', '--offline', '--no-build',
++             '--no-python-downloads', '--only-group', group,
++             '--project', str(project), '--python', 'python3.12'],
++            cwd=project, env=locked_env)
++        run(['uv', 'pip', 'check', '--offline', '--python',
++             str(venv / 'bin/python')], env=locked_env)
++    finally:
++        if (before != [sha(ROOT / name) for name in names] or
++                before != [sha(project / name) for name in names]):
++            raise ValueError('Autoridad Python alterada')
++
++
++def verify_wheel_tags(rows, auxiliary, payload, python):
++    """Usa packaging verificado y el intérprete efectivo, no tags estimados."""
++    script = r"""
++import sys, zipfile
++from email.parser import BytesParser
++from pathlib import Path
++sys.path.insert(0, sys.argv[1])
++from packaging.tags import parse_tag, sys_tags
++from packaging.utils import parse_wheel_filename
++supported = set(sys_tags())
++for raw in sys.argv[2:]:
++    path = Path(raw)
++    _, _, _, named = parse_wheel_filename(path.name)
++    with zipfile.ZipFile(path) as archive:
++        wheels = [n for n in archive.namelist() if n.endswith('.dist-info/WHEEL')]
++        if len(wheels) != 1:
++            raise ValueError('Metadatos WHEEL ambiguos: ' + path.name)
++        message = BytesParser().parsebytes(archive.read(wheels[0]))
++        internal = set().union(*(parse_tag(t) for t in message.get_all('Tag', [])))
++    if named != internal or not named & supported:
++        raise ValueError('Tags WHEEL incompatibles: ' + path.name)
++"""
++    run([str(python), '-I', '-c', script, str(payload / auxiliary['file']),
++         *[str(payload / row['file']) for row in rows]])
++
++
++def provision(lot, payload, approval, dest, profile='historical'):
++    host = check_host_approval(lot, approval)
++    admit_profile(lot, approval, profile)
+     if os.uname().sysname != 'Linux' or os.uname().machine != 'x86_64':
+         raise ValueError('Plataforma no autorizada')
+     if platform.libc_ver()[0] != 'glibc':
+@@ -148,15 +245,18 @@ def provision(lot, payload, approval, dest):
+                npm_config_offline='true', DOTNET_CLI_TELEMETRY_OPTOUT='1',
+                DOTNET_NOLOGO='1')
+     if lot in ('brs', 'bsc'):
+-        require_version(['node', '--version'], 'v24.22.3')
+-        require_version(['npm', '--version'], '11.19.1')
+         dest.mkdir(parents=True)
+         cache = dest / '.cache'
+         for file in ('package.json', 'package-lock.json'):
+             shutil.copyfile(ROOT / 'build/toolchain' / lot / file,
+                             dest / file)
+-        opts = ['--offline', '--ignore-scripts', '--no-audit', '--no-fund',
+-                '--cache', str(cache)]
++        # No permitir configuraciones npm heredadas que cambien motores o locks.
++        for key in list(env):
++            if key.lower().startswith('npm_config_'):
++                del env[key]
++        env.update(npm_config_offline='true', npm_config_force='false',
++                   npm_config_userconfig=os.devnull, npm_config_globalconfig=os.devnull)
++        opts = node_options(cache)
+         for row in rows:
+             run(['npm', 'cache', 'add', str(payload / row['file']), *opts],
+                 cwd=dest, env=env)
+@@ -177,19 +277,25 @@ def provision(lot, payload, approval, dest):
+     elif lot.startswith('python_'):
+         require_version(['python3.12', '--version'], 'Python 3.12.14')
+         require_version(['uv', '--version'], 'uv 0.13.9')
++        auxiliary = auxiliary_wheel(plan, lot)
++        check_lot(plan, lot, payload, approval, sha(PLAN), auxiliary=True)
++        verify_wheel_tags(rows, auxiliary, payload, host['tools']['python3.12']['path'])
+         dest.mkdir(parents=True)
+         req = dest / 'requirements.txt'
+         req.write_text(''.join(f"{r['package']}=={r['version']} "
+                               f"--hash=sha256:{r['hashes']['sha256']}\n"
+                               for r in rows), encoding='utf-8')
+         venv = dest / 'venv'
++        env.update(UV_CACHE_DIR=str((dest / 'cache').resolve()))
++        for key in ('VIRTUAL_ENV', 'PYTHONHOME', 'PYTHONPATH'):
++            env.pop(key, None)
+         run(['uv', 'venv', '--offline', '--python', 'python3.12', str(venv)],
+             env=env)
+         run(['uv', 'pip', 'sync', '--offline', '--no-index', '--find-links',
+              str(payload / 'wheels'), '--require-hashes', '--python',
+              str(venv / 'bin/python'), str(req)], env=env)
+         run(['uv', 'pip', 'check', '--python', str(venv / 'bin/python')], env=env)
+-        # El control agregado uv sync --locked permanece separado.
++        verify_locked_group(lot, dest, venv, env)
+     elif lot == 'dotnet_and_net48':
+         dest.mkdir(parents=True)
+         sdk = dest / 'dotnet'
+@@ -246,6 +352,9 @@ def provision(lot, payload, approval, dest):
+         run(['java', '-jar', str(jar), '-testdot'], env=env)
+     else:
+         raise ValueError('Lote no autorizado')
++    (dest / 'profile.json').write_text(json.dumps({'profile': profile, 'lot': lot,
++        'host': host, 'state': 'installed_pending_consumer_qualification'},
++        indent=2) + '\n', encoding='utf-8')
+     print('Lote instalado; cualificación funcional y cierre global separados')
+ 
+ 
+@@ -257,6 +366,7 @@ def main():
+     p.add_argument('dest', type=Path)
+     p.add_argument('--check-only', action='store_true')
+     p.add_argument('--approval-sha256', required=True)
++    p.add_argument('--profile', choices=['historical', OP_NODE], default='historical')
+     args = p.parse_args()
+     approval = load_approval(args.approval, args.approval_sha256)
+     if args.check_only:
+@@ -267,7 +377,7 @@ def main():
+         plan = json.loads(PLAN.read_bytes())
+         with verified_stage(plan, args.lot, args.payload.absolute(),
+                             approval, sha(PLAN)) as stage:
+-            provision(args.lot, stage, approval, args.dest.absolute())
++            provision(args.lot, stage, approval, args.dest.absolute(), args.profile)
+ 
+ 
+ if __name__ == '__main__':
+diff --git a/doc/channel/operational-profiles.rst b/doc/channel/operational-profiles.rst
+new file mode 100644
+index 0000000..a981cba
+--- /dev/null
++++ b/doc/channel/operational-profiles.rst
+@@ -0,0 +1,15 @@
++:orphan:
++
++Perfiles de aprovisionamiento por consumidor
++===========================================
++
++Propuesta AP01--AP05, XPR-W03-BUILD-0018-01. El candidato de inc-0006
++se separa de BLD07 y del empaquetado. Node 22.16.0/npm 10.9.2 es un
++perfil operativo candidato; la planificación npm previa no acredita
++instalación. El histórico conserva Node 24.22.3/npm 11.19.1 y locks.
++La activación exige adjudicación y evidencia efectiva; el descubrimiento
++no activa SDK. Se conservan los controles de staging, custodia y ABI.
++Python 3.13 exige otro lock y requiere comprobar sus consumidores.
++Si BLD07 está incorporado, el cambio de build/node-tools.sh necesita
++una nueva huella de evolución explícita; no se altera el registro
++histórico. X02 sigue P0, sin N5.
+diff --git a/research/bootstrap.sh b/research/bootstrap.sh
+index a7225f6..85b2998 100644
+--- a/research/bootstrap.sh
++++ b/research/bootstrap.sh
+@@ -1,3 +1,3 @@
+ #!/usr/bin/env bash
+ set -eu
+-exec bash "$(dirname "$0")/../build/provision.sh"
++exec bash "$(dirname "$0")/../build/provision.sh" "$@"

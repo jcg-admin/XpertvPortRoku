@@ -1,0 +1,82 @@
+{
+  "id": "BLD04",
+  "head": "037c2e137543e379d26672486f69796af0e73fbb",
+  "experimental_head": "2aac25cf421f1c27b0f69a4983bafb72e8275f52",
+  "patch_sha256": "1a079b02ac615fdd614e07443cae4a8bd12eb84582a2b664eedfbc0a8898fac7",
+  "changes": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0009-package.md",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "4e746654dc0fc188a1ab95c9efb9b43b4f6b9ced",
+        "sha256": "a0832e01c18600ee13e0b27f1844d3de2ef958ad5ca19e5d743eba2d62086ad0",
+        "size": 311
+      }
+    },
+    {
+      "path": "build/declarative/Package.proj",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "518623ca088b58e0755014456a1dcf9988e614de",
+        "sha256": "cfee20ffa3b7dad4ccf125b2f9c71f90e1d8936ebc3ccfd2df1579921e2f2dd8",
+        "size": 534
+      }
+    },
+    {
+      "path": "build/declarative/package_channel.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "704d5195a504042531b61da8d53e1eea1929fb73",
+        "sha256": "6973a998e71fc4ffa93780ba1989baf8f28eba3d7874780ab0ad7904ef661e6b",
+        "size": 7118
+      }
+    },
+    {
+      "path": "build/declarative/test_package_admission.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "57a21584a19e7effc9c0c435d189f6ddcfd8dd95",
+        "sha256": "94bcb230c0944a5e6a470a9f7af0840f0f2d019757dc72891eaa0d90f3a9ad17",
+        "size": 2950
+      }
+    },
+    {
+      "path": "build/declarative/test_package_contracts.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "994952044bbbddeac6da1ad1e2f3ff5ef69cbea7",
+        "sha256": "75a32601b02b65f3d7361d13435acdda81ea3157a04c486d41356f8772d2d3d7",
+        "size": 2952
+      }
+    },
+    {
+      "path": "doc/channel/package-admission.rst",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "20b834fec5bc754d332f208bacb0a6a09868e9cd",
+        "sha256": "cc566ada46d5e5e2a3940f9b256acf96bc06f172babaeae38e1d73b895eb13ed",
+        "size": 727
+      }
+    }
+  ],
+  "register": [
+    "build/declarative/package_channel.py",
+    "build/declarative/Package.proj",
+    "build/declarative/test_package_admission.py",
+    "build/declarative/test_package_contracts.py",
+    "doc/channel/package-admission.rst",
+    ".agents/workspace/build-engineering/findings/worker03-inc0009-package.md"
+  ]
+}

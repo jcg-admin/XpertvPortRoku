@@ -1,0 +1,68 @@
+EE.EEE
+======================================================================
+ERROR: test_changed_dos_date (test_package_admission.AdmissionTest.test_changed_dos_date)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c18/bld04/build/declarative/test_package_admission.py", line 41, in test_changed_dos_date
+    target.pack_historical(ROOT, NAME, self.out)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-c18/bld04/build/declarative/package_channel.py", line 86, in pack_historical
+    packages.build_with_metadata(record, read_blob, temporary,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'build_with_metadata'
+
+======================================================================
+ERROR: test_exact_admitted_profiles (test_package_admission.AdmissionTest.test_exact_admitted_profiles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c18/bld04/build/declarative/test_package_admission.py", line 58, in test_exact_admitted_profiles
+    for name, entry in target.APPROVED.items():
+                       ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'APPROVED'
+
+======================================================================
+ERROR: test_profile_substitution (test_package_admission.AdmissionTest.test_profile_substitution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c18/bld04/build/declarative/test_package_admission.py", line 27, in test_profile_substitution
+    target.pack_historical(ROOT, NAME, self.out)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-c18/bld04/build/declarative/package_channel.py", line 86, in pack_historical
+    packages.build_with_metadata(record, read_blob, temporary,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'build_with_metadata'
+
+======================================================================
+ERROR: test_reject_changed_constructor (test_package_admission.AdmissionTest.test_reject_changed_constructor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c18/bld04/build/declarative/test_package_admission.py", line 71, in test_reject_changed_constructor
+    target.pack_historical(ROOT, NAME, self.out)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-c18/bld04/build/declarative/package_channel.py", line 86, in pack_historical
+    packages.build_with_metadata(record, read_blob, temporary,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'build_with_metadata'
+
+======================================================================
+ERROR: test_wrong_output_not_published (test_package_admission.AdmissionTest.test_wrong_output_not_published)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c18/bld04/build/declarative/test_package_admission.py", line 45, in test_wrong_output_not_published
+    with patch.object(target, 'run_constructor',
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      side_effect=lambda a,b,c: c.write_bytes(b'bad')):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1497, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1467, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'package_channel' from '/mnt/data/xpr-c18/bld04/build/declarative/package_channel.py'> does not have the attribute 'run_constructor'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.025s
+
+FAILED (errors=5)

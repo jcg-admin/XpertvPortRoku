@@ -1,0 +1,64 @@
+{
+  "checkpoint": "coord-0018",
+  "worker": "XPR-WORKER-03",
+  "receipts": [
+    "inc-0006",
+    "inc-0007",
+    "inc-0008"
+  ],
+  "status": "evidence integrated; unified patch not activated",
+  "decisions": [
+    {
+      "id": "BLD07",
+      "state": "reconciliation_required",
+      "requirement": "Verify immutable revision:path bytes and authorized active identity separately; preserve two explicit corrected revisions; reconcile three additional records, no blanket exemptions; register against effective integrated commit, then verify entire workspace."
+    },
+    {
+      "id": "BLD04",
+      "state": "accepted architecture; reconcile implementation",
+      "requirement": "Reuse W01 inc-0010 historical_builder and profiles; independent acceptance per coord-0017; keep experimental package target separate."
+    },
+    {
+      "id": "BLD03",
+      "state": "candidate pending",
+      "requirement": "Consolidate W02 four projects with W03 graph, not parallel authorities; check evaluated properties, CLR output, isolated builds."
+    },
+    {
+      "id": "AP01-AP05",
+      "state": "candidate tests pass; admission pending",
+      "requirement": "Propose separately activatable changes; preserve custody and profiles. No credit for dry-run as install. Evaluate packaging auxiliary and Python 3.13 lock separately."
+    }
+  ],
+  "new_workspace_records_pending": [
+    {
+      "id": "desktop-build-resource/doc/channel/build-engineering.rst",
+      "path": "doc/channel/build-engineering.rst",
+      "declared_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+      "expected_size": 10748,
+      "current_size": 11633,
+      "historical_match": true
+    },
+    {
+      "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "declared_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "expected_size": 344,
+      "current_size": 690,
+      "historical_match": true
+    },
+    {
+      "id": "roku-build-reconstruction/doc/channel/reach.rst",
+      "path": "doc/channel/reach.rst",
+      "declared_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "expected_size": 6688,
+      "current_size": 7970,
+      "historical_match": true
+    }
+  ],
+  "limits": [
+    "No actual runtime installations or C#/MSBuild/BRS/BSC/Sphinx execution",
+    "No 34 private bytes recovered by Coordination",
+    "No full regression; only 11 governance/publication tests repeated",
+    "Candidate 56/57 on current revision; not activated"
+  ]
+}

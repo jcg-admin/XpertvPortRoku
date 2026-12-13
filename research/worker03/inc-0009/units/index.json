@@ -1,0 +1,80 @@
+{
+  "reference": "xpr-integrated-0016",
+  "head": "037c2e137543e379d26672486f69796af0e73fbb",
+  "instruction_sha256": "ceb620fac2ba88bd1f1924ea91c48f17f2060f9eeec9586c5255d3bd41e95546",
+  "state": "proposed_not_activated",
+  "units": [
+    {
+      "id": "BLD07",
+      "paths": 9,
+      "patch_sha256": "15a8bf84cd2cf76abfa490b36ab2b5b425703cf70b75a4478af9291c2f28d49f",
+      "plan_sha256": "37bb421a86c2b147a67a82f065b9e56e8751015b79ec694dd622168911054b40",
+      "tests_passed": 28,
+      "dependency": "No SDK or other unit; uses Git objects and explicit external policy SHA-256",
+      "acceptance": "Recover approved historical records, verify active hashes, preserve manifests, register after commit and run global verifier",
+      "status": "candidate_verified_within_declared_boundary"
+    },
+    {
+      "id": "BLD04",
+      "paths": 6,
+      "patch_sha256": "1a079b02ac615fdd614e07443cae4a8bd12eb84582a2b664eedfbc0a8898fac7",
+      "plan_sha256": "407754672ea4f41bab7ec53d390e6f86d234ee6533b6d141d7f08290c98f5a85",
+      "tests_passed": 12,
+      "dependency": "W01 inc-0010 accepted builder, its profile and validation helper; Python/Git/zlib",
+      "acceptance": "Exact profile+source revision+output size/hash, private staging and no overwrite; no consumer qualification",
+      "status": "candidate_verified_within_declared_boundary"
+    },
+    {
+      "id": "AP01-AP05",
+      "paths": 9,
+      "patch_sha256": "9f9e4bb837fae096735725e99f5ee4232d4f87a65a467e0539ea83995188e39c",
+      "plan_sha256": "9cd9aaf84df86703dc9d2687b9416d8cb4db5febd9e186c7b3139d02c0b3558f",
+      "tests_passed": 19,
+      "dependency": "Prior inc-0006 profiles; authorization and actual bytes per lot; no PE or BLD04",
+      "acceptance": "Retain historic locks, real installation and activation only after approvals and consumer tests",
+      "status": "candidate_verified_within_declared_boundary"
+    },
+    {
+      "id": "BLD03-BLD05",
+      "paths": 4,
+      "patch_sha256": "b5d25c455cb76c7fb311aaed995e4b547d7be56f05f2e0411104932caa6dd828",
+      "plan_sha256": "ff8d44f88392d59ec746bb82ba85be44422e59fa87a967f24b3a3e057e90a8c3",
+      "tests_passed": 9,
+      "dependency": "W02 inc-0009 and inc-0010; approved SDK/net48 required for actual compilation; Installer resource contract",
+      "acceptance": "Reuse recipe; pre/post-resource identity, flags=1, Bridge no CLR resource; actual evaluated Csc/PE/CIL and 2 independent builds pending",
+      "status": "candidate_verified_within_declared_boundary"
+    }
+  ],
+  "transition": {
+    "path": "research/workspace-evolution.json",
+    "patch": "BLD07-AP-transition.patch",
+    "patch_sha256": "26fa33aa3dfd2ce49117cf04172fc7212cf9ebcb57f91c844a17f69dc4a5b558",
+    "before": {
+      "size": 9816,
+      "sha256": "70589ff462a3a2fe46f51c5d0bf9f41edd1a305710cafee81af99192df45ac28"
+    },
+    "after": {
+      "size": 9843,
+      "sha256": "02ce424dfe619d0766ff249a0f44506546514c77509e5e81b2d5a0139946ab51"
+    },
+    "requires": "Explicit Coordination authorization when both BLD07 and AP01-AP05 adopted. Updates only active node-tools.sh identity; immutable record unchanged. New external policy hash required."
+  },
+  "global_verification": {
+    "baseline_activities": 12,
+    "baseline_records": 207,
+    "independent_bld07": {
+      "activities": 12,
+      "records": 211,
+      "products_added": 4,
+      "prior_build_engineering_records": 21
+    },
+    "combined": {
+      "activities": 12,
+      "records": 223,
+      "products_added": 16,
+      "prior_build_engineering_records": 21,
+      "candidate_head": "42c1fd391d1e4332fa3f9d3c048b07d21c5d4b6f"
+    },
+    "note": "Counts are observations, not expected constants. No experimental manifest in proposed patches."
+  }
+}

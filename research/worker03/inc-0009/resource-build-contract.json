@@ -1,0 +1,44 @@
+{
+  "id": "XPR-BLD-RESOURCE-0001",
+  "version": "1.0.0",
+  "disposition": "historical resource verified; experimental staging verified; candidate output pending",
+  "historical_artifact": "ART-001",
+  "historical_resource": {
+    "bytes": 1480538,
+    "directory_bytes": 1480542,
+    "directory_rva": 20960,
+    "flags": 1,
+    "implementation": 0,
+    "length_prefix_file_offset": 13280,
+    "name": "XuperTV-v3-fixed.zip",
+    "offset": 0,
+    "payload_file_offset": 13284,
+    "row_file_offset": 1499368,
+    "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+    "token": "28000001"
+  },
+  "historical_payload_artifact": "ART-004",
+  "experimental_reference_revision": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+  "experimental_input": {
+    "bytes": 1498949,
+    "sha256": "42d0f79e4d4ad91bd4c6ed0b50539da3a4536f60b510e7d8c9760caad947649a"
+  },
+  "experimental_profiles": [
+    "optimized",
+    "diagnostic"
+  ],
+  "logical_name": "XuperTV-v3-fixed.zip",
+  "requirements": [
+    "For each build pin source revision, build profile and independently authorized Channel.zip identity before staging; no substitution by alias or version.",
+    "Installer must embed exactly one managed resource with the specified logical name, embedded Implementation=0, flags=1 and exact approved bytes/length/SHA-256.",
+    "Bridge must have no Channel.zip resource; check emitted assembly, not only XML.",
+    "Record actual token/RVA/offset in emitted assembly; historical offsets and token are not universal output invariants.",
+    "For a new revision use its own approved identity; experimental reference hash is not universal.",
+    "Reject wrong name, payload, flags, external implementation, malformed/duplicate resource, out-of-bounds data and unexpected Bridge resource; no publication on failure.",
+    "Record evaluated MSBuild properties and actual Csc invocation; compare Roslyn direct with declarative builds per profile; two isolated builds and PE/CIL/resource comparison."
+  ],
+  "limitations": [
+    "Current verificador proves historical table and input staging, not candidate output. It records flags but check_output does not enforce flags; add negative test and enforce before output admission.",
+    "No SDK, MSBuild, C# execution or N4/N5 credited by this receipt."
+  ]
+}

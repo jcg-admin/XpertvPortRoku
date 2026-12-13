@@ -1,0 +1,22 @@
+.......E
+======================================================================
+ERROR: test_profiles (unittest.loader._FailedTest.test_profiles)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_profiles
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/xpr-c18/ap/research/worker03/inc-0006/test_profiles.py", line 10, in <module>
+    ROOT = Path(os.environ['XPR_TEST_ROOT'])
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 717, in __getitem__
+KeyError: 'XPR_TEST_ROOT'
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+FAILED (errors=1)
