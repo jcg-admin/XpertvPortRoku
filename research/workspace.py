@@ -12,6 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ".agents/workspace"
 # Fuentes de prueba y extracción revisadas. Toda modificación exige revisar su contenido.
 REVIEWED = {
+    # Propuesta de revisión específica de inc-0014; requiere adjudicación.
+    "research/worker02/inc-0014/InstallerDirected.cs": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+    "research/worker02/inc-0014/MutexProbe.cs": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+    "research/worker02/inc-0014/green/BridgeDirected.cs": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+    "research/worker02/inc-0014/green/InstallerUpdateDirected.cs": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+    "research/worker02/inc-0014/red/BridgeDirected.cs": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+    "research/worker02/inc-0014/red/InstallerUpdateDirected.cs": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+    "research/worker02/inc-0014/refactor/BridgeDirected.cs": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+    "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
     # Fuentes de pruebas revisadas en coord-0030, identidades exactas.
     "research/worker02/inc-0013/inspect_attributes.cs": "73e1d876b90c7574effcd58595ffd81bdfd316eabebcaeeaba8ef5ff57ac20d3",
     "research/runs/coord-0030/mutex-probe.cs": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
