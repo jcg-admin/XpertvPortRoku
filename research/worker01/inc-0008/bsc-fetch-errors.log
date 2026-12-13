@@ -1,0 +1,15 @@
+223 http fetch GET https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz attempt 1 failed with EAI_AGAIN
+224 http fetch GET https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz attempt 1 failed with EAI_AGAIN
+225 http fetch GET https://registry.npmjs.org/xmlbuilder/-/xmlbuilder-11.0.1.tgz attempt 1 failed with EAI_AGAIN
+226 http fetch GET https://registry.npmjs.org/yargs/-/yargs-16.2.2.tgz attempt 1 failed with EAI_AGAIN
+227 http fetch GET https://registry.npmjs.org/xml2js/-/xml2js-0.5.0.tgz attempt 1 failed with EAI_AGAIN
+228 http fetch GET https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz attempt 1 failed with EAI_AGAIN
+229 http fetch GET https://registry.npmjs.org/vscode-uri/-/vscode-uri-3.2.0.tgz attempt 1 failed with EAI_AGAIN
+230 http fetch GET https://registry.npmjs.org/vscode-languageserver-protocol/-/vscode-languageserver-protocol-3.18.7.tgz attempt 1 failed with EAI_AGAIN
+231 http fetch GET https://registry.npmjs.org/vscode-jsonrpc/-/vscode-jsonrpc-10.0.2.tgz attempt 1 failed with EAI_AGAIN
+232 http fetch GET https://registry.npmjs.org/vscode-languageserver-textdocument/-/vscode-languageserver-textdocument-1.0.16.tgz attempt 1 failed with EAI_AGAIN
+233 http fetch GET https://registry.npmjs.org/vscode-languageserver/-/vscode-languageserver-9.0.1.tgz attempt 1 failed with EAI_AGAIN
+234 http fetch GET https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz attempt 1 failed with EAI_AGAIN
+235 http fetch GET https://registry.npmjs.org/universalify/-/universalify-0.1.2.tgz attempt 1 failed with EAI_AGAIN
+236 http fetch GET https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz attempt 1 failed with EAI_AGAIN
+237 http fetch GET https://registry.npmjs.org/thenby/-/thenby-1.4.1.tgz attempt 1 failed with EAI_AGAIN

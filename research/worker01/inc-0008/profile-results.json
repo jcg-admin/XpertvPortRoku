@@ -1,0 +1,100 @@
+{
+  "profile": "XPR-OP-NODE22-NPM10-0001",
+  "node": "v22.16.0",
+  "npm": "10.9.2",
+  "executables": {
+    "node": {
+      "path": "/opt/nvm/versions/node/v22.16.0/bin/node",
+      "sha256": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d"
+    },
+    "npm": {
+      "path": "/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/bin/npm-cli.js",
+      "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+    },
+    "ffmpeg": {
+      "path": "/usr/bin/ffmpeg",
+      "sha256": "e8a8d46f5225f3062cec7c07fb145d58ae73c603cb740dcd5bad34bfb54e455a"
+    }
+  },
+  "restorations": {
+    "brs": {
+      "command": [
+        "npm",
+        "ci",
+        "--engine-strict",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--fetch-retries=0",
+        "--fetch-timeout=4000"
+      ],
+      "private_destination": "/mnt/data/xpr-worker-01/profile-lab-0012/brs",
+      "cache": "/mnt/data/xpr-worker-01/profile-lab-0012/brs/cache",
+      "lock_and_manifest_sha256": {
+        "package.json": "bd99d62156619d8b7241465f4dffba5ad1077c168cdb8e6a16d18811bb18a4f8",
+        "package-lock.json": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393"
+      },
+      "network_errors_observed": 15,
+      "installed_package_manifests": 0,
+      "npm_exit": null,
+      "outcome": "EAI_AGAIN; external execution timeout; no qualified CLI",
+      "debug_log_sha256": "8a0fe50e09b85c03f380bfdd758d789bec643531f05da67cc0f48a405e272987"
+    },
+    "bsc": {
+      "command": [
+        "npm",
+        "ci",
+        "--engine-strict",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--fetch-retries=0",
+        "--fetch-timeout=4000"
+      ],
+      "private_destination": "/mnt/data/xpr-worker-01/profile-lab-0012/bsc",
+      "cache": "/mnt/data/xpr-worker-01/profile-lab-0012/bsc/cache",
+      "lock_and_manifest_sha256": {
+        "package.json": "898e25db9fdcd183bfdab7cf2109c4358e672b4108f96d896320a4b6a80b3606",
+        "package-lock.json": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05"
+      },
+      "network_errors_observed": 15,
+      "installed_package_manifests": 0,
+      "npm_exit": null,
+      "outcome": "EAI_AGAIN; external execution timeout; no qualified CLI",
+      "debug_log_sha256": "363caa41ca3dd6a9396263f90f0f82cae5187dbab37d742e5af353f4ad556016"
+    }
+  },
+  "source_preimages": {
+    "XuperTV Roku vmanguangua fixed/source/19d6e.brs": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+    "XuperTV Roku vmanguangua fixed/components/41e70.brs": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+    "build/toolchain/brs/package.json": "bd99d62156619d8b7241465f4dffba5ad1077c168cdb8e6a16d18811bb18a4f8",
+    "build/toolchain/brs/package-lock.json": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+    "build/toolchain/bsc/package.json": "898e25db9fdcd183bfdab7cf2109c4358e672b4108f96d896320a4b6a80b3606",
+    "build/toolchain/bsc/package-lock.json": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05"
+  },
+  "integrated_recovery": {
+    "status": "pass",
+    "archive_sha256": "e5cc1fd04b047bf45d2ddd99c98071bb4082bd0271e5c4b3964264c6c8b55f6a",
+    "parent_archive_sha256": "ade873bb2c0ecf9260652f9f5647e75bd7ae594dd7a22e6049a2ff959f82c370",
+    "members": 28,
+    "checksums_verified": 27,
+    "manifest_entries_verified": 26,
+    "files_verified": 758,
+    "head": "6f192941f42904803a1acb4fec3afc3db3fde61c",
+    "tree": "ad6005b622e38857096a80039503feb1dc62cf08",
+    "canonical_unchanged": true,
+    "recovered_clean": true
+  },
+  "authorities": {
+    "XPR-W01-PROFILES-0012-01.md": "87af3a93ae0d2b25f79074ae08ff8ce275d5a92e0cc852d6abe67d3cf329d29c",
+    "XPR-X02-PROFILES-0001.json": "dc9135419e8cf3b99cfd54ddf2ccd8efcee0545775e5cd8e014c8a3648f1f814"
+  },
+  "requested_parent": "e48984e7649e08b6c54ef9e2029e387c1f53f374",
+  "effective_parent": "6993dc4d12910783f988366b8dc4ff6784f1976c",
+  "limits": "No completed installs or CLI smoke tests; interrupted after external command deadline, residual processes terminated; npm exit not captured. No security/license acceptance or operational qualification."
+}
