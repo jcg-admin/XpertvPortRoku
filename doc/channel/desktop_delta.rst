@@ -189,3 +189,40 @@ compatibles, autorización aplicable y la adjudicación de Worker-03.
 Se preservan los contraejemplos ZIP y arneses de inc-0006--inc-0008,
 los 130 L5 y 34 L6, y las ocho brechas restantes de preparación de
 los métodos prioritarios. X01, X02 y X03 permanecen abiertas.
+
+Conciliación del recurso del Installer con Worker-01
+---------------------------------------------------
+
+D04 / BLD01 / BLD03 / BLD04. La confirmación de ``worker-01-inc-0009``
+se contrastó con los blobs históricos y con el registro
+``research/worker01/inc-0009/package-results.json``. Su SHA-256 coincide
+con la postimagen del manifiesto diferencial de Worker-01. La lectura
+estática del PE original localiza la fila ``ManifestResource`` (token
+``28000001``), nombre ``XuperTV-v3-fixed.zip``, flags 1, Implementation
+0 y offset 0. El directorio CLR tiene RVA 20960 y 1480542 bytes; el
+prefijo de longitud está en el offset de archivo 13280. Desde 13284,
+los 1480538 bytes son idénticos al ZIP Manguangua histórico 2.0.49,
+no al ZIP v3 histórico 2.0.47. Esta evidencia de tabla CLR complementa
+la búsqueda de bytes de Worker-01; no se ejecutó el EXE.
+
+El empaquetado de la revisión integrada
+``6815806fabc30afd7ca6c1588b4521e9b872d566`` produjo un Channel.zip
+experimental 2.0.50 de 1498949 bytes y SHA-256
+``42d0f79e4d4ad91bd4c6ed0b50539da3a4536f60b510e7d8c9760caad947649a``.
+Coincide exactamente con la identidad integrada de Worker-01; el
+paquete de su rama local tiene otra identidad pese a la misma versión.
+Ambas variantes declarativas (optimized y diagnostic) copiaron esos
+bytes exactos a Installer/Channel.zip y declararon el recurso lógico
+original. Bridge no recibió ese recurso. Ambos ZIP históricos se
+rechazaron como entrada de esta identidad experimental.
+
+El verificador ``research/worker02/inc-0010/resource_contract.py``
+lee ManifestResource y compara el recurso con el Channel.zip efectivo;
+los cinco contratos de ``test_resource_contract.py`` comprueban el
+original y rechazan discrepancias de contenido, longitud, nombre e
+implementación externa. Esta prueba sobre el original no acredita
+un nuevo ensamblado. Queda pendiente ejecutar MSBuild/Roslyn y aplicar
+el mismo control al PE de salida para cada perfil, antes de acreditar
+la integración. No se ejecutó bsc, brs ni C#, ni se cualificó un perfil
+operativo. Locator, Source Link y GitVersioning no son dependencias
+obligatorias del empaquetador Roku. X01--X03 permanecen abiertas.

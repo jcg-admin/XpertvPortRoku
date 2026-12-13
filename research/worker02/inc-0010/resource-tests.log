@@ -1,0 +1,10 @@
+test_bad_length (__main__.ResourceContracts.test_bad_length) ... ok
+test_exact_resource (__main__.ResourceContracts.test_exact_resource) ... ok
+test_external_implementation (__main__.ResourceContracts.test_external_implementation) ... ok
+test_wrong_name (__main__.ResourceContracts.test_wrong_name) ... ok
+test_wrong_payload (__main__.ResourceContracts.test_wrong_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.424s
+
+OK
