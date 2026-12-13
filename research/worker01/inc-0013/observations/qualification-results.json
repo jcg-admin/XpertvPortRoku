@@ -1,0 +1,1102 @@
+{
+  "reference": {
+    "local_parent": "917b42caf6edb7692de80f31612ff97ad5b7ae4d",
+    "integrated": "213b230ac5b2ddea6bdc5532ee2cec5a4bbc3a03"
+  },
+  "audio_cases": [
+    {
+      "id": "A01",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "The saved native choice native-b is applied by its native identifier after order reversal; no TS restart.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [
+          {
+            "active": true,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-b"
+          },
+          {
+            "active": false,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-a"
+          }
+        ],
+        "generation": 8,
+        "id": "A01-native-reorder",
+        "launches": 0,
+        "manual": true,
+        "nativeId": "native-b",
+        "renders": 0,
+        "target": -1,
+        "tsTracks": null
+      },
+      "classification": "satisfactory_control",
+      "interpreter_exit": 0,
+      "finding": "Control satisfecho",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A02",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "A missing native ID must not be represented as an acknowledged selection. Observe stale assignment and whether the menu marks a different track active; require adjudication for fallback.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [
+          {
+            "active": true,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-b"
+          }
+        ],
+        "generation": 8,
+        "id": "A02-native-disappearance",
+        "launches": 0,
+        "manual": true,
+        "nativeId": "native-a",
+        "renders": 0,
+        "target": -1,
+        "tsTracks": null
+      },
+      "classification": "discriminating_mismatch_at_isolated_boundary",
+      "interpreter_exit": 0,
+      "finding": "ID native-a ausente, se asigna al doble; opcion native-b marcada active. Discrepancia de frontera, no reconocimiento nativo ni alcanzabilidad UI.",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A03",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "A saved choice from an old generation must not authorize selection on a successor merely because an opaque ID is reused. Direct invocation tests the boundary only, not menu reachability.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [
+          {
+            "active": true,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-a"
+          },
+          {
+            "active": false,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-b"
+          }
+        ],
+        "generation": 9,
+        "id": "A03-native-reused-id-generation",
+        "launches": 0,
+        "manual": true,
+        "nativeId": "native-a",
+        "renders": 0,
+        "target": -1,
+        "tsTracks": null
+      },
+      "classification": "discriminating_mismatch_at_isolated_boundary",
+      "interpreter_exit": 0,
+      "finding": "Eleccion anterior aceptada en generacion 9 por reutilizacion de ID. Frontera directa, no alcanzabilidad UI.",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A04",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "A saved TS ordinal must not silently authorize a different track after reordering. Observe ordinal/launch at the ApplyAudioChoice boundary; not actual selected PID.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [
+          {
+            "active": true,
+            "idx": 0,
+            "kind": "tsidx",
+            "label": "Español (Pista 1)"
+          },
+          {
+            "active": false,
+            "idx": 1,
+            "kind": "tsidx",
+            "label": "Español (Pista 2)"
+          }
+        ],
+        "generation": 8,
+        "id": "A04-ts-reordered-snapshot",
+        "launches": 1,
+        "manual": true,
+        "nativeId": "",
+        "renders": 2,
+        "target": 0,
+        "tsTracks": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 263
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 257
+          }
+        ]
+      },
+      "classification": "discriminating_mismatch_at_isolated_boundary",
+      "interpreter_exit": 0,
+      "finding": "Seleccion previa del ordinal 0 causa un reinicio; inventario nuevo ordinal 0 PID 263 en vez de 257. No se ejecuta StartTsAudioProxy nativo.",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A05",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "A missing selected track requires explicit disposition rather than reusing a stale ordinal. Observe restart request; no fallback policy invented.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [
+          {
+            "active": true,
+            "kind": "none",
+            "label": "Por defecto (AAC)",
+            "trackId": ""
+          }
+        ],
+        "generation": 8,
+        "id": "A05-ts-disappeared-snapshot",
+        "launches": 1,
+        "manual": true,
+        "nativeId": "",
+        "renders": 2,
+        "target": 0,
+        "tsTracks": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 263
+          }
+        ]
+      },
+      "classification": "discriminating_mismatch_at_isolated_boundary",
+      "interpreter_exit": 0,
+      "finding": "PID 257 ausente; se solicita reinicio con ordinal 0 aunque solo queda 263. No se adopta fallback.",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A06",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "A callback from a retired node with the same generation leaves the accepted inventory unchanged.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [
+          {
+            "active": true,
+            "idx": 0,
+            "kind": "tsidx",
+            "label": "Español (Pista 1)"
+          },
+          {
+            "active": false,
+            "idx": 1,
+            "kind": "tsidx",
+            "label": "Español (Pista 2)"
+          }
+        ],
+        "generation": 8,
+        "id": "A06-ts-retired-node",
+        "launches": 0,
+        "manual": false,
+        "nativeId": "",
+        "renders": 1,
+        "target": -1,
+        "tsTracks": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 257
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 263
+          }
+        ]
+      },
+      "classification": "satisfactory_control",
+      "interpreter_exit": 0,
+      "finding": "Control satisfecho",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A07",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "A callback with the wrong generation leaves the accepted inventory unchanged.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [
+          {
+            "active": true,
+            "idx": 0,
+            "kind": "tsidx",
+            "label": "Español (Pista 1)"
+          },
+          {
+            "active": false,
+            "idx": 1,
+            "kind": "tsidx",
+            "label": "Español (Pista 2)"
+          }
+        ],
+        "generation": 9,
+        "id": "A07-ts-retired-generation",
+        "launches": 0,
+        "manual": false,
+        "nativeId": "",
+        "renders": 1,
+        "target": -1,
+        "tsTracks": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 257
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 263
+          }
+        ]
+      },
+      "classification": "satisfactory_control",
+      "interpreter_exit": 0,
+      "finding": "Control satisfecho",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A08",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "A callback without current content does not auto-select or render.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [],
+        "generation": 8,
+        "id": "A08-native-no-content",
+        "launches": 0,
+        "manual": false,
+        "nativeId": "",
+        "renders": 0,
+        "target": -1,
+        "tsTracks": null
+      },
+      "classification": "satisfactory_control",
+      "interpreter_exit": 0,
+      "finding": "Control satisfecho",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A09",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "Record the consequence of a stale native notification when successor content exists. The callback reads current Video data, not stale event data; triggering selection is not automatically a bug.",
+      "result": {
+        "activeTs": 0,
+        "auto": true,
+        "choices": [
+          {
+            "active": true,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-a"
+          },
+          {
+            "active": false,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-b"
+          }
+        ],
+        "generation": 9,
+        "id": "A09-native-late-with-successor",
+        "launches": 0,
+        "manual": false,
+        "nativeId": "native-a",
+        "renders": 1,
+        "target": -1,
+        "tsTracks": null
+      },
+      "classification": "observation_pending_adjudication",
+      "interpreter_exit": 0,
+      "finding": "Video sucesor de generacion 9 selecciona native-a presente en inventario vigente; no hay seleccion manual. A10 conserva manual. No defecto automatico.",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "A10",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "The manual guard prevents automatic override on a late notification.",
+      "result": {
+        "activeTs": 0,
+        "auto": false,
+        "choices": [
+          {
+            "active": false,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-a"
+          },
+          {
+            "active": true,
+            "kind": "native",
+            "label": "Español",
+            "trackId": "native-b"
+          }
+        ],
+        "generation": 8,
+        "id": "A10-native-manual-guard",
+        "launches": 0,
+        "manual": true,
+        "nativeId": "native-b",
+        "renders": 1,
+        "target": -1,
+        "tsTracks": null
+      },
+      "classification": "satisfactory_control",
+      "interpreter_exit": 0,
+      "finding": "Control satisfecho",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "P01",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "Fresh task on forward emits a valid patched PMT for target ordinal zero and reports forward inventory.",
+      "result": {
+        "pids": [
+          257
+        ],
+        "report_pids": [
+          257,
+          263
+        ],
+        "reported": true,
+        "selected": 0
+      },
+      "classification": "satisfactory_control",
+      "interpreter_exit": 0,
+      "finding": "Control satisfecho",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "P02",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "In the same synthetic task context, observe whether the PMT selected PID and the published inventory disagree after reordered PMT. This is a parser-boundary transition, not an actual same-producer transition.",
+      "result": {
+        "pids": [
+          263
+        ],
+        "report_pids": [
+          257,
+          263
+        ],
+        "reported": true,
+        "selected": 0
+      },
+      "classification": "discriminating_mismatch_at_isolated_boundary",
+      "interpreter_exit": 0,
+      "finding": "PMT emitida PID 263, seleccion 0, reporte anterior [257,263]. Desacoplamiento comprobado en entrega sintetica; no transicion Roku.",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "P03",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "In the same synthetic task context, observe disappearance and whether report remains stale. No fallback decision is assumed.",
+      "result": {
+        "pids": [
+          263
+        ],
+        "report_pids": [
+          257,
+          263
+        ],
+        "reported": true,
+        "selected": 0
+      },
+      "classification": "discriminating_mismatch_at_isolated_boundary",
+      "interpreter_exit": 0,
+      "finding": "PMT de una pista 263, seleccion anterior 0, reporte [257,263] conserva PID desaparecido. Desacoplamiento comprobado en arnes.",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "P04",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "Fresh task on reverse emits valid patched PMT for target ordinal zero and reports reverse inventory.",
+      "result": {
+        "pids": [
+          263
+        ],
+        "report_pids": [
+          263,
+          257
+        ],
+        "reported": true,
+        "selected": 0
+      },
+      "classification": "satisfactory_control",
+      "interpreter_exit": 0,
+      "finding": "Control satisfecho",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    },
+    {
+      "id": "P05",
+      "sut": "rutinas extraidas sin cambio de inc-0012",
+      "runtime": "brs 0.45.0",
+      "input_contract": "Fresh task on one-track PMT leaves its sole entry intact; current parser early return does not emit multi-track report.",
+      "result": {
+        "pids": [
+          263
+        ],
+        "report_pids": [],
+        "reported": false,
+        "selected": -1
+      },
+      "classification": "satisfactory_control",
+      "interpreter_exit": 0,
+      "finding": "Control satisfecho",
+      "limitations": "dobles de frontera, no Roku OS ni UI completa"
+    }
+  ],
+  "callback_cases": [
+    {
+      "id": "valid",
+      "expected": [
+        1,
+        0,
+        "sid-current",
+        true
+      ],
+      "actual": [
+        1,
+        0,
+        "sid-current",
+        true
+      ],
+      "classification": "satisfactory_control",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    },
+    {
+      "id": "wrong-request",
+      "expected": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "actual": [
+        1,
+        0,
+        "sid-other",
+        true
+      ],
+      "classification": "discriminating_callback_mismatch",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    },
+    {
+      "id": "wrong-epoch",
+      "expected": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "actual": [
+        1,
+        0,
+        "sid-other",
+        true
+      ],
+      "classification": "discriminating_callback_mismatch",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    },
+    {
+      "id": "wrong-version",
+      "expected": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "actual": [
+        1,
+        0,
+        "sid-other",
+        true
+      ],
+      "classification": "discriminating_callback_mismatch",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    },
+    {
+      "id": "missing-sid",
+      "expected": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "actual": [
+        1,
+        0,
+        "",
+        true
+      ],
+      "classification": "discriminating_callback_mismatch",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    },
+    {
+      "id": "old-node",
+      "expected": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "actual": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "classification": "satisfactory_control",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    },
+    {
+      "id": "old-generation",
+      "expected": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "actual": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "classification": "satisfactory_control",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    },
+    {
+      "id": "after-stop",
+      "expected": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "actual": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "classification": "satisfactory_control",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    },
+    {
+      "id": "after-replacement",
+      "expected": [
+        0,
+        0,
+        "sid-successor",
+        true
+      ],
+      "actual": [
+        0,
+        0,
+        "sid-successor",
+        true
+      ],
+      "classification": "satisfactory_control",
+      "runtime": "brs 0.45.0",
+      "interpreter_exit": 0,
+      "scope": "legacy ok shim; candidate X01 response boundary only; X01 disabled"
+    }
+  ],
+  "curpos_cases": [
+    {
+      "id": "CP01",
+      "input_expression": "invalid",
+      "original_program_sha256": "fc40b3a63c295a37089eb6c30c590f016b06f0a76df1ef639772254bae736631",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP01\",\"Invalid\",null,\"Integer\",0,\"{\"startSec\":0}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "ea6b70d59ee33561b419e9fab6a7e10b922db6176e6d38c9be6fc260e9a73e96",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP01",
+        "Invalid",
+        null,
+        "Integer",
+        0,
+        {
+          "startSec": 0
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP02",
+      "input_expression": "0",
+      "original_program_sha256": "528e2898228139bc87fbadd11ed9ce79c916b5567c6ce64e9a4a1def049669ef",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP02\",\"Integer\",0,\"Integer\",0,\"{\"startSec\":0}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "9cb3f14d71f3118c95f9388359461fa1b491edfce2232219aebe785bd0cd3709",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP02",
+        "Integer",
+        0,
+        "Integer",
+        0,
+        {
+          "startSec": 0
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP03",
+      "input_expression": "1",
+      "original_program_sha256": "5b5572ed0af6afe8207ca658e070e56e34f7e48a1b5a6e7cd699534a08ee3d2b",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP03\",\"Integer\",1,\"Integer\",1,\"{\"startSec\":1}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "fd52d52db0829a3840b3a31917b046b09ff8ac5268fe25d1b7e3dfe03c1bfc6c",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP03",
+        "Integer",
+        1,
+        "Integer",
+        1,
+        {
+          "startSec": 1
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP04",
+      "input_expression": "3",
+      "original_program_sha256": "49c26342a7d4fc9315eed2933a4348753f2f3c762d517e2749ab09b25eded36f",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP04\",\"Integer\",3,\"Integer\",3,\"{\"startSec\":3}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "c12cceabd4d56b7e6d4fe32d6ee6d52a6c34928b6267b89356ec70dd67778e17",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP04",
+        "Integer",
+        3,
+        "Integer",
+        3,
+        {
+          "startSec": 3
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP05",
+      "input_expression": "4",
+      "original_program_sha256": "20e430bd383d48b075b785c942f8b63fa06d0f4956629d2d74d519c95dfc1c22",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP05\",\"Integer\",4,\"Integer\",4,\"{\"startSec\":4}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "a576b825f40680ad6815f61a2746faba283605c00fbedcad511757ffaaab618a",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP05",
+        "Integer",
+        4,
+        "Integer",
+        4,
+        {
+          "startSec": 4
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP06",
+      "input_expression": "3.25",
+      "original_program_sha256": "da0f9522996b730c85af11bac8692a54ad18d5d1112260104986c09231e98f69",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP06.brs(4,4-10): Attempting to return value of type Float, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP07",
+      "input_expression": "3.5",
+      "original_program_sha256": "c6be314418c904737c3480877899c602b48fc2a190b984bf35b6e060b748bc5a",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP07.brs(4,4-10): Attempting to return value of type Float, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP08",
+      "input_expression": "3.75",
+      "original_program_sha256": "98c52cc3f1b18f0c6c3892c06f7376d8196cd426c6e28ac2fba7966f689928f9",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP08.brs(4,4-10): Attempting to return value of type Float, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP09",
+      "input_expression": "-0.5",
+      "original_program_sha256": "2013547b9cc0ee21ef55857f2c3f8ec56cc5e05e00a79b047ea38dab64c80e82",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP09.brs(4,4-10): Attempting to return value of type Float, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP10",
+      "input_expression": "-1",
+      "original_program_sha256": "0585d389ebb442c108079603f1c3754de2981b1c5aed3b2b2259cf2149c98c11",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP10\",\"Integer\",-1,\"Integer\",-1,\"{\"startSec\":-1}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "875efd384dddb32cae73d24431feccb3da84b64d0c4926524bc86f83cd48b4ae",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP10",
+        "Integer",
+        -1,
+        "Integer",
+        -1,
+        {
+          "startSec": -1
+        }
+      ],
+      "lexical_startSec_admissible": false,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP11",
+      "input_expression": "2147483647",
+      "original_program_sha256": "7a71291c0ac265555b3c7c7ca6dba9443c4c72e13a5314ef7c7765382cfaa2da",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP11.brs(4,4-10): Attempting to return value of type Double, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP12",
+      "input_expression": "2147483648",
+      "original_program_sha256": "7af86fcf79a088b2598bf73e6dbc925eaa6742fff033a62b18fd94f7863e6d87",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP12.brs(4,4-10): Attempting to return value of type Double, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP13",
+      "input_expression": "2147483647.5",
+      "original_program_sha256": "aa1f842e6edc0c3745d71b7a98b228617c1dcac9d726962e5f1f9ef11d56862d",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP13.brs(4,4-10): Attempting to return value of type Double, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    }
+  ],
+  "legacy_directed": [
+    {
+      "name": "r02-baseline",
+      "git_ref": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+      "source_path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "source_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+      "program_sha256": "aa371358e4334268481c746c5efc2038c9ec283b6ed35b917222426f773d4a20",
+      "expected": [
+        [
+          0,
+          "",
+          "",
+          true
+        ],
+        [
+          1,
+          "known",
+          "producer-A",
+          true
+        ]
+      ],
+      "execution": "discriminating_red",
+      "returncode": 0,
+      "actual": [
+        [
+          1,
+          "",
+          "producer-A",
+          true
+        ],
+        [
+          1,
+          "known",
+          "producer-A",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "r02-candidate",
+      "git_ref": "f98d73a3a4a01d18647638850edab90f7550d0e6",
+      "source_path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "source_sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+      "program_sha256": "ae75a255ba0b82eac5737489bda94545cb366864d7848fec5664085765702550",
+      "expected": [
+        [
+          0,
+          "",
+          "",
+          true
+        ],
+        [
+          1,
+          "known",
+          "producer-A",
+          true
+        ]
+      ],
+      "execution": "pass",
+      "returncode": 0,
+      "actual": [
+        [
+          0,
+          "",
+          "",
+          true
+        ],
+        [
+          1,
+          "known",
+          "producer-A",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "r04-candidate",
+      "git_ref": "f98d73a3a4a01d18647638850edab90f7550d0e6",
+      "source_path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "source_sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+      "program_sha256": "8ce8837077d1118f1ac3a5e84d9a2f5473bce0ca2b428752ffeacbfa28653d90",
+      "expected": [
+        90,
+        0,
+        0
+      ],
+      "execution": "discriminating_red",
+      "returncode": 0,
+      "actual": [
+        90,
+        90,
+        0
+      ]
+    }
+  ],
+  "other_consumers": {
+    "windows-hls": {
+      "exit": 0,
+      "stdout": "logs/windows-hls.log",
+      "stderr": null,
+      "classification": "satisfactory_consumer",
+      "current_cases": 31
+    },
+    "restart": {
+      "exit": 0,
+      "stdout": "logs/restart.log",
+      "stderr": "logs/restart.stderr",
+      "classification": "satisfactory_consumer",
+      "current_cases": 9
+    },
+    "epochs": {
+      "exit": 0,
+      "stdout": "logs/epochs.log",
+      "stderr": "logs/epochs.stderr",
+      "classification": "satisfactory_consumer",
+      "logical_windows": 14,
+      "current_callbacks": 15
+    },
+    "ts_proxy": {
+      "exit": 0,
+      "stdout": "logs/ts_proxy.log",
+      "stderr": "logs/ts_proxy.stderr",
+      "classification": "satisfactory_consumer",
+      "cases": 14
+    },
+    "duration": {
+      "exit": 0,
+      "stdout": "logs/duration.log",
+      "stderr": "logs/duration.stderr",
+      "classification": "satisfactory_consumer"
+    },
+    "duration-after": {
+      "exit": 0,
+      "stdout": "logs/duration-after.log",
+      "stderr": "logs/duration-after.stderr",
+      "classification": "satisfactory_consumer"
+    },
+    "duration-refactor": {
+      "exit": 0,
+      "stdout": "logs/duration-refactor.log",
+      "stderr": "logs/duration-refactor.stderr",
+      "classification": "satisfactory_consumer",
+      "observations": 28
+    },
+    "player_integration": {
+      "exit": 0,
+      "stdout": "logs/player_integration.log",
+      "stderr": "logs/player_integration.stderr",
+      "classification": "satisfactory_consumer",
+      "cases": 10
+    },
+    "selector": {
+      "exit": null,
+      "stdout": "logs/selector.log",
+      "stderr": "logs/selector.stderr",
+      "classification": "precondition_not_satisfied_dotnet; exit not captured"
+    },
+    "fragmented-pmt": {
+      "exit": 0,
+      "stdout": "logs/fragmented-pmt.log",
+      "stderr": "logs/fragmented-pmt.stderr",
+      "classification": "satisfactory_consumer"
+    },
+    "unsampled-pts": {
+      "exit": 0,
+      "stdout": "logs/unsampled-pts.log",
+      "stderr": "logs/unsampled-pts.stderr",
+      "classification": "observed_pts_estimate_not_presentation_duration"
+    },
+    "bsc-channel": {
+      "exit": 0,
+      "stdout": "logs/bsc-channel.log",
+      "stderr": null,
+      "classification": "satisfactory_consumer"
+    },
+    "bsc-local-refactor": {
+      "exit": 0,
+      "stdout": "logs/bsc-local-refactor.log",
+      "stderr": null,
+      "classification": "satisfactory_consumer"
+    }
+  },
+  "fragmented_pmt": {
+    "changed": 0,
+    "pmtPid": 4096,
+    "reported": false,
+    "tracks": ""
+  },
+  "unsampled_pts": {
+    "firstPts": "3600",
+    "lastPts": "8456400",
+    "pid": 256,
+    "seconds": 93
+  },
+  "renewal_cases": [
+    {
+      "id": "L01",
+      "classification": "precondition_not_satisfied",
+      "reason": "No candidate renew path, X03 protected enrollment or native monotonic/event correlation qualified"
+    },
+    {
+      "id": "L02",
+      "classification": "precondition_not_satisfied",
+      "reason": "No candidate renew path, X03 protected enrollment or native monotonic/event correlation qualified"
+    },
+    {
+      "id": "L03",
+      "classification": "precondition_not_satisfied",
+      "reason": "No candidate renew path, X03 protected enrollment or native monotonic/event correlation qualified"
+    },
+    {
+      "id": "L04",
+      "classification": "precondition_not_satisfied",
+      "reason": "No candidate renew path, X03 protected enrollment or native monotonic/event correlation qualified"
+    },
+    {
+      "id": "L05",
+      "classification": "precondition_not_satisfied",
+      "reason": "No candidate renew path, X03 protected enrollment or native monotonic/event correlation qualified"
+    },
+    {
+      "id": "L06",
+      "classification": "precondition_not_satisfied",
+      "reason": "No candidate renew path, X03 protected enrollment or native monotonic/event correlation qualified"
+    },
+    {
+      "id": "L07",
+      "classification": "precondition_not_satisfied",
+      "reason": "No candidate renew path, X03 protected enrollment or native monotonic/event correlation qualified"
+    }
+  ],
+  "production_change": "R04 only, conflicting explicit ETag guard, no missing/weak validator policy, no native HTTP or presentation duration qualification",
+  "X01": "disabled",
+  "X02": "P0 remaining lots and shared activation",
+  "X03": "open"
+}

@@ -59,3 +59,22 @@ respuesta incompatible. Si no hay validador fuerte, la estimación queda
 sin identidad demostrada; no se afirma duración exacta. Los límites de
 transferencia, limpieza de temporales y cancelación física siguen abiertos.
 No se modificó el algoritmo sin poder ejecutar las pruebas BrightScript.
+
+Incremento Worker-01: validadores contradictorios
+-------------------------------------------------
+
+BUILD-0024-01: brs 0.45.0 ejecutó el arnés RunVodDur de inc-0003 con
+lectura y extractor sustituidos. RED [90,90,0] ante etiquetas de entidad
+iguales, distintas y cancelación. El candidato acotado conserva el ETag
+de la respuesta 206 y rechaza dos valores no vacíos contradictorios antes
+de extraer el PTS final. GREEN y REFACTOR [90,0,0]; las 28 observaciones
+de research/duration.py se conservan. Bsc valida el canal modificado.
+No se establece una política nueva para ausencia o debilidad del
+validador, ni se acredita la recepción real de ETag vía roUrlTransfer,
+If-Range o la limpieza física del temporal.
+
+El fixture gap.ts ejecutado con las rutinas ExtractPtsFromTs,
+VodVideoPts y VodPtsSeconds aisladas da PID 256, PTS 3600/8456400 y
+93 s. La identidad de representación no demuestra continuidad PTS
+intermedia. Esto es una estimación, no duración de presentación. Véase
+``research/worker01/inc-0013/observations/qualification-results.json``.

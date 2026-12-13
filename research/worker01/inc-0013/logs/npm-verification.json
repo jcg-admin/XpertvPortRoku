@@ -1,0 +1,37 @@
+{
+  "verified": 248,
+  "archive_counts": {
+    "xpr-npm-all-originals.tar.gz": 214,
+    "xpr-npm-recovered-34.tar.xz": 34
+  },
+  "locks": {
+    "brs": {
+      "unique": 176,
+      "excluded": [],
+      "lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393"
+    },
+    "bsc": {
+      "unique": 100,
+      "excluded": [
+        "node_modules/fsevents"
+      ],
+      "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05"
+    }
+  },
+  "licenses_declared": {
+    "MIT": 221,
+    "ISC": 11,
+    "BlueOak-1.0.0": 2,
+    "(MIT OR Apache-2.0)": 1,
+    "BSD-3-Clause": 3,
+    "Apache-2.0": 5,
+    "WTFPL OR ISC": 1,
+    "WTFPL": 1,
+    "(WTFPL OR MIT)": 1,
+    "(MIT OR GPL-3.0-or-later)": 1,
+    "(MIT AND Zlib)": 1
+  },
+  "lifecycle_script_counts": {
+    "prepare": 7
+  }
+}

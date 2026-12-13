@@ -1,0 +1,134 @@
+{
+  "parent": "9e32d76fd7450ff9d2c4984c82024a476f03f70f",
+  "integrated": "4612f3669c70389d9882700cbe1bcce791d219bb",
+  "source_sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+  "task_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+  "routines": {
+    "OnBridgeSessionResult": "0573d0bd0335d3f13d1d85d7f48c359dcf994bd7a7d1b6d3b12e9da34551cff3",
+    "OnControlChanged": "96f010a87eadd0ba2a42bd85080f30632c978a569819c29df9a9f961d362eccd"
+  },
+  "program_sha256": "1b7e16ed30f568768a9550d6b29348fb7888f33036b47814361aa5e9820ceef4",
+  "expected": {
+    "valid": [
+      1,
+      0,
+      "sid-current",
+      true
+    ],
+    "wrong-request": [
+      0,
+      0,
+      "",
+      false
+    ],
+    "wrong-epoch": [
+      0,
+      0,
+      "",
+      false
+    ],
+    "wrong-version": [
+      0,
+      0,
+      "",
+      false
+    ],
+    "missing-sid": [
+      0,
+      0,
+      "",
+      false
+    ],
+    "old-node": [
+      0,
+      0,
+      "",
+      false
+    ],
+    "old-generation": [
+      0,
+      0,
+      "",
+      false
+    ],
+    "after-stop": [
+      0,
+      0,
+      "",
+      false
+    ],
+    "after-replacement": [
+      0,
+      0,
+      "sid-successor",
+      true
+    ]
+  },
+  "scope": "callback body; synthetic node/event and side effects; no transport/auth/cancel/renew execution",
+  "execution": "discriminating_red",
+  "observation": {
+    "state": "discriminating_red",
+    "mismatches": [
+      "wrong-request",
+      "wrong-epoch",
+      "wrong-version",
+      "missing-sid"
+    ],
+    "actual": {
+      "valid": [
+        1,
+        0,
+        "sid-current",
+        true
+      ],
+      "wrong-request": [
+        1,
+        0,
+        "sid-other",
+        true
+      ],
+      "wrong-epoch": [
+        1,
+        0,
+        "sid-other",
+        true
+      ],
+      "wrong-version": [
+        1,
+        0,
+        "sid-other",
+        true
+      ],
+      "missing-sid": [
+        1,
+        0,
+        "",
+        true
+      ],
+      "old-node": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "old-generation": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "after-stop": [
+        0,
+        0,
+        "",
+        false
+      ],
+      "after-replacement": [
+        0,
+        0,
+        "sid-successor",
+        true
+      ]
+    }
+  }
+}

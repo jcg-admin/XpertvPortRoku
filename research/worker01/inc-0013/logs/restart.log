@@ -1,0 +1,20 @@
+brs 0.45.0
+d0209804e317fe05762c0e704623d83b21ffddd8 inicial OK 3/2
+d0209804e317fe05762c0e704623d83b21ffddd8 retroceso OK 3/2
+d0209804e317fe05762c0e704623d83b21ffddd8 sin datos OK 3/2
+d0209804e317fe05762c0e704623d83b21ffddd8 sin segmentos FALLÓ 3/2 ['#EXTM3U', '#EXT-X-TARGETDURATION:2', '#EXT-X-MEDIA-SEQUENCE:0', '#EXT-X-DISCONTINUITY-SEQUENCE:0', '#EXTINF:5,', '90.ts', '#EXTINF:5,', '91.ts']
+d0209804e317fe05762c0e704623d83b21ffddd8 atrasada FALLÓ 3/2 ['#EXTM3U', '#EXT-X-TARGETDURATION:2', '#EXT-X-MEDIA-SEQUENCE:0', '#EXT-X-DISCONTINUITY-SEQUENCE:0', '#EXTINF:5,', '90.ts', '#EXTINF:5,', '91.ts']
+d0209804e317fe05762c0e704623d83b21ffddd8 intercalada FALLÓ 3/3 ['#EXTM3U', '#EXT-X-TARGETDURATION:2', '#EXT-X-MEDIA-SEQUENCE:0', '#EXT-X-DISCONTINUITY-SEQUENCE:0', '#EXTINF:5,', '90.ts', '#EXTINF:5,', '91.ts', '#EXTINF:5,', '92.ts']
+d0209804e317fe05762c0e704623d83b21ffddd8 continuidad FALLÓ 3/3 ['#EXTM3U', '#EXT-X-TARGETDURATION:5', '#EXT-X-MEDIA-SEQUENCE:0', '#EXT-X-DISCONTINUITY-SEQUENCE:0', '#EXTINF:5,', '90.ts', '#EXTINF:5,', '91.ts', '#EXTINF:5,', '92.ts']
+d0209804e317fe05762c0e704623d83b21ffddd8 nueva tarea OK 3/2
+d0209804e317fe05762c0e704623d83b21ffddd8 nuevo contador OK 3/3
+actual inicial OK 3/2
+actual retroceso OK 3/2
+actual sin datos OK 3/2
+actual sin segmentos OK 3/2
+actual atrasada OK 3/2
+actual intercalada OK 3/3
+actual continuidad OK 3/3
+actual nueva tarea OK 3/2
+actual nuevo contador OK 3/3
+Diferencias ['sin segmentos', 'atrasada', 'intercalada', 'continuidad'] []

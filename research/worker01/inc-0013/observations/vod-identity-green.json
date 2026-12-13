@@ -1,0 +1,20 @@
+{
+  "runtime": "brs 0.45.0",
+  "source_sha256": "f8631437c211fd819daed18d08ab269c52f706e121e431a159a4bbd3f1836322",
+  "program_sha256": "114a99e8660db2120e1dc9b58489b960244abce90cbb82df72474d4a26020bae",
+  "oracle": [
+    90,
+    0,
+    0
+  ],
+  "actual": [
+    90,
+    0,
+    0
+  ],
+  "stdout": "@90\n@0\n@0\n",
+  "stderr": "",
+  "exit_code": 0,
+  "pass_control": true,
+  "scope": "RunVodDur and VodPtsSeconds actual; FetchVodRange and ExtractPtsFromTs boundary doubles; no native HTTP"
+}

@@ -1,0 +1,178 @@
+{
+  "parent": "6781410e08fcc51d25013139ad25c068710b0909",
+  "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+  "source_sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+  "routine_sha256": "d76f403e96e48683057133f1ca547f279cba78b1aeed9c08c27bb1f3c3a96fe2",
+  "cases": [
+    {
+      "id": "CP01",
+      "input_expression": "invalid",
+      "sha256": "fc40b3a63c295a37089eb6c30c590f016b06f0a76df1ef639772254bae736631",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP02",
+      "input_expression": "0",
+      "sha256": "528e2898228139bc87fbadd11ed9ce79c916b5567c6ce64e9a4a1def049669ef",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP03",
+      "input_expression": "1",
+      "sha256": "5b5572ed0af6afe8207ca658e070e56e34f7e48a1b5a6e7cd699534a08ee3d2b",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP04",
+      "input_expression": "3",
+      "sha256": "49c26342a7d4fc9315eed2933a4348753f2f3c762d517e2749ab09b25eded36f",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP05",
+      "input_expression": "4",
+      "sha256": "20e430bd383d48b075b785c942f8b63fa06d0f4956629d2d74d519c95dfc1c22",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP06",
+      "input_expression": "3.25",
+      "sha256": "da0f9522996b730c85af11bac8692a54ad18d5d1112260104986c09231e98f69",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP07",
+      "input_expression": "3.5",
+      "sha256": "c6be314418c904737c3480877899c602b48fc2a190b984bf35b6e060b748bc5a",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP08",
+      "input_expression": "3.75",
+      "sha256": "98c52cc3f1b18f0c6c3892c06f7376d8196cd426c6e28ac2fba7966f689928f9",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP09",
+      "input_expression": "-0.5",
+      "sha256": "2013547b9cc0ee21ef55857f2c3f8ec56cc5e05e00a79b047ea38dab64c80e82",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP10",
+      "input_expression": "-1",
+      "sha256": "0585d389ebb442c108079603f1c3754de2981b1c5aed3b2b2259cf2149c98c11",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP11",
+      "input_expression": "2147483647",
+      "sha256": "7a71291c0ac265555b3c7c7ca6dba9443c4c72e13a5314ef7c7765382cfaa2da",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP12",
+      "input_expression": "2147483648",
+      "sha256": "7af86fcf79a088b2598bf73e6dbc925eaa6742fff033a62b18fd94f7863e6d87",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    },
+    {
+      "id": "CP13",
+      "input_expression": "2147483647.5",
+      "sha256": "aa1f842e6edc0c3745d71b7a98b228617c1dcac9d726962e5f1f9ef11d56862d",
+      "state": "prepared_not_executed",
+      "observe": [
+        "input_type",
+        "input_value",
+        "return_type",
+        "return_value",
+        "serialized_startSec"
+      ]
+    }
+  ],
+  "scope": "CurPos source with synthetic m.video.position; not native Video/SceneGraph; no rounding policy"
+}

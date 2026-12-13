@@ -1,0 +1,213 @@
+{
+  "scope": "CurPos aislado con posicion sintetica; sin conversion nativa ni politica de redondeo; CP10 no implica envio productivo",
+  "cases": [
+    {
+      "id": "CP01",
+      "input_expression": "invalid",
+      "original_program_sha256": "fc40b3a63c295a37089eb6c30c590f016b06f0a76df1ef639772254bae736631",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP01\",\"Invalid\",null,\"Integer\",0,\"{\"startSec\":0}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "ea6b70d59ee33561b419e9fab6a7e10b922db6176e6d38c9be6fc260e9a73e96",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP01",
+        "Invalid",
+        null,
+        "Integer",
+        0,
+        {
+          "startSec": 0
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP02",
+      "input_expression": "0",
+      "original_program_sha256": "528e2898228139bc87fbadd11ed9ce79c916b5567c6ce64e9a4a1def049669ef",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP02\",\"Integer\",0,\"Integer\",0,\"{\"startSec\":0}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "9cb3f14d71f3118c95f9388359461fa1b491edfce2232219aebe785bd0cd3709",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP02",
+        "Integer",
+        0,
+        "Integer",
+        0,
+        {
+          "startSec": 0
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP03",
+      "input_expression": "1",
+      "original_program_sha256": "5b5572ed0af6afe8207ca658e070e56e34f7e48a1b5a6e7cd699534a08ee3d2b",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP03\",\"Integer\",1,\"Integer\",1,\"{\"startSec\":1}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "fd52d52db0829a3840b3a31917b046b09ff8ac5268fe25d1b7e3dfe03c1bfc6c",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP03",
+        "Integer",
+        1,
+        "Integer",
+        1,
+        {
+          "startSec": 1
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP04",
+      "input_expression": "3",
+      "original_program_sha256": "49c26342a7d4fc9315eed2933a4348753f2f3c762d517e2749ab09b25eded36f",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP04\",\"Integer\",3,\"Integer\",3,\"{\"startSec\":3}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "c12cceabd4d56b7e6d4fe32d6ee6d52a6c34928b6267b89356ec70dd67778e17",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP04",
+        "Integer",
+        3,
+        "Integer",
+        3,
+        {
+          "startSec": 3
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP05",
+      "input_expression": "4",
+      "original_program_sha256": "20e430bd383d48b075b785c942f8b63fa06d0f4956629d2d74d519c95dfc1c22",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP05\",\"Integer\",4,\"Integer\",4,\"{\"startSec\":4}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "a576b825f40680ad6815f61a2746faba283605c00fbedcad511757ffaaab618a",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP05",
+        "Integer",
+        4,
+        "Integer",
+        4,
+        {
+          "startSec": 4
+        }
+      ],
+      "lexical_startSec_admissible": true,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP06",
+      "input_expression": "3.25",
+      "original_program_sha256": "da0f9522996b730c85af11bac8692a54ad18d5d1112260104986c09231e98f69",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP06.brs(4,4-10): Attempting to return value of type Float, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP07",
+      "input_expression": "3.5",
+      "original_program_sha256": "c6be314418c904737c3480877899c602b48fc2a190b984bf35b6e060b748bc5a",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP07.brs(4,4-10): Attempting to return value of type Float, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP08",
+      "input_expression": "3.75",
+      "original_program_sha256": "98c52cc3f1b18f0c6c3892c06f7376d8196cd426c6e28ac2fba7966f689928f9",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP08.brs(4,4-10): Attempting to return value of type Float, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP09",
+      "input_expression": "-0.5",
+      "original_program_sha256": "2013547b9cc0ee21ef55857f2c3f8ec56cc5e05e00a79b047ea38dab64c80e82",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP09.brs(4,4-10): Attempting to return value of type Float, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP10",
+      "input_expression": "-1",
+      "original_program_sha256": "0585d389ebb442c108079603f1c3754de2981b1c5aed3b2b2259cf2149c98c11",
+      "original_exit_code": 0,
+      "original_stdout": "@[\"CP10\",\"Integer\",-1,\"Integer\",-1,\"{\"startSec\":-1}\"]\n",
+      "original_stderr": "",
+      "classification": "observed_isolated_curpos",
+      "structured_program_sha256": "875efd384dddb32cae73d24431feccb3da84b64d0c4926524bc86f83cd48b4ae",
+      "structured_exit_code": 0,
+      "structured_observation": [
+        "CP10",
+        "Integer",
+        -1,
+        "Integer",
+        -1,
+        {
+          "startSec": -1
+        }
+      ],
+      "lexical_startSec_admissible": false,
+      "old_representation_equal": true
+    },
+    {
+      "id": "CP11",
+      "input_expression": "2147483647",
+      "original_program_sha256": "7a71291c0ac265555b3c7c7ca6dba9443c4c72e13a5314ef7c7765382cfaa2da",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP11.brs(4,4-10): Attempting to return value of type Double, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP12",
+      "input_expression": "2147483648",
+      "original_program_sha256": "7af86fcf79a088b2598bf73e6dbc925eaa6742fff033a62b18fd94f7863e6d87",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP12.brs(4,4-10): Attempting to return value of type Double, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    },
+    {
+      "id": "CP13",
+      "input_expression": "2147483647.5",
+      "original_program_sha256": "aa1f842e6edc0c3745d71b7a98b228617c1dcac9d726962e5f1f9ef11d56862d",
+      "original_exit_code": 0,
+      "original_stdout": "",
+      "original_stderr": "/mnt/data/xpr-worker-01/intake-0024/curpos/CP13.brs(4,4-10): Attempting to return value of type Double, but function CurPos declares return value of type Integer\n",
+      "classification": "interpreter_type_incompatibility",
+      "corrected_execution": "not_repeated"
+    }
+  ]
+}

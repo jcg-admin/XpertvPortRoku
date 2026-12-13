@@ -1,0 +1,13 @@
+{
+  "id": "XPR-COORD-0024-BLD07",
+  "baseline": "c8857107a6802e95bd221e20b00e1e03381cfd6b",
+  "policy_path": "research/workspace-evolution.json",
+  "policy_sha256": "90c40830f3e543666b00bdd4fe83b9555253f19efa60a2be182746858ce3667d",
+  "policy_records": 126,
+  "effective_commit": "213b230ac5b2ddea6bdc5532ee2cec5a4bbc3a03",
+  "prior_records": 366,
+  "records": 383,
+  "prior_policy_sha256": "ace390ea1450223765b25ada9d9bbe6b5adfafb1613fcb061badd25a5386482e",
+  "transition": "AP transition not authorized; node-tools.sh unchanged",
+  "boundaries": "local history and active bytes; npm custody receipt separate; private installation only; shared AP activation pending"
+}

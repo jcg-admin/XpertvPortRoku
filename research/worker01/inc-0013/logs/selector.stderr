@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/selector.py", line 135, in <module>
+    main(Path(tmp))
+    ~~~~^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/selector.py", line 116, in main
+    test(tmp)
+    ~~~~^^^^^
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/groups.py", line 81, in test
+    mapping = probe(tmp, Path(shutil.which("dotnet")).resolve())
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 505, in __init__
+    super().__init__(*args)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 132, in __init__
+    raise TypeError(
+    ...<2 lines>...
+        f"not {type(path).__name__!r}")
+TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'

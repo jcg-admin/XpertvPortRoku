@@ -16,6 +16,12 @@ sub RunVodDur()
     tail = FetchVodRange(url, headers, start, head.total - 1&)
     if tail = invalid or m.top.cancelled then return
     if tail.total <> head.total then return
+    ' Comparar validadores contradictorios sin inferir continuidad PTS.
+    if head.etag <> invalid and tail.etag <> invalid
+        if head.etag <> "" and tail.etag <> ""
+            if head.etag <> tail.etag then return
+        end if
+    end if
     last = ExtractPtsFromTs(tail.data, false, first.pid)
     if last = invalid then return
     seconds = VodPtsSeconds(first.pts, last.pts)
@@ -54,6 +60,10 @@ function ReadVodRange(ut as Object, port as Object, outPath as String, lo as Lon
             if msg.GetResponseCode() <> 206 then return invalid
             hdrs = msg.GetResponseHeaders()
             if hdrs = invalid then return invalid
+            etag = ""
+            for each hk in hdrs
+                if LCase(hk) = "etag" then etag = SafeStr(hdrs[hk])
+            end for
             for each hk in hdrs
                 if LCase(hk) = "content-range"
                     info = CreateObject("roFileSystem").Stat(outPath)
@@ -64,7 +74,7 @@ function ReadVodRange(ut as Object, port as Object, outPath as String, lo as Lon
                     data = CreateObject("roByteArray")
                     if not data.ReadFile(outPath) then return invalid
                     if data.Count() <> info.size then return invalid
-                    return {total: total, data: data}
+                    return {total: total, data: data, etag: etag}
                 end if
             end for
             return invalid
