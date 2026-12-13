@@ -1,0 +1,98 @@
+test_bad_crc (__main__.PackageGateTests.test_bad_crc) ... ok
+test_changed_valid_crc (__main__.PackageGateTests.test_changed_valid_crc) ... FAIL
+test_duplicate (__main__.PackageGateTests.test_duplicate) ... FAIL
+test_exact (__main__.PackageGateTests.test_exact) ... ok
+test_extra (__main__.PackageGateTests.test_extra) ... FAIL
+test_missing (__main__.PackageGateTests.test_missing) ... FAIL
+test_unsafe (__main__.PackageGateTests.test_unsafe) ... 
+  test_unsafe (__main__.PackageGateTests.test_unsafe) (name='../escape') ... FAIL
+  test_unsafe (__main__.PackageGateTests.test_unsafe) (name='/absolute') ... FAIL
+  test_unsafe (__main__.PackageGateTests.test_unsafe) (name='source\\escape') ... FAIL
+  test_unsafe (__main__.PackageGateTests.test_unsafe) (name='source/../escape') ... FAIL
+  test_unsafe (__main__.PackageGateTests.test_unsafe) (name='C:/escape') ... FAIL
+
+======================================================================
+FAIL: test_changed_valid_crc (__main__.PackageGateTests.test_changed_valid_crc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 43, in test_changed_valid_crc
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate (__main__.PackageGateTests.test_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 48, in test_duplicate
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_extra (__main__.PackageGateTests.test_extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 37, in test_extra
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing (__main__.PackageGateTests.test_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 32, in test_missing
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unsafe (__main__.PackageGateTests.test_unsafe) (name='../escape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 56, in test_unsafe
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unsafe (__main__.PackageGateTests.test_unsafe) (name='/absolute')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 56, in test_unsafe
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unsafe (__main__.PackageGateTests.test_unsafe) (name='source\\escape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 56, in test_unsafe
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unsafe (__main__.PackageGateTests.test_unsafe) (name='source/../escape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 56, in test_unsafe
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unsafe (__main__.PackageGateTests.test_unsafe) (name='C:/escape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0009/test_package_gate.py", line 56, in test_unsafe
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.010s
+
+FAILED (failures=9)

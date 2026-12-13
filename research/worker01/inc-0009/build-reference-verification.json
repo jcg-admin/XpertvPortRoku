@@ -1,0 +1,66 @@
+{
+  "receipt_sha256": "a7aa429c528d577dddcd65bb9be52d2a93c2c9501bdb1e70ea5ed501339c4d2d",
+  "files": [
+    {
+      "name": "microsoft.visualstudio.sdk.embedinteroptypes.15.0.36.nupkg",
+      "bytes": 22280,
+      "sha256": "2075176d75b5ce5a5a23b040ae11a26e44417744a09e239f20543bd8fe3a052f",
+      "identity": "pass",
+      "disposition": "exact_id_version_net46_only",
+      "execution": false,
+      "signature_verified": false,
+      "license_acceptance": false,
+      "crc": "pass",
+      "signature_entry_present": true
+    },
+    {
+      "name": "microsoft.visualstudio.setup.configuration.interop.3.14.2075.nupkg",
+      "bytes": 61239,
+      "sha256": "6b943a809a4b4686470c11c400e94614e3210ca7c58f911bc071e39ed16a305d",
+      "identity": "pass",
+      "disposition": "exact_id_version_net46_only",
+      "execution": false,
+      "signature_verified": false,
+      "license_acceptance": false,
+      "crc": "pass",
+      "signature_entry_present": true
+    },
+    {
+      "name": "microsoft.visualstudioeng.microbuild.core.1.0.0.nupkg",
+      "bytes": 23988,
+      "sha256": "d0f72e3d0ff1e935171cfe67c11998703891471be3b2a9bdde45766025f6f844",
+      "identity": "pass",
+      "disposition": "different_id_and_version_no_substitution",
+      "execution": false,
+      "signature_verified": false,
+      "license_acceptance": false,
+      "crc": "pass",
+      "signature_entry_present": true
+    },
+    {
+      "name": "Nerdbank.GitVersioning-3.9.50.tar.gz",
+      "bytes": 455743,
+      "sha256": "0cd4bc257939cc8258176c68f3ff200ce655e9cf8ab2cb5a01ce13fc06d3985a",
+      "identity": "pass",
+      "disposition": "source_only_requires_bootstrap_and_restore",
+      "execution": false,
+      "signature_verified": false,
+      "license_acceptance": false,
+      "members": 343,
+      "source_only": true
+    },
+    {
+      "name": "sourcelink-8.0.0.tar.gz",
+      "bytes": 495764,
+      "sha256": "701c8b963b6b7437419e3466df9327037d0996e6c190f453b49cd234f70e925b",
+      "identity": "pass",
+      "disposition": "source_only_not_Microsoft.SourceLink.GitHub_nupkg",
+      "execution": false,
+      "signature_verified": false,
+      "license_acceptance": false,
+      "members": 631,
+      "source_only": true
+    }
+  ],
+  "limits": "Read-only identity and CRC; no installation, no signature or license acceptance, no SDK provided."
+}

@@ -103,3 +103,27 @@ anterior. Sólo Q y ToString presentan menciones adicionales. El ensayo
 del modelo actualizado confirmó despacho virtual en los dos estados.
 Se difiere la retirada de las otras 28. Las categorías de entrada son
 hipótesis que no excluyen construcción dinámica de nombres.
+
+BLD01/BLD04 · Identidad del canal empaquetado
+-------------------------------------------
+
+XPR-W01-BUILD-0014-01, inc-0009. Los dos ZIP históricos se reproducen
+byte a byte desde blobs Git y metadatos recuperados de cada original,
+con DEFLATE nivel 6; se realizaron dos empaquetados por original. La
+identidad de los bytes no demuestra el ambiente histórico exacto.
+El candidato experimental 2.0.50 se empaquetó dos veces por revisión
+local e integrada: 76 entradas, CRC, XML, rutas y recursos comprobados.
+Los alias experimentales son copias de Channel.zip; no se confunden
+con las dos identidades históricas. La comparación con cada original
+queda registrada en el informe de BLD01/04. No se ejecutaron bsc ni brs.
+La identidad del módulo dentro del ZIP debe comprobarse antes de atribuir
+las pruebas de continuidad HLS al canal construido. R01--R05 siguen
+abiertas; no se acredita N4/N5 integral ni ejecución en Roku OS.
+
+Las revisiones con coincidencia completa se registran por separado:
+69e04d3 para v3; 60dde2a, 8656d3b y 6bcb550 para Manguangua.
+
+Consultar :doc:`build` y el expediente de evidencia
+``research/worker01/inc-0009/package-results.json``. Las modificaciones
+propuestas a las autoridades compartidas se entregan con preimagen
+para Coordinación; no se alteran las fuentes de empaquetado.
