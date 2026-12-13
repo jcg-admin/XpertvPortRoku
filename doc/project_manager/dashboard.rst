@@ -495,3 +495,13 @@ BLD07 se mantiene mediante una nueva autorización de evolución, preservando
 los 298 registros previos; no se reabren hallazgos históricos por evolución.
 W03 inc-0009 sigue siendo el último padre recibido. X01 deshabilitada,
 X02 P0, X03 abierta. No se ejecutó BRS/C# ni se emitieron nuevos PE.
+
+Recepción de insumos npm coord-0023
+------------------------------------
+
+Dos archivos fuente recibidos y conservados en Library/Roku. 34 tarballs
+originales recuperados y publicados con SHA-512 verificado; 214 de 248
+originales npm Linux siguen pendientes. Lotes independientes brs/bsc.
+No se modifican locks, no se activa AP01--AP05 ni se acredita ejecución.
+Los padres de los Workers y las responsabilidades adjudicadas permanecen.
+X01 deshabilitada, X02 P0, X03 abierta.

@@ -45,3 +45,11 @@ históricos adicionales requieren verificación por revisión. Sus bytes
 originales se recuperan íntegros. Se mantiene BLD07 abierto y se
 difiere la activación del patch. Reutilizar constructor W01 inc-0010,
 cuatro proyectos W02 y controles de identidad antes de publicar.
+
+## Recepción npm coord-0023
+
+Dos fuentes nominalmente coincidentes, sin JavaScript principal compilado.
+Se recuperan 34 tarballs de caché local y se publican con recibo de custodia;
+214 pendientes deduplicados por SHA-512. Verificación local de identidad,
+no instalación. Se conserva el perfil histórico y se mantienen las
+responsabilidades de aprovisionamiento de Worker-03.

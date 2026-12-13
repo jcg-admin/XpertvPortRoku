@@ -237,3 +237,30 @@ fuente de aprovisionamiento. Las interfaces históricas siguen vigentes
 hasta integrar los candidatos con pruebas. Véanse :doc:`build-dependencies`
 y :doc:`build-engineering` para el alcance de MSBuild, Source Link,
 versionamiento y los paquetes recibidos.
+
+Recepción de fuentes y originales npm (coord-0023)
+--------------------------------------------------
+
+Dirección aportó fuentes de brs 0.45.0 y BrighterScript 0.73.9. Los
+archivos de Library/Roku conservan sus bytes; no contienen lib/index.js
+ni dist/index.js, respectivamente. No son los tarballs de registry.npmjs.org
+fijados en los locks. Se mantienen como referencias auxiliares, sin
+construcción desde TypeScript ni sustitución de la distribución histórica.
+
+Se recuperaron de la caché local 34 tarballs originales, 601762 bytes,
+verificados por SHA-512 y por los recibos privados anteriores. Se publicaron
+en Library/Roku/xpr-npm-recovered-34.tar.xz, cuyo SHA-256 es
+``c5a91ee265de39a2a225d41fd86fe052c7d374d252fe3992bfece1e305ad3a2d``.
+No se transfieren cachés completas ni se incorporan binarios en Git.
+El lote brs requiere 176 originales únicos (20 recuperados, 156 pendientes);
+bsc requiere 100 (22 recuperados, 78 pendientes). Hay 28 compartidos,
+ocho recuperados y veinte pendientes; total 248 únicos para Linux,
+34 recuperados y 214 pendientes, incluidos ambos paquetes principales.
+fsevents 2.3.3 es opcional fuera de Linux.
+
+El inventario y las huellas exactas se conservan en
+``research/runs/coord-0023/npm-inventory.json``. El procedimiento auxiliar
+fetch-npm-originals.py permite recibir los pendientes desde un anfitrión
+con red, sin ejecutar paquetes ni modificar locks. Node 22.16.0/npm 10.9.2
+se mantienen como perfil operativo candidato. No se acreditó instalación
+ni ejecución brs/bsc; X02 continúa abierta.
