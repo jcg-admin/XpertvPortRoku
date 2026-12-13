@@ -505,3 +505,14 @@ originales npm Linux siguen pendientes. Lotes independientes brs/bsc.
 No se modifican locks, no se activa AP01--AP05 ni se acredita ejecución.
 Los padres de los Workers y las responsabilidades adjudicadas permanecen.
 X01 deshabilitada, X02 P0, X03 abierta.
+
+Aprovisionamiento npm coord-0024
+--------------------------------
+
+214 originales recibidos; 248/248 originales Linux en custodia.
+Instalación offline privada brs/bsc satisfactoria con locks intactos.
+Validación bsc del canal sin diagnósticos. Dos programas brs de audio
+terminan; cinco controles A pasan; cuatro observaciones PMT inválidas
+por serialización FormatJson. No se declara RED funcional global.
+X02 sigue P0 para los demás consumidores; AP01--AP05 pendiente de
+integración. X01 deshabilitada; X03 abierta; sin PE ni promoción.

@@ -1,0 +1,87 @@
+{
+  "host": {
+    "node": "22.16.0",
+    "npm": "10.9.2"
+  },
+  "library_roundtrip": "archive and receipt byte identical",
+  "receipt_sha256": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f",
+  "input_archive": {
+    "path": "/Roku/xpr-npm-all-originals.tar.gz",
+    "sha256": "950e8ab214f0ad5860ba1ddb25de85dae110fb0ce4395d1e8041b52f16a143c8"
+  },
+  "previous_archive": {
+    "path": "/Roku/xpr-npm-recovered-34.tar.xz",
+    "sha256": "c5a91ee265de39a2a225d41fd86fe052c7d374d252fe3992bfece1e305ad3a2d"
+  },
+  "install": {
+    "brs": {
+      "installed_lock_paths": 187,
+      "absent": [],
+      "version": "0.45.0",
+      "lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+      "npm_ls": "exit_0"
+    },
+    "bsc": {
+      "installed_lock_paths": 103,
+      "absent": [
+        {
+          "path": "node_modules/fsevents",
+          "optional": true,
+          "os": [
+            "darwin"
+          ]
+        }
+      ],
+      "version": "0.73.9",
+      "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+      "npm_ls": "exit_0"
+    }
+  },
+  "method": "private npm cacache seeded by verified digest; npm ci --offline --engine-strict --ignore-scripts --no-audit --no-fund; no shared activation",
+  "bsc": {
+    "exit": 0,
+    "deploy": false,
+    "create_package": false,
+    "copy_to_staging": false,
+    "source_revision": "c8857107a6802e95bd221e20b00e1e03381cfd6b"
+  },
+  "brs": {
+    "programs": {
+      "audio-choice": 0,
+      "audio-pmt-transition": 0
+    },
+    "combined_evaluator_exit": 2,
+    "invalid_pmt_records": 4,
+    "format_json_minimal_reproduced": true,
+    "controls_choice": [
+      {
+        "id": "A01",
+        "pass": true
+      },
+      {
+        "id": "A06",
+        "pass": true
+      },
+      {
+        "id": "A07",
+        "pass": true
+      },
+      {
+        "id": "A08",
+        "pass": true
+      },
+      {
+        "id": "A10",
+        "pass": true
+      }
+    ],
+    "functional_red": "not adjudicated"
+  },
+  "limitations": [
+    "no online vulnerability audit",
+    "no native Roku/SceneGraph",
+    "no SDK/PE",
+    "no AP activation",
+    "only local installation; other workers must restore separately"
+  ]
+}

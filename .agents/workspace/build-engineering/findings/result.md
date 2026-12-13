@@ -53,3 +53,12 @@ Se recuperan 34 tarballs de caché local y se publican con recibo de custodia;
 214 pendientes deduplicados por SHA-512. Verificación local de identidad,
 no instalación. Se conserva el perfil histórico y se mantienen las
 responsabilidades de aprovisionamiento de Worker-03.
+
+## Aprovisionamiento npm coord-0024
+
+Custodia npm Linux completa; instalación offline privada reproducida
+con lockfiles históricos. Validación bsc real sin despliegue. Ejecución
+brs de dos programas de audio y cinco controles A satisfactorios.
+Cuatro registros PMT no son JSON válido; sonda mínima reproduce el
+problema del intérprete. No acredita defectos nativos ni cierre X02.
+Se conservan los logs exactos y la frontera de AP01--AP05.

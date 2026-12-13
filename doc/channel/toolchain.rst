@@ -264,3 +264,20 @@ fetch-npm-originals.py permite recibir los pendientes desde un anfitrión
 con red, sin ejecutar paquetes ni modificar locks. Node 22.16.0/npm 10.9.2
 se mantienen como perfil operativo candidato. No se acreditó instalación
 ni ejecución brs/bsc; X02 continúa abierta.
+
+Aprovisionamiento npm efectivo (coord-0024)
+-------------------------------------------
+
+Se reciben los 214 tarballs pendientes, todos con SHA-512 histórico
+verificado. Con los 34 anteriores se completan los 248 originales
+Linux (176 brs, 100 bsc, 28 compartidos). Se preservan los locks.
+Se restaura una caché privada por digest y se ejecuta npm ci offline
+con Node 22.16.0/npm 10.9.2, engine-strict e ignore-scripts.
+Se verifican 187 instancias brs y 103 bsc; fsevents queda fuera por
+plataforma. Ambas CLI ejecutan las versiones históricas de las herramientas.
+La validación bsc del canal termina con código 0 sin diagnósticos.
+Dos programas de audio brs ejecutados; FormatJson produce JSON anidado
+sin escape en cuatro observaciones PMT. Cinco controles A pasan.
+No se acredita SceneGraph nativo, auditoría de vulnerabilidades ni
+activación compartida AP01--AP05. X02 continúa abierta para otros lotes.
+Evidencia: research/runs/coord-0024/.

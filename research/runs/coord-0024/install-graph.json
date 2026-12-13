@@ -1,0 +1,24 @@
+{
+  "brs": {
+    "installed_lock_paths": 187,
+    "absent": [],
+    "version": "0.45.0",
+    "lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+    "npm_ls": "exit_0"
+  },
+  "bsc": {
+    "installed_lock_paths": 103,
+    "absent": [
+      {
+        "path": "node_modules/fsevents",
+        "optional": true,
+        "os": [
+          "darwin"
+        ]
+      }
+    ],
+    "version": "0.73.9",
+    "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+    "npm_ls": "exit_0"
+  }
+}
