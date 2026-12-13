@@ -440,3 +440,23 @@ aceptar ausencia de recursos. BLD07 sigue abierto; no se activa el
 candidato compartido de W03. No hay nuevos PE ni ejecución C#.
 Últimos padres recibidos: W01 inc-0010, W02 inc-0011, W03 inc-0008.
 X01 deshabilitada, X02 P0 y X03 abierta.
+
+Admisión histórica candidata W01 inc-0011
+----------------------------------------
+
+BLD04: 13 contratos, 19 regresiones, dos admisiones y cuatro controles
+negativos; target independiente propuesto. Identidad experimental
+medida por revisión 74992ee0, pendiente de autorización y PE. R05:
+remultiplexado invierte ordinales con los PID y el idioma preservados;
+SceneGraph pendiente. X01 deshabilitada, X02/X03 abiertas; no N4/N5.
+
+Recepción formal coord-0020
+---------------------------
+
+W01 inc-0011 recibido; 23 altas y una modificación. 13 contratos
+de admisión, 19 regresiones y 22 pruebas de gobernanza reproducidos.
+Target histórico independiente activado provisionalmente y verificado;
+recurso experimental autorizado sólo para revisión/perfil comprobados.
+Remultiplexados R05 reproducidos; BrightScript y PE pendientes.
+Últimos padres recibidos: W01 inc-0011, W02 inc-0011, W03 inc-0008.
+BLD07 abierto, X01 deshabilitada, X02 P0 y X03 abierta.

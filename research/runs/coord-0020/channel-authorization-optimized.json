@@ -1,0 +1,17 @@
+{
+  "id": "XPR-BLD-RESOURCE-0001-COORD-0020",
+  "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "profile": "optimized",
+  "channel": {
+    "bytes": 1498949,
+    "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+  },
+  "channel_profile": {
+    "bytes": 553,
+    "sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841"
+  },
+  "channel_version": "2.0.50",
+  "contract_sha256": "3c8516ee9b5a289a2e550233ffb584b7815aa71daef73105ce854b3f0dd1d323",
+  "disposition": "authorized experimental input for exact revision and profile only",
+  "limits": "No emitted PE verified; verify provenance and CLR independently; F02 remains open"
+}

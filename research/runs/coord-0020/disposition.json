@@ -1,0 +1,25 @@
+{
+  "checkpoint": "coord-0020",
+  "worker": "XPR-WORKER-01",
+  "receipt": "worker-01-inc-0011",
+  "status": "provisional integrated",
+  "admission_tests": 13,
+  "historical_regressions": 19,
+  "real_admissions": 2,
+  "negative_controls": 4,
+  "governance_tests": 22,
+  "worker_records_verified": 22,
+  "target": "build/historical-zip.sh",
+  "target_disposition": "provisionally activated; no .NET required; both historical outputs verified; experimental artifact rejected exit 2",
+  "resource_authorizations": [
+    "channel-authorization-optimized.json",
+    "channel-authorization-diagnostic.json"
+  ],
+  "audio": "two remuxed fixtures byte identical; ordinal inversion not SceneGraph execution",
+  "limits": [
+    "No PE/MSBuild/C#/BRS/BSC/Sphinx execution",
+    "BLD07 open; W03 unified candidate not activated",
+    "Controlled environment; not arbitrary concurrent same-user tampering",
+    "No canonical promotion"
+  ]
+}

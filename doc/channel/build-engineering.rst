@@ -251,3 +251,34 @@ límites de metadatos antes de esa afirmación. No es un defecto funcional
 acreditado en el ejecutable original. Los ensamblados candidatos no se
 han compilado. 24/27 métodos preparados; quedan dos identidades
 generadas de AcceptLoop y Main del Installer. Sin promociones L6.
+
+Admisión histórica W01 (inc-0011)
+---------------------------------
+
+El candidato de admisión fija la política de coord-0017, perfil y
+revisión antes de construir. Verifica longitud y SHA-256 de los bytes
+emitidos en staging privado, independientemente de stdout. Publicación
+local atómica sin reemplazo sólo tras aceptación; 13 contratos nuevos,
+19 regresiones, dos admisiones reales y cuatro negativos. Se propone
+``build/historical-zip.sh ART-003|ART-004 OUTPUT`` sin dependencia .NET.
+No sustituye Channel.zip experimental ni activa el target compartido
+hasta adjudicación. Véase :doc:`reach` y
+``research/worker01/inc-0011/integration-contract.json``.
+
+Adjudicación de admisión histórica (coord-0020)
+------------------------------------------------
+
+Se verificaron 13 contratos de admisión, 19 regresiones, dos
+admisiones reales y cuatro negativos. Se activa de forma provisional
+``build/historical-zip.sh`` como target independiente: ART-003 y ART-004
+reproducidos; Channel.zip rechazado como artefacto histórico. El
+constructor de W01 inc-0010 y la admisión de inc-0011 constituyen la
+implementación histórica única adjudicada. No se activa el candidato
+unificado de W03. La publicación local no reemplaza archivos existentes;
+se presupone un ambiente controlado y código/política verificados.
+Channel.zip experimental 2.0.50, revisión 74992ee0e19e53abe13d359ea3be6316f422666b,
+1498949 bytes, SHA-256 a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39:
+se autoriza sólo como entrada para optimized y diagnostic de esa
+revisión. No se acredita procedencia ni recurso de un nuevo PE.
+R05: PID 257/263 e idioma spa conservados, ordinal invertido en
+remultiplexado; no acredita selección de SceneGraph. BLD07 y X02 abiertas.
