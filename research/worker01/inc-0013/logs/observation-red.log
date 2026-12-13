@@ -1,0 +1,103 @@
+test_crc (__main__.ObservationTests.test_crc) ... ok
+test_reject_duplicate_inventory (__main__.ObservationTests.test_reject_duplicate_inventory) ... FAIL
+test_reject_duplicate_json_fields (__main__.ObservationTests.test_reject_duplicate_json_fields) ... FAIL
+test_reject_duplicate_records (__main__.ObservationTests.test_reject_duplicate_records) ... ok
+test_reject_invalid_track (__main__.ObservationTests.test_reject_invalid_track) ... FAIL
+test_reject_missing_case (__main__.ObservationTests.test_reject_missing_case) ... ok
+test_reject_missing_field (__main__.ObservationTests.test_reject_missing_field) ... FAIL
+test_reject_reordered_records (__main__.ObservationTests.test_reject_reordered_records) ... ok
+test_reject_string_tracks (__main__.ObservationTests.test_reject_string_tracks) ... FAIL
+test_reject_truncated_or_missing (__main__.ObservationTests.test_reject_truncated_or_missing) ... ok
+test_reject_wrong_type (__main__.ObservationTests.test_reject_wrong_type) ... FAIL
+test_structured_empty_tracks (__main__.ObservationTests.test_structured_empty_tracks) ... ok
+test_structured_nonempty_tracks (__main__.ObservationTests.test_structured_nonempty_tracks) ... ERROR
+test_valid_choice (__main__.ObservationTests.test_valid_choice) ... ok
+
+======================================================================
+ERROR: test_structured_nonempty_tracks (__main__.ObservationTests.test_structured_nonempty_tracks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 43, in test_structured_nonempty_tracks
+    self.assertEqual(sut.pmt_observation(obj)['report_pids'], [263])
+                     ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/mnt/data/xpr-worker-01/intake-0024/audio-stage/research/worker01/inc-0012/evaluate_audio_probes.py", line 42, in pmt_observation
+    tracks = json.loads(value['tracks']) if value['tracks'] else []
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 339, in loads
+    raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+                    f'not {s.__class__.__name__}')
+TypeError: the JSON object must be str, bytes or bytearray, not list
+
+======================================================================
+FAIL: test_reject_duplicate_inventory (__main__.ObservationTests.test_reject_duplicate_inventory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 64, in test_reject_duplicate_inventory
+    self.reject(dict(ROW, tracks=[t,t]))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 33, in reject
+    with self.assertRaises((ValueError, TypeError, KeyError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>, <class 'KeyError'>) not raised
+
+======================================================================
+FAIL: test_reject_duplicate_json_fields (__main__.ObservationTests.test_reject_duplicate_json_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 75, in test_reject_duplicate_json_fields
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_invalid_track (__main__.ObservationTests.test_reject_invalid_track)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 60, in test_reject_invalid_track
+    self.reject(dict(ROW, tracks=[{'idx':0, 'pid':8192, 'lang':'spa'}]))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 33, in reject
+    with self.assertRaises((ValueError, TypeError, KeyError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>, <class 'KeyError'>) not raised
+
+======================================================================
+FAIL: test_reject_missing_field (__main__.ObservationTests.test_reject_missing_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 52, in test_reject_missing_field
+    obj = dict(ROW); del obj['reported']; self.reject(obj)
+                                          ~~~~~~~~~~~^^^^^
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 33, in reject
+    with self.assertRaises((ValueError, TypeError, KeyError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>, <class 'KeyError'>) not raised
+
+======================================================================
+FAIL: test_reject_string_tracks (__main__.ObservationTests.test_reject_string_tracks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 49, in test_reject_string_tracks
+    self.reject(dict(ROW, tracks='[]'))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 33, in reject
+    with self.assertRaises((ValueError, TypeError, KeyError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>, <class 'KeyError'>) not raised
+
+======================================================================
+FAIL: test_reject_wrong_type (__main__.ObservationTests.test_reject_wrong_type)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 55, in test_reject_wrong_type
+    self.reject(dict(ROW, selected='0'))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-0024/local/research/worker01/inc-0013/test_observation.py", line 33, in reject
+    with self.assertRaises((ValueError, TypeError, KeyError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>, <class 'KeyError'>) not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.026s
+
+FAILED (failures=6, errors=1)

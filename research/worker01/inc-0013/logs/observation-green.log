@@ -1,0 +1,19 @@
+test_crc (__main__.ObservationTests.test_crc) ... ok
+test_reject_duplicate_inventory (__main__.ObservationTests.test_reject_duplicate_inventory) ... ok
+test_reject_duplicate_json_fields (__main__.ObservationTests.test_reject_duplicate_json_fields) ... ok
+test_reject_duplicate_records (__main__.ObservationTests.test_reject_duplicate_records) ... ok
+test_reject_invalid_track (__main__.ObservationTests.test_reject_invalid_track) ... ok
+test_reject_missing_case (__main__.ObservationTests.test_reject_missing_case) ... ok
+test_reject_missing_field (__main__.ObservationTests.test_reject_missing_field) ... ok
+test_reject_reordered_records (__main__.ObservationTests.test_reject_reordered_records) ... ok
+test_reject_string_tracks (__main__.ObservationTests.test_reject_string_tracks) ... ok
+test_reject_truncated_or_missing (__main__.ObservationTests.test_reject_truncated_or_missing) ... ok
+test_reject_wrong_type (__main__.ObservationTests.test_reject_wrong_type) ... ok
+test_structured_empty_tracks (__main__.ObservationTests.test_structured_empty_tracks) ... ok
+test_structured_nonempty_tracks (__main__.ObservationTests.test_structured_nonempty_tracks) ... ok
+test_valid_choice (__main__.ObservationTests.test_valid_choice) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.009s
+
+OK

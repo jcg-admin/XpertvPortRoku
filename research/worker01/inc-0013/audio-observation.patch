@@ -1,0 +1,125 @@
+diff --git a/research/worker01/inc-0012/evaluate_audio_probes.py b/research/worker01/inc-0012/evaluate_audio_probes.py
+index 4bfa3e1..54b3303 100644
+--- a/research/worker01/inc-0012/evaluate_audio_probes.py
++++ b/research/worker01/inc-0012/evaluate_audio_probes.py
+@@ -7,12 +7,86 @@ from inspect_audio_transition import section
+ HERE = Path(__file__).resolve().parent
+ 
+ 
++def unique_object(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ValueError('Campo JSON duplicado: ' + key)
++        result[key] = value
++    return result
++
++
++def integer(value, minimum, maximum):
++    return type(value) is int and minimum <= value <= maximum
++
++
++def fields(value, expected):
++    if type(value) is not dict or set(value) != set(expected):
++        raise ValueError('Campos de observacion incorrectos')
++
++
++def tracks_valid(tracks):
++    if type(tracks) is not list:
++        raise ValueError('Inventario no estructurado')
++    for index, track in enumerate(tracks):
++        fields(track, ('idx', 'pid', 'lang'))
++        if not integer(track['idx'], 0, 8191) or track['idx'] != index:
++            raise ValueError('Ordinal invalido o duplicado')
++        if not integer(track['pid'], 0, 8191) or type(track['lang']) is not str:
++            raise ValueError('Identidad de pista invalida')
++    if len({track['pid'] for track in tracks}) != len(tracks):
++        raise ValueError('PID duplicado en inventario')
++
++
++def validate_record(value):
++    if type(value) is not dict or type(value.get('id')) is not str:
++        raise ValueError('Registro sin identidad')
++    case = value['id'].split('-', 1)[0]
++    if case.startswith('P'):
++        fields(value, ('id', 'pmtPacket', 'reported', 'selected', 'tracks'))
++        packet = value['pmtPacket']
++        if (type(packet) is not list or len(packet) != 188 or
++                not all(integer(b, 0, 255) for b in packet)):
++            raise ValueError('Paquete PMT invalido')
++        if type(value['reported']) is not bool or not integer(value['selected'], -1, 8191):
++            raise ValueError('Estado PMT invalido')
++        tracks_valid(value['tracks'])
++    elif case.startswith('A'):
++        fields(value, ('id', 'choices', 'nativeId', 'target', 'manual',
++                       'auto', 'launches', 'renders', 'generation',
++                       'tsTracks', 'activeTs'))
++        if type(value['nativeId']) is not str:
++            raise ValueError('Identificador nativo invalido')
++        if any(type(value[k]) is not bool for k in ('manual', 'auto')):
++            raise ValueError('Estado de seleccion invalido')
++        if any(not integer(value[k], -1 if k in ('target', 'activeTs') else 0,
++                           2147483647) for k in ('target', 'activeTs',
++                           'launches', 'renders', 'generation')):
++            raise ValueError('Contador invalido')
++        if value['tsTracks'] is not None:
++            tracks_valid(value['tsTracks'])
++        if type(value['choices']) is not list:
++            raise ValueError('Opciones no estructuradas')
++        for choice in value['choices']:
++            if type(choice) is not dict or choice.get('kind') not in ('native', 'none', 'tsidx'):
++                raise ValueError('Tipo de opcion fuera del arnes')
++            key = 'idx' if choice['kind'] == 'tsidx' else 'trackId'
++            fields(choice, ('kind', 'label', 'active', key))
++            if (type(choice['label']) is not str or type(choice['active']) is not bool or
++                    (not integer(choice[key], 0, 8191) if key == 'idx' else
++                     type(choice[key]) is not str)):
++                raise ValueError('Opcion invalida')
++    else:
++        raise ValueError('Caso no autorizado')
++
++
+ def rows(log, ids):
+     result = {}
+     for line in log.read_text().splitlines():
+         if not line.startswith('@'):
+             continue
+-        value = json.loads(line[1:])
++        value = json.loads(line[1:], object_pairs_hook=unique_object)
++        validate_record(value)
+         case = value['id'].split('-', 1)[0]
+         if case in result or case not in ids:
+             raise ValueError('Caso duplicado o no autorizado: ' + case)
+@@ -23,6 +97,7 @@ def rows(log, ids):
+ 
+ 
+ def pmt_observation(value):
++    validate_record(value)
+     packet = bytes(value['pmtPacket'])
+     if len(packet) != 188 or packet[0] != 0x47:
+         raise ValueError('Paquete inválido')
+@@ -39,7 +114,7 @@ def pmt_observation(value):
+         cursor = end
+     if cursor != len(pmt) - 4:
+         raise ValueError('Límite PMT incorrecto')
+-    tracks = json.loads(value['tracks']) if value['tracks'] else []
++    tracks = value['tracks']
+     return {'pids': pids, 'report_pids': [t['pid'] for t in tracks],
+             'reported': value['reported'], 'selected': value['selected']}
+ 
+diff --git a/research/worker01/inc-0012/programs/audio-pmt-transition.brs b/research/worker01/inc-0012/programs/audio-pmt-transition.brs
+index d92c2fc..23474f9 100644
+--- a/research/worker01/inc-0012/programs/audio-pmt-transition.brs
++++ b/research/worker01/inc-0012/programs/audio-pmt-transition.brs
+@@ -271,7 +271,10 @@ sub ObserveParser(name, raw, offset)
+     for i = offset to offset + 187
+         packet.Push(raw[i])
+     end for
+-    print "@" + FormatJson({id: name, reported: m.reportedPmt, tracks: m.top.detectedTracksJson, selected: m.top.selectedAudioIdx, pmtPacket: packet})
++    ' Observacion estructurada; conservar invalid si ParseJson falla.
++    tracks = []
++    if m.top.detectedTracksJson <> "" then tracks = ParseJson(m.top.detectedTracksJson)
++    print "@" + FormatJson({id: name, reported: m.reportedPmt, tracks: tracks, selected: m.top.selectedAudioIdx, pmtPacket: packet})
+ end sub
+ sub Main()
+     forward = []

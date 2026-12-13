@@ -1,0 +1,50 @@
+Arnés 49143032a9791628b64c8f51df9cb39f4f96a76c 9f1e31bb0f0bc5e06123313815b5e921f8acd666d225d20cdac6c9d4167fffe8
+Proxy 69f16dbf8b92c69e951904a8552827864980c98d 18ffc139a059c380dca627e1811fc3dc765ee89274ad7f4e217a850cf6226953
+Salida reproducida por dos arneses b28f50ddd6022ea2aeecb09ba46e8ed1b145a4bd9bf05f3796c48edd5c5d5562 10901 bytes
+atraso 0 s ['90.ts', '91.ts']
+atraso 5 s ['90.ts', '91.ts']
+atraso 10 s ['90.ts', '91.ts']
+atraso 15 s ['90.ts', '91.ts']
+atraso 20 s ['90.ts', '91.ts']
+atraso 25 s ['90.ts', '91.ts', '92.ts']
+reinicio 0 s ['90.ts', '91.ts']
+reinicio 5 s ['90.ts', '91.ts']
+reinicio 10 s ['90.ts', '91.ts']
+reinicio 15 s ['90.ts', '91.ts']
+reinicio 20 s ['90.ts', '91.ts']
+reinicio 25 s ['90.ts', '91.ts']
+nueva 25 s ['4.ts', '5.ts']
+umbral 20 s ['3.ts', '4.ts']
+5650277f8bdb12a88536b7eaa0b4b86912c12211
+Watch LOADING 1 1 7 15000 timeout_startup OK
+Watch PLAYING 0 1 7 15000 timeout_startup FALLO
+Watch PLAYING 2 1 7 15001 timeout_startup FALLO
+Watch PLAYING 2 2 7 35000 timeout_buffering OK
+Watch PLAYING 2 1 6 35001 - OK
+Watch IDLE 0 1 7 35002 - OK
+Transition RECOVERING 4 3 7 35050 retry FALLO
+Transition RECOVERING 4 4 7 35051 retry OK
+Transition RECOVERING 0 4 7 35052 retry FALLO
+Ready LOADING 6 5 7 35053 proxy FALLO
+Error LOADING 6 5 7 35054 direct FALLO
+Ready LOADING 6 6 7 35055 proxy OK
+Error LOADING 6 6 7 35056 direct OK
+Ready LOADING 6 5 6 35057 - OK
+Error IDLE 0 6 7 35058 direct FALLO
+actual
+Watch LOADING 1 1 7 15000 timeout_startup OK
+Watch PLAYING 0 1 7 15000 - OK
+Watch PLAYING 2 1 7 15001 - OK
+Watch PLAYING 2 2 7 35000 timeout_buffering OK
+Watch PLAYING 2 1 6 35001 - OK
+Watch IDLE 0 1 7 35002 - OK
+Transition RECOVERING 4 3 7 35050 - OK
+Transition RECOVERING 4 4 7 35051 retry OK
+Transition RECOVERING 0 4 7 35052 - OK
+Ready LOADING 6 5 7 35053 - OK
+Error LOADING 6 5 7 35054 - OK
+Ready LOADING 6 6 7 35055 proxy OK
+Error LOADING 6 6 7 35056 direct OK
+Ready LOADING 6 5 6 35057 - OK
+Error IDLE 0 6 7 35058 - OK
+Diferencias [15000, 15001, 35050, 35052, 35053, 35054, 35058] []

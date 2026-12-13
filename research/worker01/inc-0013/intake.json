@@ -1,0 +1,40 @@
+{
+  "authority": "XPR-W01-BUILD-0024-01",
+  "version": "1.0.0",
+  "input_sha256": {
+    "XPR-W01-BUILD-0024-01.md": "1ebb5d52d1e4d7471e171c96d0dff2a669b8fa7d16df99753593b8a9b396a054",
+    "npm-complete-receipt.json": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f",
+    "npm-inventory.json": "302b127e847cddfbab36128bee2635be353148d9f195194dc4ed0d94066fb279",
+    "xpr-coord-0024-delta.tar.xz": "5d14bf7f8d76dd7b9b17aba665f7c343085d19cf9ef0e6b6bb410087ab8ca8a2",
+    "xpr-coord-0023-delta.tar.xz": "b0d15330d7e07fd6835c68df3b97484d76149f487d1b961c42358efdba9a73b6",
+    "xpr-npm-all-originals.tar.gz": "950e8ab214f0ad5860ba1ddb25de85dae110fb0ce4395d1e8041b52f16a143c8",
+    "xpr-npm-recovered-34.tar.xz": "c5a91ee265de39a2a225d41fd86fe052c7d374d252fe3992bfece1e305ad3a2d",
+    "XpertvPortRoku.7z": "ac84a3ce5dfbc6eeb9d7dfdc0930535333929b3bbf82adb6fd916c9e7cc27752",
+    "seed-verified-cache.cjs": "fdc334e3453598c148b18d26cb33a80e61c948af973bcccdaa3a77490d144811",
+    "policy-authority.json": "ece389afc4bdc0ea58cb0063cb88decb29c8a74fd97bed7d82865ed3affbf061"
+  },
+  "policy_evolution_sha256": "90c40830f3e543666b00bdd4fe83b9555253f19efa60a2be182746858ce3667d",
+  "baseline": "c8857107a6802e95bd221e20b00e1e03381cfd6b",
+  "recovery": {
+    "status": "pass",
+    "archive_sha256": "5d14bf7f8d76dd7b9b17aba665f7c343085d19cf9ef0e6b6bb410087ab8ca8a2",
+    "parent_archive_sha256": "b0d15330d7e07fd6835c68df3b97484d76149f487d1b961c42358efdba9a73b6",
+    "members": 28,
+    "checksums_verified": 27,
+    "manifest_entries_verified": 26,
+    "files_verified": 1237,
+    "head": "213b230ac5b2ddea6bdc5532ee2cec5a4bbc3a03",
+    "tree": "7176f8626863747a21eca6a7aef4fec395e2ea30",
+    "canonical_unchanged": true,
+    "recovered_clean": true
+  },
+  "npm_command": "npm ci --offline --engine-strict --ignore-scripts --no-audit --no-fund --cache CACHE",
+  "license_disposition": "declared licenses enumerated; no online vulnerability audit or independent legal license approval",
+  "scope": "private install; no original tarballs or node_modules in Git",
+  "incident_notes": [
+    "initial brs root at repository-containing directory failed; isolated root reproduced probe",
+    "historical manifest schemas missing git_tree/size_bytes handled by checkpoint and optional size fields before full replay",
+    "batch supervisor interrupted unsampled-pts exit capture; reran same consumer to capture exit 0; original output preserved",
+    "selector composite has no SDK; traceback preserved; process exit not captured; no retry unchanged"
+  ]
+}

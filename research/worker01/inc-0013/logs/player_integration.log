@@ -1,0 +1,11 @@
+5ac93.brs SHA-256 c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9
+1 ['-', 0, True]
+2 ['-', 0, True]
+3 ['local', 1, 2]
+4 ['direct', True, 'STOP', True]
+5 [False, 'none']
+6 ['proxy', 2, 'tsidx']
+7 [True, 1, 42, 3]
+8 ['a']
+9 ['b', 'b']
+10 [360, 1080, True]

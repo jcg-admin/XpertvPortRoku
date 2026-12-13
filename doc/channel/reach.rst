@@ -212,3 +212,42 @@ Channel.zip experimental de 1498949 bytes y SHA-256
 se autorizó únicamente para 74992ee0, perfiles Installer optimized y
 diagnostic. No se atribuye a la revisión integrada nueva ni se verifica
 un nuevo PE. BLD07 abierta; no se repitieron construcciones históricas.
+
+Cualificación efectiva BUILD-0024-01 (inc-0013)
+----------------------------------------------
+
+Coord-0024: Node 22.16.0/npm 10.9.2; 248 originales verificados,
+brs 0.45.0 (187 instancias) y bsc 0.73.9 (103) restaurados sin scripts
+ni modificación de locks. Bsc valida el canal integrado y candidato
+local sin empaquetar o desplegar. BLD07 verificada en la referencia
+integrada (12 actividades, 383 registros), no autoautorizada localmente.
+
+R01: 31 ventanas HLS, nueve de reinicio, 14 ventanas lógicas y 15
+callbacks actuales de recuperación satisfacen sus contratos; la identidad
+real del productor sigue abierta. R02: cinco controles y cuatro
+mismatches del callback candidato X01; guarda de stop sin SID comprobada.
+CurPos: seis observaciones estructuradas, siete incompatibilidades de
+retorno Float/Double en brs (exit 0 no prueba éxito); CP10 retorna -1
+fuera del subconjunto startSec. L01--L07 sin precondiciones de renew,
+reloj/correlación nativos y X03. No se habilita X01.
+
+R03/R05: FormatJson anidado reproduce cuatro registros inválidos.
+La corrección de observación en copia aislada conserva las rutinas,
+estímulos y cinco registros PMT; 14 contratos GREEN. Los 15 casos se
+observan: ocho controles pasan, seis discrepancias de frontera y A09
+como observación. P02/P03 emiten PID 263 conservando reporte anterior
+257/263. A02--A05 muestran elecciones obsoletas aceptadas en invocación
+directa, no alcanzabilidad UI. A09 usa el inventario sucesor, A10
+preserva manual. Sin fallback ni inferencia de PID nativo.
+
+R03: fragmented-pmt sin modificación ni reporte parcial; 14 casos
+del proxy TS existentes pasan. R04: unsampled-pts calcula 93 s,
+no duración de presentación. Se corrige únicamente el rechazo de
+ETag explícitos contradictorios, con RED [90,90,0], GREEN y REFACTOR
+[90,0,0] y 28 observaciones de duración conservadas. No se acredita
+HTTP/SceneGraph nativo ni se impone una política para validadores ausentes.
+Player_integration pasa diez controles; selector compuesto requiere SDK
+.NET. Véase ``research/worker01/inc-0013/qualification.rst`` y
+``observations/qualification-results.json`` del mismo directorio.
+X01 deshabilitada, X02 P0 por los demás lotes y AP, X03 abierta;
+no N4 integral, N5 ni promoción canónica.

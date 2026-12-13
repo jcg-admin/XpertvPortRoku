@@ -1,0 +1,99 @@
+Cloning into '/mnt/data/xpr-worker-01/intake-0024/local'...
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0001 -> recovery-1
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0002 -> recovery-2
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0003 -> recovery-3
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0004 -> recovery-4
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0005 -> recovery-5
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0006 -> recovery-6
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0007 -> recovery-7
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0008 -> recovery-8
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0009 -> recovery-9
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0010 -> recovery-10
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0011 -> recovery-11
+/mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp is okay
+From /mnt/data/xpr-worker-01/intake-0024/local-bundle.tmp
+ * [new branch]      worker-01-inc-0012 -> recovery-12
+Switched to a new branch 'worker-01-inc-0012'
+1 The bundle contains this ref:
+92bef37282efdd8d28056841572206a8687f32d5 refs/heads/worker-01-inc-0001
+The bundle requires this ref:
+1c03939ffd9e06398843fd80c1218ef7a98b277f 
+The bundle uses this hash algorithm: sha1
+2 The bundle contains this ref:
+f98d73a3a4a01d18647638850edab90f7550d0e6 refs/heads/worker-01-inc-0002
+The bundle requires this ref:
+92bef37282efdd8d28056841572206a8687f32d5 
+The bundle uses this hash algorithm: sha1
+3 The bundle contains this ref:
+9e32d76fd7450ff9d2c4984c82024a476f03f70f refs/heads/worker-01-inc-0003
+The bundle requires this ref:
+f98d73a3a4a01d18647638850edab90f7550d0e6 
+The bundle uses this hash algorithm: sha1
+4 The bundle contains this ref:
+8a5bce23d9a1fb98276b274bc3dfc783de8bb22a refs/heads/worker-01-inc-0004
+The bundle requires this ref:
+9e32d76fd7450ff9d2c4984c82024a476f03f70f 
+The bundle uses this hash algorithm: sha1
+5 The bundle contains this ref:
+6781410e08fcc51d25013139ad25c068710b0909 refs/heads/worker-01-inc-0005
+The bundle requires this ref:
+8a5bce23d9a1fb98276b274bc3dfc783de8bb22a 
+The bundle uses this hash algorithm: sha1
+6 The bundle contains this ref:
+e48984e7649e08b6c54ef9e2029e387c1f53f374 refs/heads/worker-01-inc-0006
+The bundle requires this ref:
+6781410e08fcc51d25013139ad25c068710b0909 
+The bundle uses this hash algorithm: sha1
+7 The bundle contains this ref:
+6993dc4d12910783f988366b8dc4ff6784f1976c refs/heads/worker-01-inc-0007
+The bundle requires this ref:
+e48984e7649e08b6c54ef9e2029e387c1f53f374 
+The bundle uses this hash algorithm: sha1
+8 The bundle contains this ref:
+2eb0c34db5a7731906fabbeff70cb10de9890f66 refs/heads/worker-01-inc-0008
+The bundle requires this ref:
+6993dc4d12910783f988366b8dc4ff6784f1976c 
+The bundle uses this hash algorithm: sha1
+9 The bundle contains this ref:
+3c4e71def0b9e58a867e843d29bb7f39597b15a0 refs/heads/worker-01-inc-0009
+The bundle requires this ref:
+2eb0c34db5a7731906fabbeff70cb10de9890f66 
+The bundle uses this hash algorithm: sha1
+10 The bundle contains this ref:
+c52648c3d58fc224db22ec9c96d09a601068f5f4 refs/heads/worker-01-inc-0010
+The bundle requires this ref:
+3c4e71def0b9e58a867e843d29bb7f39597b15a0 
+The bundle uses this hash algorithm: sha1
+11 The bundle contains this ref:
+fe9a883e8cad53415a716e5a06559ab9873a16ac refs/heads/worker-01-inc-0011
+The bundle requires this ref:
+c52648c3d58fc224db22ec9c96d09a601068f5f4 
+The bundle uses this hash algorithm: sha1
+12 The bundle contains this ref:
+917b42caf6edb7692de80f31612ff97ad5b7ae4d refs/heads/worker-01-inc-0012
+The bundle requires this ref:
+fe9a883e8cad53415a716e5a06559ab9873a16ac 
+The bundle uses this hash algorithm: sha1
+verified postimages 180 917b42caf6edb7692de80f31612ff97ad5b7ae4d 14f0ed4884cde8e82cbd49de82e1b61d2d598668

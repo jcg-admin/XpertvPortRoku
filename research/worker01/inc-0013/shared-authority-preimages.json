@@ -1,0 +1,23 @@
+{
+  "integrated": "213b230ac5b2ddea6bdc5532ee2cec5a4bbc3a03",
+  "paths": {
+    "doc/channel/toolchain.rst": {
+      "before_sha256": "f1421fb324665f0dc9700002002705999fff21f73af2baeba41ee7066d7cfec1",
+      "after_sha256": "b9803312d8ffe8220eb4c8f81ff5c058864fe3264f771309e1d7ec8b4868111a",
+      "before_size": 15804,
+      "after_size": 16350
+    },
+    "doc/project_manager/dashboard.rst": {
+      "before_sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542",
+      "after_sha256": "adfaab09dea2e3adce542e0f7265354ed95a0bc5419ca739bd463e0e9f8162b2",
+      "before_size": 29715,
+      "after_size": 30350
+    },
+    ".agents/workspace/roku-build-reconstruction/findings/result.md": {
+      "before_sha256": "6a6d298440bfec3be261db08207c2c488bc3b8a30c781de7a010f5e1bcb9c2e9",
+      "after_sha256": "519ee3ce0e6556d571f940a6fa15d92288372569483a4cf6dd120a4d2b627f43",
+      "before_size": 2433,
+      "after_size": 3248
+    }
+  }
+}

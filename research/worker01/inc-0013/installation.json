@@ -1,0 +1,42 @@
+{
+  "brs": {
+    "cli_path": "/mnt/data/xpr-worker-01/intake-0024/private/brs/node_modules/.bin/brs",
+    "cli_realpath": "/mnt/data/xpr-worker-01/intake-0024/private/brs/node_modules/brs/bin/cli.js",
+    "cli_sha256": "fb7709e25fcca7184051c377f0b381d0ecda1783ca364e96f7279c6f6e82569d",
+    "version": "0.45.0",
+    "installed_lock_paths": 187,
+    "absent": [],
+    "npm_ci_exit": 0,
+    "npm_ls_exit": 0,
+    "locks_unchanged": true
+  },
+  "bsc": {
+    "cli_path": "/mnt/data/xpr-worker-01/intake-0024/private/bsc/node_modules/.bin/bsc",
+    "cli_realpath": "/mnt/data/xpr-worker-01/intake-0024/private/bsc/node_modules/brighterscript/dist/cli.js",
+    "cli_sha256": "618109b9de3f6feacad0a1d35b68f52682428e37a2ae9440d3d2d14699e16a08",
+    "version": "0.73.9",
+    "installed_lock_paths": 103,
+    "absent": [
+      "node_modules/fsevents"
+    ],
+    "npm_ci_exit": 0,
+    "npm_ls_exit": 0,
+    "locks_unchanged": true
+  },
+  "host": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "glibc": "glibc 2.41",
+    "arch": "x86_64"
+  },
+  "cli_paths": {
+    "node": {
+      "realpath": "/opt/nvm/versions/node/v22.16.0/bin/node",
+      "sha256": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d"
+    },
+    "npm": {
+      "realpath": "/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/bin/npm-cli.js",
+      "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+    }
+  }
+}
