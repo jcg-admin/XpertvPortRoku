@@ -1,0 +1,34 @@
+{
+  "acquisition_repeated": false,
+  "active_revision_sha256": "96e5cc7afe9f58da8295da670fc443091e9e17bb1de8312c150fef8f91309168",
+  "adjudication_sha256": "9b4a1b31e3f66782b21f7dd6c0e45105465c61ef15e8a6c8f1729f5dd3b6ee6f",
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "instruction_sha256": "9f4f65812abd9515efc4833f2535b27b805793a6dc7a5ef64ee67161f2b90bbc",
+  "package_results_integrated_sha256": "c4e74e8ee725c818861c33f87627f47f46645167c18166ee970903f840825a2d",
+  "package_results_local_sha256": "c4e74e8ee725c818861c33f87627f47f46645167c18166ee970903f840825a2d",
+  "prior_private_bins": {
+    "/mnt/data/xpr-worker-01/intake-coord-0006/.roku-tools/node_modules/.bin/bsc": false,
+    "/mnt/data/xpr-worker-01/intake-coord-0006/.xpr/node_modules/.bin/brs": false
+  },
+  "recovery": {
+    "archive_sha256": "a6388e0f855a27b78d92eb27a4aca791963f25300baccc0dbbb0fbfe10f0e510",
+    "canonical_unchanged": true,
+    "checksums_verified": 20,
+    "files_verified": 849,
+    "head": "fa457fcc2133bd1cda2fe586c27dec037a9c1e6d",
+    "manifest_entries_verified": 19,
+    "members": 21,
+    "parent_archive_sha256": "6f97a150d3de50950b19eaf36d0030aea50d9d57b43acbc95fe9ca58bf091667",
+    "recovered_clean": true,
+    "status": "pass",
+    "tree": "bc829333b2152608cff9c4349f8657c604dd6126"
+  },
+  "remote_write": false,
+  "replay_sha256": "c4e74e8ee725c818861c33f87627f47f46645167c18166ee970903f840825a2d",
+  "runtime": {
+    "brs": null,
+    "bsc": null,
+    "plantuml": null,
+    "sphinx-build": null
+  }
+}

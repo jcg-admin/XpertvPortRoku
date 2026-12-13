@@ -1,0 +1,103 @@
+{
+  "R01": "reuse captured windows; no product execution",
+  "R05": "PMT track reporting only; SceneGraph selection separate",
+  "fixtures": {
+    "research/worker01/inc-0007/originals/gap.ts": {
+      "sha256": "7673cb60ae6289c975c9431d2d3cf51b1276ae66e71eb506bfb27124edad97f8",
+      "size": 1496480
+    },
+    "research/worker01/inc-0007/originals/wide-pmt.ts": {
+      "sha256": "7dbe326843e1178ab6909170c52f0260afe1cb754363597abfc792c4d1df4ebc",
+      "size": 27072
+    },
+    "research/worker01/inc-0008/originals/a92/index.m3u8": {
+      "sha256": "b8c250fa9ad4fc9a351105c6968f1af931ac14bfbbdf0ef4fa14f32b962f1662",
+      "size": 126
+    },
+    "research/worker01/inc-0008/originals/a92/s092.ts": {
+      "sha256": "c80ef24c0cb1bde1aa169fb79711750c336c41d18345aa9572ab91db835d235d",
+      "size": 39480
+    },
+    "research/worker01/inc-0008/originals/b90/index.m3u8": {
+      "sha256": "5bfaf6cf6a8f83bf83f4c78229a3e975958c1d2aaf3c615e141441a1caba31a5",
+      "size": 126
+    },
+    "research/worker01/inc-0008/originals/b92/index.m3u8": {
+      "sha256": "b8c250fa9ad4fc9a351105c6968f1af931ac14bfbbdf0ef4fa14f32b962f1662",
+      "size": 126
+    },
+    "research/worker01/inc-0008/originals/b92/s092.ts": {
+      "sha256": "96ba9283717ec827edf0ba259d34fb407e7c847bf9837d1733de345e7528141f",
+      "size": 2820
+    }
+  },
+  "integrated": "fa457fcc2133bd1cda2fe586c27dec037a9c1e6d",
+  "limits": [
+    "real extracted routines with synthetic harness context",
+    "no actual transport, native SceneGraph or RunVodDur execution"
+  ],
+  "local": "3c4e71def0b9e58a867e843d29bb7f39597b15a0",
+  "probes": {
+    "fragmented-pmt": {
+      "observation": {
+        "changed": 0,
+        "pmtPid": 4096,
+        "reported": false,
+        "tracks": ""
+      },
+      "program_sha256": "0e252f7b73134a2c107a48322722daa69440a4b6f006dfdcab6ca6d18dbe7d72",
+      "routines": {
+        "BuildMpeg2CrcTable": "7d466378fbfa80f332989b23c9b48a7b86a2e230c63ce9547233a7cf35367954",
+        "ComputeMpeg2Crc32": "c2470ea7ed7bff1deec89baa17da4273aa92ec2a8dc30b534771ec6ac9bc851e",
+        "ExtractIso639Lang": "b5c1e954299ff939e048a36541924157e6bed76824c6b7e62c1a0524a5b55c8d",
+        "IsAudioEs": "1723c344feb9457d9e043093ea232a5e671d7a1c3d8e59ff010b8495f5b87060",
+        "LongToInt": "98af533d55b436dd67b454c4df6f64ec25be701c999d9d037ded5c37478436fd",
+        "ParsePatPmtPid": "4fea9d89983273d5179549b11a54c9159c1166a462f96a0192a199a01fccef9d",
+        "PatchPmtPacket": "1172d667d6a4b875385117a1e19aafaee6c9fb8c092487c743dd7ef99d6d1375",
+        "ProxyAudioPenalty": "da0e82a7a27a804e1868edb7b8fdd5b2714f7292b5e83655ab896889a586d225",
+        "ScanAndPatchChunk": "67975270592d1c9c20277ed7386730e5328bfd61eeade7a2d2fcea5b068e0845",
+        "ValidDescriptors": "f344799aac6370870a132b31ad2c5bb0f980098d2b9c9f53ed7bfbc826971ba2"
+      },
+      "runtime": "not executed",
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs"
+    },
+    "unsampled-pts": {
+      "observation": "Observe real parser; no positive duration authorized solely by extreme samples",
+      "program_sha256": "789d4990bea4339b983b10c4090c4a83649bd9f2e564267473cc31d51e3db284",
+      "routines": {
+        "ExtractPtsFromTs": "fb67bcf4475c8124fbf263aaa1f51c85a05cfbee2bc043b0d8161e39371e5947",
+        "VodPtsSeconds": "852a09622614dddabba881c6ed574a1a9529203c47d1ad89336324c70c2cd6df",
+        "VodVideoPts": "1d60a255335155f7703c1836aa360c1d59aa50a57890c9ebac548baaee230236"
+      },
+      "runtime": "not executed",
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs"
+    }
+  },
+  "samples": {
+    "PMT_prefix": "e46337431236d79a45a5aecfcd0bccfd089b1f66d52f88ac9110c4c12830374f",
+    "head_65536": "7100df0c27e9645e0dec9408676aa748b7cfebd867d1e42cc2be70527dc2d1ad",
+    "tail_131072": "5362ec3be4aa168416164ce46b09b8c35e699c0b50542d67953c0c53dc3215c3"
+  },
+  "source_identities": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+      "size": 112119
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs": {
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "size": 10012
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": {
+      "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "size": 4435
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": {
+      "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+      "size": 30322
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs": {
+      "sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+      "size": 6172
+    }
+  }
+}

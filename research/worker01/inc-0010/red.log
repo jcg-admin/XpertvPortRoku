@@ -1,0 +1,125 @@
+test_case_collision (__main__.CandidateTests.test_case_collision) ... FAIL
+test_high_ratio (__main__.CandidateTests.test_high_ratio) ... FAIL
+test_missing_manifest (__main__.CandidateTests.test_missing_manifest) ... FAIL
+test_prefix_collision (__main__.CandidateTests.test_prefix_collision) ... FAIL
+test_valid_candidate (__main__.CandidateTests.test_valid_candidate) ... ok
+test_duplicate_and_case_collision (__main__.ProfileTests.test_duplicate_and_case_collision) ... FAIL
+test_expansion_limits (__main__.ProfileTests.test_expansion_limits) ... FAIL
+test_missing_manifest (__main__.ProfileTests.test_missing_manifest) ... FAIL
+test_source_path_not_member (__main__.ProfileTests.test_source_path_not_member) ... FAIL
+test_unsupported_flags_and_extras (__main__.ProfileTests.test_unsupported_flags_and_extras) ... FAIL
+test_valid_profile (__main__.ProfileTests.test_valid_profile) ... ok
+test_wrong_revision (__main__.ProfileTests.test_wrong_revision) ... FAIL
+
+======================================================================
+FAIL: test_case_collision (__main__.CandidateTests.test_case_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 68, in test_case_collision
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_high_ratio (__main__.CandidateTests.test_high_ratio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 78, in test_high_ratio
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_manifest (__main__.CandidateTests.test_missing_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 83, in test_missing_manifest
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_prefix_collision (__main__.CandidateTests.test_prefix_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 73, in test_prefix_collision
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate_and_case_collision (__main__.ProfileTests.test_duplicate_and_case_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 35, in test_duplicate_and_case_collision
+    self.reject(lambda p: p['entries'].__setitem__(1, p['entries'][0]))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 18, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_expansion_limits (__main__.ProfileTests.test_expansion_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 42, in test_expansion_limits
+    self.reject(lambda p: p['entries'][0].update(bytes=2**30))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 18, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_missing_manifest (__main__.ProfileTests.test_missing_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 48, in test_missing_manifest
+    self.reject(mutate)
+    ~~~~~~~~~~~^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 18, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_source_path_not_member (__main__.ProfileTests.test_source_path_not_member)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 29, in test_source_path_not_member
+    self.reject(lambda p: p['entries'][0].update(path='XuperTV-v3-fixed.zip'))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 18, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unsupported_flags_and_extras (__main__.ProfileTests.test_unsupported_flags_and_extras)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 25, in test_unsupported_flags_and_extras
+    self.reject(lambda p: p['entries'][0].update(flag_bits=8))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 18, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_wrong_revision (__main__.ProfileTests.test_wrong_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 32, in test_wrong_revision
+    self.reject(lambda p: p['entries'][0].update(revision='HEAD'))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-01/intake-coord-0006/recovered-local-inc-0005/research/worker01/inc-0010/test_historical_builder.py", line 18, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.021s
+
+FAILED (failures=10)

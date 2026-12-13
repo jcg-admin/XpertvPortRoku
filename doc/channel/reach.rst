@@ -127,3 +127,26 @@ Consultar :doc:`build` y el expediente de evidencia
 ``research/worker01/inc-0009/package-results.json``. Las modificaciones
 propuestas a las autoridades compartidas se entregan con preimagen
 para Coordinación; no se alteran las fuentes de empaquetado.
+
+BLD01/BLD04 · Reconstrucción autónoma (inc-0010)
+------------------------------------------------
+
+XPR-W01-BUILD-0015-01. Dos perfiles declarativos versionados preservan
+72 entradas de cada ZIP, revisiones, blobs, orden y metadatos. El
+constructor utiliza exclusivamente Git y el perfil; no consulta los
+originales ni sus hashes globales para construir. Dos construcciones
+por artefacto, en clones Git independientes sin checkout, coinciden
+byte a byte con ART-003 y ART-004 mediante aceptación posterior.
+Python 3.13.5 y zlib 1.3.1 son el ambiente comprobado, no el histórico
+identificado. El contrato candidato y el informe están en
+``research/worker01/inc-0010/integration-contract.json`` y
+``research/worker01/inc-0010/autonomous-results.json``.
+
+El empaquetado experimental Channel.zip permanece independiente de
+los perfiles históricos; el Installer debe consumir su identidad
+exacta. Doce contratos nuevos y cuatro rechazos de integración se
+verificaron, junto con siete contratos históricos. Se mantienen las
+fronteras de cualificación del canal: cinco fuentes y siete medios
+reconciliados, dos programas de PMT distribuida y PTS preparados
+sin ejecución del runtime. R01--R05, X02 y X03 permanecen abiertos;
+X01 deshabilitada. No se acredita N4 integral ni N5.
