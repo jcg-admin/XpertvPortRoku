@@ -1,0 +1,29 @@
+{
+  "contract": "XPR-BLD-RESOURCE-0001",
+  "contract_sha256": "3c8516ee9b5a289a2e550233ffb584b7815aa71daef73105ce854b3f0dd1d323",
+  "instruction_sha256": "bf1439dbb901ba3f8febb7ae2ca385c49bbcd12a2f90b4412eb9ccf4021e3aea",
+  "candidate_parity": {
+    "research/worker02/inc-0009/build_recipe.py": true,
+    "research/worker02/inc-0009/stage_sdk.py": true,
+    "research/worker02/inc-0009/test_build_contract.py": true,
+    "research/worker02/inc-0009/Bridge.optimized.csproj": true,
+    "research/worker02/inc-0009/Bridge.diagnostic.csproj": true,
+    "research/worker02/inc-0009/Installer.optimized.csproj": true,
+    "research/worker02/inc-0009/Installer.diagnostic.csproj": true
+  },
+  "tools_on_path": {
+    "dotnet": null,
+    "msbuild": null,
+    "csc": null,
+    "mono": null,
+    "mcs": null,
+    "sphinx-build": null,
+    "plantuml": null
+  },
+  "profile": "not qualified",
+  "msbuild": "not executed",
+  "roslyn": "not executed",
+  "new_binary": "not built",
+  "next": "W03 qualify profile then capture evaluated properties and Csc; invoke output_contract.py with independently authorized revision/profile/channel identity; no publishing on rejection",
+  "previous_update_zip_hls_native_owner": "preserved, not repeated"
+}

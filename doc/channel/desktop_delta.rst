@@ -226,3 +226,36 @@ el mismo control al PE de salida para cada perfil, antes de acreditar
 la integración. No se ejecutó bsc, brs ni C#, ni se cualificó un perfil
 operativo. Locator, Source Link y GitVersioning no son dependencias
 obligatorias del empaquetador Roku. X01--X03 permanecen abiertas.
+
+Control discriminante del recurso emitido
+-----------------------------------------
+
+XPR-BLD-RESOURCE-0001, coord-0016. En el verificador de inc-0010,
+cinco valores de flags distintos de 1 y un tamaño de directorio CLR
+fuera de límites fueron admitidos. Las nueve pruebas RED registran
+seis fallas y dos errores por ausencia del control Bridge. Inc-0011
+introduce ``research/worker02/inc-0011/output_contract.py`` sin alterar
+la evidencia anterior. Las nueve pruebas GREEN y el contrato adicional
+de identidad autorizada por revisión y perfil son satisfactorios.
+Se rechazan flags, multiplicidad, implementación externa, offset,
+directorio fuera de sección y bytes incorrectos. En Bridge se exige
+cero recursos administrados y directorio vacío para los candidatos
+actuales, que no declaran recursos. Otros perfiles requieren una
+adjudicación específica. El lector se limita a PE32 y no constituye
+un validador general de imágenes CLR. Los offsets originales no se
+exigen para una salida nueva. La autorización de entrada debe proceder
+de Coordinación; una huella autodeclarada no acredita procedencia.
+
+Se conservaron los cuatro proyectos de inc-0009 y se verificó su
+identidad respecto de coord-0016. La captura de Csc y las construcciones
+Roslyn/MSBuild independientes permanecen pendientes de X02. No se
+compiló ni admitió un nuevo PE, ni se declara N4/N5.
+
+D01/D05: se preparó NativeListenerProbe.cs con una única sustitución
+de listener a loopback y puerto efímero. Cinco contratos adicionales
+cubren inicio, parada, ShutdownAll, AcceptLoop y evento FormClosing.
+Las dos identidades generadas del cierre de AcceptLoop sólo tienen
+relación indirecta y Main del Installer requiere un entorno STA
+controlado con supresión del Load/OTA; no se cuentan como preparados.
+Total: 24/27 preparados, tres brechas pendientes, sin ejecución C#.
+Se preservan los contratos ZIP, HLS y NativeOwnerProbe anteriores.

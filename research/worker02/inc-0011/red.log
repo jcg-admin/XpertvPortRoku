@@ -1,0 +1,95 @@
+test_bridge_inconsistent_directory (__main__.OutputContract.test_bridge_inconsistent_directory) ... ERROR
+test_bridge_no_resource (__main__.OutputContract.test_bridge_no_resource) ... ERROR
+test_directory_bounds (__main__.OutputContract.test_directory_bounds) ... FAIL
+test_duplicate (__main__.OutputContract.test_duplicate) ... ok
+test_exact_original (__main__.OutputContract.test_exact_original) ... ok
+test_external (__main__.OutputContract.test_external) ... ok
+test_flags (__main__.OutputContract.test_flags) ... 
+  test_flags (__main__.OutputContract.test_flags) (flags=0) ... FAIL
+  test_flags (__main__.OutputContract.test_flags) (flags=2) ... FAIL
+  test_flags (__main__.OutputContract.test_flags) (flags=3) ... FAIL
+  test_flags (__main__.OutputContract.test_flags) (flags=257) ... FAIL
+  test_flags (__main__.OutputContract.test_flags) (flags=4294967295) ... FAIL
+test_offset (__main__.OutputContract.test_offset) ... ok
+test_payload (__main__.OutputContract.test_payload) ... ok
+
+======================================================================
+ERROR: test_bridge_inconsistent_directory (__main__.OutputContract.test_bridge_inconsistent_directory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 80, in test_bridge_inconsistent_directory
+    check_bridge(bytes(data))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 17, in check_bridge
+    raise NotImplementedError('Control Bridge todavía ausente')
+NotImplementedError: Control Bridge todavía ausente
+
+======================================================================
+ERROR: test_bridge_no_resource (__main__.OutputContract.test_bridge_no_resource)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 70, in test_bridge_no_resource
+    self.assertEqual(check_bridge(self.bridge)['manifest_resources'], 0)
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 17, in check_bridge
+    raise NotImplementedError('Control Bridge todavía ausente')
+NotImplementedError: Control Bridge todavía ausente
+
+======================================================================
+FAIL: test_directory_bounds (__main__.OutputContract.test_directory_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 60, in test_directory_bounds
+    with self.assertRaisesRegex(ValueError, 'directorio CLR'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_flags (__main__.OutputContract.test_flags) (flags=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 36, in test_flags
+    with self.assertRaisesRegex(ValueError, 'flags'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_flags (__main__.OutputContract.test_flags) (flags=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 36, in test_flags
+    with self.assertRaisesRegex(ValueError, 'flags'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_flags (__main__.OutputContract.test_flags) (flags=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 36, in test_flags
+    with self.assertRaisesRegex(ValueError, 'flags'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_flags (__main__.OutputContract.test_flags) (flags=257)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 36, in test_flags
+    with self.assertRaisesRegex(ValueError, 'flags'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_flags (__main__.OutputContract.test_flags) (flags=4294967295)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0011/test_output_contract.py", line 36, in test_flags
+    with self.assertRaisesRegex(ValueError, 'flags'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.111s
+
+FAILED (failures=6, errors=2)
