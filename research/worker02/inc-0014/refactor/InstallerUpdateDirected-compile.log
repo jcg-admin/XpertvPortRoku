@@ -1,0 +1,1 @@
+mnt/data/xpr-worker-02/exec0030/refactor/InstallerUpdateDirected.cs(92,50): warning SYSLIB0014: 'WebRequest.Create(string)' is obsolete: 'WebRequest, HttpWebRequest, ServicePoint, and WebClient are obsolete. Use HttpClient instead.' (https://aka.ms/dotnet-warnings/SYSLIB0014)

@@ -1,0 +1,125 @@
+{
+  "observed": [
+    {
+      "label": "Bridge-optimized-1",
+      "dll_characteristics_msbuild": "0x8560",
+      "dll_characteristics_direct": "0x8540",
+      "xor": "0x20",
+      "changed_sections": [
+        ".text"
+      ],
+      "timestamp_msbuild": 4259546854,
+      "timestamp_direct": 2509776339,
+      "mvid_msbuild": "2ceb67a1-80ca-4863-abb0-6d2b43768e07",
+      "mvid_direct": "f8a4b972-1f38-4165-ba0e-7b38668665bf",
+      "attributes_equal": true,
+      "references_equal": true
+    },
+    {
+      "label": "Bridge-optimized-2",
+      "dll_characteristics_msbuild": "0x8560",
+      "dll_characteristics_direct": "0x8540",
+      "xor": "0x20",
+      "changed_sections": [
+        ".text"
+      ],
+      "timestamp_msbuild": 4259546854,
+      "timestamp_direct": 2509776339,
+      "mvid_msbuild": "2ceb67a1-80ca-4863-abb0-6d2b43768e07",
+      "mvid_direct": "f8a4b972-1f38-4165-ba0e-7b38668665bf",
+      "attributes_equal": true,
+      "references_equal": true
+    },
+    {
+      "label": "Installer-optimized-1",
+      "dll_characteristics_msbuild": "0x8560",
+      "dll_characteristics_direct": "0x8540",
+      "xor": "0x20",
+      "changed_sections": [
+        ".text"
+      ],
+      "timestamp_msbuild": 3634772672,
+      "timestamp_direct": 3187348944,
+      "mvid_msbuild": "d9b3194e-fbc6-4573-883d-9bc6e9ae5d7a",
+      "mvid_direct": "9ab36451-af11-4957-b36d-396d65ed2ba3",
+      "attributes_equal": true,
+      "references_equal": true
+    },
+    {
+      "label": "Installer-optimized-2",
+      "dll_characteristics_msbuild": "0x8560",
+      "dll_characteristics_direct": "0x8540",
+      "xor": "0x20",
+      "changed_sections": [
+        ".text"
+      ],
+      "timestamp_msbuild": 3634772672,
+      "timestamp_direct": 3187348944,
+      "mvid_msbuild": "d9b3194e-fbc6-4573-883d-9bc6e9ae5d7a",
+      "mvid_direct": "9ab36451-af11-4957-b36d-396d65ed2ba3",
+      "attributes_equal": true,
+      "references_equal": true
+    },
+    {
+      "label": "Bridge-diagnostic-1",
+      "dll_characteristics_msbuild": "0x8560",
+      "dll_characteristics_direct": "0x8540",
+      "xor": "0x20",
+      "changed_sections": [
+        ".text"
+      ],
+      "timestamp_msbuild": 4165884048,
+      "timestamp_direct": 2167365127,
+      "mvid_msbuild": "02cac84b-68f1-423d-9a5b-56efe5282ae4",
+      "mvid_direct": "65c0ecee-06b6-4ec1-bf38-312f16ee023b",
+      "attributes_equal": true,
+      "references_equal": true
+    },
+    {
+      "label": "Bridge-diagnostic-2",
+      "dll_characteristics_msbuild": "0x8560",
+      "dll_characteristics_direct": "0x8540",
+      "xor": "0x20",
+      "changed_sections": [
+        ".text"
+      ],
+      "timestamp_msbuild": 4165884048,
+      "timestamp_direct": 2167365127,
+      "mvid_msbuild": "02cac84b-68f1-423d-9a5b-56efe5282ae4",
+      "mvid_direct": "65c0ecee-06b6-4ec1-bf38-312f16ee023b",
+      "attributes_equal": true,
+      "references_equal": true
+    },
+    {
+      "label": "Installer-diagnostic-1",
+      "dll_characteristics_msbuild": "0x8560",
+      "dll_characteristics_direct": "0x8540",
+      "xor": "0x20",
+      "changed_sections": [
+        ".text"
+      ],
+      "timestamp_msbuild": 3107375360,
+      "timestamp_direct": 2211722434,
+      "mvid_msbuild": "4a8f1b37-f338-434b-95f3-4fd2b8eac727",
+      "mvid_direct": "93cbb6e5-ef05-4a60-bb72-152b6f123e7a",
+      "attributes_equal": true,
+      "references_equal": true
+    },
+    {
+      "label": "Installer-diagnostic-2",
+      "dll_characteristics_msbuild": "0x8560",
+      "dll_characteristics_direct": "0x8540",
+      "xor": "0x20",
+      "changed_sections": [
+        ".text"
+      ],
+      "timestamp_msbuild": 3107375360,
+      "timestamp_direct": 2211722434,
+      "mvid_msbuild": "4a8f1b37-f338-434b-95f3-4fd2b8eac727",
+      "mvid_direct": "93cbb6e5-ef05-4a60-bb72-152b6f123e7a",
+      "attributes_equal": true,
+      "references_equal": true
+    }
+  ],
+  "interpretation": "MSBuild Csc incluye /highentropyva+, coherente con diferencia de bit 0x20 en DllCharacteristics. Tambi\u00e9n define TRACE, DEBUG y s\u00edmbolos net48, /analyzerconfig, /nullable:disable, /filealign y otros defaults; orden y forma de referencias difieren. .text, MVID y timestamp determinista difieren. CIL, atributos comparados y referencias iguales. No se aisl\u00f3 causalmente cada cambio; no se alteraron perfiles para igualar bytes."
+}

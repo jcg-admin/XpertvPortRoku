@@ -310,6 +310,75 @@ de las tres identidades históricas por evidencia funcional. Se conservan
 130 L5 y 34 L6 sin promoción. Contratos ZIP/HLS/HTTP anteriores intactos;
 X01 deshabilitada, X02 P0 y X03 abierta.
 
+Cualificación MSBuild y correcciones Desktop (inc-0014)
+-------------------------------------------------------
+
+XPR-W02-BUILD-0030-01. Revisión integrada de referencia 76c45cc5;
+se preserva el padre local e32b756f. Con SDK 8.0.428 privado se
+reproduce la sonda del mutex: XDG_RUNTIME_DIR=/run/oai inexistente
+impide mutex con nombre, incluido NuGet-Migrations; el mutex sin
+nombre funciona. Un directorio privado existente con modo 0700
+permite los tres mutex y la CLI normal. No se modifica el SDK ni se
+fabrican assets. BLD03/BLD05: 8 Restore y 8 Build MSBuild satisfactorios,
+4 pares idénticos, 8 PE32 v2 admitidos y 682 registros CIL iguales a
+Roslyn directo, sobre la revisión 74992ee0 autorizada. Las ocho imágenes
+coinciden con coord-0030, no con los PE completos de Roslyn directo.
+Los atributos y referencias comparados son iguales; MVID, timestamp y
+sección .text difieren. DllCharacteristics cambia de 0x8540 a 0x8560,
+coherente con /highentropyva+ observado. Csc incorpora además defines,
+configuración de analizadores, opciones SDK y referencias en distinto
+orden. No se atribuye causalidad exclusiva a esos parámetros.
+
+D04: bajo XPR-COORD-0030-D04-0001 se modifica CheckGitHubUpdate y sus
+auxiliares. La autoridad independiente exige versión, longitud, SHA-256,
+revisión y origen exactos. No existe proveedor autenticado adjudicado;
+updateAuthority queda nula y OTA falla cerrada antes de acceder a red.
+Se impide redirección y se valida versión del manifest remoto. Los bytes
+se leen con límite; se verifica el directorio ZIP, encabezados locales,
+CRC explícito, tamaños reales, rutas, colisiones y manifest único. Se
+rechazan cifrado, enlaces, múltiples discos, ZIP64, descriptores de datos
+y campos extra no admitidos. No se extraen entradas a disco. Envelope
+candidato: contenedor y expansión 8 MiB, 128 entradas, miembro 2 MiB,
+ratio 64 y manifest 64 KiB. Se verifica la época de selección y la
+secuencia de consulta al admitir y publicar; en rechazo se conserva
+el archivo, selección, etiqueta y época de selección. La autoridad
+permanece nula en el producto: el doble aislado aporta las identidades
+y permite sólo HTTP loopback. No se introduce raíz de confianza.
+
+RED histórico de 9/11 preservado; nuevo RED de cuatro casos adicionales
+y un control que ya rechazaba por tamaño. GREEN: 44/44 contratos.
+REFACTOR: tabla CRC-32 y campo de autoridad volatile; 49/49 casos
+satisfactorios, incluidos los 11 anteriores con límites del fixture,
+fronteras exactas y excesos de los seis límites candidatos, autoridades
+ausentes/incorrectas/revocadas, HTTP truncado/503 y los tres ZIP
+conocidos. Los 47 primeros resultados se conservaron al alcanzar el
+límite del ejecutor; los dos restantes se ejecutaron con el mismo DLL.
+No se acredita aceptación de todos los formatos ZIP ni autenticación
+real del proveedor, OTA, transacción ante todo fallo de disco o UI
+nativa. Ver ``research/worker02/inc-0014/fixture-measurements.json`` y
+los resultados RED/GREEN/REFACTOR.
+
+D02/D03: F04 se convierte en aserción y reproduce la sustitución del
+sucesor. La admisión compara bajo procLock la época observada al entrar
+a HandleSession antes de incrementar y retirar productor. La operación
+retenida recibe 409; SID, PID, directorio y época del sucesor se
+conservan. El stop explícito del propietario invalida la admisión
+retenida sin revivir productor. Se preservan BR-LOSS, cinco controles
+Bridge, 14 léxicos y las tres observaciones HTTP del Installer. El
+fence es local: no deduce orden de intenciones no observadas, no
+autoriza transferencia ni implementa X01. Las pruebas ejecutan cuerpos
+mantenibles con dobles CoreCLR declarados; las fuentes completas
+modificadas compilan contra net48 sin acreditar un nuevo recurso ni
+perfil de salida de la revisión corregida. Los cinco arneses STA
+anteriores no se ejecutan en Linux; no se promueven métodos históricos.
+
+BLD07: autoridad coord-0030, 12 actividades y 946 registros verificados;
+se preserva la política y se proponen cambios compartidos con preimagen.
+Los PE de la revisión autorizada y los de comprobación de fuente no
+se ejecutan ni incorporan a Git. Se conservan 27 prioridades, 130 L5 y
+34 L6. X01 deshabilitada, X02 P0 para componentes restantes, X03 abierta.
+No se acredita N4 integral, N5 ni promoción canónica.
+
 Aprovisionamiento y ejecución efectiva (inc-0013)
 ------------------------------------------------
 

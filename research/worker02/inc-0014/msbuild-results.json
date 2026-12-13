@@ -1,0 +1,1194 @@
+[
+  {
+    "label": "Bridge-optimized-1",
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "optimized",
+    "program": "Bridge",
+    "attempt": 1,
+    "stage": {
+      "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+      "configuration": "optimized",
+      "state": "staged_not_compiled",
+      "inputs": {
+        "NuGet.Config": {
+          "bytes": 113,
+          "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+        },
+        "Bridge/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Bridge/XuperTvBridge.cs": {
+          "bytes": 45434,
+          "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+        },
+        "Bridge/Bridge.csproj": {
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "Installer/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Installer/XuperTvInstaller.cs": {
+          "bytes": 50593,
+          "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+        },
+        "Installer/Installer.csproj": {
+          "bytes": 2626,
+          "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+        }
+      },
+      "references": {
+        "Bridge": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Web.Extensions.dll"
+        ],
+        "Installer": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Xml.dll",
+          "refs/System.IO.Compression.dll"
+        ]
+      },
+      "channel": null,
+      "limits": [
+        "SDK, refs and authorization must be qualified independently",
+        "Installer blocked without qualified exact Channel.zip",
+        "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+        "Compare evaluated Csc command, not only project XML",
+        "No package restore, imports, targets or executable run"
+      ],
+      "selected_project": "Bridge/Bridge.csproj"
+    },
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "msbuild",
+      "Bridge.csproj",
+      "/nologo",
+      "/m:1",
+      "/nr:false",
+      "/p:UseSharedCompilation=false",
+      "/p:FrameworkPathOverride=/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8",
+      "/p:TargetFrameworkRootPath=/mnt/data/xpr-worker-02/exec0028/net48/build",
+      "/p:RestoreConfigFile=/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-1/NuGet.Config",
+      "/p:NuGetAudit=false"
+    ],
+    "private_env": {
+      "XDG_RUNTIME_DIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-xdg",
+      "TMPDIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-tmp",
+      "DOTNET_CLI_HOME": "/mnt/data/xpr-worker-02/exec0030/msbuild-home",
+      "DOTNET_ROOT": "/mnt/data/xpr-worker-02/exec0028/sdk",
+      "NUGET_PACKAGES": "/mnt/data/xpr-worker-02/exec0030/msbuild-nuget"
+    },
+    "restore_exit": 0,
+    "generated_assets": {
+      "bytes": 1540,
+      "sha256": "e992dc28c4777dda552b45c3a10c2134e54fead2885a4d3f051d952239780b68"
+    },
+    "build_exit": 0,
+    "pe": {
+      "bytes": 37376,
+      "sha256": "b37ec40a588725844e0413a1065252c77f8f462addc955d412408a7e46fd3be6",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 4259546854,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        42492,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 76,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "bb303b801962335c509415c06b88bcd2673600b05976aa72a69cc7e1d9d39828",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "e8032ee4c69dd3cf328ef997ddb8d108ee9ebdd00c1b76cbd36a507a8cddfae0"
+      }
+    },
+    "admission": {
+      "manifest_resources": 0,
+      "directory": [
+        0,
+        0
+      ],
+      "image": {
+        "bytes": 37376,
+        "sha256": "b37ec40a588725844e0413a1065252c77f8f462addc955d412408a7e46fd3be6"
+      }
+    },
+    "same_roslyn": false,
+    "path": "/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-1/Bridge/bin/linux/amd64/Debug/Bridge.exe"
+  },
+  {
+    "label": "Bridge-optimized-2",
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "optimized",
+    "program": "Bridge",
+    "attempt": 2,
+    "stage": {
+      "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+      "configuration": "optimized",
+      "state": "staged_not_compiled",
+      "inputs": {
+        "NuGet.Config": {
+          "bytes": 113,
+          "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+        },
+        "Bridge/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Bridge/XuperTvBridge.cs": {
+          "bytes": 45434,
+          "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+        },
+        "Bridge/Bridge.csproj": {
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "Installer/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Installer/XuperTvInstaller.cs": {
+          "bytes": 50593,
+          "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+        },
+        "Installer/Installer.csproj": {
+          "bytes": 2626,
+          "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+        }
+      },
+      "references": {
+        "Bridge": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Web.Extensions.dll"
+        ],
+        "Installer": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Xml.dll",
+          "refs/System.IO.Compression.dll"
+        ]
+      },
+      "channel": null,
+      "limits": [
+        "SDK, refs and authorization must be qualified independently",
+        "Installer blocked without qualified exact Channel.zip",
+        "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+        "Compare evaluated Csc command, not only project XML",
+        "No package restore, imports, targets or executable run"
+      ],
+      "selected_project": "Bridge/Bridge.csproj"
+    },
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "msbuild",
+      "Bridge.csproj",
+      "/nologo",
+      "/m:1",
+      "/nr:false",
+      "/p:UseSharedCompilation=false",
+      "/p:FrameworkPathOverride=/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8",
+      "/p:TargetFrameworkRootPath=/mnt/data/xpr-worker-02/exec0028/net48/build",
+      "/p:RestoreConfigFile=/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-2/NuGet.Config",
+      "/p:NuGetAudit=false"
+    ],
+    "private_env": {
+      "XDG_RUNTIME_DIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-xdg",
+      "TMPDIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-tmp",
+      "DOTNET_CLI_HOME": "/mnt/data/xpr-worker-02/exec0030/msbuild-home",
+      "DOTNET_ROOT": "/mnt/data/xpr-worker-02/exec0028/sdk",
+      "NUGET_PACKAGES": "/mnt/data/xpr-worker-02/exec0030/msbuild-nuget"
+    },
+    "restore_exit": 0,
+    "generated_assets": {
+      "bytes": 1540,
+      "sha256": "756d1b4ce81c061eee318d0f226cb3b42ef2afe70fd3b4cc67770f8640b7a7ab"
+    },
+    "build_exit": 0,
+    "pe": {
+      "bytes": 37376,
+      "sha256": "b37ec40a588725844e0413a1065252c77f8f462addc955d412408a7e46fd3be6",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 4259546854,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        42492,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 76,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "bb303b801962335c509415c06b88bcd2673600b05976aa72a69cc7e1d9d39828",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "e8032ee4c69dd3cf328ef997ddb8d108ee9ebdd00c1b76cbd36a507a8cddfae0"
+      }
+    },
+    "admission": {
+      "manifest_resources": 0,
+      "directory": [
+        0,
+        0
+      ],
+      "image": {
+        "bytes": 37376,
+        "sha256": "b37ec40a588725844e0413a1065252c77f8f462addc955d412408a7e46fd3be6"
+      }
+    },
+    "same_roslyn": false,
+    "path": "/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-optimized-2/Bridge/bin/linux/amd64/Debug/Bridge.exe"
+  },
+  {
+    "label": "Installer-optimized-1",
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "optimized",
+    "program": "Installer",
+    "attempt": 1,
+    "stage": {
+      "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+      "configuration": "optimized",
+      "state": "staged_not_compiled",
+      "inputs": {
+        "NuGet.Config": {
+          "bytes": 113,
+          "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+        },
+        "Bridge/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Bridge/XuperTvBridge.cs": {
+          "bytes": 45434,
+          "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+        },
+        "Bridge/Bridge.csproj": {
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "Installer/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Installer/XuperTvInstaller.cs": {
+          "bytes": 50593,
+          "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+        },
+        "Installer/Installer.csproj": {
+          "bytes": 2626,
+          "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+        },
+        "Installer/Channel.zip": {
+          "bytes": 1498949,
+          "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+        }
+      },
+      "references": {
+        "Bridge": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Web.Extensions.dll"
+        ],
+        "Installer": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Xml.dll",
+          "refs/System.IO.Compression.dll"
+        ]
+      },
+      "channel": {
+        "bytes": 1498949,
+        "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+      },
+      "limits": [
+        "SDK, refs and authorization must be qualified independently",
+        "Installer blocked without qualified exact Channel.zip",
+        "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+        "Compare evaluated Csc command, not only project XML",
+        "No package restore, imports, targets or executable run"
+      ],
+      "selected_project": "Installer/Installer.csproj"
+    },
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "msbuild",
+      "Installer.csproj",
+      "/nologo",
+      "/m:1",
+      "/nr:false",
+      "/p:UseSharedCompilation=false",
+      "/p:FrameworkPathOverride=/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8",
+      "/p:TargetFrameworkRootPath=/mnt/data/xpr-worker-02/exec0028/net48/build",
+      "/p:RestoreConfigFile=/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/NuGet.Config",
+      "/p:NuGetAudit=false"
+    ],
+    "private_env": {
+      "XDG_RUNTIME_DIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-xdg",
+      "TMPDIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-tmp",
+      "DOTNET_CLI_HOME": "/mnt/data/xpr-worker-02/exec0030/msbuild-home",
+      "DOTNET_ROOT": "/mnt/data/xpr-worker-02/exec0028/sdk",
+      "NUGET_PACKAGES": "/mnt/data/xpr-worker-02/exec0030/msbuild-nuget"
+    },
+    "restore_exit": 0,
+    "generated_assets": {
+      "bytes": 1570,
+      "sha256": "921b1ac9a439f1513adb9df72c8af1186c7974eefe2e25f383dd99832ed00921"
+    },
+    "build_exit": 0,
+    "pe": {
+      "bytes": 1539584,
+      "sha256": "6fdbd9adfddef477a059ed1ee942a307fa1879249a44fe184936f53306f79b50",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3634772672,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1544764,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        45804,
+        1498960
+      ],
+      "sections": {
+        ".text": "98e99f998f99e019048fc275cbbab8d4e364cadb793dc23d0bea140307fbf0ca",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "3840787cb09694918df4adf129476ebf173c2e847ba97b19ddcc5a52e596505b"
+      }
+    },
+    "admission": {
+      "token": "28000001",
+      "row_file_offset": 20198,
+      "name": "XuperTV-v3-fixed.zip",
+      "flags": 1,
+      "implementation": 0,
+      "offset": 0,
+      "directory_rva": 45804,
+      "directory_bytes": 1498960,
+      "length_prefix_file_offset": 38124,
+      "payload_file_offset": 38128,
+      "bytes": 1498949,
+      "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+    },
+    "same_roslyn": false,
+    "path": "/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-1/Installer/bin/linux/amd64/Debug/Installer.exe"
+  },
+  {
+    "label": "Installer-optimized-2",
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "optimized",
+    "program": "Installer",
+    "attempt": 2,
+    "stage": {
+      "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+      "configuration": "optimized",
+      "state": "staged_not_compiled",
+      "inputs": {
+        "NuGet.Config": {
+          "bytes": 113,
+          "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+        },
+        "Bridge/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Bridge/XuperTvBridge.cs": {
+          "bytes": 45434,
+          "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+        },
+        "Bridge/Bridge.csproj": {
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "Installer/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Installer/XuperTvInstaller.cs": {
+          "bytes": 50593,
+          "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+        },
+        "Installer/Installer.csproj": {
+          "bytes": 2626,
+          "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+        },
+        "Installer/Channel.zip": {
+          "bytes": 1498949,
+          "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+        }
+      },
+      "references": {
+        "Bridge": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Web.Extensions.dll"
+        ],
+        "Installer": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Xml.dll",
+          "refs/System.IO.Compression.dll"
+        ]
+      },
+      "channel": {
+        "bytes": 1498949,
+        "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+      },
+      "limits": [
+        "SDK, refs and authorization must be qualified independently",
+        "Installer blocked without qualified exact Channel.zip",
+        "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+        "Compare evaluated Csc command, not only project XML",
+        "No package restore, imports, targets or executable run"
+      ],
+      "selected_project": "Installer/Installer.csproj"
+    },
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "msbuild",
+      "Installer.csproj",
+      "/nologo",
+      "/m:1",
+      "/nr:false",
+      "/p:UseSharedCompilation=false",
+      "/p:FrameworkPathOverride=/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8",
+      "/p:TargetFrameworkRootPath=/mnt/data/xpr-worker-02/exec0028/net48/build",
+      "/p:RestoreConfigFile=/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/NuGet.Config",
+      "/p:NuGetAudit=false"
+    ],
+    "private_env": {
+      "XDG_RUNTIME_DIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-xdg",
+      "TMPDIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-tmp",
+      "DOTNET_CLI_HOME": "/mnt/data/xpr-worker-02/exec0030/msbuild-home",
+      "DOTNET_ROOT": "/mnt/data/xpr-worker-02/exec0028/sdk",
+      "NUGET_PACKAGES": "/mnt/data/xpr-worker-02/exec0030/msbuild-nuget"
+    },
+    "restore_exit": 0,
+    "generated_assets": {
+      "bytes": 1570,
+      "sha256": "476c1bf5ab95907e6f1b0df4ed9c77fdba9f2f22cf953b4ec95d8993908d4382"
+    },
+    "build_exit": 0,
+    "pe": {
+      "bytes": 1539584,
+      "sha256": "6fdbd9adfddef477a059ed1ee942a307fa1879249a44fe184936f53306f79b50",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3634772672,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1544764,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        45804,
+        1498960
+      ],
+      "sections": {
+        ".text": "98e99f998f99e019048fc275cbbab8d4e364cadb793dc23d0bea140307fbf0ca",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "3840787cb09694918df4adf129476ebf173c2e847ba97b19ddcc5a52e596505b"
+      }
+    },
+    "admission": {
+      "token": "28000001",
+      "row_file_offset": 20198,
+      "name": "XuperTV-v3-fixed.zip",
+      "flags": 1,
+      "implementation": 0,
+      "offset": 0,
+      "directory_rva": 45804,
+      "directory_bytes": 1498960,
+      "length_prefix_file_offset": 38124,
+      "payload_file_offset": 38128,
+      "bytes": 1498949,
+      "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+    },
+    "same_roslyn": false,
+    "path": "/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-optimized-2/Installer/bin/linux/amd64/Debug/Installer.exe"
+  },
+  {
+    "label": "Bridge-diagnostic-1",
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "diagnostic",
+    "program": "Bridge",
+    "attempt": 1,
+    "stage": {
+      "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+      "configuration": "diagnostic",
+      "state": "staged_not_compiled",
+      "inputs": {
+        "NuGet.Config": {
+          "bytes": 113,
+          "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+        },
+        "Bridge/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Bridge/XuperTvBridge.cs": {
+          "bytes": 45434,
+          "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+        },
+        "Bridge/Bridge.csproj": {
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "Installer/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Installer/XuperTvInstaller.cs": {
+          "bytes": 50593,
+          "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+        },
+        "Installer/Installer.csproj": {
+          "bytes": 2627,
+          "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+        }
+      },
+      "references": {
+        "Bridge": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Web.Extensions.dll"
+        ],
+        "Installer": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Xml.dll",
+          "refs/System.IO.Compression.dll"
+        ]
+      },
+      "channel": null,
+      "limits": [
+        "SDK, refs and authorization must be qualified independently",
+        "Installer blocked without qualified exact Channel.zip",
+        "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+        "Compare evaluated Csc command, not only project XML",
+        "No package restore, imports, targets or executable run"
+      ],
+      "selected_project": "Bridge/Bridge.csproj"
+    },
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "msbuild",
+      "Bridge.csproj",
+      "/nologo",
+      "/m:1",
+      "/nr:false",
+      "/p:UseSharedCompilation=false",
+      "/p:FrameworkPathOverride=/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8",
+      "/p:TargetFrameworkRootPath=/mnt/data/xpr-worker-02/exec0028/net48/build",
+      "/p:RestoreConfigFile=/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-1/NuGet.Config",
+      "/p:NuGetAudit=false"
+    ],
+    "private_env": {
+      "XDG_RUNTIME_DIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-xdg",
+      "TMPDIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-tmp",
+      "DOTNET_CLI_HOME": "/mnt/data/xpr-worker-02/exec0030/msbuild-home",
+      "DOTNET_ROOT": "/mnt/data/xpr-worker-02/exec0028/sdk",
+      "NUGET_PACKAGES": "/mnt/data/xpr-worker-02/exec0030/msbuild-nuget"
+    },
+    "restore_exit": 0,
+    "generated_assets": {
+      "bytes": 1544,
+      "sha256": "080b606d08282e5d91ba02e2305b76b6aea030ea155cf5d849b918c87c2e4b94"
+    },
+    "build_exit": 0,
+    "pe": {
+      "bytes": 39424,
+      "sha256": "4ef4f9f1eaedf7af8d70a6ecc2a5289cb0cb6aa48bd8c9b949eb0d0e7050f6ae",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 4165884048,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        44828,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 77,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "74c325814c4adb147d74a8d4d0a018c495b8964f11bc27368c0f56aa99824489",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "f854eb7e15f8bcbca0fc860ad410a0caaa755a07588b74d1d25083ac5c5b03f0"
+      }
+    },
+    "admission": {
+      "manifest_resources": 0,
+      "directory": [
+        0,
+        0
+      ],
+      "image": {
+        "bytes": 39424,
+        "sha256": "4ef4f9f1eaedf7af8d70a6ecc2a5289cb0cb6aa48bd8c9b949eb0d0e7050f6ae"
+      }
+    },
+    "same_roslyn": false,
+    "path": "/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-1/Bridge/bin/linux/amd64/Debug/Bridge.exe"
+  },
+  {
+    "label": "Bridge-diagnostic-2",
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "diagnostic",
+    "program": "Bridge",
+    "attempt": 2,
+    "stage": {
+      "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+      "configuration": "diagnostic",
+      "state": "staged_not_compiled",
+      "inputs": {
+        "NuGet.Config": {
+          "bytes": 113,
+          "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+        },
+        "Bridge/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Bridge/XuperTvBridge.cs": {
+          "bytes": 45434,
+          "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+        },
+        "Bridge/Bridge.csproj": {
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "Installer/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Installer/XuperTvInstaller.cs": {
+          "bytes": 50593,
+          "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+        },
+        "Installer/Installer.csproj": {
+          "bytes": 2627,
+          "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+        }
+      },
+      "references": {
+        "Bridge": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Web.Extensions.dll"
+        ],
+        "Installer": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Xml.dll",
+          "refs/System.IO.Compression.dll"
+        ]
+      },
+      "channel": null,
+      "limits": [
+        "SDK, refs and authorization must be qualified independently",
+        "Installer blocked without qualified exact Channel.zip",
+        "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+        "Compare evaluated Csc command, not only project XML",
+        "No package restore, imports, targets or executable run"
+      ],
+      "selected_project": "Bridge/Bridge.csproj"
+    },
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "msbuild",
+      "Bridge.csproj",
+      "/nologo",
+      "/m:1",
+      "/nr:false",
+      "/p:UseSharedCompilation=false",
+      "/p:FrameworkPathOverride=/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8",
+      "/p:TargetFrameworkRootPath=/mnt/data/xpr-worker-02/exec0028/net48/build",
+      "/p:RestoreConfigFile=/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-2/NuGet.Config",
+      "/p:NuGetAudit=false"
+    ],
+    "private_env": {
+      "XDG_RUNTIME_DIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-xdg",
+      "TMPDIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-tmp",
+      "DOTNET_CLI_HOME": "/mnt/data/xpr-worker-02/exec0030/msbuild-home",
+      "DOTNET_ROOT": "/mnt/data/xpr-worker-02/exec0028/sdk",
+      "NUGET_PACKAGES": "/mnt/data/xpr-worker-02/exec0030/msbuild-nuget"
+    },
+    "restore_exit": 0,
+    "generated_assets": {
+      "bytes": 1544,
+      "sha256": "5b1c6bf308c799a1e7a3cd6c85b135b3c81d17e0996c568491891530f1016ecf"
+    },
+    "build_exit": 0,
+    "pe": {
+      "bytes": 39424,
+      "sha256": "4ef4f9f1eaedf7af8d70a6ecc2a5289cb0cb6aa48bd8c9b949eb0d0e7050f6ae",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 4165884048,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        44828,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000012",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 77,
+      "assembly_refs": 5,
+      "manifest_resources": 0,
+      "clr_resource_directory": [
+        0,
+        0
+      ],
+      "sections": {
+        ".text": "74c325814c4adb147d74a8d4d0a018c495b8964f11bc27368c0f56aa99824489",
+        ".rsrc": "9ca53fa7c9983d681dde729b25cbbe7141a662a67a242bbf0e4b89a1cb4dbd98",
+        ".reloc": "f854eb7e15f8bcbca0fc860ad410a0caaa755a07588b74d1d25083ac5c5b03f0"
+      }
+    },
+    "admission": {
+      "manifest_resources": 0,
+      "directory": [
+        0,
+        0
+      ],
+      "image": {
+        "bytes": 39424,
+        "sha256": "4ef4f9f1eaedf7af8d70a6ecc2a5289cb0cb6aa48bd8c9b949eb0d0e7050f6ae"
+      }
+    },
+    "same_roslyn": false,
+    "path": "/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Bridge-diagnostic-2/Bridge/bin/linux/amd64/Debug/Bridge.exe"
+  },
+  {
+    "label": "Installer-diagnostic-1",
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "diagnostic",
+    "program": "Installer",
+    "attempt": 1,
+    "stage": {
+      "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+      "configuration": "diagnostic",
+      "state": "staged_not_compiled",
+      "inputs": {
+        "NuGet.Config": {
+          "bytes": 113,
+          "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+        },
+        "Bridge/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Bridge/XuperTvBridge.cs": {
+          "bytes": 45434,
+          "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+        },
+        "Bridge/Bridge.csproj": {
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "Installer/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Installer/XuperTvInstaller.cs": {
+          "bytes": 50593,
+          "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+        },
+        "Installer/Installer.csproj": {
+          "bytes": 2627,
+          "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+        },
+        "Installer/Channel.zip": {
+          "bytes": 1498949,
+          "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+        }
+      },
+      "references": {
+        "Bridge": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Web.Extensions.dll"
+        ],
+        "Installer": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Xml.dll",
+          "refs/System.IO.Compression.dll"
+        ]
+      },
+      "channel": {
+        "bytes": 1498949,
+        "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+      },
+      "limits": [
+        "SDK, refs and authorization must be qualified independently",
+        "Installer blocked without qualified exact Channel.zip",
+        "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+        "Compare evaluated Csc command, not only project XML",
+        "No package restore, imports, targets or executable run"
+      ],
+      "selected_project": "Installer/Installer.csproj"
+    },
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "msbuild",
+      "Installer.csproj",
+      "/nologo",
+      "/m:1",
+      "/nr:false",
+      "/p:UseSharedCompilation=false",
+      "/p:FrameworkPathOverride=/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8",
+      "/p:TargetFrameworkRootPath=/mnt/data/xpr-worker-02/exec0028/net48/build",
+      "/p:RestoreConfigFile=/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/NuGet.Config",
+      "/p:NuGetAudit=false"
+    ],
+    "private_env": {
+      "XDG_RUNTIME_DIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-xdg",
+      "TMPDIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-tmp",
+      "DOTNET_CLI_HOME": "/mnt/data/xpr-worker-02/exec0030/msbuild-home",
+      "DOTNET_ROOT": "/mnt/data/xpr-worker-02/exec0028/sdk",
+      "NUGET_PACKAGES": "/mnt/data/xpr-worker-02/exec0030/msbuild-nuget"
+    },
+    "restore_exit": 0,
+    "generated_assets": {
+      "bytes": 1574,
+      "sha256": "8a450c676fec6365e1063b4ad32aa639dc7a3fea95e7d759b731b378569b3948"
+    },
+    "build_exit": 0,
+    "pe": {
+      "bytes": 1541120,
+      "sha256": "95c8fec0abf5d9fc08353c381d712ec88f7dbd656cd65d35832593c5a93638c8",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3107375360,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1546452,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        47492,
+        1498960
+      ],
+      "sections": {
+        ".text": "d994b479b88fbb271e83d55db218017417a4d34c8ccef7c8320d3df3fe63035b",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "7bdd87458622a5db1e310e8bc7f3c3731e77501a047d1f4f924083952034614d"
+      }
+    },
+    "admission": {
+      "token": "28000001",
+      "row_file_offset": 21666,
+      "name": "XuperTV-v3-fixed.zip",
+      "flags": 1,
+      "implementation": 0,
+      "offset": 0,
+      "directory_rva": 47492,
+      "directory_bytes": 1498960,
+      "length_prefix_file_offset": 39812,
+      "payload_file_offset": 39816,
+      "bytes": 1498949,
+      "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+    },
+    "same_roslyn": false,
+    "path": "/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-1/Installer/bin/linux/amd64/Debug/Installer.exe"
+  },
+  {
+    "label": "Installer-diagnostic-2",
+    "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+    "profile": "diagnostic",
+    "program": "Installer",
+    "attempt": 2,
+    "stage": {
+      "revision": "74992ee0e19e53abe13d359ea3be6316f422666b",
+      "configuration": "diagnostic",
+      "state": "staged_not_compiled",
+      "inputs": {
+        "NuGet.Config": {
+          "bytes": 113,
+          "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+        },
+        "Bridge/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Bridge/XuperTvBridge.cs": {
+          "bytes": 45434,
+          "sha256": "ba378313e5545618145c26ad75ab441f11030e7074dd4824abee8be4dcb798dd"
+        },
+        "Bridge/Bridge.csproj": {
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "Installer/Version.cs": {
+          "bytes": 170,
+          "sha256": "37421e5f57c61b69aeeae7473f06e2efce28c7be10642ea52459780ad5c843d5"
+        },
+        "Installer/XuperTvInstaller.cs": {
+          "bytes": 50593,
+          "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+        },
+        "Installer/Installer.csproj": {
+          "bytes": 2627,
+          "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+        },
+        "Installer/Channel.zip": {
+          "bytes": 1498949,
+          "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+        }
+      },
+      "references": {
+        "Bridge": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Web.Extensions.dll"
+        ],
+        "Installer": [
+          "refs/mscorlib.dll",
+          "refs/System.dll",
+          "refs/System.Core.dll",
+          "refs/System.Drawing.dll",
+          "refs/System.Windows.Forms.dll",
+          "refs/System.Xml.dll",
+          "refs/System.IO.Compression.dll"
+        ]
+      },
+      "channel": {
+        "bytes": 1498949,
+        "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+      },
+      "limits": [
+        "SDK, refs and authorization must be qualified independently",
+        "Installer blocked without qualified exact Channel.zip",
+        "ZIP check here is identity/version/CRC only; no authenticity or admission qualification",
+        "Compare evaluated Csc command, not only project XML",
+        "No package restore, imports, targets or executable run"
+      ],
+      "selected_project": "Installer/Installer.csproj"
+    },
+    "command": [
+      "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+      "msbuild",
+      "Installer.csproj",
+      "/nologo",
+      "/m:1",
+      "/nr:false",
+      "/p:UseSharedCompilation=false",
+      "/p:FrameworkPathOverride=/mnt/data/xpr-worker-02/exec0028/net48/build/.NETFramework/v4.8",
+      "/p:TargetFrameworkRootPath=/mnt/data/xpr-worker-02/exec0028/net48/build",
+      "/p:RestoreConfigFile=/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/NuGet.Config",
+      "/p:NuGetAudit=false"
+    ],
+    "private_env": {
+      "XDG_RUNTIME_DIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-xdg",
+      "TMPDIR": "/mnt/data/xpr-worker-02/exec0030/msbuild-tmp",
+      "DOTNET_CLI_HOME": "/mnt/data/xpr-worker-02/exec0030/msbuild-home",
+      "DOTNET_ROOT": "/mnt/data/xpr-worker-02/exec0028/sdk",
+      "NUGET_PACKAGES": "/mnt/data/xpr-worker-02/exec0030/msbuild-nuget"
+    },
+    "restore_exit": 0,
+    "generated_assets": {
+      "bytes": 1574,
+      "sha256": "940d7c3f7484d1346810c99f83d2fcf4064ec702e14ee8ce4aa119087f429898"
+    },
+    "build_exit": 0,
+    "pe": {
+      "bytes": 1541120,
+      "sha256": "95c8fec0abf5d9fc08353c381d712ec88f7dbd656cd65d35832593c5a93638c8",
+      "machine": 332,
+      "coff_flags": 34,
+      "timestamp": 3107375360,
+      "magic": 267,
+      "linker": [
+        48,
+        0
+      ],
+      "subsystem": 2,
+      "dll_flags": 34144,
+      "certificate_bytes": 0,
+      "debug_directory": [
+        1546452,
+        28
+      ],
+      "clr_flags": 1,
+      "entry_token": "06000036",
+      "entry_name": "Main",
+      "runtime": "v4.0.30319",
+      "methods": 94,
+      "assembly_refs": 7,
+      "manifest_resources": 1,
+      "clr_resource_directory": [
+        47492,
+        1498960
+      ],
+      "sections": {
+        ".text": "d994b479b88fbb271e83d55db218017417a4d34c8ccef7c8320d3df3fe63035b",
+        ".rsrc": "9ce2d28fc71fe0239578c5aa98f1fd79da478aaa7cd6e03332f1b4943e58a3ca",
+        ".reloc": "7bdd87458622a5db1e310e8bc7f3c3731e77501a047d1f4f924083952034614d"
+      }
+    },
+    "admission": {
+      "token": "28000001",
+      "row_file_offset": 21666,
+      "name": "XuperTV-v3-fixed.zip",
+      "flags": 1,
+      "implementation": 0,
+      "offset": 0,
+      "directory_rva": 47492,
+      "directory_bytes": 1498960,
+      "length_prefix_file_offset": 39812,
+      "payload_file_offset": 39816,
+      "bytes": 1498949,
+      "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39"
+    },
+    "same_roslyn": false,
+    "path": "/mnt/data/xpr-worker-02/exec0030/msbuild-replay/Installer-diagnostic-2/Installer/bin/linux/amd64/Debug/Installer.exe"
+  }
+]

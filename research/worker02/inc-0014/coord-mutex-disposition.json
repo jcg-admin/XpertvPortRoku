@@ -1,0 +1,10 @@
+{
+  "authority": "XPR-COORD-0030-NUGET-MUTEX",
+  "references": ["https://github.com/dotnet/runtime/issues/80619", "https://github.com/dotnet/runtime/pull/90342", "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-environment-variables", "https://raw.githubusercontent.com/dotnet/runtime/v8.0.34/src/coreclr/pal/src/sharedmemory/sharedmemory.cpp"],
+  "sdk": "8.0.428", "runtime": "8.0.34", "msbuild": "17.11.71.50904",
+  "red": "Inherited XDG_RUNTIME_DIR=/run/oai does not exist. Unnamed mutex works; arbitrary named mutex and NuGet-Migrations fail. Private TMPDIR alone with original XDG still fails.",
+  "green": "Existing private XDG_RUNTIME_DIR (owner-only access); named mutex and CLI work. Unsetting XDG also passed in the controlled probe. Private TMPDIR, DOTNET_CLI_HOME and NuGet cache retained in build environment.",
+  "scope": "Environment configuration, not a binary modification or a claim that the 2023 regression is still present. No shared directory deletion, synthetic migration marker, synthetic assets or SDK modification.",
+  "msbuild": {"restore_pass":8,"build_pass":8,"identical_pairs":4,"pe32_v2_pass":8,"roslyn_binary_matches":0,"cil_records_equal":682,"revision":"74992ee0e19e53abe13d359ea3be6316f422666b"},
+  "limitations": "No syscall trace. First seven builds completed; eighth initial Restore passed, overall execution reached its timeout, fresh destination used for eighth admitted build. Raw PE SHA-256 differ across build routes; CIL record equality is not full PE or native equivalence."
+}

@@ -1,0 +1,1270 @@
+{
+  "stage": "green",
+  "generated": {
+    "bridge": {
+      "source_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "generated_sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+      "boundary": "CoreCLR serializer/UI shims, barriers before admission and response; local loopback"
+    },
+    "update": {
+      "source_sha256": "4f637f09a0e3f2c52d709e4385c80d6f240ecc0bfc950131f35ed0efdaaf1c7c",
+      "generated_sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+      "boundary": "loopback HTTPS predicate adapted only in harness, injected isolated authority and fixture budget; existing synchronous worker/owner queue"
+    }
+  },
+  "compilation": {
+    "bridge": {
+      "assembly_sha256": "bad358ae7ae47725fabe8bc4d45fdd7ded187a7aca62f0fa7fb582642d92702a",
+      "runtimeconfig_sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "command": [
+        "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+        "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-nologo",
+        "-out:/mnt/data/xpr-worker-02/exec0030/green/BridgeDirected.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.CSharp.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.Core.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Registry.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.AppContext.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Buffers.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Concurrent.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Immutable.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.NonGeneric.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Specialized.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Annotations.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.DataAnnotations.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.EventBasedAsync.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.TypeConverter.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Configuration.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Console.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Core.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.Common.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.DataSetExtensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Contracts.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Debug.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.DiagnosticSource.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.FileVersionInfo.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Process.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.StackTrace.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TextWriterTraceListener.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tools.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TraceSource.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tracing.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Dynamic.Runtime.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Asn1.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Tar.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Calendars.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.Brotli.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.FileSystem.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.ZipFile.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.AccessControl.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.DriveInfo.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Watcher.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.IsolatedStorage.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.MemoryMappedFiles.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.AccessControl.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.UnmanagedMemoryStream.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Expressions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Parallel.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Queryable.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Memory.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.Json.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.HttpListener.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Mail.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NameResolution.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NetworkInformation.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Ping.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Quic.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Requests.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Security.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.ServicePoint.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Sockets.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebClient.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebHeaderCollection.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebProxy.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.Client.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.Vectors.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ObjectModel.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.DispatchProxy.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.ILGeneration.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.Lightweight.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Metadata.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.TypeExtensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Reader.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.ResourceManager.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Writer.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.Unsafe.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.VisualC.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Handles.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.JavaScript.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.RuntimeInformation.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Intrinsics.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Loader.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Numerics.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Formatters.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Json.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Xml.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.AccessControl.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Claims.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Algorithms.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Cng.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Csp.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Encoding.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.OpenSsl.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.X509Certificates.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.Windows.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.SecureString.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceModel.Web.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceProcess.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.CodePages.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encodings.Web.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Json.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.RegularExpressions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Channels.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Overlapped.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Dataflow.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Parallel.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Thread.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.ThreadPool.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Timer.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.Local.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ValueTuple.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.HttpUtility.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Windows.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Linq.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.ReaderWriter.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Serialization.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XDocument.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.XDocument.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlDocument.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlSerializer.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/WindowsBase.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/mscorlib.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/netstandard.dll",
+        "/mnt/data/xpr-worker-02/exec0030/green/BridgeDirected.cs"
+      ]
+    },
+    "update": {
+      "assembly_sha256": "74917fd7ccc048ab530b1dfae91d7182603c75242dbd3f2ea4e9540c0d2c45ed",
+      "runtimeconfig_sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "command": [
+        "/mnt/data/xpr-worker-02/exec0028/sdk/dotnet",
+        "/mnt/data/xpr-worker-02/exec0028/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll",
+        "-nologo",
+        "-out:/mnt/data/xpr-worker-02/exec0030/green/InstallerUpdateDirected.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.CSharp.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.Core.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.VisualBasic.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/Microsoft.Win32.Registry.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.AppContext.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Buffers.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Concurrent.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Immutable.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.NonGeneric.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.Specialized.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Collections.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Annotations.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.DataAnnotations.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.EventBasedAsync.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.TypeConverter.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ComponentModel.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Configuration.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Console.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Core.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.Common.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.DataSetExtensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Data.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Contracts.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Debug.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.DiagnosticSource.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.FileVersionInfo.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Process.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.StackTrace.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TextWriterTraceListener.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tools.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.TraceSource.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Diagnostics.Tracing.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Drawing.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Dynamic.Runtime.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Asn1.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Formats.Tar.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Calendars.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Globalization.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.Brotli.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.FileSystem.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.ZipFile.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Compression.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.AccessControl.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.DriveInfo.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.Watcher.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.FileSystem.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.IsolatedStorage.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.MemoryMappedFiles.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.AccessControl.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.Pipes.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.UnmanagedMemoryStream.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.IO.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Expressions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Parallel.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.Queryable.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Linq.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Memory.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.Json.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Http.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.HttpListener.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Mail.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NameResolution.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.NetworkInformation.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Ping.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Quic.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Requests.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Security.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.ServicePoint.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.Sockets.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebClient.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebHeaderCollection.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebProxy.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.Client.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.WebSockets.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Net.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.Vectors.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Numerics.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ObjectModel.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.DispatchProxy.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.ILGeneration.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.Lightweight.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Emit.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Metadata.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.TypeExtensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Reflection.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Reader.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.ResourceManager.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Resources.Writer.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.Unsafe.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.CompilerServices.VisualC.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Handles.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.JavaScript.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.RuntimeInformation.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.InteropServices.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Intrinsics.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Loader.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Numerics.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Formatters.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Json.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.Xml.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.Serialization.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Runtime.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.AccessControl.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Claims.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Algorithms.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Cng.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Csp.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Encoding.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.OpenSsl.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.Primitives.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.X509Certificates.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Cryptography.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.Windows.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.Principal.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.SecureString.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Security.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceModel.Web.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ServiceProcess.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.CodePages.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encoding.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Encodings.Web.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.Json.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Text.RegularExpressions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Channels.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Overlapped.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Dataflow.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Extensions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.Parallel.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Tasks.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Thread.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.ThreadPool.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.Timer.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Threading.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.Local.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Transactions.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.ValueTuple.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.HttpUtility.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Web.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Windows.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Linq.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.ReaderWriter.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.Serialization.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XDocument.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.XDocument.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XPath.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlDocument.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.XmlSerializer.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.Xml.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/System.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/WindowsBase.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/mscorlib.dll",
+        "-r:/mnt/data/xpr-worker-02/exec0028/sdk/packs/Microsoft.NETCore.App.Ref/8.0.34/ref/net8.0/netstandard.dll",
+        "/mnt/data/xpr-worker-02/exec0030/green/InstallerUpdateDirected.cs"
+      ]
+    }
+  },
+  "results": {
+    "bridge": {
+      "exit": 0,
+      "stdout": "PASS RAW-LX-01\nPASS RAW-LX-02\nPASS RAW-LX-03\nPASS RAW-LX-04\nPASS RAW-LX-05\nPASS RAW-LX-06\nPASS RAW-LX-07\nPASS RAW-LX-08\nPASS RAW-LX-09\nPASS RAW-LX-10\nPASS RAW-LX-11\nPASS RAW-LX-12\nPASS RAW-LX-13\nPASS RAW-DUP-STARTSEC\nPASS BR-DICT\nPASS BR-AUDIO\nPASS BR-PROBE\nSolicitud Roku (1 fuentes)\nListo [libx264]\nOBS BR-LOSS owner_preserved=True\nPASS BR-CANCEL-ABSENT\nPASS BR-SID\nSolicitud Roku (1 fuentes)\nListo [libx264]\nOBS BR-OLD-ACCEPT status=409 successor_preserved=True\nPASS BR-F04\nSolicitud Roku (1 fuentes)\nListo [libx264]\nPASS BR-F04-STOP\n",
+      "stderr": ""
+    },
+    "update": [
+      {
+        "case": "valid",
+        "sha256": "b665efb0ae1ff789f396af9ae80b49e90c91a7f2e842d1f3599f4c717fcaffc6",
+        "bytes": 110242,
+        "expected": true,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (110,242 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "truncated",
+        "sha256": "daa5f135989103e00329ba2906eb234ed44ca41d3d93308eb531037485e0059a",
+        "bytes": 110220,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Fin ZIP ausente o m\u00faltiples discos\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "bad-crc",
+        "sha256": "4370e8d91d3b5a6431078d0224744ea1cd5d1e7cb4678989da4279218cdfd2dc",
+        "bytes": 110242,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: CRC o longitud ZIP incorrectos\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "wrong-version",
+        "sha256": "11044201737e16c5f7dfad8bb7a1b98b6c365f1f434c16729e008702e54d59e7",
+        "bytes": 110242,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Versi\u00f3n ZIP incorrecta\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "parent-path",
+        "sha256": "e92cb73e3da56585c3571ec30cb392409154e3d72086bd2589619203b095aea2",
+        "bytes": 110347,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Ruta ZIP inv\u00e1lida\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "drive-path",
+        "sha256": "68a60db9dd6c2da88049883bee2bac52fd2cb7ba06865c948e44c97c4fd691bd",
+        "bytes": 110347,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Ruta ZIP inv\u00e1lida\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "collision",
+        "sha256": "dcd17116961d23921423a231c2a543b0f2c4669aceb3360a67dbe9e1189e3043",
+        "bytes": 110341,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Colisi\u00f3n ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "file-parent",
+        "sha256": "6acfef074a3e5da5a91decee7861d57319a4a9633008f185f0fa5974860b6a10",
+        "bytes": 110353,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Archivo utilizado como directorio\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "entry-count",
+        "sha256": "ea130c2580c679819aaa91ede3b9807a49934f5de7dba6ce3acc26e58ffa3f5d",
+        "bytes": 111582,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite o cardinalidad de entradas ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "oversize-entry",
+        "sha256": "e867ec8a71d9c7347e40465cb8406fabc4938eb238659f4cc21c6d8bc1521eb4",
+        "bytes": 180230,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite o tama\u00f1o de entrada ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "valid-stale",
+        "sha256": "b665efb0ae1ff789f396af9ae80b49e90c91a7f2e842d1f3599f4c717fcaffc6",
+        "bytes": 110242,
+        "expected": false,
+        "profile": "fixture",
+        "mode": "stale",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "PASS UPDATE reject stale\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-valid",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (110,209 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-count-at",
+        "sha256": "0113d77dfaff20d7d8c6c90964357cc227efff2ef3ba20c413bb56e504031aa8",
+        "bytes": 10706,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (10,706 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-count-over",
+        "sha256": "6285b65357585f8d8779074017eb9f3f59639f94125526b867077e8801eec74f",
+        "bytes": 10791,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite o cardinalidad de entradas ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-member-at",
+        "sha256": "3292e57368b8245934394f5a70a73ff66792011bbb4814d4e7ce1a3e016c0a1d",
+        "bytes": 2097371,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (2,097,371 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-member-over",
+        "sha256": "b1dc1316ae65b5882bdfaecc819221a22367aae93f1e090e0ab596a84182046f",
+        "bytes": 2097372,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite o tama\u00f1o de entrada ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-container-at",
+        "sha256": "f900690fb9b76ee7b52bef11ea3405fd7012de02676585a8323bc0b63fe67d30",
+        "bytes": 8388608,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (8,388,608 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-container-over",
+        "sha256": "07af203cb9532a31248d73cfe111297edb96d9e67aeba2bdcdf5f5df88880735",
+        "bytes": 8388609,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite de descarga\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-stream-over",
+        "sha256": "07af203cb9532a31248d73cfe111297edb96d9e67aeba2bdcdf5f5df88880735",
+        "bytes": 8388609,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite de descarga\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-expanded-at",
+        "sha256": "c0f635166543a8c1b63e453731121838f075e012375153359165d2db59ab6ae9",
+        "bytes": 4250449,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (4,250,449 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-expanded-over",
+        "sha256": "3c613648acdd8078f66cd89811d8361a4d81430652b3adeaf6a00f5f21a0557d",
+        "bytes": 4250449,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite de expansi\u00f3n total ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-ratio-at",
+        "sha256": "aaf5758b445f31c65f1f43c8a0b90e520bb39e18875f8795ab2f4057b9b4b428",
+        "bytes": 1243,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (1,243 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-ratio-over",
+        "sha256": "28254fe389fe62b1538a3c73f2bde0fec096ff2d02aa35b795abd1fa0880c3f2",
+        "bytes": 1243,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Relaci\u00f3n de expansi\u00f3n ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-manifest-at",
+        "sha256": "168fb739d563cf362a61a24a5e69a84e4ab4a737f80901cc65d32e519a359a00",
+        "bytes": 65729,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (65,729 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "candidate-manifest-over",
+        "sha256": "032ea9664bcf52beb3f37d41e7b3896462c5224b4aa078abffeeb7cd9ed4c634",
+        "bytes": 65730,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite de manifest\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "duplicate-manifest",
+        "sha256": "6b59a0ad314b85d6ec18029725ccd0fd202a4aeeb477b2d756424773795f8b97",
+        "bytes": 240,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Colisi\u00f3n ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "ambiguous-version",
+        "sha256": "0343958eec30640e7e4dbb8c76d478714677bbb481bbe3dc8529f6b32436e3f8",
+        "bytes": 110226,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: build_version ausente o ambiguo\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "missing-manifest",
+        "sha256": "dafff800681ed2718b6c9c7f7b886dc167d291af3d5bd8174b90e477fe0d6990",
+        "bytes": 110100,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Manifest ra\u00edz ausente o ambiguo\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "implicit-path-collision",
+        "sha256": "0bd6885fbe6e0b627eb1485731883b7f0204058cfd5af40c6d2bfe7fafff419e",
+        "bytes": 297,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Colisi\u00f3n de nombres ZIP\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "wrong-local-size",
+        "sha256": "b9a2cb6a365cff80adf8f9efa5f8f504eca5b23a07a1fb1837cab92fe17f53b8",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Encabezado local ZIP inconsistente\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "symlink",
+        "sha256": "a4ac5142187c0274e52943b4c231ba9854b1877e1ca19cd98fd20301f71e82fc",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Tipo de entrada ZIP no admitido\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "encrypted",
+        "sha256": "cedfa145d5f26303916485d4cdf86939e15d3bca630b1735f89521288cbc7c2d",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Entrada ZIP no admitida\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "missing-authority",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "missing",
+        "exit": 0,
+        "stdout": "OBS No existe una identidad de actualizaci\u00f3n autorizada. Se conserva el paquete seleccionado.\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [],
+        "expected_requests": [],
+        "state": "pass"
+      },
+      {
+        "case": "wrong-authority-digest",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: SHA-256 autorizado incorrecto\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "wrong-authority-version",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: Versi\u00f3n remota no autorizada\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest"
+        ],
+        "expected_requests": [
+          "/manifest"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "wrong-authority-origin",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "source",
+        "exit": 0,
+        "stdout": "OBS No existe una identidad de actualizaci\u00f3n autorizada. Se conserva el paquete seleccionado.\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [],
+        "expected_requests": [],
+        "state": "pass"
+      },
+      {
+        "case": "invalid-authority-revision",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS No existe una identidad de actualizaci\u00f3n autorizada. Se conserva el paquete seleccionado.\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [],
+        "expected_requests": [],
+        "state": "pass"
+      },
+      {
+        "case": "revoked-authority-before-publication",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "revoked",
+        "exit": 0,
+        "stdout": "PASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "stale-before-worker",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "pre-stale",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "PASS UPDATE reject pre-stale\n",
+        "stderr": "",
+        "requests": [],
+        "expected_requests": [],
+        "state": "pass"
+      },
+      {
+        "case": "duplicate-remote-version",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: build_version ausente o ambiguo\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest"
+        ],
+        "expected_requests": [
+          "/manifest"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "truncated-http",
+        "sha256": "0eed5607292e0c8d02f267e47175e5689cef7a4312ba7ada72b0c025a26327a2",
+        "bytes": 110209,
+        "expected": false,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n rechazada; se conserva el paquete: L\u00edmite de descarga\nPASS UPDATE reject current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "known-v3",
+        "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+        "bytes": 1473212,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v47 validada (1,473,212 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "known-manguangua",
+        "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+        "bytes": 1480538,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v49 validada (1,480,538 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      },
+      {
+        "case": "known-experimental",
+        "sha256": "a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39",
+        "bytes": 1498949,
+        "expected": true,
+        "profile": "candidate",
+        "mode": "current",
+        "authority": "current",
+        "exit": 0,
+        "stdout": "OBS Actualizaci\u00f3n v50 validada (1,498,949 bytes).\nPASS UPDATE accept current\n",
+        "stderr": "",
+        "requests": [
+          "/manifest",
+          "/package"
+        ],
+        "expected_requests": [
+          "/manifest",
+          "/package"
+        ],
+        "state": "pass"
+      }
+    ]
+  }
+}

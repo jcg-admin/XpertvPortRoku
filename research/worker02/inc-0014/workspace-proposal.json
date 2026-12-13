@@ -1,0 +1,24 @@
+{
+  "authority_revision": "76c45cc50e8407ba3599149e34bb99884c890f25",
+  "entries": [
+    {
+      "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+      "preimage_sha256": "42b0d515c3d9d7f63a494bdce6be53402593aa0015274d69d22ca6adb7460d20",
+      "proposed_sha256": "c3fbe3ff7e8ee6d7bfc41e5916c753e255073bdd0531ef3fc0940b53b33f5c27",
+      "append_utf8": "\nW02 inc-0014: reproducción MSBuild 8 Restore/8 Build, 4 pares, 8 admisiones PE32 v2 y 682 CIL iguales a Roslyn directo; diferencias de MVID, timestamp, DllCharacteristics y .text registradas. D04: autoridad independiente nula en producción, validación ZIP/CRC/limites y doble aislado; 49/49 en REFACTOR. F04: fence de época local, 409 preserva sucesor; stop invalida admisión retenida. Compilación net48 de fuentes modificadas, sin ejecución Windows ni nueva autorización PE de revisión corregida. BLD07 12/946, preservar registros. Véase doc/channel/desktop_delta.rst y research/worker02/inc-0014/.\n"
+    },
+    {
+      "path": "doc/channel/build-engineering.rst",
+      "preimage_sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a",
+      "proposed_sha256": "aa13f4e02a488cf2e85f07b481a9c3c6f1b8f39b1b112b24494ea637416c1936",
+      "append_utf8": "\nW02 inc-0014\n~~~~~~~~~~~~~\n\nW02 inc-0014: reproducción MSBuild 8 Restore/8 Build, 4 pares, 8 admisiones PE32 v2 y 682 CIL iguales a Roslyn directo; diferencias de MVID, timestamp, DllCharacteristics y .text registradas. D04: autoridad independiente nula en producción, validación ZIP/CRC/limites y doble aislado; 49/49 en REFACTOR. F04: fence de época local, 409 preserva sucesor; stop invalida admisión retenida. Compilación net48 de fuentes modificadas, sin ejecución Windows ni nueva autorización PE de revisión corregida. BLD07 12/946, preservar registros. Véase doc/channel/desktop_delta.rst y research/worker02/inc-0014/.\n"
+    },
+    {
+      "path": "doc/project_manager/dashboard.rst",
+      "preimage_sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4",
+      "proposed_sha256": "17e05457028b7d43f7e061d28cf07f0409d4d44be67036bc87115df7baf33e0d",
+      "append_utf8": "\nW02 inc-0014\n~~~~~~~~~~~~~\n\nW02 inc-0014: reproducción MSBuild 8 Restore/8 Build, 4 pares, 8 admisiones PE32 v2 y 682 CIL iguales a Roslyn directo; diferencias de MVID, timestamp, DllCharacteristics y .text registradas. D04: autoridad independiente nula en producción, validación ZIP/CRC/limites y doble aislado; 49/49 en REFACTOR. F04: fence de época local, 409 preserva sucesor; stop invalida admisión retenida. Compilación net48 de fuentes modificadas, sin ejecución Windows ni nueva autorización PE de revisión corregida. BLD07 12/946, preservar registros. Véase doc/channel/desktop_delta.rst y research/worker02/inc-0014/.\n"
+    }
+  ],
+  "disposition": "proposal; register evidence against effective commit after receipt; no evolution authorization"
+}
