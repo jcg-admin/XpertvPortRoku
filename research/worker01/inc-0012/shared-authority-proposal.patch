@@ -1,0 +1,49 @@
+--- a/doc/channel/build-engineering.rst
++++ b/doc/channel/build-engineering.rst
+@@ -282,3 +282,14 @@
+ revisión. No se acredita procedencia ni recurso de un nuevo PE.
+ R05: PID 257/263 e idioma spa conservados, ordinal invertido en
+ remultiplexado; no acredita selección de SceneGraph. BLD07 y X02 abiertas.
++
++R05 y continuidad del empaquetado (W01 inc-0012)
++------------------------------------------------
++
++Se preserva la adjudicación coord-0020 de ART-003/004 y del recurso
++experimental por revisión/perfil. No se generan nuevas identidades ZIP
++por mera recuperación. PSI de tres medios confirma PMT completas, CRC
++válido, versión 0 e inventarios diferentes. Se preparan pruebas reales
++de frontera de selección y parser; no se acredita ejecución BrightScript
++ni SceneGraph. Véase :doc:`reach` y
++``research/worker01/inc-0012/audio-contracts.json``. X02 P0, BLD07 abierta.
+--- a/doc/project_manager/dashboard.rst
++++ b/doc/project_manager/dashboard.rst
+@@ -460,3 +460,13 @@
+ Remultiplexados R05 reproducidos; BrightScript y PE pendientes.
+ Últimos padres recibidos: W01 inc-0011, W02 inc-0011, W03 inc-0008.
+ BLD07 abierto, X01 deshabilitada, X02 P0 y X03 abierta.
++
++Continuidad funcional candidata W01 inc-0012
++--------------------------------------------
++
++R05: derivado de pista única y tres PMT inspeccionadas con CRC válido.
++Se identifican fronteras de ordinal, ID nativo, PID, nodo y generación.
++15 casos preparados en dos programas reales, no ejecutados.
++Se conservan target histórico y recurso experimental autorizados en
++coord-0020; no otra construcción. X02 P0, X03 y BLD07 abiertas;
++X01 deshabilitada. Recepción de inc-0012 pendiente.
+--- a/.agents/workspace/roku-build-reconstruction/findings/result.md
++++ b/.agents/workspace/roku-build-reconstruction/findings/result.md
+@@ -29,1 +29,13 @@
+ Coordinación coord-0020: target histórico independiente admitido y activado provisionalmente. Las dos identidades históricas y la política se contrastaron independientemente; Channel.zip rechazado como histórico. Recurso experimental autorizado sólo para la revisión 74992ee0 y ambos perfiles declarados. Sin PE ni ejecución BrightScript.
++
++## Propuesta de recepción inc-0012
++
++Hecho R05-0012-01: PSI de forward/reverse/remaining, CRC válido,
++PMT versión 0 e inventarios distintos, derivado de una pista preservado.
++Hecho R05-0012-02: PID reportado por parser pero descartado en la opción
++TS; ApplyAudioChoice carece de verificación explícita de inventario/generación.
++R03/R05-0012-03: reporte único de PMT, hipótesis de desacoplamiento tras
++transición. 15 casos preparados, no ejecutados. No inferir alcanzabilidad
++UI ni adoptar fallback. Evidencia en research/worker01/inc-0012/.
++Preservar los 66 registros anteriores, actualizar manifiesto tras recepción
++con commit e identidades efectivas; BLD07 y X02 P0 abiertos.

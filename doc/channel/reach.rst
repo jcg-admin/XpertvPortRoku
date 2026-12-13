@@ -178,3 +178,37 @@ multimedia, no ejecución de selección nativa ni de ApplyAudioChoice.
 Los dos derivados se preservan. Los programas PMT/PTS, callback, CurPos
 y L01--L07 siguen pendientes de sus precondiciones. R01--R05 y X02/X03
 abiertas, X01 deshabilitada. No N4 integral ni N5.
+
+R05 · Identidad de pista y cambio de inventario (inc-0012)
+----------------------------------------------------------
+
+XPR-W01-BUILD-0020-01. Se conservan forward.ts y reverse.ts de inc-0011;
+el derivado remaining.ts contiene únicamente PID 263, spa. La inspección
+independiente de PSI comprueba tres PMT completas con CRC válido, PID
+4096 y versión 0, con inventarios 257/263, 263/257 y 263 respectivamente.
+La igualdad de versión PMT, ordinal o idioma no acredita identidad de
+pista entre representaciones. Los medios separados no demuestran una
+transición en Roku ni identidad acústica.
+
+GetAudioChoices conserva Track/TrackName/Id en la opción nativa; para
+TS, el reporte de TsAudioProxy contiene PID, idx e idioma, pero la opción
+entregada a ApplyAudioChoice conserva ordinal, etiqueta y active, sin PID
+ni contexto de generación. OnTsProxyTracks controla nodo y generación.
+OnAvailableAudioTracks consulta el Video vigente, no correlaciona el
+contenido del evento. HandleMenuKey reconstruye la lista antes de aplicar;
+no se presume que una opción obsoleta sea alcanzable desde la interfaz.
+PatchPmtPacket publica el inventario solo al primer reporte de múltiples
+pistas; observar la concordancia con la PMT emitida tras un cambio de lista.
+Se prepararon 15 casos con 23 rutinas reales (ocho controles, seis candidatos,
+una observación pendiente de adjudicación), no ejecutados. Véase
+``research/worker01/inc-0012/qualification.rst`` y
+``research/worker01/inc-0012/audio-contracts.json``. No se adopta fallback
+ni se presume que SceneGraph exponga PID. R01--R05 abiertas; X02 P0 y X03
+abiertas, X01 deshabilitada. Los programas PMT/PTS anteriores se conservan.
+
+Coordinación coord-0020 admitió el target histórico independiente. El
+Channel.zip experimental de 1498949 bytes y SHA-256
+``a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39``
+se autorizó únicamente para 74992ee0, perfiles Installer optimized y
+diagnostic. No se atribuye a la revisión integrada nueva ni se verifica
+un nuevo PE. BLD07 abierta; no se repitieron construcciones históricas.

@@ -1,0 +1,140 @@
+' Dobles de límites: no simulan selección nativa ni transporte.
+function SameNode(other)
+    return m.nodeId = other.nodeId
+end function
+function EventNode()
+    return m.node
+end function
+function EventData()
+    return m.payload
+end function
+function HasField(name)
+    return m.DoesExist(name)
+end function
+function NewNode(id, generation, selected)
+    return {nodeId: id, generation: generation, selectedAudioIdx: selected, IsSameNode: SameNode}
+end function
+function NewEvent(node, payload)
+    return {node: node, payload: payload, GetRoSGNode: EventNode, GetData: EventData}
+end function
+sub FlashAV(message as String)
+    m.flash = message
+end sub
+sub PlayVodUrlAt(idx as Integer)
+    m.launches = m.launches + 1
+end sub
+sub RenderPlayerMenu()
+    m.renders = m.renders + 1
+end sub
+sub SwitchVodVariantByIndex(idx as Integer)
+    m.switches = m.switches + 1
+end sub
+sub InitializeCase()
+    m.video = {nodeId: "video", HasField: HasField, IsSameNode: SameNode, content: {url: "synthetic"}, availableAudioTracks: [], audioTrack: "", audioFormat: "aac", position: 10}
+    m.osdMode = "vod"
+    m.vodVariants = invalid
+    m.vodVariantIdx = 0
+    m.vodUrlIdx = 0
+    m.vodGen = 8
+    m.tsSelectable = false
+    m.playingBridge = false
+    m.tsProxyTask = NewNode("current", 8, 0)
+    m.tsActiveAudioIdx = 0
+    m.tsAudioTracks = invalid
+    m.vodTargetAudioIdx = -1
+    m.manualAudioSet = false
+    m.autoAudioPicked = false
+    m.menuOpen = true
+    m.pendingVodSeek = 0
+    m.preserveSubsOnPlay = false
+    m.launches = 0
+    m.switches = 0
+    m.renders = 0
+    m.flash = ""
+end sub
+function NativeForward()
+    ' IDs sintéticos del Video, sin asociación inferida con PID TS.
+    return [{Track: "native-a", Language: "spa"}, {Track: "native-b", Language: "spa"}]
+end function
+function NativeReverse()
+    return [{Track: "native-b", Language: "spa"}, {Track: "native-a", Language: "spa"}]
+end function
+sub ShowCase(name, choices)
+    print "@" + FormatJson({id: name, choices: choices, nativeId: m.video.audioTrack, target: m.vodTargetAudioIdx, manual: m.manualAudioSet, auto: m.autoAudioPicked, launches: m.launches, renders: m.renders, generation: m.vodGen, tsTracks: m.tsAudioTracks, activeTs: m.tsActiveAudioIdx})
+end sub
+sub Main()
+    InitializeCase()
+    m.video.availableAudioTracks = NativeForward()
+    m.video.audioTrack = "native-a"
+    oldChoices = GetAudioChoices()
+    m.video.availableAudioTracks = NativeReverse()
+    ApplyAudioChoice(oldChoices[1])
+    ShowCase("A01-native-reorder", GetAudioChoices())
+
+    InitializeCase()
+    m.video.availableAudioTracks = NativeForward()
+    savedChoices = GetAudioChoices()
+    staleChoice = savedChoices[0]
+    m.video.availableAudioTracks = [{Track: "native-b", Language: "spa"}]
+    ApplyAudioChoice(staleChoice)
+    ShowCase("A02-native-disappearance", GetAudioChoices())
+
+    InitializeCase()
+    m.video.availableAudioTracks = NativeForward()
+    savedChoices = GetAudioChoices()
+    staleChoice = savedChoices[0]
+    m.vodGen = 9
+    m.video.content = {url: "successor"}
+    m.video.availableAudioTracks = NativeForward()
+    ApplyAudioChoice(staleChoice)
+    ShowCase("A03-native-reused-id-generation", GetAudioChoices())
+
+    InitializeCase()
+    m.tsSelectable = true
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ForwardJson()))
+    oldChoices = GetAudioChoices()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ReverseJson()))
+    ApplyAudioChoice(oldChoices[0])
+    ShowCase("A04-ts-reordered-snapshot", GetAudioChoices())
+
+    InitializeCase()
+    m.tsSelectable = true
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ForwardJson()))
+    oldChoices = GetAudioChoices()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, RemainingJson()))
+    ApplyAudioChoice(oldChoices[0])
+    ShowCase("A05-ts-disappeared-snapshot", GetAudioChoices())
+
+    InitializeCase()
+    m.tsSelectable = true
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ForwardJson()))
+    OnTsProxyTracks(NewEvent(NewNode("retired", 8, 1), ReverseJson()))
+    ShowCase("A06-ts-retired-node", GetAudioChoices())
+
+    InitializeCase()
+    m.tsSelectable = true
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ForwardJson()))
+    m.vodGen = 9
+    OnTsProxyTracks(NewEvent(m.tsProxyTask, ReverseJson()))
+    ShowCase("A07-ts-retired-generation", GetAudioChoices())
+
+    InitializeCase()
+    m.video.availableAudioTracks = NativeForward()
+    m.video.content = invalid
+    OnAvailableAudioTracks(NewEvent(NewNode("retired-video", 7, 0), NativeReverse()))
+    ShowCase("A08-native-no-content", [])
+
+    InitializeCase()
+    m.video.availableAudioTracks = NativeForward()
+    m.video.content = {url: "successor"}
+    m.vodGen = 9
+    OnAvailableAudioTracks(NewEvent(NewNode("retired-video", 8, 0), NativeReverse()))
+    ShowCase("A09-native-late-with-successor", GetAudioChoices())
+
+    InitializeCase()
+    m.video.availableAudioTracks = NativeForward()
+    m.video.audioTrack = "native-b"
+    m.manualAudioSet = true
+    OnAvailableAudioTracks(NewEvent(NewNode("retired-video", 7, 0), NativeReverse()))
+    ShowCase("A10-native-manual-guard", GetAudioChoices())
+end sub

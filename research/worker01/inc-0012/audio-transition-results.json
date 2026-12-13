@@ -1,0 +1,100 @@
+{
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "ffprobe_remaining": {
+    "language": "spa",
+    "pid": 263,
+    "streams": 1
+  },
+  "limit": "Independent PSI inspection and FFmpeg remux, no Roku execution. Separate representations, not a measured native producer transition.",
+  "observations": {
+    "forward": {
+      "bytes": 3196,
+      "pmt_pid": 4096,
+      "pmt_sections": [
+        {
+          "crc_valid": true,
+          "offset": 376,
+          "section_bytes": 38,
+          "section_sha256": "568efd3d8b9858e69feddff597fefd1a9b8ad5e01ec0d87f1f8c539524389dfc",
+          "tracks": [
+            {
+              "languages": [
+                "spa"
+              ],
+              "ordinal": 0,
+              "pid": 257,
+              "stream_type": 15
+            },
+            {
+              "languages": [
+                "spa"
+              ],
+              "ordinal": 1,
+              "pid": 263,
+              "stream_type": 15
+            }
+          ],
+          "version": 0
+        }
+      ],
+      "sha256": "cfa61ee6e16e023be4cbe7cc91146093911229644f7633a9f1582b1c1bad3bfd"
+    },
+    "remaining": {
+      "bytes": 1880,
+      "pmt_pid": 4096,
+      "pmt_sections": [
+        {
+          "crc_valid": true,
+          "offset": 376,
+          "section_bytes": 27,
+          "section_sha256": "a0c0e833f5cca3796f11dd35ce9213f76327eb0fcf3700144b843bfe41b07f9a",
+          "tracks": [
+            {
+              "languages": [
+                "spa"
+              ],
+              "ordinal": 0,
+              "pid": 263,
+              "stream_type": 15
+            }
+          ],
+          "version": 0
+        }
+      ],
+      "sha256": "825f701066138a43a2af80ca67fa9e0addcbe053586a6a24695f272bb6c4c4a0"
+    },
+    "reverse": {
+      "bytes": 3196,
+      "pmt_pid": 4096,
+      "pmt_sections": [
+        {
+          "crc_valid": true,
+          "offset": 376,
+          "section_bytes": 38,
+          "section_sha256": "9b80666efa5dae48516071f9396ff8229d3f0084425afb58c7bac716af6d2f20",
+          "tracks": [
+            {
+              "languages": [
+                "spa"
+              ],
+              "ordinal": 0,
+              "pid": 263,
+              "stream_type": 15
+            },
+            {
+              "languages": [
+                "spa"
+              ],
+              "ordinal": 1,
+              "pid": 257,
+              "stream_type": 15
+            }
+          ],
+          "version": 0
+        }
+      ],
+      "sha256": "84bb0add17777e51eb5f44f005c4b815051ced5a7179d1f278c5b6f18db54ca2"
+    }
+  }
+}

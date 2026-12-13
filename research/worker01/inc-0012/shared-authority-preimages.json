@@ -1,0 +1,52 @@
+{
+  "integrated_head": "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd",
+  "changes": [
+    {
+      "path": "doc/channel/build-engineering.rst",
+      "before": {
+        "sha256": "03ada600bd887a647cd9f98c81575d176100089cf3250119b69eec3968a7f73e",
+        "size_bytes": 15214,
+        "blob": "0d688ba90e3605993a05897e2c399af2870da20f",
+        "mode": "100644"
+      },
+      "after": {
+        "sha256": "a31c065eccf1f07644d26c49ef70eed09f2279d26831af331ef910b3e8b5d608",
+        "size_bytes": 15787,
+        "blob": "a7b4851a4324036652feb98a19c9600ab87f4a37",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "doc/project_manager/dashboard.rst",
+      "before": {
+        "sha256": "05e13e6eb9df958da0b7f421c4f728f828a5a1bb0cc397e92bbff1625815a2a6",
+        "size_bytes": 26868,
+        "blob": "d1b0416c31d9f1faf5c4e942f791ba21f388576a",
+        "mode": "100644"
+      },
+      "after": {
+        "sha256": "b41343c64855f8cf53dd158342e6c9150c4caee7a317223c4b444c53ce784336",
+        "size_bytes": 27353,
+        "blob": "8e77259aa5882ab57d9691b0d77718065e46c642",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "before": {
+        "sha256": "41fd8d9c76f47ec2db0e8668a779ded186e1b4275795ec8df8b235ebbd07e98d",
+        "size_bytes": 1712,
+        "blob": "b36a08bc1039d2517b5ee620291c0a46b8f653c0",
+        "mode": "100644"
+      },
+      "after": {
+        "sha256": "928c92bf5a580f6a844448bee879ea0f849872cd9068db80c8e115b8ffcf1093",
+        "size_bytes": 2401,
+        "blob": "e58d82bb5f9f085dfb4b8fcf0a68433d19488d90",
+        "mode": "100644"
+      }
+    }
+  ],
+  "git_apply_check": "pass",
+  "disposition": "proposed not activated"
+}
