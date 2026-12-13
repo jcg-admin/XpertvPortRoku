@@ -1,0 +1,229 @@
+{
+  "authority_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+  "kit_sha256": "bb8620b37f426c7770ff0031cefd2a09a955e640c4f7c55c238c687d020a2943",
+  "kit_members": [
+    "research/worker03/inc-0003/provisioning.py",
+    "research/worker03/inc-0003/lots.json",
+    "research/worker03/inc-0003/acquisition.md",
+    "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json"
+  ],
+  "kit_originals": 0,
+  "library_lookup": {
+    "path": "/Roku/toolchain/x02",
+    "result": "path not found; no approved lot recovered",
+    "scope": "only path checked, not assertion all Library empty"
+  },
+  "selected_lots": {
+    "dotnet_and_net48": {
+      "files": [
+        "binary/dotnet-sdk-8.0.428-linux-x64.tar.gz",
+        "binary/net48.nupkg"
+      ],
+      "count": 2
+    },
+    "python_analysis": {
+      "files": [
+        "wheels/dncil-1.0.2-py3-none-any.whl",
+        "wheels/dnfile-0.17.0-py3-none-any.whl",
+        "wheels/networkx-3.7-py3-none-any.whl",
+        "wheels/pefile-2024.8.26-py3-none-any.whl"
+      ],
+      "count": 4
+    },
+    "python_diagnostics": {
+      "files": [
+        "wheels/m3u8-6.0.0-py3-none-any.whl",
+        "wheels/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl"
+      ],
+      "count": 2
+    },
+    "ilspy": {
+      "files": [
+        "binary/ilspycmd.9.1.0.7988.nupkg"
+      ],
+      "count": 1
+    }
+  },
+  "unique_originals_required": 9,
+  "originals_received_in_workspace": 0,
+  "originals_installed": 0,
+  "required_identity_records": [
+    {
+      "kind": "binary",
+      "file": "binary/dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "hashes": {
+        "sha256": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe",
+        "sha512": "33212bb99a2bf003973d41106c7e8fe94208a12958ff601d4a476be379403c85a7dc9183a6ec64dfb44ded7102965be09f35add1758e68e9251bae7891d7b7bf"
+      },
+      "required": true,
+      "historical_license_declarations": [],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "dotnet_and_net48"
+      ]
+    },
+    {
+      "kind": "binary",
+      "file": "binary/ilspycmd.9.1.0.7988.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/ilspycmd/9.1.0.7988/ilspycmd.9.1.0.7988.nupkg",
+      "hashes": {
+        "sha256": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c"
+      },
+      "required": true,
+      "historical_license_declarations": [],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "ilspy"
+      ]
+    },
+    {
+      "kind": "binary",
+      "file": "binary/net48.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg",
+      "hashes": {
+        "sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
+      },
+      "required": true,
+      "historical_license_declarations": [],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "dotnet_and_net48"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "dncil",
+      "version": "1.0.2",
+      "file": "wheels/dncil-1.0.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/5b/2d/f6e3fa0832ce1d934a851757058235c9ec5741cff0129cfcf205a9359489/dncil-1.0.2-py3-none-any.whl",
+      "size": 27010,
+      "hashes": {
+        "sha256": "69d389e9b850fa9afa2e37ca252b01476379991eee88fd33ab76f924d36dd68d"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "Apache Software License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_analysis"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "dnfile",
+      "version": "0.17.0",
+      "file": "wheels/dnfile-0.17.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ff/04/07ed406e30c79e484114a420a7bf23e38b6a0abc5b446480cadd16eea8f9/dnfile-0.17.0-py3-none-any.whl",
+      "size": 47440,
+      "hashes": {
+        "sha256": "d477f2b371e87bd66f916e0e68fbfb336fa797b915f3ae1d329c984914b80775"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_analysis"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "m3u8",
+      "version": "6.0.0",
+      "file": "wheels/m3u8-6.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/f8/31/50f3c38b38ff28635ff9c4a4afefddccc5f1b57457b539bdbdf75ce18669/m3u8-6.0.0-py3-none-any.whl",
+      "size": 24133,
+      "hashes": {
+        "sha256": "566d0748739c552dad10f8c87150078de6a0ec25071fa48e6968e96fc6dcba5d"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_diagnostics"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "networkx",
+      "version": "3.7",
+      "file": "wheels/networkx-3.7-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+      "size": 2142205,
+      "hashes": {
+        "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-3-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_analysis"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "pefile",
+      "version": "2024.8.26",
+      "file": "wheels/pefile-2024.8.26-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/54/16/12b82f791c7f50ddec566873d5bdd245baa1491bac11d15ffb98aecc8f8b/pefile-2024.8.26-py3-none-any.whl",
+      "size": 74766,
+      "hashes": {
+        "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_analysis"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "psutil",
+      "version": "7.2.2",
+      "file": "wheels/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "size": 155560,
+      "hashes": {
+        "sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-3-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_diagnostics"
+      ]
+    }
+  ],
+  "local_commands": {
+    "dotnet": null,
+    "ilspycmd": null,
+    "python3.12": null,
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "ffprobe": "/usr/bin/ffprobe",
+    "uv": "/opt/pyvenv/bin/uv"
+  },
+  "offline_entrypoint": "not invoked: no approved payload or host custody",
+  "runtime_status": "blocked",
+  "no_repeated_install_attempt": true
+}

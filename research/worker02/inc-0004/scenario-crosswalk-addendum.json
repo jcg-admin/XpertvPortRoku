@@ -1,0 +1,458 @@
+{
+  "authority_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "historical_crosswalk_sha256": "4b74d75c9e646eba100305c79384ed693b9294359f658867b6970952ce907f4c",
+  "supersedes_mapping_only": true,
+  "rows": [
+    {
+      "scenario": "S01",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "cancel before accepted",
+      "oracle": "late acceptance cannot allocate producer",
+      "finding": null,
+      "historical_mapping": {
+        "scenario": "S01",
+        "authority": "X01 v1.0.0",
+        "historical_model_cases": [
+          "X01-01",
+          "X01-11"
+        ],
+        "findings": "",
+        "prepared_source_controls": [
+          "BR-CANCEL-ABSENT"
+        ],
+        "coverage": "partial characterization only; not joint acceptance",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S02",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "accepted before response",
+      "oracle": "cancel by request retires only matching producer even when response lost; child and directory disposition observed",
+      "finding": null,
+      "historical_mapping": {
+        "scenario": "S02",
+        "authority": "X01 v1.0.0",
+        "historical_model_cases": [
+          "X01-02"
+        ],
+        "findings": "",
+        "prepared_source_controls": [
+          "BR-LOSS",
+          "BR-SID"
+        ],
+        "coverage": "partial characterization only; not joint acceptance",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S03",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "late response",
+      "oracle": "retired node/generation/request cannot bind SID; targeted cancellation only",
+      "finding": null,
+      "historical_mapping": {
+        "scenario": "S03",
+        "authority": "X01 v1.0.0",
+        "historical_model_cases": [
+          "X01-03"
+        ],
+        "findings": "",
+        "prepared_source_controls": [
+          "BR-LOSS"
+        ],
+        "coverage": "partial characterization only; not joint acceptance",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S04",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "host changed",
+      "oracle": "new host is unaffected by old-host cancellation; origin binding and authorization enforced",
+      "finding": null,
+      "historical_mapping": {
+        "scenario": "S04",
+        "authority": "X01 v1.0.0",
+        "historical_model_cases": [
+          "X01-04"
+        ],
+        "findings": "",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S05",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "replacement on same host",
+      "oracle": "successor survives delayed predecessor stop and delayed predecessor acceptance",
+      "finding": null,
+      "historical_mapping": {
+        "scenario": "S05",
+        "authority": "X01 v1.0.0",
+        "historical_model_cases": [
+          "X01-05",
+          "X01-12"
+        ],
+        "findings": "F04",
+        "prepared_source_controls": [
+          "BR-OLD-ACCEPT",
+          "BR-SID"
+        ],
+        "coverage": "partial characterization only; not joint acceptance",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S06",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "duplicate cancel",
+      "oracle": "idempotent result, no repeated resource side effects and no cross-client effect",
+      "finding": null,
+      "historical_mapping": {
+        "scenario": "S06",
+        "authority": "X01 v1.0.0",
+        "historical_model_cases": [
+          "X01-06",
+          "X01-09",
+          "X01-10"
+        ],
+        "findings": "",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S07",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "cancel after SID",
+      "oracle": "SID and request resolve to same owner; mismatched identity cannot stop successor",
+      "finding": null,
+      "historical_mapping": {
+        "scenario": "S07",
+        "authority": "X01 v1.0.0",
+        "historical_model_cases": [
+          "X01-07"
+        ],
+        "findings": "",
+        "prepared_source_controls": [
+          "BR-SID"
+        ],
+        "coverage": "partial characterization only; not joint acceptance",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S08",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "server expiry",
+      "oracle": "producer release and tombstone/fence protection across retry and restart; bounded retention justified",
+      "finding": null,
+      "historical_mapping": {
+        "scenario": "S08",
+        "authority": "X01 v1.0.0",
+        "historical_model_cases": [
+          "X01-08"
+        ],
+        "findings": "F03",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S09",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "Cancel I at order a; attempt start I at order b or changed deadline while tombstone exists",
+      "oracle": "Reject conflicting metadata; no producer/SID allocation; tombstone unchanged",
+      "finding": "F01",
+      "historical_mapping": {
+        "scenario": "S09",
+        "authority": "X01 v1.1.0 draft only",
+        "historical_model_cases": [],
+        "findings": "F01",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S10",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "Repeat active I with same payload and original metadata, then vary order, deadline or payload",
+      "oracle": "Identical replay returns original disposition/SID; mutations rejected; same producer remains",
+      "finding": "F01",
+      "historical_mapping": {
+        "scenario": "S10",
+        "authority": "X01 v1.1.0 draft only",
+        "historical_model_cases": [],
+        "findings": "F01",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S11",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "Expire I; retry with later deadline/order, repeat across server restart and epoch rotation",
+      "oracle": "Reject retired identity or old authenticated epoch; no reallocation; retained protection bounded and justified; no invented TTL",
+      "finding": "F01",
+      "historical_mapping": {
+        "scenario": "S11",
+        "authority": "X01 v1.1.0 draft only",
+        "historical_model_cases": [],
+        "findings": "F01,F03",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S12",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "Client B starts in same exclusive producer domain while A is pending or active without replacement authority",
+      "oracle": "Proposed conservative policy: reject without modifying A, fence, SID or resources; exact status pending",
+      "finding": "F02",
+      "historical_mapping": {
+        "scenario": "S12",
+        "authority": "X01 v1.1.0 draft only",
+        "historical_model_cases": [],
+        "findings": "F02",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S13",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "B attempts authorized handoff in same domain; compare delayed accept/publish/stop from A",
+      "oracle": "Only if explicit authority and policy permit: atomic transfer, monotonic domain fence; predecessor cannot publish or retire successor; observe release exactly once",
+      "finding": "F02",
+      "historical_mapping": {
+        "scenario": "S13",
+        "authority": "X01 v1.1.0 draft only",
+        "historical_model_cases": [],
+        "findings": "F02,F04",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S14",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "A and B start concurrently in one exclusive domain with barriers around reservation/publication",
+      "oracle": "At most one authorized owner; deterministic linearization, no orphan; loser cannot invalidate winner; test both interleavings",
+      "finding": "F02",
+      "historical_mapping": {
+        "scenario": "S14",
+        "authority": "X01 v1.1.0 draft only",
+        "historical_model_cases": [],
+        "findings": "F02,F04",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S15",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "Foreign or altered cancellation uses same opaque id/order or SID; include cancel-before-accept and forged client",
+      "oracle": "Reject unauthorized/mismatched fields without touching other domain, fence or owner; valid owner cancellation idempotent",
+      "finding": "F01/F02",
+      "historical_mapping": {
+        "scenario": "S15",
+        "authority": "X01 v1.1.0 draft only",
+        "historical_model_cases": [],
+        "findings": "F01,F02",
+        "prepared_source_controls": [
+          "BR-SID"
+        ],
+        "coverage": "partial characterization only; not joint acceptance",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S16",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "Independent hosts/server instances or explicitly independent resource domains, concurrent starts and late cancels",
+      "oracle": "No cross-domain replacement; domain keys for active owner and fencing coincide; verify canonical endpoint/instance and authority",
+      "finding": "F02",
+      "historical_mapping": {
+        "scenario": "S16",
+        "authority": "X01 v1.1.0 draft only",
+        "historical_model_cases": [],
+        "findings": "F02",
+        "prepared_source_controls": [],
+        "coverage": "joint execution not prepared",
+        "execution": "not_run",
+        "oracles_pending": "exact authorized joint client/server binding, resource observation, no native validation"
+      },
+      "runtime_plan": null,
+      "runtime_status": "not_run_X02",
+      "qualification": false
+    },
+    {
+      "scenario": "S17",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "older intent arrives at issue after successor intent",
+      "oracle": "409, unchanged high-water/owner/producer; reject stale sequence before server fence issuance",
+      "finding": "F04",
+      "historical_mapping": null,
+      "runtime_plan": {
+        "setup": "Principal A autenticado, mismo epoch y dominio; asignar secuencias 1 y 2 antes del despacho. Retener solicitud /x01/intent 1 mediante barrera; emitir y admitir 2 primero.",
+        "stimulus": "Liberar solicitud de emisión 1; comparar high-water y fence antes/después.",
+        "expected_http": 409,
+        "observe": [
+          "high-water sin cambios",
+          "fence sin cambios",
+          "SID/proceso/directorio sucesor intactos",
+          "sin nueva emisión ni retiro"
+        ]
+      },
+      "runtime_status": "not_run_X02",
+      "qualification": false,
+      "reference_oracle": "PASS abstract only (test_binding_oracle.py)"
+    },
+    {
+      "scenario": "S18",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "epoch ledger full after retired entries",
+      "oracle": "503 for new identity, no eviction; retired identity remains rejected",
+      "finding": "F03",
+      "historical_mapping": null,
+      "runtime_plan": {
+        "setup": "Perfil adjudicado de 4096 registros: emitir y retirar identidades válidas sin rotar epoch; capturar cantidad y disposición. No confundir plazo de admisión con retención.",
+        "stimulus": "Emitir identidad 4097 y repetir una identidad retirada con metadata alterada.",
+        "expected_http": [
+          503,
+          409
+        ],
+        "observe": [
+          "ledger conserva 4096 registros",
+          "no expulsión",
+          "identidad retirada no resucita",
+          "propietario y fence sin mutación por rechazo"
+        ]
+      },
+      "runtime_status": "not_run_X02",
+      "qualification": false,
+      "reference_oracle": "PASS abstract only (test_binding_oracle.py)"
+    },
+    {
+      "scenario": "S19",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "drop HTTP response/connection without targeted cancel; then explicit cancel or lease expires",
+      "oracle": "disconnect alone no cancellation; observe owner and resources unchanged until authorized cancel/defined expiry; exactly one retirement",
+      "finding": "OBS02",
+      "historical_mapping": null,
+      "runtime_plan": {
+        "setup": "Emitir ticket válido, admitir productor sintético; barrera antes de respuesta; observar SID, PID y directorio.",
+        "stimulus": "Cerrar socket de respuesta sin /cancel; liberar barrera; observar recursos antes del lease. En ensayos independientes enviar /cancel autorizado o avanzar reloj monotónico de prueba hasta expiry.",
+        "expected_http": {
+          "explicit_cancel": 200,
+          "disconnect": null,
+          "expiry": null
+        },
+        "observe": [
+          "desconexión por sí sola no retira",
+          "cancelación autorizada o lease retira una vez",
+          "duplicado no altera sucesor",
+          "directorio y PID del propietario retirados"
+        ]
+      },
+      "runtime_status": "not_run_X02",
+      "qualification": false,
+      "reference_oracle": "PASS abstract only (test_binding_oracle.py)"
+    },
+    {
+      "scenario": "S20",
+      "authority": "XPR-X01-0001 v1.1.0",
+      "case": "unauthorized lease renewal, then expiry",
+      "oracle": "403, lease unchanged; retire only matching producer on expiry",
+      "finding": "F02/F03",
+      "historical_mapping": null,
+      "runtime_plan": {
+        "setup": "A propietario autenticado, SID activo y lease registrado; B autenticado distinto, sin autoridad.",
+        "stimulus": "B envía /x01/renew con identificadores de A; comparar deadline y estado. Avanzar reloj monotónico hasta vencimiento original.",
+        "expected_http": 403,
+        "observe": [
+          "lease original sin extensión",
+          "SID y fence intactos antes de expiración",
+          "retiro exactamente una vez al expirar",
+          "no se afecta otro dominio"
+        ]
+      },
+      "runtime_status": "not_run_X02",
+      "qualification": false,
+      "reference_oracle": "PASS abstract only (test_binding_oracle.py)"
+    }
+  ],
+  "runtime_executed": 0,
+  "not_production_qualified": true
+}

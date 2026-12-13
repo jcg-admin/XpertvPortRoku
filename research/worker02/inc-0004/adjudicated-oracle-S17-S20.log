@@ -1,0 +1,9 @@
+test_S17_delayed_intent_issue (test_binding_oracle.BindingTests.test_S17_delayed_intent_issue) ... ok
+test_S18_capacity (test_binding_oracle.BindingTests.test_S18_capacity) ... ok
+test_S19_lost_http_not_cancel (test_binding_oracle.BindingTests.test_S19_lost_http_not_cancel) ... ok
+test_S20_no_renewal_from_wrong_owner (test_binding_oracle.BindingTests.test_S20_no_renewal_from_wrong_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
