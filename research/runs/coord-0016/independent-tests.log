@@ -1,0 +1,10 @@
+test_fixture_determinism_and_oracle (__main__.Contracts.test_fixture_determinism_and_oracle) ... ok
+test_generation_is_reproducible (__main__.Contracts.test_generation_is_reproducible) ... ok
+test_hls_live_publication (__main__.Contracts.test_hls_live_publication) ... ok
+test_update_loopback_payloads (__main__.Contracts.test_update_loopback_payloads) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.203s
+
+OK
+LIVE snapshots>=1 live_segments 2 unchanged after completion

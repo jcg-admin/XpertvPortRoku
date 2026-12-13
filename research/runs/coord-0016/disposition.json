@@ -1,0 +1,46 @@
+{
+  "worker02": [
+    "inc-0008",
+    "inc-0009",
+    "inc-0010"
+  ],
+  "receipt": "provisional integrated",
+  "proposals": [
+    {
+      "path": "doc/channel/build-engineering.rst",
+      "historical_preimage_verified": true,
+      "proposed_postimage_verified": true,
+      "disposition": "accepted substance, rebased as current coordination text; no overwrite"
+    },
+    {
+      "path": "doc/project_manager/dashboard.rst",
+      "historical_preimage_verified": true,
+      "proposed_postimage_verified": true,
+      "disposition": "accepted substance, rebased as current coordination text; no overwrite"
+    },
+    {
+      "path": ".agents/workspace/build-engineering/findings/result.md",
+      "historical_preimage_verified": true,
+      "proposed_postimage_verified": true,
+      "disposition": "accepted substance, rebased as current coordination text; no overwrite"
+    }
+  ],
+  "workspace_manifest": "historical manifest preserved; new activity with exact revisions",
+  "method_preparation": {
+    "prepared": 19,
+    "remaining": 8,
+    "L5": 130,
+    "L6": 34
+  },
+  "tests": {
+    "independent": 4,
+    "static": 4,
+    "resource": 5,
+    "governance": 22
+  },
+  "resource_contract": "XPR-BLD-RESOURCE-0001",
+  "limits": [
+    "Current verificador proves historical table and input staging, not candidate output. It records flags but check_output does not enforce flags; add negative test and enforce before output admission.",
+    "No SDK, MSBuild, C# execution or N4/N5 credited by this receipt."
+  ]
+}

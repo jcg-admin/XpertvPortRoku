@@ -19,3 +19,5 @@ Desde la raíz usa `source build/env.sh` y `python3 -B research/workspace.py --b
 - [build-engineering](build-engineering/README.md) · Ingeniería inversa del build y perfiles declarativos
 
 - [roku-build-reconstruction](roku-build-reconstruction/README.md) · Reconstrucción y empaquetado de ART-003/004
+
+- [desktop-build-resource](desktop-build-resource/README.md) · Conciliación PE/CLR y contrato del recurso

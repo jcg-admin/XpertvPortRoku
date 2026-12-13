@@ -391,3 +391,17 @@ los resultados de FFmpeg/HTTP no acreditan comportamiento Roku.
 BLD03/BLD05: PE pendientes. BLD07: discrepancia histórica abierta.
 Últimos padres recibidos: W01 inc-0009, W02 inc-0007, W03 inc-0005.
 Los padres locales posteriores publicados deben preservarse.
+
+Recepción formal coord-0016
+---------------------------
+
+W02 inc-0008/0009/0010: 40 altas, dos modificaciones documentales
+sucesivas, 42 postimágenes y 18 checksums. Se reproducen cuatro
+pruebas independientes, cuatro estáticas y cinco CLR, con informe
+de recurso idéntico. 19/27 métodos prioritarios preparados, ocho
+brechas; 130 L5 y 34 L6 sin promoción. Se concilia ART-001 con
+ART-004 y la entrada experimental del Installer. XPR-BLD-RESOURCE-0001
+exige verificar PE emitido y ausencia del recurso en Bridge.
+Candidatos MSBuild preparados, no compilados. BLD07 continúa abierto.
+Últimos padres recibidos: W01 inc-0009, W02 inc-0010, W03 inc-0005;
+preservar entregas posteriores. X01--X03 abiertas.

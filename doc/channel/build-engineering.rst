@@ -180,3 +180,27 @@ coinciden dentro de la revisión; 76 entradas, CRC, XML, rutas y
 recursos aprobados. Los alias experimentales siguen siendo copias
 de Channel.zip; bsc/brs y PE pendientes. Ver :doc:`reach` y
 ``research/worker01/inc-0009/package-results.json``.
+
+BLD01/BLD03/BLD06 · Conciliación PE y recurso CLR
+------------------------------------------------
+
+Recepción coord-0016: W02 inc-0008, inc-0009 e inc-0010. La matriz
+PE/CLR y las cuatro declaraciones SDK-style se preservan como
+candidatos aislados. Cuatro pruebas estáticas (30 mutaciones
+rechazadas), cuatro pruebas independientes y cinco contratos CLR
+reproducidos. No se ejecutó MSBuild ni Csc. Véase :doc:`desktop_delta`.
+
+ART-001 contiene ManifestResource 28000001, flags 1, Implementation 0,
+nombre lógico XuperTV-v3-fixed.zip. El contenido, de 1480538 bytes,
+coincide exactamente con ART-004, no ART-003. El offset histórico de
+payload es 13284. El Channel.zip experimental de 6815806f contiene
+1498949 bytes y tiene SHA-256
+``42d0f79e4d4ad91bd4c6ed0b50539da3a4536f60b510e7d8c9760caad947649a``.
+Los dos perfiles de Installer recibieron esos bytes; Bridge no
+recibió el recurso. Esto acredita staging, no compilación.
+
+XPR-BLD-RESOURCE-0001 fija la identidad por revisión y perfil, exige
+verificar el recurso en el PE emitido y ausencia en Bridge. Los
+offsets históricos no son invariantes de un candidato. Se requiere
+control discriminante de flags y salida de Bridge, además de los
+cinco contratos existentes. BLD03/05/06 parciales; X02 abierta.

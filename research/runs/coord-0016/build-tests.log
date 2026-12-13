@@ -1,0 +1,10 @@
+test_channel_identity_and_independence (__main__.BuildContracts.test_channel_identity_and_independence) ... ok
+test_direct_recipe_staging_parity (__main__.BuildContracts.test_direct_recipe_staging_parity) ... ok
+test_pe_header_evidence (__main__.BuildContracts.test_pe_header_evidence) ... ok
+test_project_variants_and_mutations (__main__.BuildContracts.test_project_variants_and_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.239s
+
+OK
+30 mutaciones de declaraciones rechazadas
