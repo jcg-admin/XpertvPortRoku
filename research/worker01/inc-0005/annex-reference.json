@@ -1,0 +1,40 @@
+{
+  "source_sha256": "629b3f641491623f4c6a990c01e452add02d3d3b4d138d0177b84d42ed02b05e",
+  "source_id": "XPR-X01-BINDING-0001-ADD-0001",
+  "C03": {
+    "status_table": {
+      "GET /ping": {
+        "200": "capabilities (existing legacy fields may remain; v1 requires authenticated context)"
+      },
+      "POST /x01/intent": {
+        "200": "issued (including identical replay)",
+        "400": "invalid_request",
+        "403": "unauthorized",
+        "409": "conflict",
+        "503": "unavailable"
+      },
+      "POST /session": {
+        "200": "accepted",
+        "202": "pending",
+        "400": "invalid_request",
+        "403": "unauthorized",
+        "409": "conflict",
+        "502": "transcode_failed",
+        "503": "unavailable"
+      },
+      "POST /cancel": {
+        "200": "cancelled (idempotent)",
+        "400": "invalid_request",
+        "403": "unauthorized",
+        "409": "conflict"
+      },
+      "POST /x01/renew": {
+        "200": "renewed",
+        "400": "invalid_request",
+        "403": "unauthorized",
+        "409": "conflict",
+        "503": "unavailable only if explicitly confirmed as temporary; never extend lease on 503"
+      }
+    }
+  }
+}
