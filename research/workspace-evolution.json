@@ -2517,8 +2517,8 @@
       },
       "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
       "active": {
-        "size": 16270,
-        "sha256": "a21009db16145647834ba23bf44a701dbc64aaa65cc536f4cc6462171d7561cd"
+        "size": 16797,
+        "sha256": "2dd5de14d4d2e477f6734a88966630157f434108c10b43d7d7bbc3ccaa0c3d93"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2925,8 +2925,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 16270,
-        "sha256": "a21009db16145647834ba23bf44a701dbc64aaa65cc536f4cc6462171d7561cd"
+        "size": 16797,
+        "sha256": "2dd5de14d4d2e477f6734a88966630157f434108c10b43d7d7bbc3ccaa0c3d93"
       },
       "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
     },
@@ -3165,8 +3165,8 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 16270,
-        "sha256": "a21009db16145647834ba23bf44a701dbc64aaa65cc536f4cc6462171d7561cd"
+        "size": 16797,
+        "sha256": "2dd5de14d4d2e477f6734a88966630157f434108c10b43d7d7bbc3ccaa0c3d93"
       },
       "basis": "coord-0026 exact historic evidence and authorized evolution"
     },
@@ -3213,8 +3213,8 @@
       },
       "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
       "active": {
-        "size": 6083,
-        "sha256": "c9ca933ee201940d6ced22c5db9b754e30df7dfdee0b4551716df5f76bbf2604"
+        "size": 6716,
+        "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
       },
       "basis": "coord-0026 exact historic evidence and authorized evolution"
     },
@@ -3237,8 +3237,8 @@
       },
       "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
       "active": {
-        "size": 16270,
-        "sha256": "a21009db16145647834ba23bf44a701dbc64aaa65cc536f4cc6462171d7561cd"
+        "size": 16797,
+        "sha256": "2dd5de14d4d2e477f6734a88966630157f434108c10b43d7d7bbc3ccaa0c3d93"
       },
       "basis": "coord-0026 exact historic evidence and authorized evolution"
     },
@@ -3477,8 +3477,8 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 16270,
-        "sha256": "a21009db16145647834ba23bf44a701dbc64aaa65cc536f4cc6462171d7561cd"
+        "size": 16797,
+        "sha256": "2dd5de14d4d2e477f6734a88966630157f434108c10b43d7d7bbc3ccaa0c3d93"
       },
       "basis": "coord-0029 exact historic evidence and authorized evolution"
     },
@@ -3501,8 +3501,8 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 6083,
-        "sha256": "c9ca933ee201940d6ced22c5db9b754e30df7dfdee0b4551716df5f76bbf2604"
+        "size": 6716,
+        "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
       },
       "basis": "coord-0029 exact historic evidence and authorized evolution"
     },
@@ -3721,6 +3721,126 @@
         "sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771"
       },
       "basis": "coord-0030 review source and authorized evolution"
+    },
+    {
+      "id": "roku-build-reconstruction/worker-01-inc-0013/XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "record": {
+        "id": "roku-build-reconstruction/worker-01-inc-0013/XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+        "type": "brs",
+        "role": "evidence",
+        "size": 6574,
+        "sha256": "4d245e503f2b0b888393a5841e503ae2550f37f8f78d03c664613800e379ec65",
+        "provenance": "worker-01-inc-0013",
+        "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+        "recovery": "git show 2b77ce710ce570a540cf97df360bb3c8887fda1b:XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+        "access": "public"
+      },
+      "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "active": {
+        "size": 6920,
+        "sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca"
+      },
+      "basis": "proposed exact active transition; original provenance preserved"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0029/doc/channel/reach.rst",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0029/doc/channel/reach.rst",
+        "path": "doc/channel/reach.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 16270,
+        "sha256": "a21009db16145647834ba23bf44a701dbc64aaa65cc536f4cc6462171d7561cd",
+        "provenance": "coord-0029",
+        "revision": "815e65918559698a84901db20c04047a0710822d",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/reach.rst",
+        "recovery": "git show 815e65918559698a84901db20c04047a0710822d:doc/channel/reach.rst",
+        "access": "public"
+      },
+      "effective_revision": "815e65918559698a84901db20c04047a0710822d",
+      "active": {
+        "size": 16797,
+        "sha256": "2dd5de14d4d2e477f6734a88966630157f434108c10b43d7d7bbc3ccaa0c3d93"
+      },
+      "basis": "proposed exact active transition; original provenance preserved"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0029/doc/channel/ts_proxy.rst",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0029/doc/channel/ts_proxy.rst",
+        "path": "doc/channel/ts_proxy.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 6839,
+        "sha256": "cd8182526c83f32afc4bab1f4a8a21bf5abf02cbe2b3d817a2da1aaed25e6761",
+        "provenance": "coord-0029",
+        "revision": "815e65918559698a84901db20c04047a0710822d",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/ts_proxy.rst",
+        "recovery": "git show 815e65918559698a84901db20c04047a0710822d:doc/channel/ts_proxy.rst",
+        "access": "public"
+      },
+      "effective_revision": "815e65918559698a84901db20c04047a0710822d",
+      "active": {
+        "size": 7571,
+        "sha256": "fac21184988342094cd920146850a054f6804f8b562ffe0adf26e4f13d02493e"
+      },
+      "basis": "proposed exact active transition; original provenance preserved"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0029/doc/channel/player_integration.rst",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0029/doc/channel/player_integration.rst",
+        "path": "doc/channel/player_integration.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 5792,
+        "sha256": "0461b4f51d12852fedfa2f9b45bee70907f9552397ce5a4996f31d2268f9f17b",
+        "provenance": "coord-0029",
+        "revision": "815e65918559698a84901db20c04047a0710822d",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/player_integration.rst",
+        "recovery": "git show 815e65918559698a84901db20c04047a0710822d:doc/channel/player_integration.rst",
+        "access": "public"
+      },
+      "effective_revision": "815e65918559698a84901db20c04047a0710822d",
+      "active": {
+        "size": 6302,
+        "sha256": "7ebc0a9ab9df7699f9ca5f63a7a43393324eb8004cf14bf71fad88501f9c5a55"
+      },
+      "basis": "proposed exact active transition; original provenance preserved"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0029/doc/channel/duration.rst",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0029/doc/channel/duration.rst",
+        "path": "doc/channel/duration.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 6083,
+        "sha256": "c9ca933ee201940d6ced22c5db9b754e30df7dfdee0b4551716df5f76bbf2604",
+        "provenance": "coord-0029",
+        "revision": "815e65918559698a84901db20c04047a0710822d",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/duration.rst",
+        "recovery": "git show 815e65918559698a84901db20c04047a0710822d:doc/channel/duration.rst",
+        "access": "public"
+      },
+      "effective_revision": "815e65918559698a84901db20c04047a0710822d",
+      "active": {
+        "size": 6716,
+        "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
+      },
+      "basis": "proposed exact active transition; original provenance preserved"
     }
   ]
 }
