@@ -322,6 +322,66 @@
       "location": "research/runs/coord-0018/zip-replay.json",
       "recovery": "git show 08439815e4e39e9436788c29a3c394321238dca7:research/runs/coord-0018/zip-replay.json",
       "access": "public"
+    },
+    {
+      "id": "build-engineering/research/test_workspace_history.py",
+      "path": "research/test_workspace_history.py",
+      "type": "py",
+      "role": "evidencia W03 inc-0009",
+      "size": 8700,
+      "sha256": "ebebd996845a8e79d05084d5e55222bc899efcb8bac729b810e53e9d202229f7",
+      "provenance": "XPR-W03-BUILD-0018-01",
+      "revision": "39ecba2d0ff063557871c0017f7face6ec499a10",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/test_workspace_history.py",
+      "recovery": "git show 39ecba2d0ff063557871c0017f7face6ec499a10:research/test_workspace_history.py",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/research/register_workspace_products.py",
+      "path": "research/register_workspace_products.py",
+      "type": "py",
+      "role": "evidencia W03 inc-0009",
+      "size": 2751,
+      "sha256": "d3b1f6740250c874c62d09590146cfd86baeba1a5d086a20491372a6b44039e6",
+      "provenance": "XPR-W03-BUILD-0018-01",
+      "revision": "39ecba2d0ff063557871c0017f7face6ec499a10",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/register_workspace_products.py",
+      "recovery": "git show 39ecba2d0ff063557871c0017f7face6ec499a10:research/register_workspace_products.py",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/doc/channel/workspace-evolution.rst",
+      "path": "doc/channel/workspace-evolution.rst",
+      "type": "rst",
+      "role": "evidencia W03 inc-0009",
+      "size": 3003,
+      "sha256": "da41d5b278b68defe80fffc7dc6ec5ca0e698a7d6856aa5122178408df22f382",
+      "provenance": "XPR-W03-BUILD-0018-01",
+      "revision": "39ecba2d0ff063557871c0017f7face6ec499a10",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "doc/channel/workspace-evolution.rst",
+      "recovery": "git show 39ecba2d0ff063557871c0017f7face6ec499a10:doc/channel/workspace-evolution.rst",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/.agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md",
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md",
+      "type": "md",
+      "role": "evidencia W03 inc-0009",
+      "size": 853,
+      "sha256": "20442e9e49b20bbde784bfb1e3dc11dac4fd17fc05c3bcb31f3681c42784b339",
+      "provenance": "XPR-W03-BUILD-0018-01",
+      "revision": "39ecba2d0ff063557871c0017f7face6ec499a10",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md",
+      "recovery": "git show 39ecba2d0ff063557871c0017f7face6ec499a10:.agents/workspace/build-engineering/findings/worker03-inc0009-workspace.md",
+      "access": "public"
     }
   ],
   "integration": {
@@ -352,7 +412,8 @@
   "target_authorities": [
     "doc/channel/build.rst",
     "doc/channel/toolchain.rst",
-    "doc/project_manager/dashboard.rst"
+    "doc/project_manager/dashboard.rst",
+    "doc/channel/workspace-evolution.rst"
   ],
   "recovery": [
     ".agents/workspace/build-engineering/README.md",
