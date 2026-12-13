@@ -1,0 +1,9 @@
+{
+  "previous_session": "not accessible as live Git worktrees",
+  "observed_before_recovery": ["coord-0031 archive, sidecar and verification", "coord-0030 archive", "inc-0012 archive and prior published deltas"],
+  "previous_git_directories_found": 0,
+  "later_worker03_increment_found_in_library_listing": false,
+  "independent_authorization_found_in_coord0031": false,
+  "recovery": "original Git objects extracted; integrated bundle recovered independently; local branch at original inc-0012",
+  "limitations": "Cannot establish state of inaccessible processes or unmounted unversioned files; no processes terminated or existing files removed."
+}

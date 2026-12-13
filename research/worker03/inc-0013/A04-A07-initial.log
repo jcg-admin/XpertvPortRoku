@@ -1,0 +1,22 @@
+test_authorities (__main__.A04.test_authorities) ... ok
+test_duplicate_notice (__main__.A04.test_duplicate_notice) ... ok
+test_generic_notice_not_a_version_specific_reference (__main__.A04.test_generic_notice_not_a_version_specific_reference) ... ok
+test_missing_pending (__main__.A04.test_missing_pending) ... ok
+test_version_substitution (__main__.A04.test_version_substitution) ... ok
+test_wtfpl_not_mit (__main__.A04.test_wtfpl_not_mit) ... ok
+test_duplicate_dotnet_receipt (__main__.A05.test_duplicate_dotnet_receipt) ... ok
+test_duplicate_original (__main__.A05.test_duplicate_original) ... ok
+test_exact_population (__main__.A05.test_exact_population) ... ok
+test_missing_from_lot (__main__.A05.test_missing_from_lot) ... ok
+test_wrong_receipt (__main__.A05.test_wrong_receipt) ... ok
+test_duplicate_entry_boundary (__main__.A06.test_duplicate_entry_boundary) ... ok
+test_hash_absent_never_verified (__main__.A06.test_hash_absent_never_verified) ... ok
+test_partial_mixed_truncated (__main__.A06.test_partial_mixed_truncated) ... ok
+test_report_no_overwrite (__main__.A06.test_report_no_overwrite) ... ok
+test_unexpected_file_boundary (__main__.A06.test_unexpected_file_boundary) ... ok
+test_manifest_differential_negatives (__main__.A07.test_manifest_differential_negatives) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.923s
+
+OK
