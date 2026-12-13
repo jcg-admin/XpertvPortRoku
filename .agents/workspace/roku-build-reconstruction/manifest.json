@@ -1,0 +1,130 @@
+{
+  "activity": "roku-build-reconstruction",
+  "kind": "investigation",
+  "title": "Reconstrucción de ZIP Roku",
+  "objective": "BLD01/BLD04: reconstrucción y cualificación independiente",
+  "git": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+  "scope": "ART-003/ART-004; recepción W01 inc-0007 a inc-0009",
+  "provenance": "coord-0015",
+  "experimental_conditions": "Python 3.13.5, zlib 1.3.1, FFmpeg 7.1.5",
+  "artifacts": [
+    {
+      "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/README.md",
+      "path": ".agents/workspace/roku-build-reconstruction/README.md",
+      "type": "md",
+      "role": "evidence",
+      "size": 170,
+      "sha256": "73ccf764f2ddda4671dbbc41a55d7724e60fcfbc1805123d3cb499ad36989f28",
+      "provenance": "coord-0015",
+      "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/roku-build-reconstruction/README.md",
+      "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:.agents/workspace/roku-build-reconstruction/README.md",
+      "access": "public"
+    },
+    {
+      "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "type": "md",
+      "role": "evidence",
+      "size": 344,
+      "sha256": "83c08a77b0ec7daefa91bc5fea8c5b12f7d825a5917a34f311c0ff754528b6e8",
+      "provenance": "coord-0015",
+      "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:.agents/workspace/roku-build-reconstruction/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "roku-build-reconstruction/research/runs/coord-0015/disposition.json",
+      "path": "research/runs/coord-0015/disposition.json",
+      "type": "json",
+      "role": "evidence",
+      "size": 1687,
+      "sha256": "9b4a1b31e3f66782b21f7dd6c0e45105465c61ef15e8a6c8f1729f5dd3b6ee6f",
+      "provenance": "coord-0015",
+      "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/coord-0015/disposition.json",
+      "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:research/runs/coord-0015/disposition.json",
+      "access": "public"
+    },
+    {
+      "id": "roku-build-reconstruction/research/worker01/inc-0009/package-results.json",
+      "path": "research/worker01/inc-0009/package-results.json",
+      "type": "json",
+      "role": "evidence",
+      "size": 501180,
+      "sha256": "c4e74e8ee725c818861c33f87627f47f46645167c18166ee970903f840825a2d",
+      "provenance": "coord-0015",
+      "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/worker01/inc-0009/package-results.json",
+      "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:research/worker01/inc-0009/package-results.json",
+      "access": "public"
+    },
+    {
+      "id": "roku-build-reconstruction/research/worker01/inc-0009/workspace-record.json",
+      "path": "research/worker01/inc-0009/workspace-record.json",
+      "type": "json",
+      "role": "evidence",
+      "size": 9593,
+      "sha256": "b726c6a7b1b3112e954af6dc7957b981d3ea9d17736f551136ca10ef4ff82c54",
+      "provenance": "coord-0015",
+      "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/worker01/inc-0009/workspace-record.json",
+      "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:research/worker01/inc-0009/workspace-record.json",
+      "access": "public"
+    },
+    {
+      "id": "roku-build-reconstruction/doc/channel/reach.rst",
+      "path": "doc/channel/reach.rst",
+      "type": "rst",
+      "role": "evidence",
+      "size": 6688,
+      "sha256": "e01edf76ae9fecf1c22633157e35f994deba678d23f334170a16a4975efe1dce",
+      "provenance": "coord-0015",
+      "revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "doc/channel/reach.rst",
+      "recovery": "git show 869f014faf07262af246721ca0f3edc0387af4b2:doc/channel/reach.rst",
+      "access": "public"
+    }
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "869f014faf07262af246721ca0f3edc0387af4b2"
+  },
+  "reproduction": "package_characterize.py con las revisiones exactas; test_package_gate.py",
+  "limitations": "No build autónomo histórico ni PE/BRS/BSC/Roku; BLD07 abierto",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "Ocho empaquetados, informe idéntico, siete pruebas",
+  "references": [
+    "doc/channel/build-engineering.rst",
+    "doc/channel/reach.rst"
+  ],
+  "dependencies": [
+    "research/packages.py",
+    "build/candidates.py"
+  ],
+  "evidence": [
+    "research/runs/coord-0015/disposition.json",
+    "research/worker01/inc-0009/package-results.json"
+  ],
+  "target_authorities": [
+    "doc/channel/build-engineering.rst",
+    "doc/project_manager/dashboard.rst"
+  ],
+  "recovery": [
+    ".agents/workspace/roku-build-reconstruction/README.md",
+    ".agents/workspace/roku-build-reconstruction/findings/result.md"
+  ]
+}
