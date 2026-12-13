@@ -1,0 +1,18 @@
+diff --git a/research/workspace-evolution.json b/research/workspace-evolution.json
+--- a/research/workspace-evolution.json
++++ b/research/workspace-evolution.json
+@@ -21,10 +21,10 @@
+       },
+       "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+       "active": {
+-        "size": 881,
+-        "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d"
+-      },
+-      "basis": "coord-0018 workspace-mismatches; proposed explicit evolution"
++        "size": 325,
++        "sha256": "a883c6ef5235d2cf539b82d85260799d55606c4c37b93d869bce1e598222059b"
++      },
++      "basis": "Propuesta de transición AP01-AP05 con aprobación independiente; coord-0018 e inc-0009"
+     },
+     {
+       "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",

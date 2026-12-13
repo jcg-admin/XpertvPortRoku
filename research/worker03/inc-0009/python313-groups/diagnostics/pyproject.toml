@@ -1,0 +1,13 @@
+[project]
+name = "xpertvportroku-operational-diagnostics"
+version = "0.0.0"
+requires-python = "==3.13.*"
+dependencies = []
+
+[dependency-groups]
+diagnostics = ["psutil>=7,<8", "m3u8>=6,<7"]
+
+[tool.uv]
+package = false
+default-groups = ["diagnostics"]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

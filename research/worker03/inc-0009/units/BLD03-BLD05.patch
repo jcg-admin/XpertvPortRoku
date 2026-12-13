@@ -1,0 +1,260 @@
+diff --git a/.agents/workspace/build-engineering/findings/worker03-inc0009-managed.md b/.agents/workspace/build-engineering/findings/worker03-inc0009-managed.md
+new file mode 100644
+index 0000000..7232f0a
+--- /dev/null
++++ b/.agents/workspace/build-engineering/findings/worker03-inc0009-managed.md
+@@ -0,0 +1,6 @@
++# BLD03/BLD05 — Receta W02 y recurso CLR
++
++Se elimina la duplicación propuesta de propiedades. Los cuatro proyectos
++se contrastan con stage_sdk.py. La admisión del PE agrega flags=1 y
++rechaza recursos no previstos en Bridge usando el lector W02. Pruebas
++sobre metadatos de originales, sin ejecución. SDK y net48 pendientes.
+diff --git a/build/declarative/managed_admission.py b/build/declarative/managed_admission.py
+new file mode 100644
+index 0000000..51e2554
+--- /dev/null
++++ b/build/declarative/managed_admission.py
+@@ -0,0 +1,143 @@
++"""Admisión del build administrado sobre la única receta W02."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++import xml.etree.ElementTree as ET
++
++ROOT = Path(__file__).resolve().parents[2]
++W02 = ROOT / 'research/worker02'
++sys.path.insert(0, str(W02 / 'inc-0009'))
++sys.path.insert(0, str(W02 / 'inc-0010'))
++import stage_sdk
++from resource_contract import resource_row, ManagedImage
++
++
++def identity(data):
++    return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
++
++
++def approved_resource(revision, profile, contract, digest):
++    contract = contract.absolute()
++    if contract.resolve() != contract:
++        raise ValueError('Contrato indirecto')
++    raw = contract.read_bytes()
++    if identity(raw)['sha256'] != digest:
++        raise ValueError('Contrato no autorizado')
++    value = json.loads(raw)
++    if (value['id'] != 'XPR-BLD-RESOURCE-0001' or value['version'] != '1.0.0' or
++            value['experimental_reference_revision'] != revision or
++            profile not in value['experimental_profiles'] or
++            value['logical_name'] != 'XuperTV-v3-fixed.zip'):
++        raise ValueError('Revisión, perfil o nombre no autorizado')
++    return value['experimental_input']
++
++
++def validate_input(channel, expected):
++    channel = channel.absolute()
++    if channel.resolve() != channel or not channel.is_file():
++        raise ValueError('Recurso ausente o indirecto')
++    payload = channel.read_bytes()
++    if identity(payload) != expected:
++        raise ValueError('Identidad de Channel.zip distinta')
++    return payload
++
++
++def validate_projects(revision):
++    """Contrasta las cuatro declaraciones con el generador de W02."""
++    profile = json.loads(stage_sdk.blob(revision, 'build/profile.json'))
++    rows = []
++    for key in ('Bridge', 'Installer'):
++        for name in ('optimized', 'diagnostic'):
++            expected = stage_sdk.project(key, profile, name)
++            source = W02 / 'inc-0009' / f'{key}.{name}.csproj'
++            actual = source.read_bytes()
++            stage_sdk.validate_project(actual, key, profile, name)
++            if actual != expected:
++                raise ValueError('Proyecto no coincide con la receta W02')
++            node = ET.fromstring(actual)
++            rows.append({'program': key, 'profile': name,
++                         'properties': {c.tag: c.text for c in node.find('PropertyGroup')},
++                         'references': [c.attrib['Include'] for c in node.findall('.//Reference')],
++                         'resource': node.findtext('.//LogicalName'), **identity(actual)})
++    return rows
++
++
++def prepare(program, revision, profile, output, channel=None,
++            contract=None, contract_sha256=None):
++    if program not in ('Bridge', 'Installer'):
++        raise ValueError('Programa no reconocido')
++    subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor',
++                    revision, 'HEAD'], check=True)
++    if program == 'Bridge':
++        if any((channel, contract, contract_sha256)):
++            raise ValueError('Bridge no admite recurso')
++        expected = None
++    else:
++        if not all((channel, contract, contract_sha256)):
++            raise ValueError('Installer requiere Channel.zip adjudicado')
++        expected = approved_resource(revision, profile, contract, contract_sha256)
++        validate_input(channel, expected)
++    # Reusar el staging W02: no mantener otro Common.props ni csproj.
++    result = stage_sdk.stage(revision, profile, output, channel,
++                             expected['sha256'] if expected else None)
++    if expected and result['channel'] != expected:
++        raise ValueError('Recurso staged distinto')
++    result['selected_project'] = f'{program}/{program}.csproj'
++    result['state'] = 'staged_not_compiled'
++    return result
++
++
++def check_emitted(program, exe, channel=None, expected=None):
++    """Reutilizar el lector CLR, con las dos brechas de admisión cubiertas."""
++    if program == 'Bridge':
++        if channel is not None or expected is not None:
++            raise ValueError('Bridge no admite recurso')
++        image = ManagedImage(exe)
++        if image.rows.get(40, 0) != 0:
++            raise ValueError('Recurso no previsto en Bridge')
++        return {'resources': 0, **identity(exe)}
++    if program != 'Installer' or channel is None or expected is None:
++        raise ValueError('Installer requiere identidad de recurso')
++    if identity(channel) != expected:
++        raise ValueError('Canal no autorizado')
++    row, payload = resource_row(exe)
++    if row['flags'] != 1:
++        raise ValueError('Flags del recurso distintos')
++    if payload != channel or identity(payload) != expected:
++        raise ValueError('Bytes del recurso distintos')
++    return row
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--program', choices=['Bridge', 'Installer'], required=True)
++    parser.add_argument('--revision', required=True)
++    parser.add_argument('--profile', choices=['optimized', 'diagnostic'], required=True)
++    operation = parser.add_mutually_exclusive_group(required=True)
++    operation.add_argument('--output', type=Path)
++    operation.add_argument('--emitted', type=Path)
++    parser.add_argument('--channel', type=Path)
++    parser.add_argument('--contract', type=Path)
++    parser.add_argument('--contract-sha256')
++    a = parser.parse_args()
++    if a.emitted:
++        if a.emitted.resolve() != a.emitted.absolute():
++            parser.error('Ensamblado indirecto')
++        if a.program == 'Installer':
++            if not all((a.channel, a.contract, a.contract_sha256)):
++                parser.error('Installer requiere recurso adjudicado')
++            expected = approved_resource(a.revision, a.profile, a.contract,
++                                         a.contract_sha256)
++            channel = validate_input(a.channel, expected)
++        else:
++            if any((a.channel, a.contract, a.contract_sha256)):
++                parser.error('Bridge no admite recurso')
++            expected = channel = None
++        result = check_emitted(a.program, a.emitted.read_bytes(), channel, expected)
++    else:
++        result = prepare(a.program, a.revision, a.profile, a.output,
++                         a.channel, a.contract, a.contract_sha256)
++    print(json.dumps(result, indent=2))
+diff --git a/build/declarative/test_managed_admission.py b/build/declarative/test_managed_admission.py
+new file mode 100644
+index 0000000..6c1437e
+--- /dev/null
++++ b/build/declarative/test_managed_admission.py
+@@ -0,0 +1,66 @@
++"""Contratos estáticos y de admisión CLR, sin ejecutar los originales."""
++import struct
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++from unittest.mock import patch
++import managed_admission as target
++from build_recipe import BASE, blob
++
++REV = '6815806fabc30afd7ca6c1588b4521e9b872d566'
++CONTRACT = target.ROOT / 'research/runs/coord-0016/resource-build-contract.json'
++
++
++class ManagedAdmission(unittest.TestCase):
++    def setUp(self):
++        self.installer = blob(BASE, 'XuperTV-Instalador.exe')
++        self.bridge = blob(BASE, 'XuperTV-Puente-PC.exe')
++        self.payload = blob(BASE, 'XuperTV-vManguangua-fixed.zip')
++        self.expected = target.identity(self.payload)
++
++    def test_four_canonical_projects(self):
++        self.assertEqual(len(target.validate_projects(REV)), 4)
++
++    def test_real_original_resource_and_bridge_absence(self):
++        row = target.check_emitted('Installer', self.installer, self.payload, self.expected)
++        self.assertEqual(row['flags'], 1)
++        self.assertEqual(target.check_emitted('Bridge', self.bridge)['resources'], 0)
++
++    def test_bad_flags(self):
++        row, _ = target.resource_row(self.installer)
++        data = bytearray(self.installer)
++        struct.pack_into('<I', data, row['row_file_offset'] + 4, 2)
++        with self.assertRaisesRegex(ValueError, 'Flags'):
++            target.check_emitted('Installer', bytes(data), self.payload, self.expected)
++
++    def test_bridge_rejects_unexpected_resource(self):
++        with self.assertRaisesRegex(ValueError, 'no previsto'):
++            target.check_emitted('Bridge', self.installer)
++
++    def test_wrong_resource_identity(self):
++        with self.assertRaisesRegex(ValueError, 'Canal no autorizado'):
++            target.check_emitted('Installer', self.installer, self.payload + b'bad', self.expected)
++
++    def test_missing_installer_dependency(self):
++        with TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError, 'requiere'):
++            target.prepare('Installer', REV, 'optimized', Path(tmp) / 'new')
++
++    def test_contract_wrong_hash(self):
++        with self.assertRaisesRegex(ValueError, 'no autorizado'):
++            target.approved_resource(REV, 'optimized', CONTRACT, '0'*64)
++
++    def test_contract_wrong_revision(self):
++        digest = target.identity(CONTRACT.read_bytes())['sha256']
++        with self.assertRaisesRegex(ValueError, 'Revisión'):
++            target.approved_resource(BASE, 'optimized', CONTRACT, digest)
++
++    def test_staging_bridge_without_channel(self):
++        with TemporaryDirectory() as tmp:
++            result = target.prepare('Bridge', REV, 'diagnostic', Path(tmp) / 'new')
++            self.assertEqual(result['selected_project'], 'Bridge/Bridge.csproj')
++            self.assertIsNone(result['channel'])
++            self.assertFalse((Path(tmp) / 'new/Bridge/Channel.zip').exists())
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/doc/channel/managed-build-admission.rst b/doc/channel/managed-build-admission.rst
+new file mode 100644
+index 0000000..c68a2b7
+--- /dev/null
++++ b/doc/channel/managed-build-admission.rst
+@@ -0,0 +1,21 @@
++:orphan:
++
++Admisión de construcción administrada
++=====================================
++
++Propuesta BLD03/BLD05 sobre coord-0018. Se retiran Common.props y los
++proyectos paralelos propuestos en inc-0008; la autoridad candidata es
++stage_sdk.py de Worker-02 y sus cuatro proyectos de comparación.
++managed_admission.py valida los proyectos, prepara el programa elegido
++con la receta W02 y exige Channel.zip adjudicado para Installer. Bridge
++no requiere el ZIP. Para Installer se verifica revisión, perfil, tamaño
++y SHA-256 contra XPR-BLD-RESOURCE-0001 antes de staging; la ruta de
++emisión deberá verificar nuevamente el recurso CLR con el lector W02,
++incluyendo flags=1 y ausencia de recursos en Bridge. Los offsets de
++originales no son condiciones universales. La preparación genera los
++proyectos W02, no ejecuta MSBuild, Roslyn ni los EXE. Se debe registrar
++las referencias resueltas, propiedades evaluadas, Csc, PE, CIL y dos
++construcciones por perfil después de cualificar el SDK y net48.
++
++La interfaz ``--emitted`` admite un PE ya construido, con el mismo
++contrato independiente de recurso para Installer. No publica archivos.

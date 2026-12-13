@@ -1,0 +1,42 @@
+{
+  "resource": {
+    "bytes": 1498949,
+    "sha256": "42d0f79e4d4ad91bd4c6ed0b50539da3a4536f60b510e7d8c9760caad947649a"
+  },
+  "selected_project": "Installer/Installer.csproj",
+  "state": "staged_not_compiled",
+  "inputs": {
+    "NuGet.Config": {
+      "bytes": 113,
+      "sha256": "2142cfb2dfa2c7feefbe40fabcc68b0dfecadafa99a1db9b70239d977cf2a7ef"
+    },
+    "Bridge/Version.cs": {
+      "bytes": 170,
+      "sha256": "123f82cf1bb736971a3563a370ffd9cf54a4f8f33412336284afd97a14765975"
+    },
+    "Bridge/XuperTvBridge.cs": {
+      "bytes": 45434,
+      "sha256": "08b4ccfe46d5beaca11a98498fe30f8e9d479c55057417d19308eb69fb25ce50"
+    },
+    "Bridge/Bridge.csproj": {
+      "bytes": 2365,
+      "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+    },
+    "Installer/Version.cs": {
+      "bytes": 170,
+      "sha256": "123f82cf1bb736971a3563a370ffd9cf54a4f8f33412336284afd97a14765975"
+    },
+    "Installer/XuperTvInstaller.cs": {
+      "bytes": 50593,
+      "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+    },
+    "Installer/Installer.csproj": {
+      "bytes": 2626,
+      "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+    },
+    "Installer/Channel.zip": {
+      "bytes": 1498949,
+      "sha256": "42d0f79e4d4ad91bd4c6ed0b50539da3a4536f60b510e7d8c9760caad947649a"
+    }
+  }
+}

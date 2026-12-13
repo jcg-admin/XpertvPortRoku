@@ -1,0 +1,31 @@
+{
+  "id": "xpr-integrated-0016",
+  "status": "provisional_active_not_canonical",
+  "checkpoint": "coord-0018",
+  "parent_coordination": "coord-0017",
+  "historical_baseline": "xpr-base-0001",
+  "historical_head": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "previous_integrated_head": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "head": "037c2e137543e379d26672486f69796af0e73fbb",
+  "tree": "ef5bddf3f46b72a2fabc27892b17d263128090a2",
+  "ref": "refs/heads/coord-0018-provisional",
+  "parents": [
+    "08439815e4e39e9436788c29a3c394321238dca7"
+  ],
+  "worker_local_heads": {
+    "W01": "c52648c3d58fc224db22ec9c96d09a601068f5f4",
+    "W02": "97c00892b5e299a5991aab0befc6a3c06ffb2378",
+    "W03": "f94d12fa8e9f14a1738ba7db1169cfbf1cab5d75"
+  },
+  "bundle": {
+    "path": "coord-0018-integrated.bundle",
+    "sha256": "b575b3614835111477a49dd138b71999edbe366f550479f19168aff0644198a7",
+    "prerequisite": "1c03939ffd9e06398843fd80c1218ef7a98b277f"
+  },
+  "canonical_promoted": false,
+  "limits": [
+    "Unified candidate not activated; 56/57 on current review",
+    "BLD07 remains open; three additional historical records identified",
+    "No PE/MSBuild/C#/BRS/BSC/Sphinx execution"
+  ]
+}

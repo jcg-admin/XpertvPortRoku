@@ -1,0 +1,13 @@
+Using CPython 3.13.5 interpreter at: /opt/pyvenv/bin/python
+warning: Resolving despite existing lockfile due to fork markers being disjoint with `requires-python`: `python_full_version == '3.12.*' and platform_machine == 'x86_64' and sys_platform == 'linux'` vs `python_full_version == '3.13.*'`
+  × No solution found when resolving dependencies for split (markers:
+  │ platform_machine == 'x86_64' and sys_platform == 'linux'):
+  ╰─▶ Because dncil was not found in the cache and xpertvportroku:analysis
+      depends on dncil==1.0.2, we can conclude that xpertvportroku:analysis's
+      requirements are unsatisfiable.
+      And because your project requires xpertvportroku:analysis, we can
+      conclude that your project's requirements are unsatisfiable.
+
+      hint: Packages were unavailable because the network was disabled. When
+      the network is disabled, registry packages may only be read from the
+      cache.

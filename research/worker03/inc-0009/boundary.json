@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dotnet": null,
+    "msbuild": null,
+    "mono": null,
+    "csc": null,
+    "brs": null,
+    "bsc": null,
+    "sphinx-build": null,
+    "uv": "/opt/pyvenv/bin/uv",
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+    "python3": "/opt/pyvenv/bin/python3"
+  },
+  "prior_private_tarballs_present": 34,
+  "new_originals": 0,
+  "new_custody_approvals": 0,
+  "new_installations": 0,
+  "python313_lock_generated": false,
+  "compiled_pe": 0,
+  "consumer_executions": 0,
+  "X01": "disabled",
+  "X02": "open_P0",
+  "X03": "open",
+  "W03-C5-04": "open",
+  "canonical": false
+}

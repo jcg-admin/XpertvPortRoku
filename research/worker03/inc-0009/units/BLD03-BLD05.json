@@ -1,0 +1,58 @@
+{
+  "id": "BLD03-BLD05",
+  "head": "037c2e137543e379d26672486f69796af0e73fbb",
+  "experimental_head": "142a38b1ec063c93cb5ae3701b007a33c6f0d588",
+  "patch_sha256": "b5d25c455cb76c7fb311aaed995e4b547d7be56f05f2e0411104932caa6dd828",
+  "changes": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0009-managed.md",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "7232f0a719f0c71a9359aedc983d9d1979a2b48f",
+        "sha256": "8faee2154d7a7b312ba340a889f9956a5ba76805cd6b5ba3ab3dd9c5cd9e8415",
+        "size": 328
+      }
+    },
+    {
+      "path": "build/declarative/managed_admission.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "51e2554ac6b2f5e3305fc9f70f7bb16992846af1",
+        "sha256": "6a1dd70707c19cd73a86cb6ac6b9c88f610b09ea0cade7b24b58142618d69131",
+        "size": 6348
+      }
+    },
+    {
+      "path": "build/declarative/test_managed_admission.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "6c1437e26cc2d5e1db7de3045d77dacda2c6f05e",
+        "sha256": "e57f78a1bc8d3fa2a3bcf8a8dc02f9781266c846dd202bfb158bd5ebe7886e2d",
+        "size": 2919
+      }
+    },
+    {
+      "path": "doc/channel/managed-build-admission.rst",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "c68a2b76f5f2fb81f0a121101a83d77346935257",
+        "sha256": "afeb441cdb10d052f8030169965ff6840f376bef639ff1dbe06b6a2e92e2d511",
+        "size": 1135
+      }
+    }
+  ],
+  "register": [
+    "build/declarative/managed_admission.py",
+    "build/declarative/test_managed_admission.py",
+    "doc/channel/managed-build-admission.rst",
+    ".agents/workspace/build-engineering/findings/worker03-inc0009-managed.md"
+  ]
+}
