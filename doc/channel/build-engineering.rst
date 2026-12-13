@@ -282,3 +282,18 @@ se autoriza sólo como entrada para optimized y diagnostic de esa
 revisión. No se acredita procedencia ni recurso de un nuevo PE.
 R05: PID 257/263 e idioma spa conservados, ordinal invertido en
 remultiplexado; no acredita selección de SceneGraph. BLD07 y X02 abiertas.
+
+Recepción modular de W03 (coord-0021)
+-----------------------------------
+
+Se recibieron 59 altas de inc-0009 y se comprobaron las 28 postimágenes
+propuestas en su referencia coord-0018. Se reprodujeron 68 contratos.
+BLD07 se concilia de forma independiente: versiones de una ruta,
+identidades de recuperación ancestrales y migración aditiva de Desktop.
+BLD04: el target histórico activo de W01 conserva el único mecanismo
+adjudicado de admisión. La fachada propuesta W03 debe delegar en él.
+BLD03/05: la capa propuesta se basa en el lector CLR anterior; debe
+reutilizar output_contract.py de W02 y resolver CLR-F02 antes de
+admisión definitiva. AP01--AP05 conserva su candidato, pendiente de
+conciliar invocaciones legacy y transición de política vigente.
+No hubo nuevas instalaciones, compilaciones PE ni ejecución de runtimes.

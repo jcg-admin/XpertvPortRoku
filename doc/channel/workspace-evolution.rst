@@ -30,3 +30,23 @@ una autoridad exige su propia identidad activa adjudicada; HEAD por sí
 solo no basta. Registrar productos después del commit real mediante el
 registrador de Worker-03, preservando los registros de Coordinación.
 No copiar el manifiesto experimental. BLD07 es independiente de X02.
+
+Conciliación coord-0021
+-----------------------
+
+Se reproduce el candidato modular sobre coord-0018: 68 contratos y
+12 actividades con 223 registros. La base vigente de preservación es
+coord-0020: 12 actividades y 279 registros. La migración Desktop agrega
+los diez campos faltantes y Frontera sin sustituir sus 33 registros.
+Se distinguen versiones de la misma ruta por revisión e identidad, no
+se admiten identificadores repetidos ni una versión duplicada.
+Se localizaron 102 registros adicionales cuya revisión declarada no
+contiene el objeto exacto; sus bytes sí son recuperables de commits
+ancestrales. La política conserva el registro original y vincula una
+revisión de almacenamiento comprobada, no una atribución de origen.
+Los registros ordinarios verifican también los bytes históricos.
+La autorización externa del SHA-256 de la política sigue siendo
+obligatoria. El arnés NativeListenerProbe.cs fue revisado estáticamente
+para su identidad exacta; no fue compilado ni ejecutado.
+Los cambios posteriores de rutas activas requieren nueva adjudicación.
+La transición AP propuesta sobre la huella anterior queda obsoleta.

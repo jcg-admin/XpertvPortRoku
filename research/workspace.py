@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -13,6 +14,8 @@ BASE = ".agents/workspace"
 REVIEWED = {
     "research/ilspy/Fixture.cs": "90867e400e59011fa6d50ef9ba33a775ccda87e3790e610a1611380883d4d019",
     "research/ilspy/Methods.cs": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf",
+    # Arnés STA revisado: loopback, puerto efímero, sin ejecución.
+    "research/worker02/inc-0011/NativeListenerProbe.cs": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
 }
 PRODUCT = {"XuperTV Roku vmanguangua fixed/installer/XuperTv" + stem + ".cs"
            for stem in ("Bridge", "Installer")}
@@ -26,7 +29,8 @@ location recovery access""".split()
 
 
 def git(root, *args):
-    return subprocess.check_output(["git", *args], cwd=root, text=True)
+    return subprocess.check_output(["git", *args], cwd=root, text=True,
+                                   env=dict(os.environ, GIT_NO_REPLACE_OBJECTS="1"))
 
 
 def require(ok, message):
@@ -102,13 +106,14 @@ def preserved(current, previous, activity):
 
 
 EVOLUTION_POLICY = "research/workspace-evolution.json"
-EVOLUTION_BASE = "037c2e137543e379d26672486f69796af0e73fbb"
+EVOLUTION_BASE = "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd"
 
 
 def blob_bytes(root, revision, rel):
     try:
         return subprocess.check_output(
-            ["git", "cat-file", "blob", revision + ":" + rel], cwd=root)
+            ["git", "cat-file", "blob", revision + ":" + rel], cwd=root,
+            env=dict(os.environ, GIT_NO_REPLACE_OBJECTS="1"))
     except subprocess.CalledProcessError as exc:
         raise ValueError(f"{rel}: objeto perdido en {revision}") from exc
 
@@ -131,7 +136,7 @@ def evolution_policy(root, history, expected_sha256=None):
     policy = json.loads(raw)
     require(policy["base"] == EVOLUTION_BASE and EVOLUTION_BASE in history,
             "base de autorización de evolución distinta")
-    require(policy["authority"] == "XPR-W03-BUILD-0018-01 / coord-0018",
+    require(policy["authority"] == "XPR-COORD-0021 / BLD07",
             "autoridad de evolución distinta")
     records = policy["records"]
     require(len({r["id"] for r in records}) == len(records),
@@ -149,6 +154,13 @@ def verify_artifact_bytes(root, path, item, history, policy=None):
         require(path.stat().st_size == item["size"], f"{rel}: size")
         require(hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"],
                 f"{rel}: sha256")
+        if (root / ".git").exists():
+            require(item["revision"] in history, f"{rel}: revisión perdida")
+            require(identity(blob_bytes(root, item["revision"], rel)) ==
+                    {"size": item["size"], "sha256": item["sha256"]},
+                    f"{rel}: identidad histórica distinta")
+            require(path.read_bytes() == blob_bytes(root, "HEAD", rel),
+                    f"{rel}: bytes activos difieren de HEAD")
         return
     # Se compara el registro completo con su identidad adjudicada.
     require(entry["record"] == item, f"{rel}: registro histórico distinto")
@@ -184,14 +196,17 @@ def inspect(root, folder, history, policy=None):
     readme = folder / "README.md"
     require(readme.is_file() and re.search(r"^#+ Frontera[ \t]*\n\s*[^#\s]", readme.read_text(), re.M),
             f"{name}: falta Frontera")
-    paths, ids = set(), set()
+    paths, ids, versions = set(), set(), set()
     for item in data["artifacts"]:
         fields(item, ARTIFACT, name)
         rel = item["path"]
         path = local(root, rel)
         require(path.is_file() and path != manifest, f"{name}: ruta {rel}")
         publishable(rel)
-        require(rel not in paths and item["id"] not in ids, f"{name}: identidad duplicada {rel}")
+        version = (rel, item["revision"], item["sha256"])
+        require(version not in versions and item["id"] not in ids,
+                f"{name}: identidad duplicada {rel}")
+        versions.add(version)
         paths.add(rel)
         ids.add(item["id"])
         if rel in REVIEWED:
@@ -233,6 +248,7 @@ def verify(root=ROOT, baseline=None, evolution_sha256=None):
     require(expected and len(expected) == len(actual) and set(expected) == actual,
             f"índice inconsistente {sorted(set(expected) ^ actual)}")
     count = 0
+    seen_ids = set()
     for name in expected:
         data = inspect(root, local(root, BASE+"/"+name), history, policy)
         if name in floor:
@@ -249,7 +265,15 @@ def verify(root=ROOT, baseline=None, evolution_sha256=None):
                             f"{name}: nuevo objeto no recuperable")
         if name in old:
             preserved(data, old[name], name)
+            current = {r["id"]: r for r in data["artifacts"]}
+            for record in old[name]["artifacts"]:
+                require(current[record["id"]] == record,
+                        f"{name}: registro previo modificado")
+        for record in data["artifacts"]:
+            require(record["id"] not in seen_ids, "identidad global duplicada")
+            seen_ids.add(record["id"])
         count += len(data["artifacts"])
+    require(set(policy) <= seen_ids, "registro adjudicado perdido")
     return len(actual), count
 
 

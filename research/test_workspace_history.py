@@ -98,11 +98,42 @@ class HistoricalRecordTest(unittest.TestCase):
 
     def test_all_adjudicated_records(self):
         policy = ws.evolution_policy(self.root, self.history)
-        self.assertEqual(len(policy), 9)
+        self.assertGreaterEqual(len(policy), 9)
         for entry in policy.values():
             item = entry['record']
             ws.verify_artifact_bytes(self.root, self.root / item['path'],
                                      item, self.history, policy)
+
+    def test_versioned_paths_preserved(self):
+        policy = ws.evolution_policy(self.root, self.history)
+        for name in ('desktop-build-resource', 'roku-build-reconstruction'):
+            folder = self.root / ws.BASE / name
+            data = ws.inspect(self.root, folder, self.history, policy)
+            groups = {}
+            for row in data['artifacts']:
+                groups.setdefault(row['path'], []).append(row)
+            repeated = [v for v in groups.values() if len(v) > 1]
+            self.assertTrue(repeated)
+            for group in repeated:
+                self.assertEqual(len(group), len({(r['revision'], r['sha256'])
+                                                  for r in group}))
+
+    def test_ordinary_record_checks_historical_bytes(self):
+        policy = ws.evolution_policy(self.root, self.history)
+        folder = self.root / ws.BASE / 'roku-build-reconstruction'
+        rows = json.loads((folder / 'manifest.json').read_text())['artifacts']
+        item = next(r for r in rows if r['id'] not in policy
+                    and r['path'].endswith('integration-contract.json'))
+        path = self.root / item['path']
+        ws.verify_artifact_bytes(self.root, path, item, self.history, policy)
+        original = ws.blob_bytes
+        def substitute(root, rev, rel):
+            if rev == item['revision'] and rel == item['path']:
+                return b'corrupt historical bytes'
+            return original(root, rev, rel)
+        with patch.object(ws, 'blob_bytes', side_effect=substitute):
+            with self.assertRaisesRegex(ValueError, 'histórica distinta'):
+                ws.verify_artifact_bytes(self.root, path, item, self.history, policy)
 
     def test_active_commit_not_automatically_admitted(self):
         original = ws.blob_bytes

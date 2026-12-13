@@ -460,3 +460,14 @@ recurso experimental autorizado sólo para revisión/perfil comprobados.
 Remultiplexados R05 reproducidos; BrightScript y PE pendientes.
 Últimos padres recibidos: W01 inc-0011, W02 inc-0011, W03 inc-0008.
 BLD07 abierto, X01 deshabilitada, X02 P0 y X03 abierta.
+
+Recepción formal coord-0021
+---------------------------
+
+W03 inc-0009 recibido; 59 altas, seis checksums y 28 postimágenes
+propuestas verificadas. Candidato modular reproducido sobre coord-0018.
+BLD07 conciliada independientemente de X02; se preservan las autoridades
+históricas y se verifica la política de evolución explícita. BLD04
+histórico ya activo (W01); fachada adicional pendiente de conciliación.
+AP01--AP05 y BLD03/05 no activadas. W03 inc-0009 es el último padre
+recibido. X01 deshabilitada, X02 P0, X03 abierta.
