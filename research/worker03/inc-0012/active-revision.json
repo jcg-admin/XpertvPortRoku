@@ -1,0 +1,47 @@
+{
+  "id": "xpr-integrated-0025",
+  "status": "provisional_active_not_canonical",
+  "checkpoint": "coord-0027",
+  "parent_coordination": "coord-0026",
+  "historical_baseline": "xpr-base-0001",
+  "historical_head": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "previous_integrated_head": "2ee618bf774ba5f15d9a013ddba1b32bf974fa14",
+  "head": "5a982c389cec4dac49448b258f5254cdfce6db62",
+  "tree": "d7ae73e729893f06b4c3c6beae2d7e2ebef288f7",
+  "ref": "refs/heads/coord-0027-provisional",
+  "parents": [
+    "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62"
+  ],
+  "worker_local_heads": {
+    "W01": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+    "W02": "4d9da58c6e6146baff31d33153a0988da9b6efff",
+    "W03": "85ee489a898a96a3712f766db85d1d3e10a35de9"
+  },
+  "bundle": {
+    "path": "coord-0027-integrated.bundle",
+    "sha256": "b1884c1217d85488fd3024ced7dd565161e2cef8798236d88aecea17094a2848",
+    "prerequisite": "1c03939ffd9e06398843fd80c1218ef7a98b277f"
+  },
+  "canonical_promoted": false,
+  "limits": [
+    "AP guarded implementation integrated; both private restores reproduced; real lot admissions and shared activation pending",
+    "six exact license notices and host provenance/authorization pending",
+    "R01–R05 as of coord-0026; callbacks/CurPos W03 logs preserved",
+    "BLD04 and PE32 v2 unchanged; four PE pending",
+    "no native Roku or Windows, no canonical promotion",
+    "BLD07 668 local records"
+  ],
+  "workspace_policy": {
+    "id": "XPR-COORD-0027-BLD07",
+    "baseline": "2ee618bf774ba5f15d9a013ddba1b32bf974fa14",
+    "policy_path": "research/workspace-evolution.json",
+    "policy_sha256": "465ae206cea92c73415cac6c62517a3e8b482449188a96c55587f9559a589ede",
+    "policy_records": 139,
+    "effective_commit": "5a982c389cec4dac49448b258f5254cdfce6db62",
+    "prior_records": 605,
+    "records": 668,
+    "prior_policy_sha256": "a9d579105caff6314fe98d3321b1dc794f6e14d02827e10a41d9b58a38e9ca87",
+    "transition": "Integrate guarded AP implementation and reconcile exact active identities against coord-0026; preserve historical records. No actual lot approvals.",
+    "boundaries": "Local Git identity, not external custody or legal approval"
+  }
+}

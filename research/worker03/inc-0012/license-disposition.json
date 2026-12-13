@@ -1,0 +1,77 @@
+{
+  "originals": 248,
+  "named_notices": 240,
+  "full_notice_in_README": 2,
+  "partial_notice": 1,
+  "no_exact_notice": 5,
+  "unresolved_unique": 6,
+  "notices": {
+    "npm/085b074208ed5b550285d5e0/buffer-alloc-1.2.0.tgz": {
+      "license": "MIT",
+      "original_notice_status": "declared_MIT_no_exact_notice_text_found",
+      "disposition": "pending_exact_notice",
+      "lots": [
+        "brs"
+      ]
+    },
+    "npm/4c433688c20441d276ca33c9/buffer-alloc-unsafe-1.1.0.tgz": {
+      "license": "MIT",
+      "original_notice_status": "declared_MIT_no_exact_notice_text_found",
+      "disposition": "pending_exact_notice",
+      "lots": [
+        "brs"
+      ]
+    },
+    "npm/4fbcdec4d0708a26823860e0/buffer-fill-1.0.0.tgz": {
+      "license": "MIT",
+      "original_notice_status": "declared_MIT_no_exact_notice_text_found",
+      "disposition": "pending_exact_notice",
+      "lots": [
+        "brs"
+      ]
+    },
+    "npm/54b82121634ce842d0ce8ef3/isarray-1.0.0.tgz": {
+      "license": "MIT",
+      "original_notice_status": "full_MIT_text_and_copyright_in_original_README",
+      "disposition": "original_README_notice_verified",
+      "lots": [
+        "brs",
+        "bsc"
+      ]
+    },
+    "npm/71d6b824a0b145e0d715746a/memory-fs-0.4.1.tgz": {
+      "license": "MIT",
+      "original_notice_status": "copyright_and_MIT_reference_in_original_README",
+      "disposition": "pending_exact_notice",
+      "lots": [
+        "brs"
+      ]
+    },
+    "npm/749ea806be5243555277daa4/errno-0.1.8.tgz": {
+      "license": "MIT",
+      "original_notice_status": "full_MIT_text_and_copyright_in_original_README",
+      "disposition": "original_README_notice_verified",
+      "lots": [
+        "brs"
+      ]
+    },
+    "npm/f793eed505d0bebb86121bfa/truncate-utf8-bytes-1.0.2.tgz": {
+      "license": "WTFPL",
+      "original_notice_status": "declared_MIT_no_exact_notice_text_found",
+      "disposition": "pending_exact_notice",
+      "lots": [
+        "brs"
+      ],
+      "corrected_description": "declared_WTFPL_no_exact_notice_text_found"
+    },
+    "npm/00a1abe2abc78abcb145bd7d/require-relative-0.8.7.tgz": {
+      "license": "MIT",
+      "original_notice_status": "declared_MIT_no_exact_notice_text_found",
+      "disposition": "pending_exact_notice",
+      "lots": [
+        "bsc"
+      ]
+    }
+  },
+  "legal_approval": false
+}

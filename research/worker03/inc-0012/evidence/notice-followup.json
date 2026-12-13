@@ -1,0 +1,165 @@
+{
+  "authority_sha256": "9388b54375bfdc7425205075fb8e6b64fc3cfdbf8b30c6ba4f745a1fba5ef0e5",
+  "exact_notices_pending": 6,
+  "new_exact_notice_bytes_recovered": 0,
+  "legal_approval": false,
+  "records": [
+    {
+      "name": "buffer-alloc",
+      "version": "1.2.0",
+      "path": "npm/085b074208ed5b550285d5e0/buffer-alloc-1.2.0.tgz",
+      "tar_sha256": "98bdbfedcf3375f1d60ecbc715a2ea8b6ed37cf82d4f05f8517cbb3d16599d8c",
+      "license": "MIT",
+      "readme_identities": [
+        {
+          "path": "package/readme.md",
+          "sha256": "84842655309217474329ece059c2d1941d35bc29e4b34baa702c61951d7e20f5"
+        }
+      ],
+      "gitHead_present": false,
+      "exact_tag_candidate": "https://github.com/LinusU/buffer-alloc/tree/v1.2.0",
+      "exact_tag_result": "unavailable_via_web_retrieval_not_proof_tag_absent",
+      "registry_version_url": "https://registry.npmjs.org/buffer-alloc/1.2.0",
+      "registry_result": "unavailable_via_web_retrieval",
+      "exact_notice_recovered": false,
+      "lots": [
+        "brs"
+      ],
+      "internal_use": "request_direction_disposition",
+      "redistribution": "not_admitted",
+      "historical_description_preserved": "declared_MIT_no_exact_notice_text_found",
+      "current_description": "declared_MIT_no_exact_notice_text_found"
+    },
+    {
+      "name": "buffer-alloc-unsafe",
+      "version": "1.1.0",
+      "path": "npm/4c433688c20441d276ca33c9/buffer-alloc-unsafe-1.1.0.tgz",
+      "tar_sha256": "7edd593f063d0e46d8dacc4f47dbe0ac77fcca161beea9c8e1948293ea5d8092",
+      "license": "MIT",
+      "readme_identities": [
+        {
+          "path": "package/readme.md",
+          "sha256": "965f6d7b3de0559bac1d54fa1bc6320139593feb9e82a2d3258fdcbd729b627b"
+        }
+      ],
+      "gitHead_present": false,
+      "exact_tag_candidate": "https://github.com/LinusU/buffer-alloc-unsafe/tree/v1.1.0",
+      "exact_tag_result": "unavailable_via_web_retrieval_not_proof_tag_absent",
+      "registry_version_url": "https://registry.npmjs.org/buffer-alloc-unsafe/1.1.0",
+      "registry_result": "unavailable_via_web_retrieval",
+      "exact_notice_recovered": false,
+      "lots": [
+        "brs"
+      ],
+      "internal_use": "request_direction_disposition",
+      "redistribution": "not_admitted",
+      "historical_description_preserved": "declared_MIT_no_exact_notice_text_found",
+      "current_description": "declared_MIT_no_exact_notice_text_found"
+    },
+    {
+      "name": "buffer-fill",
+      "version": "1.0.0",
+      "path": "npm/4fbcdec4d0708a26823860e0/buffer-fill-1.0.0.tgz",
+      "tar_sha256": "8177e3071eb122bf82db0c85130c063dd7341ff18a53d5dcf045b492b17b97ee",
+      "license": "MIT",
+      "readme_identities": [
+        {
+          "path": "package/readme.md",
+          "sha256": "9a9f187c854f7b9c481eba59b90328668b7298f8208300cb642e985843815b40"
+        }
+      ],
+      "gitHead_present": false,
+      "exact_tag_candidate": "https://github.com/LinusU/buffer-fill/tree/v1.0.0",
+      "exact_tag_result": "unavailable_via_web_retrieval_not_proof_tag_absent",
+      "registry_version_url": "https://registry.npmjs.org/buffer-fill/1.0.0",
+      "registry_result": "unavailable_via_web_retrieval",
+      "exact_notice_recovered": false,
+      "lots": [
+        "brs"
+      ],
+      "internal_use": "request_direction_disposition",
+      "redistribution": "not_admitted",
+      "historical_description_preserved": "declared_MIT_no_exact_notice_text_found",
+      "current_description": "declared_MIT_no_exact_notice_text_found"
+    },
+    {
+      "name": "memory-fs",
+      "version": "0.4.1",
+      "path": "npm/71d6b824a0b145e0d715746a/memory-fs-0.4.1.tgz",
+      "tar_sha256": "2bd91d722af49b652d69c466dba2a3fcf935e35a40b69e1043a20054e61d46df",
+      "license": "MIT",
+      "readme_identities": [
+        {
+          "path": "package/README.md",
+          "sha256": "d25b39e52c84a0748d6435fa9308e7fd0004fdb23e4bfb0407507294a9c95fc8"
+        }
+      ],
+      "gitHead_present": false,
+      "exact_tag_candidate": "https://github.com/webpack/memory-fs/tree/v0.4.1",
+      "exact_tag_result": "unavailable_via_web_retrieval_not_proof_tag_absent",
+      "registry_version_url": "https://registry.npmjs.org/memory-fs/0.4.1",
+      "registry_result": "unavailable_via_web_retrieval",
+      "exact_notice_recovered": false,
+      "lots": [
+        "brs"
+      ],
+      "internal_use": "request_direction_disposition",
+      "redistribution": "not_admitted",
+      "historical_description_preserved": "copyright_and_MIT_reference_in_original_README",
+      "current_description": "copyright_and_MIT_reference_in_original_README"
+    },
+    {
+      "name": "truncate-utf8-bytes",
+      "version": "1.0.2",
+      "path": "npm/f793eed505d0bebb86121bfa/truncate-utf8-bytes-1.0.2.tgz",
+      "tar_sha256": "317ae6326a50e6c63b6325e9d7d90881382fd22b6351c546c3f36be58eabeb64",
+      "license": "WTFPL",
+      "readme_identities": [
+        {
+          "path": "package/README.md",
+          "sha256": "59c44d27c11e230ea53388aab67fb4391461ad2ce3c9707d88acf0cba7aa4637"
+        }
+      ],
+      "gitHead_present": false,
+      "exact_tag_candidate": "https://github.com/parshap/truncate-utf8-bytes/tree/v1.0.2",
+      "exact_tag_result": "unavailable_via_web_retrieval_not_proof_tag_absent",
+      "registry_version_url": "https://registry.npmjs.org/truncate-utf8-bytes/1.0.2",
+      "registry_result": "unavailable_via_web_retrieval",
+      "exact_notice_recovered": false,
+      "lots": [
+        "brs"
+      ],
+      "internal_use": "request_direction_disposition",
+      "redistribution": "not_admitted",
+      "historical_description_preserved": "declared_MIT_no_exact_notice_text_found",
+      "current_description": "declared_WTFPL_no_exact_notice_text_found"
+    },
+    {
+      "name": "require-relative",
+      "version": "0.8.7",
+      "path": "npm/00a1abe2abc78abcb145bd7d/require-relative-0.8.7.tgz",
+      "tar_sha256": "d3f51f15b25309fe88c7e3b88ddfc5b4d8a02b3a90bd57d6109e9c19438b4723",
+      "license": "MIT",
+      "readme_identities": [
+        {
+          "path": "package/README.md",
+          "sha256": "e62674041e39e559722ffd267c165be0a27455ce07c506a1849729cf99fe37d9"
+        }
+      ],
+      "gitHead_present": false,
+      "exact_tag_candidate": "https://github.com/kamicane/require-relative/tree/v0.8.7",
+      "exact_tag_result": "unavailable_via_web_retrieval_not_proof_tag_absent",
+      "registry_version_url": "https://registry.npmjs.org/require-relative/0.8.7",
+      "registry_result": "unavailable_via_web_retrieval",
+      "exact_notice_recovered": false,
+      "lots": [
+        "bsc"
+      ],
+      "internal_use": "request_direction_disposition",
+      "redistribution": "not_admitted",
+      "historical_description_preserved": "declared_MIT_no_exact_notice_text_found",
+      "current_description": "declared_MIT_no_exact_notice_text_found"
+    }
+  ],
+  "limits": "Default branch and third-party notice lists do not prove attribution to exact package versions. No invented copyright or notice text."
+}

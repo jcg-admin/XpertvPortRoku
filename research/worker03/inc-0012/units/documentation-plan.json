@@ -1,0 +1,31 @@
+{
+  "head": "5a982c389cec4dac49448b258f5254cdfce6db62",
+  "provenance": "XPR-W03-BUILD-0027-01",
+  "state": "candidate_pending_coordination",
+  "changes": [
+    {
+      "path": "doc/channel/host-provenance.rst",
+      "before": null,
+      "after": {
+        "sha256": "7c564faf90d7f27ceba4cebac1913b4a952b0c11e3b7b4d749a8bb2bb71fe396",
+        "size": 3679,
+        "mode": "100644"
+      }
+    },
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0012.md",
+      "before": null,
+      "after": {
+        "sha256": "73f07b765d6a7adc0a446ad2dd6a29138f361530c268c6e63e8c02d820be8bcb",
+        "size": 1391,
+        "mode": "100644"
+      }
+    }
+  ],
+  "register": [
+    "doc/channel/host-provenance.rst",
+    ".agents/workspace/build-engineering/findings/worker03-inc0012.md"
+  ],
+  "patch_sha256": "505f2fad912d7ffbb3beb703eb4dc272ad3e84ad3084f2d9857bc90d6fda7973",
+  "index_link": "Coordination must add new doc to Sphinx index and adjudicate any registered active identity changes."
+}

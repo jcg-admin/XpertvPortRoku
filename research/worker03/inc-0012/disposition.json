@@ -1,0 +1,47 @@
+{
+  "worker": "W03",
+  "increment": "worker-03-inc-0011",
+  "receipt": "accepted provisional authentic merge; external worker verification JSON listed but unavailable for byte verification",
+  "worker_head": "85ee489a898a96a3712f766db85d1d3e10a35de9",
+  "AP01-AP05": "implementation integrated with coordinator Node environment fix; no real normal-install or shared-activation approvals issued",
+  "patch": "18 pre/post identities checked against original base; toolchain.rst reconciled with W01; two Node modules and added tests hardened; historical W03 candidate untouched",
+  "runtime": {
+    "original_contracts": 71,
+    "integrated_contracts": 73,
+    "private_restores": 2,
+    "tree_entries": {
+      "brs": 2046,
+      "bsc": 2643
+    },
+    "tree_identities_match": true,
+    "host_snapshot_matches": true,
+    "bsc_current_channel_exit": 0,
+    "pending_proposals_rejected": true,
+    "dependency_mutation_rejected": true
+  },
+  "license": {
+    "originals": 248,
+    "named_notices": 240,
+    "full_readme_notices": 2,
+    "partial": 1,
+    "missing_exact": 5,
+    "pending_unique": 6,
+    "truncate_utf8_bytes": "WTFPL declaration; descriptive MIT label corrected",
+    "legal_approval": false
+  },
+  "host": "observed executable and ABI match W03; npm receipt is not host provenance; external approval pending",
+  "limits": "No actual shared activation, no .NET/PE, no Python 3.13 lock, no online security audit, no native Roku/Windows. Q03 callback/CurPos original W03 logs preserved; not re-executed in this reception. X01 disabled X02 open P0 X03 open W03-C5-04 open. No N4 integral/N5/canonical.",
+  "BLD07": {
+    "id": "XPR-COORD-0027-BLD07",
+    "baseline": "2ee618bf774ba5f15d9a013ddba1b32bf974fa14",
+    "policy_path": "research/workspace-evolution.json",
+    "policy_sha256": "465ae206cea92c73415cac6c62517a3e8b482449188a96c55587f9559a589ede",
+    "policy_records": 139,
+    "effective_commit": "5a982c389cec4dac49448b258f5254cdfce6db62",
+    "prior_records": 605,
+    "records": 668,
+    "prior_policy_sha256": "a9d579105caff6314fe98d3321b1dc794f6e14d02827e10a41d9b58a38e9ca87",
+    "transition": "Integrate guarded AP implementation and reconcile exact active identities against coord-0026; preserve historical records. No actual lot approvals.",
+    "boundaries": "Local Git identity, not external custody or legal approval"
+  }
+}

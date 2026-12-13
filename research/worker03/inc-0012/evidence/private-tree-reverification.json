@@ -1,0 +1,28 @@
+{
+  "brs": {
+    "path": "/mnt/data/xpr-c25/private-restores/brs",
+    "tree_sha256": "3d5a5e74a85933078ba21c65ecde557d7634c252f58337f0ec1e7afca7d33eb3",
+    "entries": 2046,
+    "lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+    "instances": 187,
+    "matches_adjudicated_tree": true,
+    "matches_adjudicated_lock": true,
+    "host_matches_prior": true,
+    "cli_sha256": "fb7709e25fcca7184051c377f0b381d0ecda1783ca364e96f7279c6f6e82569d",
+    "consumer_executed": false,
+    "restore_repeated": false
+  },
+  "bsc": {
+    "path": "/mnt/data/xpr-c25/private-restores/bsc",
+    "tree_sha256": "aed2cae39926b5c0316bd982c3d9b12af947e01610e74b2df29691a6b83c7f77",
+    "entries": 2643,
+    "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+    "instances": 103,
+    "matches_adjudicated_tree": true,
+    "matches_adjudicated_lock": true,
+    "host_matches_prior": true,
+    "cli_sha256": "618109b9de3f6feacad0a1d35b68f52682428e37a2ae9440d3d2d14699e16a08",
+    "consumer_executed": false,
+    "restore_repeated": false
+  }
+}
