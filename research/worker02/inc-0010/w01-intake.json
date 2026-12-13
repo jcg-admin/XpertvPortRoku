@@ -1,0 +1,36 @@
+{
+  "archive_sha256": "4c6a3e171114034c298c95c81c1a698b970a2a237c03125e4960b78e40b9a3c5",
+  "checksums_verified": 6,
+  "worker01_head": "3c4e71def0b9e58a867e843d29bb7f39597b15a0",
+  "worker01_tree": "e8fbc509f9bcbd6d410ce6dbc6c544a77d474abc",
+  "package_results": {
+    "path": "research/worker01/inc-0009/package-results.json",
+    "operation": "add",
+    "before": null,
+    "after": {
+      "mode": "100644",
+      "blob": "dc02f25c1206e99a118dda14a5ba3e1eb05ad5b3",
+      "sha256": "c4e74e8ee725c818861c33f87627f47f46645167c18166ee970903f840825a2d"
+    },
+    "recovery": "worker-01-inc-0009.bundle"
+  },
+  "builds": [
+    {
+      "kind": "local",
+      "revision": "2eb0c34db5a7731906fabbeff70cb10de9890f66",
+      "package": {
+        "bytes": 1498949,
+        "sha256": "8e9bf282aa0542b19d82f1668d7673126bc03518e860a14d2b46b46768229ef3"
+      }
+    },
+    {
+      "kind": "integrated",
+      "revision": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+      "package": {
+        "bytes": 1498949,
+        "sha256": "42d0f79e4d4ad91bd4c6ed0b50539da3a4536f60b510e7d8c9760caad947649a"
+      }
+    }
+  ],
+  "scope": "Archive checksums and exact result postimage verified; W01 full bundle recovery not attempted because its prerequisite is absent in W02 local tree."
+}
