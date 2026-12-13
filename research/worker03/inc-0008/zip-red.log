@@ -1,0 +1,77 @@
+EEEEEEE
+======================================================================
+ERROR: test_duplicate (test_autonomous.AutonomousTest.test_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 47, in test_duplicate
+    channel.packages.build_with_metadata(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'build_with_metadata'
+
+======================================================================
+ERROR: test_exact_metadata (test_autonomous.AutonomousTest.test_exact_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 31, in test_exact_metadata
+    channel.packages.build_with_metadata(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'build_with_metadata'
+
+======================================================================
+ERROR: test_existing_destination (test_autonomous.AutonomousTest.test_existing_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 72, in test_existing_destination
+    channel.pack_historical(ROOT, 'XuperTV-v3-fixed.zip', self.out)
+    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'pack_historical'
+
+======================================================================
+ERROR: test_final_digest_failure_not_published (test_autonomous.AutonomousTest.test_final_digest_failure_not_published)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 63, in test_final_digest_failure_not_published
+    with patch.object(channel.packages, 'build_with_metadata',
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      side_effect=lambda *args: args[2].write_bytes(b'bad')):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1497, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1467, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'packages' from '/mnt/data/xpr-c15/candidate/research/packages.py'> does not have the attribute 'build_with_metadata'
+
+======================================================================
+ERROR: test_unsafe_path (test_autonomous.AutonomousTest.test_unsafe_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 53, in test_unsafe_path
+    channel.packages.build_with_metadata(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'build_with_metadata'
+
+======================================================================
+ERROR: test_unsupported_metadata (test_autonomous.AutonomousTest.test_unsupported_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 59, in test_unsupported_metadata
+    channel.packages.build_with_metadata(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'build_with_metadata'
+
+======================================================================
+ERROR: test_wrong_blob (test_autonomous.AutonomousTest.test_wrong_blob)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 41, in test_wrong_blob
+    channel.packages.build_with_metadata(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'packages' has no attribute 'build_with_metadata'
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+FAILED (errors=7)

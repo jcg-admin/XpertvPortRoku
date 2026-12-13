@@ -1,0 +1,14 @@
+...E.....
+======================================================================
+ERROR: test_expected_hash_not_published (test_autonomous.AutonomousTest.test_expected_hash_not_published)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 85, in test_expected_hash_not_published
+    channel.pack(stage, self.out, manifest, expected_sha256='0'*64)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: pack() got an unexpected keyword argument 'expected_sha256'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.016s
+
+FAILED (errors=1)

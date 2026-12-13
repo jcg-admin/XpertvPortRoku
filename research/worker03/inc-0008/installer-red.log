@@ -1,0 +1,14 @@
+....F...
+======================================================================
+FAIL: test_installer_dependency (test_autonomous.AutonomousTest.test_installer_dependency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c15/candidate/build/declarative/test_autonomous.py", line 80, in test_installer_dependency
+    self.assertEqual(target.get('DependsOnTargets'), 'BuildChannelResource')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'BuildChannelResource'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+FAILED (failures=1)
