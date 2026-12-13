@@ -1,0 +1,88 @@
+{
+  "fixtures": {
+    "forward": "cfa61ee6e16e023be4cbe7cc91146093911229644f7633a9f1582b1c1bad3bfd",
+    "remaining": "825f701066138a43a2af80ca67fa9e0addcbe053586a6a24695f272bb6c4c4a0",
+    "reverse": "84bb0add17777e51eb5f44f005c4b815051ced5a7179d1f278c5b6f18db54ca2"
+  },
+  "integrated": "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd",
+  "limits": [
+    "AA doubles at Video/node/event and playback boundaries",
+    "native identifiers synthetic, not derived from PID",
+    "no actual task scheduler, transport, or native SceneGraph",
+    "direct ApplyAudioChoice with stale choice does not establish UI reachability"
+  ],
+  "local": "fe9a883e8cad53415a716e5a06559ab9873a16ac",
+  "programs": {
+    "audio-choice.brs": {
+      "cases": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "routines": {
+        "ApplyAudioChoice": "b3c090bc80b75d12de5fd1bb693348c68efe8350486121db37b14bd6b97ca965",
+        "AudioTokenPenalty": "e448094865362939cf87794587af7f1bcfdc90242321d02df0f29e4fcae0a7c8",
+        "AutoSelectSpanishAudio": "347318b031d6733ae10c924d1975648a4575f41417128a64224957545d8d908f",
+        "CurPos": "d76f403e96e48683057133f1ca547f279cba78b1aeed9c08c27bb1f3c3a96fe2",
+        "GetActiveAudioTrackId": "ad6e1095674e5bf1e021e584c9687faf390d49d4bfb49aa5dbcd8a6fe8c47443",
+        "GetAudioChoices": "020725c6ec5253953c02b89ff40ad9386d241ccd51ffb034bc58d2a61d60ef00",
+        "LangName": "ba47328d0eb60acf856b7e7e1b852b582d9c58422d204135fff525954b639061",
+        "OnAvailableAudioTracks": "9b820e50e1c17b04fa747a647bf790034a5bfc470e0cdb53ca7bba03dad93596",
+        "OnTsProxyTracks": "1ce399c22953d6426a21f2068d4bb25eb42ff9e6aabd843ebaeb9ae73dade27c",
+        "SafeStr": "83a1ab01ef04604eb6b8242540576043c0f376d259099b2925d9b5f8d6fc8772",
+        "SingleLangName": "5a865c01f5d3b27ab48749eb3d9ee68fe59cabde192e8c19d087a3483169ceab",
+        "VodVariantAudioTokens": "1f7f52752a3bc541fd83de4afe499eaed07ed2f7c4e45820ad4b4a7dc2fd4ca9",
+        "VodVariantLabel": "653d527965efa7fbbb87ab7bc49ab871f5f7f89e7504a2065fb3b00f4bf83b91"
+      },
+      "sha256": "1ff4f4f797453c76346d9f85b42da717ad7da2e58c607b189fe45f81b9f865ce"
+    },
+    "audio-pmt-transition.brs": {
+      "cases": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "routines": {
+        "BuildMpeg2CrcTable": "7d466378fbfa80f332989b23c9b48a7b86a2e230c63ce9547233a7cf35367954",
+        "ComputeMpeg2Crc32": "c2470ea7ed7bff1deec89baa17da4273aa92ec2a8dc30b534771ec6ac9bc851e",
+        "ExtractIso639Lang": "b5c1e954299ff939e048a36541924157e6bed76824c6b7e62c1a0524a5b55c8d",
+        "IsAudioEs": "1723c344feb9457d9e043093ea232a5e671d7a1c3d8e59ff010b8495f5b87060",
+        "LongToInt": "98af533d55b436dd67b454c4df6f64ec25be701c999d9d037ded5c37478436fd",
+        "ParsePatPmtPid": "4fea9d89983273d5179549b11a54c9159c1166a462f96a0192a199a01fccef9d",
+        "PatchPmtPacket": "1172d667d6a4b875385117a1e19aafaee6c9fb8c092487c743dd7ef99d6d1375",
+        "ProxyAudioPenalty": "da0e82a7a27a804e1868edb7b8fdd5b2714f7292b5e83655ab896889a586d225",
+        "ScanAndPatchChunk": "67975270592d1c9c20277ed7386730e5328bfd61eeade7a2d2fcea5b068e0845",
+        "ValidDescriptors": "f344799aac6370870a132b31ad2c5bb0f980098d2b9c9f53ed7bfbc826971ba2"
+      },
+      "sha256": "b780fd90ac18cfcde352636581097dca271b28b9fee03cfc2901e02dcfda3535"
+    }
+  },
+  "source_identities": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "bytes": 112119,
+      "sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": {
+      "bytes": 30322,
+      "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml": {
+      "bytes": 862,
+      "sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7"
+    },
+    "XuperTV Roku vmanguangua fixed/source/d29a3.brs": {
+      "bytes": 1997,
+      "sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481"
+    }
+  },
+  "state": "prepared_not_executed"
+}

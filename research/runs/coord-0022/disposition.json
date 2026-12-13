@@ -1,0 +1,35 @@
+{
+  "checkpoint": "coord-0022",
+  "status": "provisional integration",
+  "workers": {
+    "W01": {
+      "checkpoint": "inc-0012",
+      "audio": "derived bytes, PSI report and programs regenerated exactly",
+      "prepared": 15,
+      "controls": 8,
+      "candidates": 6,
+      "pending_observation": "A09",
+      "executed_brs": 0,
+      "historical_target": "unchanged"
+    },
+    "W02": {
+      "checkpoint": "inc-0012",
+      "F02": "resolved within PE32 bounded structural fixture scope",
+      "new_tests": 12,
+      "regressions": 10,
+      "optimized_tests": 22,
+      "preparation_tests": 2,
+      "prepared_priorities": 27,
+      "historical_generated_equivalence": false,
+      "L5": 130,
+      "L6": 34,
+      "promotions": 0,
+      "verifier": "output_contract_v2.py; candidate post-build, not emitted PE provenance"
+    }
+  },
+  "decision": "No redundant builds or harnesses; run prepared consumers when qualified; preserve blocked contracts; do not generate administrative increments.",
+  "limits": [
+    "No MSBuild, C#, Windows Forms, brs/bsc or Roku OS execution.",
+    "BLD07 local evolution only; no AP activation."
+  ]
+}

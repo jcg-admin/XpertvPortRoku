@@ -1,0 +1,27 @@
+{
+  "id": "XPR-BLD-CLR-F02",
+  "original": {
+    "bytes": 39424,
+    "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243"
+  },
+  "offset": 14576,
+  "old_declared_size": 5472,
+  "mutated_declared_size": 0,
+  "mutant": {
+    "bytes": 39424,
+    "sha256": "f177ec7e5dfd8592bf7b0514eb19293b9ff53f1a552d4f17c0e4dfa769157590"
+  },
+  "observed": {
+    "manifest_resources": 0,
+    "directory": [
+      0,
+      0
+    ],
+    "image": {
+      "bytes": 39424,
+      "sha256": "f177ec7e5dfd8592bf7b0514eb19293b9ff53f1a552d4f17c0e4dfa769157590"
+    }
+  },
+  "expected": "reject malformed metadata before absence claim",
+  "limits": "Historical PE32 mutated in memory; not a candidate compilation or production defect"
+}

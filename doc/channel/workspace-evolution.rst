@@ -50,3 +50,13 @@ obligatoria. El arnés NativeListenerProbe.cs fue revisado estáticamente
 para su identidad exacta; no fue compilado ni ejecutado.
 Los cambios posteriores de rutas activas requieren nueva adjudicación.
 La transición AP propuesta sobre la huella anterior queda obsoleta.
+
+Continuidad coord-0022
+----------------------
+
+Las autoridades evolucionadas de W01 y W02 fueron verificadas contra
+sus preimágenes, y conciliadas con la revisión vigente. Se conservan
+los registros históricos y sus revisiones efectivas de almacenamiento.
+El digest externo actualizado se entrega en policy-authority.json;
+la base de preservación no se modifica. No se aplica la transición AP
+anterior. La verificación local no acredita custodia externa.

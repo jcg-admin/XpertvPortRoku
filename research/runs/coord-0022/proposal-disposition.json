@@ -1,0 +1,82 @@
+[
+  {
+    "path": "doc/channel/build-engineering.rst",
+    "original_preimage": {
+      "size": 15214,
+      "sha256": "03ada600bd887a647cd9f98c81575d176100089cf3250119b69eec3968a7f73e"
+    },
+    "original_postimage": {
+      "size": 15787,
+      "sha256": "a31c065eccf1f07644d26c49ef70eed09f2279d26831af331ef910b3e8b5d608"
+    },
+    "current_preimage": {
+      "size": 16057,
+      "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+    },
+    "integrated_postimage": {
+      "size": 16658,
+      "sha256": "36708e49443c07e0cecb6890990441f406f68703962aab6a9a36d40f347a75b1"
+    },
+    "disposition": "verified proposal; append reconciled with BLD07 status"
+  },
+  {
+    "path": "doc/project_manager/dashboard.rst",
+    "original_preimage": {
+      "size": 26868,
+      "sha256": "05e13e6eb9df958da0b7f421c4f728f828a5a1bb0cc397e92bbff1625815a2a6"
+    },
+    "original_postimage": {
+      "size": 27353,
+      "sha256": "b41343c64855f8cf53dd158342e6c9150c4caee7a317223c4b444c53ce784336"
+    },
+    "current_preimage": {
+      "size": 27403,
+      "sha256": "fb5c2db39e5fc7ebc2d2dd472e4185ded8eb6bdbf7afe94c9a53a333b457d1c4"
+    },
+    "integrated_postimage": {
+      "size": 27909,
+      "sha256": "f72431d14d8bd5816795be0aecfc23ffa3a923ebb2c2b8ee8f9e71190ec6c22c"
+    },
+    "disposition": "verified proposal; append reconciled with BLD07 status"
+  },
+  {
+    "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+    "original_preimage": {
+      "size": 1712,
+      "sha256": "41fd8d9c76f47ec2db0e8668a779ded186e1b4275795ec8df8b235ebbd07e98d"
+    },
+    "original_postimage": {
+      "size": 2401,
+      "sha256": "928c92bf5a580f6a844448bee879ea0f849872cd9068db80c8e115b8ffcf1093"
+    },
+    "current_preimage": {
+      "size": 1712,
+      "sha256": "41fd8d9c76f47ec2db0e8668a779ded186e1b4275795ec8df8b235ebbd07e98d"
+    },
+    "integrated_postimage": {
+      "size": 2433,
+      "sha256": "6a6d298440bfec3be261db08207c2c488bc3b8a30c781de7a010f5e1bcb9c2e9"
+    },
+    "disposition": "verified proposal; append reconciled with BLD07 status"
+  },
+  {
+    "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+    "original_preimage": {
+      "size": 757,
+      "sha256": "687204835ebb9e35d0e755a1c0c7094fcbe774005ea887864888794245e86c2d"
+    },
+    "original_postimage": {
+      "size": 1396,
+      "sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18"
+    },
+    "current_preimage": {
+      "size": 757,
+      "sha256": "687204835ebb9e35d0e755a1c0c7094fcbe774005ea887864888794245e86c2d"
+    },
+    "integrated_postimage": {
+      "size": 1396,
+      "sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18"
+    },
+    "disposition": "verified and appended"
+  }
+]

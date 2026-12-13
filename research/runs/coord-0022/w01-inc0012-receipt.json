@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "archive_sha256": "22091094d5e7935ec2c61d504a77102b31a8f214a80bac0fc384457c09e38cb4",
+  "parent": "fe9a883e8cad53415a716e5a06559ab9873a16ac",
+  "head": "917b42caf6edb7692de80f31612ff97ad5b7ae4d",
+  "tree": "14f0ed4884cde8e82cbd49de82e1b61d2d598668",
+  "changes": 19,
+  "checksums": 6,
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "reference": {
+    "id": "xpr-integrated-0018",
+    "head": "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd",
+    "tree": "22095eaa737de5775269a91130f213cdfd8769c1",
+    "checkpoint": "coord-0020",
+    "archive_sha256": "e027ac29c00498f4d9e11d2083b760176b2a6387853b313a838146d891eadc2a",
+    "verification": "full_independent_recovery",
+    "verified_paths": 1078,
+    "full_recovery": true
+  }
+}

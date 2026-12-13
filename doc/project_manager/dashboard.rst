@@ -471,3 +471,27 @@ históricas y se verifica la política de evolución explícita. BLD04
 histórico ya activo (W01); fachada adicional pendiente de conciliación.
 AP01--AP05 y BLD03/05 no activadas. W03 inc-0009 es el último padre
 recibido. X01 deshabilitada, X02 P0, X03 abierta.
+
+Continuidad funcional candidata W01 inc-0012
+--------------------------------------------
+
+R05: derivado de pista única y tres PMT inspeccionadas con CRC válido.
+Se identifican fronteras de ordinal, ID nativo, PID, nodo y generación.
+15 casos preparados en dos programas reales, no ejecutados.
+Se conservan target histórico y recurso experimental autorizados en
+coord-0020; no otra construcción. X02 P0 y X03 abiertas; BLD07 verificada localmente;
+X01 deshabilitada. Recepción formal en coord-0022.
+
+Recepción formal coord-0022
+---------------------------
+
+W01 inc-0012: 18 altas, una modificación, 19 postimágenes. R03/R05:
+15 casos preparados; 8 controles, 6 candidatos, A09 observación.
+R05 no acredita transición nativa ni alcanzabilidad UI. W02 inc-0012:
+21 altas, una modificación, 22 postimágenes. F02 rechazado por v2;
+12/12 nuevos y 10/10 regresiones, ambos con Python -O; 2/2 preparación.
+27/27 métodos prioritarios preparados; 130 L5, 34 L6, cero promociones.
+BLD07 se mantiene mediante una nueva autorización de evolución, preservando
+los 298 registros previos; no se reabren hallazgos históricos por evolución.
+W03 inc-0009 sigue siendo el último padre recibido. X01 deshabilitada,
+X02 P0, X03 abierta. No se ejecutó BRS/C# ni se emitieron nuevos PE.

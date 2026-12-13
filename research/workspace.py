@@ -16,6 +16,8 @@ REVIEWED = {
     "research/ilspy/Methods.cs": "3b40540fbb562f7896418356bdd8e24bf41ea4bae6f323637c386c84cc71cfbf",
     # Arnés STA revisado: loopback, puerto efímero, sin ejecución.
     "research/worker02/inc-0011/NativeListenerProbe.cs": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+    "research/worker02/inc-0012/NativeCallbackProbe.cs": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+    "research/worker02/inc-0012/NativeEntryProbe.cs": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
 }
 PRODUCT = {"XuperTV Roku vmanguangua fixed/installer/XuperTv" + stem + ".cs"
            for stem in ("Bridge", "Installer")}

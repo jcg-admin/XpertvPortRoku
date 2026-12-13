@@ -297,3 +297,28 @@ reutilizar output_contract.py de W02 y resolver CLR-F02 antes de
 admisión definitiva. AP01--AP05 conserva su candidato, pendiente de
 conciliar invocaciones legacy y transición de política vigente.
 No hubo nuevas instalaciones, compilaciones PE ni ejecución de runtimes.
+
+R05 y continuidad del empaquetado (W01 inc-0012)
+------------------------------------------------
+
+Se preserva la adjudicación coord-0020 de ART-003/004 y del recurso
+experimental por revisión/perfil. No se generan nuevas identidades ZIP
+por mera recuperación. PSI de tres medios confirma PMT completas, CRC
+válido, versión 0 e inventarios diferentes. Se preparan pruebas reales
+de frontera de selección y parser; no se acredita ejecución BrightScript
+ni SceneGraph. Véase :doc:`reach` y
+``research/worker01/inc-0012/audio-contracts.json``. X02 P0; BLD07 verificada localmente en coord-0021.
+
+Recepción concurrente W01/W02 (coord-0022)
+-----------------------------------------
+
+W01 inc-0012 y W02 inc-0012 conservan su genealogía independiente.
+Se reproducen PMT y derivado de pista única, dos programas BRS preparados
+(15 casos no ejecutados), y 22 contratos de metadatos PE32 también con
+Python optimizado. F02 queda resuelto para el contraejemplo y el alcance
+estructural verificados; output_contract_v2.py es el candidato posterior
+al build, no una validación semántica general ni una prueba de procedencia.
+Dos sucesores semánticos de cierres y Main mantenible completan 27/27
+preparaciones; no acreditan ejecución ni equivalencia CIL individual.
+No se generan otros constructores, verificadores generales ni arneses
+equivalentes. X02 P0 condiciona ejecución real, no evidencia independiente.

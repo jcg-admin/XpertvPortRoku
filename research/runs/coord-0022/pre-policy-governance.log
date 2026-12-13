@@ -1,0 +1,69 @@
+............EE..............E............
+======================================================================
+ERROR: test_actual_global_workspace (test_workspace_history.HistoricalRecordTest.test_actual_global_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0022/repo/research/test_workspace_history.py", line 21, in test_actual_global_workspace
+    activities, records = ws.verify(self.root, 'HEAD', ws.identity(
+                          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (self.root / ws.EVOLUTION_POLICY).read_bytes())['sha256'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 253, in verify
+    data = inspect(root, local(root, BASE+"/"+name), history, policy)
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 217, in inspect
+    verify_artifact_bytes(root, path, item, history, policy)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 174, in verify_artifact_bytes
+    require(identity(current) == entry["active"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{rel}: versión activa no autorizada")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 38, in require
+    raise ValueError(message)
+ValueError: doc/channel/reach.rst: versión activa no autorizada
+
+======================================================================
+ERROR: test_all_adjudicated_records (test_workspace_history.HistoricalRecordTest.test_all_adjudicated_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0022/repo/research/test_workspace_history.py", line 104, in test_all_adjudicated_records
+    ws.verify_artifact_bytes(self.root, self.root / item['path'],
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             item, self.history, policy)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 174, in verify_artifact_bytes
+    require(identity(current) == entry["active"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{rel}: versión activa no autorizada")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 38, in require
+    raise ValueError(message)
+ValueError: doc/channel/desktop_delta.rst: versión activa no autorizada
+
+======================================================================
+ERROR: test_versioned_paths_preserved (test_workspace_history.HistoricalRecordTest.test_versioned_paths_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0022/repo/research/test_workspace_history.py", line 111, in test_versioned_paths_preserved
+    data = ws.inspect(self.root, folder, self.history, policy)
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 217, in inspect
+    verify_artifact_bytes(root, path, item, history, policy)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 174, in verify_artifact_bytes
+    require(identity(current) == entry["active"],
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{rel}: versión activa no autorizada")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0022/repo/research/workspace.py", line 38, in require
+    raise ValueError(message)
+ValueError: doc/channel/desktop_delta.rst: versión activa no autorizada
+
+----------------------------------------------------------------------
+Ran 41 tests in 14.536s
+
+FAILED (errors=3)
+commit-msg Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.
+c Autor incorrecto
+b Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.
