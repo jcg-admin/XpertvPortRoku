@@ -1,0 +1,4816 @@
+{
+  "Bridge-optimized-1": {
+    "image": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+    "method_records": [
+      {
+        "token": "06000001",
+        "rva": 8272,
+        "name": "get_ok",
+        "body_sha256": "3d400a677e184afaa3d389b9741132332ea58c9608dee49f1407be2776de0ce3",
+        "body_size": 8
+      },
+      {
+        "token": "06000002",
+        "rva": 8280,
+        "name": "get_name",
+        "body_sha256": "b4407149aad140142f9ce91a3df9a0070c9bbdd589e4d968cabb5d5062038fec",
+        "body_size": 8
+      },
+      {
+        "token": "06000003",
+        "rva": 8288,
+        "name": "get_encoder",
+        "body_sha256": "5e73a0d987f0162ae0f99a15c457861bd9697ba068472d8b91445bcf4b55f7cb",
+        "body_size": 8
+      },
+      {
+        "token": "06000004",
+        "rva": 8296,
+        "name": "get_ip",
+        "body_sha256": "98e49bfa5401f31a160ab8ac35d79893da518a85d4d56c8d4d76d577ce208185",
+        "body_size": 8
+      },
+      {
+        "token": "06000005",
+        "rva": 8304,
+        "name": "get_port",
+        "body_sha256": "7ab366a7b2f6a8620bc13e1259709468ac4a686209237cba117f6c8572660e69",
+        "body_size": 8
+      },
+      {
+        "token": "06000006",
+        "rva": 8312,
+        "name": ".ctor",
+        "body_sha256": "09e8acf514ac78e0ce2e23fec50e93f4904fa11edf3d97ae281d4810470af8fc",
+        "body_size": 45
+      },
+      {
+        "token": "06000007",
+        "rva": 8360,
+        "name": "Equals",
+        "body_sha256": "63e47101985be93ba38e0ff0f3c5caea1aa2af6618f136122f8d278f8da5e012",
+        "body_size": 149
+      },
+      {
+        "token": "06000008",
+        "rva": 8512,
+        "name": "GetHashCode",
+        "body_sha256": "9ebca9e8cfd1426cecf51aaa58c9e46b412062e90540ae7a7fabcbfe36e4f43d",
+        "body_size": 133
+      },
+      {
+        "token": "06000009",
+        "rva": 8648,
+        "name": "ToString",
+        "body_sha256": "93fcb7f9e4c6581765e66447230320fe09cee35bc960e8d3be579927e8f88dfc",
+        "body_size": 231
+      },
+      {
+        "token": "0600000a",
+        "rva": 8879,
+        "name": "get_ok",
+        "body_sha256": "2c0b211b156ab32b156f05279ce167dd8032e4d87b2974ac59fd352e6c7fa161",
+        "body_size": 8
+      },
+      {
+        "token": "0600000b",
+        "rva": 8887,
+        "name": "get_sid",
+        "body_sha256": "eb53e1694ddf521e4e4f1c3fd760cb96f0280104694d5945e5afc79329e30707",
+        "body_size": 8
+      },
+      {
+        "token": "0600000c",
+        "rva": 8895,
+        "name": "get_playUrl",
+        "body_sha256": "751df176294ecc77382b6cfa103beff3e27795a11f66b792c1ab3aefa51839d6",
+        "body_size": 8
+      },
+      {
+        "token": "0600000d",
+        "rva": 8903,
+        "name": "get_encoder",
+        "body_sha256": "5c2e6c582fdafc6300c68401ffc06cfaf7edaef23cd6b4d4da5b301f5bea6547",
+        "body_size": 8
+      },
+      {
+        "token": "0600000e",
+        "rva": 8911,
+        "name": ".ctor",
+        "body_sha256": "f2af3f63077ecdfef1ef602ac562c36f08a6ded1558ea30fc920ebf24f7b9cd5",
+        "body_size": 37
+      },
+      {
+        "token": "0600000f",
+        "rva": 8948,
+        "name": "Equals",
+        "body_sha256": "65185a41b53debd5fedc8dc0c3661e4346ddc098bd48e2f24b34e5733d9904ab",
+        "body_size": 125
+      },
+      {
+        "token": "06000010",
+        "rva": 9076,
+        "name": "GetHashCode",
+        "body_sha256": "350d5da297d171de5a1256ac457c389503b25463e40a55c2e95306d953fe5e5c",
+        "body_size": 110
+      },
+      {
+        "token": "06000011",
+        "rva": 9188,
+        "name": "ToString",
+        "body_sha256": "a41aa8cd549f6f840c40b14f2633eb6ab0eb14c11319a837e83b051d9f8d5fa0",
+        "body_size": 190
+      },
+      {
+        "token": "06000012",
+        "rva": 9378,
+        "name": "Main",
+        "body_sha256": "2de895dcb3315c71987ff6deaeb0bbe761662e15161865961eebba9267239087",
+        "body_size": 23
+      },
+      {
+        "token": "06000013",
+        "rva": 9404,
+        "name": ".ctor",
+        "body_sha256": "98bd838e65aab961bdc12a76655a90c4ef163ca4e10d233f52d2d5bbc151c994",
+        "body_size": 105
+      },
+      {
+        "token": "06000014",
+        "rva": 9512,
+        "name": "InitializeUi",
+        "body_sha256": "b6a2e32c0f36049068ab12419ff1112c21077990b11a0896895f120d6d8bd847",
+        "body_size": 1173
+      },
+      {
+        "token": "06000015",
+        "rva": 10688,
+        "name": "MakeBtn",
+        "body_sha256": "1c9b5086850d68795079d9a7b68f4ea6c6c2528143d756874ffdb8a72306948c",
+        "body_size": 124
+      },
+      {
+        "token": "06000016",
+        "rva": 10812,
+        "name": "BeginSetup",
+        "body_sha256": "990634a5abc80ff025103de0d9d838c9a914a636409cb032d43f1f13c65e7268",
+        "body_size": 20
+      },
+      {
+        "token": "06000017",
+        "rva": 10832,
+        "name": "StartServer",
+        "body_sha256": "2a16cd27f531c77fb3a58d85489ae380552d1a9112515fe87f239d71ed731b41",
+        "body_size": 352
+      },
+      {
+        "token": "06000018",
+        "rva": 11184,
+        "name": "StopServer",
+        "body_sha256": "cbc606a4619c8b5b8e87cdbfc856b5afa400d6e91857f54154c57a2e9cb0313b",
+        "body_size": 168
+      },
+      {
+        "token": "06000019",
+        "rva": 11352,
+        "name": "ShutdownAll",
+        "body_sha256": "881654bc3b3b8d5378b8fb7e2b2a68f968a5af0e9f23b0548f87000dcc7017c8",
+        "body_size": 80
+      },
+      {
+        "token": "0600001a",
+        "rva": 11432,
+        "name": "AcceptLoop",
+        "body_sha256": "3a8b9b08ddb80f0de14449d6d94ca1139a80cece3c09016b034e18027d4ac756",
+        "body_size": 108
+      },
+      {
+        "token": "0600001b",
+        "rva": 11540,
+        "name": "SanitizeIsoLang",
+        "body_sha256": "dd41d5d029ee00d5cd806cba123f64d1db80ea40584e39598a1cc3634a7fcce0",
+        "body_size": 731
+      },
+      {
+        "token": "0600001c",
+        "rva": 12272,
+        "name": "ClassifyAudioTrack",
+        "body_sha256": "139e8f2012197a8797ff97aa2dd507c46975aec229a2cc14cd37c65678bdb6b1",
+        "body_size": 246
+      },
+      {
+        "token": "0600001d",
+        "rva": 12520,
+        "name": "AudioMap",
+        "body_sha256": "d0d5a2fed104fb25e1431acea486ef800087278c6bc2088fe8bf8224fff734d9",
+        "body_size": 644
+      },
+      {
+        "token": "0600001e",
+        "rva": 13164,
+        "name": "ProbeAudioTracks",
+        "body_sha256": "d86b10550d5f23892c357c3ed85fa4ecc276ccfc4aeca5edba5c9ab49fa0f72b",
+        "body_size": 740
+      },
+      {
+        "token": "0600001f",
+        "rva": 13904,
+        "name": "HandleClient",
+        "body_sha256": "19b76d7b248e96f4180b5e30956404c0ba802cb510155c2f9255d9ced5cd53c5",
+        "body_size": 584
+      },
+      {
+        "token": "06000020",
+        "rva": 14488,
+        "name": "HandleSession",
+        "body_sha256": "066e95f0a436635508702ff1428d3f50c1040031a665040590da8e508a4f1e64",
+        "body_size": 1276
+      },
+      {
+        "token": "06000021",
+        "rva": 15764,
+        "name": "CanStart",
+        "body_sha256": "2b2571950c2e4bbd4905a51d9c5564bba556b7eb22402c04d140736be08b38ce",
+        "body_size": 96
+      },
+      {
+        "token": "06000022",
+        "rva": 15860,
+        "name": "LaunchTranscode",
+        "body_sha256": "d8f11d7e856c8632d217cf2f3b0fce6ae9eea833024b8d73f167b7e7e5ec2596",
+        "body_size": 900
+      },
+      {
+        "token": "06000023",
+        "rva": 16760,
+        "name": "HandleHlsFile",
+        "body_sha256": "a9d9578d9cd1a00a46757a661643cf132f8854c8bcbe33efa00dd08529c3562b",
+        "body_size": 768
+      },
+      {
+        "token": "06000024",
+        "rva": 17528,
+        "name": "KillActiveStream",
+        "body_sha256": "51017cef44b053105b889a4d9dbaf239e2d9bf3abc23902b5a1ee271e8fbfeb2",
+        "body_size": 332
+      },
+      {
+        "token": "06000025",
+        "rva": 17860,
+        "name": "GetBridgeTempRoot",
+        "body_sha256": "d92c559ccc74176ab6f0ba1ee73fc9498fa56523fe3ff5ea0d138d8c5ab12c1d",
+        "body_size": 24
+      },
+      {
+        "token": "06000026",
+        "rva": 17884,
+        "name": "CleanupOldTempDirs",
+        "body_sha256": "d4452dec7671fafb85b2b34334339e11645a20c7965c9f79f0e27c4fc5f545eb",
+        "body_size": 88
+      },
+      {
+        "token": "06000027",
+        "rva": 17972,
+        "name": "ReadSharedText",
+        "body_sha256": "843908566eb744234c50e199473881317b43bd21c576a2657cece98d19babb8d",
+        "body_size": 116
+      },
+      {
+        "token": "06000028",
+        "rva": 18088,
+        "name": "ReadSharedBytes",
+        "body_sha256": "38bfb954ea16fcff27cc5a53c7a9fa1259a74c783995c937bf6909996f450502",
+        "body_size": 132
+      },
+      {
+        "token": "06000029",
+        "rva": 18220,
+        "name": "ReadHttpRequest",
+        "body_sha256": "2266842e6d4224deda98a66f16fb71da5a2a3374c666ca1765df9e7d694086ee",
+        "body_size": 443
+      },
+      {
+        "token": "0600002a",
+        "rva": 18663,
+        "name": "SendJson",
+        "body_sha256": "935325b85f85f100fca0728d3d3f0380ea80b831b719c66bba36935c06be0cd7",
+        "body_size": 20
+      },
+      {
+        "token": "0600002b",
+        "rva": 18683,
+        "name": "SendText",
+        "body_sha256": "c4141a5b63c1e42be6bd7ca6e04a4de168444102105dfb66d888c062e21c228c",
+        "body_size": 32
+      },
+      {
+        "token": "0600002c",
+        "rva": 18716,
+        "name": "SendBytes",
+        "body_sha256": "35ff1178fda33cbf724584bc13fad5f2b8393840ce929e672e5b085405069a7f",
+        "body_size": 152
+      },
+      {
+        "token": "0600002d",
+        "rva": 18868,
+        "name": "ToStrDict",
+        "body_sha256": "d26b81698869836372ebb42159bb9e6c4a14d3a1385d8c39282ac8f847b513dd",
+        "body_size": 124
+      },
+      {
+        "token": "0600002e",
+        "rva": 18992,
+        "name": "BtnFirewall_Click",
+        "body_sha256": "9524f5aaa93f6e2623bc5f35ff868da7bf6bf10a22667a00ba955a67add976f0",
+        "body_size": 212
+      },
+      {
+        "token": "0600002f",
+        "rva": 19204,
+        "name": "DetectLanIp",
+        "body_sha256": "17b36dab73faaebb709040e025f9fbd28296097a6c183ffbdd5e50cc374d8c5a",
+        "body_size": 256
+      },
+      {
+        "token": "06000030",
+        "rva": 19460,
+        "name": "FindFfmpeg",
+        "body_sha256": "fadbcc52988d7393a553841d3af292cf85831153abf526b513978b672bd2da43",
+        "body_size": 260
+      },
+      {
+        "token": "06000031",
+        "rva": 19720,
+        "name": "DetectEncoder",
+        "body_sha256": "621003293d03906c4ec001670e3a6e8d339484425cab9db2a70899566c07e6f5",
+        "body_size": 256
+      },
+      {
+        "token": "06000032",
+        "rva": 19976,
+        "name": "SetStreamLabel",
+        "body_sha256": "ef230e4cf61a98c5f76d8398fc8bab66c1d5b02c0261a154a2e7b8782bae9f1c",
+        "body_size": 78
+      },
+      {
+        "token": "06000033",
+        "rva": 20056,
+        "name": "Log",
+        "body_sha256": "7ef0c73244ff7bb43f8680cfa3b57da3c5a6e21cd93533c5bb9f44863955668a",
+        "body_size": 93
+      },
+      {
+        "token": "06000034",
+        "rva": 20149,
+        "name": "AppendLog",
+        "body_sha256": "aa6e2be30f59161767928632d3044a1d5652d4fce521955343e256d2e6a8c747",
+        "body_size": 44
+      },
+      {
+        "token": "06000035",
+        "rva": 20196,
+        "name": ".cctor",
+        "body_sha256": "24e390e8c92d1f64587c30bf3abf79558c3b7c7f8ab0eefad784e3a66d190f2f",
+        "body_size": 195
+      },
+      {
+        "token": "06000036",
+        "rva": 20391,
+        "name": "<.ctor>b__32_0",
+        "body_sha256": "cb12d469c85c300bfb54c414a5cdcf52c0fbadc5e27c09b4e5c178134f3607e0",
+        "body_size": 8
+      },
+      {
+        "token": "06000037",
+        "rva": 20399,
+        "name": "<.ctor>b__32_1",
+        "body_sha256": "69aa7dd49b82b27bb646575ea6df08203e7660d68dbf5adf30e65f654ff243a6",
+        "body_size": 8
+      },
+      {
+        "token": "06000038",
+        "rva": 20407,
+        "name": "<InitializeUi>b__33_0",
+        "body_sha256": "cee0205b5f8052cb3fe41b29369939861f899a3c1e9851dacbcbd69dbe34d466",
+        "body_size": 25
+      },
+      {
+        "token": "06000039",
+        "rva": 20432,
+        "name": "<InitializeUi>b__33_1",
+        "body_sha256": "54b9b59037b22609ed2310b61ed648015072dcecc4f921ace740c01d00e21fd4",
+        "body_size": 41
+      },
+      {
+        "token": "0600003a",
+        "rva": 20476,
+        "name": "<BeginSetup>b__35_0",
+        "body_sha256": "c910e466803296ab5493f5f1def8c63f2a78447a4bc408f66ca17d2865dae954",
+        "body_size": 89
+      },
+      {
+        "token": "0600003b",
+        "rva": 20568,
+        "name": "<BeginSetup>b__35_1",
+        "body_sha256": "a71b82f35635619960889bea3b3dfcf0ee79b7ad226ab39f62b3e4c69feedee0",
+        "body_size": 208
+      },
+      {
+        "token": "0600003c",
+        "rva": 20776,
+        "name": ".ctor",
+        "body_sha256": "47f47449e53ba71b82a32295d5c160e1b2d066e5792cdf588069fe2697c29a6d",
+        "body_size": 19
+      },
+      {
+        "token": "0600003d",
+        "rva": 20795,
+        "name": ".cctor",
+        "body_sha256": "a5dd29004cce8b382b4142fb2651b72c8528c9ca3a0ff5836a4eb8157f74405b",
+        "body_size": 12
+      },
+      {
+        "token": "0600003e",
+        "rva": 20807,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "0600003f",
+        "rva": 20815,
+        "name": "<AudioMap>b__43_0",
+        "body_sha256": "eb2e14e93754b9de11885517bc91f4fca492855b80657eb45d86ff5c90193895",
+        "body_size": 51
+      },
+      {
+        "token": "06000040",
+        "rva": 20866,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "06000041",
+        "rva": 20874,
+        "name": "<AcceptLoop>b__0",
+        "body_sha256": "c6e45fec96e209b93b57c07e78a0ed97d194daf0387644cd65d6eb50ad2d8850",
+        "body_size": 19
+      },
+      {
+        "token": "06000042",
+        "rva": 20893,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "06000043",
+        "rva": 20904,
+        "name": "<ProbeAudioTracks>b__0",
+        "body_sha256": "cd57d11c788e96922f143b7062a533fdcb2e6521ad98e6cc0b158ad4e955acae",
+        "body_size": 132
+      },
+      {
+        "token": "06000044",
+        "rva": 21036,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "06000045",
+        "rva": 21044,
+        "name": "<LaunchTranscode>b__0",
+        "body_sha256": "d17819e3b6dbf8d096948b7be8f158d315551d4821b654abf87d7a253ac53337",
+        "body_size": 46
+      },
+      {
+        "token": "06000046",
+        "rva": 21092,
+        "name": "<LaunchTranscode>b__1",
+        "body_sha256": "6af18a82eec5bfbd9b4041dc6cc90755545f5d92fcc10d5f4e5e35b67d93ac43",
+        "body_size": 152
+      },
+      {
+        "token": "06000047",
+        "rva": 21244,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "06000048",
+        "rva": 21252,
+        "name": "<KillActiveStream>b__0",
+        "body_sha256": "ec8cd19b1c96a14c661e07f1c7e0c21d6cf4fb006ed3f6a126bd2082561488c3",
+        "body_size": 72
+      },
+      {
+        "token": "06000049",
+        "rva": 21324,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "0600004a",
+        "rva": 21332,
+        "name": "<SetStreamLabel>b__0",
+        "body_sha256": "20f794f7491e95a5df54cce1b82a6c94b25e8fedc9c27b170c431b12b8e8da17",
+        "body_size": 24
+      },
+      {
+        "token": "0600004b",
+        "rva": 21356,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "0600004c",
+        "rva": 21364,
+        "name": "<Log>b__0",
+        "body_sha256": "d84a5e6a163e57b1ba9a2ae88528e0358f8915a09bdeda3eb0b767f671819ad1",
+        "body_size": 19
+      }
+    ]
+  },
+  "Bridge-optimized-2": {
+    "image": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+    "method_records": [
+      {
+        "token": "06000001",
+        "rva": 8272,
+        "name": "get_ok",
+        "body_sha256": "3d400a677e184afaa3d389b9741132332ea58c9608dee49f1407be2776de0ce3",
+        "body_size": 8
+      },
+      {
+        "token": "06000002",
+        "rva": 8280,
+        "name": "get_name",
+        "body_sha256": "b4407149aad140142f9ce91a3df9a0070c9bbdd589e4d968cabb5d5062038fec",
+        "body_size": 8
+      },
+      {
+        "token": "06000003",
+        "rva": 8288,
+        "name": "get_encoder",
+        "body_sha256": "5e73a0d987f0162ae0f99a15c457861bd9697ba068472d8b91445bcf4b55f7cb",
+        "body_size": 8
+      },
+      {
+        "token": "06000004",
+        "rva": 8296,
+        "name": "get_ip",
+        "body_sha256": "98e49bfa5401f31a160ab8ac35d79893da518a85d4d56c8d4d76d577ce208185",
+        "body_size": 8
+      },
+      {
+        "token": "06000005",
+        "rva": 8304,
+        "name": "get_port",
+        "body_sha256": "7ab366a7b2f6a8620bc13e1259709468ac4a686209237cba117f6c8572660e69",
+        "body_size": 8
+      },
+      {
+        "token": "06000006",
+        "rva": 8312,
+        "name": ".ctor",
+        "body_sha256": "09e8acf514ac78e0ce2e23fec50e93f4904fa11edf3d97ae281d4810470af8fc",
+        "body_size": 45
+      },
+      {
+        "token": "06000007",
+        "rva": 8360,
+        "name": "Equals",
+        "body_sha256": "63e47101985be93ba38e0ff0f3c5caea1aa2af6618f136122f8d278f8da5e012",
+        "body_size": 149
+      },
+      {
+        "token": "06000008",
+        "rva": 8512,
+        "name": "GetHashCode",
+        "body_sha256": "9ebca9e8cfd1426cecf51aaa58c9e46b412062e90540ae7a7fabcbfe36e4f43d",
+        "body_size": 133
+      },
+      {
+        "token": "06000009",
+        "rva": 8648,
+        "name": "ToString",
+        "body_sha256": "93fcb7f9e4c6581765e66447230320fe09cee35bc960e8d3be579927e8f88dfc",
+        "body_size": 231
+      },
+      {
+        "token": "0600000a",
+        "rva": 8879,
+        "name": "get_ok",
+        "body_sha256": "2c0b211b156ab32b156f05279ce167dd8032e4d87b2974ac59fd352e6c7fa161",
+        "body_size": 8
+      },
+      {
+        "token": "0600000b",
+        "rva": 8887,
+        "name": "get_sid",
+        "body_sha256": "eb53e1694ddf521e4e4f1c3fd760cb96f0280104694d5945e5afc79329e30707",
+        "body_size": 8
+      },
+      {
+        "token": "0600000c",
+        "rva": 8895,
+        "name": "get_playUrl",
+        "body_sha256": "751df176294ecc77382b6cfa103beff3e27795a11f66b792c1ab3aefa51839d6",
+        "body_size": 8
+      },
+      {
+        "token": "0600000d",
+        "rva": 8903,
+        "name": "get_encoder",
+        "body_sha256": "5c2e6c582fdafc6300c68401ffc06cfaf7edaef23cd6b4d4da5b301f5bea6547",
+        "body_size": 8
+      },
+      {
+        "token": "0600000e",
+        "rva": 8911,
+        "name": ".ctor",
+        "body_sha256": "f2af3f63077ecdfef1ef602ac562c36f08a6ded1558ea30fc920ebf24f7b9cd5",
+        "body_size": 37
+      },
+      {
+        "token": "0600000f",
+        "rva": 8948,
+        "name": "Equals",
+        "body_sha256": "65185a41b53debd5fedc8dc0c3661e4346ddc098bd48e2f24b34e5733d9904ab",
+        "body_size": 125
+      },
+      {
+        "token": "06000010",
+        "rva": 9076,
+        "name": "GetHashCode",
+        "body_sha256": "350d5da297d171de5a1256ac457c389503b25463e40a55c2e95306d953fe5e5c",
+        "body_size": 110
+      },
+      {
+        "token": "06000011",
+        "rva": 9188,
+        "name": "ToString",
+        "body_sha256": "a41aa8cd549f6f840c40b14f2633eb6ab0eb14c11319a837e83b051d9f8d5fa0",
+        "body_size": 190
+      },
+      {
+        "token": "06000012",
+        "rva": 9378,
+        "name": "Main",
+        "body_sha256": "2de895dcb3315c71987ff6deaeb0bbe761662e15161865961eebba9267239087",
+        "body_size": 23
+      },
+      {
+        "token": "06000013",
+        "rva": 9404,
+        "name": ".ctor",
+        "body_sha256": "98bd838e65aab961bdc12a76655a90c4ef163ca4e10d233f52d2d5bbc151c994",
+        "body_size": 105
+      },
+      {
+        "token": "06000014",
+        "rva": 9512,
+        "name": "InitializeUi",
+        "body_sha256": "b6a2e32c0f36049068ab12419ff1112c21077990b11a0896895f120d6d8bd847",
+        "body_size": 1173
+      },
+      {
+        "token": "06000015",
+        "rva": 10688,
+        "name": "MakeBtn",
+        "body_sha256": "1c9b5086850d68795079d9a7b68f4ea6c6c2528143d756874ffdb8a72306948c",
+        "body_size": 124
+      },
+      {
+        "token": "06000016",
+        "rva": 10812,
+        "name": "BeginSetup",
+        "body_sha256": "990634a5abc80ff025103de0d9d838c9a914a636409cb032d43f1f13c65e7268",
+        "body_size": 20
+      },
+      {
+        "token": "06000017",
+        "rva": 10832,
+        "name": "StartServer",
+        "body_sha256": "2a16cd27f531c77fb3a58d85489ae380552d1a9112515fe87f239d71ed731b41",
+        "body_size": 352
+      },
+      {
+        "token": "06000018",
+        "rva": 11184,
+        "name": "StopServer",
+        "body_sha256": "cbc606a4619c8b5b8e87cdbfc856b5afa400d6e91857f54154c57a2e9cb0313b",
+        "body_size": 168
+      },
+      {
+        "token": "06000019",
+        "rva": 11352,
+        "name": "ShutdownAll",
+        "body_sha256": "881654bc3b3b8d5378b8fb7e2b2a68f968a5af0e9f23b0548f87000dcc7017c8",
+        "body_size": 80
+      },
+      {
+        "token": "0600001a",
+        "rva": 11432,
+        "name": "AcceptLoop",
+        "body_sha256": "3a8b9b08ddb80f0de14449d6d94ca1139a80cece3c09016b034e18027d4ac756",
+        "body_size": 108
+      },
+      {
+        "token": "0600001b",
+        "rva": 11540,
+        "name": "SanitizeIsoLang",
+        "body_sha256": "dd41d5d029ee00d5cd806cba123f64d1db80ea40584e39598a1cc3634a7fcce0",
+        "body_size": 731
+      },
+      {
+        "token": "0600001c",
+        "rva": 12272,
+        "name": "ClassifyAudioTrack",
+        "body_sha256": "139e8f2012197a8797ff97aa2dd507c46975aec229a2cc14cd37c65678bdb6b1",
+        "body_size": 246
+      },
+      {
+        "token": "0600001d",
+        "rva": 12520,
+        "name": "AudioMap",
+        "body_sha256": "d0d5a2fed104fb25e1431acea486ef800087278c6bc2088fe8bf8224fff734d9",
+        "body_size": 644
+      },
+      {
+        "token": "0600001e",
+        "rva": 13164,
+        "name": "ProbeAudioTracks",
+        "body_sha256": "d86b10550d5f23892c357c3ed85fa4ecc276ccfc4aeca5edba5c9ab49fa0f72b",
+        "body_size": 740
+      },
+      {
+        "token": "0600001f",
+        "rva": 13904,
+        "name": "HandleClient",
+        "body_sha256": "19b76d7b248e96f4180b5e30956404c0ba802cb510155c2f9255d9ced5cd53c5",
+        "body_size": 584
+      },
+      {
+        "token": "06000020",
+        "rva": 14488,
+        "name": "HandleSession",
+        "body_sha256": "066e95f0a436635508702ff1428d3f50c1040031a665040590da8e508a4f1e64",
+        "body_size": 1276
+      },
+      {
+        "token": "06000021",
+        "rva": 15764,
+        "name": "CanStart",
+        "body_sha256": "2b2571950c2e4bbd4905a51d9c5564bba556b7eb22402c04d140736be08b38ce",
+        "body_size": 96
+      },
+      {
+        "token": "06000022",
+        "rva": 15860,
+        "name": "LaunchTranscode",
+        "body_sha256": "d8f11d7e856c8632d217cf2f3b0fce6ae9eea833024b8d73f167b7e7e5ec2596",
+        "body_size": 900
+      },
+      {
+        "token": "06000023",
+        "rva": 16760,
+        "name": "HandleHlsFile",
+        "body_sha256": "a9d9578d9cd1a00a46757a661643cf132f8854c8bcbe33efa00dd08529c3562b",
+        "body_size": 768
+      },
+      {
+        "token": "06000024",
+        "rva": 17528,
+        "name": "KillActiveStream",
+        "body_sha256": "51017cef44b053105b889a4d9dbaf239e2d9bf3abc23902b5a1ee271e8fbfeb2",
+        "body_size": 332
+      },
+      {
+        "token": "06000025",
+        "rva": 17860,
+        "name": "GetBridgeTempRoot",
+        "body_sha256": "d92c559ccc74176ab6f0ba1ee73fc9498fa56523fe3ff5ea0d138d8c5ab12c1d",
+        "body_size": 24
+      },
+      {
+        "token": "06000026",
+        "rva": 17884,
+        "name": "CleanupOldTempDirs",
+        "body_sha256": "d4452dec7671fafb85b2b34334339e11645a20c7965c9f79f0e27c4fc5f545eb",
+        "body_size": 88
+      },
+      {
+        "token": "06000027",
+        "rva": 17972,
+        "name": "ReadSharedText",
+        "body_sha256": "843908566eb744234c50e199473881317b43bd21c576a2657cece98d19babb8d",
+        "body_size": 116
+      },
+      {
+        "token": "06000028",
+        "rva": 18088,
+        "name": "ReadSharedBytes",
+        "body_sha256": "38bfb954ea16fcff27cc5a53c7a9fa1259a74c783995c937bf6909996f450502",
+        "body_size": 132
+      },
+      {
+        "token": "06000029",
+        "rva": 18220,
+        "name": "ReadHttpRequest",
+        "body_sha256": "2266842e6d4224deda98a66f16fb71da5a2a3374c666ca1765df9e7d694086ee",
+        "body_size": 443
+      },
+      {
+        "token": "0600002a",
+        "rva": 18663,
+        "name": "SendJson",
+        "body_sha256": "935325b85f85f100fca0728d3d3f0380ea80b831b719c66bba36935c06be0cd7",
+        "body_size": 20
+      },
+      {
+        "token": "0600002b",
+        "rva": 18683,
+        "name": "SendText",
+        "body_sha256": "c4141a5b63c1e42be6bd7ca6e04a4de168444102105dfb66d888c062e21c228c",
+        "body_size": 32
+      },
+      {
+        "token": "0600002c",
+        "rva": 18716,
+        "name": "SendBytes",
+        "body_sha256": "35ff1178fda33cbf724584bc13fad5f2b8393840ce929e672e5b085405069a7f",
+        "body_size": 152
+      },
+      {
+        "token": "0600002d",
+        "rva": 18868,
+        "name": "ToStrDict",
+        "body_sha256": "d26b81698869836372ebb42159bb9e6c4a14d3a1385d8c39282ac8f847b513dd",
+        "body_size": 124
+      },
+      {
+        "token": "0600002e",
+        "rva": 18992,
+        "name": "BtnFirewall_Click",
+        "body_sha256": "9524f5aaa93f6e2623bc5f35ff868da7bf6bf10a22667a00ba955a67add976f0",
+        "body_size": 212
+      },
+      {
+        "token": "0600002f",
+        "rva": 19204,
+        "name": "DetectLanIp",
+        "body_sha256": "17b36dab73faaebb709040e025f9fbd28296097a6c183ffbdd5e50cc374d8c5a",
+        "body_size": 256
+      },
+      {
+        "token": "06000030",
+        "rva": 19460,
+        "name": "FindFfmpeg",
+        "body_sha256": "fadbcc52988d7393a553841d3af292cf85831153abf526b513978b672bd2da43",
+        "body_size": 260
+      },
+      {
+        "token": "06000031",
+        "rva": 19720,
+        "name": "DetectEncoder",
+        "body_sha256": "621003293d03906c4ec001670e3a6e8d339484425cab9db2a70899566c07e6f5",
+        "body_size": 256
+      },
+      {
+        "token": "06000032",
+        "rva": 19976,
+        "name": "SetStreamLabel",
+        "body_sha256": "ef230e4cf61a98c5f76d8398fc8bab66c1d5b02c0261a154a2e7b8782bae9f1c",
+        "body_size": 78
+      },
+      {
+        "token": "06000033",
+        "rva": 20056,
+        "name": "Log",
+        "body_sha256": "7ef0c73244ff7bb43f8680cfa3b57da3c5a6e21cd93533c5bb9f44863955668a",
+        "body_size": 93
+      },
+      {
+        "token": "06000034",
+        "rva": 20149,
+        "name": "AppendLog",
+        "body_sha256": "aa6e2be30f59161767928632d3044a1d5652d4fce521955343e256d2e6a8c747",
+        "body_size": 44
+      },
+      {
+        "token": "06000035",
+        "rva": 20196,
+        "name": ".cctor",
+        "body_sha256": "24e390e8c92d1f64587c30bf3abf79558c3b7c7f8ab0eefad784e3a66d190f2f",
+        "body_size": 195
+      },
+      {
+        "token": "06000036",
+        "rva": 20391,
+        "name": "<.ctor>b__32_0",
+        "body_sha256": "cb12d469c85c300bfb54c414a5cdcf52c0fbadc5e27c09b4e5c178134f3607e0",
+        "body_size": 8
+      },
+      {
+        "token": "06000037",
+        "rva": 20399,
+        "name": "<.ctor>b__32_1",
+        "body_sha256": "69aa7dd49b82b27bb646575ea6df08203e7660d68dbf5adf30e65f654ff243a6",
+        "body_size": 8
+      },
+      {
+        "token": "06000038",
+        "rva": 20407,
+        "name": "<InitializeUi>b__33_0",
+        "body_sha256": "cee0205b5f8052cb3fe41b29369939861f899a3c1e9851dacbcbd69dbe34d466",
+        "body_size": 25
+      },
+      {
+        "token": "06000039",
+        "rva": 20432,
+        "name": "<InitializeUi>b__33_1",
+        "body_sha256": "54b9b59037b22609ed2310b61ed648015072dcecc4f921ace740c01d00e21fd4",
+        "body_size": 41
+      },
+      {
+        "token": "0600003a",
+        "rva": 20476,
+        "name": "<BeginSetup>b__35_0",
+        "body_sha256": "c910e466803296ab5493f5f1def8c63f2a78447a4bc408f66ca17d2865dae954",
+        "body_size": 89
+      },
+      {
+        "token": "0600003b",
+        "rva": 20568,
+        "name": "<BeginSetup>b__35_1",
+        "body_sha256": "a71b82f35635619960889bea3b3dfcf0ee79b7ad226ab39f62b3e4c69feedee0",
+        "body_size": 208
+      },
+      {
+        "token": "0600003c",
+        "rva": 20776,
+        "name": ".ctor",
+        "body_sha256": "47f47449e53ba71b82a32295d5c160e1b2d066e5792cdf588069fe2697c29a6d",
+        "body_size": 19
+      },
+      {
+        "token": "0600003d",
+        "rva": 20795,
+        "name": ".cctor",
+        "body_sha256": "a5dd29004cce8b382b4142fb2651b72c8528c9ca3a0ff5836a4eb8157f74405b",
+        "body_size": 12
+      },
+      {
+        "token": "0600003e",
+        "rva": 20807,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "0600003f",
+        "rva": 20815,
+        "name": "<AudioMap>b__43_0",
+        "body_sha256": "eb2e14e93754b9de11885517bc91f4fca492855b80657eb45d86ff5c90193895",
+        "body_size": 51
+      },
+      {
+        "token": "06000040",
+        "rva": 20866,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "06000041",
+        "rva": 20874,
+        "name": "<AcceptLoop>b__0",
+        "body_sha256": "c6e45fec96e209b93b57c07e78a0ed97d194daf0387644cd65d6eb50ad2d8850",
+        "body_size": 19
+      },
+      {
+        "token": "06000042",
+        "rva": 20893,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "06000043",
+        "rva": 20904,
+        "name": "<ProbeAudioTracks>b__0",
+        "body_sha256": "cd57d11c788e96922f143b7062a533fdcb2e6521ad98e6cc0b158ad4e955acae",
+        "body_size": 132
+      },
+      {
+        "token": "06000044",
+        "rva": 21036,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "06000045",
+        "rva": 21044,
+        "name": "<LaunchTranscode>b__0",
+        "body_sha256": "d17819e3b6dbf8d096948b7be8f158d315551d4821b654abf87d7a253ac53337",
+        "body_size": 46
+      },
+      {
+        "token": "06000046",
+        "rva": 21092,
+        "name": "<LaunchTranscode>b__1",
+        "body_sha256": "6af18a82eec5bfbd9b4041dc6cc90755545f5d92fcc10d5f4e5e35b67d93ac43",
+        "body_size": 152
+      },
+      {
+        "token": "06000047",
+        "rva": 21244,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "06000048",
+        "rva": 21252,
+        "name": "<KillActiveStream>b__0",
+        "body_sha256": "ec8cd19b1c96a14c661e07f1c7e0c21d6cf4fb006ed3f6a126bd2082561488c3",
+        "body_size": 72
+      },
+      {
+        "token": "06000049",
+        "rva": 21324,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "0600004a",
+        "rva": 21332,
+        "name": "<SetStreamLabel>b__0",
+        "body_sha256": "20f794f7491e95a5df54cce1b82a6c94b25e8fedc9c27b170c431b12b8e8da17",
+        "body_size": 24
+      },
+      {
+        "token": "0600004b",
+        "rva": 21356,
+        "name": ".ctor",
+        "body_sha256": "2d5917dbc439d48347d131ac6f817e1ef6bb62a7a448e5c563896757421848cf",
+        "body_size": 8
+      },
+      {
+        "token": "0600004c",
+        "rva": 21364,
+        "name": "<Log>b__0",
+        "body_sha256": "d84a5e6a163e57b1ba9a2ae88528e0358f8915a09bdeda3eb0b767f671819ad1",
+        "body_size": 19
+      }
+    ]
+  },
+  "Installer-optimized-1": {
+    "image": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+    "method_records": [
+      {
+        "token": "06000001",
+        "rva": 8272,
+        "name": "get_Ip",
+        "body_sha256": "20ac4cb8ceb1e7ca175eed8b264cb3eca2b4a4eff3d8df62d115e13ccb6e80ff",
+        "body_size": 8
+      },
+      {
+        "token": "06000002",
+        "rva": 8280,
+        "name": "set_Ip",
+        "body_sha256": "c971012b8db6032fc675d72a52860b238b6a106b9ff21499be2b784a2997bf5e",
+        "body_size": 9
+      },
+      {
+        "token": "06000003",
+        "rva": 8289,
+        "name": "get_FriendlyName",
+        "body_sha256": "6397de97a0ef1a2ba275ec35d5bfe0449d4f88a7c12f9f4707d0aa789b5e7eaa",
+        "body_size": 8
+      },
+      {
+        "token": "06000004",
+        "rva": 8297,
+        "name": "set_FriendlyName",
+        "body_sha256": "eaf400ce485323561f0568364f2c7eadfd778968658c2a069ec19eef00213e9d",
+        "body_size": 9
+      },
+      {
+        "token": "06000005",
+        "rva": 8306,
+        "name": "get_ModelName",
+        "body_sha256": "4871a7f0ead011923a923ba46c22ca49636f7e326aa31dde6df9ab5f23933438",
+        "body_size": 8
+      },
+      {
+        "token": "06000006",
+        "rva": 8314,
+        "name": "set_ModelName",
+        "body_sha256": "a93035d4340ea07acfd49977fcf9db83e298c2798d62654fbe8608a279405883",
+        "body_size": 9
+      },
+      {
+        "token": "06000007",
+        "rva": 8323,
+        "name": "get_ModelNumber",
+        "body_sha256": "8bbf7b74c3752d9c86fba737f65d40561e42ccbb4281021a78d82df71d12d014",
+        "body_size": 8
+      },
+      {
+        "token": "06000008",
+        "rva": 8331,
+        "name": "set_ModelNumber",
+        "body_sha256": "fadd44e63a3e1329bec948360723dea0460ee8c2b0eab0230987c5a79fa65f54",
+        "body_size": 9
+      },
+      {
+        "token": "06000009",
+        "rva": 8340,
+        "name": "get_OsVersion",
+        "body_sha256": "03cd8b086368e5c7078ada1c5afdfae916a7314f4eb8ee2702d5437a9cadb050",
+        "body_size": 8
+      },
+      {
+        "token": "0600000a",
+        "rva": 8348,
+        "name": "set_OsVersion",
+        "body_sha256": "72a09114f999417a4c1310f4b805ebcbb23ba6415051a0ce9839ed8d35b77655",
+        "body_size": 9
+      },
+      {
+        "token": "0600000b",
+        "rva": 8357,
+        "name": "get_DevEnabled",
+        "body_sha256": "eb65c8414cd41a322fa621b6d2b60f97652996afda88fdc706b637fa0d200062",
+        "body_size": 8
+      },
+      {
+        "token": "0600000c",
+        "rva": 8365,
+        "name": "set_DevEnabled",
+        "body_sha256": "22c638cc21fd4ad9373f9bb59ecde257753fec64d0682251c407e1e14fec56bd",
+        "body_size": 9
+      },
+      {
+        "token": "0600000d",
+        "rva": 8374,
+        "name": "get_VideoMode",
+        "body_sha256": "d0606f70a1c77e198c565bdb791bf4a4f8d264b34daef2c28dca1ceb1ae64d5c",
+        "body_size": 8
+      },
+      {
+        "token": "0600000e",
+        "rva": 8382,
+        "name": "set_VideoMode",
+        "body_sha256": "b1f574f8db3d72121d26af6a94e475d2e2cf079bb4ef18e813aa430a00a5f0b8",
+        "body_size": 9
+      },
+      {
+        "token": "0600000f",
+        "rva": 8391,
+        "name": "get_SupportsHevcHint",
+        "body_sha256": "9f62e33342c44f589d4ad7ce1cbf98060f3bcb759bd81c6c5d517f9abf1e6dfa",
+        "body_size": 8
+      },
+      {
+        "token": "06000010",
+        "rva": 8399,
+        "name": "set_SupportsHevcHint",
+        "body_sha256": "d4c2a7bf96f72d62c380c772243bacdc8c22b6b950eb6e0125a6655b4783e077",
+        "body_size": 9
+      },
+      {
+        "token": "06000011",
+        "rva": 8408,
+        "name": "ToString",
+        "body_sha256": "0835ec7d8ba5ad9e8f88a65697f2fd596e198139b8efef50b9ec895c251649fe",
+        "body_size": 81
+      },
+      {
+        "token": "06000012",
+        "rva": 8489,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000013",
+        "rva": 8500,
+        "name": ".ctor",
+        "body_sha256": "474eda07b5ca1676823a8a0ead08a350374bb340b4c614fd475d7bdd9ae725a1",
+        "body_size": 116
+      },
+      {
+        "token": "06000014",
+        "rva": 8616,
+        "name": "InitializeUi",
+        "body_sha256": "9ec4d1ccd9fe7d7728fd36f4f4c9123bbed18e9ac200733476055575f6b49b59",
+        "body_size": 2560
+      },
+      {
+        "token": "06000015",
+        "rva": 11176,
+        "name": "CreateCard",
+        "body_sha256": "1bd3e6d7f278c30186f019cb39809495fce147e8d1117ffb755c8191f739b41c",
+        "body_size": 45
+      },
+      {
+        "token": "06000016",
+        "rva": 11224,
+        "name": "CreateStepBadge",
+        "body_sha256": "b0d9eaa543b799ab727ad8e5b9467637a42ffabf2b6a4ecfbe6448e71a44a5e3",
+        "body_size": 105
+      },
+      {
+        "token": "06000017",
+        "rva": 11329,
+        "name": "CreateTextBox",
+        "body_sha256": "09a462b86e648ae3938458d53ae0034b09dd66c2ec4cb575a8c7904c317510f2",
+        "body_size": 63
+      },
+      {
+        "token": "06000018",
+        "rva": 11392,
+        "name": "CreateButton",
+        "body_sha256": "b647d8c56cdde9fc69981ba39eb591d5d1846afb3e0add020004e759a4b835dd",
+        "body_size": 102
+      },
+      {
+        "token": "06000019",
+        "rva": 11496,
+        "name": "Log",
+        "body_sha256": "c9ce1ca61e5310dd7c636d75c41ec51ef00754826f108084034cb04ade1c1384",
+        "body_size": 88
+      },
+      {
+        "token": "0600001a",
+        "rva": 11584,
+        "name": "SetBusy",
+        "body_sha256": "633bc8a90e21215ef67af3ea92239ae1d5938683546b8dcfb6d1ad60a06401c8",
+        "body_size": 188
+      },
+      {
+        "token": "0600001b",
+        "rva": 11772,
+        "name": "ConfigPath",
+        "body_sha256": "7e59dc4c7a411804b54a13fb6d3cb010e65b3ba38c2467d44bc8d43e2d2b881b",
+        "body_size": 29
+      },
+      {
+        "token": "0600001c",
+        "rva": 11804,
+        "name": "LoadSavedConfig",
+        "body_sha256": "cfa5b647fd06d22a9c0480bceae1b91e4ecf3b1002153104144b623533bafbe6",
+        "body_size": 128
+      },
+      {
+        "token": "0600001d",
+        "rva": 11932,
+        "name": "SaveConfig",
+        "body_sha256": "3e4508e9472e9e59b64339f3838987759e60247f3faf8859f7567d97301a4d99",
+        "body_size": 104
+      },
+      {
+        "token": "0600001e",
+        "rva": 12036,
+        "name": "ReadEmbeddedBuildVersion",
+        "body_sha256": "eb4ba75421fb4a87ad5daa1624494b388d3750a8080190c7a0f5ac0568bfe2ae",
+        "body_size": 268
+      },
+      {
+        "token": "0600001f",
+        "rva": 12304,
+        "name": "HasEmbeddedZip",
+        "body_sha256": "00180e0b523cacaa81e28f7a8139141793583f91c89afa33ed3121489147f5fa",
+        "body_size": 20
+      },
+      {
+        "token": "06000020",
+        "rva": 12324,
+        "name": "GetPackageBytes",
+        "body_sha256": "5f2ae8a12e27dfbd741c2fa01c237797f4af14206283e5cb2c5cbc955b9b0144",
+        "body_size": 212
+      },
+      {
+        "token": "06000021",
+        "rva": 12536,
+        "name": "BtnBrowseZip_Click",
+        "body_sha256": "10fe5e6febf21ea4fe273b3987c62dcc6e9dabe34ed945d9b8872e9f3b032251",
+        "body_size": 156
+      },
+      {
+        "token": "06000022",
+        "rva": 12692,
+        "name": "RetireDownload",
+        "body_sha256": "1bac25f4a68725951ed4c50ea9f9cad83c0363997e02ad35a9b615a83bc1be35",
+        "body_size": 80
+      },
+      {
+        "token": "06000023",
+        "rva": 12772,
+        "name": "PostPackage",
+        "body_sha256": "2e51ec2f7fb96343018a03dcba8d303976fabbd48c587b6b3b4149104e5827e5",
+        "body_size": 80
+      },
+      {
+        "token": "06000024",
+        "rva": 12852,
+        "name": "CheckGitHubUpdate",
+        "body_sha256": "76353f3018b8eec6eec846dc915adf36fdaaa69017f4e2cd8fba16646ce892ba",
+        "body_size": 122
+      },
+      {
+        "token": "06000025",
+        "rva": 12974,
+        "name": "BtnScan_Click",
+        "body_sha256": "e4b026863ec232ce44853eb0595451c212018e580ce136f162e1005ed31cce12",
+        "body_size": 40
+      },
+      {
+        "token": "06000026",
+        "rva": 13016,
+        "name": "DiscoverRokus",
+        "body_sha256": "6685560a4fe46c90f9516c7290fff7ba8e53a087a03af42783e500428e6e6bca",
+        "body_size": 652
+      },
+      {
+        "token": "06000027",
+        "rva": 13668,
+        "name": "GetLocalSubnets",
+        "body_sha256": "3255261ee79c5123c34c4429c6c5fbc273db32dfeead8bf37089bca0380007c3",
+        "body_size": 288
+      },
+      {
+        "token": "06000028",
+        "rva": 13956,
+        "name": "QueryDeviceInfo",
+        "body_sha256": "e66df93c53fe9ca0bde420da4cba12f674893386cf68e9a0ca73bdd2619e1049",
+        "body_size": 516
+      },
+      {
+        "token": "06000029",
+        "rva": 14472,
+        "name": "GetXmlTag",
+        "body_sha256": "2d20f368d877d0f44d58c0c40a7cb688c1b0b3c1b227f2a00a610873918c046f",
+        "body_size": 62
+      },
+      {
+        "token": "0600002a",
+        "rva": 14536,
+        "name": "ShowDeviceInfo",
+        "body_sha256": "a273c3df6ce92eb4e71261a9e10a60404751b3b3fe3b0196f2a42aa869b8c11d",
+        "body_size": 176
+      },
+      {
+        "token": "0600002b",
+        "rva": 14712,
+        "name": "BtnTest_Click",
+        "body_sha256": "8d70e7ef8d4571f6b4bfd60fc33d5f3c50c86642d59393f839250fe57489d6a4",
+        "body_size": 174
+      },
+      {
+        "token": "0600002c",
+        "rva": 14888,
+        "name": "BtnInstall_Click",
+        "body_sha256": "7b4019a5a7415553c87bc75a94a0f258991cd646e14e534deba9990924641a4e",
+        "body_size": 288
+      },
+      {
+        "token": "0600002d",
+        "rva": 15176,
+        "name": "FinishInstallError",
+        "body_sha256": "90987be776c25b7c63e1573f4cca69bb4dd003fe0cc7d0178fcd2e4118e0bca1",
+        "body_size": 52
+      },
+      {
+        "token": "0600002e",
+        "rva": 15228,
+        "name": "BtnLaunch_Click",
+        "body_sha256": "977ab3ed47fbc85ebe9c544ed8757628b75929ddec1853da45bab56b4e0c0f5e",
+        "body_size": 80
+      },
+      {
+        "token": "0600002f",
+        "rva": 15308,
+        "name": "GetDigestChallenge",
+        "body_sha256": "2a43bd44ff8dd79bcbcc628fb1cdf2d54939fedd147081c29d738d9a194b4588",
+        "body_size": 184
+      },
+      {
+        "token": "06000030",
+        "rva": 15492,
+        "name": "TestDigestAuth",
+        "body_sha256": "e0d9a938b97a22885eb74e51d2c5c5c656fffbf5c382d851f099b54ff959d585",
+        "body_size": 300
+      },
+      {
+        "token": "06000031",
+        "rva": 15792,
+        "name": "PostPluginInstall",
+        "body_sha256": "36fcae9585cee820a17590b912d395f247727d748f69155ed574dd31ec94516e",
+        "body_size": 580
+      },
+      {
+        "token": "06000032",
+        "rva": 16372,
+        "name": "BuildDigestHeader",
+        "body_sha256": "6b2eb313ddca19d391e2e296c85e343b340c11c4fe2ff8128654be6a7b8ddd49",
+        "body_size": 477
+      },
+      {
+        "token": "06000033",
+        "rva": 16852,
+        "name": "ParseDigestParam",
+        "body_sha256": "bb78d16f00dd0cb815797ab34a78995634cba408e5ff179c3b4c2f4fb77af4f4",
+        "body_size": 106
+      },
+      {
+        "token": "06000034",
+        "rva": 16960,
+        "name": "Md5Hex",
+        "body_sha256": "1c74a4fdfd8cb2a6a26bb28c21a1ff974420098e8d1be9c99097fe5d0b4f5922",
+        "body_size": 124
+      },
+      {
+        "token": "06000035",
+        "rva": 17084,
+        "name": "ExtractRokuInstallResult",
+        "body_sha256": "3625f43ce1428f119c39bd51d3be58acc1733157a2fa34f83e7d5ee726237f1f",
+        "body_size": 208
+      },
+      {
+        "token": "06000036",
+        "rva": 17292,
+        "name": "Main",
+        "body_sha256": "56c72ec0c56e75a4349ca16b59683160c1ad678210c19a96e2d3ff44c72958f9",
+        "body_size": 23
+      },
+      {
+        "token": "06000037",
+        "rva": 17316,
+        "name": ".cctor",
+        "body_sha256": "e2006cb84322d7a7649712abc54a52bb512376239227472599e4438eaf46706b",
+        "body_size": 272
+      },
+      {
+        "token": "06000038",
+        "rva": 17588,
+        "name": "<.ctor>b__32_0",
+        "body_sha256": "b4570aea13fb477f2fdd51d8757b6ba75ec408c7db3e3b79ab3ce2e484cdc2d3",
+        "body_size": 23
+      },
+      {
+        "token": "06000039",
+        "rva": 17611,
+        "name": "<.ctor>b__32_1",
+        "body_sha256": "6ea1930c64edb48701fada07f95a2d9a5089d911148fb27b0f7d724e1213245d",
+        "body_size": 9
+      },
+      {
+        "token": "0600003a",
+        "rva": 17620,
+        "name": "<InitializeUi>b__33_0",
+        "body_sha256": "26ad1c9027fce00e0780a5e8ed6c66a16d466b17921512c3427db3ff566362c4",
+        "body_size": 57
+      },
+      {
+        "token": "0600003b",
+        "rva": 17677,
+        "name": "<InitializeUi>b__33_1",
+        "body_sha256": "3f2be587976deb24ce717f0168289f0d1f8111101e95b27e6705088deeb9677c",
+        "body_size": 27
+      },
+      {
+        "token": "0600003c",
+        "rva": 17704,
+        "name": "<InitializeUi>b__33_2",
+        "body_sha256": "36e01d4896810b3c9bdae5133e0d41c023b1f9f8281fdb6b9c3c871e69aa210f",
+        "body_size": 9
+      },
+      {
+        "token": "0600003d",
+        "rva": 17716,
+        "name": "<InitializeUi>b__33_3",
+        "body_sha256": "3a3afbb61340e332d88ec5868f3b316dad9b32b614f9644fed4e2c60d0e04229",
+        "body_size": 82
+      },
+      {
+        "token": "0600003e",
+        "rva": 17800,
+        "name": "<BtnScan_Click>b__52_0",
+        "body_sha256": "8d945e5121ab2c9f62a6ec46424716dac41829e82e072e1ad7f2e34c01ff9434",
+        "body_size": 57
+      },
+      {
+        "token": "0600003f",
+        "rva": 17857,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000040",
+        "rva": 17865,
+        "name": "<PostPackage>b__0",
+        "body_sha256": "c957a6d41373bfde10814adf2555f8f426723552620930f47ff96b1976740c74",
+        "body_size": 32
+      },
+      {
+        "token": "06000041",
+        "rva": 17897,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000042",
+        "rva": 17908,
+        "name": "<CheckGitHubUpdate>b__0",
+        "body_sha256": "b53b106f9ef1fe97a08aa1d19288e7f3b9c83f30613e09b456152fcb660b986d",
+        "body_size": 928
+      },
+      {
+        "token": "06000043",
+        "rva": 18836,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000044",
+        "rva": 18844,
+        "name": "<CheckGitHubUpdate>b__3",
+        "body_sha256": "d221e507f5f8476c55a7da7fcbaa074d201ce292b0b45be5e217d7b2fb1bc3d1",
+        "body_size": 44
+      },
+      {
+        "token": "06000045",
+        "rva": 18888,
+        "name": "<CheckGitHubUpdate>b__1",
+        "body_sha256": "2baada4a2911251c0361df9a939fa6820dee53f153439efe20ff4aaf59e99eb3",
+        "body_size": 76
+      },
+      {
+        "token": "06000046",
+        "rva": 18964,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000047",
+        "rva": 18972,
+        "name": "<CheckGitHubUpdate>b__2",
+        "body_sha256": "a12d7c52a32bb2b8216860139b2fcc20f94952555effa34f516e5898fa0e1cf7",
+        "body_size": 404
+      },
+      {
+        "token": "06000048",
+        "rva": 19376,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000049",
+        "rva": 19384,
+        "name": "<CheckGitHubUpdate>b__4",
+        "body_sha256": "c82d1d9426a4484e55f6e2d4d38462b22bb92c4c263a13aa5fccd2384e85703d",
+        "body_size": 39
+      },
+      {
+        "token": "0600004a",
+        "rva": 19423,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600004b",
+        "rva": 19432,
+        "name": "<BtnScan_Click>b__1",
+        "body_sha256": "102c1aa2c4ca3a602b9495392ff0b6a1de974596ed7dbd8d0aaf6f1bbd5e133c",
+        "body_size": 296
+      },
+      {
+        "token": "0600004c",
+        "rva": 19728,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600004d",
+        "rva": 19736,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600004e",
+        "rva": 19744,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600004f",
+        "rva": 19752,
+        "name": "<DiscoverRokus>b__0",
+        "body_sha256": "5e34850bc6c82eb7cff047da1e3efe91e970d312d282739a382460f73e081a8a",
+        "body_size": 208
+      },
+      {
+        "token": "06000050",
+        "rva": 19960,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000051",
+        "rva": 19968,
+        "name": "<BtnTest_Click>b__0",
+        "body_sha256": "162141a71eed260cbc48c6b1a2f8a631bc83dc4e10fa19f90626c4411eeccb0b",
+        "body_size": 149
+      },
+      {
+        "token": "06000052",
+        "rva": 20117,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000053",
+        "rva": 20128,
+        "name": "<BtnTest_Click>b__1",
+        "body_sha256": "0d016b79188d2ad9b918f7d89db012d3ba92a2485aa163cd3d786692d1a15ea3",
+        "body_size": 604
+      },
+      {
+        "token": "06000054",
+        "rva": 20732,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000055",
+        "rva": 20740,
+        "name": "<BtnInstall_Click>b__0",
+        "body_sha256": "76bc2e472d79f02d91f99e4b422fce0649e4fbdd29acc619fe017231000eaa4a",
+        "body_size": 544
+      },
+      {
+        "token": "06000056",
+        "rva": 21284,
+        "name": "<BtnInstall_Click>b__2",
+        "body_sha256": "284a7f87aa061e4949a7f748f2078ec8d9c2796b9939cb4e2b303385d6d025c4",
+        "body_size": 20
+      },
+      {
+        "token": "06000057",
+        "rva": 21304,
+        "name": "<BtnInstall_Click>b__3",
+        "body_sha256": "60f99b07f265661c412c8615245e464f4adf0aaeb43930f62e5cb94938efa7a1",
+        "body_size": 20
+      },
+      {
+        "token": "06000058",
+        "rva": 21324,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000059",
+        "rva": 21332,
+        "name": "<BtnInstall_Click>b__1",
+        "body_sha256": "528e9a8460583402690c407fd731e2411bd04a6b9b2b90ac990b4ffb2a4a1712",
+        "body_size": 47
+      },
+      {
+        "token": "0600005a",
+        "rva": 21380,
+        "name": "<BtnInstall_Click>b__4",
+        "body_sha256": "569ca4640e23a7663e82cbde3c47a983f805551ed9950aec3c48d3ac49cf796f",
+        "body_size": 241
+      },
+      {
+        "token": "0600005b",
+        "rva": 21621,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600005c",
+        "rva": 21632,
+        "name": "<FinishInstallError>b__0",
+        "body_sha256": "d4aff5bf3906fa50c9edcc2544b5a1c91b28c4302181d771b93f6a9741e2d1cd",
+        "body_size": 126
+      },
+      {
+        "token": "0600005d",
+        "rva": 21758,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600005e",
+        "rva": 21768,
+        "name": "<BtnLaunch_Click>b__0",
+        "body_sha256": "1049a8a5067f33be73d5ce80ea5eff58cb1b7c4466f907c0d833e3a1608f4530",
+        "body_size": 232
+      }
+    ]
+  },
+  "Installer-optimized-2": {
+    "image": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+    "method_records": [
+      {
+        "token": "06000001",
+        "rva": 8272,
+        "name": "get_Ip",
+        "body_sha256": "20ac4cb8ceb1e7ca175eed8b264cb3eca2b4a4eff3d8df62d115e13ccb6e80ff",
+        "body_size": 8
+      },
+      {
+        "token": "06000002",
+        "rva": 8280,
+        "name": "set_Ip",
+        "body_sha256": "c971012b8db6032fc675d72a52860b238b6a106b9ff21499be2b784a2997bf5e",
+        "body_size": 9
+      },
+      {
+        "token": "06000003",
+        "rva": 8289,
+        "name": "get_FriendlyName",
+        "body_sha256": "6397de97a0ef1a2ba275ec35d5bfe0449d4f88a7c12f9f4707d0aa789b5e7eaa",
+        "body_size": 8
+      },
+      {
+        "token": "06000004",
+        "rva": 8297,
+        "name": "set_FriendlyName",
+        "body_sha256": "eaf400ce485323561f0568364f2c7eadfd778968658c2a069ec19eef00213e9d",
+        "body_size": 9
+      },
+      {
+        "token": "06000005",
+        "rva": 8306,
+        "name": "get_ModelName",
+        "body_sha256": "4871a7f0ead011923a923ba46c22ca49636f7e326aa31dde6df9ab5f23933438",
+        "body_size": 8
+      },
+      {
+        "token": "06000006",
+        "rva": 8314,
+        "name": "set_ModelName",
+        "body_sha256": "a93035d4340ea07acfd49977fcf9db83e298c2798d62654fbe8608a279405883",
+        "body_size": 9
+      },
+      {
+        "token": "06000007",
+        "rva": 8323,
+        "name": "get_ModelNumber",
+        "body_sha256": "8bbf7b74c3752d9c86fba737f65d40561e42ccbb4281021a78d82df71d12d014",
+        "body_size": 8
+      },
+      {
+        "token": "06000008",
+        "rva": 8331,
+        "name": "set_ModelNumber",
+        "body_sha256": "fadd44e63a3e1329bec948360723dea0460ee8c2b0eab0230987c5a79fa65f54",
+        "body_size": 9
+      },
+      {
+        "token": "06000009",
+        "rva": 8340,
+        "name": "get_OsVersion",
+        "body_sha256": "03cd8b086368e5c7078ada1c5afdfae916a7314f4eb8ee2702d5437a9cadb050",
+        "body_size": 8
+      },
+      {
+        "token": "0600000a",
+        "rva": 8348,
+        "name": "set_OsVersion",
+        "body_sha256": "72a09114f999417a4c1310f4b805ebcbb23ba6415051a0ce9839ed8d35b77655",
+        "body_size": 9
+      },
+      {
+        "token": "0600000b",
+        "rva": 8357,
+        "name": "get_DevEnabled",
+        "body_sha256": "eb65c8414cd41a322fa621b6d2b60f97652996afda88fdc706b637fa0d200062",
+        "body_size": 8
+      },
+      {
+        "token": "0600000c",
+        "rva": 8365,
+        "name": "set_DevEnabled",
+        "body_sha256": "22c638cc21fd4ad9373f9bb59ecde257753fec64d0682251c407e1e14fec56bd",
+        "body_size": 9
+      },
+      {
+        "token": "0600000d",
+        "rva": 8374,
+        "name": "get_VideoMode",
+        "body_sha256": "d0606f70a1c77e198c565bdb791bf4a4f8d264b34daef2c28dca1ceb1ae64d5c",
+        "body_size": 8
+      },
+      {
+        "token": "0600000e",
+        "rva": 8382,
+        "name": "set_VideoMode",
+        "body_sha256": "b1f574f8db3d72121d26af6a94e475d2e2cf079bb4ef18e813aa430a00a5f0b8",
+        "body_size": 9
+      },
+      {
+        "token": "0600000f",
+        "rva": 8391,
+        "name": "get_SupportsHevcHint",
+        "body_sha256": "9f62e33342c44f589d4ad7ce1cbf98060f3bcb759bd81c6c5d517f9abf1e6dfa",
+        "body_size": 8
+      },
+      {
+        "token": "06000010",
+        "rva": 8399,
+        "name": "set_SupportsHevcHint",
+        "body_sha256": "d4c2a7bf96f72d62c380c772243bacdc8c22b6b950eb6e0125a6655b4783e077",
+        "body_size": 9
+      },
+      {
+        "token": "06000011",
+        "rva": 8408,
+        "name": "ToString",
+        "body_sha256": "0835ec7d8ba5ad9e8f88a65697f2fd596e198139b8efef50b9ec895c251649fe",
+        "body_size": 81
+      },
+      {
+        "token": "06000012",
+        "rva": 8489,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000013",
+        "rva": 8500,
+        "name": ".ctor",
+        "body_sha256": "474eda07b5ca1676823a8a0ead08a350374bb340b4c614fd475d7bdd9ae725a1",
+        "body_size": 116
+      },
+      {
+        "token": "06000014",
+        "rva": 8616,
+        "name": "InitializeUi",
+        "body_sha256": "9ec4d1ccd9fe7d7728fd36f4f4c9123bbed18e9ac200733476055575f6b49b59",
+        "body_size": 2560
+      },
+      {
+        "token": "06000015",
+        "rva": 11176,
+        "name": "CreateCard",
+        "body_sha256": "1bd3e6d7f278c30186f019cb39809495fce147e8d1117ffb755c8191f739b41c",
+        "body_size": 45
+      },
+      {
+        "token": "06000016",
+        "rva": 11224,
+        "name": "CreateStepBadge",
+        "body_sha256": "b0d9eaa543b799ab727ad8e5b9467637a42ffabf2b6a4ecfbe6448e71a44a5e3",
+        "body_size": 105
+      },
+      {
+        "token": "06000017",
+        "rva": 11329,
+        "name": "CreateTextBox",
+        "body_sha256": "09a462b86e648ae3938458d53ae0034b09dd66c2ec4cb575a8c7904c317510f2",
+        "body_size": 63
+      },
+      {
+        "token": "06000018",
+        "rva": 11392,
+        "name": "CreateButton",
+        "body_sha256": "b647d8c56cdde9fc69981ba39eb591d5d1846afb3e0add020004e759a4b835dd",
+        "body_size": 102
+      },
+      {
+        "token": "06000019",
+        "rva": 11496,
+        "name": "Log",
+        "body_sha256": "c9ce1ca61e5310dd7c636d75c41ec51ef00754826f108084034cb04ade1c1384",
+        "body_size": 88
+      },
+      {
+        "token": "0600001a",
+        "rva": 11584,
+        "name": "SetBusy",
+        "body_sha256": "633bc8a90e21215ef67af3ea92239ae1d5938683546b8dcfb6d1ad60a06401c8",
+        "body_size": 188
+      },
+      {
+        "token": "0600001b",
+        "rva": 11772,
+        "name": "ConfigPath",
+        "body_sha256": "7e59dc4c7a411804b54a13fb6d3cb010e65b3ba38c2467d44bc8d43e2d2b881b",
+        "body_size": 29
+      },
+      {
+        "token": "0600001c",
+        "rva": 11804,
+        "name": "LoadSavedConfig",
+        "body_sha256": "cfa5b647fd06d22a9c0480bceae1b91e4ecf3b1002153104144b623533bafbe6",
+        "body_size": 128
+      },
+      {
+        "token": "0600001d",
+        "rva": 11932,
+        "name": "SaveConfig",
+        "body_sha256": "3e4508e9472e9e59b64339f3838987759e60247f3faf8859f7567d97301a4d99",
+        "body_size": 104
+      },
+      {
+        "token": "0600001e",
+        "rva": 12036,
+        "name": "ReadEmbeddedBuildVersion",
+        "body_sha256": "eb4ba75421fb4a87ad5daa1624494b388d3750a8080190c7a0f5ac0568bfe2ae",
+        "body_size": 268
+      },
+      {
+        "token": "0600001f",
+        "rva": 12304,
+        "name": "HasEmbeddedZip",
+        "body_sha256": "00180e0b523cacaa81e28f7a8139141793583f91c89afa33ed3121489147f5fa",
+        "body_size": 20
+      },
+      {
+        "token": "06000020",
+        "rva": 12324,
+        "name": "GetPackageBytes",
+        "body_sha256": "5f2ae8a12e27dfbd741c2fa01c237797f4af14206283e5cb2c5cbc955b9b0144",
+        "body_size": 212
+      },
+      {
+        "token": "06000021",
+        "rva": 12536,
+        "name": "BtnBrowseZip_Click",
+        "body_sha256": "10fe5e6febf21ea4fe273b3987c62dcc6e9dabe34ed945d9b8872e9f3b032251",
+        "body_size": 156
+      },
+      {
+        "token": "06000022",
+        "rva": 12692,
+        "name": "RetireDownload",
+        "body_sha256": "1bac25f4a68725951ed4c50ea9f9cad83c0363997e02ad35a9b615a83bc1be35",
+        "body_size": 80
+      },
+      {
+        "token": "06000023",
+        "rva": 12772,
+        "name": "PostPackage",
+        "body_sha256": "2e51ec2f7fb96343018a03dcba8d303976fabbd48c587b6b3b4149104e5827e5",
+        "body_size": 80
+      },
+      {
+        "token": "06000024",
+        "rva": 12852,
+        "name": "CheckGitHubUpdate",
+        "body_sha256": "76353f3018b8eec6eec846dc915adf36fdaaa69017f4e2cd8fba16646ce892ba",
+        "body_size": 122
+      },
+      {
+        "token": "06000025",
+        "rva": 12974,
+        "name": "BtnScan_Click",
+        "body_sha256": "e4b026863ec232ce44853eb0595451c212018e580ce136f162e1005ed31cce12",
+        "body_size": 40
+      },
+      {
+        "token": "06000026",
+        "rva": 13016,
+        "name": "DiscoverRokus",
+        "body_sha256": "6685560a4fe46c90f9516c7290fff7ba8e53a087a03af42783e500428e6e6bca",
+        "body_size": 652
+      },
+      {
+        "token": "06000027",
+        "rva": 13668,
+        "name": "GetLocalSubnets",
+        "body_sha256": "3255261ee79c5123c34c4429c6c5fbc273db32dfeead8bf37089bca0380007c3",
+        "body_size": 288
+      },
+      {
+        "token": "06000028",
+        "rva": 13956,
+        "name": "QueryDeviceInfo",
+        "body_sha256": "e66df93c53fe9ca0bde420da4cba12f674893386cf68e9a0ca73bdd2619e1049",
+        "body_size": 516
+      },
+      {
+        "token": "06000029",
+        "rva": 14472,
+        "name": "GetXmlTag",
+        "body_sha256": "2d20f368d877d0f44d58c0c40a7cb688c1b0b3c1b227f2a00a610873918c046f",
+        "body_size": 62
+      },
+      {
+        "token": "0600002a",
+        "rva": 14536,
+        "name": "ShowDeviceInfo",
+        "body_sha256": "a273c3df6ce92eb4e71261a9e10a60404751b3b3fe3b0196f2a42aa869b8c11d",
+        "body_size": 176
+      },
+      {
+        "token": "0600002b",
+        "rva": 14712,
+        "name": "BtnTest_Click",
+        "body_sha256": "8d70e7ef8d4571f6b4bfd60fc33d5f3c50c86642d59393f839250fe57489d6a4",
+        "body_size": 174
+      },
+      {
+        "token": "0600002c",
+        "rva": 14888,
+        "name": "BtnInstall_Click",
+        "body_sha256": "7b4019a5a7415553c87bc75a94a0f258991cd646e14e534deba9990924641a4e",
+        "body_size": 288
+      },
+      {
+        "token": "0600002d",
+        "rva": 15176,
+        "name": "FinishInstallError",
+        "body_sha256": "90987be776c25b7c63e1573f4cca69bb4dd003fe0cc7d0178fcd2e4118e0bca1",
+        "body_size": 52
+      },
+      {
+        "token": "0600002e",
+        "rva": 15228,
+        "name": "BtnLaunch_Click",
+        "body_sha256": "977ab3ed47fbc85ebe9c544ed8757628b75929ddec1853da45bab56b4e0c0f5e",
+        "body_size": 80
+      },
+      {
+        "token": "0600002f",
+        "rva": 15308,
+        "name": "GetDigestChallenge",
+        "body_sha256": "2a43bd44ff8dd79bcbcc628fb1cdf2d54939fedd147081c29d738d9a194b4588",
+        "body_size": 184
+      },
+      {
+        "token": "06000030",
+        "rva": 15492,
+        "name": "TestDigestAuth",
+        "body_sha256": "e0d9a938b97a22885eb74e51d2c5c5c656fffbf5c382d851f099b54ff959d585",
+        "body_size": 300
+      },
+      {
+        "token": "06000031",
+        "rva": 15792,
+        "name": "PostPluginInstall",
+        "body_sha256": "36fcae9585cee820a17590b912d395f247727d748f69155ed574dd31ec94516e",
+        "body_size": 580
+      },
+      {
+        "token": "06000032",
+        "rva": 16372,
+        "name": "BuildDigestHeader",
+        "body_sha256": "6b2eb313ddca19d391e2e296c85e343b340c11c4fe2ff8128654be6a7b8ddd49",
+        "body_size": 477
+      },
+      {
+        "token": "06000033",
+        "rva": 16852,
+        "name": "ParseDigestParam",
+        "body_sha256": "bb78d16f00dd0cb815797ab34a78995634cba408e5ff179c3b4c2f4fb77af4f4",
+        "body_size": 106
+      },
+      {
+        "token": "06000034",
+        "rva": 16960,
+        "name": "Md5Hex",
+        "body_sha256": "1c74a4fdfd8cb2a6a26bb28c21a1ff974420098e8d1be9c99097fe5d0b4f5922",
+        "body_size": 124
+      },
+      {
+        "token": "06000035",
+        "rva": 17084,
+        "name": "ExtractRokuInstallResult",
+        "body_sha256": "3625f43ce1428f119c39bd51d3be58acc1733157a2fa34f83e7d5ee726237f1f",
+        "body_size": 208
+      },
+      {
+        "token": "06000036",
+        "rva": 17292,
+        "name": "Main",
+        "body_sha256": "56c72ec0c56e75a4349ca16b59683160c1ad678210c19a96e2d3ff44c72958f9",
+        "body_size": 23
+      },
+      {
+        "token": "06000037",
+        "rva": 17316,
+        "name": ".cctor",
+        "body_sha256": "e2006cb84322d7a7649712abc54a52bb512376239227472599e4438eaf46706b",
+        "body_size": 272
+      },
+      {
+        "token": "06000038",
+        "rva": 17588,
+        "name": "<.ctor>b__32_0",
+        "body_sha256": "b4570aea13fb477f2fdd51d8757b6ba75ec408c7db3e3b79ab3ce2e484cdc2d3",
+        "body_size": 23
+      },
+      {
+        "token": "06000039",
+        "rva": 17611,
+        "name": "<.ctor>b__32_1",
+        "body_sha256": "6ea1930c64edb48701fada07f95a2d9a5089d911148fb27b0f7d724e1213245d",
+        "body_size": 9
+      },
+      {
+        "token": "0600003a",
+        "rva": 17620,
+        "name": "<InitializeUi>b__33_0",
+        "body_sha256": "26ad1c9027fce00e0780a5e8ed6c66a16d466b17921512c3427db3ff566362c4",
+        "body_size": 57
+      },
+      {
+        "token": "0600003b",
+        "rva": 17677,
+        "name": "<InitializeUi>b__33_1",
+        "body_sha256": "3f2be587976deb24ce717f0168289f0d1f8111101e95b27e6705088deeb9677c",
+        "body_size": 27
+      },
+      {
+        "token": "0600003c",
+        "rva": 17704,
+        "name": "<InitializeUi>b__33_2",
+        "body_sha256": "36e01d4896810b3c9bdae5133e0d41c023b1f9f8281fdb6b9c3c871e69aa210f",
+        "body_size": 9
+      },
+      {
+        "token": "0600003d",
+        "rva": 17716,
+        "name": "<InitializeUi>b__33_3",
+        "body_sha256": "3a3afbb61340e332d88ec5868f3b316dad9b32b614f9644fed4e2c60d0e04229",
+        "body_size": 82
+      },
+      {
+        "token": "0600003e",
+        "rva": 17800,
+        "name": "<BtnScan_Click>b__52_0",
+        "body_sha256": "8d945e5121ab2c9f62a6ec46424716dac41829e82e072e1ad7f2e34c01ff9434",
+        "body_size": 57
+      },
+      {
+        "token": "0600003f",
+        "rva": 17857,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000040",
+        "rva": 17865,
+        "name": "<PostPackage>b__0",
+        "body_sha256": "c957a6d41373bfde10814adf2555f8f426723552620930f47ff96b1976740c74",
+        "body_size": 32
+      },
+      {
+        "token": "06000041",
+        "rva": 17897,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000042",
+        "rva": 17908,
+        "name": "<CheckGitHubUpdate>b__0",
+        "body_sha256": "b53b106f9ef1fe97a08aa1d19288e7f3b9c83f30613e09b456152fcb660b986d",
+        "body_size": 928
+      },
+      {
+        "token": "06000043",
+        "rva": 18836,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000044",
+        "rva": 18844,
+        "name": "<CheckGitHubUpdate>b__3",
+        "body_sha256": "d221e507f5f8476c55a7da7fcbaa074d201ce292b0b45be5e217d7b2fb1bc3d1",
+        "body_size": 44
+      },
+      {
+        "token": "06000045",
+        "rva": 18888,
+        "name": "<CheckGitHubUpdate>b__1",
+        "body_sha256": "2baada4a2911251c0361df9a939fa6820dee53f153439efe20ff4aaf59e99eb3",
+        "body_size": 76
+      },
+      {
+        "token": "06000046",
+        "rva": 18964,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000047",
+        "rva": 18972,
+        "name": "<CheckGitHubUpdate>b__2",
+        "body_sha256": "a12d7c52a32bb2b8216860139b2fcc20f94952555effa34f516e5898fa0e1cf7",
+        "body_size": 404
+      },
+      {
+        "token": "06000048",
+        "rva": 19376,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000049",
+        "rva": 19384,
+        "name": "<CheckGitHubUpdate>b__4",
+        "body_sha256": "c82d1d9426a4484e55f6e2d4d38462b22bb92c4c263a13aa5fccd2384e85703d",
+        "body_size": 39
+      },
+      {
+        "token": "0600004a",
+        "rva": 19423,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600004b",
+        "rva": 19432,
+        "name": "<BtnScan_Click>b__1",
+        "body_sha256": "102c1aa2c4ca3a602b9495392ff0b6a1de974596ed7dbd8d0aaf6f1bbd5e133c",
+        "body_size": 296
+      },
+      {
+        "token": "0600004c",
+        "rva": 19728,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600004d",
+        "rva": 19736,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600004e",
+        "rva": 19744,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600004f",
+        "rva": 19752,
+        "name": "<DiscoverRokus>b__0",
+        "body_sha256": "5e34850bc6c82eb7cff047da1e3efe91e970d312d282739a382460f73e081a8a",
+        "body_size": 208
+      },
+      {
+        "token": "06000050",
+        "rva": 19960,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000051",
+        "rva": 19968,
+        "name": "<BtnTest_Click>b__0",
+        "body_sha256": "162141a71eed260cbc48c6b1a2f8a631bc83dc4e10fa19f90626c4411eeccb0b",
+        "body_size": 149
+      },
+      {
+        "token": "06000052",
+        "rva": 20117,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000053",
+        "rva": 20128,
+        "name": "<BtnTest_Click>b__1",
+        "body_sha256": "0d016b79188d2ad9b918f7d89db012d3ba92a2485aa163cd3d786692d1a15ea3",
+        "body_size": 604
+      },
+      {
+        "token": "06000054",
+        "rva": 20732,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000055",
+        "rva": 20740,
+        "name": "<BtnInstall_Click>b__0",
+        "body_sha256": "76bc2e472d79f02d91f99e4b422fce0649e4fbdd29acc619fe017231000eaa4a",
+        "body_size": 544
+      },
+      {
+        "token": "06000056",
+        "rva": 21284,
+        "name": "<BtnInstall_Click>b__2",
+        "body_sha256": "284a7f87aa061e4949a7f748f2078ec8d9c2796b9939cb4e2b303385d6d025c4",
+        "body_size": 20
+      },
+      {
+        "token": "06000057",
+        "rva": 21304,
+        "name": "<BtnInstall_Click>b__3",
+        "body_sha256": "60f99b07f265661c412c8615245e464f4adf0aaeb43930f62e5cb94938efa7a1",
+        "body_size": 20
+      },
+      {
+        "token": "06000058",
+        "rva": 21324,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "06000059",
+        "rva": 21332,
+        "name": "<BtnInstall_Click>b__1",
+        "body_sha256": "528e9a8460583402690c407fd731e2411bd04a6b9b2b90ac990b4ffb2a4a1712",
+        "body_size": 47
+      },
+      {
+        "token": "0600005a",
+        "rva": 21380,
+        "name": "<BtnInstall_Click>b__4",
+        "body_sha256": "569ca4640e23a7663e82cbde3c47a983f805551ed9950aec3c48d3ac49cf796f",
+        "body_size": 241
+      },
+      {
+        "token": "0600005b",
+        "rva": 21621,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600005c",
+        "rva": 21632,
+        "name": "<FinishInstallError>b__0",
+        "body_sha256": "d4aff5bf3906fa50c9edcc2544b5a1c91b28c4302181d771b93f6a9741e2d1cd",
+        "body_size": 126
+      },
+      {
+        "token": "0600005d",
+        "rva": 21758,
+        "name": ".ctor",
+        "body_sha256": "4ba38c958c87715a270860508b4e0ef2e0a3d59d808f5c2959e00c9a7e5f6e8e",
+        "body_size": 8
+      },
+      {
+        "token": "0600005e",
+        "rva": 21768,
+        "name": "<BtnLaunch_Click>b__0",
+        "body_sha256": "1049a8a5067f33be73d5ce80ea5eff58cb1b7c4466f907c0d833e3a1608f4530",
+        "body_size": 232
+      }
+    ]
+  },
+  "Bridge-diagnostic-1": {
+    "image": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+    "method_records": [
+      {
+        "token": "06000001",
+        "rva": 8272,
+        "name": "get_ok",
+        "body_sha256": "b4407149aad140142f9ce91a3df9a0070c9bbdd589e4d968cabb5d5062038fec",
+        "body_size": 8
+      },
+      {
+        "token": "06000002",
+        "rva": 8280,
+        "name": "get_name",
+        "body_sha256": "5e73a0d987f0162ae0f99a15c457861bd9697ba068472d8b91445bcf4b55f7cb",
+        "body_size": 8
+      },
+      {
+        "token": "06000003",
+        "rva": 8288,
+        "name": "get_encoder",
+        "body_sha256": "98e49bfa5401f31a160ab8ac35d79893da518a85d4d56c8d4d76d577ce208185",
+        "body_size": 8
+      },
+      {
+        "token": "06000004",
+        "rva": 8296,
+        "name": "get_ip",
+        "body_sha256": "7ab366a7b2f6a8620bc13e1259709468ac4a686209237cba117f6c8572660e69",
+        "body_size": 8
+      },
+      {
+        "token": "06000005",
+        "rva": 8304,
+        "name": "get_port",
+        "body_sha256": "a9408fb0c9fda6bd7574c20e98fcb4551154d6a708052136ca77f6e53eb8d721",
+        "body_size": 8
+      },
+      {
+        "token": "06000006",
+        "rva": 8312,
+        "name": ".ctor",
+        "body_sha256": "45efdf4a6567057f3d9b0e4938dfe76cf504d527e61ea23a93da14f6ef7fc180",
+        "body_size": 45
+      },
+      {
+        "token": "06000007",
+        "rva": 8360,
+        "name": "Equals",
+        "body_sha256": "9e58cdc47ed9921d1d2c783edca36693199f507de2e09564150ae8d45fc0feca",
+        "body_size": 151
+      },
+      {
+        "token": "06000008",
+        "rva": 8512,
+        "name": "GetHashCode",
+        "body_sha256": "aeb2fc43a7736436d323c5a35a6d055455ab199c050e070ccb35d11461a1125d",
+        "body_size": 133
+      },
+      {
+        "token": "06000009",
+        "rva": 8648,
+        "name": "ToString",
+        "body_sha256": "bcfcc44d658ca14a37acacd7240c53fe47a07511c482914c0d295118345190bc",
+        "body_size": 231
+      },
+      {
+        "token": "0600000a",
+        "rva": 8879,
+        "name": "get_ok",
+        "body_sha256": "eb53e1694ddf521e4e4f1c3fd760cb96f0280104694d5945e5afc79329e30707",
+        "body_size": 8
+      },
+      {
+        "token": "0600000b",
+        "rva": 8887,
+        "name": "get_sid",
+        "body_sha256": "751df176294ecc77382b6cfa103beff3e27795a11f66b792c1ab3aefa51839d6",
+        "body_size": 8
+      },
+      {
+        "token": "0600000c",
+        "rva": 8895,
+        "name": "get_playUrl",
+        "body_sha256": "5c2e6c582fdafc6300c68401ffc06cfaf7edaef23cd6b4d4da5b301f5bea6547",
+        "body_size": 8
+      },
+      {
+        "token": "0600000d",
+        "rva": 8903,
+        "name": "get_encoder",
+        "body_sha256": "ad71dcc979408948776bc183c508c5e30411bf1145213b9d6591bdcb62ba07db",
+        "body_size": 8
+      },
+      {
+        "token": "0600000e",
+        "rva": 8911,
+        "name": ".ctor",
+        "body_sha256": "bd7aa2a436883d3392092030bcb2475084be366188ef9418755d356b2af25b30",
+        "body_size": 37
+      },
+      {
+        "token": "0600000f",
+        "rva": 8948,
+        "name": "Equals",
+        "body_sha256": "6468742a4559dcf9486fce6fd5462d3cb551ac5f5bd4814250155a6ac086e1c7",
+        "body_size": 127
+      },
+      {
+        "token": "06000010",
+        "rva": 9076,
+        "name": "GetHashCode",
+        "body_sha256": "973ac06fc92b9c0b1a9862220b9f104dc0f70b8d39a548bf31013e57b3ed6623",
+        "body_size": 110
+      },
+      {
+        "token": "06000011",
+        "rva": 9188,
+        "name": "ToString",
+        "body_sha256": "407e650b8a406ac0cd5f86a296ca8cd742ffade752e65c58acb76327cf0658a8",
+        "body_size": 190
+      },
+      {
+        "token": "06000012",
+        "rva": 9378,
+        "name": "Main",
+        "body_sha256": "ebb6859cf868823b50e686c63a5f706d979676ab9b609115dcbc4f72ecaea55d",
+        "body_size": 27
+      },
+      {
+        "token": "06000013",
+        "rva": 9408,
+        "name": ".ctor",
+        "body_sha256": "226a0b1620e4a9f7e7e0326ec30042a12e2b8635f1a2f17a71e3bbca12df2f1f",
+        "body_size": 163
+      },
+      {
+        "token": "06000014",
+        "rva": 9572,
+        "name": "InitializeUi",
+        "body_sha256": "178a37a59ffe51916d8966a38cc24fe6ecfc941c4a353c6115033ba4667e7471",
+        "body_size": 1243
+      },
+      {
+        "token": "06000015",
+        "rva": 10816,
+        "name": "MakeBtn",
+        "body_sha256": "45993e536bb9d3d4f2cb5b4dee6f79dd452dbdc40d3b9d9ccc77ef3ef9642ee8",
+        "body_size": 140
+      },
+      {
+        "token": "06000016",
+        "rva": 10956,
+        "name": "BeginSetup",
+        "body_sha256": "6a1f55cf6094b65eb91d2b28932af1d0c8a04d68f189b3fcb718b9c41f602dc9",
+        "body_size": 21
+      },
+      {
+        "token": "06000017",
+        "rva": 10980,
+        "name": "StartServer",
+        "body_sha256": "755aec77a0163f6d564f5a070e97953e9459a7858a7bcdd7218f6387d63f6377",
+        "body_size": 376
+      },
+      {
+        "token": "06000018",
+        "rva": 11356,
+        "name": "StopServer",
+        "body_sha256": "f83c5573536b928d2d1e6ff174a605f95c9d137b836d511d25b4fd7d7b31b017",
+        "body_size": 184
+      },
+      {
+        "token": "06000019",
+        "rva": 11540,
+        "name": "ShutdownAll",
+        "body_sha256": "c307f69193e6c37f3ec70f3f14240c6d17c79c4816791f871cd1362ed98bff00",
+        "body_size": 92
+      },
+      {
+        "token": "0600001a",
+        "rva": 11632,
+        "name": "AcceptLoop",
+        "body_sha256": "f52c41a1cbdd3ddd35e852800be2f13a2a7034a13f6fc6d901a2ccecc9478ebf",
+        "body_size": 120
+      },
+      {
+        "token": "0600001b",
+        "rva": 11752,
+        "name": "SanitizeIsoLang",
+        "body_sha256": "1c7c331f84c4fa1d584e2b29866b50cb6db7f651800488f8d3083ef43575a5f7",
+        "body_size": 846
+      },
+      {
+        "token": "0600001c",
+        "rva": 12600,
+        "name": "ClassifyAudioTrack",
+        "body_sha256": "48c12f75aaaafe15c247b9fb38d4b7678e1fad58c516aefef34e8e4a1660925d",
+        "body_size": 274
+      },
+      {
+        "token": "0600001d",
+        "rva": 12876,
+        "name": "AudioMap",
+        "body_sha256": "15ce5c80187cea54093007be211fb24dc34c77371640c008768f28c7fa9768de",
+        "body_size": 756
+      },
+      {
+        "token": "0600001e",
+        "rva": 13632,
+        "name": "ProbeAudioTracks",
+        "body_sha256": "1ebf201c02bc9b2cd1be5abcd5177a719291f55caf45b1e35612845ca6d39fcf",
+        "body_size": 836
+      },
+      {
+        "token": "0600001f",
+        "rva": 14468,
+        "name": "HandleClient",
+        "body_sha256": "ec72f1cf0746e40c72c08ad60b59ab447d4a0af3e195568e4d0f5cd44b140c56",
+        "body_size": 656
+      },
+      {
+        "token": "06000020",
+        "rva": 15124,
+        "name": "HandleSession",
+        "body_sha256": "89d1bee46d7224f5cd3d005bba5c743261497ccb2e64d7b237dc1e7c6d3b5fc7",
+        "body_size": 1436
+      },
+      {
+        "token": "06000021",
+        "rva": 16560,
+        "name": "CanStart",
+        "body_sha256": "2f692312c34a700d53f991221334592068a8295eb5da0b7c0706ff1ea5635859",
+        "body_size": 100
+      },
+      {
+        "token": "06000022",
+        "rva": 16660,
+        "name": "LaunchTranscode",
+        "body_sha256": "690e0fb6158f329b9321db9a1ef6987c3c4c16d8ad82bf81c386f6ed5ff89974",
+        "body_size": 996
+      },
+      {
+        "token": "06000023",
+        "rva": 17656,
+        "name": "HandleHlsFile",
+        "body_sha256": "1e15d6d30368ac9accf27b376786a830bd5553ed3feb5ce28d681c4cbe0da8cd",
+        "body_size": 916
+      },
+      {
+        "token": "06000024",
+        "rva": 18572,
+        "name": "KillActiveStream",
+        "body_sha256": "4fcdf6b9c815e31898883057dd4bb9d1e29d451abcb0f27f3bd15575e5ae8079",
+        "body_size": 408
+      },
+      {
+        "token": "06000025",
+        "rva": 18980,
+        "name": "GetBridgeTempRoot",
+        "body_sha256": "dbf162404d7d648237aa6da070de37066b6941935218a151ed0c28c85e04da5a",
+        "body_size": 42
+      },
+      {
+        "token": "06000026",
+        "rva": 19024,
+        "name": "CleanupOldTempDirs",
+        "body_sha256": "9220a9a0c95ce5f9814a045e3ad79bdb3ff422deea6d2cd4d9e6325cf616a1f6",
+        "body_size": 104
+      },
+      {
+        "token": "06000027",
+        "rva": 19128,
+        "name": "ReadSharedText",
+        "body_sha256": "6c8f679178e40575d498e9c633e860eeb4b5cd9482c9303e7bb1e1bbbc35b570",
+        "body_size": 120
+      },
+      {
+        "token": "06000028",
+        "rva": 19248,
+        "name": "ReadSharedBytes",
+        "body_sha256": "ddf33d88ad56658bf0e1695d2e289189e4c216bfd14aef50f0e4e129356d83c8",
+        "body_size": 152
+      },
+      {
+        "token": "06000029",
+        "rva": 19400,
+        "name": "ReadHttpRequest",
+        "body_sha256": "9d69d8005ac81194e4fa7c57a31f6ba6df0bae1fe34fe232d93034bbe1c721ce",
+        "body_size": 633
+      },
+      {
+        "token": "0600002a",
+        "rva": 20033,
+        "name": "SendJson",
+        "body_sha256": "7a2af9cfed46a59bc66cece02f959e7e66023cf0edc0cb93abaa6c41a3865cc4",
+        "body_size": 22
+      },
+      {
+        "token": "0600002b",
+        "rva": 20055,
+        "name": "SendText",
+        "body_sha256": "02a3bb248b9df352c8e062080a1efe339710af00d072586ab9271b2a2c28a4f8",
+        "body_size": 34
+      },
+      {
+        "token": "0600002c",
+        "rva": 20092,
+        "name": "SendBytes",
+        "body_sha256": "e94428cf58b75f328fc1be1cc95066290a714c27f26952263cde72109ae8e2a9",
+        "body_size": 160
+      },
+      {
+        "token": "0600002d",
+        "rva": 20252,
+        "name": "ToStrDict",
+        "body_sha256": "e77ce6327bab0478f5ec5fc8c389c45002fe313177de00204c60e997c4b11912",
+        "body_size": 152
+      },
+      {
+        "token": "0600002e",
+        "rva": 20404,
+        "name": "BtnFirewall_Click",
+        "body_sha256": "59ea42236d40a0ad05aa6a756b1f1263e4841927fcd98eeaab686754b8e11d7b",
+        "body_size": 232
+      },
+      {
+        "token": "0600002f",
+        "rva": 20636,
+        "name": "DetectLanIp",
+        "body_sha256": "3e1fa52e3d76764c876f4d8700afc0615503e25dbd2ef133a6d60f6bd49fa811",
+        "body_size": 344
+      },
+      {
+        "token": "06000030",
+        "rva": 20980,
+        "name": "FindFfmpeg",
+        "body_sha256": "866cf1a30f3bd7c252cce8fae8dbff5f866d2ac7acbed9a6449f8b7ae4f77d96",
+        "body_size": 320
+      },
+      {
+        "token": "06000031",
+        "rva": 21300,
+        "name": "DetectEncoder",
+        "body_sha256": "9a9aad1ea3969138c030ee681641f06dfd76610303b90bbbc1bb8dd51d5f0f0a",
+        "body_size": 312
+      },
+      {
+        "token": "06000032",
+        "rva": 21612,
+        "name": "SetStreamLabel",
+        "body_sha256": "99de94116b8049c5b5fe2c0421df6fab586e89e198d8d12583379aea230494c5",
+        "body_size": 84
+      },
+      {
+        "token": "06000033",
+        "rva": 21696,
+        "name": "Log",
+        "body_sha256": "5a66af5682caa104845e66801b8946fc251c07d7a0b71514809601da111fa494",
+        "body_size": 102
+      },
+      {
+        "token": "06000034",
+        "rva": 21800,
+        "name": "AppendLog",
+        "body_sha256": "44b899b4ac457f8718dc409490727979a89bfe64be9426d6ece2f70bf939ca2a",
+        "body_size": 62
+      },
+      {
+        "token": "06000035",
+        "rva": 21864,
+        "name": ".cctor",
+        "body_sha256": "4e3b5173e9af30fb7dc240cb7e897e67a7ce0f0a133d1dc4761db5733e99d6d4",
+        "body_size": 195
+      },
+      {
+        "token": "06000036",
+        "rva": 22059,
+        "name": "<.ctor>b__32_0",
+        "body_sha256": "8f66652607c4d54c7f7fc9b162378dcba61173e2645f2de98f9f6a61c5e3730b",
+        "body_size": 9
+      },
+      {
+        "token": "06000037",
+        "rva": 22068,
+        "name": "<.ctor>b__32_1",
+        "body_sha256": "94313efac4aa6b20c022b54e33e4426787cea10ff3e19a35fbbde627ede8e60d",
+        "body_size": 9
+      },
+      {
+        "token": "06000038",
+        "rva": 22080,
+        "name": "<InitializeUi>b__33_0",
+        "body_sha256": "6179373bf30835aa33ec8a09844a19b29ec0f217ef3234c4b4316b1c5521d6ea",
+        "body_size": 42
+      },
+      {
+        "token": "06000039",
+        "rva": 22124,
+        "name": "<InitializeUi>b__33_1",
+        "body_sha256": "dcdcae81bcb005a28258ad96e07997dc1a52b795bdc2f5d54f9959c2e5a784ec",
+        "body_size": 43
+      },
+      {
+        "token": "0600003a",
+        "rva": 22168,
+        "name": "<BeginSetup>b__35_0",
+        "body_sha256": "3e734483d66ed299fe96480ca496f79fe2de0c84b0c67ef8db19f41761ccd8f8",
+        "body_size": 98
+      },
+      {
+        "token": "0600003b",
+        "rva": 22268,
+        "name": "<BeginSetup>b__35_1",
+        "body_sha256": "a33228336ef98b8b4cf5ac6a0c69807bb18e5299ed50b6b26747ff2228b14588",
+        "body_size": 221
+      },
+      {
+        "token": "0600003c",
+        "rva": 22492,
+        "name": "ComputeStringHash",
+        "body_sha256": "874276079f3c680217d91131e1f78633c47caf8e73a29cbf0efb753c648fe435",
+        "body_size": 58
+      },
+      {
+        "token": "0600003d",
+        "rva": 22550,
+        "name": ".ctor",
+        "body_sha256": "95f88bf32aaed74860a863c420123cc6f0274e33ba65b5d87261757e329eca4e",
+        "body_size": 20
+      },
+      {
+        "token": "0600003e",
+        "rva": 22570,
+        "name": ".cctor",
+        "body_sha256": "1f7b690797803374ce39ee0d9b5a0121e96f6f03d127f8e56381d9cdfed80846",
+        "body_size": 12
+      },
+      {
+        "token": "0600003f",
+        "rva": 22582,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000040",
+        "rva": 22591,
+        "name": "<AudioMap>b__43_0",
+        "body_sha256": "8978d323e0bd38e21478b79f4b916c104516b4e8e5aff7ca8bafa114693c5a20",
+        "body_size": 52
+      },
+      {
+        "token": "06000041",
+        "rva": 22643,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000042",
+        "rva": 22652,
+        "name": "<AcceptLoop>b__0",
+        "body_sha256": "7b3c592cff1db32a2598e4b628d30050b3e0cee4b996b134f7dc308ca7e09a70",
+        "body_size": 20
+      },
+      {
+        "token": "06000043",
+        "rva": 22672,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000044",
+        "rva": 22684,
+        "name": "<ProbeAudioTracks>b__0",
+        "body_sha256": "b411aee939888d7dec4a66606e51a7ce77efae66d18fe880faeb592d57d09dff",
+        "body_size": 148
+      },
+      {
+        "token": "06000045",
+        "rva": 22832,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000046",
+        "rva": 22844,
+        "name": "<LaunchTranscode>b__0",
+        "body_sha256": "701e14f9b0f2d6b50fd7edfcc1b3bd269ccffff9e872bae5ea02647971e864a6",
+        "body_size": 69
+      },
+      {
+        "token": "06000047",
+        "rva": 22916,
+        "name": "<LaunchTranscode>b__1",
+        "body_sha256": "641745e2ba4af050f39c56c056b466517479d11b2c6f98d049d033d3ecb32126",
+        "body_size": 168
+      },
+      {
+        "token": "06000048",
+        "rva": 23084,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000049",
+        "rva": 23096,
+        "name": "<KillActiveStream>b__0",
+        "body_sha256": "a922775f440a7fb5699745f198cb4b4dadd299252d502e82d126c5f6864a9bbd",
+        "body_size": 80
+      },
+      {
+        "token": "0600004a",
+        "rva": 23176,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "0600004b",
+        "rva": 23185,
+        "name": "<SetStreamLabel>b__0",
+        "body_sha256": "439a7ca819032a2763c8c096b0edc9478774f6c54564232f038854eaf7485ca1",
+        "body_size": 25
+      },
+      {
+        "token": "0600004c",
+        "rva": 23210,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "0600004d",
+        "rva": 23219,
+        "name": "<Log>b__0",
+        "body_sha256": "9fd1b831305f3ad0e3b977c606ae5787fd78e50d74c53d5b9c50ebdc6660607d",
+        "body_size": 20
+      }
+    ]
+  },
+  "Bridge-diagnostic-2": {
+    "image": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+    "method_records": [
+      {
+        "token": "06000001",
+        "rva": 8272,
+        "name": "get_ok",
+        "body_sha256": "b4407149aad140142f9ce91a3df9a0070c9bbdd589e4d968cabb5d5062038fec",
+        "body_size": 8
+      },
+      {
+        "token": "06000002",
+        "rva": 8280,
+        "name": "get_name",
+        "body_sha256": "5e73a0d987f0162ae0f99a15c457861bd9697ba068472d8b91445bcf4b55f7cb",
+        "body_size": 8
+      },
+      {
+        "token": "06000003",
+        "rva": 8288,
+        "name": "get_encoder",
+        "body_sha256": "98e49bfa5401f31a160ab8ac35d79893da518a85d4d56c8d4d76d577ce208185",
+        "body_size": 8
+      },
+      {
+        "token": "06000004",
+        "rva": 8296,
+        "name": "get_ip",
+        "body_sha256": "7ab366a7b2f6a8620bc13e1259709468ac4a686209237cba117f6c8572660e69",
+        "body_size": 8
+      },
+      {
+        "token": "06000005",
+        "rva": 8304,
+        "name": "get_port",
+        "body_sha256": "a9408fb0c9fda6bd7574c20e98fcb4551154d6a708052136ca77f6e53eb8d721",
+        "body_size": 8
+      },
+      {
+        "token": "06000006",
+        "rva": 8312,
+        "name": ".ctor",
+        "body_sha256": "45efdf4a6567057f3d9b0e4938dfe76cf504d527e61ea23a93da14f6ef7fc180",
+        "body_size": 45
+      },
+      {
+        "token": "06000007",
+        "rva": 8360,
+        "name": "Equals",
+        "body_sha256": "9e58cdc47ed9921d1d2c783edca36693199f507de2e09564150ae8d45fc0feca",
+        "body_size": 151
+      },
+      {
+        "token": "06000008",
+        "rva": 8512,
+        "name": "GetHashCode",
+        "body_sha256": "aeb2fc43a7736436d323c5a35a6d055455ab199c050e070ccb35d11461a1125d",
+        "body_size": 133
+      },
+      {
+        "token": "06000009",
+        "rva": 8648,
+        "name": "ToString",
+        "body_sha256": "bcfcc44d658ca14a37acacd7240c53fe47a07511c482914c0d295118345190bc",
+        "body_size": 231
+      },
+      {
+        "token": "0600000a",
+        "rva": 8879,
+        "name": "get_ok",
+        "body_sha256": "eb53e1694ddf521e4e4f1c3fd760cb96f0280104694d5945e5afc79329e30707",
+        "body_size": 8
+      },
+      {
+        "token": "0600000b",
+        "rva": 8887,
+        "name": "get_sid",
+        "body_sha256": "751df176294ecc77382b6cfa103beff3e27795a11f66b792c1ab3aefa51839d6",
+        "body_size": 8
+      },
+      {
+        "token": "0600000c",
+        "rva": 8895,
+        "name": "get_playUrl",
+        "body_sha256": "5c2e6c582fdafc6300c68401ffc06cfaf7edaef23cd6b4d4da5b301f5bea6547",
+        "body_size": 8
+      },
+      {
+        "token": "0600000d",
+        "rva": 8903,
+        "name": "get_encoder",
+        "body_sha256": "ad71dcc979408948776bc183c508c5e30411bf1145213b9d6591bdcb62ba07db",
+        "body_size": 8
+      },
+      {
+        "token": "0600000e",
+        "rva": 8911,
+        "name": ".ctor",
+        "body_sha256": "bd7aa2a436883d3392092030bcb2475084be366188ef9418755d356b2af25b30",
+        "body_size": 37
+      },
+      {
+        "token": "0600000f",
+        "rva": 8948,
+        "name": "Equals",
+        "body_sha256": "6468742a4559dcf9486fce6fd5462d3cb551ac5f5bd4814250155a6ac086e1c7",
+        "body_size": 127
+      },
+      {
+        "token": "06000010",
+        "rva": 9076,
+        "name": "GetHashCode",
+        "body_sha256": "973ac06fc92b9c0b1a9862220b9f104dc0f70b8d39a548bf31013e57b3ed6623",
+        "body_size": 110
+      },
+      {
+        "token": "06000011",
+        "rva": 9188,
+        "name": "ToString",
+        "body_sha256": "407e650b8a406ac0cd5f86a296ca8cd742ffade752e65c58acb76327cf0658a8",
+        "body_size": 190
+      },
+      {
+        "token": "06000012",
+        "rva": 9378,
+        "name": "Main",
+        "body_sha256": "ebb6859cf868823b50e686c63a5f706d979676ab9b609115dcbc4f72ecaea55d",
+        "body_size": 27
+      },
+      {
+        "token": "06000013",
+        "rva": 9408,
+        "name": ".ctor",
+        "body_sha256": "226a0b1620e4a9f7e7e0326ec30042a12e2b8635f1a2f17a71e3bbca12df2f1f",
+        "body_size": 163
+      },
+      {
+        "token": "06000014",
+        "rva": 9572,
+        "name": "InitializeUi",
+        "body_sha256": "178a37a59ffe51916d8966a38cc24fe6ecfc941c4a353c6115033ba4667e7471",
+        "body_size": 1243
+      },
+      {
+        "token": "06000015",
+        "rva": 10816,
+        "name": "MakeBtn",
+        "body_sha256": "45993e536bb9d3d4f2cb5b4dee6f79dd452dbdc40d3b9d9ccc77ef3ef9642ee8",
+        "body_size": 140
+      },
+      {
+        "token": "06000016",
+        "rva": 10956,
+        "name": "BeginSetup",
+        "body_sha256": "6a1f55cf6094b65eb91d2b28932af1d0c8a04d68f189b3fcb718b9c41f602dc9",
+        "body_size": 21
+      },
+      {
+        "token": "06000017",
+        "rva": 10980,
+        "name": "StartServer",
+        "body_sha256": "755aec77a0163f6d564f5a070e97953e9459a7858a7bcdd7218f6387d63f6377",
+        "body_size": 376
+      },
+      {
+        "token": "06000018",
+        "rva": 11356,
+        "name": "StopServer",
+        "body_sha256": "f83c5573536b928d2d1e6ff174a605f95c9d137b836d511d25b4fd7d7b31b017",
+        "body_size": 184
+      },
+      {
+        "token": "06000019",
+        "rva": 11540,
+        "name": "ShutdownAll",
+        "body_sha256": "c307f69193e6c37f3ec70f3f14240c6d17c79c4816791f871cd1362ed98bff00",
+        "body_size": 92
+      },
+      {
+        "token": "0600001a",
+        "rva": 11632,
+        "name": "AcceptLoop",
+        "body_sha256": "f52c41a1cbdd3ddd35e852800be2f13a2a7034a13f6fc6d901a2ccecc9478ebf",
+        "body_size": 120
+      },
+      {
+        "token": "0600001b",
+        "rva": 11752,
+        "name": "SanitizeIsoLang",
+        "body_sha256": "1c7c331f84c4fa1d584e2b29866b50cb6db7f651800488f8d3083ef43575a5f7",
+        "body_size": 846
+      },
+      {
+        "token": "0600001c",
+        "rva": 12600,
+        "name": "ClassifyAudioTrack",
+        "body_sha256": "48c12f75aaaafe15c247b9fb38d4b7678e1fad58c516aefef34e8e4a1660925d",
+        "body_size": 274
+      },
+      {
+        "token": "0600001d",
+        "rva": 12876,
+        "name": "AudioMap",
+        "body_sha256": "15ce5c80187cea54093007be211fb24dc34c77371640c008768f28c7fa9768de",
+        "body_size": 756
+      },
+      {
+        "token": "0600001e",
+        "rva": 13632,
+        "name": "ProbeAudioTracks",
+        "body_sha256": "1ebf201c02bc9b2cd1be5abcd5177a719291f55caf45b1e35612845ca6d39fcf",
+        "body_size": 836
+      },
+      {
+        "token": "0600001f",
+        "rva": 14468,
+        "name": "HandleClient",
+        "body_sha256": "ec72f1cf0746e40c72c08ad60b59ab447d4a0af3e195568e4d0f5cd44b140c56",
+        "body_size": 656
+      },
+      {
+        "token": "06000020",
+        "rva": 15124,
+        "name": "HandleSession",
+        "body_sha256": "89d1bee46d7224f5cd3d005bba5c743261497ccb2e64d7b237dc1e7c6d3b5fc7",
+        "body_size": 1436
+      },
+      {
+        "token": "06000021",
+        "rva": 16560,
+        "name": "CanStart",
+        "body_sha256": "2f692312c34a700d53f991221334592068a8295eb5da0b7c0706ff1ea5635859",
+        "body_size": 100
+      },
+      {
+        "token": "06000022",
+        "rva": 16660,
+        "name": "LaunchTranscode",
+        "body_sha256": "690e0fb6158f329b9321db9a1ef6987c3c4c16d8ad82bf81c386f6ed5ff89974",
+        "body_size": 996
+      },
+      {
+        "token": "06000023",
+        "rva": 17656,
+        "name": "HandleHlsFile",
+        "body_sha256": "1e15d6d30368ac9accf27b376786a830bd5553ed3feb5ce28d681c4cbe0da8cd",
+        "body_size": 916
+      },
+      {
+        "token": "06000024",
+        "rva": 18572,
+        "name": "KillActiveStream",
+        "body_sha256": "4fcdf6b9c815e31898883057dd4bb9d1e29d451abcb0f27f3bd15575e5ae8079",
+        "body_size": 408
+      },
+      {
+        "token": "06000025",
+        "rva": 18980,
+        "name": "GetBridgeTempRoot",
+        "body_sha256": "dbf162404d7d648237aa6da070de37066b6941935218a151ed0c28c85e04da5a",
+        "body_size": 42
+      },
+      {
+        "token": "06000026",
+        "rva": 19024,
+        "name": "CleanupOldTempDirs",
+        "body_sha256": "9220a9a0c95ce5f9814a045e3ad79bdb3ff422deea6d2cd4d9e6325cf616a1f6",
+        "body_size": 104
+      },
+      {
+        "token": "06000027",
+        "rva": 19128,
+        "name": "ReadSharedText",
+        "body_sha256": "6c8f679178e40575d498e9c633e860eeb4b5cd9482c9303e7bb1e1bbbc35b570",
+        "body_size": 120
+      },
+      {
+        "token": "06000028",
+        "rva": 19248,
+        "name": "ReadSharedBytes",
+        "body_sha256": "ddf33d88ad56658bf0e1695d2e289189e4c216bfd14aef50f0e4e129356d83c8",
+        "body_size": 152
+      },
+      {
+        "token": "06000029",
+        "rva": 19400,
+        "name": "ReadHttpRequest",
+        "body_sha256": "9d69d8005ac81194e4fa7c57a31f6ba6df0bae1fe34fe232d93034bbe1c721ce",
+        "body_size": 633
+      },
+      {
+        "token": "0600002a",
+        "rva": 20033,
+        "name": "SendJson",
+        "body_sha256": "7a2af9cfed46a59bc66cece02f959e7e66023cf0edc0cb93abaa6c41a3865cc4",
+        "body_size": 22
+      },
+      {
+        "token": "0600002b",
+        "rva": 20055,
+        "name": "SendText",
+        "body_sha256": "02a3bb248b9df352c8e062080a1efe339710af00d072586ab9271b2a2c28a4f8",
+        "body_size": 34
+      },
+      {
+        "token": "0600002c",
+        "rva": 20092,
+        "name": "SendBytes",
+        "body_sha256": "e94428cf58b75f328fc1be1cc95066290a714c27f26952263cde72109ae8e2a9",
+        "body_size": 160
+      },
+      {
+        "token": "0600002d",
+        "rva": 20252,
+        "name": "ToStrDict",
+        "body_sha256": "e77ce6327bab0478f5ec5fc8c389c45002fe313177de00204c60e997c4b11912",
+        "body_size": 152
+      },
+      {
+        "token": "0600002e",
+        "rva": 20404,
+        "name": "BtnFirewall_Click",
+        "body_sha256": "59ea42236d40a0ad05aa6a756b1f1263e4841927fcd98eeaab686754b8e11d7b",
+        "body_size": 232
+      },
+      {
+        "token": "0600002f",
+        "rva": 20636,
+        "name": "DetectLanIp",
+        "body_sha256": "3e1fa52e3d76764c876f4d8700afc0615503e25dbd2ef133a6d60f6bd49fa811",
+        "body_size": 344
+      },
+      {
+        "token": "06000030",
+        "rva": 20980,
+        "name": "FindFfmpeg",
+        "body_sha256": "866cf1a30f3bd7c252cce8fae8dbff5f866d2ac7acbed9a6449f8b7ae4f77d96",
+        "body_size": 320
+      },
+      {
+        "token": "06000031",
+        "rva": 21300,
+        "name": "DetectEncoder",
+        "body_sha256": "9a9aad1ea3969138c030ee681641f06dfd76610303b90bbbc1bb8dd51d5f0f0a",
+        "body_size": 312
+      },
+      {
+        "token": "06000032",
+        "rva": 21612,
+        "name": "SetStreamLabel",
+        "body_sha256": "99de94116b8049c5b5fe2c0421df6fab586e89e198d8d12583379aea230494c5",
+        "body_size": 84
+      },
+      {
+        "token": "06000033",
+        "rva": 21696,
+        "name": "Log",
+        "body_sha256": "5a66af5682caa104845e66801b8946fc251c07d7a0b71514809601da111fa494",
+        "body_size": 102
+      },
+      {
+        "token": "06000034",
+        "rva": 21800,
+        "name": "AppendLog",
+        "body_sha256": "44b899b4ac457f8718dc409490727979a89bfe64be9426d6ece2f70bf939ca2a",
+        "body_size": 62
+      },
+      {
+        "token": "06000035",
+        "rva": 21864,
+        "name": ".cctor",
+        "body_sha256": "4e3b5173e9af30fb7dc240cb7e897e67a7ce0f0a133d1dc4761db5733e99d6d4",
+        "body_size": 195
+      },
+      {
+        "token": "06000036",
+        "rva": 22059,
+        "name": "<.ctor>b__32_0",
+        "body_sha256": "8f66652607c4d54c7f7fc9b162378dcba61173e2645f2de98f9f6a61c5e3730b",
+        "body_size": 9
+      },
+      {
+        "token": "06000037",
+        "rva": 22068,
+        "name": "<.ctor>b__32_1",
+        "body_sha256": "94313efac4aa6b20c022b54e33e4426787cea10ff3e19a35fbbde627ede8e60d",
+        "body_size": 9
+      },
+      {
+        "token": "06000038",
+        "rva": 22080,
+        "name": "<InitializeUi>b__33_0",
+        "body_sha256": "6179373bf30835aa33ec8a09844a19b29ec0f217ef3234c4b4316b1c5521d6ea",
+        "body_size": 42
+      },
+      {
+        "token": "06000039",
+        "rva": 22124,
+        "name": "<InitializeUi>b__33_1",
+        "body_sha256": "dcdcae81bcb005a28258ad96e07997dc1a52b795bdc2f5d54f9959c2e5a784ec",
+        "body_size": 43
+      },
+      {
+        "token": "0600003a",
+        "rva": 22168,
+        "name": "<BeginSetup>b__35_0",
+        "body_sha256": "3e734483d66ed299fe96480ca496f79fe2de0c84b0c67ef8db19f41761ccd8f8",
+        "body_size": 98
+      },
+      {
+        "token": "0600003b",
+        "rva": 22268,
+        "name": "<BeginSetup>b__35_1",
+        "body_sha256": "a33228336ef98b8b4cf5ac6a0c69807bb18e5299ed50b6b26747ff2228b14588",
+        "body_size": 221
+      },
+      {
+        "token": "0600003c",
+        "rva": 22492,
+        "name": "ComputeStringHash",
+        "body_sha256": "874276079f3c680217d91131e1f78633c47caf8e73a29cbf0efb753c648fe435",
+        "body_size": 58
+      },
+      {
+        "token": "0600003d",
+        "rva": 22550,
+        "name": ".ctor",
+        "body_sha256": "95f88bf32aaed74860a863c420123cc6f0274e33ba65b5d87261757e329eca4e",
+        "body_size": 20
+      },
+      {
+        "token": "0600003e",
+        "rva": 22570,
+        "name": ".cctor",
+        "body_sha256": "1f7b690797803374ce39ee0d9b5a0121e96f6f03d127f8e56381d9cdfed80846",
+        "body_size": 12
+      },
+      {
+        "token": "0600003f",
+        "rva": 22582,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000040",
+        "rva": 22591,
+        "name": "<AudioMap>b__43_0",
+        "body_sha256": "8978d323e0bd38e21478b79f4b916c104516b4e8e5aff7ca8bafa114693c5a20",
+        "body_size": 52
+      },
+      {
+        "token": "06000041",
+        "rva": 22643,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000042",
+        "rva": 22652,
+        "name": "<AcceptLoop>b__0",
+        "body_sha256": "7b3c592cff1db32a2598e4b628d30050b3e0cee4b996b134f7dc308ca7e09a70",
+        "body_size": 20
+      },
+      {
+        "token": "06000043",
+        "rva": 22672,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000044",
+        "rva": 22684,
+        "name": "<ProbeAudioTracks>b__0",
+        "body_sha256": "b411aee939888d7dec4a66606e51a7ce77efae66d18fe880faeb592d57d09dff",
+        "body_size": 148
+      },
+      {
+        "token": "06000045",
+        "rva": 22832,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000046",
+        "rva": 22844,
+        "name": "<LaunchTranscode>b__0",
+        "body_sha256": "701e14f9b0f2d6b50fd7edfcc1b3bd269ccffff9e872bae5ea02647971e864a6",
+        "body_size": 69
+      },
+      {
+        "token": "06000047",
+        "rva": 22916,
+        "name": "<LaunchTranscode>b__1",
+        "body_sha256": "641745e2ba4af050f39c56c056b466517479d11b2c6f98d049d033d3ecb32126",
+        "body_size": 168
+      },
+      {
+        "token": "06000048",
+        "rva": 23084,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "06000049",
+        "rva": 23096,
+        "name": "<KillActiveStream>b__0",
+        "body_sha256": "a922775f440a7fb5699745f198cb4b4dadd299252d502e82d126c5f6864a9bbd",
+        "body_size": 80
+      },
+      {
+        "token": "0600004a",
+        "rva": 23176,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "0600004b",
+        "rva": 23185,
+        "name": "<SetStreamLabel>b__0",
+        "body_sha256": "439a7ca819032a2763c8c096b0edc9478774f6c54564232f038854eaf7485ca1",
+        "body_size": 25
+      },
+      {
+        "token": "0600004c",
+        "rva": 23210,
+        "name": ".ctor",
+        "body_sha256": "90ccb079f263f69f759eac09d3b8d766800ef47e193e8163d0290a6e9eb23bb6",
+        "body_size": 9
+      },
+      {
+        "token": "0600004d",
+        "rva": 23219,
+        "name": "<Log>b__0",
+        "body_sha256": "9fd1b831305f3ad0e3b977c606ae5787fd78e50d74c53d5b9c50ebdc6660607d",
+        "body_size": 20
+      }
+    ]
+  },
+  "Installer-diagnostic-1": {
+    "image": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+    "method_records": [
+      {
+        "token": "06000001",
+        "rva": 8272,
+        "name": "get_Ip",
+        "body_sha256": "20ac4cb8ceb1e7ca175eed8b264cb3eca2b4a4eff3d8df62d115e13ccb6e80ff",
+        "body_size": 8
+      },
+      {
+        "token": "06000002",
+        "rva": 8280,
+        "name": "set_Ip",
+        "body_sha256": "c971012b8db6032fc675d72a52860b238b6a106b9ff21499be2b784a2997bf5e",
+        "body_size": 9
+      },
+      {
+        "token": "06000003",
+        "rva": 8289,
+        "name": "get_FriendlyName",
+        "body_sha256": "6397de97a0ef1a2ba275ec35d5bfe0449d4f88a7c12f9f4707d0aa789b5e7eaa",
+        "body_size": 8
+      },
+      {
+        "token": "06000004",
+        "rva": 8297,
+        "name": "set_FriendlyName",
+        "body_sha256": "eaf400ce485323561f0568364f2c7eadfd778968658c2a069ec19eef00213e9d",
+        "body_size": 9
+      },
+      {
+        "token": "06000005",
+        "rva": 8306,
+        "name": "get_ModelName",
+        "body_sha256": "4871a7f0ead011923a923ba46c22ca49636f7e326aa31dde6df9ab5f23933438",
+        "body_size": 8
+      },
+      {
+        "token": "06000006",
+        "rva": 8314,
+        "name": "set_ModelName",
+        "body_sha256": "a93035d4340ea07acfd49977fcf9db83e298c2798d62654fbe8608a279405883",
+        "body_size": 9
+      },
+      {
+        "token": "06000007",
+        "rva": 8323,
+        "name": "get_ModelNumber",
+        "body_sha256": "8bbf7b74c3752d9c86fba737f65d40561e42ccbb4281021a78d82df71d12d014",
+        "body_size": 8
+      },
+      {
+        "token": "06000008",
+        "rva": 8331,
+        "name": "set_ModelNumber",
+        "body_sha256": "fadd44e63a3e1329bec948360723dea0460ee8c2b0eab0230987c5a79fa65f54",
+        "body_size": 9
+      },
+      {
+        "token": "06000009",
+        "rva": 8340,
+        "name": "get_OsVersion",
+        "body_sha256": "03cd8b086368e5c7078ada1c5afdfae916a7314f4eb8ee2702d5437a9cadb050",
+        "body_size": 8
+      },
+      {
+        "token": "0600000a",
+        "rva": 8348,
+        "name": "set_OsVersion",
+        "body_sha256": "72a09114f999417a4c1310f4b805ebcbb23ba6415051a0ce9839ed8d35b77655",
+        "body_size": 9
+      },
+      {
+        "token": "0600000b",
+        "rva": 8357,
+        "name": "get_DevEnabled",
+        "body_sha256": "eb65c8414cd41a322fa621b6d2b60f97652996afda88fdc706b637fa0d200062",
+        "body_size": 8
+      },
+      {
+        "token": "0600000c",
+        "rva": 8365,
+        "name": "set_DevEnabled",
+        "body_sha256": "22c638cc21fd4ad9373f9bb59ecde257753fec64d0682251c407e1e14fec56bd",
+        "body_size": 9
+      },
+      {
+        "token": "0600000d",
+        "rva": 8374,
+        "name": "get_VideoMode",
+        "body_sha256": "d0606f70a1c77e198c565bdb791bf4a4f8d264b34daef2c28dca1ceb1ae64d5c",
+        "body_size": 8
+      },
+      {
+        "token": "0600000e",
+        "rva": 8382,
+        "name": "set_VideoMode",
+        "body_sha256": "b1f574f8db3d72121d26af6a94e475d2e2cf079bb4ef18e813aa430a00a5f0b8",
+        "body_size": 9
+      },
+      {
+        "token": "0600000f",
+        "rva": 8391,
+        "name": "get_SupportsHevcHint",
+        "body_sha256": "9f62e33342c44f589d4ad7ce1cbf98060f3bcb759bd81c6c5d517f9abf1e6dfa",
+        "body_size": 8
+      },
+      {
+        "token": "06000010",
+        "rva": 8399,
+        "name": "set_SupportsHevcHint",
+        "body_sha256": "d4c2a7bf96f72d62c380c772243bacdc8c22b6b950eb6e0125a6655b4783e077",
+        "body_size": 9
+      },
+      {
+        "token": "06000011",
+        "rva": 8408,
+        "name": "ToString",
+        "body_sha256": "4836196f2e3a7d09efa2b2e37c1d7a86652b871e45344e4a53b7eff4a541b215",
+        "body_size": 86
+      },
+      {
+        "token": "06000012",
+        "rva": 8494,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000013",
+        "rva": 8504,
+        "name": ".ctor",
+        "body_sha256": "0276f88bdf8524913316caf5c455735c06e9ebf094dd5ce1d3d371ea14f80747",
+        "body_size": 136
+      },
+      {
+        "token": "06000014",
+        "rva": 8640,
+        "name": "InitializeUi",
+        "body_sha256": "80ab0dbaff57609084937dbd7e7f0cc0868279216c55c64969f2dc62f5ffdbc2",
+        "body_size": 2698
+      },
+      {
+        "token": "06000015",
+        "rva": 11340,
+        "name": "CreateCard",
+        "body_sha256": "e036c526dfeefaa29bbd7d7c156c45f873fd274bdacd60ac6d22e69046f2f362",
+        "body_size": 64
+      },
+      {
+        "token": "06000016",
+        "rva": 11404,
+        "name": "CreateStepBadge",
+        "body_sha256": "b7c7f514b0df33a3aa3cf327a3a4f290853d1c45f523af1262c10786c898c60f",
+        "body_size": 117
+      },
+      {
+        "token": "06000017",
+        "rva": 11524,
+        "name": "CreateTextBox",
+        "body_sha256": "d2edebe354d79840a1ca8d057fd7d8ead44b6ee3deadc0c35aef1a8a9274ded1",
+        "body_size": 84
+      },
+      {
+        "token": "06000018",
+        "rva": 11608,
+        "name": "CreateButton",
+        "body_sha256": "4150d77c348c62e1b89b6ff36910eea5f2abb0fe848ea5ff7a4642006ff1b0ee",
+        "body_size": 117
+      },
+      {
+        "token": "06000019",
+        "rva": 11728,
+        "name": "Log",
+        "body_sha256": "4d20faca2f92f83afd2f083a9831c4587cea55302c4e0415aa44dae7cf77b835",
+        "body_size": 94
+      },
+      {
+        "token": "0600001a",
+        "rva": 11824,
+        "name": "SetBusy",
+        "body_sha256": "871d8f269db9dcc126326383defe7a25dab38501c16e889f08582907884eca7d",
+        "body_size": 208
+      },
+      {
+        "token": "0600001b",
+        "rva": 12032,
+        "name": "ConfigPath",
+        "body_sha256": "b91ef042bd4b81b38e4d0991420971884d48d19b61c0df882a4d293ed60d87d2",
+        "body_size": 47
+      },
+      {
+        "token": "0600001c",
+        "rva": 12080,
+        "name": "LoadSavedConfig",
+        "body_sha256": "bac8cc5b0770e5014f3058393373a41a160c2a858b215e77fa7407ae642bb9c4",
+        "body_size": 156
+      },
+      {
+        "token": "0600001d",
+        "rva": 12236,
+        "name": "SaveConfig",
+        "body_sha256": "8d91f4ff706ad0acc1e8a2cc31c5bdb8226a63d4cf20a561de0206975c2c8bf1",
+        "body_size": 112
+      },
+      {
+        "token": "0600001e",
+        "rva": 12348,
+        "name": "ReadEmbeddedBuildVersion",
+        "body_sha256": "5297243034c57350ba8092814c974dc4b21abd3e78e5d9f9c5e9c1a486a9c4b9",
+        "body_size": 308
+      },
+      {
+        "token": "0600001f",
+        "rva": 12656,
+        "name": "HasEmbeddedZip",
+        "body_sha256": "1a89db1095bad4c4b8bd95db9febb0007dd19efbbcb89287f9ac665797251d18",
+        "body_size": 36
+      },
+      {
+        "token": "06000020",
+        "rva": 12692,
+        "name": "GetPackageBytes",
+        "body_sha256": "c124f71a707b9a25ca71be9cfc4087f2449cb0bed6cf8bdb6a43100e8bd88e81",
+        "body_size": 252
+      },
+      {
+        "token": "06000021",
+        "rva": 12944,
+        "name": "BtnBrowseZip_Click",
+        "body_sha256": "50d976597b8ee833bf522b599587fe4958d2794ed0ef6e89381097a26e4053c2",
+        "body_size": 168
+      },
+      {
+        "token": "06000022",
+        "rva": 13112,
+        "name": "RetireDownload",
+        "body_sha256": "b0a0d26dadab7d1204e535fe5c3e6309308dbcc797a9db486d4c567502b18f22",
+        "body_size": 92
+      },
+      {
+        "token": "06000023",
+        "rva": 13204,
+        "name": "PostPackage",
+        "body_sha256": "e6832443c897678b3d22e9b47c25079c6f9980da8cb9bd3043c9d85d24e3c351",
+        "body_size": 88
+      },
+      {
+        "token": "06000024",
+        "rva": 13292,
+        "name": "CheckGitHubUpdate",
+        "body_sha256": "0afab1a40b890606fbd5c7fd52a16b7d784509745972f523f8d9212737a50f66",
+        "body_size": 141
+      },
+      {
+        "token": "06000025",
+        "rva": 13433,
+        "name": "BtnScan_Click",
+        "body_sha256": "1af3865e2c5916ae89551f0f5b8bb576895a06dd2567dcc33684ed70c7542995",
+        "body_size": 43
+      },
+      {
+        "token": "06000026",
+        "rva": 13476,
+        "name": "DiscoverRokus",
+        "body_sha256": "05d1d1d54d6fd3aff33276a6c3e6891629459232ab492d6985b51f1c64779b87",
+        "body_size": 816
+      },
+      {
+        "token": "06000027",
+        "rva": 14292,
+        "name": "GetLocalSubnets",
+        "body_sha256": "1273776888bf0072a1597c54d6d14586a35b6706bf366b8d6636316455544912",
+        "body_size": 372
+      },
+      {
+        "token": "06000028",
+        "rva": 14664,
+        "name": "QueryDeviceInfo",
+        "body_sha256": "ea2fcb43751e85ab369dda1d39b9daec7ba8177f3ff3d6dc90340218375f3606",
+        "body_size": 564
+      },
+      {
+        "token": "06000029",
+        "rva": 15228,
+        "name": "GetXmlTag",
+        "body_sha256": "027df2f43fdbf17ec6c096697e5a0b43ca6a6bd46e9440539b5db6cc50b0aaae",
+        "body_size": 68
+      },
+      {
+        "token": "0600002a",
+        "rva": 15296,
+        "name": "ShowDeviceInfo",
+        "body_sha256": "a4823d034a02b7eeef46fc37f968580947bd2c73162840c45406402400b88cf2",
+        "body_size": 200
+      },
+      {
+        "token": "0600002b",
+        "rva": 15496,
+        "name": "BtnTest_Click",
+        "body_sha256": "88abc9a09734d6471794a8d8774e982fc114f1d48d9f9b2c9315c31ea0ba888f",
+        "body_size": 181
+      },
+      {
+        "token": "0600002c",
+        "rva": 15680,
+        "name": "BtnInstall_Click",
+        "body_sha256": "41f60e747d4fc0557cf5dbf060bf6b7cdef50f022900dd60faf312dba222ab0d",
+        "body_size": 313
+      },
+      {
+        "token": "0600002d",
+        "rva": 15996,
+        "name": "FinishInstallError",
+        "body_sha256": "6fed43581f0db6f55d3b61b6b7fb6a01307938c9507ccf02b927ea34b3ee3205",
+        "body_size": 53
+      },
+      {
+        "token": "0600002e",
+        "rva": 16052,
+        "name": "BtnLaunch_Click",
+        "body_sha256": "95275d7b7eeac2be095045bb3b40d20e99a3f7515e5373ee3361a0b2c7cd4641",
+        "body_size": 84
+      },
+      {
+        "token": "0600002f",
+        "rva": 16136,
+        "name": "GetDigestChallenge",
+        "body_sha256": "60533e989a933b16513d2fe6da4793dcc7d0e27a6929a624bc1ddffb87829fe9",
+        "body_size": 216
+      },
+      {
+        "token": "06000030",
+        "rva": 16352,
+        "name": "TestDigestAuth",
+        "body_sha256": "77f0a34a1cc812859d3fe8c5a72e3f5a58790f2e5212a8fe5f78198437e83559",
+        "body_size": 328
+      },
+      {
+        "token": "06000031",
+        "rva": 16680,
+        "name": "PostPluginInstall",
+        "body_sha256": "128f457223b42fc10f5dae52f12ca8870c4a162349de38b4fa951fdc53052ea2",
+        "body_size": 616
+      },
+      {
+        "token": "06000032",
+        "rva": 17296,
+        "name": "BuildDigestHeader",
+        "body_sha256": "d75034d5b2aef3d0eb2a5d8bf02a1daedb149e621c7e949ab22ca6cefaba7da8",
+        "body_size": 504
+      },
+      {
+        "token": "06000033",
+        "rva": 17800,
+        "name": "ParseDigestParam",
+        "body_sha256": "fa85555d6e3a2cb486aa92a003465ba9e29a5e67a5b7f8b4befca876c0128ec6",
+        "body_size": 116
+      },
+      {
+        "token": "06000034",
+        "rva": 17916,
+        "name": "Md5Hex",
+        "body_sha256": "fbf8afa11deb9a645b0b15b17ceda688fa6025a4113e69b7d7c46ee453ba490e",
+        "body_size": 136
+      },
+      {
+        "token": "06000035",
+        "rva": 18052,
+        "name": "ExtractRokuInstallResult",
+        "body_sha256": "88fdff0f0b5b865644a790ab4d7a5728258166004fc5242bd83d9cfe8e1d0460",
+        "body_size": 252
+      },
+      {
+        "token": "06000036",
+        "rva": 18304,
+        "name": "Main",
+        "body_sha256": "7a247ddd470b9eb5bebb7309510ad364f553a152e4d39cf4b31be71404e9a010",
+        "body_size": 27
+      },
+      {
+        "token": "06000037",
+        "rva": 18332,
+        "name": ".cctor",
+        "body_sha256": "cbbaca69c608db0c22416e8fb12d21d5c5761844127c2179e932f22323d709ec",
+        "body_size": 272
+      },
+      {
+        "token": "06000038",
+        "rva": 18604,
+        "name": "<.ctor>b__32_0",
+        "body_sha256": "cd8acf3a9ed5e491cec9b61ff7ae68db0fd9ba1e6fc04cc59656307fc7d95054",
+        "body_size": 25
+      },
+      {
+        "token": "06000039",
+        "rva": 18629,
+        "name": "<.ctor>b__32_1",
+        "body_sha256": "c6e1168b5632928754896b7e49f637dd545387f5312823bac94f7309395bedba",
+        "body_size": 10
+      },
+      {
+        "token": "0600003a",
+        "rva": 18640,
+        "name": "<InitializeUi>b__33_0",
+        "body_sha256": "8dac5c9d453290a64e007c9233914f07a206a2190dad50ea7d7fcd6989c1eb4d",
+        "body_size": 67
+      },
+      {
+        "token": "0600003b",
+        "rva": 18707,
+        "name": "<InitializeUi>b__33_1",
+        "body_sha256": "8f4d4b6b8d5ebf1fa84b1b507472aab14ca36281e05fe77f827fefd08a7e4163",
+        "body_size": 29
+      },
+      {
+        "token": "0600003c",
+        "rva": 18736,
+        "name": "<InitializeUi>b__33_2",
+        "body_sha256": "8481d56812764caf1fdbd97a313890efe2c50079be5b6d4ce5ee3a24207e77c5",
+        "body_size": 10
+      },
+      {
+        "token": "0600003d",
+        "rva": 18748,
+        "name": "<InitializeUi>b__33_3",
+        "body_sha256": "5f5fc7eb97c167e38703318ef2df08275efec755184559cdd91f222a389f7455",
+        "body_size": 85
+      },
+      {
+        "token": "0600003e",
+        "rva": 18836,
+        "name": "<BtnScan_Click>b__52_0",
+        "body_sha256": "f009b3aae1e90c3f85eb375a9b9f529984c739c506d35db3b0f27ed3d62db2b6",
+        "body_size": 58
+      },
+      {
+        "token": "0600003f",
+        "rva": 18894,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000040",
+        "rva": 18904,
+        "name": "<PostPackage>b__0",
+        "body_sha256": "75ee7a19a46d96cf37d7716f0a9885ad486d1c648a7cf45135bd6af70a257673",
+        "body_size": 49
+      },
+      {
+        "token": "06000041",
+        "rva": 18953,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000042",
+        "rva": 18964,
+        "name": "<CheckGitHubUpdate>b__0",
+        "body_sha256": "aa8bbc88079ffa902acc535bca69eb1c42dc140c18bea33c2b5b5ed0f479eadf",
+        "body_size": 1036
+      },
+      {
+        "token": "06000043",
+        "rva": 20000,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000044",
+        "rva": 20009,
+        "name": "<CheckGitHubUpdate>b__3",
+        "body_sha256": "d81c0e9fa5ecad72e3b43c2576701722084ff947d191f6eae969cf9f612a5cbd",
+        "body_size": 45
+      },
+      {
+        "token": "06000045",
+        "rva": 20056,
+        "name": "<CheckGitHubUpdate>b__1",
+        "body_sha256": "6761dd324f018970cb77321a5c4e3b06d1ea412902361f8c3812974f898b2ce8",
+        "body_size": 78
+      },
+      {
+        "token": "06000046",
+        "rva": 20134,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000047",
+        "rva": 20144,
+        "name": "<CheckGitHubUpdate>b__2",
+        "body_sha256": "155ba80ca7c2aca52762f4a7de499d71aa8306050a59e79c9e3ab0fc2ccfa028",
+        "body_size": 420
+      },
+      {
+        "token": "06000048",
+        "rva": 20564,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000049",
+        "rva": 20573,
+        "name": "<CheckGitHubUpdate>b__4",
+        "body_sha256": "d8acad1ae6e7145911a128995743c5e9894a29f54c40935085549ca28c8ae258",
+        "body_size": 40
+      },
+      {
+        "token": "0600004a",
+        "rva": 20613,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600004b",
+        "rva": 20624,
+        "name": "<BtnScan_Click>b__1",
+        "body_sha256": "eee5e2d6c9cc2b1f1b2a3cb8c836f3c39cfaa487b8704acec4d3b46bb223d088",
+        "body_size": 316
+      },
+      {
+        "token": "0600004c",
+        "rva": 20940,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600004d",
+        "rva": 20949,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600004e",
+        "rva": 20958,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600004f",
+        "rva": 20968,
+        "name": "<DiscoverRokus>b__0",
+        "body_sha256": "bc9a050dc0225308a7c52c01285d41ab1e1852c038a4ce27b2736da5ed84542c",
+        "body_size": 232
+      },
+      {
+        "token": "06000050",
+        "rva": 21200,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000051",
+        "rva": 21212,
+        "name": "<BtnTest_Click>b__0",
+        "body_sha256": "094595245a706d0701070e0f34dd4e50891f20602bd5658c0e50100547ea61f9",
+        "body_size": 157
+      },
+      {
+        "token": "06000052",
+        "rva": 21369,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000053",
+        "rva": 21380,
+        "name": "<BtnTest_Click>b__1",
+        "body_sha256": "53de63d3db7638c6c0122aa56e523bff98a8c1bfd8a2effba6d090b8de0be87d",
+        "body_size": 647
+      },
+      {
+        "token": "06000054",
+        "rva": 22027,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000055",
+        "rva": 22036,
+        "name": "<BtnInstall_Click>b__0",
+        "body_sha256": "706ebf6fe7825918f19095a6f3aca001094063b2d9dff1bb6d34c462b61a023a",
+        "body_size": 584
+      },
+      {
+        "token": "06000056",
+        "rva": 22620,
+        "name": "<BtnInstall_Click>b__2",
+        "body_sha256": "dab6d29de41051fcf3297d6ad24878a819a515efa0fd9bacd1449287a67a9f2c",
+        "body_size": 22
+      },
+      {
+        "token": "06000057",
+        "rva": 22642,
+        "name": "<BtnInstall_Click>b__3",
+        "body_sha256": "de2422383cae42679d12658b9484aa64435a9c46053dc4b533185175b3decbc2",
+        "body_size": 22
+      },
+      {
+        "token": "06000058",
+        "rva": 22664,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000059",
+        "rva": 22673,
+        "name": "<BtnInstall_Click>b__1",
+        "body_sha256": "420d21897797bfa4a34a17d8e2892632fadaaf1f9fe7b5439b2c678ac37df475",
+        "body_size": 50
+      },
+      {
+        "token": "0600005a",
+        "rva": 22724,
+        "name": "<BtnInstall_Click>b__4",
+        "body_sha256": "4bfb3081e411b428d132f8640c59189f821061adfe13ab64f15ae0a9a5f44935",
+        "body_size": 253
+      },
+      {
+        "token": "0600005b",
+        "rva": 22977,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600005c",
+        "rva": 22988,
+        "name": "<FinishInstallError>b__0",
+        "body_sha256": "f3d3bfb61c89922973dffac440d9e09b8f7d45a452dd1805e0e9c4dae34edb45",
+        "body_size": 131
+      },
+      {
+        "token": "0600005d",
+        "rva": 23119,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600005e",
+        "rva": 23128,
+        "name": "<BtnLaunch_Click>b__0",
+        "body_sha256": "f4c703c9b11cd941079f4e196f8942f7160cf669ea5826bd8f7d55dee91d2882",
+        "body_size": 256
+      }
+    ]
+  },
+  "Installer-diagnostic-2": {
+    "image": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+    "method_records": [
+      {
+        "token": "06000001",
+        "rva": 8272,
+        "name": "get_Ip",
+        "body_sha256": "20ac4cb8ceb1e7ca175eed8b264cb3eca2b4a4eff3d8df62d115e13ccb6e80ff",
+        "body_size": 8
+      },
+      {
+        "token": "06000002",
+        "rva": 8280,
+        "name": "set_Ip",
+        "body_sha256": "c971012b8db6032fc675d72a52860b238b6a106b9ff21499be2b784a2997bf5e",
+        "body_size": 9
+      },
+      {
+        "token": "06000003",
+        "rva": 8289,
+        "name": "get_FriendlyName",
+        "body_sha256": "6397de97a0ef1a2ba275ec35d5bfe0449d4f88a7c12f9f4707d0aa789b5e7eaa",
+        "body_size": 8
+      },
+      {
+        "token": "06000004",
+        "rva": 8297,
+        "name": "set_FriendlyName",
+        "body_sha256": "eaf400ce485323561f0568364f2c7eadfd778968658c2a069ec19eef00213e9d",
+        "body_size": 9
+      },
+      {
+        "token": "06000005",
+        "rva": 8306,
+        "name": "get_ModelName",
+        "body_sha256": "4871a7f0ead011923a923ba46c22ca49636f7e326aa31dde6df9ab5f23933438",
+        "body_size": 8
+      },
+      {
+        "token": "06000006",
+        "rva": 8314,
+        "name": "set_ModelName",
+        "body_sha256": "a93035d4340ea07acfd49977fcf9db83e298c2798d62654fbe8608a279405883",
+        "body_size": 9
+      },
+      {
+        "token": "06000007",
+        "rva": 8323,
+        "name": "get_ModelNumber",
+        "body_sha256": "8bbf7b74c3752d9c86fba737f65d40561e42ccbb4281021a78d82df71d12d014",
+        "body_size": 8
+      },
+      {
+        "token": "06000008",
+        "rva": 8331,
+        "name": "set_ModelNumber",
+        "body_sha256": "fadd44e63a3e1329bec948360723dea0460ee8c2b0eab0230987c5a79fa65f54",
+        "body_size": 9
+      },
+      {
+        "token": "06000009",
+        "rva": 8340,
+        "name": "get_OsVersion",
+        "body_sha256": "03cd8b086368e5c7078ada1c5afdfae916a7314f4eb8ee2702d5437a9cadb050",
+        "body_size": 8
+      },
+      {
+        "token": "0600000a",
+        "rva": 8348,
+        "name": "set_OsVersion",
+        "body_sha256": "72a09114f999417a4c1310f4b805ebcbb23ba6415051a0ce9839ed8d35b77655",
+        "body_size": 9
+      },
+      {
+        "token": "0600000b",
+        "rva": 8357,
+        "name": "get_DevEnabled",
+        "body_sha256": "eb65c8414cd41a322fa621b6d2b60f97652996afda88fdc706b637fa0d200062",
+        "body_size": 8
+      },
+      {
+        "token": "0600000c",
+        "rva": 8365,
+        "name": "set_DevEnabled",
+        "body_sha256": "22c638cc21fd4ad9373f9bb59ecde257753fec64d0682251c407e1e14fec56bd",
+        "body_size": 9
+      },
+      {
+        "token": "0600000d",
+        "rva": 8374,
+        "name": "get_VideoMode",
+        "body_sha256": "d0606f70a1c77e198c565bdb791bf4a4f8d264b34daef2c28dca1ceb1ae64d5c",
+        "body_size": 8
+      },
+      {
+        "token": "0600000e",
+        "rva": 8382,
+        "name": "set_VideoMode",
+        "body_sha256": "b1f574f8db3d72121d26af6a94e475d2e2cf079bb4ef18e813aa430a00a5f0b8",
+        "body_size": 9
+      },
+      {
+        "token": "0600000f",
+        "rva": 8391,
+        "name": "get_SupportsHevcHint",
+        "body_sha256": "9f62e33342c44f589d4ad7ce1cbf98060f3bcb759bd81c6c5d517f9abf1e6dfa",
+        "body_size": 8
+      },
+      {
+        "token": "06000010",
+        "rva": 8399,
+        "name": "set_SupportsHevcHint",
+        "body_sha256": "d4c2a7bf96f72d62c380c772243bacdc8c22b6b950eb6e0125a6655b4783e077",
+        "body_size": 9
+      },
+      {
+        "token": "06000011",
+        "rva": 8408,
+        "name": "ToString",
+        "body_sha256": "4836196f2e3a7d09efa2b2e37c1d7a86652b871e45344e4a53b7eff4a541b215",
+        "body_size": 86
+      },
+      {
+        "token": "06000012",
+        "rva": 8494,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000013",
+        "rva": 8504,
+        "name": ".ctor",
+        "body_sha256": "0276f88bdf8524913316caf5c455735c06e9ebf094dd5ce1d3d371ea14f80747",
+        "body_size": 136
+      },
+      {
+        "token": "06000014",
+        "rva": 8640,
+        "name": "InitializeUi",
+        "body_sha256": "80ab0dbaff57609084937dbd7e7f0cc0868279216c55c64969f2dc62f5ffdbc2",
+        "body_size": 2698
+      },
+      {
+        "token": "06000015",
+        "rva": 11340,
+        "name": "CreateCard",
+        "body_sha256": "e036c526dfeefaa29bbd7d7c156c45f873fd274bdacd60ac6d22e69046f2f362",
+        "body_size": 64
+      },
+      {
+        "token": "06000016",
+        "rva": 11404,
+        "name": "CreateStepBadge",
+        "body_sha256": "b7c7f514b0df33a3aa3cf327a3a4f290853d1c45f523af1262c10786c898c60f",
+        "body_size": 117
+      },
+      {
+        "token": "06000017",
+        "rva": 11524,
+        "name": "CreateTextBox",
+        "body_sha256": "d2edebe354d79840a1ca8d057fd7d8ead44b6ee3deadc0c35aef1a8a9274ded1",
+        "body_size": 84
+      },
+      {
+        "token": "06000018",
+        "rva": 11608,
+        "name": "CreateButton",
+        "body_sha256": "4150d77c348c62e1b89b6ff36910eea5f2abb0fe848ea5ff7a4642006ff1b0ee",
+        "body_size": 117
+      },
+      {
+        "token": "06000019",
+        "rva": 11728,
+        "name": "Log",
+        "body_sha256": "4d20faca2f92f83afd2f083a9831c4587cea55302c4e0415aa44dae7cf77b835",
+        "body_size": 94
+      },
+      {
+        "token": "0600001a",
+        "rva": 11824,
+        "name": "SetBusy",
+        "body_sha256": "871d8f269db9dcc126326383defe7a25dab38501c16e889f08582907884eca7d",
+        "body_size": 208
+      },
+      {
+        "token": "0600001b",
+        "rva": 12032,
+        "name": "ConfigPath",
+        "body_sha256": "b91ef042bd4b81b38e4d0991420971884d48d19b61c0df882a4d293ed60d87d2",
+        "body_size": 47
+      },
+      {
+        "token": "0600001c",
+        "rva": 12080,
+        "name": "LoadSavedConfig",
+        "body_sha256": "bac8cc5b0770e5014f3058393373a41a160c2a858b215e77fa7407ae642bb9c4",
+        "body_size": 156
+      },
+      {
+        "token": "0600001d",
+        "rva": 12236,
+        "name": "SaveConfig",
+        "body_sha256": "8d91f4ff706ad0acc1e8a2cc31c5bdb8226a63d4cf20a561de0206975c2c8bf1",
+        "body_size": 112
+      },
+      {
+        "token": "0600001e",
+        "rva": 12348,
+        "name": "ReadEmbeddedBuildVersion",
+        "body_sha256": "5297243034c57350ba8092814c974dc4b21abd3e78e5d9f9c5e9c1a486a9c4b9",
+        "body_size": 308
+      },
+      {
+        "token": "0600001f",
+        "rva": 12656,
+        "name": "HasEmbeddedZip",
+        "body_sha256": "1a89db1095bad4c4b8bd95db9febb0007dd19efbbcb89287f9ac665797251d18",
+        "body_size": 36
+      },
+      {
+        "token": "06000020",
+        "rva": 12692,
+        "name": "GetPackageBytes",
+        "body_sha256": "c124f71a707b9a25ca71be9cfc4087f2449cb0bed6cf8bdb6a43100e8bd88e81",
+        "body_size": 252
+      },
+      {
+        "token": "06000021",
+        "rva": 12944,
+        "name": "BtnBrowseZip_Click",
+        "body_sha256": "50d976597b8ee833bf522b599587fe4958d2794ed0ef6e89381097a26e4053c2",
+        "body_size": 168
+      },
+      {
+        "token": "06000022",
+        "rva": 13112,
+        "name": "RetireDownload",
+        "body_sha256": "b0a0d26dadab7d1204e535fe5c3e6309308dbcc797a9db486d4c567502b18f22",
+        "body_size": 92
+      },
+      {
+        "token": "06000023",
+        "rva": 13204,
+        "name": "PostPackage",
+        "body_sha256": "e6832443c897678b3d22e9b47c25079c6f9980da8cb9bd3043c9d85d24e3c351",
+        "body_size": 88
+      },
+      {
+        "token": "06000024",
+        "rva": 13292,
+        "name": "CheckGitHubUpdate",
+        "body_sha256": "0afab1a40b890606fbd5c7fd52a16b7d784509745972f523f8d9212737a50f66",
+        "body_size": 141
+      },
+      {
+        "token": "06000025",
+        "rva": 13433,
+        "name": "BtnScan_Click",
+        "body_sha256": "1af3865e2c5916ae89551f0f5b8bb576895a06dd2567dcc33684ed70c7542995",
+        "body_size": 43
+      },
+      {
+        "token": "06000026",
+        "rva": 13476,
+        "name": "DiscoverRokus",
+        "body_sha256": "05d1d1d54d6fd3aff33276a6c3e6891629459232ab492d6985b51f1c64779b87",
+        "body_size": 816
+      },
+      {
+        "token": "06000027",
+        "rva": 14292,
+        "name": "GetLocalSubnets",
+        "body_sha256": "1273776888bf0072a1597c54d6d14586a35b6706bf366b8d6636316455544912",
+        "body_size": 372
+      },
+      {
+        "token": "06000028",
+        "rva": 14664,
+        "name": "QueryDeviceInfo",
+        "body_sha256": "ea2fcb43751e85ab369dda1d39b9daec7ba8177f3ff3d6dc90340218375f3606",
+        "body_size": 564
+      },
+      {
+        "token": "06000029",
+        "rva": 15228,
+        "name": "GetXmlTag",
+        "body_sha256": "027df2f43fdbf17ec6c096697e5a0b43ca6a6bd46e9440539b5db6cc50b0aaae",
+        "body_size": 68
+      },
+      {
+        "token": "0600002a",
+        "rva": 15296,
+        "name": "ShowDeviceInfo",
+        "body_sha256": "a4823d034a02b7eeef46fc37f968580947bd2c73162840c45406402400b88cf2",
+        "body_size": 200
+      },
+      {
+        "token": "0600002b",
+        "rva": 15496,
+        "name": "BtnTest_Click",
+        "body_sha256": "88abc9a09734d6471794a8d8774e982fc114f1d48d9f9b2c9315c31ea0ba888f",
+        "body_size": 181
+      },
+      {
+        "token": "0600002c",
+        "rva": 15680,
+        "name": "BtnInstall_Click",
+        "body_sha256": "41f60e747d4fc0557cf5dbf060bf6b7cdef50f022900dd60faf312dba222ab0d",
+        "body_size": 313
+      },
+      {
+        "token": "0600002d",
+        "rva": 15996,
+        "name": "FinishInstallError",
+        "body_sha256": "6fed43581f0db6f55d3b61b6b7fb6a01307938c9507ccf02b927ea34b3ee3205",
+        "body_size": 53
+      },
+      {
+        "token": "0600002e",
+        "rva": 16052,
+        "name": "BtnLaunch_Click",
+        "body_sha256": "95275d7b7eeac2be095045bb3b40d20e99a3f7515e5373ee3361a0b2c7cd4641",
+        "body_size": 84
+      },
+      {
+        "token": "0600002f",
+        "rva": 16136,
+        "name": "GetDigestChallenge",
+        "body_sha256": "60533e989a933b16513d2fe6da4793dcc7d0e27a6929a624bc1ddffb87829fe9",
+        "body_size": 216
+      },
+      {
+        "token": "06000030",
+        "rva": 16352,
+        "name": "TestDigestAuth",
+        "body_sha256": "77f0a34a1cc812859d3fe8c5a72e3f5a58790f2e5212a8fe5f78198437e83559",
+        "body_size": 328
+      },
+      {
+        "token": "06000031",
+        "rva": 16680,
+        "name": "PostPluginInstall",
+        "body_sha256": "128f457223b42fc10f5dae52f12ca8870c4a162349de38b4fa951fdc53052ea2",
+        "body_size": 616
+      },
+      {
+        "token": "06000032",
+        "rva": 17296,
+        "name": "BuildDigestHeader",
+        "body_sha256": "d75034d5b2aef3d0eb2a5d8bf02a1daedb149e621c7e949ab22ca6cefaba7da8",
+        "body_size": 504
+      },
+      {
+        "token": "06000033",
+        "rva": 17800,
+        "name": "ParseDigestParam",
+        "body_sha256": "fa85555d6e3a2cb486aa92a003465ba9e29a5e67a5b7f8b4befca876c0128ec6",
+        "body_size": 116
+      },
+      {
+        "token": "06000034",
+        "rva": 17916,
+        "name": "Md5Hex",
+        "body_sha256": "fbf8afa11deb9a645b0b15b17ceda688fa6025a4113e69b7d7c46ee453ba490e",
+        "body_size": 136
+      },
+      {
+        "token": "06000035",
+        "rva": 18052,
+        "name": "ExtractRokuInstallResult",
+        "body_sha256": "88fdff0f0b5b865644a790ab4d7a5728258166004fc5242bd83d9cfe8e1d0460",
+        "body_size": 252
+      },
+      {
+        "token": "06000036",
+        "rva": 18304,
+        "name": "Main",
+        "body_sha256": "7a247ddd470b9eb5bebb7309510ad364f553a152e4d39cf4b31be71404e9a010",
+        "body_size": 27
+      },
+      {
+        "token": "06000037",
+        "rva": 18332,
+        "name": ".cctor",
+        "body_sha256": "cbbaca69c608db0c22416e8fb12d21d5c5761844127c2179e932f22323d709ec",
+        "body_size": 272
+      },
+      {
+        "token": "06000038",
+        "rva": 18604,
+        "name": "<.ctor>b__32_0",
+        "body_sha256": "cd8acf3a9ed5e491cec9b61ff7ae68db0fd9ba1e6fc04cc59656307fc7d95054",
+        "body_size": 25
+      },
+      {
+        "token": "06000039",
+        "rva": 18629,
+        "name": "<.ctor>b__32_1",
+        "body_sha256": "c6e1168b5632928754896b7e49f637dd545387f5312823bac94f7309395bedba",
+        "body_size": 10
+      },
+      {
+        "token": "0600003a",
+        "rva": 18640,
+        "name": "<InitializeUi>b__33_0",
+        "body_sha256": "8dac5c9d453290a64e007c9233914f07a206a2190dad50ea7d7fcd6989c1eb4d",
+        "body_size": 67
+      },
+      {
+        "token": "0600003b",
+        "rva": 18707,
+        "name": "<InitializeUi>b__33_1",
+        "body_sha256": "8f4d4b6b8d5ebf1fa84b1b507472aab14ca36281e05fe77f827fefd08a7e4163",
+        "body_size": 29
+      },
+      {
+        "token": "0600003c",
+        "rva": 18736,
+        "name": "<InitializeUi>b__33_2",
+        "body_sha256": "8481d56812764caf1fdbd97a313890efe2c50079be5b6d4ce5ee3a24207e77c5",
+        "body_size": 10
+      },
+      {
+        "token": "0600003d",
+        "rva": 18748,
+        "name": "<InitializeUi>b__33_3",
+        "body_sha256": "5f5fc7eb97c167e38703318ef2df08275efec755184559cdd91f222a389f7455",
+        "body_size": 85
+      },
+      {
+        "token": "0600003e",
+        "rva": 18836,
+        "name": "<BtnScan_Click>b__52_0",
+        "body_sha256": "f009b3aae1e90c3f85eb375a9b9f529984c739c506d35db3b0f27ed3d62db2b6",
+        "body_size": 58
+      },
+      {
+        "token": "0600003f",
+        "rva": 18894,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000040",
+        "rva": 18904,
+        "name": "<PostPackage>b__0",
+        "body_sha256": "75ee7a19a46d96cf37d7716f0a9885ad486d1c648a7cf45135bd6af70a257673",
+        "body_size": 49
+      },
+      {
+        "token": "06000041",
+        "rva": 18953,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000042",
+        "rva": 18964,
+        "name": "<CheckGitHubUpdate>b__0",
+        "body_sha256": "aa8bbc88079ffa902acc535bca69eb1c42dc140c18bea33c2b5b5ed0f479eadf",
+        "body_size": 1036
+      },
+      {
+        "token": "06000043",
+        "rva": 20000,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000044",
+        "rva": 20009,
+        "name": "<CheckGitHubUpdate>b__3",
+        "body_sha256": "d81c0e9fa5ecad72e3b43c2576701722084ff947d191f6eae969cf9f612a5cbd",
+        "body_size": 45
+      },
+      {
+        "token": "06000045",
+        "rva": 20056,
+        "name": "<CheckGitHubUpdate>b__1",
+        "body_sha256": "6761dd324f018970cb77321a5c4e3b06d1ea412902361f8c3812974f898b2ce8",
+        "body_size": 78
+      },
+      {
+        "token": "06000046",
+        "rva": 20134,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000047",
+        "rva": 20144,
+        "name": "<CheckGitHubUpdate>b__2",
+        "body_sha256": "155ba80ca7c2aca52762f4a7de499d71aa8306050a59e79c9e3ab0fc2ccfa028",
+        "body_size": 420
+      },
+      {
+        "token": "06000048",
+        "rva": 20564,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000049",
+        "rva": 20573,
+        "name": "<CheckGitHubUpdate>b__4",
+        "body_sha256": "d8acad1ae6e7145911a128995743c5e9894a29f54c40935085549ca28c8ae258",
+        "body_size": 40
+      },
+      {
+        "token": "0600004a",
+        "rva": 20613,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600004b",
+        "rva": 20624,
+        "name": "<BtnScan_Click>b__1",
+        "body_sha256": "eee5e2d6c9cc2b1f1b2a3cb8c836f3c39cfaa487b8704acec4d3b46bb223d088",
+        "body_size": 316
+      },
+      {
+        "token": "0600004c",
+        "rva": 20940,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600004d",
+        "rva": 20949,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600004e",
+        "rva": 20958,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600004f",
+        "rva": 20968,
+        "name": "<DiscoverRokus>b__0",
+        "body_sha256": "bc9a050dc0225308a7c52c01285d41ab1e1852c038a4ce27b2736da5ed84542c",
+        "body_size": 232
+      },
+      {
+        "token": "06000050",
+        "rva": 21200,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000051",
+        "rva": 21212,
+        "name": "<BtnTest_Click>b__0",
+        "body_sha256": "094595245a706d0701070e0f34dd4e50891f20602bd5658c0e50100547ea61f9",
+        "body_size": 157
+      },
+      {
+        "token": "06000052",
+        "rva": 21369,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000053",
+        "rva": 21380,
+        "name": "<BtnTest_Click>b__1",
+        "body_sha256": "53de63d3db7638c6c0122aa56e523bff98a8c1bfd8a2effba6d090b8de0be87d",
+        "body_size": 647
+      },
+      {
+        "token": "06000054",
+        "rva": 22027,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000055",
+        "rva": 22036,
+        "name": "<BtnInstall_Click>b__0",
+        "body_sha256": "706ebf6fe7825918f19095a6f3aca001094063b2d9dff1bb6d34c462b61a023a",
+        "body_size": 584
+      },
+      {
+        "token": "06000056",
+        "rva": 22620,
+        "name": "<BtnInstall_Click>b__2",
+        "body_sha256": "dab6d29de41051fcf3297d6ad24878a819a515efa0fd9bacd1449287a67a9f2c",
+        "body_size": 22
+      },
+      {
+        "token": "06000057",
+        "rva": 22642,
+        "name": "<BtnInstall_Click>b__3",
+        "body_sha256": "de2422383cae42679d12658b9484aa64435a9c46053dc4b533185175b3decbc2",
+        "body_size": 22
+      },
+      {
+        "token": "06000058",
+        "rva": 22664,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "06000059",
+        "rva": 22673,
+        "name": "<BtnInstall_Click>b__1",
+        "body_sha256": "420d21897797bfa4a34a17d8e2892632fadaaf1f9fe7b5439b2c678ac37df475",
+        "body_size": 50
+      },
+      {
+        "token": "0600005a",
+        "rva": 22724,
+        "name": "<BtnInstall_Click>b__4",
+        "body_sha256": "4bfb3081e411b428d132f8640c59189f821061adfe13ab64f15ae0a9a5f44935",
+        "body_size": 253
+      },
+      {
+        "token": "0600005b",
+        "rva": 22977,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600005c",
+        "rva": 22988,
+        "name": "<FinishInstallError>b__0",
+        "body_sha256": "f3d3bfb61c89922973dffac440d9e09b8f7d45a452dd1805e0e9c4dae34edb45",
+        "body_size": 131
+      },
+      {
+        "token": "0600005d",
+        "rva": 23119,
+        "name": ".ctor",
+        "body_sha256": "cef6a77a355c401bebaa8011785f9bf74bcff1ea4aa91b6c07a35e498fd98a5d",
+        "body_size": 9
+      },
+      {
+        "token": "0600005e",
+        "rva": 23128,
+        "name": "<BtnLaunch_Click>b__0",
+        "body_sha256": "f4c703c9b11cd941079f4e196f8942f7160cf669ea5826bd8f7d55dee91d2882",
+        "body_size": 256
+      }
+    ]
+  }
+}

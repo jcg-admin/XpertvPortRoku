@@ -1,0 +1,1 @@
+Initial invocation used --output instead of positional output; compiler then ran in wrong directory. Not a functional failure.

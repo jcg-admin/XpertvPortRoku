@@ -1,0 +1,246 @@
+[
+  {
+    "path": "/mnt/data/xpr-worker-02/exec0028/stages/Bridge-optimized-1/Bridge/Bridge.exe",
+    "sha256": "187f841986e8e7afa47f099ed87ee71bef6282f9df0fe4c8a65cd93df3e6cb66",
+    "name": "Bridge",
+    "version": "2.0.50.0",
+    "mvid": "f8a4b972-1f38-4165-ba0e-7b38668665bf",
+    "references": [
+      {
+        "name": "mscorlib",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Windows.Forms",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Drawing",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Web.Extensions",
+        "version": "4.0.0.0",
+        "flags": 0
+      }
+    ],
+    "attributes": [
+      {
+        "type": "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+        "value": null,
+        "blob_sha256": "e37a02053d377bad23ea19b7443bffd15fc0b9b45cf9d88a2b2464838374009b"
+      },
+      {
+        "type": "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+        "value": null,
+        "blob_sha256": "4611a48823d62972173df33a4677daf48b4c4a5e8bd71f94914052aa56c7c2e0"
+      },
+      {
+        "type": "System.Diagnostics.DebuggableAttribute",
+        "value": null,
+        "blob_sha256": "6ab1684123fce9ed54ee2be74c776c58aed6aa8bf8dc2ede79239eaba616d772"
+      },
+      {
+        "type": "System.Reflection.AssemblyInformationalVersionAttribute",
+        "value": "2.0.50-experimental\u002B74992ee0e19e53abe13d359ea3be6316f422666b",
+        "blob_sha256": "a9cb9f0d7e91c5258396cd75dd5b2318b32139a865acdd57ad94f31c11cded0e"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/data/xpr-worker-02/exec0028/stages/Bridge-diagnostic-1/Bridge/Bridge.exe",
+    "sha256": "f6e362089fcc1e1a65f11aac6181daa6fb59e86adcc0e6329bc0acdef3c350b2",
+    "name": "Bridge",
+    "version": "2.0.50.0",
+    "mvid": "65c0ecee-06b6-4ec1-bf38-312f16ee023b",
+    "references": [
+      {
+        "name": "mscorlib",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Windows.Forms",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Drawing",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Web.Extensions",
+        "version": "4.0.0.0",
+        "flags": 0
+      }
+    ],
+    "attributes": [
+      {
+        "type": "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+        "value": null,
+        "blob_sha256": "e37a02053d377bad23ea19b7443bffd15fc0b9b45cf9d88a2b2464838374009b"
+      },
+      {
+        "type": "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+        "value": null,
+        "blob_sha256": "4611a48823d62972173df33a4677daf48b4c4a5e8bd71f94914052aa56c7c2e0"
+      },
+      {
+        "type": "System.Diagnostics.DebuggableAttribute",
+        "value": null,
+        "blob_sha256": "8245b17089e9e9faf4000c0922679543ed05350af50b4c20dc9bb1c5ccbbc93c"
+      },
+      {
+        "type": "System.Reflection.AssemblyInformationalVersionAttribute",
+        "value": "2.0.50-experimental\u002B74992ee0e19e53abe13d359ea3be6316f422666b",
+        "blob_sha256": "a9cb9f0d7e91c5258396cd75dd5b2318b32139a865acdd57ad94f31c11cded0e"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/data/xpr-worker-02/exec0028/stages/Installer-optimized-1/Installer/Installer.exe",
+    "sha256": "55f96d26a5d84cc72ce15cdef0c1387bf029c402e012ae8dc0c4854d08829fdb",
+    "name": "Installer",
+    "version": "2.0.50.0",
+    "mvid": "9ab36451-af11-4957-b36d-396d65ed2ba3",
+    "references": [
+      {
+        "name": "mscorlib",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Windows.Forms",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Drawing",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.IO.Compression",
+        "version": "4.2.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Core",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Xml",
+        "version": "4.0.0.0",
+        "flags": 0
+      }
+    ],
+    "attributes": [
+      {
+        "type": "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+        "value": null,
+        "blob_sha256": "e37a02053d377bad23ea19b7443bffd15fc0b9b45cf9d88a2b2464838374009b"
+      },
+      {
+        "type": "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+        "value": null,
+        "blob_sha256": "4611a48823d62972173df33a4677daf48b4c4a5e8bd71f94914052aa56c7c2e0"
+      },
+      {
+        "type": "System.Diagnostics.DebuggableAttribute",
+        "value": null,
+        "blob_sha256": "6ab1684123fce9ed54ee2be74c776c58aed6aa8bf8dc2ede79239eaba616d772"
+      },
+      {
+        "type": "System.Reflection.AssemblyInformationalVersionAttribute",
+        "value": "2.0.50-experimental\u002B74992ee0e19e53abe13d359ea3be6316f422666b",
+        "blob_sha256": "a9cb9f0d7e91c5258396cd75dd5b2318b32139a865acdd57ad94f31c11cded0e"
+      }
+    ]
+  },
+  {
+    "path": "/mnt/data/xpr-worker-02/exec0028/stages/Installer-diagnostic-1/Installer/Installer.exe",
+    "sha256": "7cb1f24758f64f86c23994828bde93f955f8613ed17d8cece5767576e4751510",
+    "name": "Installer",
+    "version": "2.0.50.0",
+    "mvid": "93cbb6e5-ef05-4a60-bb72-152b6f123e7a",
+    "references": [
+      {
+        "name": "mscorlib",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Windows.Forms",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Drawing",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.IO.Compression",
+        "version": "4.2.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Core",
+        "version": "4.0.0.0",
+        "flags": 0
+      },
+      {
+        "name": "System.Xml",
+        "version": "4.0.0.0",
+        "flags": 0
+      }
+    ],
+    "attributes": [
+      {
+        "type": "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+        "value": null,
+        "blob_sha256": "e37a02053d377bad23ea19b7443bffd15fc0b9b45cf9d88a2b2464838374009b"
+      },
+      {
+        "type": "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+        "value": null,
+        "blob_sha256": "4611a48823d62972173df33a4677daf48b4c4a5e8bd71f94914052aa56c7c2e0"
+      },
+      {
+        "type": "System.Diagnostics.DebuggableAttribute",
+        "value": null,
+        "blob_sha256": "8245b17089e9e9faf4000c0922679543ed05350af50b4c20dc9bb1c5ccbbc93c"
+      },
+      {
+        "type": "System.Reflection.AssemblyInformationalVersionAttribute",
+        "value": "2.0.50-experimental\u002B74992ee0e19e53abe13d359ea3be6316f422666b",
+        "blob_sha256": "a9cb9f0d7e91c5258396cd75dd5b2318b32139a865acdd57ad94f31c11cded0e"
+      }
+    ]
+  }
+]

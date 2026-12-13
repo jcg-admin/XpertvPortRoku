@@ -1,0 +1,120 @@
+{
+  "parent_source_revision": "4d9da58c6e6146baff31d33153a0988da9b6efff",
+  "inputs": {
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs": {
+      "bytes": 45405,
+      "sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a"
+    },
+    "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs": {
+      "bytes": 50589,
+      "sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95"
+    },
+    "research/worker02/inc-0003/run_directed.py": {
+      "bytes": 6471,
+      "sha256": "76704ca207fd600593e39d4134b37c6f9ccdc15fa3f57e4258b53ee3babf2170"
+    },
+    "research/worker02/inc-0003/prepare_directed.py": {
+      "bytes": 2953,
+      "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37"
+    },
+    "research/worker02/inc-0006/run_extended.py": {
+      "bytes": 579,
+      "sha256": "ca208f0ab00056dfea611e597b274d376ac5d5ec95ccd70336e82eadac1b61d8"
+    },
+    "research/worker02/inc-0006/extend_directed.py": {
+      "bytes": 2890,
+      "sha256": "2f0a28a1f767c510f0fd2b95aa9176e387492bd3f1ea60dbb4a852ce0eecdcc0"
+    },
+    "research/worker02/inc-0008/run_update.py": {
+      "bytes": 3647,
+      "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d"
+    },
+    "research/worker02/inc-0008/prepare_update.py": {
+      "bytes": 2066,
+      "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5"
+    }
+  },
+  "directed": {
+    "exit": 0,
+    "bridge_pass": [
+      "BR-DICT",
+      "BR-AUDIO",
+      "BR-PROBE",
+      "BR-CANCEL-ABSENT",
+      "BR-SID"
+    ],
+    "observations": [
+      "OBS BR-LOSS owner_preserved=True",
+      "OBS BR-OLD-ACCEPT status=200 successor_preserved=False",
+      "CASE INSTALL-200-False OBS INSTALL status=200 OK body=Zml4dHVyZS1yZXNwb25zZQ==",
+      "CASE INSTALL-503-False OBS INSTALL status=503 Service Unavailable body=Zml4dHVyZS1yZXNwb25zZQ==",
+      "CASE INSTALL-503-True OBS INSTALL exception=System.Net.Http.HttpIOException status=503 Service Unavailable"
+    ],
+    "boundary": "CoreCLR serializer/UI shims; real extracted methods; no X01 implementation; no native net48"
+  },
+  "extended": {
+    "exit": 0,
+    "raw_pass": [
+      "RAW-LX-01",
+      "RAW-LX-02",
+      "RAW-LX-03",
+      "RAW-LX-04",
+      "RAW-LX-05",
+      "RAW-LX-06",
+      "RAW-LX-07",
+      "RAW-LX-08",
+      "RAW-LX-09",
+      "RAW-LX-10",
+      "RAW-LX-11",
+      "RAW-LX-12",
+      "RAW-LX-13",
+      "RAW-DUP-STARTSEC"
+    ],
+    "boundary": "extracted ReadHttpRequest plus test-only lexical oracle, not product codec"
+  },
+  "update": {
+    "assembly": {
+      "bytes": 11264,
+      "sha256": "3717efdd9a3cb6cc942edb20951b58f3e2738b6fb3bce9c451abe9535c2f1109"
+    },
+    "source": {
+      "bytes": 9020,
+      "sha256": "5a07854ec15d08352b7b622dba9c9a38b60bc29b665f0591de9dae0d7a15fe06"
+    },
+    "runtimeconfig": {
+      "bytes": 99,
+      "sha256": "e901732d7fe3233b12b977db2c99839339624e6260b1908df9b4afbfcefb5e19"
+    },
+    "exit": 4,
+    "pass": [
+      "valid",
+      "valid-stale"
+    ],
+    "red": [
+      "truncated",
+      "bad-crc",
+      "wrong-version",
+      "parent-path",
+      "drive-path",
+      "collision",
+      "file-parent",
+      "entry-count",
+      "oversize-entry"
+    ],
+    "boundary": "loopback, synchronous worker shim and owner queue; no OTA or native WinForms"
+  },
+  "native_compile": {
+    "records": 5,
+    "compiled": 5,
+    "executed": 0
+  },
+  "known_limitations": [
+    "run_directed and run_extended use TemporaryDirectory; emitted probe DLLs removed by existing runner; source identities, exit codes and runtime logs preserved, not binary identity of those ephemeral DLLs",
+    "F04 observation is not included in run_directed exit gate",
+    "No new product GREEN for ZIP admission; resource budgets and authenticity policy remain to be adjudicated",
+    "Initial run_update generator invocation used wrong argument and compiler could not find file; corrected before actual execution",
+    "First CIL comparison attempted to read coordinator second-attempt entries absent by design; second-attempt records compared to corresponding first-attempt record; no new compilation repeated",
+    "Build and restore loop executed all 8 declared combinations; same mutex failure recorded each time, no further retry"
+  ],
+  "promotions": 0
+}

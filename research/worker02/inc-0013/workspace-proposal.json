@@ -1,0 +1,8 @@
+{
+  "authority_revision": "a6e6a15c1e55a3c30c3bb39dd7ff1b90099c44cc",
+  "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+  "preimage_sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18",
+  "proposed_sha256": "c493b957d6b96e0bb27c8be8e0526c497226bb59e0c6506112cd5da27deb7a2c",
+  "append_utf8": "\nW02 inc-0013: restauración privada SDK 8.0.428/net48 1.0.3, 8/8 compilaciones Roslyn e identidades PE/CLR/CIL idénticas a coord-0028; 4 evaluaciones MSBuild, Restore bloqueado por NuGet-Migrations. Cinco controles Bridge y 14 léxicos ejecutados; F04 observado con sucesor sustituido. InstallerUpdateDirected RED 9/11, dos contratos satisfactorios; cinco arneses STA compilados, no ejecutados. Véase doc/channel/desktop_delta.rst y research/worker02/inc-0013/. Preservar los registros anteriores y registrar evidencia contra el commit efectivo después de recepción.\n",
+  "disposition": "proposal; shared authority and BLD07 evolution require coordinator adjudication"
+}

@@ -309,3 +309,54 @@ dos sucesores semánticos y un entrypoint mantenible); no implica cierre
 de las tres identidades históricas por evidencia funcional. Se conservan
 130 L5 y 34 L6 sin promoción. Contratos ZIP/HLS/HTTP anteriores intactos;
 X01 deshabilitada, X02 P0 y X03 abierta.
+
+Aprovisionamiento y ejecución efectiva (inc-0013)
+------------------------------------------------
+
+XPR-W02-BUILD-0028-01. Desde el padre local inc-0012 se recuperó
+xpr-integrated-0026 (coord-0028) y se verificaron los originales SDK
+8.0.428 y referencias net48 1.0.3. Extracción privada; 5559 miembros TAR,
+374 miembros NuGet y CRC satisfactorio. Roslyn 4.11.0-3.25569.22,
+CoreCLR 8.0.34 y MSBuild 17.11.71.50904; las dos huellas de compilador
+coinciden. No se instaló globalmente ni se activó AP compartido.
+
+BLD03/BLD05: ocho compilaciones Roslyn directas de la revisión
+``74992ee0e19e53abe13d359ea3be6316f422666b`` produjeron cuatro pares
+idénticos, iguales a coord-0028; ocho admisiones PE32 v2 satisfactorias.
+Los 682 registros de métodos (341 por conjunto de cuatro perfiles)
+coinciden con los inventarios de referencia. Los cuatro perfiles declaran
+AssemblyVersion 2.0.50.0 y el atributo informativo incorpora esa revisión;
+la lectura se hizo con PEReader/MetadataReader, sin cargar los EXE.
+El Installer contiene los bytes autorizados de Channel.zip (1498949 bytes,
+SHA-256 a0077b9afb53f7e1aa6c2114a7521cc97de035bca0779d548c36cfa314611d39),
+con nombre lógico, flags e Implementation esperados. Bridge carece de
+recursos administrados. Los cuatro proyectos se evaluaron por MSBuild.dll;
+Restore falla con IOException del mutex NuGet-Migrations. No hubo Build
+MSBuild, argumentos Csc de MSBuild ni equivalencia entre mecanismos.
+
+D02/D03: BridgeDirected y extensión léxica se compilaron y ejecutaron en
+CoreCLR con sus sustituciones declaradas. Cinco controles Bridge pasan;
+pérdida de respuesta conserva propietario, pero la aceptación anterior
+tardía devuelve 200 y sustituye al sucesor (F04). El código de salida del
+arnés no incluye esa observación negativa. Los 14 casos léxicos pasan
+sobre ReadHttpRequest y el oráculo del arnés, no sobre un codec X01 real.
+
+D04: InstallerDirected observa HTTP 200, 503 completo y excepción 503
+truncado. InstallerUpdateDirected obtiene dos contratos satisfactorios
+(válido vigente y válido obsoleto) y nueve fallas discriminantes: el paquete
+inválido reemplaza la selección vigente. Se confirma RED de truncamiento,
+CRC, versión, rutas, colisiones y límites del fixture, no una corrección
+GREEN productiva. La política de integridad, límites y autenticidad queda
+pendiente de adjudicación; no se modifica CheckGitHubUpdate.
+
+D01/D05: las cinco pruebas STA ya preparadas compilan con Roslyn/net48;
+no se ejecutan en Linux. Sus sustituciones y fronteras se conservan.
+No se promueve ningún método histórico a L6. Se conservan los 130 L5,
+34 L6 y 27 prioridades preparadas. X01 deshabilitada, X02 abierta P0 para
+restantes componentes y X03 abierta. BLD07: 12 actividades, 698 registros
+con la autorización coord-0028; no se autoautoriza nueva evolución.
+
+Evidencias en ``research/worker02/inc-0013/``: resultados de build y CIL,
+atributos, consumidores, RED de actualización, compilaciones STA y
+propuesta del workspace compartido. Los binarios originales y generados
+se mantienen fuera de Git. No se acredita N4 integral, N5 ni promoción.
