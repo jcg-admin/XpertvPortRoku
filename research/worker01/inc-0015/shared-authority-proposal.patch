@@ -1,0 +1,32 @@
+diff --git a/doc/project_manager/dashboard.rst b/doc/project_manager/dashboard.rst
+--- a/doc/project_manager/dashboard.rst
++++ b/doc/project_manager/dashboard.rst
+@@ -600,3 +600,13 @@
+ referencia histórica con tres diferencias; versión actual sin ellas.
+ No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
+ Consultar ``research/runs/coord-0029/disposition.json``.
++
++Cualificación BUILD-0029-01 (inc-0015)
++-------------------------------------
++
++T06/T07: inventario inicial de cero/una pista; RED 5/16, GREEN y
++REFACTOR 16/16. H04: contradicciones ETag visibles; RED 10/13,
++GREEN y REFACTOR 13/13. Se preservan 28 observaciones de duración,
++14 casos TS y controles de audio. No se acredita HTTP/SceneGraph nativo.
++BLD07 12/826; X01 deshabilitada, X02 restante P0, X03 abierta.
++Consultar ``research/worker01/inc-0015/qualification.rst``.
+diff --git a/.agents/workspace/roku-build-reconstruction/findings/result.md b/.agents/workspace/roku-build-reconstruction/findings/result.md
+--- a/.agents/workspace/roku-build-reconstruction/findings/result.md
++++ b/.agents/workspace/roku-build-reconstruction/findings/result.md
+@@ -68,3 +68,11 @@
+ ## coord-0029
+ 
+ Reproducción independiente 3/14 a 14/14, cabeceras y startSec; T06 primera PMT de una pista sin inventario; F01 muestra opciones de metadatos. Contradicción ETag observable H04 requiere TDD; H11 no recuperable desde mapa colapsado. Selector mixto ejecutado con CoreCLR/FFmpeg/brs. Sin Roku nativo, HTTP nativo ni promoción.
++
++## Propuesta inc-0015
++
++T06/T07: reporte inicial de inventario y confirmación, RED 5/16,
++GREEN y REFACTOR 16/16. H04: rechazo de contradicción visible en
++ReadVodRange, RED 10/13, GREEN y REFACTOR 13/13. Inventario procesado
++no acredita bytes entregados. Preservar 406 registros anteriores;
++proponer nuevas identidades a Coordinación. BLD07 12/826.

@@ -1,0 +1,81 @@
+{
+  "note": "Identidades de los programas efectivos; manifest.json de cada generador representa su etapa previa a adaptaciones de observaci\u00f3n.",
+  "programs": {
+    "green/headers/curpos-consumer.brs": {
+      "sha256": "0bea907df1a28c53c5cb607c4b1b6973d05cb905d7b5bac40e40d93adfdeee7c",
+      "size_bytes": 5127
+    },
+    "green/headers/vod-headers.brs": {
+      "sha256": "cdf576d8e54bed938498b6c1237c2675c1906eee79e6e952b304a9c9dc3cac60",
+      "size_bytes": 5679
+    },
+    "green/menu.brs": {
+      "sha256": "f0ec88da9544835bfc2a20fe0b6db5a38244d98c4f3d14dd64f12e8bb98fe58a",
+      "size_bytes": 44788
+    },
+    "green/transport.brs": {
+      "sha256": "4b43a1dc3a241408dec275f7ae997726cc1cfdb213881fac51d43357eae3d1a8",
+      "size_bytes": 27085
+    },
+    "red/headers/curpos-consumer.brs": {
+      "sha256": "0bea907df1a28c53c5cb607c4b1b6973d05cb905d7b5bac40e40d93adfdeee7c",
+      "size_bytes": 5127
+    },
+    "red/headers/vod-headers.brs": {
+      "sha256": "49021aa0ff80110bb3789a810110c38be08de0e341ef5335f912adf012933127",
+      "size_bytes": 5472
+    },
+    "red/menu.brs": {
+      "sha256": "2eccf86d2c0069e2aa7d3e628843fa9dc8f86e672604ad2be03cf1882db8b2da",
+      "size_bytes": 44118
+    },
+    "red/transport.brs": {
+      "sha256": "3982a8dc5fa2fbdea931f3da0c54df71f84807ccab3441dac48f75bd53f1d3b2",
+      "size_bytes": 27220
+    },
+    "refactor/group-1/transport.brs": {
+      "sha256": "5d53d029158fdbdc4717b0e6e98a17c6ce431175bcce1a4380922d9052c03876",
+      "size_bytes": 26987
+    },
+    "refactor/group-2/transport.brs": {
+      "sha256": "337b220fc85739208ed5ac0232152692698bd2a17bc6ec4b2852fa22a561f357",
+      "size_bytes": 27021
+    },
+    "refactor/group-3/transport.brs": {
+      "sha256": "3d29febad9d8fc2b43efbe7e338d5f87e78f58e14ed0d15edc8d36c334f7c845",
+      "size_bytes": 26974
+    },
+    "refactor/headers/curpos-consumer.brs": {
+      "sha256": "0bea907df1a28c53c5cb607c4b1b6973d05cb905d7b5bac40e40d93adfdeee7c",
+      "size_bytes": 5127
+    },
+    "refactor/headers/vod-headers.brs": {
+      "sha256": "bfd364b5a90b6e191f37185c23cb496a43976310f71e34d10c7068930501b989",
+      "size_bytes": 5818
+    },
+    "refactor/menu.brs": {
+      "sha256": "f0ec88da9544835bfc2a20fe0b6db5a38244d98c4f3d14dd64f12e8bb98fe58a",
+      "size_bytes": 44788
+    },
+    "refactor/transport.brs": {
+      "sha256": "f0a0897b3450a895f2c3f7e23e9ac7e6dbf7e14ab77c82400250f899a63e7f3b",
+      "size_bytes": 27130
+    },
+    "regressions/generated/audio.brs": {
+      "sha256": "048a663933b7c7fbd32a6fb70caaa6b56f78d08427c6ec14f3a8b1c92ecd8b40",
+      "size_bytes": 17622
+    },
+    "regressions/generated/fragmented.brs": {
+      "sha256": "2a1da6af9be02ef303520c515bc3cfbfd8cc3a573d59587a9d15944357f62fd1",
+      "size_bytes": 17744
+    },
+    "regressions/generated/pmt.brs": {
+      "sha256": "cb36edb049f4ad1dc79d91b9f66c62fcaf70380efbbe43e6d8c5ee5dbe3a3102",
+      "size_bytes": 28548
+    },
+    "regressions/pmt-incompatible.brs": {
+      "sha256": "69a43f83ddb7abd36b13428944eb21cd2290757b609073cf21a82de5952e156e",
+      "size_bytes": 28462
+    }
+  }
+}

@@ -1,0 +1,8 @@
+@{"choices":[{"active":true,"idx":0,"kind":"tsidx","label":"Español (Pista 1)"},{"active":false,"idx":1,"kind":"tsidx","label":"Español (Pista 2)"}],"id":"T06","inventory":null,"selected":0}
+@{"id":"T06-OK","launches":1,"manual":true}
+@{"choices":[{"active":true,"idx":0,"kind":"tsidx","label":"Español (Pista 1)"},{"active":false,"idx":1,"kind":"tsidx","label":"Español (Pista 2)"}],"id":"T06-repeat","inventory":null,"selected":0}
+@{"choices":[{"active":true,"idx":0,"kind":"tsidx","label":"Español (Pista 1)"},{"active":false,"idx":1,"kind":"tsidx","label":"Español (Pista 2)"}],"id":"T07","inventory":null,"selected":0}
+@{"id":"T07-OK","launches":1,"manual":true}
+@{"choices":[{"active":true,"idx":0,"kind":"tsidx","label":"Español (Pista 1)"},{"active":false,"idx":1,"kind":"tsidx","label":"Español (Pista 2)"}],"id":"T07-repeat","inventory":null,"selected":0}
+@{"choices":[{"active":true,"idx":0,"kind":"tsidx","label":"Español (Pista 1)"},{"active":false,"idx":1,"kind":"tsidx","label":"Español (Pista 2)"}],"id":"T08","inventory":[{"idx":0,"lang":"spa","pid":257},{"idx":1,"lang":"spa","pid":263}],"selected":0}
+@{"choices":[{"active":true,"kind":"none","label":"Por defecto (AAC)","trackId":""}],"id":"T09","inventory":[],"selected":-1}

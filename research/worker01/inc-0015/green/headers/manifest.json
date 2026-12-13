@@ -1,0 +1,19 @@
+{
+  "source_sha256": {
+    "player": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+    "vod": "a124f7c90c983e1ebde871d7b42bcb23255bce33094aa8b6fbe9eec32f083af3",
+    "util": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481"
+  },
+  "programs": {
+    "curpos-consumer.brs": "0bea907df1a28c53c5cb607c4b1b6973d05cb905d7b5bac40e40d93adfdeee7c",
+    "vod-headers.brs": "a6e4933b1eb3423761e055e0e128e55db7d4f54c26c8a5be6cac4286dfab6d7e"
+  },
+  "substitutions": [
+    "wait(100, port)",
+    "type(msg) = \"roUrlEvent\"",
+    "CreateObject(\"roFileSystem\").Stat(outPath)",
+    "data = CreateObject(\"roByteArray\")\n                    if not data.ReadFile(outPath) then return invalid"
+  ],
+  "bridge_substitution": "CreateObject(\"roSGNode\", \"BridgeTask\")",
+  "limits": "sin roUrlTransfer, SceneGraph ni transporte nativos"
+}

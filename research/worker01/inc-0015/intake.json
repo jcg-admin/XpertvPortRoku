@@ -1,0 +1,51 @@
+{
+  "instruction_sha256": "bcc098f88ff35f395767381ae4c4e07d5b415e347b4a3e47e3a218b562bab2ee",
+  "recovery": {
+    "status": "pass",
+    "archive_sha256": "2b92dcdd497155c7c2ee03ce0bf0a5a48d68acf89605bee6173f604958d1d659",
+    "parent_archive_sha256": "0ae20558663781ebb84d56de90a2cdc30f7629116280c80d99f8ff716324db04",
+    "members": 50,
+    "checksums_verified": 49,
+    "manifest_entries_verified": 48,
+    "files_verified": 1776,
+    "head": "db3409df99957265653a7bdd4daf3e4bc89eb381",
+    "tree": "67f88d3f517396f410f294be54856101e3a0ddad",
+    "canonical_unchanged": true,
+    "recovered_clean": true
+  },
+  "authority": {
+    "id": "XPR-COORD-0029-BLD07",
+    "baseline": "a6e6a15c1e55a3c30c3bb39dd7ff1b90099c44cc",
+    "policy_path": "research/workspace-evolution.json",
+    "policy_sha256": "4864528fdf74660b0cfc093570840804b4c161a9a4f86b3ba0ae442c6ec3e0d5",
+    "policy_records": 147,
+    "effective_commit": "db3409df99957265653a7bdd4daf3e4bc89eb381",
+    "prior_records": 698,
+    "records": 826
+  },
+  "dotnet_originals": {
+    "dotnet-sdk-8.0.428-linux-x64.tar.gz": {
+      "sha256": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe",
+      "bytes": 217266728
+    },
+    "microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg": {
+      "sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+      "bytes": 20997929
+    }
+  },
+  "dotnet_disposition": "identities verified; not installed or executed; prior mixed-selector result preserved, changed routines are not its consumers",
+  "sources": {
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": {
+      "integrated_sha256": "47aa5242fd273f0ea52d049080c8336462d32c3e6ff9e1be7015b764453cc157",
+      "candidate_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs": {
+      "integrated_sha256": "4d245e503f2b0b888393a5841e503ae2550f37f8f78d03c664613800e379ec65",
+      "candidate_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca"
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "integrated_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "candidate_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    }
+  }
+}
