@@ -1,0 +1,188 @@
+{
+  "assignment": "XPR-W02-A0001",
+  "previous_prepared": 24,
+  "new_prepared": 3,
+  "prepared_total": 27,
+  "remaining_preparation": 0,
+  "historical_generated_equivalence": false,
+  "executed_csharp": 0,
+  "historical_levels": {
+    "L5": 130,
+    "L6": 34
+  },
+  "priorities": {
+    "D01": 8,
+    "D02": 8,
+    "D03": 11
+  },
+  "rows": [
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600002b",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance",
+      "cil_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+      "binary_observation": {
+        "rva": 10776,
+        "name": ".ctor",
+        "body_sha256": "c8bfa481960c0038387736b25259a1a24384f483ffa2582e4909b85003e9055f",
+        "body_size": 8
+      },
+      "callers": [
+        [
+          "XuperTvBridge.BridgeForm::AcceptLoop()->void instance",
+          "newobj",
+          1
+        ]
+      ],
+      "calls": [
+        [
+          "call",
+          "System.Object::.ctor()->void instance",
+          1
+        ]
+      ],
+      "fields": {},
+      "level_effective": 5,
+      "case": "NativeCallbackProbe::Captures",
+      "state": "prepared_semantic_successor_not_compiled",
+      "oracle": "Dos targets distintos y campos que contienen exactamente el propietario y su TcpClient; constructor histórico sólo llama Object::.ctor; no se afirma igualdad del miembro generado.",
+      "promotion": false
+    },
+    {
+      "component": "Bridge",
+      "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "token": "0600002c",
+      "signature": "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance",
+      "cil_sha256": "bf04a318801742f9abfb2c255a19203363dca12546c9e9742887f0c20e50f3d0",
+      "binary_observation": {
+        "rva": 10784,
+        "name": "<AcceptLoop>b__14",
+        "body_sha256": "bf04a318801742f9abfb2c255a19203363dca12546c9e9742887f0c20e50f3d0",
+        "body_size": 19
+      },
+      "callers": [
+        [
+          "XuperTvBridge.BridgeForm::AcceptLoop()->void instance",
+          "ldftn",
+          1
+        ]
+      ],
+      "calls": [
+        [
+          "call",
+          "XuperTvBridge.BridgeForm::HandleClient(System.Net.Sockets.TcpClient)->void instance",
+          1
+        ]
+      ],
+      "fields": {
+        "read": [
+          "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<>4__this:XuperTvBridge.BridgeForm",
+          "XuperTvBridge.BridgeForm+<>c__DisplayClass15::client:System.Net.Sockets.TcpClient"
+        ]
+      },
+      "level_effective": 5,
+      "case": "NativeCallbackProbe::Dispatch/Finish",
+      "state": "prepared_semantic_successor_not_compiled",
+      "oracle": "Delegado real generado recibe cliente capturado; dos invocaciones separadas, respuesta nominal y EOF, socket retirado; orden B-A después de join; no se afirma identidad del miembro histórico.",
+      "promotion": false
+    },
+    {
+      "component": "Installer",
+      "artifact_sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "token": "06000033",
+      "signature": "XuperTvInstaller.MainForm::Main()->void",
+      "cil_sha256": "9f81253207fb7fe3ab761d7d518da4b8759c1b0912df2531777ae4d9dc553d90",
+      "binary_observation": {
+        "rva": 20712,
+        "name": "Main",
+        "body_sha256": "9f81253207fb7fe3ab761d7d518da4b8759c1b0912df2531777ae4d9dc553d90",
+        "body_size": 23
+      },
+      "callers": [],
+      "calls": [
+        [
+          "call",
+          "System.Windows.Forms.Application::EnableVisualStyles()->void",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Application::Run(System.Windows.Forms.Form)->void",
+          1
+        ],
+        [
+          "call",
+          "System.Windows.Forms.Application::SetCompatibleTextRenderingDefault(bool)->void",
+          1
+        ],
+        [
+          "newobj",
+          "XuperTvInstaller.MainForm::.ctor()->void instance",
+          1
+        ]
+      ],
+      "fields": {},
+      "level_effective": 5,
+      "case": "NativeEntryProbe::Main",
+      "state": "prepared_maintained_entrypoint_not_compiled",
+      "oracle": "Llama Main mantenible intacto; Shown y callback en STA, message loop efectivo, cierre acotado y retorno. Configuración/OTA omitidas explícitamente.",
+      "promotion": false
+    }
+  ],
+  "accept_loop_historical_relation": {
+    "component": "Bridge",
+    "artifact_sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+    "token": "06000009",
+    "signature": "XuperTvBridge.BridgeForm::AcceptLoop()->void instance",
+    "cil_sha256": "069ff745663417de49723c6ee90e37ab82b55e85b2708929298179c12b370df4",
+    "binary_observation": {
+      "rva": 10804,
+      "name": "AcceptLoop",
+      "body_sha256": "069ff745663417de49723c6ee90e37ab82b55e85b2708929298179c12b370df4",
+      "body_size": 108
+    },
+    "calls": [
+      [
+        "call",
+        "System.Threading.ThreadPool::QueueUserWorkItem(System.Threading.WaitCallback)->bool",
+        1
+      ],
+      [
+        "callvirt",
+        "System.Net.Sockets.TcpListener::AcceptTcpClient()->System.Net.Sockets.TcpClient instance",
+        1
+      ],
+      [
+        "ldftn",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<AcceptLoop>b__14(object)->void instance",
+        1
+      ],
+      [
+        "newobj",
+        "System.Threading.WaitCallback::.ctor(object,native-int)->void instance",
+        1
+      ],
+      [
+        "newobj",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass15::.ctor()->void instance",
+        1
+      ]
+    ],
+    "fields": {
+      "read": [
+        "XuperTvBridge.BridgeForm::listener:System.Net.Sockets.TcpListener",
+        "XuperTvBridge.BridgeForm::running:mod31(System.Runtime.CompilerServices.IsVolatile) bool"
+      ],
+      "write": [
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass15::<>4__this:XuperTvBridge.BridgeForm",
+        "XuperTvBridge.BridgeForm+<>c__DisplayClass15::client:System.Net.Sockets.TcpClient"
+      ]
+    }
+  },
+  "limitations": [
+    "Preparación de contratos sobre sucesores mantenibles o semánticos; sin compilación ni ejecución Windows/STA.",
+    "La barrera de dispatch es instrumentación; no acredita retiro automático por StopServer ni el comportamiento omitido.",
+    "La construcción futura debe registrar token, firma, ensamblado, CIL y compilador efectivos; no comparar por nombre histórico."
+  ]
+}

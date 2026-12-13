@@ -1,0 +1,8 @@
+{
+  "authority_revision": "0f999304ca36d5ac69a0076d340df5059efc8027",
+  "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+  "preimage_sha256": "687204835ebb9e35d0e755a1c0c7094fcbe774005ea887864888794245e86c2d",
+  "proposed_sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18",
+  "append_utf8": "\nW02 inc-0012: XPR-BLD-CLR-F02 reproducido byte por byte. RED: 12 pruebas, 14 fallas de aserción; GREEN 12/12 y 10/10 regresiones anteriores también bajo python -O. Se añadió validación de límites de encabezados, streams y filas antes de ManagedImage; PE32 de alcance limitado, no validador semántico general. Preparación de tres contratos restantes mediante dos sucesores semánticos de cierre y Main mantenible con configuración/OTA omitidas; 27/27 preparados, sin ejecución ni equivalencia CIL histórica. No se activa candidato W03 ni se modifica producción; ver doc/channel/desktop_delta.rst y research/worker02/inc-0012/.\n",
+  "disposition": "proposal for coordinator; preserve manifest and prior records; register effective Git evidence after receipt"
+}

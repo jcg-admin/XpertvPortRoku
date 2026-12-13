@@ -1,0 +1,23 @@
+{
+  "incidents": [
+    {
+      "stage": "RED setup",
+      "observed": "ModuleNotFoundError: No module named 'resource_contract'",
+      "disposition": "Importar primero output_contract para reutilizar su ruta al lector. No se cuenta como RED discriminante."
+    },
+    {
+      "stage": "native staging setup",
+      "observed": "SyntaxError: bytes can only contain ASCII literal characters",
+      "disposition": "Codificar el comentario en UTF-8; regenerar en destino independiente. No se cuenta como ejecución C#."
+    },
+    {
+      "stage": "git diff --check",
+      "observed": "unittest escribió espacio final en una línea de subprueba",
+      "disposition": "Sólo se retiraron espacios y tabuladores finales de líneas del log RED; contenido de resultados intacto.",
+      "raw_sha256": "ac3cf3485b73df7c854a630bd5a1eb9f22434db7bd8deaeaffc236a09f59cb3f",
+      "normalized_sha256": "3099eb32513ca5606448b5e026d83026bcb433c10040444c2572534b7a98a8d9"
+    }
+  ],
+  "red_log": "red.log contiene la batería discriminante definitiva, después de corregir la preparación.",
+  "runtime": "Python únicamente; sin ejecución de ensamblados."
+}

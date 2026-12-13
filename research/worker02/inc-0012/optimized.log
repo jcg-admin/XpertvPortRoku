@@ -1,0 +1,32 @@
+test_bad_stream_name (__main__.MetadataContract.test_bad_stream_name) ... ok
+test_duplicate_stream (__main__.MetadataContract.test_duplicate_stream) ... ok
+test_f02_exact (__main__.MetadataContract.test_f02_exact) ... ok
+test_metadata_directory_truncated (__main__.MetadataContract.test_metadata_directory_truncated) ... ok
+test_originals (__main__.MetadataContract.test_originals) ... ok
+test_overlap (__main__.MetadataContract.test_overlap) ... ok
+test_pair_rejects_malformed_bridge (__main__.MetadataContract.test_pair_rejects_malformed_bridge) ... ok
+test_pe32_explicit (__main__.MetadataContract.test_pe32_explicit) ... ok
+test_row_count_outside_stream (__main__.MetadataContract.test_row_count_outside_stream) ... ok
+test_stream_outside_metadata (__main__.MetadataContract.test_stream_outside_metadata) ... ok
+test_table_mask_unsupported (__main__.MetadataContract.test_table_mask_unsupported) ... ok
+test_truncated_table_header_and_rows (__main__.MetadataContract.test_truncated_table_header_and_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.041s
+
+OK
+test_bridge_inconsistent_directory (test_output_contract.OutputContract.test_bridge_inconsistent_directory) ... ok
+test_bridge_no_resource (test_output_contract.OutputContract.test_bridge_no_resource) ... ok
+test_directory_bounds (test_output_contract.OutputContract.test_directory_bounds) ... ok
+test_duplicate (test_output_contract.OutputContract.test_duplicate) ... ok
+test_exact_original (test_output_contract.OutputContract.test_exact_original) ... ok
+test_external (test_output_contract.OutputContract.test_external) ... ok
+test_flags (test_output_contract.OutputContract.test_flags) ... ok
+test_offset (test_output_contract.OutputContract.test_offset) ... ok
+test_pair_authorization (test_output_contract.OutputContract.test_pair_authorization) ... ok
+test_payload (test_output_contract.OutputContract.test_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.071s
+
+OK
