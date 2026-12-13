@@ -1,0 +1,152 @@
+{
+  "brs": "0.45.0",
+  "bsc": "0.73.9",
+  "reference": "a6e6a15c1e55a3c30c3bb39dd7ff1b90099c44cc",
+  "worker_head": "f8bcf20f8d52774ebb78cb6d113bcbe8a84a9513",
+  "red": {
+    "passed": 3,
+    "failed": 11
+  },
+  "refactor": {
+    "passed": 14,
+    "failed": 0
+  },
+  "replayed": [
+    {
+      "phase": "red",
+      "path": "menu.log",
+      "sha256": "a091632f87d02624c2d557281eeb90ebda4345aa2b2ca623ec6cf5b7bba0c2f8",
+      "byte_identical": true
+    },
+    {
+      "phase": "red",
+      "path": "transport.log",
+      "sha256": "201d3fc4cf0a4c6c094ae4714e1dbc3cc7d72f8326ae140e013c3614c399c952",
+      "byte_identical": true
+    },
+    {
+      "phase": "red",
+      "path": "followups.log",
+      "sha256": "01021ed2039e32ef7a31ca70b78013e66860e7af2e9c673f200e2bdaea7732b9",
+      "byte_identical": true
+    },
+    {
+      "phase": "red",
+      "path": "results.json",
+      "sha256": "923f70c01009b3ddaa404ac516855e1768ad1e47c52a8886766795ad9292c2af",
+      "byte_identical": true
+    },
+    {
+      "phase": "red",
+      "path": "check.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "byte_identical": true
+    },
+    {
+      "phase": "red",
+      "path": "menu.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "byte_identical": true
+    },
+    {
+      "phase": "red",
+      "path": "transport.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "byte_identical": true
+    },
+    {
+      "phase": "red",
+      "path": "menu.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "phase": "red",
+      "path": "transport.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "menu.log",
+      "sha256": "eafa97753ebf17defe159ce8f98c3d9d6a8779a728b6d8197d7871c84f58de2f",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "transport.log",
+      "sha256": "c378364b75b262181598780233767f8d0d3b13842ac74bb5bdbfc918fb03d63d",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "followups.log",
+      "sha256": "fb744f534149a87aa97f103c8fba46edd11efe958d31f8666cd00fb0a744d47f",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "results.json",
+      "sha256": "41458d59826148198bd67b31579e2f5e56e8b8d2ead26ac9c84fc97fba3584f5",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "check.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "menu.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "transport.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "menu.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "phase": "refactor",
+      "path": "transport.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_identical": true
+    },
+    {
+      "phase": "boundaries",
+      "path": "vod-headers.log",
+      "sha256": "429f2e8ea1319f64261040fe3f02d29f8d968ba27464d90fa3ee3dcc57b34a10",
+      "byte_identical": true
+    },
+    {
+      "phase": "boundaries",
+      "path": "curpos-consumer.log",
+      "sha256": "be5e71f0b2130358a42079816fff48d7f1ee43c90cfa721b5ba5d7b4681eff29",
+      "byte_identical": true
+    },
+    {
+      "phase": "boundaries",
+      "path": "manifest.json",
+      "sha256": "19d505207606edc8b9d085e5bc782a876756090c710f2495652147d681e01d78",
+      "byte_identical": true
+    }
+  ],
+  "qualification_report_byte_identical": true,
+  "bsc_exit": 0,
+  "mixed_selector_exit": 0,
+  "mixed_selector_baseline_differences": [
+    "missing",
+    "duplicate",
+    "stopped"
+  ],
+  "mixed_selector_current_differences": [],
+  "limitations": "Selective reexecution; verified worker regression logs were not all rerun; no native Roku, HTTP or Windows; no new npm restoration or ZIP or PE build. First brs invocation used repository cwd and omitted exit records, then isolated cwd and captured exits."
+}

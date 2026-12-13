@@ -90,3 +90,19 @@ confirmación. Las opciones TS se basan en inventario observado cuando
 existe, sin reintroducir alternativas de metadatos de variante.
 Se preserva el ciclo rápido sobre inventario actual. Las pruebas usan
 rutinas reales con dobles de Video y Task; no prueban SceneGraph nativo.
+
+Adjudicación de Coordinación 0029
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Se reproducen RED 3/14 y REFACTOR 14/14, las observaciones del
+consumidor de inventario, once cabeceras y cinco valores startSec.
+Se aceptan provisionalmente ambas correcciones dentro del alcance de
+los dobles delimitados; bsc valida sin diagnósticos. La primera PMT
+con una pista (PID 263) no publica inventario: T06 queda como
+frontera de alcance junto con F01 (opciones de metadatos sin inventario).
+H04 requiere rechazo de valores ETag explícitamente contradictorios
+en la misma respuesta, sin inferir detección de claves colapsadas H11.
+El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
+referencia histórica con tres diferencias; versión actual sin ellas.
+No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
+Consultar ``research/runs/coord-0029/disposition.json``.

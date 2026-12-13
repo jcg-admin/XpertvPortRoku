@@ -1,0 +1,54 @@
+{
+  "authority": "XPR-COORD-0029-R03-R05",
+  "worker_head": "f8bcf20f8d52774ebb78cb6d113bcbe8a84a9513",
+  "acceptance": "provisional, bounded doubles and compiler validation",
+  "accepted": [
+    "TsAudioProxy.brs PMT transition report for 257/263 -> 263/257 -> 263",
+    "5ac93.brs render/confirm guard; re-confirm after changed inventory/context",
+    "R04 observations H01-H11 and R02 observations C01-C05",
+    "shared documentary additions reconciled"
+  ],
+  "new_finding": {
+    "finding": "XPR-R03-INIT-SINGLE",
+    "scope": "Bounded StreamAndPatch double; no native UI or HTTP",
+    "emitted_pid": 263,
+    "inventory_observed": [],
+    "selected": -1,
+    "consumed": 564,
+    "report_emitted": false,
+    "limitation": "Initial single-track PMT intentionally retains previous behavior; combined reachability with variant metadata fallback still needs adjudication. No universal policy inferred.",
+    "separate_consumer_observation": {
+      "case": "F01",
+      "choices": [
+        {
+          "active": true,
+          "idx": 0,
+          "kind": "tsidx",
+          "label": "Español (Pista 1)"
+        },
+        {
+          "active": false,
+          "idx": 1,
+          "kind": "tsidx",
+          "label": "Español (Pista 2)"
+        }
+      ],
+      "scope": "without observed TS inventory, synthetic two-token variant metadata"
+    }
+  },
+  "header_policy": {
+    "H04": "Reject explicitly contradictory ETag values observable in the same response, regardless of header-name case/order; preserve previous inter-response rejection. Use TDD on real ReadVodRange.",
+    "H05": "Repeated identical values are not a contradiction, but do not by themselves qualify a strong validator.",
+    "H11": "Collapsed key information cannot be recovered from a map; do not claim native duplicate rejection. Qualify native representation when available.",
+    "other": "Do not infer continuity PTS, strong identity from missing/weak ETag, or add fallback."
+  },
+  "remaining": [
+    "Initial single or zero audio inventory and actual menu fallback; distinguish unknown from observed empty/single",
+    "Current-selection continuity and non-atomic SceneGraph fields; bounded contracts only",
+    "A02-A05 direct calls not corrected, A09 observation",
+    "CurPos/startSec negative not propagated on five tested consumers; C05 retained positive 12; no HTTP transmission",
+    "L01-L07 preconditions; X01 disabled; X02 P0 and X03 open",
+    "Mixed selector executed with CoreCLR extracted subset and FFmpeg, not native net48/Roku"
+  ],
+  "no_new_authorization": "No release, OTA, canonical promotion, shared AP activation, PE or Channel.zip authorization"
+}

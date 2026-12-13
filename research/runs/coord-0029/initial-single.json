@@ -1,0 +1,28 @@
+{
+  "finding": "XPR-R03-INIT-SINGLE",
+  "scope": "Bounded StreamAndPatch double; no native UI or HTTP",
+  "emitted_pid": 263,
+  "inventory_observed": [],
+  "selected": -1,
+  "consumed": 564,
+  "report_emitted": false,
+  "limitation": "Initial single-track PMT intentionally retains previous behavior; combined reachability with variant metadata fallback still needs adjudication. No universal policy inferred.",
+  "separate_consumer_observation": {
+    "case": "F01",
+    "choices": [
+      {
+        "active": true,
+        "idx": 0,
+        "kind": "tsidx",
+        "label": "Español (Pista 1)"
+      },
+      {
+        "active": false,
+        "idx": 1,
+        "kind": "tsidx",
+        "label": "Español (Pista 2)"
+      }
+    ],
+    "scope": "without observed TS inventory, synthetic two-token variant metadata"
+  }
+}

@@ -1,0 +1,1271 @@
+{
+  "A09": {
+    "activeTs": 0,
+    "auto": true,
+    "choices": [
+      {
+        "active": true,
+        "kind": "native",
+        "label": "Español",
+        "trackId": "native-a"
+      },
+      {
+        "active": false,
+        "kind": "native",
+        "label": "Español",
+        "trackId": "native-b"
+      }
+    ],
+    "generation": 9,
+    "id": "A09-native-late-with-successor",
+    "launches": 0,
+    "manual": false,
+    "nativeId": "native-a",
+    "renders": 1,
+    "target": -1,
+    "tsTracks": null
+  },
+  "audio_controls": {
+    "A01": true,
+    "A06": true,
+    "A07": true,
+    "A08": true,
+    "A10": true
+  },
+  "curpos_consumers": {
+    "C01": {
+      "id": "C01-negative-audio",
+      "pending": 0,
+      "playCalls": 1,
+      "retired": 1,
+      "startSec": 0
+    },
+    "C02": {
+      "id": "C02-negative-variant",
+      "pending": 0,
+      "playCalls": 0,
+      "retired": 2,
+      "startSec": 0
+    },
+    "C03": {
+      "id": "C03-positive-variant",
+      "pending": 0,
+      "playCalls": 0,
+      "retired": 2,
+      "startSec": 4
+    },
+    "C04": {
+      "id": "C04-negative-pending",
+      "pending": -1,
+      "playCalls": 0,
+      "retired": 1,
+      "startSec": 0
+    },
+    "C05": {
+      "id": "C05-existing-positive-pending",
+      "pending": 0,
+      "playCalls": 1,
+      "retired": 1,
+      "startSec": 12
+    }
+  },
+  "directed": {
+    "green": {
+      "boundary": "rutinas reales con dobles de socket, Video y nodos visuales",
+      "cases": {
+        "M01": {
+          "expected": {
+            "chosen": "native-a",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-a",
+            "count": 2,
+            "cursor": 0,
+            "id": "M01",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M02": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M02",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M03": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M03",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M04": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 1,
+            "cursor": 0,
+            "id": "M04",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M05": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M05",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M06": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M06",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M07": {
+          "expected": {
+            "launches": 0,
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M07",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M08": {
+          "expected": {
+            "launches": 1,
+            "manual": true,
+            "submode": "",
+            "target": 0
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M08",
+            "launches": 1,
+            "manual": true,
+            "submode": "",
+            "target": 0
+          },
+          "pass": true
+        },
+        "M09": {
+          "expected": {
+            "launches": 0,
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 1,
+            "cursor": 0,
+            "id": "M09",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M10": {
+          "expected": {
+            "tracks": [
+              {
+                "idx": 0,
+                "lang": "spa",
+                "pid": 263
+              },
+              {
+                "idx": 1,
+                "lang": "spa",
+                "pid": 257
+              }
+            ]
+          },
+          "observed": {
+            "active": 0,
+            "id": "M10",
+            "tracks": [
+              {
+                "idx": 0,
+                "lang": "spa",
+                "pid": 263
+              },
+              {
+                "idx": 1,
+                "lang": "spa",
+                "pid": 257
+              }
+            ]
+          },
+          "pass": true
+        },
+        "M11": {
+          "expected": {
+            "chosen": "native-a",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-a",
+            "count": 0,
+            "cursor": 0,
+            "id": "M11",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": true
+        },
+        "T01": {
+          "emitted": 257,
+          "pass": true,
+          "report": [
+            257,
+            263
+          ],
+          "selected": 0
+        },
+        "T03": {
+          "emitted": 263,
+          "pass": true,
+          "report": [
+            263,
+            257
+          ],
+          "selected": 0
+        },
+        "T05": {
+          "emitted": 263,
+          "pass": true,
+          "report": [
+            263
+          ],
+          "selected": 0
+        }
+      },
+      "failed": 0,
+      "passed": 14
+    },
+    "red": {
+      "boundary": "rutinas reales con dobles de socket, Video y nodos visuales",
+      "cases": {
+        "M01": {
+          "expected": {
+            "chosen": "native-a",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-a",
+            "count": 2,
+            "cursor": 0,
+            "id": "M01",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M02": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M02",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": false
+        },
+        "M03": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M03",
+            "launches": 0,
+            "manual": true,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": false
+        },
+        "M04": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 1,
+            "cursor": 0,
+            "id": "M04",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": false
+        },
+        "M05": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-a",
+            "count": 2,
+            "cursor": 0,
+            "id": "M05",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": false
+        },
+        "M06": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-a",
+            "count": 2,
+            "cursor": 0,
+            "id": "M06",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": false
+        },
+        "M07": {
+          "expected": {
+            "launches": 0,
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M07",
+            "launches": 1,
+            "manual": true,
+            "submode": "",
+            "target": 0
+          },
+          "pass": false
+        },
+        "M08": {
+          "expected": {
+            "launches": 1,
+            "manual": true,
+            "submode": "",
+            "target": 0
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M08",
+            "launches": 1,
+            "manual": true,
+            "submode": "audio",
+            "target": 0
+          },
+          "pass": false
+        },
+        "M09": {
+          "expected": {
+            "launches": 0,
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 1,
+            "cursor": 0,
+            "id": "M09",
+            "launches": 0,
+            "manual": false,
+            "submode": "",
+            "target": -1
+          },
+          "pass": false
+        },
+        "M10": {
+          "expected": {
+            "tracks": [
+              {
+                "idx": 0,
+                "lang": "spa",
+                "pid": 263
+              },
+              {
+                "idx": 1,
+                "lang": "spa",
+                "pid": 257
+              }
+            ]
+          },
+          "observed": {
+            "active": 0,
+            "id": "M10",
+            "tracks": [
+              {
+                "idx": 0,
+                "lang": "spa",
+                "pid": 257
+              },
+              {
+                "idx": 1,
+                "lang": "spa",
+                "pid": 263
+              }
+            ]
+          },
+          "pass": false
+        },
+        "M11": {
+          "expected": {
+            "chosen": "native-a",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-a",
+            "count": 0,
+            "cursor": 0,
+            "id": "M11",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": true
+        },
+        "T01": {
+          "emitted": 257,
+          "pass": true,
+          "report": [
+            257,
+            263
+          ],
+          "selected": 0
+        },
+        "T03": {
+          "emitted": 263,
+          "pass": false,
+          "report": [
+            257,
+            263
+          ],
+          "selected": 0
+        },
+        "T05": {
+          "emitted": 263,
+          "pass": false,
+          "report": [
+            257,
+            263
+          ],
+          "selected": 0
+        }
+      },
+      "failed": 11,
+      "passed": 3
+    },
+    "refactor": {
+      "boundary": "rutinas reales con dobles de socket, Video y nodos visuales",
+      "cases": {
+        "M01": {
+          "expected": {
+            "chosen": "native-a",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-a",
+            "count": 2,
+            "cursor": 0,
+            "id": "M01",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M02": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M02",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M03": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M03",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M04": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 1,
+            "cursor": 0,
+            "id": "M04",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M05": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M05",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M06": {
+          "expected": {
+            "chosen": "native-b",
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M06",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M07": {
+          "expected": {
+            "launches": 0,
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M07",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M08": {
+          "expected": {
+            "launches": 1,
+            "manual": true,
+            "submode": "",
+            "target": 0
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 2,
+            "cursor": 0,
+            "id": "M08",
+            "launches": 1,
+            "manual": true,
+            "submode": "",
+            "target": 0
+          },
+          "pass": true
+        },
+        "M09": {
+          "expected": {
+            "launches": 0,
+            "manual": false,
+            "submode": "audio"
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-b",
+            "count": 1,
+            "cursor": 0,
+            "id": "M09",
+            "launches": 0,
+            "manual": false,
+            "submode": "audio",
+            "target": -1
+          },
+          "pass": true
+        },
+        "M10": {
+          "expected": {
+            "tracks": [
+              {
+                "idx": 0,
+                "lang": "spa",
+                "pid": 263
+              },
+              {
+                "idx": 1,
+                "lang": "spa",
+                "pid": 257
+              }
+            ]
+          },
+          "observed": {
+            "active": 0,
+            "id": "M10",
+            "tracks": [
+              {
+                "idx": 0,
+                "lang": "spa",
+                "pid": 263
+              },
+              {
+                "idx": 1,
+                "lang": "spa",
+                "pid": 257
+              }
+            ]
+          },
+          "pass": true
+        },
+        "M11": {
+          "expected": {
+            "chosen": "native-a",
+            "manual": true,
+            "submode": ""
+          },
+          "observed": {
+            "active": 0,
+            "chosen": "native-a",
+            "count": 0,
+            "cursor": 0,
+            "id": "M11",
+            "launches": 0,
+            "manual": true,
+            "submode": "",
+            "target": -1
+          },
+          "pass": true
+        },
+        "T01": {
+          "emitted": 257,
+          "pass": true,
+          "report": [
+            257,
+            263
+          ],
+          "selected": 0
+        },
+        "T03": {
+          "emitted": 263,
+          "pass": true,
+          "report": [
+            263,
+            257
+          ],
+          "selected": 0
+        },
+        "T05": {
+          "emitted": 263,
+          "pass": true,
+          "report": [
+            263
+          ],
+          "selected": 0
+        }
+      },
+      "failed": 0,
+      "passed": 14
+    }
+  },
+  "followups": {
+    "red": {
+      "F01": {
+        "choices": [
+          {
+            "active": true,
+            "idx": 0,
+            "kind": "tsidx",
+            "label": "Español (Pista 1)"
+          },
+          {
+            "active": false,
+            "idx": 1,
+            "kind": "tsidx",
+            "label": "Español (Pista 2)"
+          }
+        ],
+        "id": "F01"
+      },
+      "F02": {
+        "choices": [
+          {
+            "active": true,
+            "idx": 0,
+            "kind": "tsidx",
+            "label": "Español (Pista 1)"
+          },
+          {
+            "active": false,
+            "idx": 1,
+            "kind": "tsidx",
+            "label": "Español (Pista 2)"
+          }
+        ],
+        "id": "F02"
+      },
+      "FT01": {
+        "id": "FT01",
+        "inventory": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 257
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 263
+          }
+        ],
+        "selected": 0
+      },
+      "FT03": {
+        "id": "FT03",
+        "inventory": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 257
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 263
+          }
+        ],
+        "selected": 0
+      },
+      "FT05": {
+        "id": "FT05",
+        "inventory": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 257
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 263
+          }
+        ],
+        "selected": 0
+      }
+    },
+    "refactor": {
+      "F01": {
+        "choices": [
+          {
+            "active": true,
+            "idx": 0,
+            "kind": "tsidx",
+            "label": "Español (Pista 1)"
+          },
+          {
+            "active": false,
+            "idx": 1,
+            "kind": "tsidx",
+            "label": "Español (Pista 2)"
+          }
+        ],
+        "id": "F01"
+      },
+      "F02": {
+        "choices": [
+          {
+            "active": true,
+            "kind": "none",
+            "label": "Por defecto (AAC)",
+            "trackId": ""
+          }
+        ],
+        "id": "F02"
+      },
+      "FT01": {
+        "id": "FT01",
+        "inventory": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 257
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 263
+          }
+        ],
+        "selected": 0
+      },
+      "FT03": {
+        "id": "FT03",
+        "inventory": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 263
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 257
+          }
+        ],
+        "selected": 0
+      },
+      "FT05": {
+        "id": "FT05",
+        "inventory": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 263
+          }
+        ],
+        "selected": 0
+      }
+    }
+  },
+  "fragmented_pmt": {
+    "changed": 0,
+    "pmtPid": 4096,
+    "reported": false,
+    "tracks": ""
+  },
+  "headers": {
+    "H01": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etag": "\"strong-a\"",
+      "etagBytes": [
+        34,
+        115,
+        116,
+        114,
+        111,
+        110,
+        103,
+        45,
+        97,
+        34
+      ],
+      "headerKeys": [
+        "Content-Range",
+        "eTaG"
+      ],
+      "id": "H01-mixed-case",
+      "ticks": 1,
+      "total": 1000
+    },
+    "H02": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etag": "",
+      "etagBytes": [],
+      "headerKeys": [
+        "content-range"
+      ],
+      "id": "H02-missing",
+      "ticks": 1,
+      "total": 1000
+    },
+    "H03": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etag": "W/\"weak-a\"",
+      "etagBytes": [
+        87,
+        47,
+        34,
+        119,
+        101,
+        97,
+        107,
+        45,
+        97,
+        34
+      ],
+      "headerKeys": [
+        "ETag",
+        "content-range"
+      ],
+      "id": "H03-weak",
+      "ticks": 1,
+      "total": 1000
+    },
+    "H04": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etag": "\"strong-b\"",
+      "etagBytes": [
+        34,
+        115,
+        116,
+        114,
+        111,
+        110,
+        103,
+        45,
+        98,
+        34
+      ],
+      "headerKeys": [
+        "Content-Range",
+        "ETag",
+        "etag"
+      ],
+      "id": "H04-conflicting-case-variants",
+      "ticks": 1,
+      "total": 1000
+    },
+    "H05": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etag": "\"strong-a\"",
+      "etagBytes": [
+        34,
+        115,
+        116,
+        114,
+        111,
+        110,
+        103,
+        45,
+        97,
+        34
+      ],
+      "headerKeys": [
+        "Content-Range",
+        "ETag",
+        "etag"
+      ],
+      "id": "H05-identical-case-variants",
+      "ticks": 1,
+      "total": 1000
+    },
+    "H06": {
+      "accepted": false,
+      "cancelCalls": 0,
+      "etag": null,
+      "etagBytes": null,
+      "headerKeys": [
+        "ETag",
+        "content-range"
+      ],
+      "id": "H06-status-200",
+      "ticks": 1,
+      "total": null
+    },
+    "H07": {
+      "accepted": false,
+      "cancelCalls": 0,
+      "etag": null,
+      "etagBytes": null,
+      "headerKeys": [
+        "ETag",
+        "content-range"
+      ],
+      "id": "H07-size-mismatch",
+      "ticks": 1,
+      "total": null
+    },
+    "H08": {
+      "accepted": false,
+      "cancelCalls": 1,
+      "etag": null,
+      "etagBytes": null,
+      "headerKeys": [
+        "ETag",
+        "content-range"
+      ],
+      "id": "H08-cancel-before-admission",
+      "ticks": 1,
+      "total": null
+    },
+    "H09": {
+      "accepted": false,
+      "cancelCalls": 0,
+      "etag": null,
+      "etagBytes": null,
+      "headerKeys": [
+        "ETag",
+        "content-range"
+      ],
+      "id": "H09-wrong-start",
+      "ticks": 1,
+      "total": null
+    },
+    "H10": {
+      "accepted": false,
+      "cancelCalls": 0,
+      "etag": null,
+      "etagBytes": null,
+      "headerKeys": [
+        "ETag",
+        "content-range"
+      ],
+      "id": "H10-oversize",
+      "ticks": 1,
+      "total": null
+    },
+    "H11": {
+      "accepted": true,
+      "cancelCalls": 0,
+      "etag": "\"strong-b\"",
+      "etagBytes": [
+        34,
+        115,
+        116,
+        114,
+        111,
+        110,
+        103,
+        45,
+        98,
+        34
+      ],
+      "headerKeys": [
+        "content-range",
+        "etag"
+      ],
+      "id": "H11-same-key-collapsed",
+      "ticks": 1,
+      "total": 1000
+    }
+  },
+  "limits": [
+    "dobles de transporte, archivos, Video y Task; no ejecución nativa",
+    "H04/H11 requieren adjudicación y representación nativa de cabeceras",
+    "CP05 conserva búsqueda positiva previa; sin transmisión HTTP",
+    "A02-A05 directos conservados; se corrige la ruta efectiva del menú",
+    "la elección del proxy existente no se sustituye por otra política"
+  ],
+  "player_controls": 10,
+  "pmt_regression": {
+    "cases": {
+      "P01": [
+        [
+          257,
+          263
+        ],
+        257,
+        0
+      ],
+      "P02": [
+        [
+          263,
+          257
+        ],
+        263,
+        0
+      ],
+      "P03": [
+        [
+          263
+        ],
+        263,
+        0
+      ],
+      "P04": [
+        [
+          263,
+          257
+        ],
+        263,
+        0
+      ],
+      "P05": [
+        [],
+        263,
+        -1
+      ],
+      "P06": [
+        [
+          257,
+          263
+        ],
+        257,
+        0
+      ]
+    },
+    "publications_observed": 4,
+    "repeat_no_new_publication_log": true
+  },
+  "ts_proxy_cases": 14
+}

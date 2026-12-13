@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "base": "2ee618bf774ba5f15d9a013ddba1b32bf974fa14",
+  "paths": [
+    {
+      "path": "doc/project_manager/dashboard.rst",
+      "original_preimage": "25b5481e53159ceed5b6e202befb592a36016c8cf72007b5083d3fdda31852ae",
+      "proposed_postimage": "a3866e8a00980cbbf37575f650c4edca0bd7aa87779e146f3c7bf35713fe9c7e",
+      "current_preimage": "5c6a00020e7ed73de38961d48e7f6717e34a1321722222b46802f2272fac2ced",
+      "reconciled_postimage": "924ea06d20fa641d90d8ecb1898a109ef4f5b9dcecb3a5dfb24b8ea0fcc50cd9"
+    },
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "original_preimage": "6bb94c5857abc5789c8e26949136cf6f815e72a241a926b294b005c94466435d",
+      "proposed_postimage": "5ace879aa86c1abe759e3496753c435b088a3251d2e2f765511422d8d57a4588",
+      "current_preimage": "6bb94c5857abc5789c8e26949136cf6f815e72a241a926b294b005c94466435d",
+      "reconciled_postimage": "5ace879aa86c1abe759e3496753c435b088a3251d2e2f765511422d8d57a4588"
+    }
+  ],
+  "decision": "preserve current authorities and append verified worker additions"
+}

@@ -1,0 +1,5 @@
+@{"choices":[{"active":true,"idx":0,"kind":"tsidx","label":"Español (Pista 1)"},{"active":false,"idx":1,"kind":"tsidx","label":"Español (Pista 2)"}],"id":"F01"}
+@{"choices":[{"active":true,"idx":0,"kind":"tsidx","label":"Español (Pista 1)"},{"active":false,"idx":1,"kind":"tsidx","label":"Español (Pista 2)"}],"id":"F02"}
+@{"id":"FT01","inventory":[{"idx":0,"lang":"spa","pid":257},{"idx":1,"lang":"spa","pid":263}],"selected":0}
+@{"id":"FT03","inventory":[{"idx":0,"lang":"spa","pid":257},{"idx":1,"lang":"spa","pid":263}],"selected":0}
+@{"id":"FT05","inventory":[{"idx":0,"lang":"spa","pid":257},{"idx":1,"lang":"spa","pid":263}],"selected":0}

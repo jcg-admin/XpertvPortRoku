@@ -54,3 +54,17 @@ R02 verificada; X01 deshabilitada y L01--L07 sin precondiciones.
 Preservar manifestaciones originales; patch de observación en copia,
 proponer admisión de nuevas identidades a Coordinación, sin autoautorizar
 workspace-evolution.json. X02 restante P0, X03 abierta.
+
+## Propuesta de recepción inc-0014
+
+R03/R05: RED 3/14, GREEN y REFACTOR 14/14 en recorridos reales con
+dobles. Reportes PMT vigentes e intención de menú revalidada; no
+se altera la política de selección. R04: once observaciones de
+cabeceras; R02: cinco observaciones startSec, sin transmisión HTTP.
+Preservar los 278 registros Roku; admitir las nuevas identidades
+mediante Coordinación. BLD07 12/605 en coord-0026. X01 deshabilitada,
+X02 P0 restante, X03 abierta. Sin N4 integral ni N5.
+
+## coord-0029
+
+Reproducción independiente 3/14 a 14/14, cabeceras y startSec; T06 primera PMT de una pista sin inventario; F01 muestra opciones de metadatos. Contradicción ETag observable H04 requiere TDD; H11 no recuperable desde mapa colapsado. Selector mixto ejecutado con CoreCLR/FFmpeg/brs. Sin Roku nativo, HTTP nativo ni promoción.

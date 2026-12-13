@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "archive_sha256": "36eea9997e8eaaf025096c6dbea4de741346744dcd4fe84886650265d330ac93",
+  "verification_sha256": "9a750e9aed096c0c0d81fcf81953865327fd41417d026309534ddc103ab9c073",
+  "head": "f8bcf20f8d52774ebb78cb6d113bcbe8a84a9513",
+  "tree": "944a350e54f1d5e0bf4f1d50bba4b9b89d1a9c56",
+  "parent": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+  "checksums": 6,
+  "postimages": 92,
+  "preimages": 6,
+  "worker_workspace_records": 85,
+  "assignment": "verified",
+  "instruction": "verified",
+  "ownership": "verified",
+  "actual_library_path": "/Roku/workers/worker-01/deliveries/xpr-worker-01-inc-0014-delta.tar.xz",
+  "fsck": "pass"
+}
