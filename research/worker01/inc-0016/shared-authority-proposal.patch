@@ -1,0 +1,29 @@
+--- a/doc/project_manager/dashboard.rst
++++ b/doc/project_manager/dashboard.rst
+@@ -617,3 +617,11 @@
+ las huellas de los PE completos difieren. No se modifica el SDK
+ ni se fabrican assets. No se acredita ejecución Windows nativa.
+ Consultar ``research/runs/coord-0030/disposition.json``.
++
++
++Candidato Worker-01 inc-0016
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++14 contratos SK/AT/AS ejecutados, 58 registros, ocho conformes en su alcance
++y seis caracterizaciones; A04 11/11. Sin modificación productiva, sin
++activación BLD07 conjunta. Consultar research/worker01/inc-0016.
+--- a/.agents/workspace/roku-build-reconstruction/findings/result.md
++++ b/.agents/workspace/roku-build-reconstruction/findings/result.md
+@@ -68,3 +68,12 @@
+ ## coord-0029
+ 
+ Reproducción independiente 3/14 a 14/14, cabeceras y startSec; T06 primera PMT de una pista sin inventario; F01 muestra opciones de metadatos. Contradicción ETag observable H04 requiere TDD; H11 no recuperable desde mapa colapsado. Selector mixto ejecutado con CoreCLR/FFmpeg/brs. Sin Roku nativo, HTTP nativo ni promoción.
++
++
++## Propuesta inc-0016
++
++SK/AT/AS: 14 contratos, 58 registros, ocho conformes y seis
++caracterizaciones; A04 11/11. Nuevas fronteras: procedencia de playing,
++mezcla índice/JSON, ready repetido, ordinal persistente y entrega parcial.
++No promover a ejecución nativa. Proponer identidades sin sustituir
++registros históricos ni autoautorizar evolución.

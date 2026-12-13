@@ -1,0 +1,162 @@
+sub ObserveTask(field, handler)
+end sub
+sub UnobserveTask(field)
+end sub
+function MockProxyTask()
+    m.taskSeq = m.taskSeq + 1
+    t = NewNode("task-" + Str(m.taskSeq), m.vodGen, 0)
+    t.ObserveField = ObserveTask
+    t.UnobserveField = UnobserveTask
+    return t
+end function
+sub PlayUrl(url, headers, live, fmt)
+    m.plays.Push(url)
+end sub
+sub StopVodDurTask()
+    m.vodDurTask = invalid
+end sub
+sub StartVodDurTask(url, headers)
+    m.durationStarts = m.durationStarts + 1
+end sub
+sub UpdateVodOsdMeta()
+end sub
+sub UpdateVodProgress(pos)
+end sub
+sub SetupTask()
+    InitMenu()
+    m.taskSeq = 0
+    m.plays = []
+    m.durationStarts = 0
+    m.tsProxyTask.ObserveField = ObserveTask
+    m.tsProxyTask.UnobserveField = UnobserveTask
+    m.tsProxyTask.proxyUrl = "http://current.invalid"
+    m.tsProxyTask.detectedTracksJson = ForwardJson()
+    m.vodDirectUrl = "http://direct.invalid"
+    m.vodDirectHeaders = {}
+    m.vodDuration = 70
+    m.vodDurTask = NewNode("duration",8,0)
+    m.vodTargetAudioIdx = 1
+    m.tsSelectable = true
+    m.video.availableAudioTracks = []
+    m.vodVariants = [{audioInfo:"spa|spa",mediaCode:"test"}]
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ForwardJson()))
+end sub
+sub TraceTask(id)
+    owner = "none"
+    if m.tsProxyTask <> invalid then owner = m.tsProxyTask.nodeId
+    print "@" + FormatJson({id:id, owner:owner, generation:m.vodGen, tracks:m.tsAudioTracks, selected:m.tsActiveAudioIdx, manual:m.manualAudioSet, target:m.vodTargetAudioIdx, plays:m.plays, duration:m.vodDuration, serial:m.audioMenuPlaybackSerial, launches:m.launches, submode:m.menuSubMode, dirty:m.menuAudioDirty, chosen:m.video.audioTrack})
+end sub
+sub Main()
+    SetupTask()
+    old = m.tsProxyTask
+    StartTsAudioProxy("http://next.invalid",{},"spa|spa",1)
+    m.tsProxyTask.proxyUrl = "http://next.invalid"
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = 1
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    OnTsProxyReady(NewEvent(old,true))
+    OnTsProxyError(NewEvent(old,"old-error"))
+    OnTsProxyTracks(NewEvent(old,ForwardJson()))
+    TraceTask("AT01-retired-same-gen")
+    m.vodGen = 9
+    OnTsProxyReady(NewEvent(m.tsProxyTask,true))
+    OnTsProxyError(NewEvent(m.tsProxyTask,"old-gen"))
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    OnVodDurDone(NewEvent(m.vodDurTask,999))
+    TraceTask("AT01-retired-gen")
+    SetupTask()
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = 1
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ForwardJson()))
+    TraceTask("AT02-stale-json")
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("AT02-current")
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("AT02-repeat")
+    SetupTask()
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = invalid
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("AT03-invalid")
+    m.tsProxyTask.selectedAudioIdx = 2
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("AT03-outside")
+    m.tsProxyTask.selectedAudioIdx = -1
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("AT03-minus-one")
+    m.tsProxyTask.selectedAudioIdx = 0
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("AT03-in-range")
+    SetupTask()
+    m.tsProxyTask.selectedAudioIdx = 1
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ForwardJson()))
+    TraceTask("AT03-before-mixed")
+    ' Intercalado hipotético entre las escrituras productivas índice/JSON.
+    m.tsProxyTask.selectedAudioIdx = 0
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ForwardJson()))
+    TraceTask("AT03-mixed-old-json")
+    m.tsProxyTask.detectedTracksJson = RemainingJson()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,RemainingJson()))
+    TraceTask("AT03-coherent-after")
+    SetupTask()
+    old = m.tsProxyTask
+    OnTsProxyReady(NewEvent(old,true))
+    OnTsProxyReady(NewEvent(old,true))
+    TraceTask("AT04-duplicate-ready")
+    OnTsProxyError(NewEvent(old,"failure"))
+    OnTsProxyError(NewEvent(old,"again"))
+    OnTsProxyReady(NewEvent(old,true))
+    OnTsProxyTracks(NewEvent(old,ForwardJson()))
+    TraceTask("AT04-error-then-late")
+    StartTsAudioProxy("http://new.invalid",{},"spa|spa",0)
+    new = m.tsProxyTask
+    new.proxyUrl = "http://new.invalid"
+    OnTsProxyReady(NewEvent(old,true))
+    OnTsProxyReady(NewEvent(new,true))
+    StopTsProxy()
+    OnTsProxyReady(NewEvent(new,true))
+    TraceTask("AT04-stop-then-late")
+    SetupTask()
+    ' El oráculo externo concilia este reporte con el envío parcial AT05.
+    m.tsProxyTask.detectedTracksJson = RemainingJson()
+    m.tsProxyTask.selectedAudioIdx = 0
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,RemainingJson()))
+    TraceTask("AT05-observed-before-error")
+    OnTsProxyError(NewEvent(m.tsProxyTask,"partial-send"))
+    TraceTask("AT05-after-error")
+    SetupTask()
+    m.manualAudioSet = true
+    old = m.tsProxyTask
+    RenderPlayerMenu()
+    LaunchVodStream("http://replacement.invalid",{},"ts")
+    TraceTask("AS03-new-producer")
+    OnTsProxyTracks(NewEvent(old,ForwardJson()))
+    OnTsProxyReady(NewEvent(old,true))
+    OnTsProxyError(NewEvent(old,"retired"))
+    TraceTask("AS03-late")
+    m.tsProxyTask.detectedTracksJson = "[]"
+    m.tsProxyTask.selectedAudioIdx = -1
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,"[]"))
+    TraceTask("AS03-empty")
+    SetupTask()
+    m.video.availableAudioTracks = NativeForward()
+    m.video.audioTrack = "native-b"
+    RenderPlayerMenu()
+    StartTsAudioProxy("http://replacement.invalid",{},"spa|spa",1)
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = 1
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    handled = HandleMenuKey("OK")
+    TraceTask("AS04-new-producer-confirm")
+    handled = HandleMenuKey("OK")
+    TraceTask("AS04-second-confirm")
+    SetupTask()
+    RenderPlayerMenu()
+    StartTsAudioProxy("http://replacement.invalid",{},"spa|spa",1)
+    m.tsProxyTask.detectedTracksJson = ForwardJson()
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ForwardJson()))
+    handled = HandleMenuKey("OK")
+    TraceTask("AS04-same-list-new-producer")
+    handled = HandleMenuKey("OK")
+    TraceTask("AS04-ts-second-confirm")
+end sub

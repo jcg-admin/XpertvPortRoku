@@ -1,0 +1,50 @@
+{
+  "fixtures": {
+    "forward": {
+      "prefix_sha256": "24af82332f4b3012413d6ee01f971347d07e08fbc0abfcf9cda1c1db83613e44",
+      "sha256": "cfa61ee6e16e023be4cbe7cc91146093911229644f7633a9f1582b1c1bad3bfd"
+    },
+    "remaining": {
+      "prefix_sha256": "6cb8b243a958ae6a9f09a63393bc68678ad5ffbe90a448476688a4836860a7c6",
+      "sha256": "825f701066138a43a2af80ca67fa9e0addcbe053586a6a24695f272bb6c4c4a0"
+    },
+    "reverse": {
+      "prefix_sha256": "542825467ec6d73415ccaa688ac77ebc4a2be96987ecd9c0a01246a1df0a1b0b",
+      "sha256": "84bb0add17777e51eb5f44f005c4b815051ced5a7179d1f278c5b6f18db54ca2"
+    }
+  },
+  "programs": {
+    "barrier.brs": "2a71493c24c892e43a2198435019887999a0351820ed548beb38bba2ff90c927",
+    "seek.brs": "40da5eb735fd6afe6835ff7226241abdc677ca0c654eec298bb6e5b385150631",
+    "task.brs": "731642074c139211fb1932e468d702c73130ea8c105b1b278fb4070c40657f2f",
+    "transport.brs": "17a2101956ffe9be3d4a82ca31777540b3998809e45c52bc29f51f8ec0b6ae90"
+  },
+  "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+  "seek_routines": {
+    "ApplyAudioChoice": "b3c090bc80b75d12de5fd1bb693348c68efe8350486121db37b14bd6b97ca965",
+    "CurPos": "d76f403e96e48683057133f1ca547f279cba78b1aeed9c08c27bb1f3c3a96fe2",
+    "OnBridgeSessionResult": "0573d0bd0335d3f13d1d85d7f48c359dcf994bd7a7d1b6d3b12e9da34551cff3",
+    "OnChannelCodeSet": "f8f346876c72b46151c8c3e68763a03ee4a53a44b07462187554399f7297f8ee",
+    "OnControlChanged": "96f010a87eadd0ba2a42bd85080f30632c978a569819c29df9a9f961d362eccd",
+    "OnVideoState": "7f19952d5ebaa43ed61964988b440814205f1105369b87b4153bc3eb0f4f7fbb",
+    "OnVodContentSet": "085accbe6f7ddd03cd2cbf88ccc79cc59a5455674364e7b54ad63b3972836dea",
+    "OnVodFallbackTimer": "a2a85239df01f5eadb4e8ea9b0ef84a0f1cfe7cf6ca3a67bee774f0f8221ee72",
+    "RetireVodSelection": "29c271da15d4c0adebbab870330fc09900181dd098066821d898baeb5776be19",
+    "StopTsProxy": "0a293cccc2b0a002bed1cd1e85f4d4ebfcd01792c8cac224e17cbc161a672bf5",
+    "SwitchVodVariantByIndex": "f38b8fef0ef31912952645d029ffa75a962d0a18452293c6257270d128f4b1df",
+    "TryNextVodVariant": "e4eee11718f25ecd234dca89b525fc39ccab6e0d1bb894106f14d9fb0c12c581",
+    "TryStartVodViaBridge": "bb7654adb3418fb78b56b6eceb8f9a370e5e3c3dce292f4ad1ab50e654b0d829"
+  },
+  "sources": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+    "XuperTV Roku vmanguangua fixed/source/b540f.brs": "8be09681de0ccaa9f11233360246b7d7deaacf5b66e1b426f2ea799a3907ca82",
+    "XuperTV Roku vmanguangua fixed/source/d29a3.brs": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481"
+  },
+  "substitutions": [
+    "CreateObject BridgeTask/Timer/TsAudioProxy -> mocks",
+    "workBuf roByteArray -> array (existing harness)",
+    "barrier.brs only: selectedAudioIdx read -> ReadIndexAtBarrier; simulated interleaving"
+  ],
+  "video_fixture_sha256": "72ae3e25d67e59e808e3469e4cdfdda0ce883277071fea617e2ee8bf21efd1f8"
+}

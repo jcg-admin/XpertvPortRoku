@@ -1,0 +1,34 @@
+{
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "assignment": "XPR-W01-A0001",
+  "bld07": {
+    "activities": 12,
+    "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+    "records": 988
+  },
+  "candidate_not_active": "76edd2937c9b546e3c4efe7840a3e478a812c2d7",
+  "incidents": [
+    "Relative --root invocation produced EACCES scanning /proc; all four initial outputs preserved; absolute root resolved it.",
+    "Preliminary and refined program bytes and logs preserved before final qualification."
+  ],
+  "instruction": "XPR-W01-BUILD-0031-01",
+  "instruction_sha256": "67bd5a0bdc25379ec5ae22d7f78ed61ea6c504470f2574d1f5ce310381ed9280",
+  "no_production_changes": true,
+  "parent": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+  "parent_tree": "b02bedfbcd901a93c32d2b9a6eb307f97ce3e3fa",
+  "publication": {
+    "G02": "blocked: no origin; do not add remote or push",
+    "git_remote": "none",
+    "library": "candidate delta for coordinator adjudication only, not active promotion",
+    "local_commit": "authorized by instruction 1.0.1; actual commit-msg hook configured separately"
+  },
+  "runtime": {
+    "brs": "0.45.0",
+    "graph_sha256": "1dc86d28fc2fb694cdefe93ba93aa4deafb31d92f402a77aa08c8cc13d7334b2",
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "package_lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+    "restoration": "private offline; prior node_modules absent; 248 originals checked; graph identical to inc-0013; no new acquisition"
+  },
+  "version": "1.0.1"
+}
