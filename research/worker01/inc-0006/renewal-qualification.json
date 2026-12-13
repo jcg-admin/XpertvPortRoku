@@ -1,0 +1,80 @@
+{
+  "authority_sha256": "bf4507e36b57cb3b9d86ab588c2d4c0e762a557ecb3c204899f761cad34b3eed",
+  "binding_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "scope": "fixtures and directed observations only; not a state model; no renew implementation in current source",
+  "body_fixture": {
+    "encoding": "UTF-8",
+    "raw_json": "{\"protocolVersion\":1,\"serverEpoch\":\"synthetic-epoch\",\"requestId\":\"synthetic-request\",\"status\":\"renewed\",\"leaseRemainingSeconds\":89}",
+    "sha256": "901b970d9e0ea2ab918ef5fce9e06e7d0d9d8ebe96ad20fdbf0979c8e7d54068",
+    "local_labels_not_on_wire": [
+      "G1/A",
+      "G2/A",
+      "G1/B"
+    ],
+    "same_request_body_reused_for_L04_L07": true,
+    "note": "89 is a synthetic remaining-seconds test value, not a temporal margin; require independently verified freshness before acceptance"
+  },
+  "required_local_observations": [
+    "captured immutable origin and authenticated identity",
+    "serverEpoch/requestId/SID/generation",
+    "unique group and transport attempt identity",
+    "first monotonic dispatch and receipt",
+    "one-shot consumption marker",
+    "existing and calculated conservative deadlines",
+    "playback count",
+    "targeted cancellation context",
+    "successor unchanged"
+  ],
+  "preconditions": [
+    "qualified BrightScript runtime and actual codec",
+    "candidate renew path after authorized functional RED",
+    "native transport event correlation and monotonic clock qualification",
+    "authenticated protected origin X03",
+    "fresh server remainder confirmed with W02",
+    "no numeric margin set without measurement"
+  ],
+  "cases": [
+    {
+      "id": "L01",
+      "stimulus": "accepted entregado después de t0+90s-margin",
+      "expected": "No iniciar reproducción ni renovar; retiro local y reconciliación dirigida.",
+      "state": "prepared_not_executed"
+    },
+    {
+      "id": "L02",
+      "stimulus": "accepted correlacionado antes del límite; primera renovación autenticada con remanente fresco",
+      "expected": "No reproducir hasta 200 renewed válido y límite positivo.",
+      "state": "prepared_not_executed"
+    },
+    {
+      "id": "L03",
+      "stimulus": "503 antes de renovar, timeout y desconexión como variantes separadas",
+      "expected": "Sin reproducción inicial ni extensión; reintento acotado al límite existente.",
+      "state": "prepared_not_executed"
+    },
+    {
+      "id": "L04",
+      "stimulus": "Consumir grupo G1; abrir G2 de la misma identidad; entregar evento de G1 con cuerpo idéntico al de G2; retirar identidad y entregar otro evento anterior",
+      "expected": "G1 no modifica G2 ni sucesor. Aceptar G2 solo desde su operación vigente; rechazar evento consumido o retirado.",
+      "state": "prepared_not_executed"
+    },
+    {
+      "id": "L05",
+      "stimulus": "Respuesta renewed llega después del límite previo o del límite conservador calculado",
+      "expected": "Retirar localmente y reconciliar cancelación dirigida; sin revivir.",
+      "state": "prepared_not_executed"
+    },
+    {
+      "id": "L06",
+      "stimulus": "403 y 409 correlacionados como variantes separadas",
+      "expected": "Retirar contexto propio; no mutar sucesor.",
+      "state": "prepared_not_executed"
+    },
+    {
+      "id": "L07",
+      "stimulus": "Despachar intento A en tr; despachar retry B después de A; entregar cuerpos idénticos de A y B en ambos órdenes controlados",
+      "expected": "Conservar tr inicial; aceptar a lo sumo un resultado fresco autorizado del grupo; rechazar consumido y tardío; sin extensión por instante de retry o recepción.",
+      "state": "prepared_not_executed"
+    }
+  ]
+}

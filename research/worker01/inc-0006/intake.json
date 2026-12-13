@@ -1,0 +1,96 @@
+{
+  "recovery": {
+    "status": "pass",
+    "archive_sha256": "71437f169f3be662d5906ed964cc797c19e8030f63fe956a6ee59b3db46ec921",
+    "parent_archive_sha256": "7a26e6389d43f71a83bde2c482d2751b76922ccf36607f1799183eb0153ce157",
+    "members": 26,
+    "checksums_verified": 25,
+    "manifest_entries_verified": 24,
+    "files_verified": 710,
+    "head": "5226f7086dcd326a97fde60db22d563aedbdc8da",
+    "tree": "4ebd4b3b6a688109bb96ac217f893e345af965c7",
+    "canonical_unchanged": true,
+    "recovered_clean": true
+  },
+  "parent": "6781410e08fcc51d25013139ad25c068710b0909",
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "authorities": {
+    "dispatch/XPR-W01-ADD-0001-confirmation.md": "bbb48c370c4f2d0e5ae64b309c4e165e22a4ed67c92203bf2e967638356c7bfd",
+    "evidence/add0001-final-disposition.json": "bf4507e36b57cb3b9d86ab588c2d4c0e762a557ecb3c204899f761cad34b3eed",
+    "evidence/w02-confirmation.json": "f77c4e50c4367faae65d66f35c20d172e07ef346371fcd023fd7bc2bf4a0a2eb",
+    "evidence/lexical-vectors.json": "96d1ec259122099a3d1f4ea7998a85c5cc65d8d5dd9c8fbc0d3aaa69db1e38ff",
+    "authorities/XPR-X01-0001-v1.1.0.json": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+    "authorities/XPR-X01-BINDING-0001-ADD-0001.json": "629b3f641491623f4c6a990c01e452add02d3d3b4d138d0177b84d42ed02b05e",
+    "authorities/wire-vectors.json": "23ed1e98338c14338e7b0359bed555c68a7663306da8422a0a547b343f3e61b8",
+    "active-revision.json": "886a976dd588edc0efec5b5757332952ad15304edfc4bd911a4f0988cf5e3d97"
+  },
+  "matching_local_integrated_preimages": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "mode": "100644",
+      "blob": "528b5ae66a56d21efb7719a5237c580043d48768",
+      "size_bytes": 112119,
+      "sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": {
+      "mode": "100644",
+      "blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+      "size_bytes": 4435,
+      "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml": {
+      "mode": "100644",
+      "blob": "ff9e95359717d7c0d253fb0cbd9535441ef1f636",
+      "size_bytes": 523,
+      "sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33"
+    },
+    "XuperTV Roku vmanguangua fixed/source/19d6e.brs": {
+      "mode": "100644",
+      "blob": "0cee6bb20cc919ccd49c3f71c9d263051d72dbdc",
+      "size_bytes": 11507,
+      "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    },
+    "XuperTV Roku vmanguangua fixed/components/41e70.brs": {
+      "mode": "100644",
+      "blob": "666cf0ee4e9f6ac34ce00f5e67d343a3a50d187d",
+      "size_bytes": 13852,
+      "sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36"
+    },
+    "research/worker01/inc-0004/prepare_x01_callback.py": {
+      "mode": "100644",
+      "blob": "44b43dca34176bc954f4a4674b3985b9fec7d708",
+      "size_bytes": 9531,
+      "sha256": "a08031b259af7a3377975c6ebe46c66645ec93d49d7dfe5b9ea6006b525d2b77"
+    },
+    "research/worker01/inc-0004/callback-manifest.json": {
+      "mode": "100644",
+      "blob": "f4d3e07340d966fe80ee09b79e2a1267e102e4b6",
+      "size_bytes": 1401,
+      "sha256": "7e7367c983b1dfaf4fe3f9942b6d365f17801d02fdb90522757fcdcdcc84c369"
+    },
+    "research/worker01/inc-0005/wire-vectors.json": {
+      "mode": "100644",
+      "blob": "87223007e23c421c9481a36005611a0409ca3264",
+      "size_bytes": 17559,
+      "sha256": "23ed1e98338c14338e7b0359bed555c68a7663306da8422a0a547b343f3e61b8"
+    },
+    "research/worker01/inc-0005/x03-reserved-proposals.rst": {
+      "mode": "100644",
+      "blob": "e5f2e1709ef19cd6ab6120ddff03627abf3683b1",
+      "size_bytes": 4106,
+      "sha256": "c9a5ad20ab8ae259b18f1ea46e2651cb5fa95eb94cacad07363c264fe337224b"
+    }
+  },
+  "capabilities": {
+    "brs": null,
+    "bsc": null,
+    "python3.12": null,
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+    "dotnet": null,
+    "ffmpeg": "/usr/bin/ffmpeg"
+  },
+  "python": "3.13.5",
+  "x02_library": "/Roku/toolchain/x02 path not found; no approved original payload identified",
+  "runtime_qualified": false,
+  "install_attempts": 0
+}
