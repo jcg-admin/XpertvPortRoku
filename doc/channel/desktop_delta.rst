@@ -116,3 +116,76 @@ La recuperación de decompilaciones y la ejecución de C# se encuentran
 bloqueadas por falta de SDK y dependencias; no se sustituyeron las fuentes
 mantenibles ni se publicó material privado. El procedimiento nativo y los
 diagramas propuestos se conservan en ``research/worker02/``.
+
+Reconstrucción de la receta de escritorio (W02 inc-0009)
+--------------------------------------------------------
+
+BLD01, BLD03 y BLD06 refinan D01--D05, sin sustituir el contrato
+XPR-W02-A0001. La referencia de entrada es xpr-integrated-0012
+(6815806fabc30afd7ca6c1588b4521e9b872d566); el padre local es inc-0008.
+Consultar ``doc/channel/build-engineering.rst`` y
+``doc/channel/build-dependencies.rst`` de la revisión integrada,
+así como :doc:`build`. La propuesta de modificación de
+las autoridades compartidas se entrega a Coordinación con preimagen;
+no se integra unilateralmente.
+
+.. list-table:: Evidencia por artefacto original y receta experimental
+   :header-rows: 1
+
+   * - Control
+     - ART-002 Puente
+     - ART-001 Instalador
+   * - PE / CLR observados
+     - PE32, máquina 0x14c, GUI, CLR v4.0.30319, flags 1
+     - PE32, máquina 0x14c, GUI, CLR v4.0.30319, flags 1
+   * - Entrada y métodos
+     - Main, token 06000001, 76 métodos
+     - Main, token 06000033, 88 métodos
+   * - Identidad de ensamblado registrada en EXEC04
+     - XuperTV-Puente-PC 0.0.0.0
+     - XuperTV-Instalador 0.0.0.0
+   * - Referencias originales registradas / explícitas experimentales
+     - 5 / 6 (System.Core no observado en el original)
+     - 6 / 7 (System.IO.Compression no observado en el original)
+   * - Recurso CLR
+     - Ninguno
+     - XuperTV-v3-fixed.zip; bytes de Manguangua 2.0.49
+   * - Nombre y versión de la receta experimental
+     - Bridge, 2.0.50.0
+     - Installer, 2.0.50.0
+
+Los dos PE carecen de entrada de directorio Debug y de tabla de
+certificados. Los encabezados y huellas de secciones coinciden con la
+captura EXEC04; las identidades de ensamblado, referencias y métricas
+CIL se reutilizan de dicha captura, no se atribuye una nueva
+verificación individual de 164 cuerpos. La coincidencia de PE32 y CLR
+no identifica el compilador ni acredita las opciones originales.
+
+El candidato aislado genera proyectos SDK-style por programa y perfil
+(optimized y diagnostic). Reproduce exactamente la preparación de las
+fuentes C# y Version.cs del staging de Roslyn directo, conserva C# 5,
+WinExe, AnyCPU, referencias explícitas, recurso lógico del Installer y
+optimización por perfil. El puente puede prepararse sin ZIP. El
+instalador requiere una identidad ZIP explícita y versión de perfil;
+la preparación sólo comprueba identidad, versión y CRC, no constituye
+la corrección de admisión de paquetes ni prueba autenticidad. No se
+cambian build/candidates.py, el perfil histórico ni los locks.
+
+Cuatro pruebas de contratos estáticos y de staging pasan; se rechazan
+30 mutaciones de declaraciones. Falta evaluar los targets de MSBuild,
+contrastar el comando Csc efectivo (incluidas fuentes generadas,
+referencias, NoConfig, símbolos, manifiesto Win32 y ruta de depuración),
+compilar y comparar dos salidas independientes por perfil. No hay
+compilación, RED/GREEN C# ni N4/N5 nuevos. No se instala ni ejecuta
+ningún target de las cinco referencias externas. Locator y Workspace
+no son prerrequisitos para el build aislado; Source Link y GitVersioning
+requieren perfiles separados de trazabilidad y versionamiento.
+
+Evidencia recuperable en
+``research/worker02/inc-0009/recipe.json``, ``project-shapes.json``,
+``stage_sdk.py``, ``test_build_contract.py`` y ``static-tests.log`` del
+mismo directorio. La siguiente prueba requiere SDK y referencias net48
+compatibles, autorización aplicable y la adjudicación de Worker-03.
+Se preservan los contraejemplos ZIP y arneses de inc-0006--inc-0008,
+los 130 L5 y 34 L6, y las ocho brechas restantes de preparación de
+los métodos prioritarios. X01, X02 y X03 permanecen abiertas.

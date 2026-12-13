@@ -1,0 +1,95 @@
+{
+  "authority": "XPR-BUILD-REFERENCES-0001",
+  "authority_sha256": "a7aa429c528d577dddcd65bb9be52d2a93c2c9501bdb1e70ea5ed501339c4d2d",
+  "profile": "XPR-X02-PROFILES-0001",
+  "new_admissions": 0,
+  "components": [
+    {
+      "name": "microsoft.visualstudio.sdk.embedinteroptypes.15.0.36.nupkg",
+      "sha256": "2075176d75b5ce5a5a23b040ae11a26e44417744a09e239f20543bd8fe3a052f",
+      "bytes": 22280,
+      "recorded_kind": "nuget_package",
+      "coordinator_disposition": "exact_id_version_net46_only",
+      "worker_disposition": "not needed in current explicit input candidate; not recovered again or installed",
+      "authority_limits": "signature/provenance and licensing not independently qualified"
+    },
+    {
+      "name": "microsoft.visualstudio.setup.configuration.interop.3.14.2075.nupkg",
+      "sha256": "6b943a809a4b4686470c11c400e94614e3210ca7c58f911bc071e39ed16a305d",
+      "bytes": 61239,
+      "recorded_kind": "nuget_package",
+      "coordinator_disposition": "exact_id_version_net46_only",
+      "worker_disposition": "not needed in current explicit input candidate; not recovered again or installed",
+      "authority_limits": "signature/provenance and licensing not independently qualified"
+    },
+    {
+      "name": "microsoft.visualstudioeng.microbuild.core.1.0.0.nupkg",
+      "sha256": "d0f72e3d0ff1e935171cfe67c11998703891471be3b2a9bdde45766025f6f844",
+      "bytes": 23988,
+      "recorded_kind": "nuget_package",
+      "coordinator_disposition": "different_id_and_version_no_substitution",
+      "worker_disposition": "not needed in current explicit input candidate; not recovered again or installed",
+      "authority_limits": "signature/provenance and licensing not independently qualified"
+    },
+    {
+      "name": "Nerdbank.GitVersioning-3.9.50.tar.gz",
+      "sha256": "0cd4bc257939cc8258176c68f3ff200ce655e9cf8ab2cb5a01ce13fc06d3985a",
+      "bytes": 455743,
+      "recorded_kind": "source_archive",
+      "coordinator_disposition": "source_only_requires_bootstrap_and_restore",
+      "worker_disposition": "not needed in current explicit input candidate; not recovered again or installed",
+      "authority_limits": "signature/provenance and licensing not independently qualified"
+    },
+    {
+      "name": "sourcelink-8.0.0.tar.gz",
+      "sha256": "701c8b963b6b7437419e3466df9327037d0996e6c190f453b49cd234f70e925b",
+      "bytes": 495764,
+      "recorded_kind": "source_archive",
+      "coordinator_disposition": "source_only_not_Microsoft.SourceLink.GitHub_nupkg",
+      "worker_disposition": "not needed in current explicit input candidate; not recovered again or installed",
+      "authority_limits": "signature/provenance and licensing not independently qualified"
+    }
+  ],
+  "consumer_decisions": [
+    {
+      "tool": "MSBuild",
+      "role": "candidato SDK-style para Bridge/Installer; sin ejecución",
+      "decision": "prepare isolated; compare evaluated Csc and outputs"
+    },
+    {
+      "tool": "Roslyn direct",
+      "role": "receta experimental vigente",
+      "decision": "retain profile; no migration"
+    },
+    {
+      "tool": "CSharpCompilation",
+      "role": "analizar sintaxis/semántica C# 5 con referencias explícitas",
+      "decision": "conditional on compatible qualified Roslyn and reference set; no workspace needed for explicit inputs"
+    },
+    {
+      "tool": "NuGet",
+      "role": "restauración declarativa de dependencias aprobadas",
+      "decision": "no restore or lock until provenance, licensing, graph, source and exact operational profile adjudicated"
+    },
+    {
+      "tool": "MSBuildLocator",
+      "role": "host MSBuild in a consumer",
+      "decision": "not required for dotnet build; source graph incomplete; do not activate"
+    },
+    {
+      "tool": "MSBuildWorkspace",
+      "role": "design-time build for semantic workspace",
+      "decision": "defer until SDK and graph qualified; not a passive read, may execute tasks"
+    },
+    {
+      "tool": "Source Link",
+      "role": "trace debug documents to Git",
+      "decision": "separate profile; original PE debug directory absent; not evidence of historical use"
+    },
+    {
+      "tool": "Nerdbank.GitVersioning",
+      "role": "versioning derived from Git",
+      "decision": "separate profile; Version.cs already controlled; no historical attribution"
+    }
+  ]
+}

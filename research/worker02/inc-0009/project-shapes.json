@@ -1,0 +1,76 @@
+{
+  "revision": "8599c5ec5c7964354010552d0cd44871ddff28b4",
+  "profile": {
+    "version": "2.0.50",
+    "channel": "experimental",
+    "sdk": "8.0.428",
+    "references": "Microsoft.NETFramework.ReferenceAssemblies.net48/1.0.3",
+    "options": [
+      "-nologo",
+      "-nostdlib+",
+      "-target:winexe",
+      "-deterministic+",
+      "-platform:anycpu",
+      "-langversion:5",
+      "-debug-"
+    ],
+    "profiles": {
+      "optimized": "-optimize+",
+      "diagnostic": "-optimize-"
+    },
+    "shared": [
+      "mscorlib",
+      "System",
+      "System.Core",
+      "System.Drawing",
+      "System.Windows.Forms"
+    ],
+    "Bridge": [
+      "System.Web.Extensions"
+    ],
+    "Installer": [
+      "System.Xml",
+      "System.IO.Compression"
+    ],
+    "bsc": "0.73.9"
+  },
+  "variants": {
+    "Bridge.optimized.csproj": {
+      "bytes": 2365,
+      "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+    },
+    "Bridge.diagnostic.csproj": {
+      "bytes": 2366,
+      "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+    },
+    "Installer.optimized.csproj": {
+      "bytes": 2626,
+      "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+    },
+    "Installer.diagnostic.csproj": {
+      "bytes": 2627,
+      "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+    }
+  },
+  "inputs": {
+    "Bridge": {
+      "bytes": 45434,
+      "sha256": "e0b18842eece9f4ec4a7f4a87698d7221ba965a739730e00063e3c635cd0db1b"
+    },
+    "Installer": {
+      "bytes": 50593,
+      "sha256": "1df3408ae0c672f8aa4d4c5ab11b35ca5951abde6f2cacec3b3e7c85411c3b8a"
+    }
+  },
+  "Version.cs": {
+    "bytes": 170,
+    "sha256": "2d56b9c5daf6937f4bb2e41bb875afdb9b98b6a56f0ee41887bb190959e2e67e"
+  },
+  "scope": "project declarations only; no restored/evaluated/compiled project",
+  "pending_effective_compiler_comparison": [
+    "Csc command line including NoConfig, defines, generated sources/attributes, resolved refs and ordering",
+    "Win32 manifest/resource defaults, PDB/debug directory, path mapping, assembly identity, framework reference resolution",
+    "SDK/toolchain and NuGet restore provenance, licenses and closure",
+    "two independent builds per artifact and profile, PE and CIL compare; STA/runtime contracts"
+  ]
+}

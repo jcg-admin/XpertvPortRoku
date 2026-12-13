@@ -1,0 +1,108 @@
+{
+  "reference_revision": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+  "instruction_sha256": "db642572e35036cb96ad0dc14a39a7dc30c3da270cc84df768e29f3d5d831abe",
+  "instruction_member_identical": true,
+  "receipt_member_identical": true,
+  "local_parent": "8599c5ec5c7964354010552d0cd44871ddff28b4",
+  "last_integrated_w02": "e06348b7d7bd314c7046adfdfabfca10a0ac3239",
+  "consulted": {
+    "AGENTS.md": {
+      "sha256": "f4ef8371ad4ee534698a64c5489f9d84f870ed1171b30412c8be1cb7d38002aa",
+      "blob": "aa8204a78c137c8acbb7c9cccfcff83bd004a904"
+    },
+    ".agents/context/common.md": {
+      "sha256": "26f57fbd9a9ea396a2b6c91bf0bc26368301c977aaa645dc2ed57bb9e61e4def",
+      "blob": "4399e04ec20ca98556dc50049638802ad33b1803"
+    },
+    "doc/channel/build-engineering.rst": {
+      "sha256": "dec300bf20120bc51cc72a549d4669576a5f7b54856ee65e37b29c58294012b9",
+      "blob": "5258acf406b55b673005745952d29cdb990824d2"
+    },
+    "doc/channel/build-dependencies.rst": {
+      "sha256": "a2654794cd1c142f71b3b68f5bba85c751b797d7c3b3d9b5c8459e9667344cca",
+      "blob": "306bdb9781657d6cfd9af05652f4b57ab01f0751"
+    },
+    "doc/channel/build.rst": {
+      "sha256": "970f6496b2b7cc68d48661faf5577aee33ad01e615c27a023951a6459217c730",
+      "blob": "b584e002129fe663d85b2bc7c1e85ff90af83435"
+    },
+    "doc/channel/toolchain.rst": {
+      "sha256": "0e941bb8db938c97752df55a994240c39eed2c9900e2dbcd77ef4d001cd91c05",
+      "blob": "1f7b5ecf2ef484ef4d77906e344ff6a80cdf569a"
+    },
+    "doc/project_manager/dashboard.rst": {
+      "sha256": "6ce9424783cb4a4adb7137de1295f406d9afa88dd2916c906b5b2362235f0067",
+      "blob": "3fffb0c130f97ab65d66e94599398532bc2cb890"
+    },
+    ".agents/workspace/build-engineering/README.md": {
+      "sha256": "53e05fb2b10bf071600ebedcc8c82aa01128e2006fdb1b1e6ed53be701eddb7e",
+      "blob": "ae1ac0b3e9c8d731a2af290fcfdc71c1dd7dba72"
+    },
+    ".agents/workspace/build-engineering/assignment.md": {
+      "sha256": "19c82d903e94aba28af3022f824237fe5df82fe370e6895060676ecad1fb0a72",
+      "blob": "3ce83ad8e357c42932ca5049443d24e37e00297a"
+    },
+    ".agents/workspace/build-engineering/manifest.json": {
+      "sha256": "ab4f7cedd703f4eb3a94a9ed7741a9bae5b91bf4991b8e92d7b848fa55edcb67",
+      "blob": "3d81c2c5a6408dc428927c945ce0a79085ebd809"
+    },
+    ".agents/workspace/build-engineering/findings/result.md": {
+      "sha256": "0290617fbd3fbd2c22e482aa97b4b89448ee6274ca1b22c58025f804546bc80c",
+      "blob": "4a2e5eb31f2208a1be8488adddc22bf71f41406a"
+    },
+    ".agents/skills/reverse-engineering/SKILL.md": {
+      "sha256": "d57c0d88ec1fa9bf3986b749769e04ff44d62727117b25d864a41fb4477ff008",
+      "blob": "de6f108015cb1ce536b2c630f1c353b2ae85acf7"
+    },
+    ".agents/skills/artifact-provenance/SKILL.md": {
+      "sha256": "cc64daa6093ea106d95296c10ed429fe072e4cc9b2afee22b0ffc267cbe080d0",
+      "blob": "d9f044e90c4624ebb57a74c3b432183437f5c618"
+    },
+    ".agents/skills/artifact-qualification/SKILL.md": {
+      "sha256": "bd025690b5325825bf8e6403ff607a1dc88873024f183d69450c11ea5fe59c31",
+      "blob": "310b4701b92bd8659cb21342b994405fb04f088c"
+    },
+    ".agents/skills/source-reconciliation/SKILL.md": {
+      "sha256": "94c6c7eb70a82cc38c987cfac44594a1292e69a475a51cf41da6915a83c20aa7",
+      "blob": "cdb4684ab8ab4025760f233de0cc38f9573631e0"
+    },
+    ".agents/skills/findings-preservation/SKILL.md": {
+      "sha256": "661410e415261ff01a1e2475a0e57309af704ce1622129c81d95827293806859",
+      "blob": "3fcef6f3c8a283d15e0ec33c6fb3c1b24f5d563c"
+    },
+    ".agents/skills/workspace-recovery/SKILL.md": {
+      "sha256": "460e721aa74a3e4d124798325ae94d975a22f86589dc0fa734f1aad91ecace72",
+      "blob": "4224822a5554336cb35e70c5e72a5cf5c8f153f7"
+    },
+    ".agents/skills/workspace-verification/SKILL.md": {
+      "sha256": "1bb7aa1bd209ab56202ebbbc84bb55da2e477142ad15083fb98740bb53b2270e",
+      "blob": "2211665946e67353bbea6e7c3876fc9a37a6b6ce"
+    },
+    ".agents/skills/git-workflow/SKILL.md": {
+      "sha256": "34e07f2d93278d6b2fa77841ffc2ae0d3bcf59ce87d03ea430a3d0b69f0463e8",
+      "blob": "7a30ed5a4b27572c74ddb38f9d6cb2a9f6e9d8b0"
+    },
+    "doc/project_manager/continuity/verify.rst": {
+      "sha256": "782a355b6c7250bec6b47eb2df796357e55cbcbf42f9ff2476ab1b1bc0ae214b",
+      "blob": "97f15ba24207f1208a72157d0f4c0644962ec5f1"
+    },
+    "doc/project_manager/governance.rst": {
+      "sha256": "76590993f4fd9a7c0343d8914d8de252d0bde055c951a6b75259af05853d69a2",
+      "blob": "063345120794419be0fa45743deeb0ed48c4b7aa"
+    },
+    "doc/project_manager/repository-management.rst": {
+      "sha256": "c2f8f68482c984c99e1f412210b91827de1356072a25e79ceb2612c59847943b",
+      "blob": "2f2684e0eac905b61a094a82973c0a84f2d81a38"
+    },
+    "doc/project_manager/lessons-learned/quality.rst": {
+      "sha256": "3a325123dc1365ff801ac8de25200fc4f58168e1cd7caa39d51cbf5704e5a496",
+      "blob": "f1fc9abceeaa0eecc0fe069c382e132b5b9ec183"
+    }
+  },
+  "limits": [
+    "No remote consultation or writes (instruction scope).",
+    "No SDK, MSBuild, C# compiler, Sphinx or PlantUML executable discovered on PATH.",
+    "No repeat of previous DNS acquisition attempts.",
+    "XPR-BLD-F01 remains under Coordination/W03; not repaired here."
+  ]
+}

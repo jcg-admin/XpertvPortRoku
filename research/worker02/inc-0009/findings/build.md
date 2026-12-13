@@ -1,0 +1,8 @@
+# BLD-W02-0009 — Hallazgos y frontera
+
+- BLD-W02-F01 (hecho): los dos originales tienen directorios Debug y Security vacíos; sus encabezados y huellas de secciones coinciden con EXEC04. Localizador: `recipe.json`, `artifacts.*.direct_metadata`. No se identifica por esto el compilador histórico, ni se descarta un uso histórico no observable de herramientas de build.
+- BLD-W02-F02 (hecho): `stage_sdk.py` prepara los dos cuerpos fuente y Version.cs idénticos a las entradas del staging Roslyn directo de la revisión 8599c5e. `test_build_contract.py` comprueba identidad, selección del recurso y rechazo de 30 mutaciones. Pendiente: evaluación real de Csc, incluyendo las opciones introducidas por SDK/MSBuild, y comparación PE/CIL. No se presume equivalencia de ejecución.
+- BLD-W02-F03 (hecho): el único recurso CLR de ART-001 coincide con ART-004 (2.0.49), no ART-003. El candidato experimental 2.0.50 exige un ZIP explícito y no acepta el recurso histórico por coincidencia de nombre. Se preservan los contraejemplos truncado/CRC de los incrementos anteriores; el staging no es un validador de admisión.
+- BLD-W02-F04 (pendiente): los componentes externos recibidos por Coordinación no completan el grafo del Locator. No se requieren para preparar el candidato. No se ejecutan targets ni se admite un SDK por esta evidencia.
+
+Autoridad actualizada dentro del Ownership: `doc/channel/desktop_delta.rst`. Propuesta para autoridades compartidas: `coord-doc-proposal.json`, con preimágenes de coord-0014. Frontera: W03/Q01–Q03 y Coordinación deben adjudicar el candidato, perfil operativo y referencias; la comparación Csc y las pruebas reales están bloqueadas por X02. Se preservan D01–D05, F01–F04, S01–S20, L01–L07, X01 1.1.0 y X03. No se promueven niveles.

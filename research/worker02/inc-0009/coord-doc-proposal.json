@@ -1,0 +1,49 @@
+{
+  "reference_revision": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+  "status": "proposal_only_not_applied",
+  "changes": [
+    {
+      "path": "doc/channel/build-engineering.rst",
+      "operation": "append_after_review",
+      "preimage": {
+        "blob": "5258acf406b55b673005745952d29cdb990824d2",
+        "sha256": "dec300bf20120bc51cc72a549d4669576a5f7b54856ee65e37b29c58294012b9",
+        "bytes": 8759
+      },
+      "append": "\nBLD01/03/06 — propuesta de Worker-02 inc-0009\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nConsultar :doc:`desktop_delta` para la matriz PE/CLR por ART-001/002,\nla receta aislada SDK-style, las diferencias de referencia y los\ncontratos de staging. Cuatro pruebas estáticas y 30 mutaciones\nrechazadas; no se ejecutó MSBuild o Csc. Mantener BLD01/03/06 parciales\nhasta evaluar las opciones efectivas y comparar los binarios.\n",
+      "proposed_sha256": "301149b2796cf376e8b962c759b73b4cc0a3a32575a8ac5ed6610b697c8f6e9f"
+    },
+    {
+      "path": "doc/project_manager/dashboard.rst",
+      "operation": "append_after_review",
+      "preimage": {
+        "blob": "3fffb0c130f97ab65d66e94599398532bc2cb890",
+        "sha256": "6ce9424783cb4a4adb7137de1295f406d9afa88dd2916c906b5b2362235f0067",
+        "bytes": 22304
+      },
+      "append": "\n* W02 inc-0009 (pendiente de recepción): BLD01/03/06, receta PE/CLR\n  y candidato declarativo aislado. Véase :doc:`../channel/desktop_delta`.\n  Sin compilación C#, N4 ni N5 nuevos. X02 sigue abierta.\n",
+      "proposed_sha256": "a6bdf1f4b8f52491eaffde1acd89e8617c69b2d6d34327ecc6dc32cd9a8efeee"
+    },
+    {
+      "path": ".agents/workspace/build-engineering/findings/result.md",
+      "operation": "append_after_review",
+      "preimage": {
+        "blob": "4a2e5eb31f2208a1be8488adddc22bf71f41406a",
+        "sha256": "0290617fbd3fbd2c22e482aa97b4b89448ee6274ca1b22c58025f804546bc80c",
+        "bytes": 1857
+      },
+      "append": "\n- Propuesta W02 inc-0009: BLD-W02-F01–F04, matriz PE y staging\n  reproducible; evidencia en research/worker02/inc-0009/findings/build.md.\n  Conservar referencia coord-0014 y adjudicar el candidato con W03.\n",
+      "proposed_sha256": "e0525460e8c55aef6ca4aadbef7ea095bf8713613dadb584105f7890f417ace9"
+    }
+  ],
+  "manifest_update": {
+    "path": ".agents/workspace/build-engineering/manifest.json",
+    "preimage": {
+      "blob": "3d81c2c5a6408dc428927c945ce0a79085ebd809",
+      "sha256": "ab4f7cedd703f4eb3a94a9ed7741a9bae5b91bf4991b8e92d7b848fa55edcb67",
+      "bytes": 6672
+    },
+    "action": "Coordinator append adjudicated findings/evidence with accepted commit and byte identities; preserve original records and pending XPR-BLD-F01"
+  },
+  "owner": "XPR-COORD-01 / W03 as appropriate"
+}
