@@ -1101,8 +1101,8 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 5248,
-        "sha256": "74aca314c09e33db8c454f80345ea6a0ec864550bd7fe4e78d01b62507de9faa"
+        "size": 5520,
+        "sha256": "d51fd07c38771963111f9a747ba3bc844bd5d75b7e21573e09e85d12dd046f8c"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1125,8 +1125,8 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 19734,
-        "sha256": "5a26c626c3ea76e5489bc1a4f719501dfc41b48bcc4daf860f6d50dcad67f7c5"
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1317,8 +1317,8 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 1396,
-        "sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18"
+        "size": 2240,
+        "sha256": "42b0d515c3d9d7f63a494bdce6be53402593aa0015274d69d22ca6adb7460d20"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1341,8 +1341,8 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 19734,
-        "sha256": "5a26c626c3ea76e5489bc1a4f719501dfc41b48bcc4daf860f6d50dcad67f7c5"
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1365,8 +1365,8 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 17268,
-        "sha256": "14f8f535a5b5c7b021294e0526cf152ab86f002afb60296406c31cf1c13929a5"
+        "size": 21292,
+        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1389,8 +1389,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 19734,
-        "sha256": "5a26c626c3ea76e5489bc1a4f719501dfc41b48bcc4daf860f6d50dcad67f7c5"
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1413,8 +1413,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2541,8 +2541,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 19734,
-        "sha256": "5a26c626c3ea76e5489bc1a4f719501dfc41b48bcc4daf860f6d50dcad67f7c5"
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2565,8 +2565,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2853,8 +2853,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 1396,
-        "sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18"
+        "size": 2240,
+        "sha256": "42b0d515c3d9d7f63a494bdce6be53402593aa0015274d69d22ca6adb7460d20"
       },
       "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
     },
@@ -2877,8 +2877,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 17268,
-        "sha256": "14f8f535a5b5c7b021294e0526cf152ab86f002afb60296406c31cf1c13929a5"
+        "size": 21292,
+        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb"
       },
       "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
     },
@@ -2949,8 +2949,8 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "coord-0023 adjudicated evolution; historical bytes preserved"
     },
@@ -2973,8 +2973,8 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 19324,
-        "sha256": "14ad12fa91e9d2f895853f6e423a6bac17e1359bc8b2804054b459830f1f0fd5"
+        "size": 20222,
+        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
       },
       "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
     },
@@ -2997,8 +2997,8 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
     },
@@ -3021,8 +3021,8 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 5248,
-        "sha256": "74aca314c09e33db8c454f80345ea6a0ec864550bd7fe4e78d01b62507de9faa"
+        "size": 5520,
+        "sha256": "d51fd07c38771963111f9a747ba3bc844bd5d75b7e21573e09e85d12dd046f8c"
       },
       "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
     },
@@ -3045,8 +3045,8 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 19734,
-        "sha256": "5a26c626c3ea76e5489bc1a4f719501dfc41b48bcc4daf860f6d50dcad67f7c5"
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
       },
       "basis": "coord-0025 explicit document evolution; preserve historical object"
     },
@@ -3069,8 +3069,8 @@
       },
       "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "coord-0025 explicit document evolution; preserve historical object"
     },
@@ -3093,8 +3093,8 @@
       },
       "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
       "active": {
-        "size": 5248,
-        "sha256": "74aca314c09e33db8c454f80345ea6a0ec864550bd7fe4e78d01b62507de9faa"
+        "size": 5520,
+        "sha256": "d51fd07c38771963111f9a747ba3bc844bd5d75b7e21573e09e85d12dd046f8c"
       },
       "basis": "coord-0025 explicit document evolution; preserve historical object"
     },
@@ -3117,8 +3117,8 @@
       },
       "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
       "active": {
-        "size": 19324,
-        "sha256": "14ad12fa91e9d2f895853f6e423a6bac17e1359bc8b2804054b459830f1f0fd5"
+        "size": 20222,
+        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
       },
       "basis": "coord-0026 exact historic evidence and authorized evolution"
     },
@@ -3141,8 +3141,8 @@
       },
       "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "coord-0026 exact historic evidence and authorized evolution"
     },
@@ -3261,8 +3261,8 @@
       },
       "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
       "active": {
-        "size": 19734,
-        "sha256": "5a26c626c3ea76e5489bc1a4f719501dfc41b48bcc4daf860f6d50dcad67f7c5"
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
       },
       "basis": "coord-0027 exact historic evidence and independently adjudicated evolution"
     },
@@ -3285,8 +3285,8 @@
       },
       "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
       "active": {
-        "size": 5248,
-        "sha256": "74aca314c09e33db8c454f80345ea6a0ec864550bd7fe4e78d01b62507de9faa"
+        "size": 5520,
+        "sha256": "d51fd07c38771963111f9a747ba3bc844bd5d75b7e21573e09e85d12dd046f8c"
       },
       "basis": "coord-0027 exact historic evidence and independently adjudicated evolution"
     },
@@ -3309,8 +3309,8 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 19324,
-        "sha256": "14ad12fa91e9d2f895853f6e423a6bac17e1359bc8b2804054b459830f1f0fd5"
+        "size": 20222,
+        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
       },
       "basis": "coord-0027 exact historic evidence and independently adjudicated evolution"
     },
@@ -3333,8 +3333,8 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "coord-0027 exact historic evidence and independently adjudicated evolution"
     },
@@ -3357,8 +3357,8 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 19324,
-        "sha256": "14ad12fa91e9d2f895853f6e423a6bac17e1359bc8b2804054b459830f1f0fd5"
+        "size": 20222,
+        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
       },
       "basis": "coord-0028 exact historic evidence and authorized evolution"
     },
@@ -3381,8 +3381,8 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 19734,
-        "sha256": "5a26c626c3ea76e5489bc1a4f719501dfc41b48bcc4daf860f6d50dcad67f7c5"
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
       },
       "basis": "coord-0028 exact historic evidence and authorized evolution"
     },
@@ -3405,8 +3405,8 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "coord-0028 exact historic evidence and authorized evolution"
     },
@@ -3429,8 +3429,8 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 5248,
-        "sha256": "74aca314c09e33db8c454f80345ea6a0ec864550bd7fe4e78d01b62507de9faa"
+        "size": 5520,
+        "sha256": "d51fd07c38771963111f9a747ba3bc844bd5d75b7e21573e09e85d12dd046f8c"
       },
       "basis": "coord-0028 exact historic evidence and authorized evolution"
     },
@@ -3453,8 +3453,8 @@
       },
       "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
       "active": {
-        "size": 34244,
-        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625"
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
       },
       "basis": "coord-0029 exact historic evidence and authorized evolution"
     },
@@ -3529,6 +3529,174 @@
         "sha256": "0d0a70dd9fd2c1fd45232d1fac0755374deda13a1b64e91f8e34dadfbb12c4fc"
       },
       "basis": "coord-0029 exact historic evidence and authorized evolution"
+    },
+    {
+      "id": "build-engineering/coord-0028/.agents/workspace/build-engineering/findings/result.md",
+      "record": {
+        "id": "build-engineering/coord-0028/.agents/workspace/build-engineering/findings/result.md",
+        "path": ".agents/workspace/build-engineering/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 5248,
+        "sha256": "74aca314c09e33db8c454f80345ea6a0ec864550bd7fe4e78d01b62507de9faa",
+        "provenance": "coord-0028",
+        "revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/build-engineering/findings/result.md",
+        "recovery": "git show 915dbd9c5d1871a7d6c479117b0f6d66b76ce575:.agents/workspace/build-engineering/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
+      "active": {
+        "size": 5520,
+        "sha256": "d51fd07c38771963111f9a747ba3bc844bd5d75b7e21573e09e85d12dd046f8c"
+      },
+      "basis": "coord-0030 exact historic evidence and authorized evolution"
+    },
+    {
+      "id": "build-engineering/coord-0028/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "build-engineering/coord-0028/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 19734,
+        "sha256": "5a26c626c3ea76e5489bc1a4f719501dfc41b48bcc4daf860f6d50dcad67f7c5",
+        "provenance": "coord-0028",
+        "revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show 915dbd9c5d1871a7d6c479117b0f6d66b76ce575:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
+      "active": {
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+      },
+      "basis": "coord-0030 exact historic evidence and authorized evolution"
+    },
+    {
+      "id": "build-engineering/coord-0028/doc/channel/toolchain.rst",
+      "record": {
+        "id": "build-engineering/coord-0028/doc/channel/toolchain.rst",
+        "path": "doc/channel/toolchain.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 19324,
+        "sha256": "14ad12fa91e9d2f895853f6e423a6bac17e1359bc8b2804054b459830f1f0fd5",
+        "provenance": "coord-0028",
+        "revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/toolchain.rst",
+        "recovery": "git show 915dbd9c5d1871a7d6c479117b0f6d66b76ce575:doc/channel/toolchain.rst",
+        "access": "public"
+      },
+      "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
+      "active": {
+        "size": 20222,
+        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
+      },
+      "basis": "coord-0030 exact historic evidence and authorized evolution"
+    },
+    {
+      "id": "desktop-build-resource/coord-0022/doc/channel/desktop_delta.rst",
+      "record": {
+        "id": "desktop-build-resource/coord-0022/doc/channel/desktop_delta.rst",
+        "path": "doc/channel/desktop_delta.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 17268,
+        "sha256": "14f8f535a5b5c7b021294e0526cf152ab86f002afb60296406c31cf1c13929a5",
+        "provenance": "coord-0022",
+        "revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/desktop_delta.rst",
+        "recovery": "git show 6969a1a3035d50051f5882a5d71bb133a2b902c6:doc/channel/desktop_delta.rst",
+        "access": "public"
+      },
+      "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+      "active": {
+        "size": 21292,
+        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb"
+      },
+      "basis": "coord-0030 exact historic evidence and authorized evolution"
+    },
+    {
+      "id": "desktop-build-resource/coord-0022/.agents/workspace/desktop-build-resource/findings/result.md",
+      "record": {
+        "id": "desktop-build-resource/coord-0022/.agents/workspace/desktop-build-resource/findings/result.md",
+        "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 1396,
+        "sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18",
+        "provenance": "coord-0022",
+        "revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/desktop-build-resource/findings/result.md",
+        "recovery": "git show 6969a1a3035d50051f5882a5d71bb133a2b902c6:.agents/workspace/desktop-build-resource/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+      "active": {
+        "size": 2240,
+        "sha256": "42b0d515c3d9d7f63a494bdce6be53402593aa0015274d69d22ca6adb7460d20"
+      },
+      "basis": "coord-0030 exact historic evidence and authorized evolution"
+    },
+    {
+      "id": "desktop-build-resource/worker-02-inc-0013/doc/channel/desktop_delta.rst",
+      "record": {
+        "id": "desktop-build-resource/worker-02-inc-0013/doc/channel/desktop_delta.rst",
+        "path": "doc/channel/desktop_delta.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 20394,
+        "sha256": "ff29eb1d70b2035db2222ac0d997fb35e52826ebb6949b61905bf62010f05b93",
+        "provenance": "worker-02-inc-0013",
+        "revision": "e32b756f287a3418198478d5692a74daa140474e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/desktop_delta.rst",
+        "recovery": "git show e32b756f287a3418198478d5692a74daa140474e:doc/channel/desktop_delta.rst",
+        "access": "public"
+      },
+      "effective_revision": "e32b756f287a3418198478d5692a74daa140474e",
+      "active": {
+        "size": 21292,
+        "sha256": "4117c942c448d1b68bb7baa6961da33e0e650fb15e9d31aed3c0b4a8329ca1cb"
+      },
+      "basis": "coord-0030 exact historic evidence and authorized evolution"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0029/doc/project_manager/dashboard.rst",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0029/doc/project_manager/dashboard.rst",
+        "path": "doc/project_manager/dashboard.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 34244,
+        "sha256": "f81c48e698fb0d9cbdf13d1890ffc2656654fc08bc3964088167428c0b09d625",
+        "provenance": "coord-0029",
+        "revision": "815e65918559698a84901db20c04047a0710822d",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/dashboard.rst",
+        "recovery": "git show 815e65918559698a84901db20c04047a0710822d:doc/project_manager/dashboard.rst",
+        "access": "public"
+      },
+      "effective_revision": "815e65918559698a84901db20c04047a0710822d",
+      "active": {
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+      },
+      "basis": "coord-0030 exact historic evidence and authorized evolution"
     }
   ]
 }
