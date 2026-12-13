@@ -1,0 +1,177 @@
+{
+  "patch_sha256": "f9896ddfa790fe15954affd158e730ebedc0eaac2da209242c38e75781fb6f19",
+  "source_head": "fa457fcc2133bd1cda2fe586c27dec037a9c1e6d",
+  "review_head": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "isolated_head": "ede6ad0f88a0f531442561ac77088306de0c5f5a",
+  "routes": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0007.md",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0008.md",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/declarative/Bridge/Bridge.csproj",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/declarative/Common.props",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/declarative/Installer/Installer.csproj",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/declarative/NuGet.Config",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/declarative/Package.proj",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/declarative/package_channel.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/declarative/test_autonomous.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/declarative/test_contracts.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/env.sh",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/node-tools.sh",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/provision.sh",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/toolchain/native_discovery.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "doc/channel/build.rst",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "doc/channel/declarative-build.rst",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "doc/channel/toolchain.rst",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "doc/index.rst",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "research/packages.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "research/test_workspace_history.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    },
+    {
+      "path": "research/workspace.py",
+      "preimages": "verified at both refs",
+      "postimage": "verified in isolated candidate",
+      "disposition": "pending activation"
+    }
+  ],
+  "application": "git apply --unidiff-zero; ordinary apply rejected; all identities checked",
+  "registration": {
+    "revision": "e54c7dfc094ea7e6035306704d1780a737f4f4a9",
+    "old_sha256": "ab4f7cedd703f4eb3a94a9ed7741a9bae5b91bf4991b8e92d7b848fa55edcb67",
+    "new_sha256": "622bcfdb0b3253f3a7568144ee922c2bde64334323d4a390b29b8ca0dffd616f",
+    "new_records": 11
+  },
+  "tests": {
+    "packaging": {
+      "passed": 16,
+      "total": 16
+    },
+    "profiles": {
+      "passed": 19,
+      "total": 19
+    },
+    "workspace": {
+      "passed": 21,
+      "total": 22
+    },
+    "historical_zip_replay": 2,
+    "git_governance": 7,
+    "publication": 4
+  },
+  "global": "failed on evolved roku-build-reconstruction/findings/result.md after registration"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "artifact-qualification/build/node-tools.sh",
+    "path": "build/node-tools.sh",
+    "declared_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+    "expected_size": 593,
+    "current_size": 325,
+    "historical_match": false
+  },
+  {
+    "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",
+    "path": ".agents/workspace/build-engineering/findings/result.md",
+    "declared_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+    "expected_size": 1857,
+    "current_size": 2718,
+    "historical_match": true
+  },
+  {
+    "id": "build-engineering/doc/channel/build-engineering.rst",
+    "path": "doc/channel/build-engineering.rst",
+    "declared_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+    "expected_size": 8759,
+    "current_size": 11633,
+    "historical_match": true
+  },
+  {
+    "id": "build-engineering/doc/channel/build-dependencies.rst",
+    "path": "doc/channel/build-dependencies.rst",
+    "declared_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+    "expected_size": 3073,
+    "current_size": 3572,
+    "historical_match": true
+  },
+  {
+    "id": "desktop-build-resource/doc/channel/build-engineering.rst",
+    "path": "doc/channel/build-engineering.rst",
+    "declared_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
+    "expected_size": 10748,
+    "current_size": 11633,
+    "historical_match": true
+  },
+  {
+    "id": "roku-build-reconstruction/.agents/workspace/roku-build-reconstruction/findings/result.md",
+    "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+    "declared_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+    "expected_size": 344,
+    "current_size": 690,
+    "historical_match": true
+  },
+  {
+    "id": "roku-build-reconstruction/doc/channel/reach.rst",
+    "path": "doc/channel/reach.rst",
+    "declared_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
+    "expected_size": 6688,
+    "current_size": 7970,
+    "historical_match": true
+  },
+  {
+    "id": "workspace-integrity/research/workspace.py",
+    "path": "research/workspace.py",
+    "declared_revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+    "expected_size": 8506,
+    "current_size": 11245,
+    "historical_match": false
+  }
+]

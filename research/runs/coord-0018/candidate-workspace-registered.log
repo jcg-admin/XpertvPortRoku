@@ -1,0 +1,24 @@
+...........E..........
+======================================================================
+ERROR: test_actual_global_workspace (test_workspace_history.HistoricalRecordTest.test_actual_global_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-intake-0018/candidate/research/test_workspace_history.py", line 21, in test_actual_global_workspace
+    activities, records = ws.verify(self.root, 'HEAD')
+                          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0018/candidate/research/workspace.py", line 220, in verify
+    data = inspect(root, local(root, BASE+"/"+name), history)
+  File "/mnt/data/xpr-intake-0018/candidate/research/workspace.py", line 192, in inspect
+    verify_artifact_bytes(root, path, item, history)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0018/candidate/research/workspace.py", line 141, in verify_artifact_bytes
+    require(path.stat().st_size == item["size"], f"{rel}: size")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-intake-0018/candidate/research/workspace.py", line 34, in require
+    raise ValueError(message)
+ValueError: .agents/workspace/roku-build-reconstruction/findings/result.md: size
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.186s
+
+FAILED (errors=1)

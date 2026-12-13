@@ -417,3 +417,14 @@ Se admite el contrato candidato histórico y se requiere admisión
 independiente de perfil y salida. BLD07 abierto, PE pendientes.
 Últimos padres recibidos: W01 inc-0010, W02 inc-0010, W03 inc-0005.
 Preservar entregas posteriores. X01 deshabilitada, X02/X03 abiertas.
+
+Recepción formal coord-0018
+---------------------------
+
+W03 inc-0006, inc-0007 e inc-0008 recibidos; 74 altas y 18 checksums.
+Candidato unificado: 24 rutas verificadas, 56/57 pruebas en la revisión
+vigente tras registro de 11 productos en clon experimental. Se rechaza
+activación integral hasta conciliar BLD07 y las autoridades W01/W02.
+Dos ZIP reproducidos, sin instalación ni compilación PE. W01 inc-0010,
+W02 inc-0010, W03 inc-0008 son los últimos padres recibidos.
+X01 deshabilitada, X02 P0 y X03 abiertas.

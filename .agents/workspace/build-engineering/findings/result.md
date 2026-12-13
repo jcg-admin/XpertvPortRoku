@@ -36,3 +36,12 @@ Disposición: evidencia preservada, propuestas pendientes, X01--X03 abiertas.
   CLR W02; W01 bsc/brs y R01--R05 según precondiciones.
 
 - coord-0016: se admite la sustancia de BLD-W02-F01–F04 sobre PE/CLR y staging. El recurso histórico se verifica directamente; los candidatos no se compilaron. Véase la actividad desktop-build-resource. XPR-BLD-F01 permanece abierto.
+
+## Recepción coord-0018
+
+W03: 74 altas, 24 rutas candidatas exactas, 56/57 contratos. Se
+registraron 11 productos en un clon experimental, pero tres registros
+históricos adicionales requieren verificación por revisión. Sus bytes
+originales se recuperan íntegros. Se mantiene BLD07 abierto y se
+difiere la activación del patch. Reutilizar constructor W01 inc-0010,
+cuatro proyectos W02 y controles de identidad antes de publicar.

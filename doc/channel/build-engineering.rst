@@ -220,3 +220,18 @@ La admisión histórica exige fijar perfil y verificar tamaño y SHA-256
 antes de promover. Channel.zip experimental sigue sujeto a
 XPR-BLD-RESOURCE-0001. No se identifica el entorno histórico exacto
 ni se acredita N4 integral, N5 o ejecución Roku.
+
+Conciliación del candidato unificado W03 (coord-0018)
+----------------------------------------------------
+
+Se recibieron inc-0006 a inc-0008, 74 altas. El candidato de 24 rutas
+se verificó con preimágenes y postimágenes exactas, en un clon aislado
+de la revisión vigente. Se reprodujeron 16 contratos de empaquetado y
+19 de perfiles, 21 de 22 de workspace y dos ZIP históricos exactos.
+El registro experimental de 11 productos no resuelve tres registros
+evolucionados de Roku y Desktop. BLD07 permanece abierto. No se activa
+el patch completo; se exige reconciliar el verificador de versiones,
+reutilizar historical_builder.py de W01 inc-0010 y los cuatro proyectos
+MSBuild de W02, manteniendo admisión y publicación separadas. Los
+resultados de npm dry-run y uv rechazado no acreditan instalación.
+X02 sigue P0; sin PE emitidos ni cualificación funcional nueva.
