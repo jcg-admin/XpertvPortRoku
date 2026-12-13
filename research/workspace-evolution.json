@@ -1125,8 +1125,8 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 16057,
-        "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+        "size": 17474,
+        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1317,8 +1317,8 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 757,
-        "sha256": "687204835ebb9e35d0e755a1c0c7094fcbe774005ea887864888794245e86c2d"
+        "size": 1396,
+        "sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1341,8 +1341,8 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 16057,
-        "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+        "size": 17474,
+        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1365,8 +1365,8 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 14299,
-        "sha256": "1f3c8ceecd6c2dbb0284e9c0d3d3739ccce060086747f9fd13c8218f3bedade5"
+        "size": 17268,
+        "sha256": "14f8f535a5b5c7b021294e0526cf152ab86f002afb60296406c31cf1c13929a5"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1389,8 +1389,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 16057,
-        "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+        "size": 17474,
+        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1413,8 +1413,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 27403,
-        "sha256": "fb5c2db39e5fc7ebc2d2dd472e4185ded8eb6bdbf7afe94c9a53a333b457d1c4"
+        "size": 28689,
+        "sha256": "f1e4e6411e28660bade974626015df3425c6e9e57ed8daff0448fd34165d5207"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2493,8 +2493,8 @@
       },
       "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
       "active": {
-        "size": 1712,
-        "sha256": "41fd8d9c76f47ec2db0e8668a779ded186e1b4275795ec8df8b235ebbd07e98d"
+        "size": 2433,
+        "sha256": "6a6d298440bfec3be261db08207c2c488bc3b8a30c781de7a010f5e1bcb9c2e9"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2517,8 +2517,8 @@
       },
       "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
       "active": {
-        "size": 9471,
-        "sha256": "cb0a34cb8b4e3d99e14a9b4fd52150a59229b3e5d8cdb2b69ee3242867cbc905"
+        "size": 11567,
+        "sha256": "44be6e81d7bf5c65d42f3ddc86ea17bb41790f84caf92dfa405a9807ceac3207"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2541,8 +2541,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 16057,
-        "sha256": "37083578842eebd2e44555130db0f5d4cc24f8b31a70aa7dc98cb2830b370c79"
+        "size": 17474,
+        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2565,8 +2565,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 27403,
-        "sha256": "fb5c2db39e5fc7ebc2d2dd472e4185ded8eb6bdbf7afe94c9a53a333b457d1c4"
+        "size": 28689,
+        "sha256": "f1e4e6411e28660bade974626015df3425c6e9e57ed8daff0448fd34165d5207"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2661,8 +2661,8 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 13825,
-        "sha256": "4e644e4fefcccc1c163d3732c70c1443694e21cc6bd7b77688a2b2335e8d0736"
+        "size": 14072,
+        "sha256": "df4649a25767e5e543df983f6623e2b1eff256bae017ed14940f6111673ef92a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2809,6 +2809,126 @@
         "sha256": "f45aa2858b992b844b84754980109f7b5c961ac225e0433365c449d046c8f871"
       },
       "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+    },
+    {
+      "id": "build-engineering/doc/channel/workspace-evolution.rst",
+      "record": {
+        "id": "build-engineering/doc/channel/workspace-evolution.rst",
+        "path": "doc/channel/workspace-evolution.rst",
+        "type": "rst",
+        "role": "producto BLD07 integrado y verificado",
+        "size": 3003,
+        "sha256": "da41d5b278b68defe80fffc7dc6ec5ca0e698a7d6856aa5122178408df22f382",
+        "provenance": "XPR-W03-BUILD-0018-01; conciliación coord-0021",
+        "revision": "39ecba2d0ff063557871c0017f7face6ec499a10",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/workspace-evolution.rst",
+        "recovery": "git show 39ecba2d0ff063557871c0017f7face6ec499a10:doc/channel/workspace-evolution.rst",
+        "access": "public"
+      },
+      "effective_revision": "39ecba2d0ff063557871c0017f7face6ec499a10",
+      "active": {
+        "size": 3465,
+        "sha256": "4c43c5d65b94e8ed40f33d298bb75c27250494f071a3d803eaf1b60803a2a1d1"
+      },
+      "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
+    },
+    {
+      "id": "desktop-build-resource/coord-0019/.agents/workspace/desktop-build-resource/findings/result.md",
+      "record": {
+        "id": "desktop-build-resource/coord-0019/.agents/workspace/desktop-build-resource/findings/result.md",
+        "path": ".agents/workspace/desktop-build-resource/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 757,
+        "sha256": "687204835ebb9e35d0e755a1c0c7094fcbe774005ea887864888794245e86c2d",
+        "provenance": "coord-0019",
+        "revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/desktop-build-resource/findings/result.md",
+        "recovery": "git show e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4:.agents/workspace/desktop-build-resource/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+      "active": {
+        "size": 1396,
+        "sha256": "39c549c3ea9f13f9fafdfcbc3699e5174bf29643250d913625cd066a392dce18"
+      },
+      "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
+    },
+    {
+      "id": "desktop-build-resource/coord-0019/doc/channel/desktop_delta.rst",
+      "record": {
+        "id": "desktop-build-resource/coord-0019/doc/channel/desktop_delta.rst",
+        "path": "doc/channel/desktop_delta.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 14299,
+        "sha256": "1f3c8ceecd6c2dbb0284e9c0d3d3739ccce060086747f9fd13c8218f3bedade5",
+        "provenance": "coord-0019",
+        "revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/desktop_delta.rst",
+        "recovery": "git show e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4:doc/channel/desktop_delta.rst",
+        "access": "public"
+      },
+      "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
+      "active": {
+        "size": 17268,
+        "sha256": "14f8f535a5b5c7b021294e0526cf152ab86f002afb60296406c31cf1c13929a5"
+      },
+      "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0020/.agents/workspace/roku-build-reconstruction/findings/result.md",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0020/.agents/workspace/roku-build-reconstruction/findings/result.md",
+        "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 1712,
+        "sha256": "41fd8d9c76f47ec2db0e8668a779ded186e1b4275795ec8df8b235ebbd07e98d",
+        "provenance": "coord-0020",
+        "revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+        "recovery": "git show f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf:.agents/workspace/roku-build-reconstruction/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
+      "active": {
+        "size": 2433,
+        "sha256": "6a6d298440bfec3be261db08207c2c488bc3b8a30c781de7a010f5e1bcb9c2e9"
+      },
+      "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
+    },
+    {
+      "id": "roku-build-reconstruction/coord-0020/doc/channel/reach.rst",
+      "record": {
+        "id": "roku-build-reconstruction/coord-0020/doc/channel/reach.rst",
+        "path": "doc/channel/reach.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 9471,
+        "sha256": "cb0a34cb8b4e3d99e14a9b4fd52150a59229b3e5d8cdb2b69ee3242867cbc905",
+        "provenance": "coord-0020",
+        "revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/reach.rst",
+        "recovery": "git show f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf:doc/channel/reach.rst",
+        "access": "public"
+      },
+      "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
+      "active": {
+        "size": 11567,
+        "sha256": "44be6e81d7bf5c65d42f3ddc86ea17bb41790f84caf92dfa405a9807ceac3207"
+      },
+      "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
     }
   ]
 }
