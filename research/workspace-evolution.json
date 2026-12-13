@@ -1101,8 +1101,8 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 3983,
-        "sha256": "7052aab5178e10d4a9e2389c385056d2e7f0799b1c82aad1dac758fa9206d6ab"
+        "size": 4522,
+        "sha256": "71d0294edbb99185823890fb8233c156b1f96503a5adc8326aa26e9f3ab33f5a"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1125,8 +1125,8 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 17474,
-        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a"
+        "size": 18507,
+        "sha256": "939a28e905352865c468a84c6a00dac8c95bf6a152bc16a3dc3793d124ed99f6"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1341,8 +1341,8 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 17474,
-        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a"
+        "size": 18507,
+        "sha256": "939a28e905352865c468a84c6a00dac8c95bf6a152bc16a3dc3793d124ed99f6"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1389,8 +1389,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 17474,
-        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a"
+        "size": 18507,
+        "sha256": "939a28e905352865c468a84c6a00dac8c95bf6a152bc16a3dc3793d124ed99f6"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -1413,8 +1413,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 29715,
-        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542"
+        "size": 30329,
+        "sha256": "38972b48f208a0b0fdfb777cdc7db78f92702108912ac2e33a55dcc1aceb2225"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2541,8 +2541,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 17474,
-        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a"
+        "size": 18507,
+        "sha256": "939a28e905352865c468a84c6a00dac8c95bf6a152bc16a3dc3793d124ed99f6"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2565,8 +2565,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 29715,
-        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542"
+        "size": 30329,
+        "sha256": "38972b48f208a0b0fdfb777cdc7db78f92702108912ac2e33a55dcc1aceb2225"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2949,8 +2949,8 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 29715,
-        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542"
+        "size": 30329,
+        "sha256": "38972b48f208a0b0fdfb777cdc7db78f92702108912ac2e33a55dcc1aceb2225"
       },
       "basis": "coord-0023 adjudicated evolution; historical bytes preserved"
     },
@@ -2997,8 +2997,8 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 29715,
-        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542"
+        "size": 30329,
+        "sha256": "38972b48f208a0b0fdfb777cdc7db78f92702108912ac2e33a55dcc1aceb2225"
       },
       "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
     },
@@ -3021,10 +3021,82 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 3983,
-        "sha256": "7052aab5178e10d4a9e2389c385056d2e7f0799b1c82aad1dac758fa9206d6ab"
+        "size": 4522,
+        "sha256": "71d0294edbb99185823890fb8233c156b1f96503a5adc8326aa26e9f3ab33f5a"
       },
       "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
+    },
+    {
+      "id": "build-engineering/coord-0022/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "build-engineering/coord-0022/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 17474,
+        "sha256": "596fb6536ec9aff671294732db45139d2f4f2c962ed408422b342eae11c5832a",
+        "provenance": "coord-0022",
+        "revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show 6969a1a3035d50051f5882a5d71bb133a2b902c6:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+      "active": {
+        "size": 18507,
+        "sha256": "939a28e905352865c468a84c6a00dac8c95bf6a152bc16a3dc3793d124ed99f6"
+      },
+      "basis": "coord-0025 explicit document evolution; preserve historical object"
+    },
+    {
+      "id": "build-engineering/coord-0024/doc/project_manager/dashboard.rst",
+      "record": {
+        "id": "build-engineering/coord-0024/doc/project_manager/dashboard.rst",
+        "path": "doc/project_manager/dashboard.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 29715,
+        "sha256": "e0ac99379898838c92033b0e26d2424d52259a3a381804e982702d3aaf51c542",
+        "provenance": "coord-0024",
+        "revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/dashboard.rst",
+        "recovery": "git show 314efcbb973484bd108fe5e7160d33353a4c3590:doc/project_manager/dashboard.rst",
+        "access": "public"
+      },
+      "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
+      "active": {
+        "size": 30329,
+        "sha256": "38972b48f208a0b0fdfb777cdc7db78f92702108912ac2e33a55dcc1aceb2225"
+      },
+      "basis": "coord-0025 explicit document evolution; preserve historical object"
+    },
+    {
+      "id": "build-engineering/coord-0024/.agents/workspace/build-engineering/findings/result.md",
+      "record": {
+        "id": "build-engineering/coord-0024/.agents/workspace/build-engineering/findings/result.md",
+        "path": ".agents/workspace/build-engineering/findings/result.md",
+        "type": "md",
+        "role": "evidence",
+        "size": 3983,
+        "sha256": "7052aab5178e10d4a9e2389c385056d2e7f0799b1c82aad1dac758fa9206d6ab",
+        "provenance": "coord-0024",
+        "revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/build-engineering/findings/result.md",
+        "recovery": "git show 314efcbb973484bd108fe5e7160d33353a4c3590:.agents/workspace/build-engineering/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
+      "active": {
+        "size": 4522,
+        "sha256": "71d0294edbb99185823890fb8233c156b1f96503a5adc8326aa26e9f3ab33f5a"
+      },
+      "basis": "coord-0025 explicit document evolution; preserve historical object"
     }
   ]
 }
