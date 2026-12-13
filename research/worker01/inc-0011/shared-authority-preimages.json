@@ -1,0 +1,62 @@
+{
+  "integrated_head": "74992ee0e19e53abe13d359ea3be6316f422666b",
+  "changes": [
+    {
+      "path": "build/historical-zip.sh",
+      "before": null,
+      "after": {
+        "sha256": "30e639567200a54c16e26da521a641b399528bd7dd8766f33aa6f0be49ac7745",
+        "size_bytes": 549,
+        "blob": "b5ebb3c261696525135b0ac37d80befa834030cb",
+        "mode": "100755"
+      }
+    },
+    {
+      "path": "doc/channel/build-engineering.rst",
+      "before": {
+        "sha256": "d1a56ebc9d9da67a440ada76a48d75b6c2335e0ed2e9a668a0104a8875785634",
+        "size_bytes": 11633,
+        "blob": "3f22b579d209fe1445dd257aeea302530b183a75",
+        "mode": "100644"
+      },
+      "after": {
+        "sha256": "99d3e5b90858e93083d8ae28a00e0bcfe53e89a3aef613af4cc0f9b730400980",
+        "size_bytes": 12302,
+        "blob": "17eb19c837fcbb4f0baf9cf9dd5584aee195c9d1",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": "doc/project_manager/dashboard.rst",
+      "before": {
+        "sha256": "bd52a06ccb3a758394ce4b2c69cc7effdddf2ee44956ad91dfba6572bad4dc16",
+        "size_bytes": 24802,
+        "blob": "d9c1198cf33b9c31b247bbe6962e421686161c02",
+        "mode": "100644"
+      },
+      "after": {
+        "sha256": "34042db2e6c39460d9ef8b4625cbe9a9dd0460fd6c19d161bc182527cd2e74eb",
+        "size_bytes": 25235,
+        "blob": "aa9bbe469a3b4f048e66506fa1256785b10cf049",
+        "mode": "100644"
+      }
+    },
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md",
+      "before": {
+        "sha256": "123d1ea9677c744ab26c1f6cc410402fa7b947a6e088d8ff56ce1b8b88db102f",
+        "size_bytes": 690,
+        "blob": "4dce0d14ef688d671612195fb215de09032625c2",
+        "mode": "100644"
+      },
+      "after": {
+        "sha256": "1b21bc06508afccb55f5c4c8a951394ee55ed04ffded3a28e1072078133a8253",
+        "size_bytes": 1364,
+        "blob": "f4e75076dff2978d7d4ddb6e95623ca1803040d0",
+        "mode": "100644"
+      }
+    }
+  ],
+  "git_apply_check": "pass",
+  "disposition": "proposed not activated"
+}

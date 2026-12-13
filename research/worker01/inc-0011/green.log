@@ -1,0 +1,18 @@
+test_builder_success_cannot_publish_wrong_result (test_admission.AdmissionTests.test_builder_success_cannot_publish_wrong_result) ... ok
+test_existing_destination_preserved (test_admission.AdmissionTests.test_existing_destination_preserved) ... ok
+test_missing_staged_result (test_admission.AdmissionTests.test_missing_staged_result) ... ok
+test_other_authorized_profile_not_interchangeable (test_admission.AdmissionTests.test_other_authorized_profile_not_interchangeable) ... ok
+test_policy_substitution (test_admission.AdmissionTests.test_policy_substitution) ... ok
+test_publication_race_no_overwrite (test_admission.AdmissionTests.test_publication_race_no_overwrite) ... ok
+test_revision_pinned_independently (test_admission.AdmissionTests.test_revision_pinned_independently) ... ok
+test_same_length_wrong_digest (test_admission.AdmissionTests.test_same_length_wrong_digest) ... ok
+test_symlink_result_rejected (test_admission.AdmissionTests.test_symlink_result_rejected) ... ok
+test_timestamp_change_rejected_before_construction (test_admission.AdmissionTests.test_timestamp_change_rejected_before_construction) ... ok
+test_valid_hash_and_length (test_admission.AdmissionTests.test_valid_hash_and_length) ... ok
+test_wrong_length (test_admission.AdmissionTests.test_wrong_length) ... ok
+test_wrong_revision_resolution (test_admission.AdmissionTests.test_wrong_revision_resolution) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+
+OK

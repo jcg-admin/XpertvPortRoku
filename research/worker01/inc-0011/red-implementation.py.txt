@@ -1,0 +1,42 @@
+"""Admisión independiente del constructor histórico (candidato inicial)."""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+POLICY = HERE / 'admission-policy.json'
+BUILDER = HERE.parent / 'inc-0010' / 'historical_builder.py'
+
+
+def read_policy(path=POLICY):
+    return json.loads(path.read_bytes())
+
+
+def check_profile(raw, artifact, record):
+    return json.loads(raw)
+
+
+def resolve_revision(repo, revision):
+    return subprocess.check_output(['git', '-C', str(repo), 'rev-parse',
+                                    revision + '^{commit}']).decode().strip()
+
+
+def construct(repo, profile, staged):
+    return json.loads(subprocess.check_output([sys.executable, '-B', str(BUILDER),
+                                              str(repo), str(profile), str(staged)]))
+
+
+def check_result(path, record):
+    return None
+
+
+def publish(staged, output):
+    os.replace(staged, output)
+
+
+def admit(repo, artifact, profile, output):
+    record = read_policy()['approved_profiles'][artifact]
+    check_profile(profile.read_bytes(), artifact, record)
+    return construct(repo, profile, output)

@@ -1,0 +1,40 @@
+{
+  "admission_policy": {
+    "bytes": 973,
+    "sha256": "4e55286dca43cdde529f631082c545c67f82f6734224907970c898df2a5487a7"
+  },
+  "authority": "coord-0017",
+  "command": "python -B research/worker01/inc-0011/historical_admission.py REPO ART-003|ART-004 PROFILE OUTPUT",
+  "errors": {
+    "0": "accepted and published locally",
+    "1": "rejected; no new destination created",
+    "2": "invalid CLI or artifact"
+  },
+  "experimental_resource": {
+    "contract": "XPR-BLD-RESOURCE-0001",
+    "reference": "resource-candidate.json",
+    "status": "new measurement tied to integrated revision; Coordinator authorization and PE output checks required"
+  },
+  "id": "XPR-W01-HIST-ZIP-0001",
+  "no_dotnet_dependency": true,
+  "outputs": [
+    "One accepted historical ZIP at explicit new path",
+    "JSON stdout with policy/profile hashes, revision, size, hash, construction and admission status"
+  ],
+  "ownership": "proposal only; target and shared authority changes not activated",
+  "parent_version": "1.0.0",
+  "phases": {
+    "Acceptance": "Independent fixed policy checks exact profile bytes, artifact id, source revision resolved as commit and actual staged ZIP size/SHA-256. Check report agrees; do not trust stdout instead of bytes.",
+    "Construction": "Reuse inc-0010/historical_builder.py with repo and approved profile snapshot; private stage, no original ZIP input.",
+    "Publication": "Local hard link from private same-filesystem stage; no overwrite, cleanup on rejection.",
+    "Validation": "Existing validate_zip and structural profile controls; builder must report success."
+  },
+  "proposed_target": "build/historical-zip.sh ART-003|ART-004 OUTPUT",
+  "status": "admission_extension_candidate_pending_coordinator",
+  "target_preconditions": [
+    "Git repository with historical objects",
+    "Python compatible with constructor and zlib (tested 3.13.5 / 1.3.1)",
+    "Existing writable output parent; new destination on same filesystem as staging",
+    "Trusted verified worker code and policy; not protection from arbitrary concurrent same-user process tampering"
+  ]
+}

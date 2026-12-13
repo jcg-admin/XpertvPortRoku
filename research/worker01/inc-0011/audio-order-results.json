@@ -1,0 +1,45 @@
+{
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "finding": "The same ordinal and language can refer to a different PID after remux order changes.",
+  "limit": "remux and FFprobe only; no SceneGraph or proxy execution; original tones not distinct content identities",
+  "observations": {
+    "forward": {
+      "bytes": 3196,
+      "sha256": "cfa61ee6e16e023be4cbe7cc91146093911229644f7633a9f1582b1c1bad3bfd",
+      "tracks": [
+        {
+          "index": 0,
+          "language": "spa",
+          "ordinal": 0,
+          "pid": 257
+        },
+        {
+          "index": 1,
+          "language": "spa",
+          "ordinal": 1,
+          "pid": 263
+        }
+      ]
+    },
+    "reverse": {
+      "bytes": 3196,
+      "sha256": "84bb0add17777e51eb5f44f005c4b815051ced5a7179d1f278c5b6f18db54ca2",
+      "tracks": [
+        {
+          "index": 0,
+          "language": "spa",
+          "ordinal": 0,
+          "pid": 263
+        },
+        {
+          "index": 1,
+          "language": "spa",
+          "ordinal": 1,
+          "pid": 257
+        }
+      ]
+    }
+  },
+  "source_sha256": "7dbe326843e1178ab6909170c52f0260afe1cb754363597abfc792c4d1df4ebc"
+}
