@@ -1,0 +1,41 @@
+{
+  "reference": "0223bb885b12078b1bc9ca9277374be141f4a7d0",
+  "source_identity_active": true,
+  "brs": {
+    "version": "0.45.0",
+    "callbacks": {
+      "executed": 9,
+      "state": "discriminating_red",
+      "exit": 1,
+      "discriminating_RED": [
+        "wrong-request",
+        "wrong-epoch",
+        "wrong-version",
+        "missing-sid"
+      ],
+      "manifest_sha256": "83fc220855254a26c93f2b1b4c1c95f69c1ba7118a1ac21e727f0af4cc370d36",
+      "boundary": "callback body; synthetic node/event and side effects; no transport/auth/cancel/renew execution"
+    },
+    "CurPos": {
+      "executed": 13,
+      "valid_original_JSON_observations": 0,
+      "unescaped_nested_JSON_observations": 6,
+      "interpreter_type_diagnostics": 7,
+      "exit_zero_even_with_diagnostics": true,
+      "manifest_sha256": "54c9e6695eb31383288710e0716eefb2ed5320a891c7df6ddffec4bd02ff38a3",
+      "observation_sha256": "eb77bff763e2b9a3270bc5a78eb779de28d24dd4eaf89a81eddccd9e43397d5f",
+      "boundary": "Observation parser characterization only; original programs unchanged, no native Roku coercion inferred"
+    },
+    "lease_L01_L07": "not_executed"
+  },
+  "bsc": {
+    "version": "0.73.9",
+    "validation_exit": 0,
+    "log_sha256": "206b6ef69dc680c9376c379c27686dbe166716a571d6d7c16596b3256de9140a",
+    "deploy": false,
+    "package": false,
+    "copy_to_staging": false,
+    "boundary": "validation only, no native Roku"
+  },
+  "shared_activation": false
+}

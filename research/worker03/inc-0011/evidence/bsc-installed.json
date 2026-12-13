@@ -1,0 +1,453 @@
+{
+  "lot": "bsc",
+  "profile": "XPR-OP-NODE22-NPM10-0001",
+  "version_output": "0.73.9",
+  "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+  "package_sha256": "898e25db9fdcd183bfdab7cf2109c4358e672b4108f96d896320a4b6a80b3606",
+  "installed_graph": {
+    "installed_lock_paths": 103,
+    "excluded_optional": [
+      "node_modules/fsevents"
+    ],
+    "installed": [
+      {
+        "path": "node_modules/@nodelib/fs.scandir",
+        "version": "2.1.5"
+      },
+      {
+        "path": "node_modules/@nodelib/fs.stat",
+        "version": "2.0.5"
+      },
+      {
+        "path": "node_modules/@nodelib/fs.walk",
+        "version": "1.2.8"
+      },
+      {
+        "path": "node_modules/@rokucommunity/bslib",
+        "version": "0.1.1"
+      },
+      {
+        "path": "node_modules/@rokucommunity/logger",
+        "version": "0.4.2"
+      },
+      {
+        "path": "node_modules/@rokucommunity/logger/node_modules/ansi-styles",
+        "version": "4.3.0"
+      },
+      {
+        "path": "node_modules/@rokucommunity/logger/node_modules/chalk",
+        "version": "4.1.2"
+      },
+      {
+        "path": "node_modules/@rokucommunity/logger/node_modules/color-convert",
+        "version": "2.0.1"
+      },
+      {
+        "path": "node_modules/@rokucommunity/logger/node_modules/color-name",
+        "version": "1.1.4"
+      },
+      {
+        "path": "node_modules/@rokucommunity/logger/node_modules/has-flag",
+        "version": "4.0.0"
+      },
+      {
+        "path": "node_modules/@rokucommunity/logger/node_modules/supports-color",
+        "version": "7.2.0"
+      },
+      {
+        "path": "node_modules/@xml-tools/parser",
+        "version": "1.0.12"
+      },
+      {
+        "path": "node_modules/@xml-tools/parser/node_modules/chevrotain",
+        "version": "7.1.1"
+      },
+      {
+        "path": "node_modules/ansi-regex",
+        "version": "5.0.1"
+      },
+      {
+        "path": "node_modules/ansi-styles",
+        "version": "3.2.1"
+      },
+      {
+        "path": "node_modules/anymatch",
+        "version": "3.1.3"
+      },
+      {
+        "path": "node_modules/binary-extensions",
+        "version": "2.3.0"
+      },
+      {
+        "path": "node_modules/braces",
+        "version": "3.0.3"
+      },
+      {
+        "path": "node_modules/brighterscript",
+        "version": "0.73.9"
+      },
+      {
+        "path": "node_modules/chalk",
+        "version": "2.4.2"
+      },
+      {
+        "path": "node_modules/chevrotain",
+        "version": "7.1.2"
+      },
+      {
+        "path": "node_modules/chokidar",
+        "version": "3.6.0"
+      },
+      {
+        "path": "node_modules/cliui",
+        "version": "7.0.4"
+      },
+      {
+        "path": "node_modules/color-convert",
+        "version": "1.9.3"
+      },
+      {
+        "path": "node_modules/color-name",
+        "version": "1.1.3"
+      },
+      {
+        "path": "node_modules/core-util-is",
+        "version": "1.0.3"
+      },
+      {
+        "path": "node_modules/debounce-promise",
+        "version": "3.1.2"
+      },
+      {
+        "path": "node_modules/emoji-regex",
+        "version": "8.0.0"
+      },
+      {
+        "path": "node_modules/escalade",
+        "version": "3.2.0"
+      },
+      {
+        "path": "node_modules/escape-string-regexp",
+        "version": "1.0.5"
+      },
+      {
+        "path": "node_modules/eventemitter3",
+        "version": "4.0.7"
+      },
+      {
+        "path": "node_modules/fast-glob",
+        "version": "3.3.3"
+      },
+      {
+        "path": "node_modules/fastq",
+        "version": "1.20.3"
+      },
+      {
+        "path": "node_modules/fill-range",
+        "version": "7.1.1"
+      },
+      {
+        "path": "node_modules/fs-extra",
+        "version": "8.1.0"
+      },
+      {
+        "path": "node_modules/get-caller-file",
+        "version": "2.0.5"
+      },
+      {
+        "path": "node_modules/glob-parent",
+        "version": "5.1.2"
+      },
+      {
+        "path": "node_modules/graceful-fs",
+        "version": "4.2.12"
+      },
+      {
+        "path": "node_modules/has-flag",
+        "version": "3.0.0"
+      },
+      {
+        "path": "node_modules/iconv-lite",
+        "version": "0.6.3"
+      },
+      {
+        "path": "node_modules/ignore",
+        "version": "5.3.2"
+      },
+      {
+        "path": "node_modules/immediate",
+        "version": "3.0.6"
+      },
+      {
+        "path": "node_modules/inherits",
+        "version": "2.0.4"
+      },
+      {
+        "path": "node_modules/is-binary-path",
+        "version": "2.1.0"
+      },
+      {
+        "path": "node_modules/is-extglob",
+        "version": "2.1.1"
+      },
+      {
+        "path": "node_modules/is-fullwidth-code-point",
+        "version": "3.0.0"
+      },
+      {
+        "path": "node_modules/is-glob",
+        "version": "4.0.3"
+      },
+      {
+        "path": "node_modules/is-number",
+        "version": "7.0.0"
+      },
+      {
+        "path": "node_modules/isarray",
+        "version": "1.0.0"
+      },
+      {
+        "path": "node_modules/jsonc-parser",
+        "version": "2.3.1"
+      },
+      {
+        "path": "node_modules/jsonfile",
+        "version": "4.0.0"
+      },
+      {
+        "path": "node_modules/jszip",
+        "version": "3.10.2"
+      },
+      {
+        "path": "node_modules/lie",
+        "version": "3.3.0"
+      },
+      {
+        "path": "node_modules/lodash.isequal",
+        "version": "4.5.0"
+      },
+      {
+        "path": "node_modules/merge2",
+        "version": "1.4.1"
+      },
+      {
+        "path": "node_modules/micromatch",
+        "version": "4.0.8"
+      },
+      {
+        "path": "node_modules/needle",
+        "version": "3.5.0"
+      },
+      {
+        "path": "node_modules/normalize-path",
+        "version": "3.0.0"
+      },
+      {
+        "path": "node_modules/pako",
+        "version": "1.0.11"
+      },
+      {
+        "path": "node_modules/picomatch",
+        "version": "2.3.2"
+      },
+      {
+        "path": "node_modules/process-nextick-args",
+        "version": "2.0.1"
+      },
+      {
+        "path": "node_modules/queue-microtask",
+        "version": "1.2.3"
+      },
+      {
+        "path": "node_modules/readable-stream",
+        "version": "2.3.8"
+      },
+      {
+        "path": "node_modules/readdirp",
+        "version": "3.6.0"
+      },
+      {
+        "path": "node_modules/regexp-to-ast",
+        "version": "0.5.0"
+      },
+      {
+        "path": "node_modules/require-directory",
+        "version": "2.1.1"
+      },
+      {
+        "path": "node_modules/require-relative",
+        "version": "0.8.7"
+      },
+      {
+        "path": "node_modules/reusify",
+        "version": "1.1.0"
+      },
+      {
+        "path": "node_modules/roku-deploy",
+        "version": "3.18.5"
+      },
+      {
+        "path": "node_modules/roku-deploy/node_modules/fs-extra",
+        "version": "7.0.1"
+      },
+      {
+        "path": "node_modules/run-parallel",
+        "version": "1.2.0"
+      },
+      {
+        "path": "node_modules/safe-buffer",
+        "version": "5.1.2"
+      },
+      {
+        "path": "node_modules/safer-buffer",
+        "version": "2.1.2"
+      },
+      {
+        "path": "node_modules/sax",
+        "version": "1.6.1"
+      },
+      {
+        "path": "node_modules/semver",
+        "version": "7.8.6"
+      },
+      {
+        "path": "node_modules/setimmediate",
+        "version": "1.0.5"
+      },
+      {
+        "path": "node_modules/source-map",
+        "version": "0.7.6"
+      },
+      {
+        "path": "node_modules/string-width",
+        "version": "4.2.3"
+      },
+      {
+        "path": "node_modules/string_decoder",
+        "version": "1.1.1"
+      },
+      {
+        "path": "node_modules/strip-ansi",
+        "version": "6.0.1"
+      },
+      {
+        "path": "node_modules/supports-color",
+        "version": "5.5.0"
+      },
+      {
+        "path": "node_modules/thenby",
+        "version": "1.4.1"
+      },
+      {
+        "path": "node_modules/to-regex-range",
+        "version": "5.0.1"
+      },
+      {
+        "path": "node_modules/universalify",
+        "version": "0.1.2"
+      },
+      {
+        "path": "node_modules/util-deprecate",
+        "version": "1.0.2"
+      },
+      {
+        "path": "node_modules/vscode-jsonrpc",
+        "version": "10.0.2"
+      },
+      {
+        "path": "node_modules/vscode-languageserver",
+        "version": "9.0.1"
+      },
+      {
+        "path": "node_modules/vscode-languageserver-protocol",
+        "version": "3.18.7"
+      },
+      {
+        "path": "node_modules/vscode-languageserver-textdocument",
+        "version": "1.0.16"
+      },
+      {
+        "path": "node_modules/vscode-languageserver-types",
+        "version": "3.18.6"
+      },
+      {
+        "path": "node_modules/vscode-languageserver/node_modules/vscode-jsonrpc",
+        "version": "8.2.0"
+      },
+      {
+        "path": "node_modules/vscode-languageserver/node_modules/vscode-languageserver-protocol",
+        "version": "3.17.5"
+      },
+      {
+        "path": "node_modules/vscode-languageserver/node_modules/vscode-languageserver-types",
+        "version": "3.17.5"
+      },
+      {
+        "path": "node_modules/vscode-uri",
+        "version": "3.2.0"
+      },
+      {
+        "path": "node_modules/wrap-ansi",
+        "version": "7.0.0"
+      },
+      {
+        "path": "node_modules/wrap-ansi/node_modules/ansi-styles",
+        "version": "4.3.0"
+      },
+      {
+        "path": "node_modules/wrap-ansi/node_modules/color-convert",
+        "version": "2.0.1"
+      },
+      {
+        "path": "node_modules/wrap-ansi/node_modules/color-name",
+        "version": "1.1.4"
+      },
+      {
+        "path": "node_modules/xml2js",
+        "version": "0.5.0"
+      },
+      {
+        "path": "node_modules/xmlbuilder",
+        "version": "11.0.1"
+      },
+      {
+        "path": "node_modules/y18n",
+        "version": "5.0.8"
+      },
+      {
+        "path": "node_modules/yargs",
+        "version": "16.2.2"
+      },
+      {
+        "path": "node_modules/yargs-parser",
+        "version": "20.2.9"
+      }
+    ]
+  },
+  "installed_tree_sha256": "aed2cae39926b5c0316bd982c3d9b12af947e01610e74b2df29691a6b83c7f77",
+  "installed_tree_entries": 2643,
+  "receipt_sha256": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f",
+  "plan_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+  "host": {
+    "platform": "linux-x86_64",
+    "os_id": "debian",
+    "os_version": "13",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "tools": {
+      "node": {
+        "path": "/opt/nvm/versions/node/v22.16.0/bin/node",
+        "sha256": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d"
+      },
+      "npm": {
+        "path": "/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/bin/npm-cli.js",
+        "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+      }
+    }
+  },
+  "state": "private_diagnostic_restored_not_admitted",
+  "custody_license_approval": "pending",
+  "activation_approval": "pending"
+}

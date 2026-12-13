@@ -1,0 +1,80 @@
+[
+  {
+    "id": "CP01",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP02",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP03",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP04",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP05",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP06",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP07",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP08",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP09",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP10",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP11",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP12",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  },
+  {
+    "id": "CP13",
+    "exit": 0,
+    "state": "invalid_observation",
+    "observations": []
+  }
+]

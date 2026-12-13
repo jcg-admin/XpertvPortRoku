@@ -1,0 +1,72 @@
+FEEEEEE
+======================================================================
+ERROR: test_installed_graph_excludes_only_other_platform (test_node_restore.NodeRestoreTests.test_installed_graph_excludes_only_other_platform)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/test_node_restore.py", line 64, in test_installed_graph_excludes_only_other_platform
+    g = op.installed_lock_graph(self.dest)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'installed_lock_graph'
+
+======================================================================
+ERROR: test_installed_graph_missing_required (test_node_restore.NodeRestoreTests.test_installed_graph_missing_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/test_node_restore.py", line 54, in test_installed_graph_missing_required
+    op.installed_lock_graph(self.dest)
+    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'installed_lock_graph'
+
+======================================================================
+ERROR: test_manifest_covers_dependency_bytes (test_node_restore.NodeRestoreTests.test_manifest_covers_dependency_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/test_node_restore.py", line 27, in test_manifest_covers_dependency_bytes
+    original = op.node_tree_identity(self.dest)['sha256']
+               ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'node_tree_identity'
+
+======================================================================
+ERROR: test_manifest_rejects_escape (test_node_restore.NodeRestoreTests.test_manifest_rejects_escape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/test_node_restore.py", line 39, in test_manifest_rejects_escape
+    op.node_tree_identity(self.dest)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'node_tree_identity'
+
+======================================================================
+ERROR: test_manifest_rejects_symlink_root (test_node_restore.NodeRestoreTests.test_manifest_rejects_symlink_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/test_node_restore.py", line 47, in test_manifest_rejects_symlink_root
+    op.node_tree_identity(self.dest)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'node_tree_identity'
+
+======================================================================
+ERROR: test_restore_rejects_existing_destination (test_node_restore.NodeRestoreTests.test_restore_rejects_existing_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/test_node_restore.py", line 92, in test_restore_rejects_existing_destination
+    op.restore_node('brs', self.root, [], self.dest, {}, op.OP_NODE)
+    ^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'restore_node'
+
+======================================================================
+FAIL: test_activation_rejects_missing_tree_before_cli (test_node_restore.NodeRestoreTests.test_activation_rejects_missing_tree_before_cli)
+----------------------------------------------------------------------
+ValueError: Node incompatible con perfil
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/test_node_restore.py", line 85, in test_activation_rejects_missing_tree_before_cli
+    with self.assertRaisesRegex(ValueError, 'árbol instalado'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "árbol instalado" does not match "Node incompatible con perfil"
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.022s
+
+FAILED (failures=1, errors=6)

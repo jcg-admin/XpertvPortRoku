@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "archive_sha256": "9f0de52e9b5fdc1d46fbb182760850fc0f39c95a298ae83932aa573fe5381675",
+  "parent": "e10c7ceab23c132b079ddd6507c147031d2d9b21",
+  "head": "0730d303553a9ea496f40621bc7cd6ac56018317",
+  "tree": "37fe7185f4716e1de74a6c039541b8501737e388",
+  "checksums": 6,
+  "paths": 59,
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "index_sha256": "f1adb74ef9c71535d60eb380f2b92a88bed8ed14bde086188a4120c4f3047562"
+}

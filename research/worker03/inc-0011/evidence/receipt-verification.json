@@ -1,0 +1,11 @@
+{
+  "verified": 248,
+  "new_acquisitions": 0,
+  "receipt_sha256": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f",
+  "archives": [
+    "950e8ab214f0ad5860ba1ddb25de85dae110fb0ce4395d1e8041b52f16a143c8",
+    "c5a91ee265de39a2a225d41fd86fe052c7d374d252fe3992bfece1e305ad3a2d"
+  ],
+  "custody": "received_verified_bytes_only",
+  "activation": "not_executed"
+}

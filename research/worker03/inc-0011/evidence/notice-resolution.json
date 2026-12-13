@@ -1,0 +1,280 @@
+{
+  "reviewed": 8,
+  "complete_embedded_text": 2,
+  "copyright_and_license_reference": 1,
+  "exact_notice_text_missing": 5,
+  "inventory_sha256": "82418b495aade1d6f3401427120e552023502378efd6dc07b27da2b1b7df1550",
+  "records": [
+    {
+      "name": "buffer-alloc",
+      "version": "1.2.0",
+      "payload_path": "npm/085b074208ed5b550285d5e0/buffer-alloc-1.2.0.tgz",
+      "sha256": "98bdbfedcf3375f1d60ecbc715a2ea8b6ed37cf82d4f05f8517cbb3d16599d8c",
+      "declared_license": "MIT",
+      "package_metadata": {
+        "license": "MIT",
+        "licenses": null,
+        "author": null,
+        "repository": "LinusU/buffer-alloc",
+        "homepage": null,
+        "gitHead": null
+      },
+      "references": [],
+      "member_count": 3,
+      "license_disposition": "pending_direction_review_not_legal_approval",
+      "upstream_reference": "https://github.com/LinusU/buffer-alloc",
+      "upstream_exact_version_verified": false,
+      "finding": "declared_MIT_no_exact_notice_text_found"
+    },
+    {
+      "name": "buffer-alloc-unsafe",
+      "version": "1.1.0",
+      "payload_path": "npm/4c433688c20441d276ca33c9/buffer-alloc-unsafe-1.1.0.tgz",
+      "sha256": "7edd593f063d0e46d8dacc4f47dbe0ac77fcca161beea9c8e1948293ea5d8092",
+      "declared_license": "MIT",
+      "package_metadata": {
+        "license": "MIT",
+        "licenses": null,
+        "author": null,
+        "repository": "LinusU/buffer-alloc-unsafe",
+        "homepage": null,
+        "gitHead": null
+      },
+      "references": [],
+      "member_count": 3,
+      "license_disposition": "pending_direction_review_not_legal_approval",
+      "upstream_reference": "https://github.com/LinusU/buffer-alloc-unsafe",
+      "upstream_exact_version_verified": false,
+      "finding": "declared_MIT_no_exact_notice_text_found"
+    },
+    {
+      "name": "buffer-fill",
+      "version": "1.0.0",
+      "payload_path": "npm/4fbcdec4d0708a26823860e0/buffer-fill-1.0.0.tgz",
+      "sha256": "8177e3071eb122bf82db0c85130c063dd7341ff18a53d5dcf045b492b17b97ee",
+      "declared_license": "MIT",
+      "package_metadata": {
+        "license": "MIT",
+        "licenses": null,
+        "author": null,
+        "repository": "LinusU/buffer-fill",
+        "homepage": null,
+        "gitHead": null
+      },
+      "references": [],
+      "member_count": 3,
+      "license_disposition": "pending_direction_review_not_legal_approval",
+      "upstream_reference": "https://github.com/LinusU/buffer-fill",
+      "upstream_exact_version_verified": false,
+      "finding": "declared_MIT_no_exact_notice_text_found"
+    },
+    {
+      "name": "errno",
+      "version": "0.1.8",
+      "payload_path": "npm/749ea806be5243555277daa4/errno-0.1.8.tgz",
+      "sha256": "5b355ab5171eb98bd3dc02700106ff43c97f9b65a9176684573b816e7964f7d5",
+      "declared_license": "MIT",
+      "package_metadata": {
+        "license": "MIT",
+        "licenses": null,
+        "author": null,
+        "repository": {
+          "type": "git",
+          "url": "https://github.com/rvagg/node-errno.git"
+        },
+        "homepage": null,
+        "gitHead": null
+      },
+      "references": [
+        {
+          "path": "package/README.md",
+          "line": 123,
+          "sha256": "b530cc53597453de3c27ea6f782dafe40957aa4f2403b4109135db0a88372c1d"
+        },
+        {
+          "path": "package/README.md",
+          "line": 125,
+          "sha256": "b530cc53597453de3c27ea6f782dafe40957aa4f2403b4109135db0a88372c1d"
+        },
+        {
+          "path": "package/README.md",
+          "line": 127,
+          "sha256": "b530cc53597453de3c27ea6f782dafe40957aa4f2403b4109135db0a88372c1d"
+        },
+        {
+          "path": "package/README.md",
+          "line": 129,
+          "sha256": "b530cc53597453de3c27ea6f782dafe40957aa4f2403b4109135db0a88372c1d"
+        },
+        {
+          "path": "package/README.md",
+          "line": 136,
+          "sha256": "b530cc53597453de3c27ea6f782dafe40957aa4f2403b4109135db0a88372c1d"
+        },
+        {
+          "path": "package/README.md",
+          "line": 139,
+          "sha256": "b530cc53597453de3c27ea6f782dafe40957aa4f2403b4109135db0a88372c1d"
+        },
+        {
+          "path": "package/README.md",
+          "line": 142,
+          "sha256": "b530cc53597453de3c27ea6f782dafe40957aa4f2403b4109135db0a88372c1d"
+        }
+      ],
+      "member_count": 9,
+      "license_disposition": "pending_direction_review_not_legal_approval",
+      "upstream_reference": "https://github.com/rvagg/node-errno",
+      "upstream_exact_version_verified": false,
+      "finding": "full_MIT_text_and_copyright_in_original_README"
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0",
+      "payload_path": "npm/54b82121634ce842d0ce8ef3/isarray-1.0.0.tgz",
+      "sha256": "e23c76f14f5222e07e39d89858b61e8e33f96956de9e0df3659cbdf8db950c87",
+      "declared_license": "MIT",
+      "package_metadata": {
+        "license": "MIT",
+        "licenses": null,
+        "author": {
+          "name": "Julian Gruber",
+          "email": "mail@juliangruber.com",
+          "url": "http://juliangruber.com"
+        },
+        "repository": {
+          "type": "git",
+          "url": "git://github.com/juliangruber/isarray.git"
+        },
+        "homepage": "https://github.com/juliangruber/isarray",
+        "gitHead": null
+      },
+      "references": [
+        {
+          "path": "package/README.md",
+          "line": 38,
+          "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+        },
+        {
+          "path": "package/README.md",
+          "line": 42,
+          "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+        },
+        {
+          "path": "package/README.md",
+          "line": 44,
+          "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+        },
+        {
+          "path": "package/README.md",
+          "line": 51,
+          "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+        },
+        {
+          "path": "package/README.md",
+          "line": 54,
+          "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+        },
+        {
+          "path": "package/README.md",
+          "line": 57,
+          "sha256": "ff138e683771b187f3629c383db72ee7d632009010a36d08e18e8d2a34222ec7"
+        }
+      ],
+      "member_count": 8,
+      "license_disposition": "pending_direction_review_not_legal_approval",
+      "upstream_reference": "https://github.com/juliangruber/isarray",
+      "upstream_exact_version_verified": false,
+      "finding": "full_MIT_text_and_copyright_in_original_README"
+    },
+    {
+      "name": "memory-fs",
+      "version": "0.4.1",
+      "payload_path": "npm/71d6b824a0b145e0d715746a/memory-fs-0.4.1.tgz",
+      "sha256": "2bd91d722af49b652d69c466dba2a3fcf935e35a40b69e1043a20054e61d46df",
+      "declared_license": "MIT",
+      "package_metadata": {
+        "license": "MIT",
+        "licenses": null,
+        "author": "Tobias Koppers @sokra",
+        "repository": {
+          "type": "git",
+          "url": "https://github.com/webpack/memory-fs.git"
+        },
+        "homepage": "https://github.com/webpack/memory-fs",
+        "gitHead": null
+      },
+      "references": [
+        {
+          "path": "package/README.md",
+          "line": 25,
+          "sha256": "d25b39e52c84a0748d6435fa9308e7fd0004fdb23e4bfb0407507294a9c95fc8"
+        },
+        {
+          "path": "package/README.md",
+          "line": 27,
+          "sha256": "d25b39e52c84a0748d6435fa9308e7fd0004fdb23e4bfb0407507294a9c95fc8"
+        },
+        {
+          "path": "package/lib/MemoryFileSystem.js",
+          "line": 2,
+          "sha256": "e4fd1a3ea5d0431732a9ee7cc9ecb4500e1249076ad255d49b3f11ce2929c14e"
+        }
+      ],
+      "member_count": 5,
+      "license_disposition": "pending_direction_review_not_legal_approval",
+      "upstream_reference": "https://github.com/webpack/memory-fs",
+      "upstream_exact_version_verified": false,
+      "finding": "copyright_and_MIT_reference_in_original_README"
+    },
+    {
+      "name": "require-relative",
+      "version": "0.8.7",
+      "payload_path": "npm/00a1abe2abc78abcb145bd7d/require-relative-0.8.7.tgz",
+      "sha256": "d3f51f15b25309fe88c7e3b88ddfc5b4d8a02b3a90bd57d6109e9c19438b4723",
+      "declared_license": "MIT",
+      "package_metadata": {
+        "license": "MIT",
+        "licenses": null,
+        "author": "Valerio Proietti <@kamicane> (http://mad4milk.net)",
+        "repository": {
+          "type": "git",
+          "url": "git://github.com/kamicane/require-relative.git"
+        },
+        "homepage": "https://github.com/kamicane/require-relative",
+        "gitHead": null
+      },
+      "references": [],
+      "member_count": 3,
+      "license_disposition": "pending_direction_review_not_legal_approval",
+      "upstream_reference": "https://github.com/kamicane/require-relative",
+      "upstream_exact_version_verified": false,
+      "finding": "declared_MIT_no_exact_notice_text_found"
+    },
+    {
+      "name": "truncate-utf8-bytes",
+      "version": "1.0.2",
+      "payload_path": "npm/f793eed505d0bebb86121bfa/truncate-utf8-bytes-1.0.2.tgz",
+      "sha256": "317ae6326a50e6c63b6325e9d7d90881382fd22b6351c546c3f36be58eabeb64",
+      "declared_license": "WTFPL",
+      "package_metadata": {
+        "license": "WTFPL",
+        "licenses": null,
+        "author": "Carl Xiong <xiongc05@gmail.com>",
+        "repository": {
+          "type": "git",
+          "url": "git+https://github.com/parshap/truncate-utf8-bytes.git"
+        },
+        "homepage": "https://github.com/parshap/truncate-utf8-bytes#readme",
+        "gitHead": null
+      },
+      "references": [],
+      "member_count": 10,
+      "license_disposition": "pending_direction_review_not_legal_approval",
+      "upstream_reference": "https://github.com/parshap/truncate-utf8-bytes",
+      "upstream_exact_version_verified": false,
+      "finding": "declared_MIT_no_exact_notice_text_found"
+    }
+  ],
+  "upstream_boundary": "Exact tagged sources and registry version pages could not be retrieved by public web lookup; repository URLs from original metadata are references, not proof of release equivalence."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "xpr-integrated-0023",
+  "status": "provisional_active_not_canonical",
+  "checkpoint": "coord-0025",
+  "parent_coordination": "coord-0024",
+  "historical_baseline": "xpr-base-0001",
+  "historical_head": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "previous_integrated_head": "213b230ac5b2ddea6bdc5532ee2cec5a4bbc3a03",
+  "head": "0223bb885b12078b1bc9ca9277374be141f4a7d0",
+  "tree": "b0e4f365238ed5b6fc1644dbd58531896c4c7fa6",
+  "ref": "refs/heads/coord-0025-provisional",
+  "parents": [
+    "5f1f1c7484e843aba43a6fbc905c70fa29542296"
+  ],
+  "worker_local_heads": {
+    "W01": "917b42caf6edb7692de80f31612ff97ad5b7ae4d",
+    "W02": "4d9da58c6e6146baff31d33153a0988da9b6efff",
+    "W03": "0730d303553a9ea496f40621bc7cd6ac56018317"
+  },
+  "bundle": {
+    "path": "coord-0025-integrated.bundle",
+    "sha256": "a83d277772a3fa285533dd6a0018b92051496b09cb733dfeaa1b295460f06fb8",
+    "prerequisite": "1c03939ffd9e06398843fd80c1218ef7a98b277f"
+  },
+  "canonical_promoted": false,
+  "limits": [
+    "BLD04 facade provisionally integrated; optimized input manifest authorized for exact 74992ee0 revision",
+    "BLD03/05 staging and postbuild verifier facade only; no emitted PE",
+    "AP candidate not activated, license/host/actual provision qualification pending",
+    "npm custody complete and private installation accredited in coord-0024",
+    "BLD07 416 local records"
+  ],
+  "workspace_policy": {
+    "id": "XPR-COORD-0025-BLD07",
+    "baseline": "213b230ac5b2ddea6bdc5532ee2cec5a4bbc3a03",
+    "policy_path": "research/workspace-evolution.json",
+    "policy_sha256": "893e9900eb6a31222943a561b818c41a4432a13be7bf84b2f46ee38e9bdbfc6a",
+    "policy_records": 129,
+    "effective_commit": "0223bb885b12078b1bc9ca9277374be141f4a7d0",
+    "prior_records": 383,
+    "records": 416,
+    "prior_policy_sha256": "90c40830f3e543666b00bdd4fe83b9555253f19efa60a2be182746858ce3667d",
+    "transition": "document evolution only; AP and PE transitions not applied",
+    "boundaries": "local Git identity; no shared AP activation, no new PE"
+  }
+}

@@ -1,0 +1,64 @@
+Exit prior to config file resolving
+cause
+double-loading config "/dev/null" as "global", previously loaded as "user"
+node:child_process:921
+    throw err;
+    ^
+
+Error: Command failed: npm root -g
+Exit prior to config file resolving
+cause
+double-loading config "/dev/null" as "global", previously loaded as "user"
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:882:11)
+    at Object.execFileSync (node:child_process:918:15)
+    at Object.<anonymous> (/mnt/data/xpr-c25/candidate/research/runs/coord-0024/seed-verified-cache.cjs:8:20)
+    at Module._compile (node:internal/modules/cjs/loader:1730:14)
+    at Object..js (node:internal/modules/cjs/loader:1895:10)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    'Exit prior to config file resolving\n' +
+      'cause\n' +
+      'double-loading config "/dev/null" as "global", previously loaded as "user"\n'
+  ],
+  pid: 4021,
+  stdout: '',
+  stderr: 'Exit prior to config file resolving\n' +
+    'cause\n' +
+    'double-loading config "/dev/null" as "global", previously loaded as "user"\n'
+}
+
+Node.js v22.16.0
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/private_node_restore.py", line 85, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/private_node_restore.py", line 80, in main
+    restore(args.lot, args.payload.absolute(), args.receipt.absolute(),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            args.receipt_sha256, args.dest.absolute())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/private_node_restore.py", line 62, in restore
+    result = op.restore_node(lot, stage, rows, dest, dict(os.environ), op.OP_NODE)
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/offline_provision.py", line 331, in restore_node
+    run(['node', str(seeder), str(receipt_path), str(payload),
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         str(cache)], cwd=dest, env=env)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/offline_provision.py", line 117, in run
+    return subprocess.run(args, cwd=cwd, env=env, check=True, text=True,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          stdout=subprocess.PIPE if capture else None).stdout
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['node', '/mnt/data/xpr-c25/candidate/research/runs/coord-0024/seed-verified-cache.cjs', '/tmp/xpr-npm-receipt-75ekpb54/receipt.json', '/tmp/xpr-private-node-eapa8evx', '/mnt/data/xpr-c25/private-restores/bsc/.cache']' returned non-zero exit status 1.
