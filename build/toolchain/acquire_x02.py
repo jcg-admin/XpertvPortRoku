@@ -2,6 +2,9 @@
 import argparse
 import hashlib
 import json
+import os
+import stat
+from contextlib import contextmanager
 import pathlib
 import subprocess
 import tempfile
@@ -27,25 +30,73 @@ def selected(plan, lots):
 
 
 def safe_path(root, name):
+    """Rechaza rutas no canónicas y enlaces en toda la ascendencia."""
+    root = pathlib.Path(root).absolute()
     p = pathlib.PurePosixPath(name)
-    if p.is_absolute() or '..' in p.parts or '\\' in name:
+    if (not p.parts or p.as_posix() != name or p.is_absolute() or
+            '..' in p.parts or '..' in root.parts or '\\' in name):
         raise ValueError('Ruta no autorizada')
     target = root.joinpath(*p.parts)
-    if any(x.is_symlink() for x in (target, *target.parents)
-           if x == root or x.is_relative_to(root)):
+    if any(x.is_symlink() for x in (target, *target.parents)):
         raise ValueError('Enlace simbólico no autorizado')
     return target
 
 
+@contextmanager
+def parent_directory(path, create=False):
+    """Abre la ascendencia sin seguir enlaces; fija el directorio por fd."""
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    fd = os.open(path.anchor, flags)
+    try:
+        for part in path.parts[1:-1]:
+            if create:
+                try:
+                    os.mkdir(part, mode=0o700, dir_fd=fd)
+                except FileExistsError:
+                    pass
+            next_fd = os.open(part, flags, dir_fd=fd)
+            os.close(fd)
+            fd = next_fd
+        yield fd
+    finally:
+        os.close(fd)
+
+
+@contextmanager
+def open_original(root, name):
+    """Lee exclusivamente un archivo regular, sin seguir enlaces."""
+    path = safe_path(root, name)
+    with parent_directory(path) as parent:
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                     dir_fd=parent)
+        with os.fdopen(fd, 'rb') as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                raise ValueError('Se requiere un archivo regular: ' + name)
+            yield stream
+
+
 def verify(row, root):
-    path = safe_path(root, row['file'])
-    if not path.is_file():
+    try:
+        with open_original(root, row['file']) as stream:
+            before = os.fstat(stream.fileno())
+            expected = row['hashes']
+            if not expected:
+                raise ValueError('Identidad ausente: ' + row['file'])
+            hashes = {a: hashlib.new(a) for a in set(expected) | {'sha256'}}
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                for digest in hashes.values():
+                    digest.update(block)
+            after = os.fstat(stream.fileno())
+            if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (
+                    after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                raise ValueError('Identidad modificada durante lectura')
+            if ('size' in row and after.st_size != row['size']) or any(
+                    hashes[a].hexdigest() != h for a, h in expected.items()):
+                raise ValueError('Identidad incorrecta: ' + row['file'])
+            return {'file': row['file'], 'sha256': hashes['sha256'].hexdigest(),
+                    'size_bytes': after.st_size}
+    except FileNotFoundError:
         return None
-    if ('size' in row and path.stat().st_size != row['size']) or any(
-            sha(path, a) != h for a, h in row['hashes'].items()):
-        raise ValueError('Identidad incorrecta: ' + row['file'])
-    return {'file': row['file'], 'sha256': sha(path),
-            'size_bytes': path.stat().st_size}
 
 
 def acquire(row, root):
@@ -56,8 +107,8 @@ def acquire(row, root):
     if url.scheme != 'https' or url.hostname not in ALLOWED:
         raise ValueError('Procedencia no autorizada')
     target = safe_path(root, row['file'])
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=target.parent) as part:
+    # La descarga temporal no depende del árbol de custodia.
+    with tempfile.NamedTemporaryFile() as part:
         subprocess.run(['curl', '--proto', '=https', '--proto-redir',
                         '=https', '--fail', '--show-error', '--silent',
                         '--location', '--max-time', '900', '--output',
@@ -67,8 +118,12 @@ def acquire(row, root):
                 sha(path, a) != h for a, h in row['hashes'].items()):
             raise ValueError('Descarga con identidad incorrecta')
         import shutil
-        with target.open('xb') as stream, path.open('rb') as source:
-            shutil.copyfileobj(source, stream)
+        # No crear ni abrir destinos mediante ascendencias simbólicas.
+        with parent_directory(target, create=True) as parent:
+            flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
+            fd = os.open(target.name, flags, 0o600, dir_fd=parent)
+            with os.fdopen(fd, 'wb') as stream, path.open('rb') as source:
+                shutil.copyfileobj(source, stream)
     return verify(row, root)
 
 

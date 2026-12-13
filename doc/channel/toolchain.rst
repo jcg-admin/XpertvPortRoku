@@ -189,3 +189,36 @@ ningún lock ni se acredita un runtime por los resultados sintéticos.
 El kit de adquisición contiene inventarios y procedimientos, no originales.
 La prioridad es recibir y cualificar los dos originales del lote SDK/net48
 para Desktop Engineering, sin esperar los otros lotes.
+
+Conciliación dirigida de custodia (coord-0009)
+----------------------------------------------
+
+El incremento W03 inc-0003 ya integra la genealogía desde coord-0007.
+La recepción verifica toda la ascendencia de los originales, rechaza
+rutas no canónicas y archivos no regulares, y abre los directorios y
+archivos originales sin seguir enlaces simbólicos. El consumidor recibe
+únicamente la copia privada del lote reverificado.
+
+La identidad externa de la autorización continúa siendo obligatoria.
+Para instalar, se exige además ``hosts[lot]`` en esa misma autorización,
+con disposición ``approved_for_installation``, SHA-256 de las evidencias
+adjudicadas de ABI y procedencia, y el registro ``snapshot`` del anfitrión
+observado. El control compara plataforma y familia ABI, así como ruta e
+identidad de cada ejecutable anfitrión requerido. No se exige completar
+los demás lotes ni tener instalado previamente el binario del propio lote.
+La recepción ``--check-only`` sigue separada de la autorización de
+instalación. Los hashes de evidencia deben proceder de Dirección; el
+control no valida por sí solo el contenido de esos informes, ni sustituye
+la cualificación de dependencias nativas, tags de wheels y consumidores.
+
+Para registrar las identidades anfitrionas de un lote, desde la raíz:
+
+.. code-block:: bash
+
+   PYTHONPATH=build/toolchain python3 -B -c \
+     'import json, offline_provision as p; print(json.dumps(p.observe_host("brs"), indent=2))'
+
+La autorización debe corresponder al ambiente de instalación efectivo,
+no solamente al ambiente utilizado para adquirir los originales. Las
+pruebas de custodia utilizan fixtures; la instalación de los runtimes
+reales y la cualificación N5 continúan pendientes.

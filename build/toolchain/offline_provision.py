@@ -13,7 +13,7 @@ import tarfile
 import tempfile
 import zipfile
 
-from acquire_x02 import safe_path, selected, sha, verify
+from acquire_x02 import open_original, safe_path, selected, sha, verify
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / 'build/toolchain/x02-lots.json'
@@ -40,7 +40,8 @@ def check_lot(plan, lot, payload, approval, plan_hash):
 
 def load_approval(path, expected):
     """Verifica la identidad comunicada por Dirección antes de leer su JSON."""
-    raw = path.read_bytes()
+    with open_original(path.absolute().parent, path.name) as stream:
+        raw = stream.read()
     if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError('Identidad de adjudicación incorrecta')
     return json.loads(raw)
@@ -55,7 +56,9 @@ def verified_stage(plan, lot, payload, approval, plan_hash):
         for row in rows:
             dest = safe_path(stage, row['file'])
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(safe_path(payload, row['file']), dest)
+            with open_original(payload, row['file']) as original:
+                with dest.open('xb') as copied:
+                    shutil.copyfileobj(original, copied)
         check_lot(plan, lot, stage, approval, plan_hash)
         yield stage
 
@@ -78,7 +81,60 @@ def require_version(args, expected):
         raise ValueError(f'Versión incompatible: {actual}; requerida {expected}')
 
 
+# Los binarios del propio lote no son requisitos de instalación previos.
+HOST_TOOLS = {
+    'brs': ('node', 'npm'),
+    'bsc': ('node', 'npm'),
+    'python_analysis': ('python3.12', 'uv'),
+    'python_diagnostics': ('python3.12', 'uv'),
+    'python_docs': ('python3.12', 'uv'),
+    'dotnet_and_net48': (),
+    'ilspy': ('dotnet',),
+    'plantuml': ('java', 'dot'),
+}
+
+
+def observe_host(lot):
+    """Registra las identidades del anfitrión sin ejecutar consumidores."""
+    if lot not in HOST_TOOLS:
+        raise ValueError('Lote no autorizado')
+    system = platform.freedesktop_os_release()
+    tools = {}
+    for name in HOST_TOOLS[lot]:
+        found = shutil.which(name)
+        if found is None:
+            tools[name] = None
+            continue
+        path = Path(found).resolve(strict=True)
+        tools[name] = {'path': str(path), 'sha256': sha(path)}
+    return {'platform': f'{platform.system().lower()}-{platform.machine()}',
+            'os_id': system.get('ID'), 'os_version': system.get('VERSION_ID'),
+            'libc': list(platform.libc_ver()), 'tools': tools}
+
+
+def check_host_approval(lot, approval):
+    """Exige adjudicación anfitriona vinculada al manifiesto de Dirección."""
+    record = approval.get('hosts', {}).get(lot, {})
+    if record.get('disposition') != 'approved_for_installation':
+        raise ValueError('Falta adjudicación anfitriona de Dirección')
+    for key in ('abi_evidence_sha256', 'provenance_evidence_sha256'):
+        digest = record.get(key, '')
+        if not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+            raise ValueError('Identidad de evidencia anfitriona ausente: ' + key)
+    actual = observe_host(lot)
+    if (actual['platform'] != 'linux-x86_64' or actual['os_id'] != 'debian'
+            or actual['os_version'] != '13'
+            or actual['libc'] != ['glibc', '2.41']):
+        raise ValueError('Plataforma o familia ABI no adjudicada')
+    if any(value is None for value in actual['tools'].values()):
+        raise ValueError('Falta ejecutable anfitrión requerido')
+    if record.get('snapshot') != actual:
+        raise ValueError('Identidad anfitriona distinta de la autorizada')
+    return actual
+
+
 def provision(lot, payload, approval, dest):
+    check_host_approval(lot, approval)
     if os.uname().sysname != 'Linux' or os.uname().machine != 'x86_64':
         raise ValueError('Plataforma no autorizada')
     if platform.libc_ver()[0] != 'glibc':
