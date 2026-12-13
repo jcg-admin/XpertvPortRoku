@@ -1,0 +1,19 @@
+{
+  "source": "Library/Roku/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg",
+  "library_file_id": "file_000000000ba081f5892064f8434355ed",
+  "expected_sdk_sha256": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe",
+  "sdk_status": "not_located_in_current_Library_listing",
+  "net48_status": "verified_bytes_only_pending_admission",
+  "net48_receipt_sha256": "f57b95fe1257d8cd4d5c24c5eb8356da98da772ea39ae96a2e4c64d6c8f3a746",
+  "lot_receipt_sha256": "f58074d45c97c09e93df8f582a8e22f983cb8a2d97db12707b0bd6c74b534c71",
+  "npm_verified_prior": 248,
+  "historical_originals_available_verified": 249,
+  "historical_required": 287,
+  "remaining": 38,
+  "node_host_archive_counted_as_historical": false,
+  "normal_installation_executed": false,
+  "PE_emitted": 0,
+  "prior_Q02_identities": 6,
+  "pending_PE_identities": 4,
+  "python_operational_lock": "not_available_prior_blockers_preserved"
+}

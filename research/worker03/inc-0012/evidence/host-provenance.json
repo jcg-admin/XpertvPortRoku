@@ -1,0 +1,46 @@
+{
+  "scope": "distribution byte correspondence, not host installation authorization",
+  "source_url": "https://nodejs.org/en/blog/release/v22.16.0",
+  "source_date": "2025-05-21",
+  "published_filename": "node-v22.16.0-linux-x64.tar.gz",
+  "published_sha256": "fb870226119d47378fa9c92c4535389c72dae14fcc7b47e6fdcc82c43de5a547",
+  "source_signature_verified": false,
+  "archive_path": "/opt/nvm/.cache/bin/node-v22.16.0-linux-x64/node-v22.16.0-linux-x64.tar.gz",
+  "distribution_comparison_sha256": "69439d39cce7a42958272278898af2ed383e6d3473687545e82ae13678d3a7fe",
+  "node": {
+    "path": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "sha256": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d"
+  },
+  "npm": {
+    "path": "/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/bin/npm-cli.js",
+    "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+  },
+  "host_snapshot": {
+    "platform": "linux-x86_64",
+    "os_id": "debian",
+    "os_version": "13",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "tools": {
+      "node": {
+        "path": "/opt/nvm/versions/node/v22.16.0/bin/node",
+        "sha256": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d"
+      },
+      "npm": {
+        "path": "/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/bin/npm-cli.js",
+        "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7"
+      }
+    }
+  },
+  "npm_version": "10.9.2",
+  "node_version": "v22.16.0",
+  "limitations": [
+    "source checksum recovered from official release page, not a cryptographically verified signature",
+    "all archived files and links match, additional global packages outside npm are not admitted",
+    "group writable regular files; no immutability or hostile concurrent mutation qualification",
+    "native library origin not established by Node distribution",
+    "no automatic host or consumer authorization"
+  ]
+}

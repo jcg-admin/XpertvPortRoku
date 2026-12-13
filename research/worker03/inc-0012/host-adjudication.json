@@ -1,0 +1,12 @@
+{
+  "scope": "observed host identity, compatible technical profile; no real host approval issued",
+  "node_npm_snapshot_matches_both": true,
+  "profile": "XPR-OP-NODE22-NPM10-0001",
+  "worker_host_evidence_sha256": "965704483433334101d6d43e6dd3208ceb10190f47937c3f7bd8427029a22001",
+  "host_provenance_gap": "proposal cites npm distribution receipt as provenance_evidence_sha256, not evidence of Node/npm host origin",
+  "activation_authority": "pending",
+  "limitations": [
+    "observed host binaries and ABI; no online audit",
+    "host and installation paths are specific to each session"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "archive_sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2",
+  "size": 20997929,
+  "package": {
+    "id": "Microsoft.NETFramework.ReferenceAssemblies.net48",
+    "version": "1.0.3",
+    "licenseUrl": "https://github.com/Microsoft/dotnet/blob/master/LICENSE",
+    "projectUrl": "https://github.com/Microsoft/dotnet/tree/master/releases/reference-assemblies"
+  },
+  "members": 374,
+  "crc": "PASS",
+  "dlls": 237,
+  "signature_present": true,
+  "signature_verified": false,
+  "targets_executed": false,
+  "references": {
+    "Bridge": [
+      {
+        "name": "mscorlib",
+        "path": "build/.NETFramework/v4.8/mscorlib.dll",
+        "size": 2731056,
+        "sha256": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9"
+      },
+      {
+        "name": "System",
+        "path": "build/.NETFramework/v4.8/System.dll",
+        "size": 1477168,
+        "sha256": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca"
+      },
+      {
+        "name": "System.Core",
+        "path": "build/.NETFramework/v4.8/System.Core.dll",
+        "size": 256560,
+        "sha256": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2"
+      },
+      {
+        "name": "System.Drawing",
+        "path": "build/.NETFramework/v4.8/System.Drawing.dll",
+        "size": 189696,
+        "sha256": "65a42d3e5bd4508e3c75133cd1967301a84b5dae6698f300cd831ff79c54b611"
+      },
+      {
+        "name": "System.Windows.Forms",
+        "path": "build/.NETFramework/v4.8/System.Windows.Forms.dll",
+        "size": 2472496,
+        "sha256": "0b0bc1f2ebfefe0cf827b2e2a0caa3fb8c772d84df26ab8e40abe98e0f2eb300"
+      },
+      {
+        "name": "System.Web.Extensions",
+        "path": "build/.NETFramework/v4.8/System.Web.Extensions.dll",
+        "size": 1393712,
+        "sha256": "7512218c4a6a83de0cdbb8a25240b8b5ee542f93ff9b31acfbf9f7399394450e"
+      }
+    ],
+    "Installer": [
+      {
+        "name": "mscorlib",
+        "path": "build/.NETFramework/v4.8/mscorlib.dll",
+        "size": 2731056,
+        "sha256": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9"
+      },
+      {
+        "name": "System",
+        "path": "build/.NETFramework/v4.8/System.dll",
+        "size": 1477168,
+        "sha256": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca"
+      },
+      {
+        "name": "System.Core",
+        "path": "build/.NETFramework/v4.8/System.Core.dll",
+        "size": 256560,
+        "sha256": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2"
+      },
+      {
+        "name": "System.Drawing",
+        "path": "build/.NETFramework/v4.8/System.Drawing.dll",
+        "size": 189696,
+        "sha256": "65a42d3e5bd4508e3c75133cd1967301a84b5dae6698f300cd831ff79c54b611"
+      },
+      {
+        "name": "System.Windows.Forms",
+        "path": "build/.NETFramework/v4.8/System.Windows.Forms.dll",
+        "size": 2472496,
+        "sha256": "0b0bc1f2ebfefe0cf827b2e2a0caa3fb8c772d84df26ab8e40abe98e0f2eb300"
+      },
+      {
+        "name": "System.Xml",
+        "path": "build/.NETFramework/v4.8/System.Xml.dll",
+        "size": 925232,
+        "sha256": "00208e20e3d1d520c233e7ffc10e4e56f9e6b3920bf4a971faee864268c7e5a5"
+      },
+      {
+        "name": "System.IO.Compression",
+        "path": "build/.NETFramework/v4.8/System.IO.Compression.dll",
+        "size": 29744,
+        "sha256": "c251b0f18d96251db2326f67cba338903d04dbae2838dd72f537576e84007d8c"
+      }
+    ]
+  },
+  "state": "verified_bytes_pending_admission"
+}

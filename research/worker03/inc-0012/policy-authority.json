@@ -1,0 +1,13 @@
+{
+  "id": "XPR-COORD-0027-BLD07",
+  "baseline": "2ee618bf774ba5f15d9a013ddba1b32bf974fa14",
+  "policy_path": "research/workspace-evolution.json",
+  "policy_sha256": "465ae206cea92c73415cac6c62517a3e8b482449188a96c55587f9559a589ede",
+  "policy_records": 139,
+  "effective_commit": "5a982c389cec4dac49448b258f5254cdfce6db62",
+  "prior_records": 605,
+  "records": 668,
+  "prior_policy_sha256": "a9d579105caff6314fe98d3321b1dc794f6e14d02827e10a41d9b58a38e9ca87",
+  "transition": "Integrate guarded AP implementation and reconcile exact active identities against coord-0026; preserve historical records. No actual lot approvals.",
+  "boundaries": "Local Git identity, not external custody or legal approval"
+}
