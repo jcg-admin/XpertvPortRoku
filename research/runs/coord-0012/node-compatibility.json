@@ -1,0 +1,25 @@
+{
+  "node": "v22.16.0",
+  "npm": "10.9.2",
+  "semver": "7.6.3",
+  "scope": "lock entries excluding root and os restrictions that omit linux; metadata only",
+  "lots": {
+    "brs": {
+      "lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+      "lockVersion": 3,
+      "entries": 187,
+      "nodeConstraints": 133,
+      "npmConstraints": 0,
+      "errors": []
+    },
+    "bsc": {
+      "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+      "lockVersion": 3,
+      "entries": 103,
+      "nodeConstraints": 57,
+      "npmConstraints": 0,
+      "errors": []
+    }
+  },
+  "installation": false
+}
