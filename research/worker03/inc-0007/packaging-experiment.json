@@ -1,0 +1,50 @@
+{
+  "revision": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+  "scope": "packaging only; raw Git blobs without experimental stage mutations, no bsc or MSBuild; not ART-003/ART-004 reproduction or N4 complete",
+  "python": "3.13.5",
+  "zlib": "1.3.1",
+  "runs": [
+    {
+      "run": 1,
+      "entries": 76,
+      "bytes": 1498926,
+      "sha256": "187cb681db69eaa9d7b98220dfb85b74ad6bc39786cdbb719ad0e0207e1db88d",
+      "input_manifest_sha256": "0a0df70056c2cd17c587097d6a27b60a73574c6a714d3447858e821af82fcf5e",
+      "crc": true,
+      "metadata_normalized": true,
+      "original_comparisons": {
+        "XuperTV-v3-fixed.zip": {
+          "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+          "entries": 72,
+          "changed_paths": 22
+        },
+        "XuperTV-vManguangua-fixed.zip": {
+          "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+          "entries": 72,
+          "changed_paths": 17
+        }
+      }
+    },
+    {
+      "run": 2,
+      "entries": 76,
+      "bytes": 1498926,
+      "sha256": "187cb681db69eaa9d7b98220dfb85b74ad6bc39786cdbb719ad0e0207e1db88d",
+      "input_manifest_sha256": "0a0df70056c2cd17c587097d6a27b60a73574c6a714d3447858e821af82fcf5e",
+      "crc": true,
+      "metadata_normalized": true,
+      "original_comparisons": {
+        "XuperTV-v3-fixed.zip": {
+          "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+          "entries": 72,
+          "changed_paths": 22
+        },
+        "XuperTV-vManguangua-fixed.zip": {
+          "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+          "entries": 72,
+          "changed_paths": 17
+        }
+      }
+    }
+  ]
+}

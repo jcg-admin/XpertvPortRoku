@@ -1,0 +1,80 @@
+[
+  {
+    "name": "microsoft.visualstudio.sdk.embedinteroptypes.15.0.36.nupkg",
+    "bytes": 22280,
+    "sha256": "2075176d75b5ce5a5a23b040ae11a26e44417744a09e239f20543bd8fe3a052f",
+    "crc": "pass",
+    "signature_entry": true,
+    "dlls": [],
+    "build_scripts": [
+      "build/Microsoft.VisualStudio.SDK.EmbedInteropTypes.targets"
+    ],
+    "signature_verified": false,
+    "executed": false
+  },
+  {
+    "name": "microsoft.visualstudio.setup.configuration.interop.3.14.2075.nupkg",
+    "bytes": 61239,
+    "sha256": "6b943a809a4b4686470c11c400e94614e3210ca7c58f911bc071e39ed16a305d",
+    "crc": "pass",
+    "signature_entry": true,
+    "dlls": [
+      "lib/net35/Microsoft.VisualStudio.Setup.Configuration.Interop.dll",
+      "lib/netstandard2.1/Microsoft.VisualStudio.Setup.Configuration.Interop.dll"
+    ],
+    "build_scripts": [
+      "build/Microsoft.VisualStudio.Setup.Configuration.Interop.targets"
+    ],
+    "signature_verified": false,
+    "executed": false
+  },
+  {
+    "name": "microsoft.visualstudioeng.microbuild.core.1.0.0.nupkg",
+    "bytes": 23988,
+    "sha256": "d0f72e3d0ff1e935171cfe67c11998703891471be3b2a9bdde45766025f6f844",
+    "crc": "pass",
+    "signature_entry": true,
+    "dlls": [],
+    "build_scripts": [
+      "build/MicroBuild.Plugin.props",
+      "build/Microsoft.VisualStudioEng.MicroBuild.Core.props",
+      "build/Microsoft.VisualStudioEng.MicroBuild.Core.targets",
+      "buildCrossTargeting/Microsoft.VisualStudioEng.MicroBuild.Core.props",
+      "buildCrossTargeting/Microsoft.VisualStudioEng.MicroBuild.Core.targets"
+    ],
+    "signature_verified": false,
+    "executed": false
+  },
+  {
+    "name": "Nerdbank.GitVersioning-3.9.50.tar.gz",
+    "bytes": 455743,
+    "sha256": "0cd4bc257939cc8258176c68f3ff200ce655e9cf8ab2cb5a01ce13fc06d3985a",
+    "file_count": 302,
+    "binary_package_files": [],
+    "license_files": [
+      "Nerdbank.GitVersioning-3.9.50/LICENSE",
+      "Nerdbank.GitVersioning-3.9.50/NOTICE.md"
+    ],
+    "global_json": [
+      "Nerdbank.GitVersioning-3.9.50/global.json"
+    ],
+    "signature_verified": false,
+    "executed": false
+  },
+  {
+    "name": "sourcelink-8.0.0.tar.gz",
+    "bytes": 495764,
+    "sha256": "701c8b963b6b7437419e3466df9327037d0996e6c190f453b49cd234f70e925b",
+    "file_count": 522,
+    "binary_package_files": [],
+    "license_files": [
+      "sourcelink-8.0.0/License.txt",
+      "sourcelink-8.0.0/docs/GitSpec/License.txt"
+    ],
+    "global_json": [
+      "sourcelink-8.0.0/global.json"
+    ],
+    "signature_verified": false,
+    "executed": false
+  }
+]
