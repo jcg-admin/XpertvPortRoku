@@ -1,0 +1,50 @@
+EEEEE
+======================================================================
+ERROR: test_changed_lock_fails (__main__.CandidateTests.test_changed_lock_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c11/local/research/worker03/inc-0004/test_group_candidate.py", line 42, in test_changed_lock_fails
+    target.verify_locked_group('python_analysis',dest,dest/'venv',{})
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'verify_locked_group'
+
+======================================================================
+ERROR: test_group_selection_and_private_environment (__main__.CandidateTests.test_group_selection_and_private_environment) (group='analysis')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c11/local/research/worker03/inc-0004/test_group_candidate.py", line 21, in test_group_selection_and_private_environment
+    target.verify_locked_group(lot,dest,dest/'venv', {'VIRTUAL_ENV':'foreign','PYTHONHOME':'foreign','PYTHONPATH':'foreign'})
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'verify_locked_group'
+
+======================================================================
+ERROR: test_group_selection_and_private_environment (__main__.CandidateTests.test_group_selection_and_private_environment) (group='diagnostics')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c11/local/research/worker03/inc-0004/test_group_candidate.py", line 21, in test_group_selection_and_private_environment
+    target.verify_locked_group(lot,dest,dest/'venv', {'VIRTUAL_ENV':'foreign','PYTHONHOME':'foreign','PYTHONPATH':'foreign'})
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'verify_locked_group'
+
+======================================================================
+ERROR: test_group_selection_and_private_environment (__main__.CandidateTests.test_group_selection_and_private_environment) (group='docs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c11/local/research/worker03/inc-0004/test_group_candidate.py", line 21, in test_group_selection_and_private_environment
+    target.verify_locked_group(lot,dest,dest/'venv', {'VIRTUAL_ENV':'foreign','PYTHONHOME':'foreign','PYTHONPATH':'foreign'})
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'verify_locked_group'
+
+======================================================================
+ERROR: test_locked_failure_is_not_success (__main__.CandidateTests.test_locked_failure_is_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c11/local/research/worker03/inc-0004/test_group_candidate.py", line 52, in test_locked_failure_is_not_success
+    target.verify_locked_group('python_analysis',dest,dest/'venv',{})
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'verify_locked_group'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (errors=5)

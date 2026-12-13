@@ -1,0 +1,81 @@
+{
+  "active_revision": "43ee0c134b077022a2fd040e75dabf980eca6a04",
+  "source_identity_checks": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "expected": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+      "active": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+      "matches": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": {
+      "expected": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "active": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "matches": true
+    }
+  },
+  "callback_cases": [
+    "valid",
+    "wrong-request",
+    "wrong-epoch",
+    "wrong-version",
+    "missing-sid",
+    "old-node",
+    "old-generation",
+    "after-stop",
+    "after-replacement"
+  ],
+  "candidate_RED": [
+    "missing-sid",
+    "wrong-epoch",
+    "wrong-request",
+    "wrong-version"
+  ],
+  "curpos_cases": [
+    "CP01",
+    "CP02",
+    "CP03",
+    "CP04",
+    "CP05",
+    "CP06",
+    "CP07",
+    "CP08",
+    "CP09",
+    "CP10",
+    "CP11",
+    "CP12",
+    "CP13"
+  ],
+  "lease_cases": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07"
+  ],
+  "lease_body_sha_matches": true,
+  "csharp": {
+    "BridgeDirected": {
+      "source_matches": true,
+      "generated_matches": true,
+      "compiled": false,
+      "executed": false
+    },
+    "InstallerDirected": {
+      "source_matches": true,
+      "generated_matches": true,
+      "compiled": false,
+      "executed": false
+    }
+  },
+  "runtime_state": "BLOCKED_X02; no functional execution",
+  "curpos_regeneration": "already verified by coordination; not repeated",
+  "lease_limits": [
+    "qualified BrightScript runtime and actual codec",
+    "candidate renew path after authorized functional RED",
+    "native transport event correlation and monotonic clock qualification",
+    "authenticated protected origin X03",
+    "fresh server remainder confirmed with W02",
+    "no numeric margin set without measurement"
+  ]
+}

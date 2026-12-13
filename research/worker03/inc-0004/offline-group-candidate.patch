@@ -1,0 +1,54 @@
+--- a/build/toolchain/offline_provision.py
++++ b/build/toolchain/offline_provision.py
+@@ -131,6 +131,33 @@
+     if record.get('snapshot') != actual:
+         raise ValueError('Identidad anfitriona distinta de la autorizada')
+     return actual
++
++
++def verify_locked_group(lot, dest, venv, env):
++    """Exige el lock original para un grupo sin depender de los otros."""
++    group = {'python_analysis': 'analysis', 'python_diagnostics': 'diagnostics',
++             'python_docs': 'docs'}[lot]
++    names = ('pyproject.toml', 'uv.lock', '.python-version')
++    project = dest / 'locked-project'
++    project.mkdir()
++    for name in names:
++        shutil.copyfile(ROOT / name, project / name)
++    before = [sha(ROOT / name) for name in names]
++    locked_env = dict(env, UV_PROJECT_ENVIRONMENT=str(venv.resolve()),
++                      UV_CACHE_DIR=str((dest / 'cache').resolve()))
++    for key in ('VIRTUAL_ENV', 'PYTHONHOME', 'PYTHONPATH'):
++        locked_env.pop(key, None)
++    try:
++        run(['uv', 'sync', '--locked', '--offline', '--no-build',
++             '--no-python-downloads', '--only-group', group,
++             '--project', str(project), '--python', 'python3.12'],
++            cwd=project, env=locked_env)
++        run(['uv', 'pip', 'check', '--offline', '--python',
++             str(venv / 'bin/python')], env=locked_env)
++    finally:
++        if (before != [sha(ROOT / name) for name in names] or
++                before != [sha(project / name) for name in names]):
++            raise ValueError('Autoridad Python alterada')
+
+
+ def provision(lot, payload, approval, dest):
+@@ -183,13 +210,16 @@
+                               f"--hash=sha256:{r['hashes']['sha256']}\n"
+                               for r in rows), encoding='utf-8')
+         venv = dest / 'venv'
++        env.update(UV_CACHE_DIR=str((dest / 'cache').resolve()))
++        for key in ('VIRTUAL_ENV', 'PYTHONHOME', 'PYTHONPATH'):
++            env.pop(key, None)
+         run(['uv', 'venv', '--offline', '--python', 'python3.12', str(venv)],
+             env=env)
+         run(['uv', 'pip', 'sync', '--offline', '--no-index', '--find-links',
+              str(payload / 'wheels'), '--require-hashes', '--python',
+              str(venv / 'bin/python'), str(req)], env=env)
+         run(['uv', 'pip', 'check', '--python', str(venv / 'bin/python')], env=env)
+-        # El control agregado uv sync --locked permanece separado.
++        verify_locked_group(lot, dest, venv, env)
+     elif lot == 'dotnet_and_net48':
+         dest.mkdir(parents=True)
+         sdk = dest / 'dotnet'

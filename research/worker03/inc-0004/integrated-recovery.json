@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "ade873bb2c0ecf9260652f9f5647e75bd7ae594dd7a22e6049a2ff959f82c370",
+  "instruction_sha256": "52f70d720873ce00aedae71206e30b3ed91e9f356ec1e29f38985eb4bcb0c4c0",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "members": 18,
+  "checksums": 17,
+  "manifest_entries": 16,
+  "files_verified": 719,
+  "head": "43ee0c134b077022a2fd040e75dabf980eca6a04",
+  "tree": "ad9d0e3173ae8c189980006e9cf2906b11d52712",
+  "bundle_sha256": "f260662bea21e3696f88e8bab0740fc016a41a802110b349c93e2ebd4a26da7f",
+  "local_parent": "51dfc34e0a3a370b62a1b6d28908656c6971ab24",
+  "parent_archive_verified": true,
+  "worker03_ancestor_verified": true,
+  "fsck": "pass",
+  "discrepancies": 0,
+  "toolchain_changed": false
+}

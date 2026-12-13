@@ -1,0 +1,300 @@
+{
+  "authority": {
+    "uv.lock": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+    "pyproject.toml": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+    "build/toolchain/x02-lots.json": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e"
+  },
+  "target": "CPython 3.12.14 Linux x86_64 glibc 2.41; declared filename tags only",
+  "groups": {
+    "analysis": [
+      {
+        "file": "wheels/dncil-1.0.2-py3-none-any.whl",
+        "version": "1.0.2",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/dnfile-0.17.0-py3-none-any.whl",
+        "version": "0.17.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/networkx-3.7-py3-none-any.whl",
+        "version": "3.7",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/pefile-2024.8.26-py3-none-any.whl",
+        "version": "2024.8.26",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      }
+    ],
+    "diagnostics": [
+      {
+        "file": "wheels/m3u8-6.0.0-py3-none-any.whl",
+        "version": "6.0.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+        "version": "7.2.2",
+        "matching_declared_tags": [
+          "cp36-abi3-manylinux2010_x86_64",
+          "cp36-abi3-manylinux_2_12_x86_64",
+          "cp36-abi3-manylinux_2_28_x86_64"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      }
+    ],
+    "docs": [
+      {
+        "file": "wheels/accessible_pygments-0.0.5-py3-none-any.whl",
+        "version": "0.0.5",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/alabaster-1.0.0-py3-none-any.whl",
+        "version": "1.0.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/babel-2.19.0-py3-none-any.whl",
+        "version": "2.19.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/beautifulsoup4-4.15.0-py3-none-any.whl",
+        "version": "4.15.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/certifi-2026.11.20-py3-none-any.whl",
+        "version": "2026.11.20",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/charset_normalizer-3.5.3-py3-none-any.whl",
+        "version": "3.5.3",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/docutils-0.21.2-py3-none-any.whl",
+        "version": "0.21.2",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/furo-2025.9.25-py3-none-any.whl",
+        "version": "2025.9.25",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/idna-3.22-py3-none-any.whl",
+        "version": "3.22",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/imagesize-2.0.1-py3-none-any.whl",
+        "version": "2.0.1",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/jinja2-3.1.6-py3-none-any.whl",
+        "version": "3.1.6",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "version": "3.0.4",
+        "matching_declared_tags": [
+          "cp312-cp312-manylinux2014_x86_64",
+          "cp312-cp312-manylinux_2_17_x86_64",
+          "cp312-cp312-manylinux_2_28_x86_64"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/packaging-26.4-py3-none-any.whl",
+        "version": "26.4",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/pygments-2.21.0-py3-none-any.whl",
+        "version": "2.21.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/requests-2.34.2-py3-none-any.whl",
+        "version": "2.34.2",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/roman_numerals-4.1.0-py3-none-any.whl",
+        "version": "4.1.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/roman_numerals_py-4.1.0-py3-none-any.whl",
+        "version": "4.1.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/snowballstemmer-3.2.1-py3-none-any.whl",
+        "version": "3.2.1",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/soupsieve-4.1.5-py3-none-any.whl",
+        "version": "4.1.5",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/sphinx-8.2.3-py3-none-any.whl",
+        "version": "8.2.3",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/sphinx_basic_ng-1.0.0b2-py3-none-any.whl",
+        "version": "1.0.0b2",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/sphinxcontrib_applehelp-2.0.0-py3-none-any.whl",
+        "version": "2.0.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/sphinxcontrib_devhelp-2.0.0-py3-none-any.whl",
+        "version": "2.0.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl",
+        "version": "2.1.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/sphinxcontrib_jsmath-2.0.0-py3-none-any.whl",
+        "version": "2.0.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/sphinxcontrib_qthelp-2.0.0-py3-none-any.whl",
+        "version": "2.0.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl",
+        "version": "2.0.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/typing_extensions-4.16.0-py3-none-any.whl",
+        "version": "4.16.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      },
+      {
+        "file": "wheels/urllib3-2.8.0-py3-none-any.whl",
+        "version": "2.8.0",
+        "matching_declared_tags": [
+          "py3-none-any"
+        ],
+        "internal_WHEEL_tags": "not_observed_original_absent"
+      }
+    ]
+  }
+}
