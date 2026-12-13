@@ -80,3 +80,13 @@ del cambio y pasan después. El arnés BrightScript queda pendiente por
 falta del simulador. El comportamiento real de la entrega de eventos de
 SceneGraph no se verificó. El aviso nativo de pistas tampoco transporta
 una identidad del ContentNode anterior; comprobar esa frontera en Roku.
+
+Confirmación de intención de audio (inc-0014)
+--------------------------------------------
+
+El menú registra lista y contexto de reproducción; OK revalida ambos.
+Si cambia el significado del cursor se redibuja y se requiere otra
+confirmación. Las opciones TS se basan en inventario observado cuando
+existe, sin reintroducir alternativas de metadatos de variante.
+Se preserva el ciclo rápido sobre inventario actual. Las pruebas usan
+rutinas reales con dobles de Video y Task; no prueban SceneGraph nativo.

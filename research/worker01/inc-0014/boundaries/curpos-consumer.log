@@ -1,0 +1,5 @@
+@{"id":"C01-negative-audio","pending":0,"playCalls":1,"retired":1,"startSec":0}
+@{"id":"C02-negative-variant","pending":0,"playCalls":0,"retired":2,"startSec":0}
+@{"id":"C03-positive-variant","pending":0,"playCalls":0,"retired":2,"startSec":4}
+@{"id":"C04-negative-pending","pending":-1,"playCalls":0,"retired":1,"startSec":0}
+@{"id":"C05-existing-positive-pending","pending":0,"playCalls":1,"retired":1,"startSec":12}

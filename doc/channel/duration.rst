@@ -78,3 +78,13 @@ VodVideoPts y VodPtsSeconds aisladas da PID 256, PTS 3600/8456400 y
 93 s. La identidad de representación no demuestra continuidad PTS
 intermedia. Esto es una estimación, no duración de presentación. Véase
 ``research/worker01/inc-0013/observations/qualification-results.json``.
+
+Frontera de cabeceras (inc-0014)
+--------------------------------
+
+Once casos con dobles de ReadVodRange preservan las observaciones de
+rango y cancelación. Nombres ETag con distinta capitalización pueden
+conservar valores contradictorios en un mapa sensible a mayúsculas;
+el lector actual retiene el último. La representación nativa y política
+de repetición siguen pendientes. No se cambia la corrección de inc-0013
+ni se acredita identidad fuerte o continuidad PTS por ETag coincidente.

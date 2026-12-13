@@ -690,64 +690,74 @@ sub PatchPmtPacket(buf as Object, pktOff as Integer)
         curIdx = curIdx + entryLen
     end while
 
-    if curIdx <> esEnd or audioEntries.Count() <= 1 then return
+    if curIdx <> esEnd then return
+    audioCount = audioEntries.Count()
+    ' Un contexto nuevo con una sola pista conserva el comportamiento previo.
+    if audioCount <= 1 and not m.reportedPmt then return
+    pickIdx = -1
+    if audioCount = 1 then pickIdx = 0
+    if audioCount > 1
+        pickIdx = 0
+        if m.targetAudioIdx >= 0 and m.targetAudioIdx < audioEntries.Count()
+            pickIdx = m.targetAudioIdx
+        else
+            bestRank = 999
+            for i = 0 to audioEntries.Count() - 1
+                r = ProxyAudioPenalty(audioEntries[i].lang)
+                if r = 1000 and i < m.varTokens.Count()
+                    rVar = ProxyAudioPenalty(m.varTokens[i])
+                    if rVar < r then r = rVar
+                end if
+                if r <= 200 and r < bestRank
+                    bestRank = r
+                    pickIdx = i
+                end if
+            end for
+        end if
 
-    pickIdx = 0
-    if m.targetAudioIdx >= 0 and m.targetAudioIdx < audioEntries.Count()
-        pickIdx = m.targetAudioIdx
-    else
-        bestRank = 999
-        for i = 0 to audioEntries.Count() - 1
-            r = ProxyAudioPenalty(audioEntries[i].lang)
-            if r = 1000 and i < m.varTokens.Count()
-                rVar = ProxyAudioPenalty(m.varTokens[i])
-                if rVar < r then r = rVar
-            end if
-            if r <= 200 and r < bestRank
-                bestRank = r
-                pickIdx = i
-            end if
+        w = esStart
+        for each b in keepBytes
+            buf[w] = b
+            w = w + 1
+        end for
+        for each b in audioEntries[pickIdx].bytes
+            buf[w] = b
+            w = w + 1
+        end for
+
+        newSecLen = (w - (secOff + 3)) + 4
+        buf[secOff + 1] = (buf[secOff + 1] and &hF0) or ((newSecLen \ 256) and &h0F)
+        buf[secOff + 2] = newSecLen and &hFF
+
+        crc = ComputeMpeg2Crc32(buf, secOff, w - secOff)
+        buf[w]     = LongToInt((crc \ 16777216&) and &hFF&)
+        buf[w + 1] = LongToInt((crc \ 65536&) and &hFF&)
+        buf[w + 2] = LongToInt((crc \ 256&) and &hFF&)
+        buf[w + 3] = LongToInt(crc and &hFF&)
+        for fill = w + 4 to pktOff + 187
+            buf[fill] = &hFF
         end for
     end if
 
-    if not m.reportedPmt
+    ' Publicar el inventario de la PMT realmente procesada, incluso si
+    ' disminuye a una pista. No emitir avisos repetidos por la misma lista.
+    trackList = []
+    for i = 0 to audioEntries.Count() - 1
+        ae = audioEntries[i]
+        lblCode = ae.lang
+        if (lblCode = "" or lblCode = "und") and i < m.varTokens.Count()
+            lblCode = LCase(m.varTokens[i])
+        end if
+        trackList.Push({ idx: i, pid: ae.pid, lang: lblCode })
+    end for
+    report = FormatJson(trackList)
+    changed = (m.top.detectedTracksJson <> report or m.top.selectedAudioIdx <> pickIdx)
+    if not m.reportedPmt or changed
         m.reportedPmt = true
-        trackList = []
-        for i = 0 to audioEntries.Count() - 1
-            ae = audioEntries[i]
-            lblCode = ae.lang
-            if (lblCode = "" or lblCode = "und") and i < m.varTokens.Count()
-                lblCode = LCase(m.varTokens[i])
-            end if
-            trackList.Push({ idx: i, pid: ae.pid, lang: lblCode })
-        end for
         m.top.selectedAudioIdx = pickIdx
-        m.top.detectedTracksJson = FormatJson(trackList)
-        print "[XuperTsProxy] PMT tracks="; audioEntries.Count(); " pickedIdx="; pickIdx; " lang="; audioEntries[pickIdx].lang; " pid="; audioEntries[pickIdx].pid
+        m.top.detectedTracksJson = report
+        print "[XuperTsProxy] PMT tracks="; audioCount; " pickedIdx="; pickIdx
     end if
-
-    w = esStart
-    for each b in keepBytes
-        buf[w] = b
-        w = w + 1
-    end for
-    for each b in audioEntries[pickIdx].bytes
-        buf[w] = b
-        w = w + 1
-    end for
-
-    newSecLen = (w - (secOff + 3)) + 4
-    buf[secOff + 1] = (buf[secOff + 1] and &hF0) or ((newSecLen \ 256) and &h0F)
-    buf[secOff + 2] = newSecLen and &hFF
-
-    crc = ComputeMpeg2Crc32(buf, secOff, w - secOff)
-    buf[w]     = LongToInt((crc \ 16777216&) and &hFF&)
-    buf[w + 1] = LongToInt((crc \ 65536&) and &hFF&)
-    buf[w + 2] = LongToInt((crc \ 256&) and &hFF&)
-    buf[w + 3] = LongToInt(crc and &hFF&)
-    for fill = w + 4 to pktOff + 187
-        buf[fill] = &hFF
-    end for
 end sub
 
 function ValidDescriptors(buf as Object, cursor as Integer, limit as Integer) as Boolean

@@ -94,3 +94,14 @@ los PID 256 y 257 (eng y spa). Es una comprobación del fixture, no del
 proxy. Faltan ensayos del ciclo de vida de sockets, temporización de STOP,
 lectura y escritura parcial, errores HTTP y cierre con reemplazo simultáneo.
 El arnés de regresión integrado no se ejecutó por falta de brs.
+
+Transiciones de inventario (inc-0014)
+------------------------------------
+
+StreamAndPatch conserva el contexto de tarea al recibir tres bloques.
+La selección y CRC de la PMT emitida permanecen según la política
+existente; el inventario se actualiza al reordenarse o disminuir a una
+pista tras un reporte previo. Una PMT repetida no genera otra publicación
+registrada y una PMT fragmentada se conserva sin reporte parcial.
+El consumidor acepta el reporte vigente del nodo y generación. No se
+acredita atomicidad de SceneGraph ni identidad estable entre productores.

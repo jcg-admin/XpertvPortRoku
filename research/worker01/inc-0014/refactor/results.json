@@ -1,0 +1,257 @@
+{
+  "boundary": "rutinas reales con dobles de socket, Video y nodos visuales",
+  "cases": {
+    "M01": {
+      "expected": {
+        "chosen": "native-a",
+        "manual": true,
+        "submode": ""
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-a",
+        "count": 2,
+        "cursor": 0,
+        "id": "M01",
+        "launches": 0,
+        "manual": true,
+        "submode": "",
+        "target": -1
+      },
+      "pass": true
+    },
+    "M02": {
+      "expected": {
+        "chosen": "native-b",
+        "manual": false,
+        "submode": "audio"
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-b",
+        "count": 2,
+        "cursor": 0,
+        "id": "M02",
+        "launches": 0,
+        "manual": false,
+        "submode": "audio",
+        "target": -1
+      },
+      "pass": true
+    },
+    "M03": {
+      "expected": {
+        "chosen": "native-b",
+        "manual": true,
+        "submode": ""
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-b",
+        "count": 2,
+        "cursor": 0,
+        "id": "M03",
+        "launches": 0,
+        "manual": true,
+        "submode": "",
+        "target": -1
+      },
+      "pass": true
+    },
+    "M04": {
+      "expected": {
+        "chosen": "native-b",
+        "manual": false,
+        "submode": "audio"
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-b",
+        "count": 1,
+        "cursor": 0,
+        "id": "M04",
+        "launches": 0,
+        "manual": false,
+        "submode": "audio",
+        "target": -1
+      },
+      "pass": true
+    },
+    "M05": {
+      "expected": {
+        "chosen": "native-b",
+        "manual": false,
+        "submode": "audio"
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-b",
+        "count": 2,
+        "cursor": 0,
+        "id": "M05",
+        "launches": 0,
+        "manual": false,
+        "submode": "audio",
+        "target": -1
+      },
+      "pass": true
+    },
+    "M06": {
+      "expected": {
+        "chosen": "native-b",
+        "manual": false,
+        "submode": "audio"
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-b",
+        "count": 2,
+        "cursor": 0,
+        "id": "M06",
+        "launches": 0,
+        "manual": false,
+        "submode": "audio",
+        "target": -1
+      },
+      "pass": true
+    },
+    "M07": {
+      "expected": {
+        "launches": 0,
+        "manual": false,
+        "submode": "audio"
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-b",
+        "count": 2,
+        "cursor": 0,
+        "id": "M07",
+        "launches": 0,
+        "manual": false,
+        "submode": "audio",
+        "target": -1
+      },
+      "pass": true
+    },
+    "M08": {
+      "expected": {
+        "launches": 1,
+        "manual": true,
+        "submode": "",
+        "target": 0
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-b",
+        "count": 2,
+        "cursor": 0,
+        "id": "M08",
+        "launches": 1,
+        "manual": true,
+        "submode": "",
+        "target": 0
+      },
+      "pass": true
+    },
+    "M09": {
+      "expected": {
+        "launches": 0,
+        "manual": false,
+        "submode": "audio"
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-b",
+        "count": 1,
+        "cursor": 0,
+        "id": "M09",
+        "launches": 0,
+        "manual": false,
+        "submode": "audio",
+        "target": -1
+      },
+      "pass": true
+    },
+    "M10": {
+      "expected": {
+        "tracks": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 263
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 257
+          }
+        ]
+      },
+      "observed": {
+        "active": 0,
+        "id": "M10",
+        "tracks": [
+          {
+            "idx": 0,
+            "lang": "spa",
+            "pid": 263
+          },
+          {
+            "idx": 1,
+            "lang": "spa",
+            "pid": 257
+          }
+        ]
+      },
+      "pass": true
+    },
+    "M11": {
+      "expected": {
+        "chosen": "native-a",
+        "manual": true,
+        "submode": ""
+      },
+      "observed": {
+        "active": 0,
+        "chosen": "native-a",
+        "count": 0,
+        "cursor": 0,
+        "id": "M11",
+        "launches": 0,
+        "manual": true,
+        "submode": "",
+        "target": -1
+      },
+      "pass": true
+    },
+    "T01": {
+      "emitted": 257,
+      "pass": true,
+      "report": [
+        257,
+        263
+      ],
+      "selected": 0
+    },
+    "T03": {
+      "emitted": 263,
+      "pass": true,
+      "report": [
+        263,
+        257
+      ],
+      "selected": 0
+    },
+    "T05": {
+      "emitted": 263,
+      "pass": true,
+      "report": [
+        263
+      ],
+      "selected": 0
+    }
+  },
+  "failed": 0,
+  "passed": 14
+}

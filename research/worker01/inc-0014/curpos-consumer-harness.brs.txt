@@ -1,0 +1,65 @@
+sub RetireVodSelection()
+    m.retired = m.retired + 1
+end sub
+function PcBridge_LoadHost()
+    return "synthetic.invalid"
+end function
+sub SetVodPlaybackState(state)
+    m.playState = state
+end sub
+sub FlashAV(text)
+end sub
+sub PlayVodUrlAt(idx)
+    m.playCalls = m.playCalls + 1
+end sub
+sub PlayVodUrl()
+    m.playCalls = m.playCalls + 1
+end sub
+sub UpdateVodOsdMeta()
+end sub
+function Hardware_CodecSupported(info, codec)
+    return true
+end function
+sub ObserveMock(field, handler)
+end sub
+function MockBridgeTask()
+    return {ObserveField:ObserveMock}
+end function
+sub InitPosition(value, pending)
+    m.video = {position:value}
+    m.pendingVodSeek = pending
+    m.top = {channelName:"synthetic"}
+    m.spinner = {}
+    m.vodGen = 8
+    m.vodUrlIdx = 0
+    m.tsSelectable = true
+    m.subLangIdx = -1
+    m.retired = 0
+    m.playCalls = 0
+    m.vodVariantIdx = 0
+    m.hardwareInfo = {hevc:false}
+    variant = {urls:["http://synthetic.invalid"], headers:{}, urlHeaders:[{}], codec:"h264", score:20000, audioInfo:"spa"}
+    m.vodVariants = [variant, variant]
+end sub
+sub ShowPosition(id)
+    print "@" + FormatJson({id:id, pending:m.pendingVodSeek, startSec:m.bridgeTask.payload.startSec, retired:m.retired, playCalls:m.playCalls})
+end sub
+sub Main()
+    InitPosition(-1, 0)
+    ApplyAudioChoice({kind:"tsidx", idx:0, label:"synthetic"})
+    TryStartVodViaBridge(m.vodVariants[0])
+    ShowPosition("C01-negative-audio")
+    InitPosition(-1, 0)
+    SwitchVodVariantByIndex(1)
+    ShowPosition("C02-negative-variant")
+    InitPosition(4, 0)
+    SwitchVodVariantByIndex(1)
+    ShowPosition("C03-positive-variant")
+    InitPosition(-1, -1)
+    TryStartVodViaBridge(m.vodVariants[0])
+    ShowPosition("C04-negative-pending")
+    InitPosition(-1, 12)
+    ApplyAudioChoice({kind:"tsidx", idx:0, label:"synthetic"})
+    TryStartVodViaBridge(m.vodVariants[0])
+    ShowPosition("C05-existing-positive-pending")
+end sub
