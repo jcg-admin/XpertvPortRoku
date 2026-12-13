@@ -1,0 +1,366 @@
+diff --git a/build/env.sh b/build/env.sh
+index ed7e27b..c93b379 100644
+--- a/build/env.sh
++++ b/build/env.sh
+@@ -5,2 +5,12 @@ export XPR_CACHE="${XPR_CACHE:-$XPR_TOOLS/cache}"
+-export DOTNET_ROOT="$XPR_TOOLS/dotnet"
+-export XPR_NET48="$XPR_TOOLS/downloads/net48.nupkg"
++# Conciliar primero instalaciones nativas/privadas sin calificarlas.
++_xpr_here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++if command -v python3 >/dev/null && [[ -f "$_xpr_here/toolchain/native_discovery.py" ]]; then
++    if _xpr_sdk=$(python3 -B "$_xpr_here/toolchain/native_discovery.py" \
++        dotnet_and_net48 --select-dotnet); then
++        export DOTNET_ROOT="$_xpr_sdk"
++    fi
++fi
++# Preservar la ruta explícita si no se acredita un SDK exacto.
++export DOTNET_ROOT="${DOTNET_ROOT:-$XPR_TOOLS/dotnet}"
++unset _xpr_here _xpr_sdk
++export XPR_NET48="${XPR_NET48:-$XPR_TOOLS/downloads/net48.nupkg}"
+diff --git a/build/node-tools.sh b/build/node-tools.sh
+index 837c2aa..78dd592 100644
+--- a/build/node-tools.sh
++++ b/build/node-tools.sh
+@@ -2 +2 @@
+-# Instalar en un directorio nuevo, sin alterar herramientas compartidas.
++# Seleccionar un consumidor; mantener la recepción autorizada común.
+@@ -4,19 +4,5 @@ set -euo pipefail
+-# Entrada explícita de aprovisionamiento offline para brs o bsc.
+-if [[ ${1:-} == --offline-lot ]]; then
+-    shift
+-    [[ ${1:-} == brs || ${1:-} == bsc ]] || exit 2
+-    here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+-    exec python3 -B "$here/toolchain/offline_provision.py" "$@"
+-fi
+-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/toolchain" && pwd)
+-dest=${1:?Indicar un directorio nuevo}
+-mkdir "$dest"
+-export npm_config_cache="$(cd "$dest" && pwd)/.cache"
+-for item in bsc:.roku-tools brs:.xpr; do
+-    folder="$dest/${item#*:}"
+-    mkdir "$folder"
+-    cp "$root/${item%:*}"/package{,-lock}.json "$folder"
+-    (cd "$folder" && npm ci --ignore-scripts --no-audit --no-fund &&
+-     npm ls --all --json > installed.json &&
+-     "node_modules/.bin/${item%:*}" --version)
+-done
++[[ $# -ge 2 && ( $2 == brs || $2 == bsc ) ]] || {
++    echo 'Indicar operación explícita y consumidor brs o bsc' >&2; exit 2;
++}
++here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++exec bash "$here/provision.sh" "$@"
+diff --git a/build/provision.sh b/build/provision.sh
+index 6c3a6ea..2ffb79f 100755
+--- a/build/provision.sh
++++ b/build/provision.sh
+@@ -2 +2 @@
+-# Linux x86-64. No ejecuta los artefactos del producto.
++# Operaciones independientes por lote: adquisición no equivale a instalación.
+@@ -4,7 +3,0 @@ set -euo pipefail
+-# La recepción de un lote no exige completar el inventario global.
+-if [[ ${1:-} == --offline-lot ]]; then
+-    shift
+-    here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+-    exec python3 -B "$here/toolchain/offline_provision.py" "$@"
+-fi
+-[[ $(uname -sm) = 'Linux x86_64' ]] || { echo "Se requiere Linux x86-64" >&2; exit 1; }
+@@ -12,22 +5,6 @@ here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+-locks="$here/toolchain"
+-root=$(cd "$here/.." && pwd)
+-parent=$(dirname "$root")
+-for tool in uv cmp curl tar gzip sha256sum sha512sum npm node ffmpeg ffprobe java dot strace ss objdump git; do
+-    command -v "$tool" >/dev/null || { echo "Falta $tool" >&2; exit 1; }
+-done
+-source "$here/env.sh"
+-[[ "$XPR_TOOLS" = /* ]] || { echo "XPR_TOOLS debe ser absoluto" >&2; exit 1; }
+-[[ "$XPR_CACHE" = /* ]] || { echo "XPR_CACHE debe ser absoluto" >&2; exit 1; }
+-[[ $(node --version) = v24.* && $(npm --version) = 11.* ]] || { echo "Se requieren Node 24 y npm 11" >&2; exit 1; }
+-ffmpeg -hide_banner -encoders | grep -w libx264
+-ffprobe -version | sed -n 1p
+-mkdir -p "$XPR_TOOLS"/{downloads,home}
+-cd "$XPR_TOOLS/downloads"
+-fetch() {
+-    local name=$1 url=$2 part
+-    if [[ ! -f "$name" ]]; then
+-        part=$(mktemp "$name.XXXXXXXX")
+-        curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "$url" -o "$part"
+-        echo "$(awk -v file="$name" '$2 == file {print $1}' "$locks/downloads.sha256")  $part" | sha256sum -c -
+-        mv "$part" "$name"
+-    fi
++usage() {
++    printf '%s\n' 'Uso: provision.sh --discover LOTE' \
++        '     provision.sh --acquire-lot LOTE PAYLOAD --report INFORME' \
++        '     provision.sh --verify-lot LOTE PAYLOAD --report INFORME' \
++        '     provision.sh --offline-lot LOTE PAYLOAD APROBACION DESTINO --approval-sha256 HASH [--check-only]' >&2
++    exit 2
+@@ -35,54 +12,21 @@ fetch() {
+-archive=dotnet-sdk-8.0.428-linux-x64.tar.gz
+-fetch "$archive" "https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.428/$archive"
+-fetch net48.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg
+-sha256sum -c "$locks/downloads.sha256"
+-echo "33212bb99a2bf003973d41106c7e8fe94208a12958ff601d4a476be379403c85a7dc9183a6ec64dfb44ded7102965be09f35add1758e68e9251bae7891d7b7bf  $archive" | sha512sum -c -
+-if [[ ! -d "$DOTNET_ROOT" ]]; then
+-    stage=$(mktemp -d "$XPR_TOOLS/sdk.XXXXXXXX")
+-    tar -xzf "$archive" --no-same-owner -C "$stage"
+-    mv -T "$stage" "$DOTNET_ROOT"
+-fi
+-(cd "$DOTNET_ROOT" && sha256sum -c "$locks/compiler.sha256")
+-cd "$root"
+-[[ $(dotnet --version) == 8.0.428 ]] || { echo "SDK incompatible" >&2; exit 1; }
+-dotnet "$DOTNET_ROOT/sdk/8.0.428/Roslyn/bincore/csc.dll" -version
+-unset PYTHONPATH PYTHONHOME VIRTUAL_ENV
+-uv sync --locked --no-build
+-source "$here/env.sh"
+-uv pip check --python "$UV_PROJECT_ENVIRONMENT/bin/python"
+-node_root="$XPR_TOOLS/node"
+-if [[ ! -d "$node_root" ]]; then
+-    stage=$(mktemp -d "$XPR_TOOLS/node.XXXXXXXX")
+-    bash "$here/node-tools.sh" "$stage/node"
+-    mv -T "$stage/node" "$node_root"
+-    rmdir "$stage"
+-fi
+-for item in bsc:.roku-tools brs:.xpr; do
+-    folder="$node_root/${item#*:}"
+-    for file in package.json package-lock.json; do
+-        cmp "$locks/${item%:*}/$file" "$folder/$file"
+-    done
+-    (cd "$folder" && npm ls --all --json --cache "$XPR_CACHE/npm" | cmp installed.json -)
+-    "$folder/node_modules/.bin/${item%:*}" --version
+-    target="$parent/${item#*:}"
+-    if [[ ! -e "$target" ]]; then
+-        ln -sT "$folder" "$target"
+-    elif [[ ! "$target" -ef "$folder" ]]; then
+-        echo "Se conserva $target previo. Para aislamiento completo usar un directorio padre nuevo." >&2
+-    fi
+-done
+-docs="$node_root/.roku-tools"
+-[[ -e "$docs/venv" ]] || ln -sT "$UV_PROJECT_ENVIRONMENT" "$docs/venv"
+-[[ "$docs/venv" -ef "$UV_PROJECT_ENVIRONMENT" ]]
+-jar=plantuml-1.2025.4.jar
+-digest=$(awk -v file="$jar" '$2 == file {print $1}' "$locks/support.sha256")
+-if [[ ! -e "$docs/plantuml.jar" ]]; then
+-    part=$(mktemp "$docs/jar.XXXXXXXX")
+-    curl --proto '=https' --proto-redir '=https' --retry 3 -fsSL "https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/$jar" -o "$part"
+-    echo "$digest  $part" | sha256sum -c -
+-    mv "$part" "$docs/plantuml.jar"
+-fi
+-echo "$digest  $docs/plantuml.jar" | sha256sum -c -
+-java -jar "$docs/plantuml.jar" -testdot
+-uv run --locked --no-build python -I -B build/toolchain/verify.py
+-echo "Activar con source build/env.sh"
++[[ $# -ge 2 ]] || usage
++mode=$1
++lot=$2
++shift 2
++case "$lot" in
++    dotnet_and_net48|brs|bsc|python_analysis|python_diagnostics|python_docs|ilspy|plantuml) ;;
++    *) usage ;;
++esac
++case "$mode" in
++    --discover)
++        [[ $# -eq 0 ]] || usage
++        exec python3 -B "$here/toolchain/native_discovery.py" "$lot" ;;
++    --acquire-lot|--verify-lot)
++        [[ $# -eq 3 && $2 == --report ]] || usage
++        operation=${mode#--}; operation=${operation%-lot}
++        exec python3 -B "$here/toolchain/acquire_x02.py" \
++            "$here/toolchain/x02-lots.json" "$1" "$operation" "$lot" --report "$3" ;;
++    --offline-lot|--install-lot)
++        exec python3 -B "$here/toolchain/offline_provision.py" "$lot" "$@" ;;
++    *) usage ;;
++esac
+diff --git a/build/toolchain/native_discovery.py b/build/toolchain/native_discovery.py
+new file mode 100644
+index 0000000..9eccfe6
+--- /dev/null
++++ b/build/toolchain/native_discovery.py
+@@ -0,0 +1,140 @@
++"""Descubrimiento diagnóstico por consumidor, sin instalar ni autorizar."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++import shutil
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[2]
++LOCKS = ROOT / 'build/toolchain'
++LOTS = {
++    'dotnet_and_net48': (), 'brs': ('node', 'npm', 'brs'),
++    'bsc': ('node', 'npm', 'bsc'), 'python_analysis': ('python3.12', 'uv'),
++    'python_diagnostics': ('python3.12', 'uv'),
++    'python_docs': ('python3.12', 'uv'), 'ilspy': (),
++    'plantuml': ('java', 'dot'),
++}
++EXPECTED = {'node': 'v24.22.3', 'npm': '11.19.1', 'brs': '0.45.0',
++            'bsc': '0.73.9', 'python3.12': 'Python 3.12.14',
++            'uv': 'uv 0.13.9'}
++
++
++def sha(path):
++    with path.open('rb') as stream:
++        return hashlib.file_digest(stream, 'sha256').hexdigest()
++
++
++def probe(executable, flag, env=None):
++    try:
++        proc = subprocess.run([str(executable), flag], cwd=ROOT, env=env,
++                              capture_output=True, text=True, timeout=15)
++        return {'exit': proc.returncode, 'stdout': proc.stdout.strip(),
++                'stderr': proc.stderr.strip()}
++    except (OSError, subprocess.TimeoutExpired) as error:
++        return {'exit': None, 'error': str(error)}
++
++
++def roots():
++    home = Path.home()
++    tools = os.environ.get('XPR_TOOLS', str(ROOT.parent/'.xpr-build'))
++    explicit = os.environ.get('DOTNET_ROOT')
++    found = shutil.which('dotnet')
++    paths = ([Path(explicit)] if explicit else [])
++    paths += [Path(found).resolve().parent] if found else []
++    paths += [Path(tools)/'dotnet'] if tools else []
++    paths += [home/'.dotnet', home/'.local/share/dotnet',
++              Path('/usr/share/dotnet'), Path('/usr/lib/dotnet'),
++              Path('/usr/local/share/dotnet'), Path('/opt/dotnet')]
++    return list(dict.fromkeys(p.resolve() for p in paths))
++
++
++def discover_dotnet():
++    version = json.loads((ROOT/'global.json').read_text())['sdk']['version']
++    locks = [line.split() for line in
++             (LOCKS/'compiler.sha256').read_text().splitlines() if line.strip()]
++    candidates = []
++    for root in roots():
++        exe = root/'dotnet'
++        if not exe.is_file() or not os.access(exe, os.X_OK):
++            continue
++        env = dict(os.environ, DOTNET_ROOT=str(root), DOTNET_NOLOGO='1',
++                   DOTNET_CLI_TELEMETRY_OPTOUT='1')
++        checks = []
++        for digest, name in locks:
++            path = root/name
++            actual = sha(path) if path.is_file() else None
++            checks.append({'path': name, 'expected': digest, 'actual': actual,
++                           'match': actual == digest})
++        probes = {flag: probe(exe, flag, env) for flag in
++                  ('--version', '--list-sdks', '--list-runtimes', '--info')}
++        exact = (probes['--version'].get('exit') == 0 and
++                 probes['--version'].get('stdout') == version and
++                 all(p.get('exit') == 0 for p in probes.values()) and
++                 any(line.split(' ', 1)[0] == version for line in
++                     probes['--list-sdks'].get('stdout', '').splitlines()) and
++                 bool(checks) and all(c['match'] for c in checks))
++        candidates.append({'root': str(root), 'executable': str(exe),
++                           'sha256': sha(exe), 'probes': probes,
++                           'compiler': checks, 'matches_locked_sdk': exact,
++                           'qualified': False})
++    return {'required': version, 'searched_roots': [str(p) for p in roots()],
++            'candidates': candidates,
++            'selected': next((c for c in candidates
++                              if c['matches_locked_sdk']), None)}
++
++
++def discover_tool(name):
++    found = shutil.which(name)
++    tools = Path(os.environ.get('XPR_TOOLS', ROOT.parent/'.xpr-build'))
++    paths = [Path(found)] if found else []
++    paths += [tools/'bin'/name, tools/'venv/bin'/name,
++              Path.home()/'.local/bin'/name]
++    if name in ('node', 'npm'):
++        paths += [tools/'node/bin'/name, Path('/usr/bin')/name,
++                  Path('/usr/local/bin')/name]
++        paths += [p/'bin'/name for p in sorted(
++            (Path.home()/'.nvm/versions/node').glob('v*'))]
++    if name in ('brs', 'bsc'):
++        folder = '.xpr' if name == 'brs' else '.roku-tools'
++        paths += [tools/'node'/folder/'node_modules/.bin'/name,
++                  tools/name/'node_modules/.bin'/name]
++    results = []
++    for path in dict.fromkeys(paths):
++        if not path.is_file() or not os.access(path, os.X_OK):
++            continue
++        result = probe(path, '-V' if name == 'dot' else '--version')
++        results.append({'path': str(path), 'realpath': str(path.resolve()),
++                        'sha256': sha(path.resolve()), 'probe': result,
++                        'exact_version_text': result.get('stdout') ==
++                        EXPECTED.get(name) if name in EXPECTED else None,
++                        'qualified': False})
++    return results
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('lot', choices=LOTS)
++    parser.add_argument('--select-dotnet', action='store_true')
++    args = parser.parse_args()
++    if args.select_dotnet:
++        if args.lot != 'dotnet_and_net48':
++            parser.error('Selección exclusiva de SDK')
++        selected = discover_dotnet()['selected']
++        if selected:
++            print(selected['root'])
++            return 0
++        return 2
++    report = {'lot': args.lot, 'platform': platform.platform(),
++              'libc': list(platform.libc_ver()), 'qualified': False,
++              'tools': {name: discover_tool(name) for name in LOTS[args.lot]}}
++    if args.lot in ('dotnet_and_net48', 'ilspy'):
++        report['dotnet'] = discover_dotnet()
++    print(json.dumps(report, indent=2, ensure_ascii=False))
++    return 0
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/doc/channel/build.rst b/doc/channel/build.rst
+index b114bfd..923e061 100644
+--- a/doc/channel/build.rst
++++ b/doc/channel/build.rst
+@@ -16,2 +16,2 @@ Con los prerrequisitos de :doc:`toolchain`, desde la raíz en Bash::
+-   bash research/bootstrap.sh
+-   bash build/provision.sh
++   bash build/provision.sh --discover dotnet_and_net48
++   # Completar cada lote necesario con la autorización de Dirección.
+diff --git a/doc/channel/toolchain.rst b/doc/channel/toolchain.rst
+index 9035a56..de70e5b 100644
+--- a/doc/channel/toolchain.rst
++++ b/doc/channel/toolchain.rst
+@@ -11 +11,2 @@ libstdc++6, zlib1g, dpkg y libc-bin. Ejecutar sin privilegios::
+-   bash build/provision.sh
++   bash build/provision.sh --discover dotnet_and_net48
++   # Completar cada lote necesario con la autorización de Dirección.
+@@ -224,0 +226,24 @@ reales y la cualificación N5 continúan pendientes.
++
++
++Descubrimiento y restauración por consumidor (candidato AP01–AP03)
++-----------------------------------------------------------------
++
++El descubrimiento es diagnóstico: verifica versión e identidades de
++Roslyn, no sustituye la autorización anfitriona ni cualifica el runtime.
++La adquisición directa usa las URL y hashes fijados, sin exigir otras
++herramientas de producto. Separar adquisición, recepción e instalación::
++
++   bash build/provision.sh --discover dotnet_and_net48
++   bash build/provision.sh --acquire-lot dotnet_and_net48 /ruta/originales --report /ruta/adquisicion.json
++   bash build/provision.sh --verify-lot dotnet_and_net48 /ruta/originales --report /ruta/recepcion.json
++   bash build/provision.sh --offline-lot dotnet_and_net48 /ruta/originales /ruta/aprobacion.json /ruta/destino --approval-sha256 HASH
++   bash build/node-tools.sh --discover brs
++   bash build/node-tools.sh --offline-lot brs /ruta/originales /ruta/aprobacion.json /ruta/brs --approval-sha256 HASH
++
++La entrada histórica sin argumentos no instala automáticamente todo el
++entorno: exige seleccionar un lote. ``research/bootstrap.sh`` reenvía
++los argumentos. Los destinos de instalación son nuevos y deben
++configurarse explícitamente al activar consumidores. Para SDK instalado
++por lote, indicar ``DOTNET_ROOT`` y ``XPR_NET48``; para Node, incorporar
++la ruta del ejecutable cualificado a PATH. No se atribuye a una detección
++nativa equivalencia de los originales ni aprobación de custodia.
+diff --git a/research/bootstrap.sh b/research/bootstrap.sh
+index a7225f6..85b2998 100644
+--- a/research/bootstrap.sh
++++ b/research/bootstrap.sh
+@@ -3 +3 @@ set -eu
+-exec bash "$(dirname "$0")/../build/provision.sh"
++exec bash "$(dirname "$0")/../build/provision.sh" "$@"

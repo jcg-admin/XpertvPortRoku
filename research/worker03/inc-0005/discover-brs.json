@@ -1,0 +1,40 @@
+{
+  "lot": "brs",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "qualified": false,
+  "tools": {
+    "node": [
+      {
+        "path": "/opt/nvm/versions/node/v22.16.0/bin/node",
+        "realpath": "/opt/nvm/versions/node/v22.16.0/bin/node",
+        "sha256": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d",
+        "probe": {
+          "exit": 0,
+          "stdout": "v22.16.0",
+          "stderr": ""
+        },
+        "exact_version_text": false,
+        "qualified": false
+      }
+    ],
+    "npm": [
+      {
+        "path": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+        "realpath": "/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/bin/npm-cli.js",
+        "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+        "probe": {
+          "exit": 0,
+          "stdout": "10.9.2",
+          "stderr": ""
+        },
+        "exact_version_text": false,
+        "qualified": false
+      }
+    ],
+    "brs": []
+  }
+}

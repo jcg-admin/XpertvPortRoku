@@ -1,0 +1,27 @@
+{
+  "assignment": "XPR-W03-A0001",
+  "instruction": "XPR-X02-NATIVE-0011-01 and XPR-W03-NATIVE-0011-01 1.0.0",
+  "local_parent": "ba0f444f09a862e7ea6408b446484a491682437e",
+  "parent_requested": "51dfc34e0a3a370b62a1b6d28908656c6971ab24",
+  "continuity": "inc-0004 already published; no rewrite; inc-0005 proposed pending coordinator acceptance",
+  "reference": "xpr-integrated-0009",
+  "Q01": "AP01-AP03 candidate; 12 fixture tests; real rejection with no destination; discovery no conforming runtime",
+  "Q02": "four PE pending; no new build",
+  "Q03": "consumer runtime blocked; no functional RED/GREEN claimed",
+  "X01": "open",
+  "X02": "open_P0",
+  "X03": "open",
+  "W03-C5-04": "open ABI, native dependencies and wheel tags; no new runtime",
+  "originals": {
+    "verified_private_previous": 34,
+    "new": 0,
+    "missing": 253,
+    "approved": 0
+  },
+  "tests": {
+    "red_failures": 8,
+    "green_pass": 12,
+    "actual_rejection": 1
+  },
+  "canonical": false
+}

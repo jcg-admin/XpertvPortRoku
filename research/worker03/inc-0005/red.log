@@ -1,0 +1,100 @@
+test_approval_failure_propagated (__main__.NativeTests.test_approval_failure_propagated) ... ok
+test_brs_no_dotnet (__main__.NativeTests.test_brs_no_dotnet) ... ok
+test_bsc_independent (__main__.NativeTests.test_bsc_independent) ... FAIL
+test_dotnet_acquisition_no_node (__main__.NativeTests.test_dotnet_acquisition_no_node) ... FAIL
+test_dotnet_outside_path (__main__.NativeTests.test_dotnet_outside_path) ... FAIL
+test_env_preserves_explicit_dotnet (__main__.NativeTests.test_env_preserves_explicit_dotnet) ... FAIL
+test_incompatible_sdk_not_selected (__main__.NativeTests.test_incompatible_sdk_not_selected) ... FAIL
+test_legacy_install_fails_closed (__main__.NativeTests.test_legacy_install_fails_closed) ... ok
+test_network_failure_propagated (__main__.NativeTests.test_network_failure_propagated) ... FAIL
+test_node_rejects_other_lot (__main__.NativeTests.test_node_rejects_other_lot) ... ok
+test_verify_not_install (__main__.NativeTests.test_verify_not_install) ... FAIL
+test_wrong_compiler_not_selected (__main__.NativeTests.test_wrong_compiler_not_selected) ... FAIL
+
+======================================================================
+FAIL: test_bsc_independent (__main__.NativeTests.test_bsc_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-native/evidence/test_native.py", line 92, in test_bsc_independent
+    self.assertEqual(p.returncode,0,p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 127 != 0 : /tmp/tmpc_ria61t/build/node-tools.sh: line 13: mkdir: command not found
+
+
+======================================================================
+FAIL: test_dotnet_acquisition_no_node (__main__.NativeTests.test_dotnet_acquisition_no_node)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-native/evidence/test_native.py", line 82, in test_dotnet_acquisition_no_node
+    self.assertEqual(p.returncode,0,p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Falta uv
+
+
+======================================================================
+FAIL: test_dotnet_outside_path (__main__.NativeTests.test_dotnet_outside_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-native/evidence/test_native.py", line 60, in test_dotnet_outside_path
+    self.assertEqual(p.returncode,0,p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Falta uv
+
+
+======================================================================
+FAIL: test_env_preserves_explicit_dotnet (__main__.NativeTests.test_env_preserves_explicit_dotnet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-native/evidence/test_native.py", line 66, in test_env_preserves_explicit_dotnet
+    self.assertEqual(p.stdout,str(root))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/tmp/tmpaf1pael1/private/dotnet' != '/tmp/tmpaf1pael1/home/custom-dotnet'
+- /tmp/tmpaf1pael1/private/dotnet
+?                  ^^^^^^
++ /tmp/tmpaf1pael1/home/custom-dotnet
+?                  ^^^  +++++++
+
+
+======================================================================
+FAIL: test_incompatible_sdk_not_selected (__main__.NativeTests.test_incompatible_sdk_not_selected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-native/evidence/test_native.py", line 71, in test_incompatible_sdk_not_selected
+    self.assertEqual(p.returncode,0,p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Falta uv
+
+
+======================================================================
+FAIL: test_network_failure_propagated (__main__.NativeTests.test_network_failure_propagated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-native/evidence/test_native.py", line 98, in test_network_failure_propagated
+    self.assertEqual(p.returncode,2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_verify_not_install (__main__.NativeTests.test_verify_not_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-native/evidence/test_native.py", line 114, in test_verify_not_install
+    self.assertEqual(p.returncode,0,p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Falta uv
+
+
+======================================================================
+FAIL: test_wrong_compiler_not_selected (__main__.NativeTests.test_wrong_compiler_not_selected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-native/evidence/test_native.py", line 77, in test_wrong_compiler_not_selected
+    self.assertEqual(p.returncode,0,p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Falta uv
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.227s
+
+FAILED (failures=8)

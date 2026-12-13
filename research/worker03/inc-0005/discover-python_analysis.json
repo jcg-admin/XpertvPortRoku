@@ -1,0 +1,26 @@
+{
+  "lot": "python_analysis",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "qualified": false,
+  "tools": {
+    "python3.12": [],
+    "uv": [
+      {
+        "path": "/opt/pyvenv/bin/uv",
+        "realpath": "/opt/pyvenv/bin/uv",
+        "sha256": "0f5df130fecf3c712e7c67fe1ea635b1d0a8d468242f8caaf4d364ecf31e04e8",
+        "probe": {
+          "exit": 0,
+          "stdout": "uv 0.10.0",
+          "stderr": ""
+        },
+        "exact_version_text": false,
+        "qualified": false
+      }
+    ]
+  }
+}

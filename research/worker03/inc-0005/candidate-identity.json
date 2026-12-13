@@ -1,0 +1,45 @@
+{
+  "reference": "xpr-integrated-0009",
+  "head": "43ee0c134b077022a2fd040e75dabf980eca6a04",
+  "patch_sha256": "1d2ff20e2742c5f1c20b413baf9cad0b43ec64b331356ad7c11911b74967055b",
+  "apply_command": "git apply --unidiff-zero native-provision-candidate.patch",
+  "files": [
+    {
+      "path": "build/env.sh",
+      "before_sha256": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf",
+      "after_sha256": "e88942f933d7092431a7946919c03fa4d0d16629903b16d21fe23f85a8ddcea7"
+    },
+    {
+      "path": "build/node-tools.sh",
+      "before_sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d",
+      "after_sha256": "a883c6ef5235d2cf539b82d85260799d55606c4c37b93d869bce1e598222059b"
+    },
+    {
+      "path": "build/provision.sh",
+      "before_sha256": "e2150f8e9539b57c97bbc67ced7188ccad08a04f9cf2c76c39fabe3b507ab4e3",
+      "after_sha256": "546ef8a1aba11fe83080cddd0e39d5d1a48e3450420d6af925033410ffe217d3"
+    },
+    {
+      "path": "build/toolchain/native_discovery.py",
+      "before_sha256": null,
+      "after_sha256": "09ee4481492824c1181f4692e62f3675732133b6a6cbf263f5844bdc073039a8"
+    },
+    {
+      "path": "doc/channel/build.rst",
+      "before_sha256": "c25cd422186e5c8fd63f35147084ca8cb199c99e23f42bcd6466a377dd53bae7",
+      "after_sha256": "b254665f87877b9c7b335a2adb41e43897af4275406c7c9ba87e68a551526353"
+    },
+    {
+      "path": "doc/channel/toolchain.rst",
+      "before_sha256": "c429101c880e6366a0ce5b1429dacc84f74a0f7a03d0a6d51fa6c13838d390ea",
+      "after_sha256": "ee9aaf4bcebb742c87e9ec5d88485f669f833207c638a7ea2999cecca4ff398c"
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "before_sha256": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c",
+      "after_sha256": "2965ed4b655fb6b6e5b092986b8de7f484ea8e4f11ae98fbb1dc40235560d843"
+    }
+  ],
+  "scope": "proposal_only; active sources unchanged",
+  "locks_unchanged": true
+}
