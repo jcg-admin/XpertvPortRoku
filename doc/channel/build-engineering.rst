@@ -204,3 +204,19 @@ verificar el recurso en el PE emitido y ausencia en Bridge. Los
 offsets históricos no son invariantes de un candidato. Se requiere
 control discriminante de flags y salida de Bridge, además de los
 cinco contratos existentes. BLD03/05/06 parciales; X02 abierta.
+
+Reconstrucción autónoma W01 (coord-0017)
+----------------------------------------
+
+ART-003 y ART-004 se reconstruyeron dos veces desde Git y perfiles
+declarativos, sin consultar los ZIP originales durante la construcción.
+Coordinación reprodujo cuatro salidas idénticas y el informe exacto;
+12 contratos nuevos, siete anteriores y cuatro controles negativos.
+Python 3.13.5, zlib 1.3.1, DEFLATE 6. Se admite la interfaz
+XPR-W01-HIST-ZIP-0001 como candidata de integración. El constructor
+valida su perfil de entrada, no la identidad histórica independiente:
+una fecha DOS modificada genera un ZIP válido de SHA-256 diferente.
+La admisión histórica exige fijar perfil y verificar tamaño y SHA-256
+antes de promover. Channel.zip experimental sigue sujeto a
+XPR-BLD-RESOURCE-0001. No se identifica el entorno histórico exacto
+ni se acredita N4 integral, N5 o ejecución Roku.

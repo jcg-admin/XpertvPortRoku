@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "archive_sha256": "5ff51487221e0554c0cf60822e667b5800c957c54f230a90ee3af49fd6b6928d",
+  "parent": "3c4e71def0b9e58a867e843d29bb7f39597b15a0",
+  "head": "c52648c3d58fc224db22ec9c96d09a601068f5f4",
+  "tree": "e2e923dd699df25c591fe3622cca3f702687fc35",
+  "changes": 21,
+  "checksums": 6,
+  "ownership": "pass",
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "build_authority": {
+    "id": "XPR-W01-BUILD-0015-01",
+    "version": "1.0.0",
+    "sha256": "9f4f65812abd9515efc4833f2535b27b805793a6dc7a5ef64ee67161f2b90bbc"
+  }
+}

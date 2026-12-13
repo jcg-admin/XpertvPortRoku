@@ -1,0 +1,15 @@
+{
+  "case": "valid alternate DOS timestamp",
+  "builder_exit": 0,
+  "candidate": {
+    "entries": 72,
+    "id": "ART-003",
+    "python": "3.13.5",
+    "sha256": "11f8012fb9e4c5ac2f88dd919a0468d23f1f78b76a907b2797a144de6ab927ac",
+    "size": 1473212,
+    "zlib": "1.3.1"
+  },
+  "expected_historical_sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+  "historical_identity_match": false,
+  "interpretation": "Builder validates candidate against supplied profile, not independently approved historical identity. Acceptance gate must bind approved profile hash and verify output before promotion; not a defect of the scoped constructor."
+}

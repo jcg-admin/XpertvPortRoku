@@ -1,0 +1,17 @@
+test_case_collision (__main__.CandidateTests.test_case_collision) ... ok
+test_high_ratio (__main__.CandidateTests.test_high_ratio) ... ok
+test_missing_manifest (__main__.CandidateTests.test_missing_manifest) ... ok
+test_prefix_collision (__main__.CandidateTests.test_prefix_collision) ... ok
+test_valid_candidate (__main__.CandidateTests.test_valid_candidate) ... ok
+test_duplicate_and_case_collision (__main__.ProfileTests.test_duplicate_and_case_collision) ... ok
+test_expansion_limits (__main__.ProfileTests.test_expansion_limits) ... ok
+test_missing_manifest (__main__.ProfileTests.test_missing_manifest) ... ok
+test_source_path_not_member (__main__.ProfileTests.test_source_path_not_member) ... ok
+test_unsupported_flags_and_extras (__main__.ProfileTests.test_unsupported_flags_and_extras) ... ok
+test_valid_profile (__main__.ProfileTests.test_valid_profile) ... ok
+test_wrong_revision (__main__.ProfileTests.test_wrong_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.017s
+
+OK

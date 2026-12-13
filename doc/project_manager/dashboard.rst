@@ -405,3 +405,15 @@ exige verificar PE emitido y ausencia del recurso en Bridge.
 Candidatos MSBuild preparados, no compilados. BLD07 continúa abierto.
 Últimos padres recibidos: W01 inc-0009, W02 inc-0010, W03 inc-0005;
 preservar entregas posteriores. X01--X03 abiertas.
+
+Recepción formal coord-0017
+---------------------------
+
+W01 inc-0010: 20 altas, una modificación, 21 postimágenes. Dos ZIP
+históricos reconstruidos autónomamente, cuatro salidas idénticas.
+12 pruebas nuevas, siete anteriores y cuatro controles negativos
+reproducidos; dos programas dirigidos regenerados, no ejecutados.
+Se admite el contrato candidato histórico y se requiere admisión
+independiente de perfil y salida. BLD07 abierto, PE pendientes.
+Últimos padres recibidos: W01 inc-0010, W02 inc-0010, W03 inc-0005.
+Preservar entregas posteriores. X01 deshabilitada, X02/X03 abiertas.
