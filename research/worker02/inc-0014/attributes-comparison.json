@@ -1,0 +1,162 @@
+[
+  {
+    "label": "Bridge-optimized-1",
+    "msbuild_mvid": "2ceb67a1-80ca-4863-abb0-6d2b43768e07",
+    "direct_mvid": "f8a4b972-1f38-4165-ba0e-7b38668665bf",
+    "assembly_version_equal": true,
+    "attributes_equal": true,
+    "references_equal": true,
+    "attribute_types_msbuild": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ],
+    "attribute_types_direct": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ]
+  },
+  {
+    "label": "Bridge-optimized-2",
+    "msbuild_mvid": "2ceb67a1-80ca-4863-abb0-6d2b43768e07",
+    "direct_mvid": "f8a4b972-1f38-4165-ba0e-7b38668665bf",
+    "assembly_version_equal": true,
+    "attributes_equal": true,
+    "references_equal": true,
+    "attribute_types_msbuild": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ],
+    "attribute_types_direct": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ]
+  },
+  {
+    "label": "Installer-optimized-1",
+    "msbuild_mvid": "d9b3194e-fbc6-4573-883d-9bc6e9ae5d7a",
+    "direct_mvid": "9ab36451-af11-4957-b36d-396d65ed2ba3",
+    "assembly_version_equal": true,
+    "attributes_equal": true,
+    "references_equal": true,
+    "attribute_types_msbuild": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ],
+    "attribute_types_direct": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ]
+  },
+  {
+    "label": "Installer-optimized-2",
+    "msbuild_mvid": "d9b3194e-fbc6-4573-883d-9bc6e9ae5d7a",
+    "direct_mvid": "9ab36451-af11-4957-b36d-396d65ed2ba3",
+    "assembly_version_equal": true,
+    "attributes_equal": true,
+    "references_equal": true,
+    "attribute_types_msbuild": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ],
+    "attribute_types_direct": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ]
+  },
+  {
+    "label": "Bridge-diagnostic-1",
+    "msbuild_mvid": "02cac84b-68f1-423d-9a5b-56efe5282ae4",
+    "direct_mvid": "65c0ecee-06b6-4ec1-bf38-312f16ee023b",
+    "assembly_version_equal": true,
+    "attributes_equal": true,
+    "references_equal": true,
+    "attribute_types_msbuild": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ],
+    "attribute_types_direct": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ]
+  },
+  {
+    "label": "Bridge-diagnostic-2",
+    "msbuild_mvid": "02cac84b-68f1-423d-9a5b-56efe5282ae4",
+    "direct_mvid": "65c0ecee-06b6-4ec1-bf38-312f16ee023b",
+    "assembly_version_equal": true,
+    "attributes_equal": true,
+    "references_equal": true,
+    "attribute_types_msbuild": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ],
+    "attribute_types_direct": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ]
+  },
+  {
+    "label": "Installer-diagnostic-1",
+    "msbuild_mvid": "4a8f1b37-f338-434b-95f3-4fd2b8eac727",
+    "direct_mvid": "93cbb6e5-ef05-4a60-bb72-152b6f123e7a",
+    "assembly_version_equal": true,
+    "attributes_equal": true,
+    "references_equal": true,
+    "attribute_types_msbuild": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ],
+    "attribute_types_direct": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ]
+  },
+  {
+    "label": "Installer-diagnostic-2",
+    "msbuild_mvid": "4a8f1b37-f338-434b-95f3-4fd2b8eac727",
+    "direct_mvid": "93cbb6e5-ef05-4a60-bb72-152b6f123e7a",
+    "assembly_version_equal": true,
+    "attributes_equal": true,
+    "references_equal": true,
+    "attribute_types_msbuild": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ],
+    "attribute_types_direct": [
+      "System.Runtime.CompilerServices.CompilationRelaxationsAttribute",
+      "System.Runtime.CompilerServices.RuntimeCompatibilityAttribute",
+      "System.Diagnostics.DebuggableAttribute",
+      "System.Reflection.AssemblyInformationalVersionAttribute"
+    ]
+  }
+]

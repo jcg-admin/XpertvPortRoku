@@ -480,6 +480,10 @@ namespace XuperTvBridge
 
         private void HandleSession(NetworkStream ns, string rawJson, string reqHost)
         {
+            // La época observada pertenece a esta admisión local. Una operación
+            // retenida no puede reemplazar una sesión admitida después de ella.
+            long admissionEpoch;
+            lock (procLock) admissionEpoch = sessionEpoch;
             if (string.IsNullOrEmpty(ffmpegPath))
             {
                 SendJson(ns, 500, "{\"ok\":false,\"error\":\"ffmpeg_no_encontrado\"}");
@@ -528,12 +532,16 @@ namespace XuperTvBridge
             }
             Dictionary<string, string> defaultHeaders = reqObj.ContainsKey("headers") ? ToStrDict(reqObj["headers"]) : new Dictionary<string, string>();
 
-            Log(string.Format("Solicitud Roku ({0} fuentes)", urls.Count));
-            SetStreamLabel(string.Format("Transmisión activa: preparando {0}...", title));
-
             string audioHints = reqObj.ContainsKey("audioInfo") ? reqObj["audioInfo"] as string : null;
             Stopwatch budget = Stopwatch.StartNew();
-            long owner = KillActiveStream();
+            long owner = KillActiveStream(null, null, admissionEpoch);
+            if (owner < 0 || !CanStart(owner, budget))
+            {
+                SendJson(ns, 409, "{\"ok\":false,\"error\":\"session_expired\"}");
+                return;
+            }
+            Log(string.Format("Solicitud Roku ({0} fuentes)", urls.Count));
+            SetStreamLabel(string.Format("Transmisión activa: preparando {0}...", title));
             string[] encodersToTry = encoderName == "libx264" ? new[] { "libx264" } : new[] { encoderName, "libx264" };
             int maxUrls = Math.Min(urls.Count, 3);
 
@@ -779,13 +787,16 @@ namespace XuperTvBridge
             }
         }
 
-        private long KillActiveStream(long? owner = null, string expectedSid = null)
+        private long KillActiveStream(long? owner = null, string expectedSid = null,
+            long? admissionEpoch = null)
         {
             long epoch;
             Process pToKill = null;
             string dirToClean = null;
             lock (procLock)
             {
+                // La comprobación y el cambio de propietario son atómicos.
+                if (admissionEpoch.HasValue && (!running || admissionEpoch.Value != sessionEpoch)) return -1;
                 // A late stop must not detach the replacement. Legacy stops have no SID.
                 if (expectedSid != null && expectedSid != activeSid) return -1;
                 if (owner.HasValue && owner.Value != sessionEpoch) return sessionEpoch;
