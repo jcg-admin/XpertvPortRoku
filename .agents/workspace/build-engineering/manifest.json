@@ -1,0 +1,150 @@
+{
+  "activity": "build-engineering",
+  "kind": "investigation",
+  "title": "Ingeniería inversa del build",
+  "objective": "Reconstruir y cualificar ART-001 a ART-004",
+  "git": "813c6d8b502fbbba6d437d64f091b8ca40bba360",
+  "scope": "BLD01--BLD07; sin ejecución de originales",
+  "provenance": "Dirección, coord-0014",
+  "experimental_conditions": "Linux, inspección estática, sin SDK ejecutado",
+  "artifacts": [
+    {
+      "id": "build-engineering/.agents/workspace/build-engineering/README.md",
+      "path": ".agents/workspace/build-engineering/README.md",
+      "type": "md",
+      "role": "control o evidencia",
+      "size": 899,
+      "sha256": "53e05fb2b10bf071600ebedcc8c82aa01128e2006fdb1b1e6ed53be701eddb7e",
+      "provenance": "coord-0014",
+      "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/build-engineering/README.md",
+      "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:.agents/workspace/build-engineering/README.md",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/.agents/workspace/build-engineering/assignment.md",
+      "path": ".agents/workspace/build-engineering/assignment.md",
+      "type": "md",
+      "role": "control o evidencia",
+      "size": 1077,
+      "sha256": "19c82d903e94aba28af3022f824237fe5df82fe370e6895060676ecad1fb0a72",
+      "provenance": "coord-0014",
+      "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/build-engineering/assignment.md",
+      "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:.agents/workspace/build-engineering/assignment.md",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/.agents/workspace/build-engineering/findings/result.md",
+      "path": ".agents/workspace/build-engineering/findings/result.md",
+      "type": "md",
+      "role": "control o evidencia",
+      "size": 1857,
+      "sha256": "0290617fbd3fbd2c22e482aa97b4b89448ee6274ca1b22c58025f804546bc80c",
+      "provenance": "coord-0014",
+      "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/build-engineering/findings/result.md",
+      "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:.agents/workspace/build-engineering/findings/result.md",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/research/runs/coord-0014/build-reference-receipt.json",
+      "path": "research/runs/coord-0014/build-reference-receipt.json",
+      "type": "json",
+      "role": "control o evidencia",
+      "size": 8285,
+      "sha256": "a7aa429c528d577dddcd65bb9be52d2a93c2c9501bdb1e70ea5ed501339c4d2d",
+      "provenance": "coord-0014",
+      "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/coord-0014/build-reference-receipt.json",
+      "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:research/runs/coord-0014/build-reference-receipt.json",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/research/runs/coord-0014/documentation-audit.json",
+      "path": "research/runs/coord-0014/documentation-audit.json",
+      "type": "json",
+      "role": "control o evidencia",
+      "size": 2374,
+      "sha256": "500905944689e49981f31673f5ffda2364bc9607fbd8975c00f4da1f62f85647",
+      "provenance": "coord-0014",
+      "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "research/runs/coord-0014/documentation-audit.json",
+      "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:research/runs/coord-0014/documentation-audit.json",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/doc/channel/build-engineering.rst",
+      "path": "doc/channel/build-engineering.rst",
+      "type": "rst",
+      "role": "control o evidencia",
+      "size": 8759,
+      "sha256": "dec300bf20120bc51cc72a549d4669576a5f7b54856ee65e37b29c58294012b9",
+      "provenance": "coord-0014",
+      "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "doc/channel/build-engineering.rst",
+      "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:doc/channel/build-engineering.rst",
+      "access": "public"
+    },
+    {
+      "id": "build-engineering/doc/channel/build-dependencies.rst",
+      "path": "doc/channel/build-dependencies.rst",
+      "type": "rst",
+      "role": "control o evidencia",
+      "size": 3073,
+      "sha256": "a2654794cd1c142f71b3b68f5bba85c751b797d7c3b3d9b5c8459e9667344cca",
+      "provenance": "coord-0014",
+      "revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "doc/channel/build-dependencies.rst",
+      "recovery": "git show b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341:doc/channel/build-dependencies.rst",
+      "access": "public"
+    }
+  ],
+  "integration": {
+    "status": "PRESERVED_AS_EVIDENCE",
+    "commit": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341"
+  },
+  "reproduction": "Leer los registros JSON y recuperar las huellas de Git; aplicar pruebas de build por perfil",
+  "limitations": "No SDK instalado, no Sphinx ejecutado, discrepancia previa del verificador global; no N4 nuevo",
+  "disposition": "PRESERVED_AS_EVIDENCE",
+  "results": "Cinco paquetes recibidos; matriz y tareas documentadas; bytes originales preservados",
+  "references": [
+    "doc/channel/build-engineering.rst",
+    "doc/channel/build-dependencies.rst",
+    "doc/project_manager/dashboard.rst"
+  ],
+  "dependencies": [
+    "build/profile.json",
+    "build/candidates.py",
+    "research/packages.py"
+  ],
+  "evidence": [
+    "research/runs/coord-0014/build-reference-receipt.json",
+    "research/runs/coord-0014/documentation-audit.json",
+    ".agents/workspace/build-engineering/findings/result.md"
+  ],
+  "target_authorities": [
+    "doc/channel/build.rst",
+    "doc/channel/toolchain.rst",
+    "doc/project_manager/dashboard.rst"
+  ],
+  "recovery": [
+    ".agents/workspace/build-engineering/README.md",
+    "research/runs/coord-0014/build-reference-receipt.json",
+    "research/runs/coord-0014/documentation-audit.json"
+  ]
+}

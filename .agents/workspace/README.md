@@ -15,3 +15,5 @@ Desde la raíz usa `source build/env.sh` y `python3 -B research/workspace.py --b
 - [artifact-qualification](artifact-qualification/README.md) · Reproducir y aislar los candidatos
 - [hls-characterization](hls-characterization/README.md) · Evaluar reinicios y despacho implícito
 - [workspace-integrity](workspace-integrity/README.md) · Detectar pérdidas e inclusiones indebidas
+
+- [build-engineering](build-engineering/README.md) · Ingeniería inversa del build y perfiles declarativos
