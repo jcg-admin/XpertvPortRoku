@@ -1,0 +1,65 @@
+{
+  "id": "XPR-BLD-F01",
+  "input_revision": "813c6d8b502fbbba6d437d64f091b8ca40bba360",
+  "doc_files": 77,
+  "agents_files": 78,
+  "doc_last_commit": "43ee0c134b077022a2fd040e75dabf980eca6a04",
+  "agents_last_commit": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "dashboard_last_section": "coord-0006",
+  "workspace": {
+    "preexisting_failure": "Error del workspace: build/node-tools.sh: size",
+    "original_record": {
+      "id": "artifact-qualification/build/node-tools.sh",
+      "path": "build/node-tools.sh",
+      "type": "sh",
+      "role": "revalidación",
+      "size": 593,
+      "sha256": "5dce7afdd5539c1fe3ec2dffa4936a5994c215b2d1dbc924230e36eb20f32e7f",
+      "provenance": "XPR-EXEC-03",
+      "revision": "627d4b1ae6959b101a465d50e24489566412de6d",
+      "status": "verified",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": "build/node-tools.sh",
+      "recovery": "git show HEAD:build/node-tools.sh",
+      "access": "public"
+    },
+    "declared_revision_observed": {
+      "path_present": false,
+      "git_exit_code": 128
+    },
+    "current": {
+      "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d",
+      "bytes": 881
+    },
+    "exact_recovery_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+    "exact_recovery_sha256": "5dce7afdd5539c1fe3ec2dffa4936a5994c215b2d1dbc924230e36eb20f32e7f",
+    "exact_recovery_bytes": 593,
+    "disposition": "historical bytes recoverable; correction to verifier/index pending, original manifest preserved"
+  },
+  "four_originals": [
+    {
+      "path": "XuperTV-Instalador.exe",
+      "sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+      "bytes": 1519104,
+      "historical_baseline_identical": true
+    },
+    {
+      "path": "XuperTV-Puente-PC.exe",
+      "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "bytes": 39424,
+      "historical_baseline_identical": true
+    },
+    {
+      "path": "XuperTV-v3-fixed.zip",
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+      "bytes": 1473212,
+      "historical_baseline_identical": true
+    },
+    {
+      "path": "XuperTV-vManguangua-fixed.zip",
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "bytes": 1480538,
+      "historical_baseline_identical": true
+    }
+  ]
+}

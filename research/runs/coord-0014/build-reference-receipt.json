@@ -1,0 +1,208 @@
+{
+  "id": "XPR-BUILD-REFERENCES-0001",
+  "checkpoint": "coord-0014",
+  "input_revision": "813c6d8b502fbbba6d437d64f091b8ca40bba360",
+  "files": [
+    {
+      "name": "microsoft.visualstudio.sdk.embedinteroptypes.15.0.36.nupkg",
+      "library_path": "/Roku/microsoft.visualstudio.sdk.embedinteroptypes.15.0.36.nupkg",
+      "bytes": 22280,
+      "sha256": "2075176d75b5ce5a5a23b040ae11a26e44417744a09e239f20543bd8fe3a052f",
+      "roundtrip_identical": true,
+      "provenance": "Direction supplied; upstream signature not verified",
+      "eligible_for_automatic_execution": false,
+      "count_as_historical_x02_original": false,
+      "kind": "nuget_package",
+      "id": "Microsoft.VisualStudio.SDK.EmbedInteropTypes",
+      "version": "15.0.36",
+      "license_url": "http://go.microsoft.com/fwlink/?LinkID=614949",
+      "signature_entry_present": true,
+      "signature_verified": false,
+      "crc_pass": true,
+      "members": [
+        "_rels/.rels",
+        "Microsoft.VisualStudio.SDK.EmbedInteropTypes.nuspec",
+        "build/Microsoft.VisualStudio.SDK.EmbedInteropTypes.targets",
+        "[Content_Types].xml",
+        "package/services/metadata/core-properties/5d1841b920a34ccc9fa326ac9a680dcd.psmdcp",
+        ".signature.p7s"
+      ],
+      "dlls": [],
+      "targets_props": [
+        "build/Microsoft.VisualStudio.SDK.EmbedInteropTypes.targets"
+      ],
+      "locator_disposition": "exact_id_version_net46_only"
+    },
+    {
+      "name": "microsoft.visualstudio.setup.configuration.interop.3.14.2075.nupkg",
+      "library_path": "/Roku/microsoft.visualstudio.setup.configuration.interop.3.14.2075.nupkg",
+      "bytes": 61239,
+      "sha256": "6b943a809a4b4686470c11c400e94614e3210ca7c58f911bc071e39ed16a305d",
+      "roundtrip_identical": true,
+      "provenance": "Direction supplied; upstream signature not verified",
+      "eligible_for_automatic_execution": false,
+      "count_as_historical_x02_original": false,
+      "kind": "nuget_package",
+      "id": "Microsoft.VisualStudio.Setup.Configuration.Interop",
+      "version": "3.14.2075",
+      "license_url": "https://go.microsoft.com/fwlink/?linkid=831109",
+      "signature_entry_present": true,
+      "signature_verified": false,
+      "crc_pass": true,
+      "members": [
+        "_rels/.rels",
+        "Microsoft.VisualStudio.Setup.Configuration.Interop.nuspec",
+        "lib/net35/Microsoft.VisualStudio.Setup.Configuration.Interop.dll",
+        "lib/net35/Microsoft.VisualStudio.Setup.Configuration.Interop.xml",
+        "lib/netstandard2.1/Microsoft.VisualStudio.Setup.Configuration.Interop.dll",
+        "lib/netstandard2.1/Microsoft.VisualStudio.Setup.Configuration.Interop.xml",
+        "build/Microsoft.VisualStudio.Setup.Configuration.Interop.targets",
+        "[Content_Types].xml",
+        "package/services/metadata/core-properties/ff4dd83950594c40b2e9fb0469e261de.psmdcp",
+        ".signature.p7s"
+      ],
+      "dlls": [
+        "lib/net35/Microsoft.VisualStudio.Setup.Configuration.Interop.dll",
+        "lib/netstandard2.1/Microsoft.VisualStudio.Setup.Configuration.Interop.dll"
+      ],
+      "targets_props": [
+        "build/Microsoft.VisualStudio.Setup.Configuration.Interop.targets"
+      ],
+      "locator_disposition": "exact_id_version_net46_only"
+    },
+    {
+      "name": "microsoft.visualstudioeng.microbuild.core.1.0.0.nupkg",
+      "library_path": "/Roku/microsoft.visualstudioeng.microbuild.core.1.0.0.nupkg",
+      "bytes": 23988,
+      "sha256": "d0f72e3d0ff1e935171cfe67c11998703891471be3b2a9bdde45766025f6f844",
+      "roundtrip_identical": true,
+      "provenance": "Direction supplied; upstream signature not verified",
+      "eligible_for_automatic_execution": false,
+      "count_as_historical_x02_original": false,
+      "kind": "nuget_package",
+      "id": "Microsoft.VisualStudioEng.MicroBuild.Core",
+      "version": "1.0.0",
+      "license_url": "http://microsoft.mit-license.org/",
+      "signature_entry_present": true,
+      "signature_verified": false,
+      "crc_pass": true,
+      "members": [
+        "_rels/.rels",
+        "Microsoft.VisualStudioEng.MicroBuild.Core.nuspec",
+        "build/MicroBuild.Plugin.props",
+        "build/Microsoft.VisualStudioEng.MicroBuild.Core.props",
+        "build/Microsoft.VisualStudioEng.MicroBuild.Core.targets",
+        "buildCrossTargeting/Microsoft.VisualStudioEng.MicroBuild.Core.props",
+        "buildCrossTargeting/Microsoft.VisualStudioEng.MicroBuild.Core.targets",
+        "[Content_Types].xml",
+        "package/services/metadata/core-properties/aee94252fbb04141b28ae554127a56fc.psmdcp",
+        ".signature.p7s"
+      ],
+      "dlls": [],
+      "targets_props": [
+        "build/MicroBuild.Plugin.props",
+        "build/Microsoft.VisualStudioEng.MicroBuild.Core.props",
+        "build/Microsoft.VisualStudioEng.MicroBuild.Core.targets",
+        "buildCrossTargeting/Microsoft.VisualStudioEng.MicroBuild.Core.props",
+        "buildCrossTargeting/Microsoft.VisualStudioEng.MicroBuild.Core.targets"
+      ],
+      "locator_disposition": "different_id_and_version_no_substitution"
+    },
+    {
+      "name": "Nerdbank.GitVersioning-3.9.50.tar.gz",
+      "library_path": "/Roku/Nerdbank.GitVersioning-3.9.50.tar.gz",
+      "bytes": 455743,
+      "sha256": "0cd4bc257939cc8258176c68f3ff200ce655e9cf8ab2cb5a01ce13fc06d3985a",
+      "roundtrip_identical": true,
+      "provenance": "Direction supplied; upstream signature not verified",
+      "eligible_for_automatic_execution": false,
+      "count_as_historical_x02_original": false,
+      "kind": "source_archive",
+      "members": 343,
+      "regular_files": 302,
+      "links": 0,
+      "global_json": {
+        "sdk": {
+          "version": "9.0.306",
+          "rollForward": "patch",
+          "allowPrerelease": false
+        }
+      },
+      "license_files": [
+        "Nerdbank.GitVersioning-3.9.50/LICENSE"
+      ],
+      "binary_package_members": [],
+      "locator_disposition": "source_only_requires_bootstrap_and_restore"
+    },
+    {
+      "name": "sourcelink-8.0.0.tar.gz",
+      "library_path": "/Roku/sourcelink-8.0.0.tar.gz",
+      "bytes": 495764,
+      "sha256": "701c8b963b6b7437419e3466df9327037d0996e6c190f453b49cd234f70e925b",
+      "roundtrip_identical": true,
+      "provenance": "Direction supplied; upstream signature not verified",
+      "eligible_for_automatic_execution": false,
+      "count_as_historical_x02_original": false,
+      "kind": "source_archive",
+      "members": 631,
+      "regular_files": 522,
+      "links": 0,
+      "global_json": {
+        "tools": {
+          "dotnet": "8.0.100-preview.7.23376.3"
+        },
+        "msbuild-sdks": {
+          "Microsoft.DotNet.Arcade.Sdk": "8.0.0-beta.23451.1",
+          "Microsoft.Build.NoTargets": "3.7.0"
+        }
+      },
+      "license_files": [
+        "sourcelink-8.0.0/License.txt",
+        "sourcelink-8.0.0/docs/GitSpec/License.txt"
+      ],
+      "binary_package_members": [],
+      "locator_disposition": "source_only_not_Microsoft.SourceLink.GitHub_nupkg"
+    }
+  ],
+  "total_bytes": 1059014,
+  "locator_attachment": {
+    "name": "MSBuildLocator-1.11.1.tar.gz",
+    "sha256": "9673a39993e0759ee13458d633bd39191586984dcf86b8ef51b92588b0c72cfe",
+    "target_frameworks": "net46;net8.0",
+    "declared_package_references": [
+      {
+        "id": "Microsoft.SourceLink.GitHub",
+        "version": "8.0.0",
+        "condition": "unconditional"
+      },
+      {
+        "id": "Nerdbank.GitVersioning",
+        "version": "3.9.50",
+        "condition": "unconditional"
+      },
+      {
+        "id": "Microsoft.VisualStudio.Setup.Configuration.Interop",
+        "version": "3.14.2075",
+        "condition": "'$(TargetFramework)'=='net46'"
+      },
+      {
+        "id": "Microsoft.VisualStudio.SDK.EmbedInteropTypes",
+        "version": "15.0.36",
+        "condition": "'$(TargetFramework)'=='net46'"
+      },
+      {
+        "id": "MicroBuild.Core",
+        "version": "0.3.0",
+        "condition": "unconditional"
+      }
+    ],
+    "library_publication": "not requested for prior attachment in this execution"
+  },
+  "limits": [
+    "no NuGet signature verification",
+    "no license acceptance implied",
+    "no extraction or execution of third-party build scripts",
+    "no SDK or net48 supplied",
+    "source archives do not replace binary packages"
+  ]
+}

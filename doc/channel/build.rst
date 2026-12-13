@@ -200,3 +200,12 @@ Sólo se detectaron Microsoft.NETCore.App y Microsoft.AspNetCore.App
 8.0.34, sin Windows nativo ni Windows Forms de .NET Framework 4.8.
 No se hallaron Wine ni Mono. Faltan formularios, procesos en Windows,
 entrega de eventos y reproducción física en Roku.
+
+Ingeniería inversa y build declarativo
+--------------------------------------
+
+coord-0014 amplía explícitamente la investigación a la recuperación
+integral del proceso de construcción de ART-001 a ART-004. Las cadenas,
+perfiles, tareas BLD01--BLD07 y criterios de comparación se documentan
+en :doc:`build-engineering`. No se modifica el procedimiento histórico
+ni se declara un nuevo N4; la vía MSBuild es candidata independiente.

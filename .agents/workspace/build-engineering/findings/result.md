@@ -1,0 +1,26 @@
+# Hallazgos coord-0014
+
+- BLD-F01 (hecho): `research/workspace.py --baseline HEAD` en 813c6d8b502fbbba6d437d64f091b8ca40bba360
+  falla por tamaño de `build/node-tools.sh`. El manifiesto histórico
+  declara 627d4b1ae6959b101a465d50e24489566412de6d, pero esa revisión no contiene la ruta registrada.
+  `git show 5650277f8bdb12a88536b7eaa0b4b86912c12211:build/node-tools.sh` recupera exactamente
+  593 bytes y SHA-256 `5dce7afdd5539c1fe3ec2dffa4936a5994c215b2d1dbc924230e36eb20f32e7f`. El archivo activo tiene
+  881 bytes y huella `4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d`. No se sustituye ninguna
+  huella; corregir el verificador y registrar revisión efectiva mediante TDD.
+- BLD-F02 (hecho): las cinco referencias de Dirección se recuperaron byte
+  a byte desde Library/Roku; tres nupkg pasan CRC y dos TAR son fuentes.
+  MicroBuild 1.0.0 tiene ID distinto de MicroBuild.Core 0.3.0.
+  Evidencia: research/runs/coord-0014/build-reference-receipt.json.
+- BLD-F03 (hecho): el build actual invoca csc.dll directamente con net48;
+  empaqueta con Python y valida con bsc. No hay proyectos .csproj/.sln
+  versionados. Véanse build/profile.json, build/candidates.py y
+  research/packages.py. Los cuatro originales coinciden con la base.
+- BLD-F04 (propuesta): build MSBuild declarativo paralelo, separado por
+  perfil y sin modificar entradas históricas; Source Link y GitVersioning
+  sólo si se verifica la trazabilidad y se adjudican diferencias. Pendiente
+  de SDK, referencias, restauración y pruebas. No atribuir uso histórico.
+- BLD-F05 (hecho): dashboard se había quedado en coord-0006; se añadió
+  conciliación hasta coord-0014. El workspace previo no reflejaba la
+  coordinación posterior. No se acredita render Sphinx sin herramientas.
+
+Disposición: evidencia preservada, propuestas pendientes, X01--X03 abiertas.

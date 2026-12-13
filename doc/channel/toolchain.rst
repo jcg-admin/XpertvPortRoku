@@ -142,7 +142,7 @@ integridad de cada archivo local tras instalar. Consultar
 research/runs/exec05/tools.log y :doc:`../project_manager/continuity/verify`.
 
 Recepción independiente en Chat (X02)
-------------------------------------
+-------------------------------------
 
 La comunicación complementaria 1.0.1 conserva el Assignment XPR-W03-A0001.
 El expediente X02 registra el inventario reconciliado de distribuciones
@@ -172,7 +172,7 @@ originales y compatibilidad efectiva quedan pendientes. No se modifica
 ningún lock ni se sustituye la cualificación de Windows Forms o Roku OS.
 
 Conciliación de recepción y custodia (coord-0007)
-------------------------------------------------
+-------------------------------------------------
 
 Se conserva la interfaz única ``--offline-lot`` y los ocho lotes de
 Coordinación. Las contribuciones de W03 inc-0003 quedan recuperables por
@@ -222,3 +222,18 @@ La autorización debe corresponder al ambiente de instalación efectivo,
 no solamente al ambiente utilizado para adquirir los originales. Las
 pruebas de custodia utilizan fixtures; la instalación de los runtimes
 reales y la cualificación N5 continúan pendientes.
+
+Perfiles operativos y dependencias de construcción (coord-0014)
+----------------------------------------------------------------
+
+XPR-X02-PROFILES-0001 en research/runs/coord-0012 distingue el perfil
+histórico de los perfiles operativos compatibles. La exigencia de las
+versiones exactas anteriores se limita a reproducir la evidencia
+histórica; AP01--AP05 deben conciliar descubrimiento, admisión y
+activación de perfiles. Node 22.16.0 y npm 10.9.2 son candidatos
+adjudicados (190 restricciones Node satisfechas), no instalación
+cualificada. Library es una vía alternativa de custodia, no la única
+fuente de aprovisionamiento. Las interfaces históricas siguen vigentes
+hasta integrar los candidatos con pruebas. Véanse :doc:`build-dependencies`
+y :doc:`build-engineering` para el alcance de MSBuild, Source Link,
+versionamiento y los paquetes recibidos.

@@ -30,6 +30,8 @@ XpertvPortRoku
    channel/lab
    channel/toolchain
    channel/build
+   channel/build-engineering
+   channel/build-dependencies
    channel/groups
    channel/recovery
    channel/pipes

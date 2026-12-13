@@ -335,3 +335,35 @@ XPR-COORD-01 · Integración provisional coord-0006
   efectiva pendientes. Se conservan 130 L5 y 34 L6, sin promociones.
 * Referencia provisional ``xpr-integrated-0004``. No hay promoción
   canónica; se mantienen R01--R05, D01--D05 y Q01--Q03.
+
+XPR-COORD-01 · Conciliación documental coord-0007 a coord-0014
+----------------------------------------------------------------
+
+* coord-0007/0009: custodia y autorización anfitriona X02 reforzadas;
+  33 pruebas de custodia registradas. Instalación real pendiente.
+* coord-0008/0010/0011: confirmaciones bilaterales C02/C03; C06
+  condicionada a ejecución efectiva. 13 casos léxicos adicionales,
+  13 programas CurPos y L01--L07 preparados, sin ejecución productiva.
+* coord-0012: W03 inc-0004/0005, 34 originales recuperados en custodia
+  privada reportada; 21 contratos de candidatos, AP01--AP05 abiertos.
+  Perfiles históricos y operativos separados; 190 restricciones Node
+  satisfechas para candidato Node 22/npm 10; patches no activados.
+* coord-0013: W02 inc-0006/0007, 25 altas, nueve pruebas independientes
+  y dos inspecciones ZIP reproducidas; 14/27 métodos prioritarios con
+  casos preparados, 13 brechas. 130 L5 y 34 L6 sin promoción. Dos
+  fuentes .NET auxiliares en Library; no SDK instalado ni C# ejecutado.
+* coord-0014: :doc:`../channel/build-engineering` y
+  :doc:`../channel/build-dependencies` establecen tareas BLD01--BLD07.
+  Cinco nuevas referencias recibidas, sin ejecución. El workspace
+  build-engineering registra XPR-BLD-F01; verificador global falla
+  por un registro histórico de build/node-tools.sh. La recuperación
+  exacta se localizó en 5650277f, distinta de la revisión declarada, donde la ruta no existe.
+  No se cambia el manifiesto anterior. Debe corregirse el verificador
+  con TDD y conservar ambas identidades. Véase
+  research/runs/coord-0014/documentation-audit.json.
+
+Referencia de entrada: xpr-integrated-0011 (813c6d8b), 784 rutas.
+Referencia de salida: xpr-integrated-0012 (coord-0014), identidad en el
+expediente verificable. W01 inc-0006, W02 inc-0007, W03 inc-0005 son los
+últimos padres recibidos formalmente; no sustituir entregas posteriores.
+X01--X03 abiertas; N5 integral no acreditado, sin promoción canónica.

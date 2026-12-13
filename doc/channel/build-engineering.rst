@@ -1,0 +1,168 @@
+Ingeniería inversa del proceso de construcción
+==============================================
+
+XPR-COORD-01 · coord-0014. El alcance comprende ART-001 a ART-004,
+no sólo su código y comportamiento. Consultar :doc:`provenance`,
+:doc:`assembly`, :doc:`managed`, :doc:`build` y :doc:`toolchain`.
+Las afirmaciones de esta sección distinguen evidencia histórica,
+construcción experimental y propuesta operativa.
+
+Autoridades y fronteras
+-----------------------
+
+* Originales: XuperTV-Instalador.exe, XuperTV-Puente-PC.exe,
+  XuperTV-v3-fixed.zip y XuperTV-vManguangua-fixed.zip. Se verificó
+  igualdad byte a byte respecto de xpr-base-0001. No se ejecutan EXE
+  originales ni se modifica su custodia.
+* Reconstrucción histórica: recuperar el árbol, fuentes, referencias,
+  recursos, atributos PE/CLR, versión y configuración compatibles con
+  cada original. No se conoce el compilador exacto ni se recuperaron
+  proyectos MSBuild originales. La coincidencia de contenido no prueba
+  la procedencia exacta de un proceso de construcción.
+* Reconstrucción experimental: build/profile.json, build/candidates.py,
+  build/recover.sh, build/contracts.py y build/reconcile.py son la
+  autoridad ejecutable actual. Los resultados históricos N4 no se
+  transfieren a otra revisión, toolchain o perfil.
+* Perfil operativo: XPR-X02-PROFILES-0001 permite herramientas
+  compatibles con identidad distinta, verificadas por consumidor.
+  No sustituye los hashes históricos ni acredita reproducibilidad.
+
+Cadena recuperada y dependencias
+--------------------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Artefacto
+     - Entradas y transformaciones verificadas en el código actual
+     - Próxima evidencia
+   * - ART-001, Installer.exe candidato
+     - XuperTvInstaller.cs, Version.cs generado, referencias net48,
+       Channel.zip como recurso lógico XuperTV-v3-fixed.zip.
+       Roslyn directo, WinExe, AnyCPU.
+     - Compilar, inspeccionar recurso y PE, comparar CIL y ejecutar
+       arneses; formularios Windows pendientes.
+   * - ART-002, Bridge.exe candidato
+     - XuperTvBridge.cs, Version.cs generado, referencias net48,
+       System.Web.Extensions; Roslyn directo. FFmpeg es dependencia
+       de ejecución, no una entrada PE integrada por inferencia.
+     - Compilar, inspeccionar PE/CIL, contratos de sesión, HLS y
+       procesos; ejecución Windows pendiente.
+   * - ART-003, alias experimental
+     - manifest, components, images, rsc, source. Python zipfile,
+       DEFLATE nivel 6, fechas normalizadas, validación bsc. Se excluye
+       installer del ZIP. El alias experimental copia Channel.zip.
+     - Comprobar CRC, rutas, bytes, diferencias contra original v3
+       y validación del canal.
+   * - ART-004, alias experimental
+     - Mismo Channel.zip candidato. El original Manguangua tiene
+       identidad propia y coincide con un recurso histórico de ART-001.
+     - Comparar contra su propio original, no inferir igualdad
+       histórica entre ambos ZIP por compartir alias experimental.
+
+El build actual usa los perfiles optimized y diagnostic y opciones
+explícitas de csc.dll (C# 5, determinismo, net48, WinExe, AnyCPU,
+optimización diferenciada). No hay .csproj, .sln ni packages.lock.json
+versionados en la revisión de entrada. La documentación de referencia
+N4 en :doc:`build` conserva dos construcciones independientes de
+9b99313eb59e4a379f64b201be2e922e60f0bf67 por perfil. W03 reprodujo seis
+identidades ZIP (tres nombres por perfil); faltan cuatro PE. Véanse
+research/worker03/inc-0004/q02-pending.json y
+research/runs/exec05/optimized.json y diagnostic.json. Esta revisión no
+repite esas construcciones ni acredita N4 nuevo.
+
+Arquitectura declarativa candidata
+----------------------------------
+
+Considerar MSBuild como coordinador del build, no sólo como soporte
+para MSBuildWorkspace. Probar un proyecto SDK-style aislado para cada
+programa, con lista explícita de fuentes y referencias, net48, C# 5,
+WinExe, AnyCPU, propiedades deterministic y optimize por perfil,
+atributos de versión controlados y el recurso ZIP con nombre lógico
+exacto. Deshabilitar inclusión implícita de fuentes cuando interfiera
+con el conjunto adjudicado. No introducir atributos duplicados ni
+cambiar semántica por defaults del SDK.
+
+El proyecto de empaquetado puede invocar el empaquetador Python existente
+como tarea explícita, con entradas y salidas verificables; no requiere
+convertir BrightScript a C#. Definir dependencia del instalador sobre
+el ZIP exacto y conservar build independiente del puente. Mantener
+separados PackageReference y packages.lock.json operativos, NuGet.Config
+con fuentes autorizadas, global.json por perfil y manifiestos históricos.
+No modificar los locks existentes para acomodar una hipótesis.
+
+MSBuildLocator registra una instalación de MSBuild ya disponible.
+MSBuildWorkspace obtiene compilaciones mediante design-time build; no
+emite por sí solo los cuatro artefactos. Para análisis sin .csproj se
+puede usar CSharpCompilation con las entradas explícitas de Roslyn.
+Para compilar el proyecto declarativo no es obligatorio Locator:
+puede utilizarse dotnet build o dotnet msbuild. Locator es pertinente
+para un consumidor que hospeda MSBuild. Source Link vincula documentos
+de depuración con una revisión de fuentes; Nerdbank.GitVersioning
+vincula versionamiento con Git. Ambos son candidatos a trazabilidad,
+no evidencia de su uso histórico. El perfil actual utiliza -debug- y
+atributos de versión propios: introducir PDB o atributos nuevos cambia
+las salidas y requiere un perfil separado. MicroBuild sólo se admite
+si una necesidad concreta de targets/plugins lo justifica.
+
+Condiciones de aceptación del candidato
+----------------------------------------
+
+1. Registrar cada entrada, versión, fuente, hash, licencia, TFM, ABI y
+   dependencia transitiva; preservar el perfil histórico.
+2. Comparar lista de fuentes, referencias, opciones efectivas, recursos
+   y salida de compilador entre Roslyn directo y MSBuild. Comparar CIL,
+   metadatos PE, entradas ZIP, CRC y recursos. Una diferencia debe tener
+   disposición explícita; no se exige falsamente igualdad entre perfiles.
+3. Ejecutar TDD discriminante y dos builds independientes de la misma
+   revisión/perfil, con salidas y entornos aislados. Registrar manifest,
+   hashes, SBOM, diagnósticos y diferencias. N4 sólo por artefacto y
+   perfil realmente comparados. Separar N5 funcional y fronteras nativas.
+4. No usar Design-Time Build o targets NuGet no inspeccionados como si
+   fueran sólo lectura: pueden ejecutar tareas. No cargar paquetes
+   externos antes de verificar procedencia, licencia y autorización.
+5. No promover a producción, ejecutar originales, realizar OTA,
+   instalación en Roku ni publicación remota en este encargo.
+
+Tareas de continuidad
+----------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - ID / responsable vigente
+     - Entregable y criterio observable
+     - Estado
+   * - BLD01 / W03 Q02, W01 R01--R05, W02 D01--D05
+     - Matriz por ART, A/B/C, entradas, opciones, recursos y orígenes.
+       Completar evidencia faltante de compilador y empaquetador;
+       documentar qué no se puede inferir.
+     - Parcial; base documentada aquí.
+   * - BLD02 / W03 Q01
+     - Resolver AP01--AP05; perfil operativo aislado y dependencias
+       restaurables, incluyendo net48 y SDK compatibles.
+     - Abierto; candidato no activado.
+   * - BLD03 / W03 Q02 y W02 D01--D05
+     - Candidato MSBuild SDK-style separado; contrastar opciones,
+       CIL, PE y recurso contra Roslyn directo.
+     - Propuesto; preparar y verificar precondiciones sin migración.
+   * - BLD04 / W01 y W03 Q02
+     - Contrato de empaquetado y dependencia del Installer sobre el
+       ZIP exacto; comparar alias y originales separadamente.
+     - Parcial; seis identidades ZIP históricas reproducidas.
+   * - BLD05 / W03 Q02
+     - Cuatro PE históricos pendientes (dos por perfil), y después
+       dos construcciones independientes por perfil operativo.
+     - Bloqueos por consumidor; no confundir con N4 anterior.
+   * - BLD06 / W02 y W03 Q03
+     - Cualificar análisis Roslyn, Locator/Workspace si corresponde,
+       Source Link y versionamiento, más regresiones reales.
+     - Abierto; no atribuir L6/N5 a análisis estático.
+   * - BLD07 / Coordinación y W03 Q03
+     - Resolver XPR-BLD-F01 mediante TDD y recuperación versionada;
+       actualizar doc/ y workspace en cada entrega efectiva.
+     - Abierto; bytes históricos recuperados, verificador global falla.
+
+No se generan asignaciones nuevas: las tareas refinan R01--R05,
+D01--D05 y Q01--Q03. La ausencia de SDK bloquea compilaciones, no la
+preparación independiente de contratos, inventarios y empaquetado.
