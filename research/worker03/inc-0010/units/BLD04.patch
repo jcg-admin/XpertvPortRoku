@@ -1,0 +1,259 @@
+diff --git a/.agents/workspace/build-engineering/findings/worker03-inc0010-package.md b/.agents/workspace/build-engineering/findings/worker03-inc0010-package.md
+new file mode 100644
+index 0000000..d4c4395
+--- /dev/null
++++ b/.agents/workspace/build-engineering/findings/worker03-inc0010-package.md
+@@ -0,0 +1,10 @@
++# BLD04 — Fachada y empaquetado experimental
++
++Se conserva exclusivamente el target histórico de W01. La nueva fachada
++traduce los nombres de artefacto y delega en build/historical-zip.sh;
++no reconstruye perfiles ni verifica una segunda vez la admisión histórica.
++El empaquetado experimental verifica la autorización recibida, su revisión,
++perfil, entradas, tamaño y hash final; usa staging privado y publicación
++exclusiva. La propuesta de entradas del experimento coord-0020 requiere
++adjudicación externa. No se repitieron los ZIP históricos; no se ejecutó
++bsc, brs ni MSBuild. Evidencias y pruebas: W03 inc-0010.
+diff --git a/build/declarative/Package.proj b/build/declarative/Package.proj
+new file mode 100644
+index 0000000..e026229
+--- /dev/null
++++ b/build/declarative/Package.proj
+@@ -0,0 +1,7 @@
++<Project DefaultTargets="PackageChannel">
++  <!-- Fachada opcional; Python no necesita MSBuild. -->
++  <Target Name="PackageChannel">
++    <Error Condition="'$(XprPython)' == '' or '$(XprStage)' == '' or '$(XprChannelZip)' == '' or '$(XprAuthorization)' == '' or '$(XprAuthorizationSha256)' == '' or '$(XprRevision)' == '' or '$(XprProfile)' == ''" Text="Faltan entradas o adjudicación del empaquetado." />
++    <Exec Command="&quot;$(XprPython)&quot; &quot;$(MSBuildThisFileDirectory)package_channel.py&quot; &quot;$(XprStage)&quot; &quot;$(XprChannelZip)&quot; &quot;$(XprAuthorization)&quot; --authorization-sha256 &quot;$(XprAuthorizationSha256)&quot; --revision &quot;$(XprRevision)&quot; --profile &quot;$(XprProfile)&quot;" />
++  </Target>
++</Project>
+diff --git a/build/declarative/package_channel.py b/build/declarative/package_channel.py
+new file mode 100644
+index 0000000..83d61be
+--- /dev/null
++++ b/build/declarative/package_channel.py
+@@ -0,0 +1,100 @@
++"""Fachada del target histórico activo y empaquetado experimental admitido."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++import zipfile
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT/'research'))
++import packages
++
++
++def identity(data):
++    return {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
++
++
++def inventory(stage):
++    return {name: {'size': len(data), 'sha256': identity(data)['sha256']}
++            for name, data in packages.members(stage)}
++
++
++def historical(name, output):
++    """Sólo traduce la interfaz: W01 conserva construcción y aceptación."""
++    artifacts = dict(zip(packages.REFERENCES, ('ART-003', 'ART-004')))
++    if name not in artifacts:
++        raise ValueError('Perfil histórico no reconocido')
++    subprocess.run(['bash', str(ROOT/'build/historical-zip.sh'), artifacts[name],
++                    str(Path(output).absolute())], check=True)
++
++
++def pack(stage, output, authorization, digest, revision, profile):
++    stage, output, authorization = (Path(p).absolute() for p in
++                                     (stage, output, authorization))
++    for path in (stage, output, authorization):
++        if path.resolve() != path:
++            raise ValueError(f'Ruta indirecta: {path}')
++    if not stage.is_dir() or not output.parent.is_dir():
++        raise ValueError('Se requieren directorios existentes')
++    if output.is_relative_to(stage) or output.exists():
++        raise ValueError('Destino nuevo externo al staging requerido')
++    raw = authorization.read_bytes()
++    if not re.fullmatch('[a-f0-9]{64}', digest) or identity(raw)['sha256'] != digest:
++        raise ValueError('Identidad de autorización distinta')
++    record = json.loads(raw)
++    if not re.fullmatch('[a-f0-9]{40}', revision) or (record['revision'], record['profile']) != (revision, profile):
++        raise ValueError('Revisión o perfil no autorizado')
++    subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor',
++                    revision, 'HEAD'], check=True)
++    expected = record['inputs']
++    if inventory(stage) != expected:
++        raise ValueError('Identidades de entrada distintas')
++    # Copiar sólo miembros adjudicados y verificar nuevamente en privado.
++    with TemporaryDirectory(dir=output.parent) as directory:
++        private = Path(directory)/'inputs'; private.mkdir()
++        for name, data in packages.members(stage):
++            dest = private/name
++            dest.parent.mkdir(parents=True, exist_ok=True)
++            dest.write_bytes(data)
++        if inventory(private) != expected:
++            raise ValueError('Identidades de entrada privadas distintas')
++        temporary = Path(directory)/'Channel.zip'
++        packages.build(private, temporary)
++        with zipfile.ZipFile(temporary) as archive:
++            if archive.testzip() is not None:
++                raise ValueError('CRC incorrecto')
++            names = archive.namelist()
++            if len(names) != len(set(names)):
++                raise ValueError('Entradas duplicadas')
++            actual = {name: {'size': len(data), 'sha256': identity(data)['sha256']}
++                      for name in names for data in [archive.read(name)]}
++            if actual != expected:
++                raise ValueError('Contenido ZIP distinto de entradas')
++        actual = identity(temporary.read_bytes())
++        if actual != record['output']:
++            raise ValueError('Identidad de salida distinta')
++        # Enlace exclusivo en el mismo sistema de archivos: no reemplazo.
++        os.link(temporary, output)
++    return actual
++
++
++if __name__ == '__main__':
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('stage', nargs='?'); p.add_argument('output', nargs='?')
++    p.add_argument('authorization', nargs='?')
++    p.add_argument('--authorization-sha256'); p.add_argument('--revision'); p.add_argument('--profile')
++    p.add_argument('--historical', choices=packages.REFERENCES); p.add_argument('--destination')
++    a = p.parse_args()
++    if a.historical:
++        if not a.destination or any((a.stage,a.output,a.authorization,a.authorization_sha256,a.revision,a.profile)):
++            p.error('Indicar únicamente perfil histórico y destino')
++        historical(a.historical,a.destination)
++    else:
++        if not all((a.stage,a.output,a.authorization,a.authorization_sha256,a.revision,a.profile)) or a.destination:
++            p.error('Indicar staging, destino, autorización, digest, revisión y perfil')
++        print(json.dumps(pack(a.stage,a.output,a.authorization,a.authorization_sha256,a.revision,a.profile)))
+diff --git a/build/declarative/test_package_facade.py b/build/declarative/test_package_facade.py
+new file mode 100644
+index 0000000..3c63edc
+--- /dev/null
++++ b/build/declarative/test_package_facade.py
+@@ -0,0 +1,88 @@
++"""Contratos de fachada sin repetir las construcciones históricas."""
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++from unittest.mock import patch
++import package_channel as target
++
++
++class PackageTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.root = Path(self.tmp.name)
++        self.stage = self.root/'stage'; self.stage.mkdir()
++        for name in ('manifest','components/a.xml','images/a.png','rsc/a.dat','source/a.brs'):
++            path = self.stage/name; path.parent.mkdir(exist_ok=True); path.write_bytes(name.encode())
++        self.output = self.root/'Channel.zip'
++        self.auth = self.root/'authorization.json'
++        expected = self.root/'fixture.zip'
++        target.packages.build(self.stage, expected)
++        self.revision = subprocess.check_output(['git','-C',str(target.ROOT),'rev-parse','HEAD'],text=True).strip()
++        self.profile = 'experimental-fixture'
++        self.auth.write_text(json.dumps({'revision':self.revision,'profile':self.profile,
++            'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
++        self.digest = hashlib.sha256(self.auth.read_bytes()).hexdigest()
++
++    def run_pack(self, digest=None, revision=None, profile=None):
++        return target.pack(self.stage,self.output,self.auth,digest or self.digest,revision or self.revision,profile or self.profile)
++
++    def test_delegate_exact_once(self):
++        with patch.object(target.subprocess,'run') as run:
++            target.historical('XuperTV-v3-fixed.zip',self.output)
++        run.assert_called_once_with(['bash',str(target.ROOT/'build/historical-zip.sh'),'ART-003',str(self.output)],check=True)
++
++    def test_delegate_propagates_failure(self):
++        with patch.object(target.subprocess,'run',side_effect=subprocess.CalledProcessError(2,'target')):
++            with self.assertRaises(subprocess.CalledProcessError):
++                target.historical('XuperTV-vManguangua-fixed.zip',self.output)
++
++    def test_unknown_historical(self):
++        with self.assertRaises(ValueError): target.historical('Channel.zip',self.output)
++
++    def test_experimental_success(self):
++        self.assertEqual(self.run_pack(),json.loads(self.auth.read_text())['output'])
++        self.assertTrue(self.output.is_file())
++
++    def test_wrong_digest(self):
++        with self.assertRaisesRegex(ValueError,'autorización'): self.run_pack('0'*64)
++        self.assertFalse(self.output.exists())
++
++    def test_wrong_revision_or_profile(self):
++        for kwargs in ({'revision':'b'*40},{'profile':'other'}):
++            with self.assertRaisesRegex(ValueError,'perfil'): self.run_pack(**kwargs)
++        self.assertFalse(self.output.exists())
++
++    def test_wrong_input(self):
++        (self.stage/'manifest').write_bytes(b'changed')
++        with self.assertRaisesRegex(ValueError,'entrada'): self.run_pack()
++        self.assertFalse(self.output.exists())
++
++    def test_wrong_result_size(self):
++        auth=json.loads(self.auth.read_text()); auth['output']['bytes']+=1
++        self.auth.write_text(json.dumps(auth))
++        with self.assertRaisesRegex(ValueError,'salida'): self.run_pack(hashlib.sha256(self.auth.read_bytes()).hexdigest())
++        self.assertFalse(self.output.exists())
++
++    def test_occupied(self):
++        self.output.write_bytes(b'occupied')
++        with self.assertRaises(ValueError): self.run_pack()
++        self.assertEqual(self.output.read_bytes(),b'occupied')
++
++    def test_failed_write(self):
++        def fail(stage, output):
++            output.write_bytes(b'partial'); raise OSError('write')
++        with patch.object(target.packages,'build',side_effect=fail):
++            with self.assertRaises(OSError): self.run_pack()
++        self.assertFalse(self.output.exists())
++
++    def test_symlink_input(self):
++        file=self.stage/'rsc/a.dat'; data=file.read_bytes(); file.unlink()
++        outside=self.root/'external'; outside.write_bytes(data); file.symlink_to(outside)
++        with self.assertRaises(ValueError): self.run_pack()
++        self.assertFalse(self.output.exists())
++
++if __name__=='__main__': unittest.main()
+diff --git a/doc/channel/package-admission.rst b/doc/channel/package-admission.rst
+new file mode 100644
+index 0000000..6711a9a
+--- /dev/null
++++ b/doc/channel/package-admission.rst
+@@ -0,0 +1,24 @@
++:orphan:
++
++Fachada de empaquetado y admisión experimental
++=============================================
++
++XPR-W03-BUILD-0021-01, propuesta independiente BLD04. La interfaz
++``package_channel.py --historical NOMBRE --destination DESTINO`` delega
++exclusivamente en ``build/historical-zip.sh``. El constructor y la
++admisión históricos pertenecen a Worker-01; no se repiten sus políticas.
++No se ejecutaron nuevas construcciones históricas.
++
++Para Channel.zip experimental, el target Python reutiliza
++``research/packages.py``. Requiere un manifiesto de entradas y salida
++adjudicado externamente: revisión ancestral, perfil, entradas con tamaño
++y SHA-256, tamaño y SHA-256 final. La identidad del manifiesto se comunica
++por separado. Copia y verifica las entradas en staging privado; valida
++CRC, multiplicidad, contenido y salida; publica sin reemplazo. La
++fachada Package.proj es opcional y no se evaluó mediante MSBuild.
++
++Se obtuvo un ZIP experimental de 1,498,949 bytes para la revisión
++74992ee0e19e53abe13d359ea3be6316f422666b, versión 2.0.50. Su hash coincide
++con coord-0020. El manifiesto de entradas es una propuesta experimental,
++no una autorización independiente emitida por Coordinación. Pendientes:
++adjudicar entradas y ejecutar las validaciones del consumidor.

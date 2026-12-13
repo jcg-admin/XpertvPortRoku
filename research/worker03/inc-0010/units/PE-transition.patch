@@ -1,0 +1,33 @@
+--- a/research/workspace-evolution.json
++++ b/research/workspace-evolution.json
+@@ -2809,6 +2809,30 @@
+         "sha256": "f45aa2858b992b844b84754980109f7b5c961ac225e0433365c449d046c8f871"
+       },
+       "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
++    },
++    {
++      "id": "desktop-build-resource/coord-0019/research/worker02/inc-0011/output_contract.py",
++      "record": {
++        "id": "desktop-build-resource/coord-0019/research/worker02/inc-0011/output_contract.py",
++        "path": "research/worker02/inc-0011/output_contract.py",
++        "type": "py",
++        "role": "evidence",
++        "size": 3198,
++        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
++        "provenance": "coord-0019",
++        "revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": "research/worker02/inc-0011/output_contract.py",
++        "recovery": "git show e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4:research/worker02/inc-0011/output_contract.py",
++        "access": "public"
++      },
++      "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
++      "active": {
++        "size": 4277,
++        "sha256": "a30ec8ded92007ae99dda92c7756cc57878ae6ff30597f827277b58a0b463d61"
++      },
++      "basis": "Propuesta W03 inc-0010 F02; requiere adjudicacion W02 y Coordinacion"
+     }
+   ]
+ }

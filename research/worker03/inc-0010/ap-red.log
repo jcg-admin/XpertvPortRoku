@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_legacy_provision_guidance (test_legacy_interfaces.Legacy.test_legacy_provision_guidance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/ap/build/toolchain/test_legacy_interfaces.py", line 22, in test_legacy_provision_guidance
+    self.assertIn('sin argumentos no instala', result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'sin argumentos no instala' not found in 'Uso: provision.sh --discover LOTE\n     provision.sh --acquire-lot LOTE PAYLOAD --report INFORME\n     provision.sh --verify-lot LOTE PAYLOAD --report INFORME\n     provision.sh --offline-lot LOTE PAYLOAD APROBACION DESTINO --approval-sha256 HASH [--check-only]\n'
+
+======================================================================
+FAIL: test_node_legacy_guidance (test_legacy_interfaces.Legacy.test_node_legacy_guidance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/ap/build/toolchain/test_legacy_interfaces.py", line 27, in test_node_legacy_guidance
+    self.assertIn('DESTINO legacy', result.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'DESTINO legacy' not found in 'Indicar operación explícita y consumidor brs o bsc\n'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+FAILED (failures=2)

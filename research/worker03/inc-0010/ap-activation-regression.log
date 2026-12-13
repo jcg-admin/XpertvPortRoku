@@ -1,0 +1,18 @@
+.....E.
+======================================================================
+ERROR: test_operational_activation (test_activation.ActivationTests.test_operational_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/ap/research/worker03/inc-0006/test_activation.py", line 33, in test_operational_activation
+    result = self.check()
+  File "/mnt/data/xpr-c21/ap/research/worker03/inc-0006/test_activation.py", line 29, in check
+    return target.exports({'activation': {'brs': self.record}})
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-c21/ap/build/toolchain/native_activation.py", line 89, in exports
+    raise ValueError('Resolución PATH no autorizada: ' + name)
+ValueError: Resolución PATH no autorizada: node
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+FAILED (errors=1)

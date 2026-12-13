@@ -1,0 +1,76 @@
+{
+  "ap": {
+    "ids": [
+      "AP01-AP05"
+    ],
+    "head": "9ee33120be14413b1aa0f069beaaecce8c2729fb",
+    "registrations": [
+      {
+        "revision": "782355d232072e0556e69e6fd4add1cc4f016276",
+        "prior_records": 40,
+        "new_records": 14,
+        "sha256": "e50741111d80fa509ea5e5046c7825e75d1ee31c849c8451f6318d776e628632"
+      }
+    ],
+    "policy_sha256": "c5f205c53f65dc473b87517e8ea8c0afbc73cf08fe3c34bad35f10af7bd8d188",
+    "global": "Local: 12 actividades, 312 registros de artefactos.\nCustodia externa y disponibilidad remota no comprobadas por este control.",
+    "tests": {},
+    "boundary": "candidate policy digest used only for isolated verification; external adjudication pending"
+  },
+  "package": {
+    "ids": [
+      "BLD04"
+    ],
+    "head": "68433c60cf291c9987136e26e0f06d32979e1c46",
+    "registrations": [
+      {
+        "revision": "9cbe15386a555ebb6d3b878f48264479b2c9fbdf",
+        "prior_records": 40,
+        "new_records": 5,
+        "sha256": "ffd21068ec0b57954cc7f1a0c1730d245e32c5c8d8adb4987a8c8034d1e34d0f"
+      }
+    ],
+    "policy_sha256": "51e035d3ebece63cb7692f02fd37b055ca169ef118b47cb70a152788f7f65786",
+    "global": "Local: 12 actividades, 303 registros de artefactos.\nCustodia externa y disponibilidad remota no comprobadas por este control.",
+    "tests": {},
+    "boundary": "candidate policy digest used only for isolated verification; external adjudication pending"
+  },
+  "pe": {
+    "ids": [
+      "BLD03-BLD05"
+    ],
+    "head": "5bc736a3ee8361b8715eb6e9408d474e1038658c",
+    "registrations": [
+      {
+        "revision": "fbfd5e564e6bfb3bb24c97ec750e8462ab1c2c73",
+        "prior_records": 40,
+        "new_records": 4,
+        "sha256": "31b12483096bd939661f4e2034f683c707e273eccc42c1e42f6c67f823b2b23b"
+      }
+    ],
+    "policy_sha256": "a6eff5bad2e40c02114c935cb0bc3d568d5f9a2e7506bbe3da011bcf28b0361d",
+    "global": "Local: 12 actividades, 302 registros de artefactos.\nCustodia externa y disponibilidad remota no comprobadas por este control.",
+    "tests": {},
+    "boundary": "candidate policy digest used only for isolated verification; external adjudication pending"
+  },
+  "combined": {
+    "ids": [
+      "AP01-AP05",
+      "BLD04",
+      "BLD03-BLD05"
+    ],
+    "head": "2cefb43cf83aab724218a244f4ad537d1e848835",
+    "policy_sha256": "a98b6af64d0f8c3963bc9c6666fef267bf240c4f72684e7d453e69e05aad740b",
+    "global": "Local: 12 actividades, 321 registros de artefactos.\nCustodia externa y disponibilidad remota no comprobadas por este control.",
+    "prior_build_records": 40,
+    "new_records": 23,
+    "tests": {
+      "ap-new": "PASS",
+      "ap-regression": "PASS",
+      "package": "PASS",
+      "managed": "PASS",
+      "managed-regression": "PASS"
+    },
+    "boundary": "candidate digest only; external adjudication pending"
+  }
+}

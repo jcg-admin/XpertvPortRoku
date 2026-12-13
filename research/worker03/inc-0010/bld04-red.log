@@ -1,0 +1,104 @@
+EEEEEEEEEEE
+======================================================================
+ERROR: test_delegate_exact_once (test_package_facade.PackageTests.test_delegate_exact_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_delegate_propagates_failure (test_package_facade.PackageTests.test_delegate_propagates_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_experimental_success (test_package_facade.PackageTests.test_experimental_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_failed_write (test_package_facade.PackageTests.test_failed_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_occupied (test_package_facade.PackageTests.test_occupied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_symlink_input (test_package_facade.PackageTests.test_symlink_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_unknown_historical (test_package_facade.PackageTests.test_unknown_historical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_wrong_digest (test_package_facade.PackageTests.test_wrong_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_wrong_input (test_package_facade.PackageTests.test_wrong_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_wrong_result_size (test_package_facade.PackageTests.test_wrong_result_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+======================================================================
+ERROR: test_wrong_revision_or_profile (test_package_facade.PackageTests.test_wrong_revision_or_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/bld04/build/declarative/test_package_facade.py", line 27, in setUp
+    'inputs':target.inventory(self.stage),'output':target.identity(expected.read_bytes())}))
+                                                   ^^^^^^^^^^^^^^^
+AttributeError: module 'package_channel' has no attribute 'identity'
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.021s
+
+FAILED (errors=11)

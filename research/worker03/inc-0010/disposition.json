@@ -1,0 +1,46 @@
+{
+  "checkpoint": "coord-0021",
+  "worker": "XPR-WORKER-03",
+  "receipt": "worker-03-inc-0009",
+  "worker_head": "e10c7ceab23c132b079ddd6507c147031d2d9b21",
+  "status": "integrated provisional evidence; BLD07 activated provisionally",
+  "unit_paths_verified": 28,
+  "unit_reference": "037c2e137543e379d26672486f69796af0e73fbb",
+  "reference_replay": {
+    "workspace": 28,
+    "packaging": 12,
+    "managed": 9,
+    "profiles": 19,
+    "global_activities": 12,
+    "global_records": 223
+  },
+  "prior_global": {
+    "activities": 12,
+    "records": 279
+  },
+  "bld07": {
+    "migrated_desktop_records": 33,
+    "fields_added": 10,
+    "corrected_prior": 2,
+    "corrected_additional": 102,
+    "policy_records": 117,
+    "active_diff_records": 15,
+    "distinct_version_paths": 5,
+    "tests": 30,
+    "governance_tests": 11,
+    "authority": "XPR-COORD-0021-BLD07"
+  },
+  "units": {
+    "BLD07": "activated provisionally with coordinator reconciliation; 283 records before further evidence registration",
+    "BLD04": "historical target from W01 remains active; parallel acceptance not activated; independent experimental facade candidate must use W01 admission",
+    "BLD03-BLD05": "candidate; replace earlier resource checker with W02 output_contract and close CLR-F02; use coord-0020 exact authorization",
+    "AP01-AP05": "19 reference tests pass; candidate replaces legacy interfaces; preserve or explicitly migrate actual consumers; no real installation or Python 3.13 lock; transition requires updated policy"
+  },
+  "limits": [
+    "No PE/MSBuild/C#/BRS/BSC/Sphinx execution",
+    "No new tool installation",
+    "No byte verification of 34 private tarballs",
+    "No canonical promotion",
+    "No global remote custody or runtime qualification"
+  ]
+}

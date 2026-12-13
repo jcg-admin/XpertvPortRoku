@@ -1,0 +1,75 @@
+{
+  "id": "BLD04",
+  "head": "8d7b9184ccb448ec190f3d6b4b0e9a32815e2a0b",
+  "experimental_head": "f2bc330d93cb5b13768c055a1119976a77d5cf3a",
+  "patch_sha256": "7c3a1c79610399fcab1f03cf55714c612254ea2ccd57cec4abb799f5791aa566",
+  "changes": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0010-package.md",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "d4c4395d6a71d778daff581952137e8d49094aea",
+        "size": 626,
+        "sha256": "33639d6a0138c08f622df8198d241f9ecf6f397293a5014644cac4f3da6b596a"
+      }
+    },
+    {
+      "path": "build/declarative/Package.proj",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "e0262298c0a2f99dd3aa2a5ef4d74936732bb73e",
+        "size": 754,
+        "sha256": "546557372d157f7bd080ea07699ed2b12392a464a2c037d87fbafa4608d713a8"
+      }
+    },
+    {
+      "path": "build/declarative/package_channel.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "83d61beed9bf3c291aac161cf70600025c0a0728",
+        "size": 4687,
+        "sha256": "187f23ee084e30957adb7fe8e2d779e399ece7983c121084952bcce561d4a032"
+      }
+    },
+    {
+      "path": "build/declarative/test_package_facade.py",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "3c63edc96f8a457fd02751f2c9800b4293fa7e12",
+        "size": 4217,
+        "sha256": "c7e81dda7cfb4b639ddf5573db05d6e71f89f9a3a73d63ad0b411ccdf94a5e6b"
+      }
+    },
+    {
+      "path": "doc/channel/package-admission.rst",
+      "operation": "A",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "6711a9a7e8559784ef32acd086f1c251cb0242d0",
+        "size": 1276,
+        "sha256": "31f5473a8ba628b874dc061ab6dd7e54afc10642b673d40607e417d4c9b2c3bc"
+      }
+    }
+  ],
+  "register": [
+    ".agents/workspace/build-engineering/findings/worker03-inc0010-package.md",
+    "build/declarative/Package.proj",
+    "build/declarative/package_channel.py",
+    "build/declarative/test_package_facade.py",
+    "doc/channel/package-admission.rst"
+  ],
+  "provenance": "XPR-WORKER-03 / XPR-W03-BUILD-0021-01 / inc-0010",
+  "tests": {
+    "new": 11
+  },
+  "status": "candidate_not_integrated"
+}

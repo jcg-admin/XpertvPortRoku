@@ -1,0 +1,41 @@
+...FFFF...
+======================================================================
+FAIL: test_f02_stream_lengths (test_managed_integration.ManagedTests.test_f02_stream_lengths) (size=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/pe/build/declarative/test_managed_integration.py", line 36, in test_f02_stream_lengths
+    with self.assertRaisesRegex(ValueError,'stream|tabla|metadatos'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_f02_stream_lengths (test_managed_integration.ManagedTests.test_f02_stream_lengths) (size=23)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/pe/build/declarative/test_managed_integration.py", line 36, in test_f02_stream_lengths
+    with self.assertRaisesRegex(ValueError,'stream|tabla|metadatos'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_f02_stream_lengths (test_managed_integration.ManagedTests.test_f02_stream_lengths) (size=24)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/pe/build/declarative/test_managed_integration.py", line 36, in test_f02_stream_lengths
+    with self.assertRaisesRegex(ValueError,'stream|tabla|metadatos'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_f02_stream_lengths (test_managed_integration.ManagedTests.test_f02_stream_lengths) (size=4294967295)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c21/pe/build/declarative/test_managed_integration.py", line 36, in test_f02_stream_lengths
+    with self.assertRaisesRegex(ValueError,'stream|tabla|metadatos'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+FAILED (failures=4)

@@ -1,0 +1,13 @@
+--- a/research/workspace-evolution.json
++++ b/research/workspace-evolution.json
+@@ -93,8 +93,8 @@
+       },
+       "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+       "active": {
+-        "size": 881,
+-        "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d"
++        "size": 359,
++        "sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93"
+       },
+       "basis": "explicit recovery/evolution adjudication coord-0021"
+     },
