@@ -367,3 +367,12 @@ Referencia de salida: xpr-integrated-0012 (coord-0014), identidad en el
 expediente verificable. W01 inc-0006, W02 inc-0007, W03 inc-0005 son los
 últimos padres recibidos formalmente; no sustituir entregas posteriores.
 X01--X03 abiertas; N5 integral no acreditado, sin promoción canónica.
+
+Continuidad BLD01/BLD04 · Worker-01 inc-0009
+------------------------------------------
+
+Dos ZIP históricos reconstruidos byte a byte dos veces con metadatos
+originales y blobs históricos; dos empaquetados por revisión local e
+integrada, sin ejecución de bsc/brs. El recurso CLR candidato y la
+compilación siguen pendientes. R01--R05 abiertas. Véase
+:doc:`../channel/reach`.

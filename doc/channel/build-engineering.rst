@@ -166,3 +166,17 @@ Tareas de continuidad
 No se generan asignaciones nuevas: las tareas refinan R01--R05,
 D01--D05 y Q01--Q03. La ausencia de SDK bloquea compilaciones, no la
 preparación independiente de contratos, inventarios y empaquetado.
+
+BLD01/BLD04 · Evidencia de Worker-01
+----------------------------------
+
+Inc-0009: dos reproducciones por original, usando 72/72 blobs
+históricos y metadatos de cada ZIP original, DEFLATE nivel 6. ART-003
+coincide con 69e04d3; ART-004 con 60dde2a, 8656d3b y 6bcb550. Los
+cuatro empaquetados son idénticos a sus originales. No se identifica
+el entorno histórico exacto ni se reconstruye desde fuentes solas.
+Dos empaquetados experimentales por revisión local e integrada
+coinciden dentro de la revisión; 76 entradas, CRC, XML, rutas y
+recursos aprobados. Los alias experimentales siguen siendo copias
+de Channel.zip; bsc/brs y PE pendientes. Ver :doc:`reach` y
+``research/worker01/inc-0009/package-results.json``.

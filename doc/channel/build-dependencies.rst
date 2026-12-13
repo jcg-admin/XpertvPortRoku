@@ -56,3 +56,14 @@ compatibles. Evaluar el grafo cerrado antes de elegir versiones.
    :language: json
 
 Consultar :doc:`build-engineering` para la arquitectura y las tareas.
+
+Disposición BLD04 de Worker-01
+-----------------------------
+
+El empaquetado Python es independiente de MSBuild, Roslyn, NuGet,
+Locator, Workspace, Source Link y GitVersioning. El target candidato
+puede invocar el empaquetador actual y transmitir su SHA-256 al
+Installer sin requerir SDK para crear el ZIP. No se justifica un
+bootstrap de fuentes ni MicroBuild para esta tarea. Las cinco
+referencias de Dirección se verificaron por identidad; no se
+instalaron ni ejecutaron. Véase :doc:`reach`.

@@ -24,3 +24,13 @@
   coordinación posterior. No se acredita render Sphinx sin herramientas.
 
 Disposición: evidencia preservada, propuestas pendientes, X01--X03 abiertas.
+
+- BLD-W01-01 (hecho, inc-0009): 72/72 blobs de cada ZIP histórico
+  recuperados; dos empaquetados por original idénticos usando metadatos
+  conservados y DEFLATE 6. No se identifica el ambiente histórico.
+- BLD-W01-02 (hecho): cuatro empaquetados experimentales (dos por
+  revisión), 76 entradas, CRC/XML/rutas/recursos correctos; bsc/brs no
+  ejecutados. Siete pruebas del verificador de recepción pasan tras RED.
+- Evidencia: research/worker01/inc-0009/package-results.json; autoridad
+  doc/channel/reach.rst. Próxima prueba: target separado W03 y recurso
+  CLR W02; W01 bsc/brs y R01--R05 según precondiciones.
