@@ -1,0 +1,103 @@
+{
+  "id": "XPR-COORD-0008-ADD-0001-DISPOSITION",
+  "status": "conditional_candidate_for_joint_confirmation_no_wire_change_no_product_authorization",
+  "binding_sha256": "1d1561406316cb88ffef5f0923e8222a856a39f82b9578ffb752e65ae0d8f20c",
+  "annex_sha256": "629b3f641491623f4c6a990c01e452add02d3d3b4d138d0177b84d42ed02b05e",
+  "corpus": {
+    "path": "research/worker01/inc-0005/wire-vectors.json",
+    "sha256": "23ed1e98338c14338e7b0359bed555c68a7663306da8422a0a547b343f3e61b8",
+    "source_head": "6781410e08fcc51d25013139ad25c068710b0909",
+    "positive": 6,
+    "negative_python": 9,
+    "digest_relations": 3,
+    "status_pairs": 22,
+    "response_examples_not_executed": 14
+  },
+  "workers": {
+    "W01": {
+      "head": "6781410e08fcc51d25013139ad25c068710b0909",
+      "evidence": "research/worker01/inc-0005/annex-concurrence.rst",
+      "sha256": "69509699f3884a3613e84650ca8c57e58d5a7bd14325356bdf39748d6628c92e",
+      "disposition": "conditional individual C01-C07 concurrence with ADD-0001"
+    },
+    "W02": {
+      "head": "a1fc820dac1b97e9fd6bc9e55a7001ae454d7cfd",
+      "evidence": "research/worker02/inc-0004/binding-conformance.rst",
+      "sha256": "9436f96647d52b9b2f2929e24f722925a7ddfc8c7d7d404f0f7d8a0995435842",
+      "disposition": "binding 1.1.0 accepted, ADD-0001 exact representation and W01 common corpus not yet confirmed; S01-S20 traceability received and checked"
+    }
+  },
+  "C02": {
+    "candidate": "For v1 startSec require a JSON integer token in range 0..2147483647; reject decimal and exponent lexical forms (including 1.0 and 1e0) before parsing erases representation, and reject -0 as a noncanonical representation. Proposed strict subset, not an assertion that RFC 8785 prohibits those forms. Sender emits integer canonical form; verify actual BrightScript conversion of CurPos once before intent; no silent rounding. V06 only canonical ordering not valid header. W02 must confirm and add separately identified lexical test cases without editing original corpus.",
+    "status": "pending W02 confirmation and real cross-runtime codec tests"
+  },
+  "C03": {
+    "candidate": "202 pending: omit sid/playUrl/encoder (not empty); never initiate playback. Confirm all 22 route/status pairs and 14 examples, require matching authenticated origin, epoch, protocolVersion and requestId when known; malformed or uncorrelatable errors cannot extend validity or change a successor. 503 renew only transient if explicitly confirmed; no extension. Define errors before request identity issuance without inventing correlation; legacy ok not v1.",
+    "status": "pending W02 confirmation"
+  },
+  "C06": {
+    "candidate": "Keep accepted schema unchanged pending joint confirmation. For initial playback, do not infer leaseRemainingSeconds=90 from accepted arrival or replay. Bootstrap candidate: retain earliest monotonic dispatch t0 of /session for that immutable intent; local hard deadline candidate t0+90s-margin (not proof of live lease). On a matching accepted before that bound send one immediate authenticated renew for same ticket/requestId/SID; no playback until correlated renewed response. Timeout, 503 or uncorrelatable response never extends bound; 403/409 retire. For successful renew, require server computes a fresh floor of remaining lease at response serialization, no cached old remainder; use earliest dispatch of that renewal attempt group tr, conservative local expiry tr+R-margin, clamped to positive remaining at receipt. Margin must cover qualified local/server monotonic rate error, rounding and scheduling; do not set arbitrary numeric margin before measurement. Never rebase on retry or receipt. If bound exhausted retire locally and reconcile targeted cancel; never revive expired local identity. Only matching fresh renewed response can establish a new deadline; retain profile renewal target 30s subject to earlier conservative deadline. W02 must confirm lease start atomicity, fresh remainder on retries, server expiry and timing budget. If assumption cannot be qualified, keep v1 disabled and submit versioned field correction.",
+    "status": "pending joint confirmation, no change to accepted schema",
+    "directed_cases": [
+      {
+        "id": "L01",
+        "condition": "accepted delayed or replayed beyond initial bound",
+        "expected": "no playback or revival"
+      },
+      {
+        "id": "L02",
+        "condition": "accepted within bound, first renew success with fresh remainder",
+        "expected": "playback only after correlation and positive conservative bound"
+      },
+      {
+        "id": "L03",
+        "condition": "first renew returns 503 or timeout",
+        "expected": "no playback or extension; bounded retry only"
+      },
+      {
+        "id": "L04",
+        "condition": "replayed renewal response or late response for retired identity",
+        "expected": "no extension or successor mutation"
+      },
+      {
+        "id": "L05",
+        "condition": "renewal response arrives after calculated local deadline",
+        "expected": "retire and targeted reconciliation"
+      },
+      {
+        "id": "L06",
+        "condition": "renew returns 403/409",
+        "expected": "retire; no playback"
+      },
+      {
+        "id": "L07",
+        "condition": "retry dispatched later than original renew",
+        "expected": "earliest dispatch retained; no extension from retry time"
+      }
+    ]
+  },
+  "X03": {
+    "P01": {
+      "path": "source/19d6e.brs",
+      "disposition": "accept requirements for qualification design only; preserve legacy storage, separate candidate/enrolled state, exact HTTPS origin, off, reject invalid without overwriting, no tokens in URL or host/logs"
+    },
+    "P02": {
+      "path": "components/41e70.brs",
+      "disposition": "accept requirements for qualification design only; candidate vs enrolled, correlate ping task/generation/origin, reject stale event and preserve successor, do not infer enrollment from legacy ping"
+    },
+    "ownership": "Both paths remain reserved to coordination; no source edits authorized or made. Need enrollment, credential custody, trust policy, redirect/credential destination proof, authenticated ping, native HLS and legacy regression."
+  },
+  "X02": {
+    "status": "open_P0",
+    "originals_available_in_scoped_library": false,
+    "note": "No new verified originals located in /Roku listing; acquisition remains prerequisite; no repeat installation."
+  },
+  "preserve": [
+    "F01-F04",
+    "S01-S20",
+    "R02 guard",
+    "130 L5 and 34 L6",
+    "original assignment contracts"
+  ],
+  "qualification": "No BrightScript/C# execution, no functional RED, no N5, no canonical promotion."
+}
