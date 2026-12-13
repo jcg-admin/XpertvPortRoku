@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0.0",
+  "assignment_id": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "checkpoint": "worker-02-inc-0011",
+  "parent": "worker-02-inc-0010",
+  "parent_git": "97c00892b5e299a5991aab0befc6a3c06ffb2378",
+  "parent_archive_sha256": "18b5fe278095b1879a69c6595b96d8f383b810391fc7d4ef3645623aca1a5395",
+  "git_head": "fe17dd17306b1b713a41c9bc22fbe98eef02f1a4",
+  "git_tree": "0b648d878faa889924d6d90c4697aae563a18e2f",
+  "integrated_reference": {
+    "id": "xpr-integrated-0014",
+    "checkpoint": "coord-0016",
+    "head": "ee7d9045e4cb419a083a4b05ed835467e4b03000",
+    "tree": "fdae06a498be990e5ef655b067fe7d1d7838e62c",
+    "archive_sha256": "ea4bf37546ba8c8bae7486d82d20e456e70f453ee485ef96f80a2c424e340e74",
+    "recovered_files": 898,
+    "reference_only": true
+  },
+  "status": "partially_verified",
+  "canonical_promotion": false,
+  "coordinator_acceptance": "pending",
+  "change_counts": {
+    "add": 12,
+    "modify": 1,
+    "delete": 0
+  },
+  "methods": {
+    "historical_total": 164,
+    "L5": 130,
+    "priority_L5": 27,
+    "groups_corrected": {
+      "D01": 8,
+      "D02": 8,
+      "D03": 11
+    },
+    "remaining_L5": 103,
+    "preserved_L6": 34,
+    "new_L6_promotions": 0,
+    "csharp_runtime_executed": 0,
+    "prepared": 24,
+    "remaining_without_new_executable_preparation": 3
+  },
+  "tests": {
+    "resource_contract": {
+      "red_initial": {
+        "tests": 9,
+        "failures": 6,
+        "errors": 2
+      },
+      "green_initial": "9/9",
+      "final": "10/10",
+      "scope": "PE32 historical fixtures/mutations, not emitted candidate"
+    },
+    "listener_preparation": {
+      "new_prepared": 5,
+      "remaining": 3,
+      "compiled": false
+    }
+  },
+  "responsibilities": [
+    {
+      "id": "D01",
+      "state": "partially_verified",
+      "result": "Eight gaps individually reconciled; five additional prepared, three remain"
+    },
+    {
+      "id": "D02",
+      "state": "partially_verified",
+      "result": "Native listener lifecycle probe prepared; X01 disabled"
+    },
+    {
+      "id": "D03",
+      "state": "partially_verified",
+      "result": "Prior independent audio/HLS evidence preserved"
+    },
+    {
+      "id": "D04",
+      "state": "partially_verified",
+      "result": "Resource admission verifier hardened; previous ZIP update contracts preserved"
+    },
+    {
+      "id": "D05",
+      "state": "partially_verified",
+      "result": "STA native listener probe prepared, not compiled"
+    }
+  ],
+  "build_tasks": [
+    {
+      "id": "BLD01",
+      "state": "partial",
+      "evidence": "build-continuity.json, output_contract.py"
+    },
+    {
+      "id": "BLD03",
+      "state": "partial",
+      "evidence": "build-continuity.json, output_contract.py"
+    },
+    {
+      "id": "BLD04",
+      "state": "partial",
+      "evidence": "build-continuity.json, output_contract.py"
+    },
+    {
+      "id": "BLD05",
+      "state": "partial",
+      "evidence": "build-continuity.json, output_contract.py"
+    },
+    {
+      "id": "BLD06",
+      "state": "partial",
+      "evidence": "build-continuity.json, output_contract.py"
+    }
+  ],
+  "quality_gates": [
+    {
+      "gate": "QG01",
+      "status": "verified local intake"
+    },
+    {
+      "gate": "QG02",
+      "status": "verified differential integrity"
+    },
+    {
+      "gate": "QG03",
+      "status": "partial PE32 verifier tests; no C# execution"
+    },
+    {
+      "gate": "QG04",
+      "status": "pending integration and runtimes"
+    },
+    {
+      "gate": "QG05",
+      "status": "partial independent regression"
+    },
+    {
+      "gate": "QG06",
+      "status": "verified independent recovery"
+    },
+    {
+      "gate": "QG07",
+      "status": "open"
+    }
+  ],
+  "products": {
+    "desktop_delta.rst": "doc/channel/desktop_delta.rst",
+    "NativeListenerProbe.cs": "research/worker02/inc-0011/NativeListenerProbe.cs",
+    "build-continuity.json": "research/worker02/inc-0011/build-continuity.json",
+    "final-tests.log": "research/worker02/inc-0011/final-tests.log",
+    "green.log": "research/worker02/inc-0011/green.log",
+    "integrated-recovery.json": "research/worker02/inc-0011/integrated-recovery.json",
+    "listener-generation.json": "research/worker02/inc-0011/listener-generation.json",
+    "method-gap-addendum.json": "research/worker02/inc-0011/method-gap-addendum.json",
+    "output_contract.py": "research/worker02/inc-0011/output_contract.py",
+    "prepare_listener.py": "research/worker02/inc-0011/prepare_listener.py",
+    "red.log": "research/worker02/inc-0011/red.log",
+    "test_output_contract.py": "research/worker02/inc-0011/test_output_contract.py",
+    "workspace-proposal.json": "research/worker02/inc-0011/workspace-proposal.json"
+  },
+  "document_changes": [
+    "doc/channel/desktop_delta.rst"
+  ],
+  "dependencies": [
+    {
+      "id": "X01",
+      "state": "open"
+    },
+    {
+      "id": "X02",
+      "state": "open"
+    },
+    {
+      "id": "X03",
+      "state": "open"
+    }
+  ],
+  "production_changes": 0,
+  "limits": [
+    "PE32 verifier not a general CLR validator; Bridge zero resources applies only to current resource-free profiles.",
+    "No evaluated MSBuild properties, Csc invocation, C# compilation, native Windows or candidate PE emitted.",
+    "Previous ZIP/HLS evidence not repeated; three priority preparation gaps remain.",
+    "Original dirty working tree preserved; clean clone from committed parent used.",
+    "No new N4/N5, production changes or canonical promotion."
+  ]
+}

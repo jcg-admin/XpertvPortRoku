@@ -1,0 +1,31 @@
+{
+  "checkpoint": "worker-02-inc-0011",
+  "archive": "xpr-worker-02-inc-0011-delta.tar.xz",
+  "sha256": "65219bbc3b4056dbf832b141cd3f807717efacaf50e4d656bf702f1dd8d93f48",
+  "size_bytes": 36324,
+  "members": 7,
+  "checksum_entries": 6,
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "parent_archive_sha256": "18b5fe278095b1879a69c6595b96d8f383b810391fc7d4ef3645623aca1a5395",
+  "parent_git": "97c00892b5e299a5991aab0befc6a3c06ffb2378",
+  "git_head": "fe17dd17306b1b713a41c9bc22fbe98eef02f1a4",
+  "git_tree": "0b648d878faa889924d6d90c4697aae563a18e2f",
+  "delta": {
+    "add": 12,
+    "modify": 1,
+    "delete": 0
+  },
+  "bundle_prerequisite_verified": true,
+  "independent_recovery": {
+    "candidate_absent_before_fetch": true,
+    "postimages": 13,
+    "mode_and_blob_verified": true,
+    "strict_fsck": "pass",
+    "clean": true,
+    "resource_tests": "10/10",
+    "listener_generation_byte_identical": true
+  },
+  "production_changes": 0,
+  "csharp_runtime_executed": 0,
+  "limits": "PE32 historical fixtures only; emitted candidate and native STA pending."
+}

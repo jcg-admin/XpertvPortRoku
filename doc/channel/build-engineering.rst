@@ -235,3 +235,19 @@ reutilizar historical_builder.py de W01 inc-0010 y los cuatro proyectos
 MSBuild de W02, manteniendo admisión y publicación separadas. Los
 resultados de npm dry-run y uv rechazado no acreditan instalación.
 X02 sigue P0; sin PE emitidos ni cualificación funcional nueva.
+
+Conciliación del verificador de salida W02 (coord-0019)
+------------------------------------------------------
+
+W02 inc-0011 recibido: 12 altas y una modificación documental,
+13 postimágenes. Diez contratos CLR PE32 reproducidos y arnés
+NativeListenerProbe regenerado byte a byte. Se admite output_contract.py
+como candidato de verificación de salida, no como validador CLR general.
+Se preservan los cuatro proyectos SDK-style y XPR-BLD-RESOURCE-0001.
+XPR-BLD-CLR-F02: en una copia en memoria del Bridge histórico,
+reducir a cero la longitud declarada del stream #~ no impide que
+check_bridge acepte la ausencia de recursos. Se requiere verificar los
+límites de metadatos antes de esa afirmación. No es un defecto funcional
+acreditado en el ejecutable original. Los ensamblados candidatos no se
+han compilado. 24/27 métodos preparados; quedan dos identidades
+generadas de AcceptLoop y Main del Installer. Sin promociones L6.

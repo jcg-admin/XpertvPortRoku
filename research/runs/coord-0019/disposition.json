@@ -1,0 +1,31 @@
+{
+  "checkpoint": "coord-0019",
+  "worker": "XPR-WORKER-02",
+  "receipt": "worker-02-inc-0011",
+  "status": "provisional integrated; output verifier candidate admitted with limits",
+  "resource_tests": "10/10",
+  "listener_regeneration": "byte identical",
+  "method_coverage": {
+    "prepared": 24,
+    "remaining": 3,
+    "L5": 130,
+    "L6": 34
+  },
+  "remaining_tokens": [
+    "0600002b",
+    "0600002c",
+    "06000033"
+  ],
+  "finding": "XPR-BLD-CLR-F02",
+  "workspace_proposal": {
+    "preimage_sha256": "3e981a72c742dfe3d928fd4ab13033dab83e55d81e45f40910f3ae1df13ba9f8",
+    "proposed_sha256": "39f5f47f4f83b6bccb6fe3b1f6586c015d628106e782bdc0a33d4a449863c93b",
+    "verified": true,
+    "coordinator_append": true
+  },
+  "limits": [
+    "No MSBuild/C#/Roslyn/Windows Forms execution or new PE",
+    "BLD07 open; historical records retained",
+    "No candidate shared activation or canonical promotion"
+  ]
+}
