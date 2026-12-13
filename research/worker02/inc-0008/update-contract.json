@@ -1,0 +1,35 @@
+{
+  "source_path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+  "source_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+  "scope_preimage_sha256": "9637187ac166412382d27d3490f05504a59596f31073f6085758fcb56770eee7",
+  "source_lines": {
+    "admission": [
+      553,
+      558
+    ],
+    "publication": [
+      562,
+      577
+    ],
+    "epoch_guard": [
+      494,
+      503
+    ]
+  },
+  "oracles": [
+    "valid package replaces previous only on owner callback with current epoch",
+    "invalid package preserves previous bytes, paths, label, and leaves no new temporary file",
+    "stale valid callback cannot publish",
+    "read compressed input with explicit cap before allocation, not after CopyTo",
+    "validate central directory and every expanded entry with CRC computed explicitly and expected CRC obtained from verified compatible implementation",
+    "reject paths, collisions, symlinks and over-budget entries before publication",
+    "require unique root manifest matching remoteBuild; authenticate origin separately; CRC does not authenticate"
+  ],
+  "fixture_budget_only": true,
+  "production_limits": "pending agreement; no change to production",
+  "candidate_status": "pending localized contract, no patch applied, RED/GREEN not executed",
+  "cases_file": "package-fixtures.json",
+  "generator": "prepare_update.py",
+  "runner": "run_update.py",
+  "boundary": "no real OTA; loopback URLs; scheduler and UI shims, not native"
+}
