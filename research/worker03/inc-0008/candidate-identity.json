@@ -1,0 +1,288 @@
+{
+  "reference": "xpr-integrated-0013",
+  "head": "fa457fcc2133bd1cda2fe586c27dec037a9c1e6d",
+  "tree": "bc829333b2152608cff9c4349f8657c604dd6126",
+  "patch_sha256": "f9896ddfa790fe15954affd158e730ebedc0eaac2da209242c38e75781fb6f19",
+  "changes": [
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0007.md",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "5ff3f4af59e8dc0e4d3cdbcc25821d8faa09fa05",
+        "sha256": "05b602fb140e52cfb90fb7bd0c36529e52fed80837628fe47124d4b9d4346e40"
+      }
+    },
+    {
+      "path": ".agents/workspace/build-engineering/findings/worker03-inc0008.md",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "6971d849382fb9cb48a2c890a273575bdc87e22d",
+        "sha256": "3e4830842554d962f99a28f34d0195b5778eed83368c669d100e8f4758a092b2"
+      }
+    },
+    {
+      "path": "build/declarative/Bridge/Bridge.csproj",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "a72acff72e314bce4a79a53d184ee26ec5131837",
+        "sha256": "c879a9b458586d490353a2ddbdb4bd30d052e19753752be09ec1c1f11486b8cc"
+      }
+    },
+    {
+      "path": "build/declarative/Common.props",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "6c5e214609f3e286da1825169823496bc31e2215",
+        "sha256": "b89a5c87de644149cfd945bc247e05c63b9d95a4a3dc1c8f1dfd6d8d57789686"
+      }
+    },
+    {
+      "path": "build/declarative/Installer/Installer.csproj",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "1c6963b9e67df6e3ba527e313ce6172986f87777",
+        "sha256": "0b5a8346e1355a0afcac4fadf1d0735953eaad595ee827f0ef6315fb5ba59105"
+      }
+    },
+    {
+      "path": "build/declarative/NuGet.Config",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "5b0eb9f318439f3c0796564bb081cc89efa82174",
+        "sha256": "4986f39167f208c96875ec104e7ebc21fda78f28010d5c5a63ae061f873de8f2"
+      }
+    },
+    {
+      "path": "build/declarative/Package.proj",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "518623ca088b58e0755014456a1dcf9988e614de",
+        "sha256": "cfee20ffa3b7dad4ccf125b2f9c71f90e1d8936ebc3ccfd2df1579921e2f2dd8"
+      }
+    },
+    {
+      "path": "build/declarative/package_channel.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "8f5d7b824895cba876b4a8c0aaf91fcf10f0348f",
+        "sha256": "618cb9319436d1a238afbbf28752785c1f96946a4ba0ffbc132ac46f75958889"
+      }
+    },
+    {
+      "path": "build/declarative/test_autonomous.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "69fa19602eb09af74c83c409aeb34f49ad412a73",
+        "sha256": "0f7cc0defffd2cb6b181ea3decc47742a9ea806a9468f82ab6052b65a2091ccd"
+      }
+    },
+    {
+      "path": "build/declarative/test_contracts.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "5361e2db3794be3519f4084a8ca3170fc1b1c48d",
+        "sha256": "d8ab944c73eda838d3c51b4915fcfa5157f957610a30d0970f28cc483ee26262"
+      }
+    },
+    {
+      "path": "build/env.sh",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "ed7e27bf56ed4ad759c4509648e5e0150d7082c2",
+        "sha256": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "a34021d6fe7f3b77aa7483bf5df64f87dd996881",
+        "sha256": "272dce262dfc5000f26e725ac1791c2a543299e7d01d596ca86f220846435ddf"
+      }
+    },
+    {
+      "path": "build/node-tools.sh",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "837c2aa6c71accf08bd6bfdc450f28ccb7fcadaf",
+        "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "78dd5928627bbdd2a7c1cc945e6bdafed9f5dbb2",
+        "sha256": "a883c6ef5235d2cf539b82d85260799d55606c4c37b93d869bce1e598222059b"
+      }
+    },
+    {
+      "path": "build/provision.sh",
+      "operation": "modify",
+      "before": {
+        "mode": "100755",
+        "blob": "6c3a6eab3b6403add9e2de596f447a2bd0666873",
+        "sha256": "e2150f8e9539b57c97bbc67ced7188ccad08a04f9cf2c76c39fabe3b507ab4e3"
+      },
+      "after": {
+        "mode": "100755",
+        "blob": "2ffb79fe9c133b7e826096460cb7b3bddbf2c49f",
+        "sha256": "546ef8a1aba11fe83080cddd0e39d5d1a48e3450420d6af925033410ffe217d3"
+      }
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "861cc69fdfc47485e4e0a997f859e87bd64bcb52",
+        "sha256": "41d00f1c854f1f26536249ab89a8e123e7c81ffbd1a63c4464c2a622a2a585d0"
+      }
+    },
+    {
+      "path": "build/toolchain/native_discovery.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "05b92f3e1776394099b26a452e3109bdb2e2133c",
+        "sha256": "a9fdad4846a04924d18da6b59519521998cbc73234dc3a4fd76359d2bd0217fb"
+      }
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "63560809d3ce140607e171ac8d60e287515200bc",
+        "sha256": "8339d0724fda7f4a59d2b631bae2bf90068e0943b9b3c385c8a0608ebf702a6f"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "58ecab49b65f06dda68d6ec35b61bfe38e0820f6",
+        "sha256": "686820de737940033811c615ff913d999211942b49f4fa1cbe3be141adc20204"
+      }
+    },
+    {
+      "path": "doc/channel/build.rst",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "b584e002129fe663d85b2bc7c1e85ff90af83435",
+        "sha256": "970f6496b2b7cc68d48661faf5577aee33ad01e615c27a023951a6459217c730"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "5ace114ebb5e36f7c0825018a62a845c59c31417",
+        "sha256": "9ca68c074c619feca11b3d423599eb899082d0c01580e4b97a6e0ec95cae4c08"
+      }
+    },
+    {
+      "path": "doc/channel/declarative-build.rst",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "20a1af31a91299c910fb5931bd5da20014612e4f",
+        "sha256": "ca92fa369d1809bf349fcc24d4aaea5ab1653a2b5aa07d0b423eeef88279529b"
+      }
+    },
+    {
+      "path": "doc/channel/toolchain.rst",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "1f7b5ecf2ef484ef4d77906e344ff6a80cdf569a",
+        "sha256": "0e941bb8db938c97752df55a994240c39eed2c9900e2dbcd77ef4d001cd91c05"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "07e81e3feaad8292706daab059bfac594c8e178a",
+        "sha256": "5afa2c6c08aa8d925269b96c2a6034c66e13fe0b5e9a9ef59ca1e089a648e0b7"
+      }
+    },
+    {
+      "path": "doc/index.rst",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "b3804d4e4193f9a1b87e9a00f4df127437f4c575",
+        "sha256": "535f511919fd3ced2cd36614e8d4cc9caeee623907fc43bb37d8e403b92f5243"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "18a9bc59389923d91aae552eb3ffeb1704ca77ad",
+        "sha256": "4da1c77f34e04df06626e31ce7a9ba69122f59ed6076c0accf5265b136e43179"
+      }
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "a7225f6a129ba6e65291de9263a664a0447c2a96",
+        "sha256": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "85b2998a7fbd860bd2b25da9603b22f3cbb6e1eb",
+        "sha256": "2965ed4b655fb6b6e5b092986b8de7f484ea8e4f11ae98fbb1dc40235560d843"
+      }
+    },
+    {
+      "path": "research/packages.py",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "890902e043d5fbbb9b969cd75dd5955d531e62ad",
+        "sha256": "fc578313633f0033fde853c4bd7338d28695759a0a3bb7e167e0b2a675e32399"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "3c405ce010dd858374443b9e2d9c5bc1621fef87",
+        "sha256": "db03caab40c44b47863e7a09df470b08beff4033f5843becbe3faf40fbe5c697"
+      }
+    },
+    {
+      "path": "research/test_workspace_history.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "d5bda53286cddb429b171e9b84263e28a37930e6",
+        "sha256": "12feb53c49f8a3119c724eb8fabfdaa2d9d763c1ee0f2742c2586e98ff7a9b11"
+      }
+    },
+    {
+      "path": "research/workspace.py",
+      "operation": "modify",
+      "before": {
+        "mode": "100644",
+        "blob": "b94614c2197827fced6978d16c9d07a4580a7c30",
+        "sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb"
+      },
+      "after": {
+        "mode": "100644",
+        "blob": "e8fa05ac0212e212e971dcb266f4d1e006682922",
+        "sha256": "1d0f4682315420c72a0d8877093457ab8fb99528e7bc0836dbf30659d07d1186"
+      }
+    }
+  ]
+}

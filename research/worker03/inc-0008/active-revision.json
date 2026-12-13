@@ -1,0 +1,33 @@
+{
+  "id": "xpr-integrated-0013",
+  "status": "provisional_active_not_canonical",
+  "checkpoint": "coord-0015",
+  "parent_coordination": "coord-0014",
+  "historical_baseline": "xpr-base-0001",
+  "historical_head": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+  "previous_integrated_head": "6815806fabc30afd7ca6c1588b4521e9b872d566",
+  "head": "fa457fcc2133bd1cda2fe586c27dec037a9c1e6d",
+  "tree": "bc829333b2152608cff9c4349f8657c604dd6126",
+  "ref": "refs/heads/coord-0015-provisional",
+  "parents": [
+    "869f014faf07262af246721ca0f3edc0387af4b2"
+  ],
+  "worker_local_heads": {
+    "W01": "3c4e71def0b9e58a867e843d29bb7f39597b15a0",
+    "W02": "e06348b7d7bd314c7046adfdfabfca10a0ac3239",
+    "W03": "7a68319d90c54021047d4541eed20929b6f4fb1c"
+  },
+  "bundle": {
+    "path": "coord-0015-integrated.bundle",
+    "sha256": "ddf962f02d5f3a46fb08a3461e46ce685a897ba437e1e9e34ccff94e0faf9a2d",
+    "prerequisite": "1c03939ffd9e06398843fd80c1218ef7a98b277f"
+  },
+  "canonical_promoted": false,
+  "limits": [
+    "Historical ZIP repack requires original metadata; autonomous declarative profile pending",
+    "Experimental packaging isolated; no CLR resource table, PE compilation, brs/bsc or Roku OS",
+    "Inc-0007/0008 experiments preserved, not reexecuted",
+    "Global workspace verification fails on preexisting historical record; new activity 6/6 verified",
+    "No Sphinx, full regression, remote publication, N5 or canonical promotion"
+  ]
+}

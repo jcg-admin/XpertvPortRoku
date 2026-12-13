@@ -1,0 +1,26 @@
+{
+  "unchanged": {
+    "XuperTV-Instalador.exe": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62",
+    "XuperTV-Puente-PC.exe": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+    "XuperTV-v3-fixed.zip": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+    "XuperTV-vManguangua-fixed.zip": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+    "global.json": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+    "uv.lock": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+    "pyproject.toml": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+    "build/toolchain/brs/package-lock.json": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+    "build/toolchain/bsc/package-lock.json": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05"
+  },
+  "tools": {
+    "dotnet": null,
+    "msbuild": null,
+    "mono": null,
+    "bsc": null,
+    "brs": null,
+    "python3": "/opt/pyvenv/bin/python3",
+    "uv": "/opt/pyvenv/bin/uv",
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm"
+  },
+  "PE_builds_executed": 0,
+  "custody_34": "historical evidence only; not reverified"
+}

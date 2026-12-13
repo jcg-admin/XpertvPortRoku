@@ -1,0 +1,66 @@
+{
+  "historical_metadata_sha256": "c4e74e8ee725c818861c33f87627f47f46645167c18166ee970903f840825a2d",
+  "python": "3.13.5",
+  "zlib": "1.3.1",
+  "runs": [
+    {
+      "run": "a",
+      "name": "XuperTV-v3-fixed.zip",
+      "size_bytes": 1473212,
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+      "entries": 72,
+      "crc_pass": true,
+      "originals_absent_from_worktree": false
+    },
+    {
+      "run": "a",
+      "name": "XuperTV-vManguangua-fixed.zip",
+      "size_bytes": 1480538,
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "entries": 72,
+      "crc_pass": true,
+      "originals_absent_from_worktree": false
+    },
+    {
+      "run": "b",
+      "name": "XuperTV-v3-fixed.zip",
+      "size_bytes": 1473212,
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+      "entries": 72,
+      "crc_pass": true,
+      "originals_absent_from_worktree": false
+    },
+    {
+      "run": "b",
+      "name": "XuperTV-vManguangua-fixed.zip",
+      "size_bytes": 1480538,
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "entries": 72,
+      "crc_pass": true,
+      "originals_absent_from_worktree": false
+    },
+    {
+      "run": "independent",
+      "name": "XuperTV-v3-fixed.zip",
+      "size_bytes": 1473212,
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+      "entries": 72,
+      "crc_pass": true,
+      "originals_absent_from_worktree": true
+    },
+    {
+      "run": "independent",
+      "name": "XuperTV-vManguangua-fixed.zip",
+      "size_bytes": 1480538,
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "entries": 72,
+      "crc_pass": true,
+      "originals_absent_from_worktree": true
+    }
+  ],
+  "limits": [
+    "No MSBuild, bsc, brs, CLR resource table, PE or Roku execution",
+    "Autonomous reconstruction uses captured original metadata and Git blobs, not an identified original build recipe",
+    "No re-execution of W01 prior harness"
+  ]
+}
