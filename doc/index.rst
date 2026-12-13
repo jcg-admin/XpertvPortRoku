@@ -31,6 +31,8 @@ XpertvPortRoku
    channel/toolchain
    channel/build
    channel/build-engineering
+   channel/package-admission
+   channel/managed-build-admission
    channel/build-dependencies
    channel/workspace-evolution
    channel/groups

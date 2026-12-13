@@ -1,0 +1,7 @@
+<Project DefaultTargets="PackageChannel">
+  <!-- Fachada opcional; Python no necesita MSBuild. -->
+  <Target Name="PackageChannel">
+    <Error Condition="'$(XprPython)' == '' or '$(XprStage)' == '' or '$(XprChannelZip)' == '' or '$(XprAuthorization)' == '' or '$(XprAuthorizationSha256)' == '' or '$(XprRevision)' == '' or '$(XprProfile)' == ''" Text="Faltan entradas o adjudicación del empaquetado." />
+    <Exec Command="&quot;$(XprPython)&quot; &quot;$(MSBuildThisFileDirectory)package_channel.py&quot; &quot;$(XprStage)&quot; &quot;$(XprChannelZip)&quot; &quot;$(XprAuthorization)&quot; --authorization-sha256 &quot;$(XprAuthorizationSha256)&quot; --revision &quot;$(XprRevision)&quot; --profile &quot;$(XprProfile)&quot;" />
+  </Target>
+</Project>

@@ -1,0 +1,29 @@
+Fachada de empaquetado y admisión experimental
+=============================================
+
+XPR-W03-BUILD-0021-01, propuesta independiente BLD04. La interfaz
+``package_channel.py --historical NOMBRE --destination DESTINO`` delega
+exclusivamente en ``build/historical-zip.sh``. El constructor y la
+admisión históricos pertenecen a Worker-01; no se repiten sus políticas.
+No se ejecutaron nuevas construcciones históricas.
+
+Para Channel.zip experimental, el target Python reutiliza
+``research/packages.py``. Requiere un manifiesto de entradas y salida
+adjudicado externamente: revisión ancestral, perfil, entradas con tamaño
+y SHA-256, tamaño y SHA-256 final. La identidad del manifiesto se comunica
+por separado. Copia y verifica las entradas en staging privado; valida
+CRC, multiplicidad, contenido y salida; publica sin reemplazo. La
+fachada Package.proj es opcional y no se evaluó mediante MSBuild.
+
+Se obtuvo un ZIP experimental de 1,498,949 bytes para la revisión
+74992ee0e19e53abe13d359ea3be6316f422666b, versión 2.0.50. Su hash coincide
+con coord-0020. El manifiesto de entradas es una propuesta experimental,
+no una autorización independiente emitida por Coordinación. Pendientes:
+adjudicar entradas y ejecutar las validaciones del consumidor.
+
+Adjudicación coord-0025
+-----------------------
+
+Se admite la fachada independiente. Las 76 entradas de optimized se
+verificaron desde los blobs de la revisión 74992ee0 y la salida coincide
+con la autorización coord-0020. No se repitieron ZIP históricos.
