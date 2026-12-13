@@ -1,0 +1,44 @@
+{
+  "authority": "XPR-COORD-0025-BLD07",
+  "base_policy_sha256": "893e9900eb6a31222943a561b818c41a4432a13be7bf84b2f46ee38e9bdbfc6a",
+  "proposed_policy_sha256": "52a58306f54fd6fc29b5ac6f3318a75c2b6ec0f60eb006c6723c2289db6b29b0",
+  "state": "proposed_not_authorized",
+  "old_records": 129,
+  "new_records": 130,
+  "changes": [
+    {
+      "id": "build-engineering/coord-0023/doc/channel/toolchain.rst",
+      "operation": "update_active_only",
+      "before": {
+        "size": 15804,
+        "sha256": "f1421fb324665f0dc9700002002705999fff21f73af2baeba41ee7066d7cfec1"
+      },
+      "after": {
+        "size": 16814,
+        "sha256": "313d57538fe9c4e5cb4968f8af5af747f078e951749f249b813307058028cc9a"
+      }
+    },
+    {
+      "id": "build-engineering/coord-0024/doc/channel/toolchain.rst",
+      "operation": "add_specific_active_evolution",
+      "after": {
+        "size": 16814,
+        "sha256": "313d57538fe9c4e5cb4968f8af5af747f078e951749f249b813307058028cc9a"
+      },
+      "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590"
+    },
+    {
+      "id": "artifact-qualification/build/node-tools.sh",
+      "operation": "update_active_only",
+      "before": {
+        "size": 881,
+        "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d"
+      },
+      "after": {
+        "size": 359,
+        "sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93"
+      }
+    }
+  ],
+  "preserve": "all historical record objects and recovery revisions"
+}

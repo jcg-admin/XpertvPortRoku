@@ -1,0 +1,161 @@
+[
+  {
+    "id": "CP01",
+    "program_sha256": "fc40b3a63c295a37089eb6c30c590f016b06f0a76df1ef639772254bae736631",
+    "exit": 0,
+    "state": "observed_unescaped_nested_json_not_original_contract_pass",
+    "observations": [
+      "CP01",
+      "Invalid",
+      null,
+      "Integer",
+      0,
+      "{\"startSec\":0}"
+    ],
+    "stdout_sha256": "2738124aa35b0831b461205562c6a9febcbff1d8340297b6727a52596b82471d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "id": "CP02",
+    "program_sha256": "528e2898228139bc87fbadd11ed9ce79c916b5567c6ce64e9a4a1def049669ef",
+    "exit": 0,
+    "state": "observed_unescaped_nested_json_not_original_contract_pass",
+    "observations": [
+      "CP02",
+      "Integer",
+      0,
+      "Integer",
+      0,
+      "{\"startSec\":0}"
+    ],
+    "stdout_sha256": "ddee73b1dddfc4998cb6178bee1253dd6f1c210a241d8bfb7371a86f7cea61f3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "id": "CP03",
+    "program_sha256": "5b5572ed0af6afe8207ca658e070e56e34f7e48a1b5a6e7cd699534a08ee3d2b",
+    "exit": 0,
+    "state": "observed_unescaped_nested_json_not_original_contract_pass",
+    "observations": [
+      "CP03",
+      "Integer",
+      1,
+      "Integer",
+      1,
+      "{\"startSec\":1}"
+    ],
+    "stdout_sha256": "808efb13f782a80b1e6b0ebb0dde633b28ff11ee1d2d56e8b238959011eabe7d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "id": "CP04",
+    "program_sha256": "49c26342a7d4fc9315eed2933a4348753f2f3c762d517e2749ab09b25eded36f",
+    "exit": 0,
+    "state": "observed_unescaped_nested_json_not_original_contract_pass",
+    "observations": [
+      "CP04",
+      "Integer",
+      3,
+      "Integer",
+      3,
+      "{\"startSec\":3}"
+    ],
+    "stdout_sha256": "7ce5529e6c9850ea1c0b1df7dd73dab70c4d74f3b8bc4c8d043c28201d8b8b5f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "id": "CP05",
+    "program_sha256": "20e430bd383d48b075b785c942f8b63fa06d0f4956629d2d74d519c95dfc1c22",
+    "exit": 0,
+    "state": "observed_unescaped_nested_json_not_original_contract_pass",
+    "observations": [
+      "CP05",
+      "Integer",
+      4,
+      "Integer",
+      4,
+      "{\"startSec\":4}"
+    ],
+    "stdout_sha256": "c4f35d71c7f4d54f0bbe02ed42c35da33b1179633aa4212f276b203f85b9f033",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "id": "CP06",
+    "program_sha256": "da0f9522996b730c85af11bac8692a54ad18d5d1112260104986c09231e98f69",
+    "exit": 0,
+    "state": "interpreter_type_diagnostic_no_observation",
+    "observations": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "0ccea72993afaaf3f463d028130af8146187127f8c01467e800655f9de9c11b8"
+  },
+  {
+    "id": "CP07",
+    "program_sha256": "c6be314418c904737c3480877899c602b48fc2a190b984bf35b6e060b748bc5a",
+    "exit": 0,
+    "state": "interpreter_type_diagnostic_no_observation",
+    "observations": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "d2e5769a1353deba17bd4a122dbe2b71c60a550e67bbf7ea56816169a4133390"
+  },
+  {
+    "id": "CP08",
+    "program_sha256": "98c52cc3f1b18f0c6c3892c06f7376d8196cd426c6e28ac2fba7966f689928f9",
+    "exit": 0,
+    "state": "interpreter_type_diagnostic_no_observation",
+    "observations": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "1a62e80a1eb3a76c015efabf7d5b519ae7a7ab86ca34a757a1503b8803486f33"
+  },
+  {
+    "id": "CP09",
+    "program_sha256": "2013547b9cc0ee21ef55857f2c3f8ec56cc5e05e00a79b047ea38dab64c80e82",
+    "exit": 0,
+    "state": "interpreter_type_diagnostic_no_observation",
+    "observations": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "918dd98411994c4c08749e6058089f4c6df3822996a38fcb2d9d0149da830910"
+  },
+  {
+    "id": "CP10",
+    "program_sha256": "0585d389ebb442c108079603f1c3754de2981b1c5aed3b2b2259cf2149c98c11",
+    "exit": 0,
+    "state": "observed_unescaped_nested_json_not_original_contract_pass",
+    "observations": [
+      "CP10",
+      "Integer",
+      -1,
+      "Integer",
+      -1,
+      "{\"startSec\":-1}"
+    ],
+    "stdout_sha256": "58501a52b4f5c25bb1299da321c74b99bb783f7e2b3ceda6109d7c9fcae70d68",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "id": "CP11",
+    "program_sha256": "7a71291c0ac265555b3c7c7ca6dba9443c4c72e13a5314ef7c7765382cfaa2da",
+    "exit": 0,
+    "state": "interpreter_type_diagnostic_no_observation",
+    "observations": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "26beee328a36fee35877e780fd1e56ab3916aa93ffef4b509c2b7202fe50ce6f"
+  },
+  {
+    "id": "CP12",
+    "program_sha256": "7af86fcf79a088b2598bf73e6dbc925eaa6742fff033a62b18fd94f7863e6d87",
+    "exit": 0,
+    "state": "interpreter_type_diagnostic_no_observation",
+    "observations": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "29b4c7e78d378161919ec78dba135d296bd6801511e4b5361e47ca0e93779c84"
+  },
+  {
+    "id": "CP13",
+    "program_sha256": "aa1f842e6edc0c3745d71b7a98b228617c1dcac9d726962e5f1f9ef11d56862d",
+    "exit": 0,
+    "state": "interpreter_type_diagnostic_no_observation",
+    "observations": null,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "55bc62007e27349a18fc1d63d076729cc1666affcf1a6f93a189e1190e525722"
+  }
+]

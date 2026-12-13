@@ -1,0 +1,14 @@
+[XuperBridge] Playing HLS enc= synthetic
+@["valid",1,0,"sid-current",true]
+[XuperBridge] Playing HLS enc= synthetic
+@["wrong-request",1,0,"sid-other",true]
+[XuperBridge] Playing HLS enc= synthetic
+@["wrong-epoch",1,0,"sid-other",true]
+[XuperBridge] Playing HLS enc= synthetic
+@["wrong-version",1,0,"sid-other",true]
+[XuperBridge] Playing HLS enc= synthetic
+@["missing-sid",1,0,"",true]
+@["old-node",0,0,"",false]
+@["old-generation",0,0,"",false]
+@["after-stop",0,0,"",false]
+@["after-replacement",0,0,"sid-successor",true]

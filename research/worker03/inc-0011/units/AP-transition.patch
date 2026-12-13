@@ -1,0 +1,57 @@
+diff --git a/research/workspace-evolution.json b/research/workspace-evolution.json
+index 4c81833..ae61d36 100644
+--- a/research/workspace-evolution.json
++++ b/research/workspace-evolution.json
+@@ -93,8 +93,8 @@
+       },
+       "effective_revision": "5650277f8bdb12a88536b7eaa0b4b86912c12211",
+       "active": {
+-        "size": 881,
+-        "sha256": "4f0d1c4964b2e12ec8c04826e442c247a3a047f128596b1e5b6c4784a5bafe6d"
++        "size": 359,
++        "sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93"
+       },
+       "basis": "explicit recovery/evolution adjudication coord-0021"
+     },
+@@ -2973,8 +2973,8 @@
+       },
+       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
+       "active": {
+-        "size": 15804,
+-        "sha256": "f1421fb324665f0dc9700002002705999fff21f73af2baeba41ee7066d7cfec1"
++        "size": 16814,
++        "sha256": "313d57538fe9c4e5cb4968f8af5af747f078e951749f249b813307058028cc9a"
+       },
+       "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
+     },
+@@ -3097,6 +3097,30 @@
+         "sha256": "71d0294edbb99185823890fb8233c156b1f96503a5adc8326aa26e9f3ab33f5a"
+       },
+       "basis": "coord-0025 explicit document evolution; preserve historical object"
++    },
++    {
++      "id": "build-engineering/coord-0024/doc/channel/toolchain.rst",
++      "record": {
++        "id": "build-engineering/coord-0024/doc/channel/toolchain.rst",
++        "path": "doc/channel/toolchain.rst",
++        "type": "rst",
++        "role": "evidence",
++        "size": 15804,
++        "sha256": "f1421fb324665f0dc9700002002705999fff21f73af2baeba41ee7066d7cfec1",
++        "provenance": "coord-0024",
++        "revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
++        "status": "verified_local_identity",
++        "disposition": "PRESERVED_AS_EVIDENCE",
++        "location": "doc/channel/toolchain.rst",
++        "recovery": "git show 314efcbb973484bd108fe5e7160d33353a4c3590:doc/channel/toolchain.rst",
++        "access": "public"
++      },
++      "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
++      "active": {
++        "size": 16814,
++        "sha256": "313d57538fe9c4e5cb4968f8af5af747f078e951749f249b813307058028cc9a"
++      },
++      "basis": "explicitly proposed active documentation evolution; historical storage unchanged"
+     }
+   ]
+ }

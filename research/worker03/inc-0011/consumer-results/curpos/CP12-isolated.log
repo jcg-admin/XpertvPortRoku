@@ -1,0 +1,1 @@
+/mnt/data/xpr-c25/consumer-results/curpos/CP12.brs(4,4-10): Attempting to return value of type Double, but function CurPos declares return value of type Integer

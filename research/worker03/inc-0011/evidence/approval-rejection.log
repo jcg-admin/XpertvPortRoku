@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/offline_provision.py", line 501, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/offline_provision.py", line 488, in main
+    approval = load_approval(args.approval, args.approval_sha256)
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/offline_provision.py", line 89, in load_approval
+    raise ValueError('Identidad de adjudicación incorrecta')
+ValueError: Identidad de adjudicación incorrecta

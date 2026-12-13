@@ -1,0 +1,13 @@
+{
+  "id": "XPR-COORD-0025-BLD07",
+  "baseline": "213b230ac5b2ddea6bdc5532ee2cec5a4bbc3a03",
+  "policy_path": "research/workspace-evolution.json",
+  "policy_sha256": "893e9900eb6a31222943a561b818c41a4432a13be7bf84b2f46ee38e9bdbfc6a",
+  "policy_records": 129,
+  "effective_commit": "0223bb885b12078b1bc9ca9277374be141f4a7d0",
+  "prior_records": 383,
+  "records": 416,
+  "prior_policy_sha256": "90c40830f3e543666b00bdd4fe83b9555253f19efa60a2be182746858ce3667d",
+  "transition": "document evolution only; AP and PE transitions not applied",
+  "boundaries": "local Git identity; no shared AP activation, no new PE"
+}

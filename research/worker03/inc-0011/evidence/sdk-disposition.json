@@ -1,0 +1,30 @@
+{
+  "required": [
+    {
+      "name": "dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "sha256": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe"
+    },
+    {
+      "name": "microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg",
+      "sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
+    }
+  ],
+  "library_scope": "/Roku recursive, 2 pages, no matching binary filename",
+  "local_scope": "/mnt/data, known dotnet directories, PATH dotnet/msbuild/mono/mcs/csc",
+  "executables": {
+    "dotnet": null,
+    "msbuild": null,
+    "mono": null,
+    "mcs": null,
+    "csc": null
+  },
+  "binary_files_found": [],
+  "new_network_attempts": 0,
+  "reason": "no changed authorized local access condition; previous acquisition results preserved",
+  "PE_builds": 0,
+  "BLD04": "accepted by coordination; no new packaging",
+  "BLD03_BLD05": "accepted staging and v2 facade; no new PE; F02 not reopened",
+  "historical_identities": 6,
+  "pending_PE": 4,
+  "python_3_13": "previous group-specific failures preserved, no changed inputs and no new lock"
+}

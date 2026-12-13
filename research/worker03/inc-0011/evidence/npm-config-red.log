@@ -1,0 +1,14 @@
+......E.
+======================================================================
+ERROR: test_npm_configurations_are_distinct_and_private (test_node_restore.NodeRestoreTests.test_npm_configurations_are_distinct_and_private)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c25/candidate/build/toolchain/test_node_restore.py", line 91, in test_npm_configurations_are_distinct_and_private
+    env = op.node_environment({'npm_config_force': 'true',
+          ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'node_environment'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+FAILED (errors=1)
