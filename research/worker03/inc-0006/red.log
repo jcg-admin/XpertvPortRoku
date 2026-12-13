@@ -1,0 +1,129 @@
+test_auxiliary_wheel_independent (__main__.ProfilesTests.test_auxiliary_wheel_independent) ... ERROR
+test_historical_default (__main__.ProfilesTests.test_historical_default) ... ERROR
+test_install_calls_admission_before_destination (__main__.ProfilesTests.test_install_calls_admission_before_destination) ... ERROR
+test_invalid_activation_fails (__main__.ProfilesTests.test_invalid_activation_fails) ... FAIL
+test_legacy_requires_explicit_selection (__main__.ProfilesTests.test_legacy_requires_explicit_selection) ... ok
+test_no_implicit_activation (__main__.ProfilesTests.test_no_implicit_activation) ... FAIL
+test_node_options (__main__.ProfilesTests.test_node_options) ... ERROR
+test_operational_positive (__main__.ProfilesTests.test_operational_positive) ... ERROR
+test_unapproved_profile (__main__.ProfilesTests.test_unapproved_profile) ... ERROR
+test_wrong_contract (__main__.ProfilesTests.test_wrong_contract) ... ERROR
+test_wrong_runtime (__main__.ProfilesTests.test_wrong_runtime) ... ERROR
+test_wrong_scope (__main__.ProfilesTests.test_wrong_scope) ... ERROR
+
+======================================================================
+ERROR: test_auxiliary_wheel_independent (__main__.ProfilesTests.test_auxiliary_wheel_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 65, in test_auxiliary_wheel_independent
+    row = op.auxiliary_wheel(plan, 'python_analysis')
+          ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'auxiliary_wheel'
+
+======================================================================
+ERROR: test_historical_default (__main__.ProfilesTests.test_historical_default)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 27, in test_historical_default
+    op.admit_profile('brs', {}, 'historical')
+    ^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'admit_profile'
+
+======================================================================
+ERROR: test_install_calls_admission_before_destination (__main__.ProfilesTests.test_install_calls_admission_before_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 51, in test_install_calls_admission_before_destination
+    with patch.object(op, 'check_host_approval'), patch.object(
+                                                  ~~~~~~~~~~~~^
+            op, 'admit_profile', side_effect=ValueError('profile')):
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1497, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 1467, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'offline_provision' from '/mnt/data/xpr-c12/candidate/build/toolchain/offline_provision.py'> does not have the attribute 'admit_profile'
+
+======================================================================
+ERROR: test_node_options (__main__.ProfilesTests.test_node_options)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 61, in test_node_options
+    '--no-audit', '--no-fund'} <= set(op.node_options('/tmp/c')))
+                                      ^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'node_options'
+
+======================================================================
+ERROR: test_operational_positive (__main__.ProfilesTests.test_operational_positive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 21, in test_operational_positive
+    op.admit_profile('brs', self.approval(), OP)
+    ^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'admit_profile'
+
+======================================================================
+ERROR: test_unapproved_profile (__main__.ProfilesTests.test_unapproved_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 33, in test_unapproved_profile
+    op.admit_profile('brs', {}, OP)
+    ^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'admit_profile'
+
+======================================================================
+ERROR: test_wrong_contract (__main__.ProfilesTests.test_wrong_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 40, in test_wrong_contract
+    approval = self.approval()
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 17, in approval
+    'profile_contract_sha256': op.PROFILE_CONTRACT_SHA256}}}
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'PROFILE_CONTRACT_SHA256'
+
+======================================================================
+ERROR: test_wrong_runtime (__main__.ProfilesTests.test_wrong_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 48, in test_wrong_runtime
+    op.admit_profile('brs', self.approval(), OP)
+    ^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'admit_profile'
+
+======================================================================
+ERROR: test_wrong_scope (__main__.ProfilesTests.test_wrong_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 37, in test_wrong_scope
+    op.admit_profile('dotnet_and_net48', self.approval(), OP)
+    ^^^^^^^^^^^^^^^^
+AttributeError: module 'offline_provision' has no attribute 'admit_profile'
+
+======================================================================
+FAIL: test_invalid_activation_fails (__main__.ProfilesTests.test_invalid_activation_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 85, in test_invalid_activation_fails
+    self.assertNotEqual(p.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_no_implicit_activation (__main__.ProfilesTests.test_no_implicit_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-c12/local-evidence/test_profiles.py", line 77, in test_no_implicit_activation
+    self.assertEqual(p.stdout, '')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: '/tmp/tmpxfdqd870/dotnet' != ''
+- /tmp/tmpxfdqd870/dotnet
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.037s
+
+FAILED (failures=2, errors=9)

@@ -1,0 +1,2 @@
+Using CPython 3.13.5 interpreter at: /opt/pyvenv/bin/python3
+error: The requested interpreter resolved to Python 3.13.5, which is incompatible with the project's Python requirement: `==3.12.*` (from `project.requires-python`)

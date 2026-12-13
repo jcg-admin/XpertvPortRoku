@@ -1,0 +1,17 @@
+test_approval_failure_propagated (__main__.NativeTests.test_approval_failure_propagated) ... ok
+test_brs_no_dotnet (__main__.NativeTests.test_brs_no_dotnet) ... ok
+test_bsc_independent (__main__.NativeTests.test_bsc_independent) ... ok
+test_dotnet_acquisition_no_node (__main__.NativeTests.test_dotnet_acquisition_no_node) ... ok
+test_dotnet_outside_path (__main__.NativeTests.test_dotnet_outside_path) ... ok
+test_env_preserves_explicit_dotnet (__main__.NativeTests.test_env_preserves_explicit_dotnet) ... ok
+test_incompatible_sdk_not_selected (__main__.NativeTests.test_incompatible_sdk_not_selected) ... ok
+test_legacy_install_fails_closed (__main__.NativeTests.test_legacy_install_fails_closed) ... ok
+test_network_failure_propagated (__main__.NativeTests.test_network_failure_propagated) ... ok
+test_node_rejects_other_lot (__main__.NativeTests.test_node_rejects_other_lot) ... ok
+test_verify_not_install (__main__.NativeTests.test_verify_not_install) ... ok
+test_wrong_compiler_not_selected (__main__.NativeTests.test_wrong_compiler_not_selected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.422s
+
+OK

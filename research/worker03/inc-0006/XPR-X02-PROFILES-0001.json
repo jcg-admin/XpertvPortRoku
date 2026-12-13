@@ -1,0 +1,32 @@
+{
+  "id": "XPR-X02-PROFILES-0001",
+  "version": "1.0.0",
+  "authority": "Direction permits changing available tool versions; Coordination defines qualification conditions",
+  "historical_profile": {"node": "24.22.3", "npm": "11.19.1", "python": "3.12.14", "uv": "0.13.9", "dotnet_sdk": "8.0.428", "net48_reference_package": "1.0.3", "preserve": "historical locks, checksums and artifact identities"},
+  "operational_profile": {
+    "id": "XPR-OP-NODE22-NPM10-0001",
+    "node": "22.16.0", "npm": "10.9.2",
+    "scope": ["brs", "bsc"],
+    "status": "authorized_candidate_for_qualification_not_installed",
+    "evidence": "190 Node engine constraints satisfied in Linux-filtered lock entries; no npm engine constraints in those entries",
+    "requirements": ["record executable provenance, hashes and effective paired versions", "evaluate security and license disposition for actual versions", "preserve current package locks on first attempt", "npm ci with engine-strict, ignore-scripts, private destination and cache; no implicit force", "validate installed graph, actual CLI versions and run real consumers", "record deviations and do not claim historical identity" ]
+  },
+  "other_runtime_candidates": {
+    "python": "Prefer compatible 3.12.x; 3.13 requires explicit project compatibility, separate lock/wheel set as needed, imports and consumer regression; do not bypass requires-python",
+    "uv": "Qualify available version against exact lock and required command semantics before use; do not rewrite historical lock",
+    "dotnet": "Prefer available supported .NET 8 SDK; test Roslyn, net48 compilation and harnesses. Different SDK or reference package requires new compiler and artifact identities and separate profile; native Windows Forms remains a separate qualification",
+    "native_tools": "Use existing compatible installations with identity, ABI, security and consumer tests; record divergence"
+  },
+  "dependency_policy": "Try current locks first. If actual incompatibility requires change, version new operational manifests/locks and reconcile transitive graph, integrity and licenses with TDD. Preserve historical originals and 287-item inventory; a different operational population is separately inventoried.",
+  "custody_policy": "Do not require Library as sole source. Reuse native installations and authorized caches; use official sources and isolated installation. Verify authorization, provenance and integrity before installation/use; alternative identities must be explicitly recorded and authorized, not compared against unrelated historical hashes.",
+  "candidate_disposition": {
+    "inc0005": "accepted as evidence and isolated candidate, not active patch; 12/12 fixture tests reproduced",
+    "inc0004": "accepted as evidence and isolated Python candidate, not active patch; 9/9 metadata and mocked tests reproduced",
+    "AP01": "preserve explicit per-lot discovery/acquire/verify/install; reconcile all legacy callers and fail explicitly rather than silently misinstall",
+    "AP02": "do not activate a merely discovered unqualified SDK in env.sh; separate detection and activation, bind to approved profile and actual executable",
+    "AP03": "select one consumer per invocation; verify existing callers and isolated destinations",
+    "AP04": "replace historical exact-version admission with explicit profile admission for operational use in offline_provision.py; keep exact historic mode; test positive alternative and rejection of unapproved/incompatible version",
+    "AP05": "qualify Python locked group candidate with actual uv, verified wheel cache and effective WHEEL tags; independent groups; no reliance on docs lot for auxiliary verifier"
+  },
+  "limitations": ["no installation or functional runtime qualification in this checkpoint", "no alteration of active scripts or locks", "X01, X02 and X03 remain open"]
+}
