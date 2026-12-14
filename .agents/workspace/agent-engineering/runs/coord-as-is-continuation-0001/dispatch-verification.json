@@ -1,0 +1,111 @@
+{
+  "control": "XPR-COORD-ASIS-CONTINUATION-0001",
+  "packages": [
+    {
+      "worker": 1,
+      "control": "XPR-COORD-W01-ASIS-0002",
+      "task_count": 5,
+      "files": [
+        {
+          "name": "XPR-COORD-W01-ASIS-0002-v1.0.0.md",
+          "sha256": "7fde9acb40783fae72fc25cdf3647ef9085abe10ee8c7fd6a1e94077efd7599d",
+          "size": 6639
+        },
+        {
+          "name": "XPR-COORD-W01-ASIS-0002-task-contract.json",
+          "sha256": "71e4104cc445cc2b9f59130d967da24b89dedf07305643b33818a6c136260217",
+          "size": 31793
+        },
+        {
+          "name": "XPR-COORD-W01-ASIS-0002-context.zip",
+          "sha256": "142dddba8c578e65b3de522b8bbf256e68703269710d53c141614fd34396b93c",
+          "size": 306303
+        },
+        {
+          "name": "checksums.sha256",
+          "sha256": "a09d74989942c4d2f35fc1524abc81a9699de3aa36ce6596a3a22d58fcd81638",
+          "size": 311
+        }
+      ],
+      "context_entries": 139,
+      "parent": {
+        "reference": "worker-01-inc-0021",
+        "head": "61fa6c325b11be443ef65905b2a55344b189a554",
+        "tree": "c69234b5f79152b19c91ec836562f94a6b1f4ee5"
+      },
+      "official": "worker-01-inc-0021"
+    },
+    {
+      "worker": 2,
+      "control": "XPR-COORD-W02-ASIS-0002",
+      "task_count": 5,
+      "files": [
+        {
+          "name": "XPR-COORD-W02-ASIS-0002-v1.0.0.md",
+          "sha256": "3a6a57e0e7ca7c5eb0ab99a0d123359d1d6348bf20450ba7dd4d81b355a6321b",
+          "size": 6639
+        },
+        {
+          "name": "XPR-COORD-W02-ASIS-0002-task-contract.json",
+          "sha256": "74b36ee7d405729e18c9c2c1a5b528fe50a1a8e3b9fa2a3b54eea350b80b58f1",
+          "size": 32392
+        },
+        {
+          "name": "XPR-COORD-W02-ASIS-0002-context.zip",
+          "sha256": "ef4cf1bcf8e05de30c4f40ff7892196d20d77e0b812f23b994cd0ee6fd58a285",
+          "size": 340309
+        },
+        {
+          "name": "checksums.sha256",
+          "sha256": "5ad23117e185768318825c2e1138604bb79034dcbd8ff785a62ea86c1aaa21cf",
+          "size": 311
+        }
+      ],
+      "context_entries": 160,
+      "parent": {
+        "reference": "worker-02-inc-0019",
+        "head": "d5543471f4a00c3492477cdc50159e808310f761",
+        "tree": "71d51d42a9f9bcf1fbaa2d69340b731284a09493"
+      },
+      "official": "worker-02-inc-0019"
+    },
+    {
+      "worker": 3,
+      "control": "XPR-COORD-W03-ASIS-0002",
+      "task_count": 3,
+      "files": [
+        {
+          "name": "XPR-COORD-W03-ASIS-0002-v1.0.0.md",
+          "sha256": "dcb53458e0ce88ea5810b2e0c9e3890887e63583d70517f953a36ec823e86559",
+          "size": 6048
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0002-task-contract.json",
+          "sha256": "ae78b432db0d2d501de3ec065372c8cb8edc7221494fbbed2ed31cab8b2d388a",
+          "size": 40835
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0002-context.zip",
+          "sha256": "01e709e48572917467f8db51e7e96b05e91a7171c9b34e18dae1367a61114f6a",
+          "size": 288023
+        },
+        {
+          "name": "checksums.sha256",
+          "sha256": "a27426293995de5f308bc3f5527951b1e93974ce4804757cb4192c2d20eb9992",
+          "size": 311
+        }
+      ],
+      "context_entries": 86,
+      "parent": {
+        "reference": "worker-03-inc-0020-private-candidate",
+        "head": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+        "tree": "74d7e56108f634ad60c96288706c9a459f23db72"
+      },
+      "official": "worker-03-inc-0019"
+    }
+  ],
+  "source_identities_verified": 70,
+  "unique_tasks": 13,
+  "preflight_pending_at_worker": true,
+  "publication": "pending"
+}

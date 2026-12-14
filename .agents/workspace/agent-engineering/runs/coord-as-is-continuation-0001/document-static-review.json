@@ -1,0 +1,4468 @@
+{
+  "control": "XPR-COORD-ASIS-CONTINUATION-0001",
+  "rst": 176,
+  "references": [
+    {
+      "source": "doc/analysis/actors.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/actors.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/actors.rst",
+      "kind": "doc",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/actors.rst",
+      "kind": "doc",
+      "target": "/architecture/upstream",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/actors.rst",
+      "kind": "doc",
+      "target": "/architecture/ota",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/behavior-models.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/behavior-models.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/behavior-models.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/behavior-models.rst",
+      "kind": "doc",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/behavior-models.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/capabilities.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/capabilities.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/capabilities.rst",
+      "kind": "doc",
+      "target": "/architecture/media",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/capabilities.rst",
+      "kind": "doc",
+      "target": "/architecture/audio",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/capabilities.rst",
+      "kind": "doc",
+      "target": "/requirements/subtitle-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/capabilities.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/capabilities.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/capabilities.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-dictionary.rst",
+      "kind": "doc",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-dictionary.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-dictionary.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-dictionary.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-dictionary.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-dictionary.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-dictionary.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-model.rst",
+      "kind": "doc",
+      "target": "/analysis/domain-dictionary",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-model.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-model.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/domain-model.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/epochs-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/recovery-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/epochs-detail.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/windows-hls",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "system-context",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "actors",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "processes",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "capabilities",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "domain-dictionary",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "domain-model",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "behavior-models",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "portal-operations",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/index.rst",
+      "kind": "toctree",
+      "target": "portal-session",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/processes.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/processes.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/processes.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/processes.rst",
+      "kind": "doc",
+      "target": "/architecture/media",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/processes.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/processes.rst",
+      "kind": "doc",
+      "target": "/architecture/current-flows-persistence-and-operations",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/system-context.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/system-context.rst",
+      "kind": "doc",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/system-context.rst",
+      "kind": "doc",
+      "target": "/architecture/media",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/system-context.rst",
+      "kind": "doc",
+      "target": "/architecture/upstream",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/system-context.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/analysis/system-context.rst",
+      "kind": "doc",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/architecture-classification.rst",
+      "kind": "doc",
+      "target": "target-architecture-and-evolution",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "as-is-code-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/architecture/current-architecture",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/architecture/structure-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/architecture/portal-api/ota-session",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/requirements/portal-trust",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/as-is-views.rst",
+      "kind": "doc",
+      "target": "/project-management/planning/as-is-documentation",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/audio.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/bridge-flow.rst",
+      "kind": "doc",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/bridge-flow.rst",
+      "kind": "doc",
+      "target": "/architecture/groups",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/bridge-flow.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/bridge-flow.rst",
+      "kind": "doc",
+      "target": "/architecture/pipes",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-architecture.rst",
+      "kind": "doc",
+      "target": "as-is-code-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-architecture.rst",
+      "kind": "doc",
+      "target": "current-flows-persistence-and-operations",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-architecture.rst",
+      "kind": "doc",
+      "target": "target-architecture-and-evolution",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/architecture/portal-api/index",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/architecture/media",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "kind": "doc",
+      "target": "as-is-code-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/deadline.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/decisions/index.rst",
+      "kind": "doc",
+      "target": "/project-management/agent-coordination",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/design-vocabulary.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/design-vocabulary.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/design-vocabulary.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/design-vocabulary.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/design-vocabulary.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/design-vocabulary.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/design-vocabulary.rst",
+      "kind": "doc",
+      "target": "/analysis/domain-dictionary",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/desktop-delta.rst",
+      "kind": "doc",
+      "target": "/engineering/build-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/desktop-delta.rst",
+      "kind": "doc",
+      "target": "/engineering/build-dependencies-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/desktop-delta.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/groups.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/groups.rst",
+      "kind": "doc",
+      "target": "/requirements/audio-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/groups.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "architecture-classification",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "current-architecture",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "as-is-code-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "as-is-views",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "current-flows-persistence-and-operations",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "design-vocabulary",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "target-architecture-and-evolution",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "decisions/index",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/audio",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/deadline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/groups",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/media",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/ota",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/pipes",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/selector",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/structure-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "/architecture/upstream",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "bridge",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "installer",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/index.rst",
+      "kind": "toctree",
+      "target": "portal-api/index",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/installer-flow.rst",
+      "kind": "doc",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/installer-flow.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/installer-flow.rst",
+      "kind": "doc",
+      "target": "/architecture/installer",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/installer.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/installer.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/ota.rst",
+      "kind": "doc",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/ota.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/pipes.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/player-integration.rst",
+      "kind": "doc",
+      "target": "/architecture/selector",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/player-integration.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/configuration.rst",
+      "kind": "doc",
+      "target": "host-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/diagrams.rst",
+      "kind": "doc",
+      "target": "/analysis/portal-session",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/diagrams.rst",
+      "kind": "doc",
+      "target": "host-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/diagrams.rst",
+      "kind": "doc",
+      "target": "ota-session",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "doc",
+      "target": "/analysis/portal-operations",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "doc",
+      "target": "/analysis/portal-session",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "doc",
+      "target": "/requirements/portal-trust",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "doc",
+      "target": "/quality/portal-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "doc",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "doc",
+      "target": "/architecture/ota",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "toctree",
+      "target": "external-destinations",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "toctree",
+      "target": "configuration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "toctree",
+      "target": "host-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "toctree",
+      "target": "ota-session",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/portal-api/index.rst",
+      "kind": "toctree",
+      "target": "diagrams",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/selector.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/selector.rst",
+      "kind": "doc",
+      "target": "/architecture/groups",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/session-race.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/session-race.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/session-race.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/session-race.rst",
+      "kind": "doc",
+      "target": "/architecture/pipes",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/session-race.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/structure-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/target-architecture-and-evolution.rst",
+      "kind": "doc",
+      "target": "as-is-code-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/target-architecture-and-evolution.rst",
+      "kind": "doc",
+      "target": "/quality/qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/windows-hls",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/requirements/subtitle-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/probe",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/architecture/installer",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/architecture/deadline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/transports.rst",
+      "kind": "doc",
+      "target": "/architecture/deadline",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/pipes",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/engineering/external-reconciliation",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/architecture/upstream.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/business/business-objectives.rst",
+      "kind": "doc",
+      "target": "/business/objectives-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/business/business-objectives.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/business/business-objectives.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/business/business-objectives.rst",
+      "kind": "doc",
+      "target": "/project-management/dashboard-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/business/index.rst",
+      "kind": "toctree",
+      "target": "business-objectives",
+      "exists": true
+    },
+    {
+      "source": "doc/business/index.rst",
+      "kind": "toctree",
+      "target": "stakeholders-and-needs",
+      "exists": true
+    },
+    {
+      "source": "doc/business/index.rst",
+      "kind": "toctree",
+      "target": "/business/objectives-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/business/stakeholders-and-needs.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/business/stakeholders-and-needs.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/business/stakeholders-and-needs.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/assembly-detail.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/assembly-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-dependencies-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-dependencies-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/package-admission",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-build-admission",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/requirements/audio-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/architecture/installer",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/project-management/dashboard-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/quality/quality-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/build.rst",
+      "kind": "doc",
+      "target": "/engineering/build-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/decompilation-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/decompilation-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/groups",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/decompilation-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/pipes",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/decompilation-detail.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/decompilation-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/recovery-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/decompilation-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/decompilation-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/decompilation-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/dependency-register.rst",
+      "kind": "doc",
+      "target": "/engineering/build-dependencies-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/dependency-register.rst",
+      "kind": "doc",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/development-case.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/document-transition.rst",
+      "kind": "doc",
+      "target": "document-disposition",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/documentation-strategy.rst",
+      "kind": "doc",
+      "target": "document-disposition",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/documentation-strategy.rst",
+      "kind": "doc",
+      "target": "document-transition",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/external-reconciliation.rst",
+      "kind": "doc",
+      "target": "/engineering/rebuild",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "documentation-strategy",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "semantic-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "document-disposition",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "document-transition",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "development-case",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "dependency-register",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "mechanism-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "reverse-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "source-reconciliation",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/source-document-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/build-dependencies-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/build-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/external-reconciliation",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/managed-build-admission",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/package-admission",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/rebuild",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/index.rst",
+      "kind": "toctree",
+      "target": "build",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/managed-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/managed-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/installer",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/managed-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/audio",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/managed-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/deadline",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/managed-inventory.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/mechanism-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/structure-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/mechanism-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/mechanism-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/mechanism-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/mechanism-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/mechanism-inventory.rst",
+      "kind": "doc",
+      "target": "/standards/workspace-evolution-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/mechanism-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/semantic-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/provenance.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/provenance.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/provenance.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reach.rst",
+      "kind": "doc",
+      "target": "/architecture/structure-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reach.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/windows-hls",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reach.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/rebuild.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/rebuild.rst",
+      "kind": "doc",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/rebuild.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reverse-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reverse-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reverse-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reverse-engineering.rst",
+      "kind": "doc",
+      "target": "/analysis/behavior-models",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reverse-engineering.rst",
+      "kind": "doc",
+      "target": "/engineering/source-reconciliation",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/reverse-engineering.rst",
+      "kind": "doc",
+      "target": "/quality/verification-model",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/business/objectives-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/media",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/requirements/audio-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/requirements/subtitle-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/structure-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/upstream",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/engineering/build-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/probe",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/windows-hls",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/project-management/dashboard-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/standards/governance-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/standards/workspace-evolution-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/project-management/recovery-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "/engineering/package-admission",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/semantic-baseline.rst",
+      "kind": "doc",
+      "target": "document-disposition",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/network",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/media",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/windows-hls",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/ota",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/audio",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/requirements/subtitle-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/probe",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/installer",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/deadline",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/structure-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/requirements/audio-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/build-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/package-admission",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-build-admission",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/build-dependencies-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/standards/workspace-evolution-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/groups",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/project-management/recovery-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/pipes",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/rebuild",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/selector",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/engineering/external-reconciliation",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-document-inventory.rst",
+      "kind": "doc",
+      "target": "/architecture/upstream",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-reconciliation.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-reconciliation.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-reconciliation.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-reconciliation.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/source-reconciliation.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/toolchain.rst",
+      "kind": "doc",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/toolchain.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/toolchain.rst",
+      "kind": "doc",
+      "target": "/engineering/build-dependencies-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/engineering/toolchain.rst",
+      "kind": "doc",
+      "target": "/engineering/build-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "business/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "product/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "analysis/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "requirements/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "architecture/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "engineering/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "project-management/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "quality/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "knowledge-base/index",
+      "exists": true
+    },
+    {
+      "source": "doc/index.rst",
+      "kind": "toctree",
+      "target": "standards/index",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/foundations/evidence-and-identity.rst",
+      "kind": "doc",
+      "target": "/standards/workspace-evolution-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/foundations/evidence-and-identity.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/index.rst",
+      "kind": "toctree",
+      "target": "foundations/evidence-and-identity",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/index.rst",
+      "kind": "toctree",
+      "target": "methodology/work-product-model",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/index.rst",
+      "kind": "toctree",
+      "target": "methodology/modular-knowledge",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/index.rst",
+      "kind": "toctree",
+      "target": "methodology/state-model",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/index.rst",
+      "kind": "toctree",
+      "target": "references/index",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/index.rst",
+      "kind": "toctree",
+      "target": "research/index",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/index.rst",
+      "kind": "toctree",
+      "target": "traceability/semantic-relations",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/modular-knowledge.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/index",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/modular-knowledge.rst",
+      "kind": "doc",
+      "target": "/knowledge-base/methodology/state-model",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/business/business-objectives",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/business/stakeholders-and-needs",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/analysis/capabilities",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/analysis/behavior-models",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/requirements/use-case-model",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/requirements/functional-requirements",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/architecture/current-flows-persistence-and-operations",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/engineering/reverse-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/quality/qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/architecture/decisions/index",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/standards/index",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "modular-knowledge",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "state-model",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/methodology/work-product-model.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/index",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/references/index.rst",
+      "kind": "doc",
+      "target": "/engineering/documentation-strategy",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/research/index.rst",
+      "kind": "doc",
+      "target": "/engineering/source-document-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/research/index.rst",
+      "kind": "doc",
+      "target": "/engineering/semantic-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/knowledge-base/traceability/semantic-relations.rst",
+      "kind": "doc",
+      "target": "/requirements/traceability",
+      "exists": true
+    },
+    {
+      "source": "doc/product/index.rst",
+      "kind": "toctree",
+      "target": "vision",
+      "exists": true
+    },
+    {
+      "source": "doc/product/index.rst",
+      "kind": "toctree",
+      "target": "product-roadmap",
+      "exists": true
+    },
+    {
+      "source": "doc/product/product-roadmap.rst",
+      "kind": "doc",
+      "target": "/engineering/semantic-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/product/product-roadmap.rst",
+      "kind": "doc",
+      "target": "/quality/qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/product/vision.rst",
+      "kind": "doc",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/agent-coordination.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/agent-coordination.rst",
+      "kind": "doc",
+      "target": "worker-activity-control",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/compliance-matrix.rst",
+      "kind": "doc",
+      "target": "/project-management/governance",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/compliance-matrix.rst",
+      "kind": "doc",
+      "target": "/engineering/documentation-strategy",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/continuity-plan.rst",
+      "kind": "doc",
+      "target": "/project-management/recovery-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/continuity-plan.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/quality/quality-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/windows-hls",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/ota",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/lessons-learned/publication",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/requirements/subtitle-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/audio",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/probe",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/installer",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/deadline",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/structure-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/flows-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/requirements/audio-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/recovery-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/groups",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/pipes",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/rebuild",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/selector",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/installer-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/decompilation-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/upstream",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/external-reconciliation",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build-dependencies-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/dashboard-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/execution-register.rst",
+      "kind": "doc",
+      "target": "/project-management/dashboard-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/execution-register.rst",
+      "kind": "doc",
+      "target": "/engineering/document-disposition",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/governance.rst",
+      "kind": "doc",
+      "target": "/standards/governance-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/governance.rst",
+      "kind": "doc",
+      "target": "/project-management/repository-management-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/governance.rst",
+      "kind": "doc",
+      "target": "/standards/workspace-evolution-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/historical-management-index.rst",
+      "kind": "doc",
+      "target": "/business/objectives-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/historical-management-index.rst",
+      "kind": "doc",
+      "target": "/project-management/dashboard-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/historical-management-index.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/historical-management-index.rst",
+      "kind": "doc",
+      "target": "/quality/quality-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/historical-management-index.rst",
+      "kind": "doc",
+      "target": "/standards/governance-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/historical-management-index.rst",
+      "kind": "doc",
+      "target": "/project-management/repository-management-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/historical-management-index.rst",
+      "kind": "doc",
+      "target": "/project-management/lessons-learned/publication",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "planning/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "agent-coordination",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "compliance-matrix",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "continuity-plan",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "execution-register",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "governance",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "repository-branches",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "risk-list",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "registers/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "succession/x01-add0001-confirmation",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "succession/x01-roku-confirmation",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/historical-management-index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/dashboard-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/lessons-learned/publication",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/recovery-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/repository-management-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/index.rst",
+      "kind": "toctree",
+      "target": "worker-activity-control",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/lessons-learned/publication.rst",
+      "kind": "doc",
+      "target": "/quality/quality-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/lessons-learned/publication.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/planning/as-is-documentation.rst",
+      "kind": "doc",
+      "target": "/architecture/as-is-code-baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/planning/as-is-documentation.rst",
+      "kind": "doc",
+      "target": "/architecture/as-is-views",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/planning/index.rst",
+      "kind": "toctree",
+      "target": "agent-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/planning/index.rst",
+      "kind": "toctree",
+      "target": "as-is-documentation",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/provenance",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/managed-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/reach",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/requirements/audio-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/transports",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/recovery-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/actions/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/actions/xpr-act-0001-recover-desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/assumptions/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/assumptions/xpr-asm-0001-original-artifact-availability",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/changes/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/changes/xpr-chg-0001-modular-knowledge-index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/decisions/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/decisions/xpr-dec-0001-persistent-identity-and-document-root",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "lessons-learned/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "lesson-applications/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "issues/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "risks/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "assumptions/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "changes/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "decisions/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "actions/index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/index.rst",
+      "kind": "toctree",
+      "target": "status-view",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/issues/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lesson-applications/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/lesson-applications/xpr-la-0001-independent-activity-continuity",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lesson-applications/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/lesson-applications/xpr-la-0002-candidate-contract-execution",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lesson-applications/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/lesson-applications/xpr-la-0003-documentation-candidate-recovery",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lesson-applications/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/lesson-applications/xpr-la-0004-documentation-transition-recovery",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation.rst",
+      "kind": "doc",
+      "target": "/engineering/development-case",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination.rst",
+      "kind": "doc",
+      "target": "/project-management/agent-coordination",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery.rst",
+      "kind": "doc",
+      "target": "/project-management/continuity-plan",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/risks/index.rst",
+      "kind": "toctree",
+      "target": "/project-management/registers/risks/xpr-rsk-0001-execution-tree-unavailability",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/knowledge-base/methodology/state-model",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lesson-applications/xpr-la-0001-independent-activity-continuity",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lesson-applications/xpr-la-0002-candidate-contract-execution",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lesson-applications/xpr-la-0003-documentation-candidate-recovery",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/risks/xpr-rsk-0001-execution-tree-unavailability",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/assumptions/xpr-asm-0001-original-artifact-availability",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/decisions/xpr-dec-0001-persistent-identity-and-document-root",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/changes/xpr-chg-0001-modular-knowledge-index",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/actions/xpr-act-0001-recover-desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/registers/status-view.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lesson-applications/xpr-la-0004-documentation-transition-recovery",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/repository-branches.rst",
+      "kind": "doc",
+      "target": "/project-management/repository-management-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/repository-branches.rst",
+      "kind": "doc",
+      "target": "/standards/git-branches-commits-and-hooks",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/repository-management-detail.rst",
+      "kind": "doc",
+      "target": "/standards/governance-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/repository-management-detail.rst",
+      "kind": "doc",
+      "target": "/standards/governance-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/project-management/risk-list.rst",
+      "kind": "doc",
+      "target": "/quality/qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/desktop-check.rst",
+      "kind": "doc",
+      "target": "/project-management/succession/baseline",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/desktop-check.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/experiments/index.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/experiments/index.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/experiments/index.rst",
+      "kind": "doc",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/experiments/index.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/experiments/index.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/probe",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/experiments/index.rst",
+      "kind": "doc",
+      "target": "/quality/experiments/windows-hls",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/experiments/index.rst",
+      "kind": "doc",
+      "target": "/quality/qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "verification-model",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "experiments/index",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "/quality/desktop-check",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "/quality/experiments/lab",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "/quality/experiments/probe",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "/quality/experiments/windows-hls",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "/quality/quality-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/index.rst",
+      "kind": "toctree",
+      "target": "portal-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/quality-detail.rst",
+      "kind": "doc",
+      "target": "/engineering/external-reconciliation",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/quality-detail.rst",
+      "kind": "doc",
+      "target": "/architecture/upstream",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/recovery-verification.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/recovery-verification.rst",
+      "kind": "doc",
+      "target": "/architecture/deadline",
+      "exists": true
+    },
+    {
+      "source": "doc/quality/verification-model.rst",
+      "kind": "doc",
+      "target": "/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/audio-selection.rst",
+      "kind": "doc",
+      "target": "/engineering/assembly-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/audio-selection.rst",
+      "kind": "doc",
+      "target": "/architecture/audio",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/audio-selection.rst",
+      "kind": "doc",
+      "target": "/architecture/deadline",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/audio-selection.rst",
+      "kind": "doc",
+      "target": "/quality/recovery-verification",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/business-requirements.rst",
+      "kind": "doc",
+      "target": "/business/objectives-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/business-requirements.rst",
+      "kind": "doc",
+      "target": "/business/stakeholders-and-needs",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/business-rules.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/business-rules.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/business-rules.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/business-rules.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/business-rules.rst",
+      "kind": "doc",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/failure-conditions.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/failure-conditions.rst",
+      "kind": "doc",
+      "target": "/analysis/epochs-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/failure-conditions.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/failure-conditions.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/failure-conditions.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/failure-conditions.rst",
+      "kind": "doc",
+      "target": "/engineering/operational-profiles",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/functional-requirements.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/functional-requirements.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/functional-requirements.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/functional-requirements.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/functional-requirements.rst",
+      "kind": "doc",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/functional-requirements.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "business-requirements",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "business-rules",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "failure-conditions",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "functional-requirements",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "requirements-analysis",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "requirements-classification",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "supplementary-specification",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "use-case-model",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "traceability",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "/requirements/audio-selection",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "/requirements/subtitle-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/index.rst",
+      "kind": "toctree",
+      "target": "portal-trust",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/installer-contracts.rst",
+      "kind": "doc",
+      "target": "/engineering/toolchain",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/installer-contracts.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/installer-contracts.rst",
+      "kind": "doc",
+      "target": "/engineering/build",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/installer-contracts.rst",
+      "kind": "doc",
+      "target": "/architecture/installer",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/requirements-analysis.rst",
+      "kind": "doc",
+      "target": "/requirements/functional-requirements",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/requirements-analysis.rst",
+      "kind": "doc",
+      "target": "/quality/qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/requirements-classification.rst",
+      "kind": "doc",
+      "target": "/requirements/business-requirements",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/requirements-classification.rst",
+      "kind": "doc",
+      "target": "/business/stakeholders-and-needs",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/requirements-classification.rst",
+      "kind": "doc",
+      "target": "/requirements/functional-requirements",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/requirements-classification.rst",
+      "kind": "doc",
+      "target": "/requirements/supplementary-specification",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/requirements-classification.rst",
+      "kind": "doc",
+      "target": "/requirements/failure-conditions",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/supplementary-specification.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/supplementary-specification.rst",
+      "kind": "doc",
+      "target": "/architecture/bridge-flow",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/supplementary-specification.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/traceability.rst",
+      "kind": "doc",
+      "target": "/knowledge-base/traceability/semantic-relations",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/traceability.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/traceability.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/traceability.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/traceability.rst",
+      "kind": "doc",
+      "target": "/architecture/duration",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/traceability.rst",
+      "kind": "doc",
+      "target": "/architecture/session-race",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/traceability.rst",
+      "kind": "doc",
+      "target": "/architecture/desktop-delta",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/traceability.rst",
+      "kind": "doc",
+      "target": "/quality/qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-case-model.rst",
+      "kind": "doc",
+      "target": "/requirements/use-cases/uc-01-catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-case-model.rst",
+      "kind": "doc",
+      "target": "/requirements/use-cases/uc-02-playback",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-case-model.rst",
+      "kind": "doc",
+      "target": "/requirements/use-cases/uc-03-audio",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-case-model.rst",
+      "kind": "doc",
+      "target": "/requirements/use-cases/uc-04-package",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-case-model.rst",
+      "kind": "toctree",
+      "target": "use-cases/uc-01-catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-case-model.rst",
+      "kind": "toctree",
+      "target": "use-cases/uc-02-playback",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-case-model.rst",
+      "kind": "toctree",
+      "target": "use-cases/uc-03-audio",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-case-model.rst",
+      "kind": "toctree",
+      "target": "use-cases/uc-04-package",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-cases/uc-01-catalog.rst",
+      "kind": "doc",
+      "target": "/analysis/catalog",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-cases/uc-02-playback.rst",
+      "kind": "doc",
+      "target": "/architecture/player-integration",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-cases/uc-03-audio.rst",
+      "kind": "doc",
+      "target": "/architecture/ts-proxy",
+      "exists": true
+    },
+    {
+      "source": "doc/requirements/use-cases/uc-04-package.rst",
+      "kind": "doc",
+      "target": "/requirements/installer-contracts",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/configuration-management.rst",
+      "kind": "doc",
+      "target": "/standards/workspace-evolution-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/configuration-management.rst",
+      "kind": "doc",
+      "target": "/engineering/document-disposition",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/engineering-mechanisms.rst",
+      "kind": "doc",
+      "target": "/engineering/mechanism-inventory",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/engineering-mechanisms.rst",
+      "kind": "doc",
+      "target": "/engineering/dependency-register",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/git-branches-commits-and-hooks.rst",
+      "kind": "doc",
+      "target": "/standards/governance-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/git-branches-commits-and-hooks.rst",
+      "kind": "doc",
+      "target": "/project-management/repository-branches",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/governance-detail.rst",
+      "kind": "doc",
+      "target": "/project-management/repository-management-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "configuration-management",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "engineering-mechanisms",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "git-branches-commits-and-hooks",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "references-and-external-research",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "requirements-and-modeling",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "rst-representation",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "verification-and-evidence",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "templates/index",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "/standards/governance-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/index.rst",
+      "kind": "toctree",
+      "target": "/standards/workspace-evolution-detail",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/references-and-external-research.rst",
+      "kind": "doc",
+      "target": "/knowledge-base/references/index",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/references-and-external-research.rst",
+      "kind": "doc",
+      "target": "/engineering/reverse-engineering",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/requirements-and-modeling.rst",
+      "kind": "doc",
+      "target": "/knowledge-base/methodology/work-product-model",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/requirements-and-modeling.rst",
+      "kind": "doc",
+      "target": "/requirements/traceability",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/rst-representation.rst",
+      "kind": "doc",
+      "target": "/engineering/documentation-strategy",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/templates/flow-evidence.rst",
+      "kind": "doc",
+      "target": "/quality/qualification-register",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/templates/index.rst",
+      "kind": "toctree",
+      "target": "recovered-requirement",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/templates/index.rst",
+      "kind": "toctree",
+      "target": "flow-evidence",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/templates/recovered-requirement.rst",
+      "kind": "doc",
+      "target": "/requirements/functional-requirements",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/verification-and-evidence.rst",
+      "kind": "doc",
+      "target": "/quality/verification-model",
+      "exists": true
+    },
+    {
+      "source": "doc/standards/verification-and-evidence.rst",
+      "kind": "doc",
+      "target": "/standards/workspace-evolution-detail",
+      "exists": true
+    }
+  ],
+  "missing": [],
+  "diagrams": [
+    {
+      "path": "doc/analysis/diagrams/domain-relations.puml",
+      "sha256": "4bd29abcf193cd6920f2adab0e95310e9510d35daf4469cd1073988aafd64bb5",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/analysis/diagrams/system-context.puml",
+      "sha256": "cc117cdeeb6ffc245a84845515e91a06324ec6d745314bb445f4c9bbc76e5b89",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-components.puml",
+      "sha256": "1b1f77bcdcf0dbf90c3dae05d808f5f210aee791381cb0a2c04f5a0b23c47472",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-deployment.puml",
+      "sha256": "21fa3c17cd41bbc288ab5c2811b4d8376cdc499bd5ccf6cb7a943b66bad6b8f7",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-packages.puml",
+      "sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/bridge.puml",
+      "sha256": "b184481ff59cffc4ce1eeac8a476c4476f45bc70824e8eb86ffdbff77608ef3a",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/channel.puml",
+      "sha256": "5cd58bdbe668ca66a8c590ff6beb207e818c9bc3aafd5883a41e4f2af6a329f2",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/duration.puml",
+      "sha256": "f69b6f969076aca7dc1c4205429100176d91034f1126d78d4ee8c96df37f033f",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/etag-candidate.puml",
+      "sha256": "43652bffc5b468240b258e88e7dbcf64f31a95cfd6a91b22128839ae6cc1c0f0",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "sha256": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/legacy-admission-candidate.puml",
+      "sha256": "ea00bc27837a419158ff1c3a4db61709498c710a13f3712cdfedb40452bbda03",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/ownership.puml",
+      "sha256": "07d56facd190958bc62ca8fdcd5a892e8d9447ebbbd3f0b6d794a5d21439f640",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/portal-components.puml",
+      "sha256": "054e953ec24880c2ba3a0e6b5fd6580bfb97e5bb0866a51ad3967d2204d9d3dd",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/portal-sequence.puml",
+      "sha256": "1332b525c7e13f3740db33f30ca885077821fb3b4aa9c7dec5a9678a30d4eda0",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/portal-session-state.puml",
+      "sha256": "d799db5435a2b34f863222a0ca200472e7e214d22a49519dcbaee3246159708d",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/ts-inventory-candidate.puml",
+      "sha256": "1f9164a04db2701b7daf5e027d77be8bce583901f916d4ae1cf7f7411a80258d",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/ts-proxy.puml",
+      "sha256": "21d516d87b2b7cac9bdff994fcea4be7de963c08f51ecb44a915f0d9d1123528",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/update-admission-candidate.puml",
+      "sha256": "fb19c7d642079ef52dbef4d9fb38f098d840f3e8b58ea6af556c88b45b477f89",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/architecture/diagrams/upstream.puml",
+      "sha256": "3a247b12a90de5dabdb479afe8f7af1a9ad192f16f5550048e8c332db50fef71",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/engineering/diagrams/build.puml",
+      "sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/engineering/diagrams/decompilation.puml",
+      "sha256": "7f980855a062289f35ade8ed6d4dacb0e2ce29ae8214422b422fa87712b36399",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/engineering/diagrams/reverse-engineering-workflow.puml",
+      "sha256": "8b534e5dbc7805931531dbfa5521b7cce8008efe2df6644f187c83fb8fac1f1e",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/project-management/diagrams/continuous-execution.puml",
+      "sha256": "a94eb0be1b04820166e9cfd03de6098f2d5f36a464c4a96581302acaaf2c023d",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/quality/diagrams/desktop-check.puml",
+      "sha256": "7ad1850653e89d761d05e57874b56582d4d450e6fbeabf617058a72d487a9eac",
+      "markers_valid": true
+    },
+    {
+      "path": "doc/requirements/diagrams/recovered-use-cases.puml",
+      "sha256": "f8ec970a6cee004c11121513d104584db8fbf78168ab71a3db2cb7f2d671249f",
+      "markers_valid": true
+    }
+  ],
+  "svg": [
+    {
+      "path": "doc/architecture/diagrams/bridge.svg",
+      "valid_xml": true
+    },
+    {
+      "path": "doc/architecture/diagrams/channel.svg",
+      "valid_xml": true
+    },
+    {
+      "path": "doc/architecture/diagrams/ownership.svg",
+      "valid_xml": true
+    },
+    {
+      "path": "doc/architecture/diagrams/upstream.svg",
+      "valid_xml": true
+    },
+    {
+      "path": "doc/engineering/diagrams/build.svg",
+      "valid_xml": true
+    },
+    {
+      "path": "doc/engineering/diagrams/decompilation.svg",
+      "valid_xml": true
+    },
+    {
+      "path": "doc/quality/diagrams/desktop-check.svg",
+      "valid_xml": true
+    }
+  ],
+  "sphinx": null,
+  "plantuml": null,
+  "native_qualification": "NOT_EXECUTED",
+  "limitations": "No parser RST ni render; los SVG existentes no prueban correspondencia con las fuentes nuevas."
+}

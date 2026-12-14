@@ -1,0 +1,1653 @@
+{
+  "control": "XPR-COORD-ASIS-CONTINUATION-0001",
+  "baseline": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "rows": [
+    {
+      "task": "XPR-TSK-ASIS-R01-01",
+      "worker": 1,
+      "path": "doc/architecture/player-integration.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "current_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/transports.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-01",
+      "worker": 1,
+      "path": "doc/analysis/behavior-models.rst",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual.",
+      "preimage_sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "current_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/transports.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-01",
+      "worker": 1,
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd",
+      "current_sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/transports.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-01",
+      "worker": 1,
+      "path": "doc/requirements/failure-conditions.rst",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "current_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/transports.rst"
+      ],
+      "explicit_targets": [],
+      "category": "requirements_adjudication",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-01",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "reason": "El diagrama representa selección VOD; las ventanas Live se documentan en transportes y experimentos. No insertar una transición VOD ficticia.",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "current_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/transports.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "worker": 1,
+      "path": "doc/architecture/player-integration.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "current_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/experiments/windows-hls.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "worker": 1,
+      "path": "doc/architecture/transports.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "current_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/experiments/windows-hls.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "worker": 1,
+      "path": "doc/analysis/behavior-models.rst",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual.",
+      "preimage_sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "current_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/experiments/windows-hls.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "worker": 1,
+      "path": "doc/requirements/failure-conditions.rst",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "current_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/experiments/windows-hls.rst"
+      ],
+      "explicit_targets": [],
+      "category": "requirements_adjudication",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "reason": "El diagrama representa selección VOD; las ventanas Live se documentan en transportes y experimentos. No insertar una transición VOD ficticia.",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "current_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/quality/experiments/windows-hls.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "worker": 1,
+      "path": "doc/architecture/player-integration.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "current_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/session-race.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "worker": 1,
+      "path": "doc/analysis/epochs-detail.rst",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual.",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "current_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/session-race.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "worker": 1,
+      "path": "doc/requirements/failure-conditions.rst",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "current_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/session-race.rst"
+      ],
+      "explicit_targets": [],
+      "category": "requirements_adjudication",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "worker": 1,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/session-race.rst"
+      ],
+      "explicit_targets": [],
+      "category": "global_register_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "preimage_sha256": "bfcb254368434c1a783a293363393052db2548206f8c0c7fd963eece8a01c370",
+      "current_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/session-race.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "preimage_sha256": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "current_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/session-race.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "worker": 1,
+      "path": "doc/architecture/session-race.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "current_sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/player-integration.rst",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "worker": 1,
+      "path": "doc/analysis/epochs-detail.rst",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual.",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "current_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/player-integration.rst",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "worker": 1,
+      "path": "doc/requirements/failure-conditions.rst",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "current_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/player-integration.rst",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml"
+      ],
+      "explicit_targets": [],
+      "category": "requirements_adjudication",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "worker": 1,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/player-integration.rst",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml"
+      ],
+      "explicit_targets": [],
+      "category": "global_register_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "preimage_sha256": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "current_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/player-integration.rst",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "worker": 1,
+      "path": "doc/architecture/transports.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "current_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/ts-proxy.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "worker": 1,
+      "path": "doc/engineering/reach.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c",
+      "current_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/ts-proxy.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "worker": 1,
+      "path": "doc/requirements/portal-trust.rst",
+      "reason": "El contrato de Portal y OTA no se cambia por esta observación multimedia; sólo se propone delimitar transporte TS en reach/trust-boundaries.",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "current_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/ts-proxy.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "worker": 1,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/ts-proxy.rst"
+      ],
+      "explicit_targets": [],
+      "category": "global_register_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "reason": "La secuencia actual proyecta Bridge/FFmpeg; el ciclo listener/cliente/origen se documenta en ts-proxy/reach. Proponer ampliación transversal a Coordinación sin afirmar cierre nativo.",
+      "preimage_sha256": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "current_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/ts-proxy.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "preimage_sha256": "8c868ad5c66ff23280677b3396be2bc112c7f5f13e3f2e11c2c28344b8f84af7",
+      "current_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/ts-proxy.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "worker": 1,
+      "path": "doc/architecture/ts-proxy.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe",
+      "current_sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/engineering/reach.rst",
+        "doc/architecture/diagrams/as-is-trust-boundaries.puml"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "worker": 1,
+      "path": "doc/architecture/transports.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "current_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/engineering/reach.rst",
+        "doc/architecture/diagrams/as-is-trust-boundaries.puml"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "worker": 1,
+      "path": "doc/requirements/portal-trust.rst",
+      "reason": "El contrato de Portal y OTA no se cambia por esta observación multimedia; sólo se propone delimitar transporte TS en reach/trust-boundaries.",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "current_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/engineering/reach.rst",
+        "doc/architecture/diagrams/as-is-trust-boundaries.puml"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "worker": 1,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/engineering/reach.rst",
+        "doc/architecture/diagrams/as-is-trust-boundaries.puml"
+      ],
+      "explicit_targets": [],
+      "category": "global_register_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "reason": "La secuencia actual proyecta Bridge/FFmpeg; el ciclo listener/cliente/origen se documenta en ts-proxy/reach. Proponer ampliación transversal a Coordinación sin afirmar cierre nativo.",
+      "preimage_sha256": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "current_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/engineering/reach.rst",
+        "doc/architecture/diagrams/as-is-trust-boundaries.puml"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "worker": 1,
+      "path": "doc/architecture/player-integration.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "current_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/duration.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "worker": 1,
+      "path": "doc/requirements/failure-conditions.rst",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "current_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/duration.rst"
+      ],
+      "explicit_targets": [],
+      "category": "requirements_adjudication",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "worker": 1,
+      "path": "doc/quality/verification-model.rst",
+      "reason": "La cualificación de muestras se detalla en duration; el contrato dependiente aborda recursos y cancelación en el modelo de verificación.",
+      "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "current_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/duration.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "reason": "La vista actual representa configuración/OTA y persistencia, no VodDurTask; no mezclar ambos ciclos. Se propone al coordinador evaluar una vista de duración separada.",
+      "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "current_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/duration.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-02",
+      "worker": 1,
+      "path": "doc/architecture/duration.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666",
+      "current_sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/verification-model.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-02",
+      "worker": 1,
+      "path": "doc/architecture/player-integration.rst",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "preimage_sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "current_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/verification-model.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-02",
+      "worker": 1,
+      "path": "doc/requirements/failure-conditions.rst",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "current_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/verification-model.rst"
+      ],
+      "explicit_targets": [],
+      "category": "requirements_adjudication",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-02",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "reason": "La vista actual representa configuración/OTA y persistencia, no VodDurTask; no mezclar ambos ciclos. Se propone al coordinador evaluar una vista de duración separada.",
+      "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "current_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/quality/verification-model.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "worker": 1,
+      "path": "doc/architecture/selector.rst",
+      "reason": "No cambia algoritmo de selección. Los estados de inventario y la transición están documentados en las propuestas de audio o audio-selection.",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "current_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/audio.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "worker": 1,
+      "path": "doc/requirements/audio-selection.rst",
+      "reason": "La política de selección no se redefine; la nota de arquitectura conserva la identidad y límites. El contrato dependiente aborda la transición entre variantes.",
+      "preimage_sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+      "current_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/audio.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "worker": 1,
+      "path": "doc/analysis/capabilities.rst",
+      "reason": "No se acreditó capacidad nueva de plataforma; no elevar nivel de cualificación. Se proponen matices en audio/selector/requisitos.",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "current_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/audio.rst"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "worker": 1,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/audio.rst"
+      ],
+      "explicit_targets": [],
+      "category": "global_register_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "worker": 1,
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "preimage_sha256": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "current_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/audio.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-02",
+      "worker": 1,
+      "path": "doc/architecture/selector.rst",
+      "reason": "No cambia algoritmo de selección. Los estados de inventario y la transición están documentados en las propuestas de audio o audio-selection.",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "current_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/requirements/audio-selection.rst",
+        "doc/architecture/diagrams/as-is-vod-state.puml"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-02",
+      "worker": 1,
+      "path": "doc/architecture/audio.rst",
+      "reason": "No se cambia el mapeo de audio; la propuesta de inventario de R05-01 y la nota de transición de R05-02 son complementarias.",
+      "preimage_sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+      "current_sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/requirements/audio-selection.rst",
+        "doc/architecture/diagrams/as-is-vod-state.puml"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-02",
+      "worker": 1,
+      "path": "doc/analysis/capabilities.rst",
+      "reason": "No se acreditó capacidad nueva de plataforma; no elevar nivel de cualificación. Se proponen matices en audio/selector/requisitos.",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "current_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/requirements/audio-selection.rst",
+        "doc/architecture/diagrams/as-is-vod-state.puml"
+      ],
+      "explicit_targets": [],
+      "category": "scope_and_nonduplication_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-02",
+      "worker": 1,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/requirements/audio-selection.rst",
+        "doc/architecture/diagrams/as-is-vod-state.puml"
+      ],
+      "explicit_targets": [],
+      "category": "global_register_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-01",
+      "worker": 2,
+      "path": "doc/engineering/semantic-baseline.rst",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "current_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/desktop-delta.rst",
+        "doc/engineering/managed-inventory.rst"
+      ],
+      "explicit_targets": [
+        "doc/engineering/managed-inventory.rst",
+        "doc/architecture/desktop-delta.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/engineering/managed-inventory.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/desktop-delta.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-01",
+      "worker": 2,
+      "path": "doc/engineering/decompilation-detail.rst",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+      "current_sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/desktop-delta.rst",
+        "doc/engineering/managed-inventory.rst"
+      ],
+      "explicit_targets": [
+        "doc/engineering/managed-inventory.rst",
+        "doc/architecture/desktop-delta.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/engineering/managed-inventory.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/desktop-delta.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-01",
+      "worker": 2,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/desktop-delta.rst",
+        "doc/engineering/managed-inventory.rst"
+      ],
+      "explicit_targets": [
+        "doc/engineering/managed-inventory.rst",
+        "doc/architecture/desktop-delta.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/engineering/managed-inventory.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/desktop-delta.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-02",
+      "worker": 2,
+      "path": "doc/engineering/semantic-baseline.rst",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "current_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/engineering/source-reconciliation.rst",
+        "doc/quality/verification-model.rst"
+      ],
+      "explicit_targets": [
+        "doc/engineering/source-reconciliation.rst",
+        "doc/quality/verification-model.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/engineering/source-reconciliation.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-02",
+      "worker": 2,
+      "path": "doc/quality/desktop-check.rst",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "current_sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/engineering/source-reconciliation.rst",
+        "doc/quality/verification-model.rst"
+      ],
+      "explicit_targets": [
+        "doc/engineering/source-reconciliation.rst",
+        "doc/quality/verification-model.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/engineering/source-reconciliation.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-02",
+      "worker": 2,
+      "path": "doc/requirements/traceability.rst",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "9a64fa51540a19d18ab0f9a5b4b8af39fa6bbe3ac27869f2d5ea4683225bf391",
+      "current_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/engineering/source-reconciliation.rst",
+        "doc/quality/verification-model.rst"
+      ],
+      "explicit_targets": [
+        "doc/engineering/source-reconciliation.rst",
+        "doc/quality/verification-model.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/engineering/source-reconciliation.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-01",
+      "worker": 2,
+      "path": "doc/architecture/network.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "current_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/bridge-flow.rst",
+        "doc/architecture/session-race.rst",
+        "doc/architecture/diagrams/bridge-flow.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/bridge-flow.rst",
+        "doc/architecture/session-race.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/bridge-flow.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/session-race.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-01",
+      "worker": 2,
+      "path": "doc/analysis/epochs-detail.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "current_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/bridge-flow.rst",
+        "doc/architecture/session-race.rst",
+        "doc/architecture/diagrams/bridge-flow.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/bridge-flow.rst",
+        "doc/architecture/session-race.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/bridge-flow.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/session-race.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-01",
+      "worker": 2,
+      "path": "doc/requirements/failure-conditions.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "current_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/bridge-flow.rst",
+        "doc/architecture/session-race.rst",
+        "doc/architecture/diagrams/bridge-flow.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/bridge-flow.rst",
+        "doc/architecture/session-race.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/bridge-flow.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/session-race.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-02",
+      "worker": 2,
+      "path": "doc/architecture/pipes.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge.rst, doc/requirements/failure-conditions.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "current_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/bridge.rst",
+        "doc/architecture/diagrams/as-is-process-boundaries.puml",
+        "doc/requirements/failure-conditions.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/bridge.rst",
+        "doc/requirements/failure-conditions.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/bridge.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-02",
+      "worker": 2,
+      "path": "doc/architecture/session-race.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge.rst, doc/requirements/failure-conditions.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "current_sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/bridge.rst",
+        "doc/architecture/diagrams/as-is-process-boundaries.puml",
+        "doc/requirements/failure-conditions.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/bridge.rst",
+        "doc/requirements/failure-conditions.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/bridge.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-02",
+      "worker": 2,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge.rst, doc/requirements/failure-conditions.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/bridge.rst",
+        "doc/architecture/diagrams/as-is-process-boundaries.puml",
+        "doc/requirements/failure-conditions.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/bridge.rst",
+        "doc/requirements/failure-conditions.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/bridge.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-01",
+      "worker": 2,
+      "path": "doc/architecture/bridge.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/media.rst, doc/engineering/dependency-register.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b",
+      "current_sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/media.rst",
+        "doc/engineering/dependency-register.rst",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/media.rst",
+        "doc/engineering/dependency-register.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/media.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/engineering/dependency-register.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-01",
+      "worker": 2,
+      "path": "doc/architecture/bridge-flow.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/media.rst, doc/engineering/dependency-register.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757",
+      "current_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/media.rst",
+        "doc/engineering/dependency-register.rst",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/media.rst",
+        "doc/engineering/dependency-register.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/media.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/engineering/dependency-register.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-02",
+      "worker": 2,
+      "path": "doc/architecture/groups.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "current_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/audio.rst",
+        "doc/requirements/audio-selection.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/audio.rst",
+        "doc/requirements/audio-selection.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/audio.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/audio-selection.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-02",
+      "worker": 2,
+      "path": "doc/architecture/media.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "current_sha256": "b1f4a4e329e195d0cf441ee3fa44333e6c8b7181463d909d982b1f8fc83e1a00",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/audio.rst",
+        "doc/requirements/audio-selection.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/audio.rst",
+        "doc/requirements/audio-selection.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/audio.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/audio-selection.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-02",
+      "worker": 2,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/audio.rst",
+        "doc/requirements/audio-selection.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/audio.rst",
+        "doc/requirements/audio-selection.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/audio.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/audio-selection.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-02",
+      "worker": 2,
+      "path": "doc/analysis/behavior-models.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "current_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/audio.rst",
+        "doc/requirements/audio-selection.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/audio.rst",
+        "doc/requirements/audio-selection.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/audio.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/audio-selection.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-01",
+      "worker": 2,
+      "path": "doc/architecture/installer.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/installer-flow.rst, doc/requirements/installer-contracts.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "current_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/installer-flow.rst",
+        "doc/requirements/installer-contracts.rst",
+        "doc/architecture/diagrams/installer-flow.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/installer-flow.rst",
+        "doc/requirements/installer-contracts.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/installer-flow.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/installer-contracts.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-01",
+      "worker": 2,
+      "path": "doc/engineering/package-admission.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/installer-flow.rst, doc/requirements/installer-contracts.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265",
+      "current_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/installer-flow.rst",
+        "doc/requirements/installer-contracts.rst",
+        "doc/architecture/diagrams/installer-flow.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/installer-flow.rst",
+        "doc/requirements/installer-contracts.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/installer-flow.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/installer-contracts.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-01",
+      "worker": 2,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/installer-flow.rst, doc/requirements/installer-contracts.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/installer-flow.rst",
+        "doc/requirements/installer-contracts.rst",
+        "doc/architecture/diagrams/installer-flow.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/installer-flow.rst",
+        "doc/requirements/installer-contracts.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/installer-flow.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/requirements/installer-contracts.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-02",
+      "worker": 2,
+      "path": "doc/architecture/installer-flow.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96",
+      "current_sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/ota.rst",
+        "doc/architecture/portal-api/ota-session.rst",
+        "doc/architecture/diagrams/as-is-build-install.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/ota.rst",
+        "doc/architecture/portal-api/ota-session.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/ota.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/portal-api/ota-session.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-02",
+      "worker": 2,
+      "path": "doc/requirements/portal-trust.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "current_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/architecture/ota.rst",
+        "doc/architecture/portal-api/ota-session.rst",
+        "doc/architecture/diagrams/as-is-build-install.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/ota.rst",
+        "doc/architecture/portal-api/ota-session.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/ota.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/portal-api/ota-session.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-02",
+      "worker": 2,
+      "path": "doc/engineering/build.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019",
+      "current_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/ota.rst",
+        "doc/architecture/portal-api/ota-session.rst",
+        "doc/architecture/diagrams/as-is-build-install.puml"
+      ],
+      "explicit_targets": [
+        "doc/architecture/ota.rst",
+        "doc/architecture/portal-api/ota-session.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/ota.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/architecture/portal-api/ota-session.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-01",
+      "worker": 2,
+      "path": "doc/architecture/desktop-delta.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/desktop.rst, doc/analysis/behavior-models.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc",
+      "current_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/desktop.rst",
+        "doc/architecture/diagrams/as-is-process-boundaries.puml",
+        "doc/analysis/behavior-models.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/desktop.rst",
+        "doc/analysis/behavior-models.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/desktop.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/analysis/behavior-models.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-01",
+      "worker": 2,
+      "path": "doc/quality/desktop-check.rst",
+      "reason": "Esta tarea aporta la observación en doc/architecture/desktop.rst, doc/analysis/behavior-models.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "current_sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/architecture/desktop.rst",
+        "doc/architecture/diagrams/as-is-process-boundaries.puml",
+        "doc/analysis/behavior-models.rst"
+      ],
+      "explicit_targets": [
+        "doc/architecture/desktop.rst",
+        "doc/analysis/behavior-models.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/architecture/desktop.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/analysis/behavior-models.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-02",
+      "worker": 2,
+      "path": "doc/quality/verification-model.rst",
+      "reason": "Esta tarea aporta la observación en doc/quality/desktop-check.rst, doc/engineering/operational-profiles.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "current_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/desktop-check.rst",
+        "doc/engineering/operational-profiles.rst",
+        "doc/quality/diagrams/desktop-check.puml"
+      ],
+      "explicit_targets": [
+        "doc/quality/desktop-check.rst",
+        "doc/engineering/operational-profiles.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/quality/desktop-check.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-02",
+      "worker": 2,
+      "path": "doc/quality/qualification-register.rst",
+      "reason": "Esta tarea aporta la observación en doc/quality/desktop-check.rst, doc/engineering/operational-profiles.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "current_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/quality/desktop-check.rst",
+        "doc/engineering/operational-profiles.rst",
+        "doc/quality/diagrams/desktop-check.puml"
+      ],
+      "explicit_targets": [
+        "doc/quality/desktop-check.rst",
+        "doc/engineering/operational-profiles.rst"
+      ],
+      "category": "cross_document_link_review",
+      "disposition": "PRIMARY_NOTE_PRESENT_NON_DUPLICATION_SUPPORTED_LINK_AND_SEMANTIC_REVIEW_OPEN",
+      "primary_notes_verified": [
+        {
+          "path": "doc/quality/desktop-check.rst",
+          "task_marker_present": true
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "task_marker_present": true
+        }
+      ]
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-02",
+      "worker": 3,
+      "path": "doc/engineering/diagrams/build.puml",
+      "reason": "El diagrama existente muestra la cualificación por revisión y perfil, no pretende representar el aprovisionamiento; conservar sin cambio hasta que Coordinación adjudique una vista propia.",
+      "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "current_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/engineering/toolchain.rst",
+        "doc/engineering/build.rst",
+        "doc/engineering/operational-profiles.rst",
+        "doc/engineering/package-admission.rst",
+        "doc/quality/recovery-verification.rst",
+        "doc/standards/workspace-evolution-detail.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-01",
+      "worker": 3,
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "reason": "La vista de build/install describe código candidato, no la ejecución histórica fijada; no añadir un enlace que equipare ambos flujos.",
+      "preimage_sha256": "56772a8ca15fa65133f433ed0ec90be72a529cf44f5dc86143e2b4b63516e3c3",
+      "current_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "changed_since_dispatch": true,
+      "primary_proposals": [
+        "doc/engineering/rebuild.rst",
+        "doc/engineering/build.rst",
+        "doc/engineering/operational-profiles.rst",
+        "doc/engineering/provenance.rst",
+        "doc/quality/qualification-register.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-02",
+      "worker": 3,
+      "path": "doc/architecture/diagrams/as-is-packages.puml",
+      "reason": "La vista de paquetes ya incluye installer, Bridge y scripts; no retirarlos ni diseñar su sustitución en esta oleada.",
+      "preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+      "current_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+      "changed_since_dispatch": false,
+      "primary_proposals": [
+        "doc/engineering/build-engineering.rst",
+        "doc/engineering/managed-build-admission.rst",
+        "doc/engineering/build-dependencies-detail.rst",
+        "doc/architecture/as-is-views.rst",
+        "doc/quality/verification-model.rst"
+      ],
+      "explicit_targets": [],
+      "category": "diagram_semantic_review",
+      "disposition": "STRUCTURAL_REVIEW_PASS_SEMANTIC_REVIEW_OPEN"
+    }
+  ],
+  "categories": {
+    "scope_and_nonduplication_review": 26,
+    "requirements_adjudication": 6,
+    "diagram_semantic_review": 14,
+    "global_register_review": 6,
+    "cross_document_link_review": 28
+  },
+  "changed": 57,
+  "scope": "Existencia, identidad, destinos y justificación estructural; no equivale a aceptación semántica.",
+  "explicit_primary_notes_verified": 28
+}

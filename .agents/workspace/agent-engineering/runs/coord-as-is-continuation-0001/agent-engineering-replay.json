@@ -1,0 +1,26 @@
+[
+  {
+    "module": "test_execution_state.py",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.009s\n\nOK\n"
+  },
+  {
+    "module": "test_work_intake.py",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.467s\n\nOK\n"
+  },
+  {
+    "module": "test_planning_control.py",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.005s\n\nOK\n"
+  },
+  {
+    "module": "test_knowledge_index.py",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 5.403s\n\nOK\n"
+  }
+]

@@ -1,0 +1,1307 @@
+{
+  "control": "XPR-COORD-ASIS-CONTINUATION-0001",
+  "version": "1.0.0",
+  "parent": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "existing_tasks_status": "26 awaiting_review",
+  "coordinator": {
+    "C01": "custody_recovered; BLD07 authorization pending",
+    "C02": "NET-SEM documentary reconciliation executed; native open",
+    "C03": "80 no-change structural reviews and static reference checks executed; render/build blocked",
+    "C04": "dependency conditioned; no final adjudication",
+    "C05": "not authorized before C04",
+    "C06": "transition conditioned; residual dispatch permitted"
+  },
+  "new_tasks": [
+    {
+      "id": "XPR-TSK-ASIS-R01-03",
+      "pbi_id": "XPR-PBI-ASIS-R01",
+      "unit": "R01",
+      "title": "Caracterizar límites observables HLS",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02"
+      ],
+      "acceptance": [
+        "Construir tabla de pares indistinguibles y casos con señal discriminante desde ventanas y registros existentes; identificar evidencia mínima para distinguir atraso, reinicio y nueva instancia. No repetir la suite ni inventar umbral.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/behavior-models.rst",
+          "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+          "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/experiments/windows-hls.rst",
+          "preimage_sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/findings.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R02-03",
+      "pbi_id": "XPR-PBI-ASIS-R02",
+      "unit": "R02",
+      "title": "Conciliar correlación de intento y seek",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02"
+      ],
+      "acceptance": [
+        "Contrastar BR-01–06 con D02-F01–06 y SEM-01/02/04/05; matriz resultado tardío, host cambiado, retiro sin SID y playing ajeno, con oráculo separado y propuesta de experimento aislado; no cambiar protocolo.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/epochs-detail.rst",
+          "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+          "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+          "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/session-race.rst",
+          "preimage_sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R03-03",
+      "pbi_id": "XPR-PBI-ASIS-R03",
+      "unit": "R03",
+      "title": "Precisar finalización y entrega TS",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R03-01",
+        "XPR-TSK-ASIS-R03-02"
+      ],
+      "acceptance": [
+        "Derivar tabla de propiedad y transferencia listener/cliente/sucesor/origen de TS-01–06; cubrir envío parcial, sucesor retenido, PMT y stop; identificar pruebas discriminantes mediante dobles, sin red real.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+          "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+          "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/ts-proxy.rst",
+          "preimage_sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/reach.rst",
+          "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/portal-trust.rst",
+          "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R04-03",
+      "pbi_id": "XPR-PBI-ASIS-R04",
+      "unit": "R04",
+      "title": "Delimitar continuidad Range y temporales",
+      "priority": "P1",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R04-01",
+        "XPR-TSK-ASIS-R04-02"
+      ],
+      "acceptance": [
+        "Revisar diferencia histórica ReadVodRange por rutina; casos de cambio de entidad, discontinuidad PTS y cancelación de temporales con fuente exacta y límites de muestras; proponer oráculos sin duración exacta ficticia.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+          "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/duration.rst",
+          "preimage_sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-03",
+      "pbi_id": "XPR-PBI-ASIS-R05",
+      "unit": "R05",
+      "title": "Conciliar identidad de pista entre productores",
+      "priority": "P1",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R05-01",
+        "XPR-TSK-ASIS-R05-02"
+      ],
+      "acceptance": [
+        "Cruzar AUD-01–06 con D03-F02–05; matriz inventario desconocido/retenido/vacío, PID/ordinal, elección manual y retorno directo; separar estado y audio audible, sin prueba física.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/capabilities.rst",
+          "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/audio.rst",
+          "preimage_sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+          "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/selector.rst",
+          "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/audio-selection.rst",
+          "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D01-03",
+      "pbi_id": "XPR-PBI-ASIS-D01",
+      "unit": "D01",
+      "title": "Priorizar evidencia residual de equivalencia",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D01-01",
+        "XPR-TSK-ASIS-D01-02"
+      ],
+      "acceptance": [
+        "Conservar 164 identidades y niveles; para los 27 L5 prioritarios documentar por método hipótesis discriminante, evidencia existente, arnés y condición de promoción; no extraer CIL completo ni promover L5.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/desktop-delta.rst",
+          "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/decompilation-detail.rst",
+          "preimage_sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/managed-inventory.rst",
+          "preimage_sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/semantic-baseline.rst",
+          "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/source-reconciliation.rst",
+          "preimage_sha256": "647d442ed92de597528fb173e4867076b4782519c91c8b250cde612aa4d3a840",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/desktop-check.rst",
+          "preimage_sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/traceability.rst",
+          "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/findings.json",
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D02-03",
+      "pbi_id": "XPR-PBI-ASIS-D02",
+      "unit": "D02",
+      "title": "Conciliar fronteras SEM de Bridge",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D02-01",
+        "XPR-TSK-ASIS-D02-02"
+      ],
+      "acceptance": [
+        "Cruzar D02-F01–06 y BR-01–06; distinguir admisión, SID, época, propietario, resultado HTTP, retiro y finalización; proponer casos discriminantes sin alterar protocolo, sin STOP real.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/epochs-detail.rst",
+          "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/bridge-flow.rst",
+          "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/bridge.rst",
+          "preimage_sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+          "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/bridge-flow.puml",
+          "preimage_sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/network.rst",
+          "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/pipes.rst",
+          "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/session-race.rst",
+          "preimage_sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D03-03",
+      "pbi_id": "XPR-PBI-ASIS-D03",
+      "unit": "D03",
+      "title": "Precisar oráculo del encoder efectivo",
+      "priority": "P1",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D03-01",
+        "XPR-TSK-ASIS-D03-02"
+      ],
+      "acceptance": [
+        "Documentar tabla de selección estática QSV/NVENC/AMF y alternativa libx264 por revisión, más diseño de Spike discriminante y oráculo de argumentos; no ejecutar Spike ni activar encoder/hardware sin autorización específica.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/behavior-models.rst",
+          "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/audio.rst",
+          "preimage_sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/bridge-flow.rst",
+          "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/bridge.rst",
+          "preimage_sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+          "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/groups.rst",
+          "preimage_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/media.rst",
+          "preimage_sha256": "b1f4a4e329e195d0cf441ee3fa44333e6c8b7181463d909d982b1f8fc83e1a00",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/dependency-register.rst",
+          "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/audio-selection.rst",
+          "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D04-03",
+      "pbi_id": "XPR-PBI-ASIS-D04",
+      "unit": "D04",
+      "title": "Delimitar admisión y efecto de paquetes",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D04-01",
+        "XPR-TSK-ASIS-D04-02"
+      ],
+      "acceptance": [
+        "Separar D04-F01–06, AUT-01–07 y SEM-05; matriz de autoridad, selección manual, validación ZIP, publicación y limpieza, indicando qué oráculos faltan; mantener fail-closed, sin OTA, instalación ni presupuestos nuevos.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/diagrams/as-is-build-install.puml",
+          "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/installer-flow.puml",
+          "preimage_sha256": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/installer-flow.rst",
+          "preimage_sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/installer.rst",
+          "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/ota.rst",
+          "preimage_sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/portal-api/ota-session.rst",
+          "preimage_sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/package-admission.rst",
+          "preimage_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/installer-contracts.rst",
+          "preimage_sha256": "463f40b3ad6b589f626381fc5572e2b143273b9ba53971ba602ede5ae88307d6",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/portal-trust.rst",
+          "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+        ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D05-03",
+      "pbi_id": "XPR-PBI-ASIS-D05",
+      "unit": "D05",
+      "title": "Precisar plan de cualificación STA",
+      "priority": "P1",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D05-01",
+        "XPR-TSK-ASIS-D05-02"
+      ],
+      "acceptance": [
+        "Cruzar cinco arneses, cuatro perfiles, N01–N08 y propietarios; matriz de capacidades aislables frente a Windows STA y criterios verificables de cierre; no ejecutar originales ni instalar distribución.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/behavior-models.rst",
+          "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/desktop-delta.rst",
+          "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/desktop.rst",
+          "preimage_sha256": "fb389bfeed26b958f9a446ba6eb1e102fba8c1897435b56db23f649b4069b915",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+          "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/desktop-check.rst",
+          "preimage_sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/diagrams/desktop-check.puml",
+          "preimage_sha256": "7ad1850653e89d761d05e57874b56582d4d450e6fbeabf617058a72d487a9eac",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/findings.json",
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-03",
+      "pbi_id": "XPR-PBI-ASIS-Q01",
+      "unit": "Q01",
+      "title": "Evaluar staging experimental y custodia",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q01-01",
+        "XPR-TSK-ASIS-Q01-02"
+      ],
+      "acceptance": [
+        "Inspeccionar 14 contratos y 127 registros del candidato inc-0019; distinguir casos aislables y efectos, revisar rutas CLI/API/check-only, destino parcial y límites; reproducir sólo casos puros con preflight sin instalación/activación, conservar fallas. CST sin definición queda abierto.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/build-dependencies-detail.rst",
+          "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-engineering.rst",
+          "preimage_sha256": "ce2c9f8420c50f4fbba2ac1b8e73d951b93110ce38ec481e2ba736b7b9aac917",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/dependency-register.rst",
+          "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/diagrams/build.puml",
+          "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/package-admission.rst",
+          "preimage_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "preimage_sha256": "b3c78e75b4e71ff6e686dc208e1bf7131b60506dac5cfb1936659458af638b04",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/configuration-management.rst",
+          "preimage_sha256": "6b87f34ec256d052cb06f8dcc05dc566c89545fc121a0a0bddae052f802655f5",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/workspace-evolution-detail.rst",
+          "preimage_sha256": "b4a214d30e7480de1839aa601c8b4acb1258534397087826d46385f1daeed4be",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/findings.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-03",
+      "pbi_id": "XPR-PBI-ASIS-Q02",
+      "unit": "Q02",
+      "title": "Rastrear artefactos históricos por identidad",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q02-01",
+        "XPR-TSK-ASIS-Q02-02"
+      ],
+      "acceptance": [
+        "Construir matriz de los cinco artefactos por perfil con hashes exactos, fuentes, registros y localizadores disponibles; búsqueda dirigida en objetos/archivos de custodia autorizados, no regenerar ni ejecutar EXE; distinguir ausencia local de inexistencia.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-build-install.puml",
+          "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-packages.puml",
+          "preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-dependencies-detail.rst",
+          "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-engineering.rst",
+          "preimage_sha256": "ce2c9f8420c50f4fbba2ac1b8e73d951b93110ce38ec481e2ba736b7b9aac917",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/managed-build-admission.rst",
+          "preimage_sha256": "cc49a7e1d5de399d20a34c39d220d38658913bb7dffe1c81d8fec4351dac73cd",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/provenance.rst",
+          "preimage_sha256": "337b7c5c67012e18ce1cdc0191e910233454f5dae3590584153497f5c526624d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/rebuild.rst",
+          "preimage_sha256": "6aa0e6ee85f1d5f078d97b10c6aa609044df4213b00d7cdb4c12e51b03640c65",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/findings.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-03",
+      "pbi_id": "XPR-PBI-ASIS-Q03",
+      "unit": "Q03",
+      "title": "Aislar discrepancias de calidad y preparar X02",
+      "priority": "P1",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q03-01",
+        "XPR-TSK-ASIS-Q03-02"
+      ],
+      "acceptance": [
+        "Comparar las cuatro discrepancias históricas contra revisiones exactas, identificar causa y prueba mínima sin alterar oráculos; ejecutar sólo controles estáticos/puros autorizados; conciliar inventario de 30 insumos X02 y plan de render, sin repetir DNS ni adquirir/instalar.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/structure-detail.rst",
+          "preimage_sha256": "756919192261c3c1bf8291292e84ac9b72ffb41fc8151274cc2311cb80be31cd",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/documentation-strategy.rst",
+          "preimage_sha256": "a95c42d4360c5dea107912270f82fa01ea47334ccc54de2689fbe2084d6b9092",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/project-management/planning/as-is-documentation.rst",
+          "preimage_sha256": "827c6930d78df5f9da3398c1c08b3ecd7e4e82bc4e25ce850d204ba6831c4fcc",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/quality-detail.rst",
+          "preimage_sha256": "ff373690ded2d31f01de9d4b1bf0787241276f889b6bd55d23a5287b373d6614",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "preimage_sha256": "b3c78e75b4e71ff6e686dc208e1bf7131b60506dac5cfb1936659458af638b04",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/traceability.rst",
+          "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/rst-representation.rst",
+          "preimage_sha256": "bf24565dcb832ec9844c8b39a236197d05677ec0eb1d53d39ec8dc9bc7e6616d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/verification-and-evidence.rst",
+          "preimage_sha256": "f8e4757e08060bd2164d218022fc8dc08ac4006c27a2d7c8fbc154bd156375fa",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-01/findings.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    }
+  ],
+  "no_new_assignments": true
+}

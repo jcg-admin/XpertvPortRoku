@@ -1,0 +1,848 @@
+{
+  "id": "XPR-COORD-W03-ASIS-0002",
+  "version": "1.0.0",
+  "recipient": "XPR-WORKER-03",
+  "assignment": "XPR-W03-A0001",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "previous_control": "XPR-COORD-W03-ASIS-0001",
+  "official_checkpoint": "worker-03-inc-0019",
+  "execution_parent": {
+    "reference": "worker-03-inc-0020-private-candidate",
+    "head": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+    "tree": "74d7e56108f634ad60c96288706c9a459f23db72"
+  },
+  "candidate_reference": {
+    "head": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+    "tree": "e852cb3b02a53eb04851fc38848c02ee61f5a666"
+  },
+  "as_is_baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "next_checkpoint_conditional": null,
+  "state": "AUTHORIZED_CONDITIONAL_PREFLIGHT",
+  "scope": "AS_IS_RESIDUAL_QUALIFICATION_ONLY",
+  "source_identities": [
+    {
+      "path": ".agents/tools/bootstrap.sh",
+      "baseline_sha256": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+      "worker_parent_sha256": null,
+      "coord_sha256": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".agents/tools/structure.py",
+      "baseline_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+      "worker_parent_sha256": null,
+      "coord_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".agents/tools/transports.py",
+      "baseline_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+      "worker_parent_sha256": null,
+      "coord_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".agents/tools/verify.py",
+      "baseline_sha256": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+      "worker_parent_sha256": null,
+      "coord_sha256": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".agents/tools/workspace.py",
+      "baseline_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "worker_parent_sha256": null,
+      "coord_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".python-version",
+      "baseline_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "worker_parent_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "coord_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+      "coord_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "coord_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "baseline_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "worker_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "coord_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+      "baseline_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "worker_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "coord_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "baseline_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "coord_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "baseline_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "coord_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+    },
+    {
+      "path": "build/candidates.py",
+      "baseline_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "worker_parent_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "coord_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672"
+    },
+    {
+      "path": "build/contracts.py",
+      "baseline_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "worker_parent_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "coord_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864"
+    },
+    {
+      "path": "build/env.sh",
+      "baseline_sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+      "worker_parent_sha256": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf",
+      "coord_sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf"
+    },
+    {
+      "path": "build/isolation.py",
+      "baseline_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "worker_parent_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "coord_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+      "baseline_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "worker_parent_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "coord_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+      "baseline_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "worker_parent_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "coord_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48"
+    },
+    {
+      "path": "build/node-tools.sh",
+      "baseline_sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+      "worker_parent_sha256": "2a33c8962171b5e1e94ff52bdc57b6d1f83f0538a6307ab6769463ff2768fcbc",
+      "coord_sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "2a33c8962171b5e1e94ff52bdc57b6d1f83f0538a6307ab6769463ff2768fcbc"
+    },
+    {
+      "path": "build/profile.json",
+      "baseline_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "worker_parent_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "coord_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841"
+    },
+    {
+      "path": "build/provision.sh",
+      "baseline_sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+      "worker_parent_sha256": "454e9b9d0b8af3932b18db24c967f96a4478c2f00fa96b19c3cfdc4e7da50c1d",
+      "coord_sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "454e9b9d0b8af3932b18db24c967f96a4478c2f00fa96b19c3cfdc4e7da50c1d"
+    },
+    {
+      "path": "build/recover.sh",
+      "baseline_sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+      "worker_parent_sha256": "fbf344a0ab1feecc6a7e52b6af91a8fb8a8aa1fff31da82ec15b838d97cb5103",
+      "coord_sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "fbf344a0ab1feecc6a7e52b6af91a8fb8a8aa1fff31da82ec15b838d97cb5103"
+    },
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "baseline_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+      "worker_parent_sha256": null,
+      "coord_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "baseline_sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "worker_parent_sha256": null,
+      "coord_sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "baseline_sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "worker_parent_sha256": null,
+      "coord_sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "build/toolchain/verify.py",
+      "baseline_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "worker_parent_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "coord_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39"
+    },
+    {
+      "path": "build/toolchain/x02-host.json",
+      "baseline_sha256": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+      "worker_parent_sha256": null,
+      "coord_sha256": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "build/toolchain/x02-lots.json",
+      "baseline_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "worker_parent_sha256": null,
+      "coord_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "doc/Makefile",
+      "baseline_sha256": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+      "worker_parent_sha256": null,
+      "coord_sha256": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "doc/conf.py",
+      "baseline_sha256": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+      "worker_parent_sha256": "4cbc21c97957927e51282af616ef47d6056d4fe0d74bae56c4a070eb7376b461",
+      "coord_sha256": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "4cbc21c97957927e51282af616ef47d6056d4fe0d74bae56c4a070eb7376b461"
+    },
+    {
+      "path": "doc/index.rst",
+      "baseline_sha256": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+      "worker_parent_sha256": "7d683a849d830cf998be5fc6fbcb3e84469467719401c68ccd58329d0b815f92",
+      "coord_sha256": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "7d683a849d830cf998be5fc6fbcb3e84469467719401c68ccd58329d0b815f92"
+    },
+    {
+      "path": "global.json",
+      "baseline_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "worker_parent_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "coord_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc"
+    },
+    {
+      "path": "pyproject.toml",
+      "baseline_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "worker_parent_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "coord_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01"
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c",
+      "coord_sha256": null,
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c"
+    },
+    {
+      "path": "research/runs/exec05/outcomes.json",
+      "baseline_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "worker_parent_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "coord_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22"
+    },
+    {
+      "path": "research/verify.py",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24",
+      "coord_sha256": null,
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24"
+    },
+    {
+      "path": "research/workspace.py",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+      "coord_sha256": null,
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb"
+    },
+    {
+      "path": "uv.lock",
+      "baseline_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "worker_parent_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "coord_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-Q01-03",
+      "pbi_id": "XPR-PBI-ASIS-Q01",
+      "unit": "Q01",
+      "title": "Evaluar staging experimental y custodia",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q01-01",
+        "XPR-TSK-ASIS-Q01-02"
+      ],
+      "acceptance": [
+        "Inspeccionar 14 contratos y 127 registros del candidato inc-0019; distinguir casos aislables y efectos, revisar rutas CLI/API/check-only, destino parcial y límites; reproducir sólo casos puros con preflight sin instalación/activación, conservar fallas. CST sin definición queda abierto.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/build-dependencies-detail.rst",
+          "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-engineering.rst",
+          "preimage_sha256": "ce2c9f8420c50f4fbba2ac1b8e73d951b93110ce38ec481e2ba736b7b9aac917",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/dependency-register.rst",
+          "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/diagrams/build.puml",
+          "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/package-admission.rst",
+          "preimage_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "preimage_sha256": "b3c78e75b4e71ff6e686dc208e1bf7131b60506dac5cfb1936659458af638b04",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/configuration-management.rst",
+          "preimage_sha256": "6b87f34ec256d052cb06f8dcc05dc566c89545fc121a0a0bddae052f802655f5",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/workspace-evolution-detail.rst",
+          "preimage_sha256": "b4a214d30e7480de1839aa601c8b4acb1258534397087826d46385f1daeed4be",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/findings.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-03",
+      "pbi_id": "XPR-PBI-ASIS-Q02",
+      "unit": "Q02",
+      "title": "Rastrear artefactos históricos por identidad",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q02-01",
+        "XPR-TSK-ASIS-Q02-02"
+      ],
+      "acceptance": [
+        "Construir matriz de los cinco artefactos por perfil con hashes exactos, fuentes, registros y localizadores disponibles; búsqueda dirigida en objetos/archivos de custodia autorizados, no regenerar ni ejecutar EXE; distinguir ausencia local de inexistencia.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-build-install.puml",
+          "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-packages.puml",
+          "preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-dependencies-detail.rst",
+          "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-engineering.rst",
+          "preimage_sha256": "ce2c9f8420c50f4fbba2ac1b8e73d951b93110ce38ec481e2ba736b7b9aac917",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/managed-build-admission.rst",
+          "preimage_sha256": "cc49a7e1d5de399d20a34c39d220d38658913bb7dffe1c81d8fec4351dac73cd",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/provenance.rst",
+          "preimage_sha256": "337b7c5c67012e18ce1cdc0191e910233454f5dae3590584153497f5c526624d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/rebuild.rst",
+          "preimage_sha256": "6aa0e6ee85f1d5f078d97b10c6aa609044df4213b00d7cdb4c12e51b03640c65",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/findings.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-03",
+      "pbi_id": "XPR-PBI-ASIS-Q03",
+      "unit": "Q03",
+      "title": "Aislar discrepancias de calidad y preparar X02",
+      "priority": "P1",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q03-01",
+        "XPR-TSK-ASIS-Q03-02"
+      ],
+      "acceptance": [
+        "Comparar las cuatro discrepancias históricas contra revisiones exactas, identificar causa y prueba mínima sin alterar oráculos; ejecutar sólo controles estáticos/puros autorizados; conciliar inventario de 30 insumos X02 y plan de render, sin repetir DNS ni adquirir/instalar.",
+        "Registrar identidades, hipótesis, resultados o impedimento preciso; cada tarea termina awaiting_review, nunca autoaceptada."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/structure-detail.rst",
+          "preimage_sha256": "756919192261c3c1bf8291292e84ac9b72ffb41fc8151274cc2311cb80be31cd",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/documentation-strategy.rst",
+          "preimage_sha256": "a95c42d4360c5dea107912270f82fa01ea47334ccc54de2689fbe2084d6b9092",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/project-management/planning/as-is-documentation.rst",
+          "preimage_sha256": "827c6930d78df5f9da3398c1c08b3ecd7e4e82bc4e25ce850d204ba6831c4fcc",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/quality-detail.rst",
+          "preimage_sha256": "ff373690ded2d31f01de9d4b1bf0787241276f889b6bd55d23a5287b373d6614",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "preimage_sha256": "b3c78e75b4e71ff6e686dc208e1bf7131b60506dac5cfb1936659458af638b04",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/traceability.rst",
+          "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/rst-representation.rst",
+          "preimage_sha256": "bf24565dcb832ec9844c8b39a236197d05677ec0eb1d53d39ec8dc9bc7e6616d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/verification-and-evidence.rst",
+          "preimage_sha256": "f8e4757e08060bd2164d218022fc8dc08ac4006c27a2d7c8fbc154bd156375fa",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-01/findings.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/findings.json"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json"
+      ],
+      "perspective": "AS_IS"
+    }
+  ],
+  "prohibitions": [
+    "No Datadog remoto; no servicios reales ni credenciales.",
+    "No modificación de código productivo, protocolo, contratos originales, políticas globales, oráculos históricos ni referencias canónicas.",
+    "No migración de raíces históricas de la rama privada ni merge del candidato de Coordinación.",
+    "No publicación, distribución, OTA real, instalación o pruebas físicas.",
+    "No subagentes nuevos.",
+    "No lock or toolchain changes, activation, real host installation, policy edits, or arbitrary version replacement.",
+    "No execution of proprietary original binaries; no repeated DNS probes without new capability; no external transfer assumed.",
+    "No direct edits to shared RST, PlantUML, indexes, or workspace manifests."
+  ],
+  "coordination_only": [
+    "doc/product/",
+    "doc/business/",
+    "doc/standards/",
+    "doc/knowledge-base/",
+    "doc/project-management/planning/",
+    "doc/project-management/registers/",
+    "shared documentation integration and UML registration",
+    "global manifests and publication policy"
+  ],
+  "publication": "PRIVATE_CUSTODY_ONLY_IF_BLD07_REJECTS; never overwrite prior candidate or manifest; no institutional advancement W03",
+  "old_tasks": "All previous tasks awaiting_review; use as evidence, no repeat or self-acceptance",
+  "policy": "No authorization of BLD07 change; no X02 activation; no production changes",
+  "context_layers": [
+    "Authority",
+    "Project",
+    "Role",
+    "Task",
+    "Skill",
+    "Evidence",
+    "Execution"
+  ],
+  "previous_dispatch_originals": [
+    {
+      "name": "XPR-COORD-W03-ASIS-0001-context.zip",
+      "size": 269582,
+      "sha256": "72b8f3866c0576c2cf356e50efce388321697d6c4df21ad470781cfabb1265f6"
+    },
+    {
+      "name": "XPR-COORD-W03-ASIS-0001-task-contract.json",
+      "size": 54429,
+      "sha256": "5d475dc88b18b0f816c5c0321e8c2fbcdc4518d6aee81607cb7e355aa881701a"
+    },
+    {
+      "name": "XPR-COORD-W03-ASIS-0001-v1.0.0.md",
+      "size": 12772,
+      "sha256": "3a2eac1ef51711656c448dc7bb1598e8d3bcbe42d170b02676924268272daa4d"
+    },
+    {
+      "name": "checksums.sha256",
+      "size": 311,
+      "sha256": "5dd616f49ba22fe947c1ff62e5453ffa6a1cdca83a58906c33bda63072d11a91"
+    }
+  ],
+  "previous_dispatch_library": "Library/Roku/workers/worker-03/dispatches/ASIS-0001/",
+  "context_manifest": {
+    "file": "XPR-COORD-W03-ASIS-0002-context.zip",
+    "entries": 86,
+    "sha256": "01e709e48572917467f8db51e7e96b05e91a7171c9b34e18dae1367a61114f6a",
+    "size": 288023
+  }
+}
