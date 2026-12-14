@@ -29,4 +29,12 @@
    No se verificó red externa.
    Pool efectivo dependiente de kit.
  end note
+ note right of API
+   E02: lecturas de revisiones distintas inyectadas.
+   Contexto coherente: obligación candidata.
+ end note
+ note right of Media
+   Destinos derivados del kit y de respuestas.
+   Identidad y autoridad no equivalentes.
+ end note
 @enduml

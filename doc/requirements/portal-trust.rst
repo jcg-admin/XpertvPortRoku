@@ -32,3 +32,16 @@ bloqueo, cifrado ni restauración. La identidad criptográfica de bytes no
 prueba por sí misma autenticidad o coherencia semántica. No se ha descifrado
 el kit ni se ha ejecutado tráfico real. La evaluación jurídica de servicios,
 acceso y distribución permanece fuera de esta cualificación.
+
+Evolución 0.2.0 — Disposición de cualificación
+--------------------------------------------
+
+NET-RQ-01/02/04: E01–E07 y E10–E18 identifican fronteras discriminantes de
+revisión, transporte y renovación. NET-RQ-03/07: E08–E09 y E32–E38 más la
+matriz de procedencia identifican diferencias entre familias. NET-RQ-05:
+E19–E31 establecen obligaciones de versión, persistencia y cache.
+NET-RQ-06/08: E07/E14–E18/E32–E35 caracterizan clasificación, límites y
+reintentos. M01–M16 materializan alternativas abstractas, sin autoridad
+institucional. No se impone esquema permitido, política de reintento,
+monotonicidad o identidad de ocurrencia sin adjudicación. Los ocho
+requisitos permanecen candidatos y abiertos.

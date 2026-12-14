@@ -1,0 +1,107 @@
+{
+  "prior_lab_sha256": "39e91139088acff4d9523fee4028015b6bbd634ef453bce2d3d7a851b48fb8b1",
+  "program_sha256": "b703219e397856f4ef97dc4f46351afd9759431feb705b55e35769893e02ea0c",
+  "sources": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "name": "UrlHost",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "first": 2283,
+      "last": 2295,
+      "original_sha256": "3c8b11405a01ffb9c7f28f1d9860ad24b0bb0c74ea9d0385288f563b7f499c8f",
+      "executed_sha256": "3c8b11405a01ffb9c7f28f1d9860ad24b0bb0c74ea9d0385288f563b7f499c8f",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "name": "RewriteUrlHost",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "first": 2297,
+      "last": 2311,
+      "original_sha256": "5115d63e3527868b904777d6525242b2a9d19d5048e6882a27635d3db72182ac",
+      "executed_sha256": "5115d63e3527868b904777d6525242b2a9d19d5048e6882a27635d3db72182ac",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "name": "ExpandPosterFallbacks",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "first": 2313,
+      "last": 2352,
+      "original_sha256": "22710b1db6d15896f3cf2a113dd0bba5d7be91ad800e5a624e5e0c1b773ecaf1",
+      "executed_sha256": "22710b1db6d15896f3cf2a113dd0bba5d7be91ad800e5a624e5e0c1b773ecaf1",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "name": "ProbeOp",
+      "source_sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+      "first": 305,
+      "last": 340,
+      "original_sha256": "901c96b93ace62320a70d34b8a06fa081ae94063220c5d12ce43f52b39ff259a",
+      "executed_sha256": "ef24e0c672cb71f483eeea38e2d4947f47924203f31758484e46fa1829d07a4c",
+      "substitutions": [
+        [
+          "CreateObject(\"roMessagePort\")",
+          "MockPort()"
+        ],
+        [
+          "wait(6500, port)",
+          "MockWait(6500, port)"
+        ],
+        [
+          "type(msg) = \"roUrlEvent\"",
+          "MockEventType(msg) = \"roUrlEvent\""
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "name": "NewHttpReq",
+      "source_sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+      "first": 342,
+      "last": 353,
+      "original_sha256": "af26362ea0087acfbdcd40d6c67af398d26e70645de25c9c358e0c3b0611ab1c",
+      "executed_sha256": "c6ef1f4441a6a344201333efd89ae75de3dd0890a7205186a742777f6be1963e",
+      "substitutions": [
+        [
+          "CreateObject(\"roUrlTransfer\")",
+          "MockTransfer()"
+        ]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "E32",
+      "passed": true
+    },
+    {
+      "id": "E33",
+      "passed": true
+    },
+    {
+      "id": "E34",
+      "passed": true
+    },
+    {
+      "id": "E35",
+      "passed": true
+    },
+    {
+      "id": "E36",
+      "passed": true
+    },
+    {
+      "id": "E37",
+      "passed": true
+    },
+    {
+      "id": "E38",
+      "passed": true
+    }
+  ],
+  "passed": 7,
+  "network_calls": 0,
+  "scope": "Sonda e imágenes, dobles de red y valores sintéticos; no medios reales."
+}

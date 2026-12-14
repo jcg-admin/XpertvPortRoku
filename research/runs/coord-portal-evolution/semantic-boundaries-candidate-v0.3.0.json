@@ -1,0 +1,120 @@
+{
+  "id": "XPR-COORD-SEMANTIC-BOUNDARIES-0001",
+  "version": "0.3.0",
+  "status": "candidate_requirements_not_approved",
+  "source_revision": "fca80534b8c85a98a1cda45698944fa412357d67",
+  "evidence": {
+    "roku": "research/worker01/inc-0019/result.json",
+    "roku_sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+    "desktop": "research/runs/coord-w02-inc-0017/receipt.json",
+    "desktop_sha256": "6c4cc1d730402443d01cb8bc339be8c2131d4e3e572065c5d167b32ed799cbf7"
+  },
+  "dimensions": [
+    {
+      "id": "SEM-01",
+      "concept": "Operation, result and owner identity",
+      "evidence": [
+        "F12",
+        "F13",
+        "DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP",
+        "F17",
+        "F19",
+        "E01–E05",
+        "E11–E13",
+        "M05–M07"
+      ],
+      "obligation": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+      "open": "Native event multiplicity; policy for repeated effects.",
+      "additional_candidate_relation": "NET-RQ-01/04; local provider and delayed result distinct",
+      "state": "open",
+      "portal_evolution": "Contexto y revisión de solicitud, propietario y resultado; no identidad universal."
+    },
+    {
+      "id": "SEM-02",
+      "concept": "Observation coherence",
+      "evidence": [
+        "F14",
+        "F18",
+        "F19",
+        "E02",
+        "E12",
+        "E27",
+        "M04"
+      ],
+      "obligation": "Identify provenance of event payload and separately read fields before admitting an effect.",
+      "open": "Native scheduling and observation consistency; no assumption that rereading ready alone repairs the contract.",
+      "additional_candidate_relation": "NET-RQ-01/02; hypothetical observation coherence",
+      "state": "open",
+      "portal_evolution": "Coherencia de campos, revisión, procedencia e instantánea."
+    },
+    {
+      "id": "SEM-03",
+      "concept": "Inventory state and preference",
+      "evidence": [
+        "F15",
+        "F18",
+        "E36–E38",
+        "F18"
+      ],
+      "obligation": "Distinguish unknown, retained and observed-empty inventory; distinguish ordinal preference from selected track identity.",
+      "open": "Track identity across producers, PID reuse, invalidation and selection policies.",
+      "additional_candidate_relation": "PID reuse; retained/empty/no-selection states",
+      "state": "open",
+      "portal_evolution": "Familias de destino y listas alternativas no equivalen a identidad de productor ni pista."
+    },
+    {
+      "id": "SEM-04",
+      "concept": "Producer publication and consumer idempotence",
+      "evidence": [
+        "F12",
+        "F15",
+        "F16",
+        "F19",
+        "E06/E07",
+        "E13",
+        "E32–E35",
+        "M08/M09"
+      ],
+      "obligation": "Keep publication suppression, observation occurrence and effect admission separate.",
+      "open": "Identity of observation and admissible repetition; do not deduplicate globally by value.",
+      "additional_candidate_relation": "NET-RQ-02/08; distinguish transport and admitted result",
+      "state": "open",
+      "portal_evolution": "Admisión, repetición y persistencia diferenciadas; ocurrencia solo hipotética."
+    },
+    {
+      "id": "SEM-05",
+      "concept": "Resource responsibility and finalization",
+      "evidence": [
+        "F09",
+        "F10",
+        "F13",
+        "F17",
+        "F19",
+        "AUT-01–AUT-07",
+        "E14–E31",
+        "M10–M16"
+      ],
+      "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+      "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+      "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+      "state": "open",
+      "portal_evolution": "Renovación, guarda, persistencia, publicación lógica y finalización; proveedor real pendiente."
+    }
+  ],
+  "limits": "Proposed semantic obligations, not approved interface, policy, or claim of native reachability.",
+  "previous": {
+    "version": "0.2.0",
+    "path": "research/runs/coord-portal-consolidation/semantic-boundaries-candidate-v0.2.0.json",
+    "sha256": "a48595f6aa5101425e47dacbc3e5440ff2e36fd1b56fb4ba0a4ae9fd5487f502"
+  },
+  "additional_evidence": {
+    "research/worker01/inc-0020/result.json": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+    "research/worker01/inc-0020/model-result.json": "02f6cb0cf082ef6da91873a4eb865eee6a9bec12eb7e0492a83aae454094aa10",
+    "research/runs/coord-portal-consolidation/portal-results.json": "928b309344db295dc2dde42fd673f09fb6eff3cd37365766d887bb85d859bc5b",
+    "research/runs/coord-portal-consolidation/worker-02-receipt/authority-results.json": "f56140f39ca88e9d2c7d1e668597e7b383492ac4a256c1bf0d0066f5c367f03e",
+    "research/runs/coord-portal-evolution/results.json": "154c42271141ac48e5faf163d7a449d6589ea48298e825ea4ccf2534cc209bbd",
+    "research/runs/coord-portal-evolution/dynamic/results.json": "08d9fd36ffa2f075795fd185403efb7f898113b0fffa930702e956c0df632b57",
+    "research/runs/coord-portal-evolution/model-results.json": "a72ab686a026ba5383ee60f5e45dbd036c40b65159cfaf430e45913722d45a33",
+    "research/runs/coord-portal-evolution/destination-provenance.json": "233a03003fa1297fc1c3418e12696147c2f26a4347b5c194f25babb2da6895fb"
+  }
+}

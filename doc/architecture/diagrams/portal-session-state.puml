@@ -20,4 +20,14 @@
   5/10/20/40/60 s.
   Finalización nativa pendiente.
  end note
+ note left of Activacion
+  E11-E13: callbacks explícitos de resultados retirados
+  y repetidos; persistencia mezclada en el laboratorio.
+  No acredita alcanzabilidad nativa.
+ end note
+ note left of EvaluacionLocal
+  E20: 12 -> 11 con piso 10.
+  E25/E26: fallo de persistencia y recuperación al piso.
+  Identidad y publicación siguen abiertas.
+ end note
 @enduml

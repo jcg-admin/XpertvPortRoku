@@ -1,0 +1,127 @@
+{
+  "revision": "fca80534b8c85a98a1cda45698944fa412357d67",
+  "rows": [
+    {
+      "family": "Portal",
+      "source": "kit, preferencia y población alternativa",
+      "derived": "URLs ordenadas; alternativa HTTP explícita",
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "routine": "Api_BuildPortalUrls",
+      "first": 90,
+      "last": 134,
+      "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "qualification": "E08/E09"
+    },
+    {
+      "family": "Portal",
+      "source": "operación y kit",
+      "derived": "contexto de solicitud",
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "routine": "Api_OpTask",
+      "first": 135,
+      "last": 148,
+      "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "qualification": "E01/E02"
+    },
+    {
+      "family": "Portal",
+      "source": "URLs y contexto de Task",
+      "derived": "resultado de transporte y preferencia",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "routine": "XuperTask",
+      "first": 4,
+      "last": 68,
+      "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "qualification": "E06/E07/E09"
+    },
+    {
+      "family": "Portal-sonda",
+      "source": "kit entregado y lecturas actuales",
+      "derived": "resultado y preferencia",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "routine": "ProbeOp",
+      "first": 305,
+      "last": 340,
+      "sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+      "qualification": "E32–E35"
+    },
+    {
+      "family": "OTA",
+      "source": "kit, URL de configuración y manifest",
+      "derived": "resultado de comprobación OTA",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "routine": "RunOtaCheck",
+      "first": 5,
+      "last": 63,
+      "sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841",
+      "qualification": "E29"
+    },
+    {
+      "family": "Imágenes",
+      "source": "campos de catálogo",
+      "derived": "lista de imágenes",
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "routine": "ImageUrlsForItem",
+      "first": 2417,
+      "last": 2451,
+      "sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "qualification": "estática"
+    },
+    {
+      "family": "Imágenes",
+      "source": "URLs y estado aprendido de hosts",
+      "derived": "alternativas de imagen",
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "routine": "ExpandPosterFallbacks",
+      "first": 2313,
+      "last": 2352,
+      "sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "qualification": "E36–E38"
+    },
+    {
+      "family": "SLB/medios",
+      "source": "respuesta de distribución",
+      "derived": "destinos derivados de medios",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "routine": "VodCollectCdns",
+      "first": 566,
+      "last": 602,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "qualification": "estática"
+    },
+    {
+      "family": "SLB/medios",
+      "source": "respuesta SLB, resultado lógico y kit",
+      "derived": "solicitudes de medios",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "routine": "BuildStreamRequests",
+      "first": 1341,
+      "last": 1401,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "qualification": "estática"
+    },
+    {
+      "family": "Reproducción/Bridge",
+      "source": "destino y contexto de reproducción",
+      "derived": "derivación a consumidor",
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "routine": "LaunchVodStream",
+      "first": 935,
+      "last": 972,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "qualification": "estática"
+    },
+    {
+      "family": "Sonda de medios",
+      "source": "respuesta SLB",
+      "derived": "destinos para sonda",
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "routine": "ProbeCollectVodCdns",
+      "first": 39,
+      "last": 73,
+      "sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+      "qualification": "estática"
+    }
+  ],
+  "scope": "Familias y procedencia estática; .invalid en los experimentos; ningún destino operativo validado ni contacto externo."
+}

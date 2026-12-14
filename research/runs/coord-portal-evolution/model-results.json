@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "M01",
+      "observed": "eligible_for_effect_decision",
+      "expected": "eligible_for_effect_decision",
+      "passed": true
+    },
+    {
+      "id": "M02",
+      "observed": "transport_failed",
+      "expected": "transport_failed",
+      "passed": true
+    },
+    {
+      "id": "M03",
+      "observed": "semantic_failed",
+      "expected": "semantic_failed",
+      "passed": true
+    },
+    {
+      "id": "M04",
+      "observed": "incoherent",
+      "expected": "incoherent",
+      "passed": true
+    },
+    {
+      "id": "M05",
+      "observed": "retired_context",
+      "expected": "retired_context",
+      "passed": true
+    },
+    {
+      "id": "M06",
+      "observed": "retired_context",
+      "expected": "retired_context",
+      "passed": true
+    },
+    {
+      "id": "M07",
+      "observed": "retired_context",
+      "expected": "retired_context",
+      "passed": true
+    },
+    {
+      "id": "M08",
+      "observed": "repeat_requires_policy",
+      "expected": "repeat_requires_policy",
+      "passed": true
+    },
+    {
+      "id": "M09",
+      "observed": "eligible_for_effect_decision",
+      "expected": "eligible_for_effect_decision",
+      "passed": true
+    },
+    {
+      "id": "M10",
+      "observed": "synthetic-b",
+      "expected": "synthetic-b",
+      "passed": true
+    },
+    {
+      "id": "M11",
+      "observed": "synthetic-a",
+      "expected": "synthetic-a",
+      "passed": true
+    },
+    {
+      "id": "M12",
+      "observed": "synthetic-a",
+      "expected": "synthetic-a",
+      "passed": true
+    },
+    {
+      "id": "M13",
+      "observed": "synthetic-a",
+      "expected": "synthetic-a",
+      "passed": true
+    },
+    {
+      "id": "M14",
+      "observed": "synthetic-a",
+      "expected": "synthetic-a",
+      "passed": true
+    },
+    {
+      "id": "M15",
+      "observed": "synthetic-b",
+      "expected": "synthetic-b",
+      "passed": true
+    },
+    {
+      "id": "M16",
+      "observed": "synthetic-a",
+      "expected": "synthetic-a",
+      "passed": true
+    }
+  ],
+  "passed": 16,
+  "status": "abstract_candidate_only",
+  "limits": "No native occurrence identifier, real authority, filesystem atomicity, or approved OTA policy. Eligibility is not delivery or permission."
+}

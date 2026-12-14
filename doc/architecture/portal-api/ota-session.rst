@@ -16,11 +16,33 @@ indica build; no es una instalación de distribución.
 host preferido. Puede solicitar renovación si cambia ``kv``, existe bandera
 correspondiente o falla la condición local, sin iniciar renovación simultánea
 cuando ya está en curso. Se separan fallo de kit, fallo de red y aviso de
-build. Los callbacks y la política de selección de versiones son inspección
-estática; ninguna actualización real fue realizada.
+build. En la versión 0.1.0, los callbacks y la política de selección de versiones
+eran inspección estática; ninguna actualización real fue realizada.
 
 La OTA Roku de configuración no es el actualizador Desktop. D04 sigue
 fail-closed; las alternativas cooperativas AUT-01–AUT-07 de inc-0018 no
 conceden autoridad a OTA ni introducen una raíz de confianza. Se propone
 cualificar monotonicidad, autenticidad, publicación y lectura de una misma
 revisión, además de los efectos de sesión, sin aprobar aún una política.
+
+Evolución 0.2.0 — Monotonicidad y persistencia
+--------------------------------------------
+
+E19–E23 reproducen con archivos y registro simulados: un kit activo 12
+admite el 11 si el empaquetado es 10; se rechaza 9; los mismos bytes vuelven
+a escribirse aun si no se informa cambio; se admite contenido distinto con
+la misma versión. No se acredita autenticidad ni instalación real.
+E24 verifica alternativa de persistencia cuando falla la relectura inicial.
+E25–E26 muestran que, si la escritura simulada altera la copia activa y el
+respaldo falla, el resultado informa fallo; la caché aún contiene la revisión
+anterior, pero tras reiniciar caché se selecciona el kit empaquetado.
+E27–E28 separan caché por generación y lectura de archivos actuales.
+E29 verifica los dos destinos sintéticos de OTA y cambio de marcador; E30–E31
+la invalidación de preferencia y la guarda de renovación.
+
+El modelo M10–M16 explora una transición lógica cooperativa por revisión,
+verificación, staging y confirmación, que preserva el estado previo ante
+fallo. Usa una versión estrictamente creciente como hipótesis candidata.
+No prueba atomicidad de archivos, autoridad auténtica, concurrencia nativa
+ni política de rollback aprobada. El valor de versión no sustituye identidad,
+autenticidad ni autorización. D04 continúa separado y fail-closed.

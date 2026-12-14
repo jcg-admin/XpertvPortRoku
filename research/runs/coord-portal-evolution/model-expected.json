@@ -1,0 +1,66 @@
+[
+  {
+    "id": "M01",
+    "expected": "eligible_for_effect_decision"
+  },
+  {
+    "id": "M02",
+    "expected": "transport_failed"
+  },
+  {
+    "id": "M03",
+    "expected": "semantic_failed"
+  },
+  {
+    "id": "M04",
+    "expected": "incoherent"
+  },
+  {
+    "id": "M05",
+    "expected": "retired_context"
+  },
+  {
+    "id": "M06",
+    "expected": "retired_context"
+  },
+  {
+    "id": "M07",
+    "expected": "retired_context"
+  },
+  {
+    "id": "M08",
+    "expected": "repeat_requires_policy"
+  },
+  {
+    "id": "M09",
+    "expected": "eligible_for_effect_decision"
+  },
+  {
+    "id": "M10",
+    "expected": "synthetic-b"
+  },
+  {
+    "id": "M11",
+    "expected": "synthetic-a"
+  },
+  {
+    "id": "M12",
+    "expected": "synthetic-a"
+  },
+  {
+    "id": "M13",
+    "expected": "synthetic-a"
+  },
+  {
+    "id": "M14",
+    "expected": "synthetic-a"
+  },
+  {
+    "id": "M15",
+    "expected": "synthetic-b"
+  },
+  {
+    "id": "M16",
+    "expected": "synthetic-a"
+  }
+]

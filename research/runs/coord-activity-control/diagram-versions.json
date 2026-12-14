@@ -182,28 +182,28 @@
   {
     "id": "XPR-DGM-0021",
     "path": "doc/architecture/diagrams/portal-components.puml",
-    "version": "0.1.0",
-    "sha256": "59bd46dfe632e1b22a5afe1f66131ee77ce2a172501afde9e710e8fe178418e6",
+    "version": "0.2.0",
+    "sha256": "054e953ec24880c2ba3a0e6b5fd6580bfb97e5bb0866a51ad3967d2204d9d3dd",
     "perspective": "candidate_as_is_portal",
     "render": "pending",
-    "basis": "NET-09; static source and NET-08 synthetic qualification; ecbfdcffce8c2dc768519044351fabb5b9b2e40a"
+    "basis": "NET evolution E01–E38; candidate conceptual/static and synthetic scope; render pending"
   },
   {
     "id": "XPR-DGM-0022",
     "path": "doc/architecture/diagrams/portal-sequence.puml",
-    "version": "0.1.0",
-    "sha256": "eb0502db8a73723facd368a78c9a7a43b786261caa586dd68601479458e487fd",
+    "version": "0.2.0",
+    "sha256": "1332b525c7e13f3740db33f30ca885077821fb3b4aa9c7dec5a9678a30d4eda0",
     "perspective": "candidate_as_is_portal",
     "render": "pending",
-    "basis": "NET-09; static source and NET-08 synthetic qualification; ecbfdcffce8c2dc768519044351fabb5b9b2e40a"
+    "basis": "NET evolution E01–E38; candidate conceptual/static and synthetic scope; render pending"
   },
   {
     "id": "XPR-DGM-0023",
     "path": "doc/architecture/diagrams/portal-session-state.puml",
-    "version": "0.1.0",
-    "sha256": "cfa05e35dfb894eb0bfb2918b587e344798e874a972a2e6c79611318a043f985",
+    "version": "0.2.0",
+    "sha256": "d799db5435a2b34f863222a0ca200472e7e214d22a49519dcbaee3246159708d",
     "perspective": "candidate_as_is_portal",
     "render": "pending",
-    "basis": "NET-09; static source and NET-08 synthetic qualification; ecbfdcffce8c2dc768519044351fabb5b9b2e40a"
+    "basis": "NET evolution E01–E38; candidate conceptual/static and synthetic scope; render pending"
   }
 ]

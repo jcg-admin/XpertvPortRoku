@@ -37,3 +37,16 @@ por fixtures malformados son intencionales. Pendientes: prueba de servidor
 local completo si se autoriza, TLS/DNS, callbacks nativos, renovación
 completa, cambio de kit, CodecProbe y OTA. No se acredita seguridad integral
 ni disponibilidad de dominios externos.
+
+Evolución 0.2.0 — Poblaciones independientes
+-----------------------------------------
+
+Se preservan los 22 contratos históricos. La nueva población comprende
+E01–E31 (configuración, transporte, renovación y OTA) y E32–E38 (sonda e
+imágenes), 38/38 observaciones con rutinas recuperadas y dobles. M01–M16
+son contratos de un modelo abstracto independiente, no pruebas adicionales
+del código productivo. Se conserva cada población, oráculo, fuente extraída,
+programa, salida bruta y resultado; ``research/runs/coord-portal-evolution``.
+Los resultados satisfactorios confirman caracterizaciones, incluyendo
+comportamientos indeseables; no implican conformidad productiva.
+No se ejecutó red externa, OTA real, cifrado real ni SceneGraph nativo.

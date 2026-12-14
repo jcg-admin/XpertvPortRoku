@@ -36,4 +36,12 @@
   Parser --> Consumer : invalid
  end
  note over Consumer,Parser : No acredita orden nativo ni sesión vigente.
+ note over API,Kit
+   E01/E02: lectura estable o mezcla inyectada.
+   Cuerpo, contexto y hosts pueden leer el kit por separado.
+ end note
+ note over Task,Parser
+   E06: preferencia puede preceder al resultado lógico.
+   E32-E35: la sonda usa una política diferente.
+ end note
 @enduml

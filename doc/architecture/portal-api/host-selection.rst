@@ -28,6 +28,26 @@ No se afirma que un servidor real devuelva tales respuestas.
 
 ``ProbeOp`` aplica hasta cuatro intentos de 6500 ms, parsea JSON antes de
 guardar preferencia y valida el código después. No utiliza la misma
-secuencia de renovación de ``Api_ParseOp``. Es inspección estática, no
+secuencia de renovación de ``Api_ParseOp``. En la versión 0.1.0 era inspección estática, no
 cualificación experimental de la sonda. NET-RQ-02 y NET-RQ-06 permanecen
 candidatos; no se ha cambiado ninguna política de reintento.
+
+Evolución 0.2.0 — Transporte, resultado y preferencia
+---------------------------------------------------
+
+E06 reproduce una respuesta de transporte admitida en un intento posterior,
+con código lógico no exitoso y preferencia ya registrada. E07 confirma que
+un éxito del primer intento no genera esa escritura. E08–E09 caracterizan
+la alternativa HTTP con una población corta de hosts sintéticos. No hubo
+solicitudes HTTP reales ni aprobación de downgrade.
+
+E32–E35 ejecutan ``ProbeOp`` con dobles: se descarta JSON malformado antes
+de continuar; una respuesta con código lógico no exitoso puede registrar
+preferencia; no se genera la misma señal de renovación; la interpretación
+cifrada usa el kit recibido por la sonda (decodificación simulada). El límite
+observado es cuatro intentos de 6500 ms. No se acredita comportamiento de
+red ni equivalencia con ``XuperTask``.
+
+NET-RQ-02 y NET-RQ-08 requieren separar éxito de transporte, forma, código,
+coherencia y vigencia, de la decisión de persistir preferencia. El modelo
+abstracto no impone una política de failover ante todos los errores.

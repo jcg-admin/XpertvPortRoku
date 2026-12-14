@@ -44,3 +44,15 @@ Otras familias de destinos
 fuentes, llamadas y literal fallback. No contiene claves ni valores de sesión.
 Quedan pendientes inventario efectivo por kit, procedencia de URLs dinámicas,
 política de destinos y cualificación nativa autorizada.
+
+Evolución 0.2.0 — Procedencia de destinos dinámicos
+--------------------------------------------------
+
+La matriz ``destination-provenance.json`` localiza 11 rutinas de Portal,
+sonda, OTA, imágenes y medios por revisión, SHA-256 y rango de líneas.
+No transforma esas referencias en una lista autorizada de destinos.
+En E36–E38, las alternativas de imágenes se construyen con hosts aprendidos
+para rutas públicas; el esquema original se conserva y se eliminan
+repeticiones. Fuera de esa clase de ruta no se observó sustitución de host.
+Los destinos derivados de SLB/medios permanecen bajo trazabilidad estática.
+No se acredita origen auténtico, TLS, DNS, acceso legítimo ni entrega.

@@ -1,0 +1,156 @@
+{
+  "id": "XPR-COORD-PORTAL-0001",
+  "version": "0.2.0",
+  "owner": "XPR-COORD-01",
+  "new_worker": false,
+  "new_dispatch": false,
+  "source_revision": "fca80534b8c85a98a1cda45698944fa412357d67",
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "products": [
+    {
+      "id": "NET-01",
+      "path": "doc/architecture/portal-api/external-destinations.rst",
+      "sha256": "96295612ea5b4f538a4604861463a1ed18277ea5543a6e92d47cfbf615573d41",
+      "implementation": "materialized",
+      "qualification": "provenance_static_and_dynamic_observations",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-02",
+      "path": "doc/architecture/portal-api/configuration.rst",
+      "sha256": "2cee1632eb871dc8830c0bb6f78800cd2a95c76564cdaddce1b99099a4105e15",
+      "implementation": "materialized",
+      "qualification": "configuration_5_observations",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-03",
+      "path": "doc/analysis/portal-operations.rst",
+      "sha256": "d7bb216d7631d7fe3da13bdcb4b6a97069b31bdf48daa7944486c11eedf9f551",
+      "implementation": "materialized",
+      "qualification": "materialized_static",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-04",
+      "path": "doc/architecture/portal-api/host-selection.rst",
+      "sha256": "4f5cc1787c01efb0a68e3cab80e87c7a59a75a5bd9b4d3de7a9c872c30ac89e9",
+      "implementation": "materialized",
+      "qualification": "transport_and_probe_qualified_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-05",
+      "path": "doc/analysis/portal-session.rst",
+      "sha256": "b62a81661776140c0cb9b9b4af700dca1937d8b429022082e57fb6c900665f86",
+      "implementation": "materialized",
+      "qualification": "renewal_retained_qualified_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-06",
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "sha256": "c5dfcd613181e5ad35c36d3fbd4a6e8e96737787b0657e00ba583a89dbd06664",
+      "implementation": "materialized",
+      "qualification": "ota_persistence_qualified_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-07",
+      "path": "doc/requirements/portal-trust.rst",
+      "sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "implementation": "materialized",
+      "qualification": "candidate_obligations_open",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-08",
+      "path": "doc/quality/portal-contracts.rst",
+      "sha256": "a071c706b62b4d30b31145fa7ce2e540599bc0ef00454d612347300e12cf8765",
+      "implementation": "materialized",
+      "qualification": "38_source_observations_and_16_model_contracts",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-09",
+      "path": "doc/architecture/portal-api/diagrams.rst",
+      "sha256": "cce791b8458635535ddf88bf312dfa964e5cc0a2f3ea2adb1c5592bdde800103",
+      "implementation": "materialized",
+      "qualification": "23_sources_16_pending_render_7_existing_svg_xml_valid",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    }
+  ],
+  "external_network_calls": 0,
+  "limits": [
+    "No network, native SceneGraph, real OTA or approved policy",
+    "Sphinx/Furo/Docutils and PlantUML missing; exact originals transfer pending",
+    "No changes to Worker assignments or dispatches"
+  ],
+  "previous": {
+    "path": "research/runs/coord-portal-consolidation/net-control.json",
+    "sha256": "6da8b5af0db264bd5637121455f7b13af7d4ca023cb3484663eac6e39962882a"
+  },
+  "new_observations": 38,
+  "abstract_contracts": 16,
+  "historical_observations": 22,
+  "activities": [
+    {
+      "id": "NET-EV-01",
+      "priority": "P0",
+      "title": "Coherencia de configuración",
+      "status": "characterized_candidate_open",
+      "cases": "E01–E05; M01–M07"
+    },
+    {
+      "id": "NET-EV-02",
+      "priority": "P0",
+      "title": "Transporte, interpretación y preferencia",
+      "status": "characterized_candidate_open",
+      "cases": "E06–E07/E32–E35; M02–M03"
+    },
+    {
+      "id": "NET-EV-03",
+      "priority": "P0",
+      "title": "Renovación y resultados retenidos",
+      "status": "characterized_candidate_open",
+      "cases": "E10–E18/E30–E31; M05–M09"
+    },
+    {
+      "id": "NET-EV-04",
+      "priority": "P0",
+      "title": "Procedencia de destinos y transporte",
+      "status": "partial_static_and_synthetic",
+      "cases": "E08–E09/E29/E32–E38"
+    },
+    {
+      "id": "NET-EV-05",
+      "priority": "P1",
+      "title": "Monotonicidad y persistencia OTA",
+      "status": "characterized_candidate_open",
+      "cases": "E19–E31; M10–M16"
+    },
+    {
+      "id": "NET-EV-06",
+      "priority": "P1",
+      "title": "Conciliación semántica",
+      "status": "v0.3.0_materialized_open",
+      "cases": "SEM-01–SEM-05"
+    },
+    {
+      "id": "NET-EV-07",
+      "priority": "P1",
+      "title": "Cualificación documental",
+      "status": "static_checks_pass_native_build_blocked",
+      "cases": "document-qualification.json"
+    }
+  ]
+}

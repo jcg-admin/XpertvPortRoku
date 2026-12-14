@@ -1,0 +1,56 @@
+{
+  "rst": 171,
+  "doc_refs": 525,
+  "toctree_entries": 170,
+  "missing": [],
+  "diagram_sources": 23,
+  "pending_render": 16,
+  "existing_svg_xml_valid": 7,
+  "existing_svg": [
+    {
+      "path": "doc/architecture/diagrams/bridge.svg",
+      "sha256": "63f4842232c25912dc8b53585a1597c7d5bb1cec202e0228377e5ef2fd1729aa"
+    },
+    {
+      "path": "doc/architecture/diagrams/channel.svg",
+      "sha256": "797f3faca5affa1e5c5de2130afa96b077821647520d743138250ec3d59c11ee"
+    },
+    {
+      "path": "doc/architecture/diagrams/ownership.svg",
+      "sha256": "3495e49f3eea0a4a1a2b082a655eee09c1f088dfe8141e5b2ae7f05067c9fc71"
+    },
+    {
+      "path": "doc/architecture/diagrams/upstream.svg",
+      "sha256": "1c2a21bec3b71cafba92d5d30f8240b7bfc03da067bbf3b5e81328b9dafbbe43"
+    },
+    {
+      "path": "doc/engineering/diagrams/build.svg",
+      "sha256": "65077708a173f6abb738b4c1e0bb9f7875f73dce130bca4cf2bfec1a28d278fc"
+    },
+    {
+      "path": "doc/engineering/diagrams/decompilation.svg",
+      "sha256": "0c97db027cbe84071cb498d50e6302013ee04f0ff63c8f7c2a5054a3d53680c3"
+    },
+    {
+      "path": "doc/quality/diagrams/desktop-check.svg",
+      "sha256": "45ade6b2ffd5fa86b83b92264040141bfe713106418200bd31ae6f0c35eead0c"
+    }
+  ],
+  "python_version": "3.13.5",
+  "modules": {
+    "sphinx": false,
+    "furo": false,
+    "docutils": false
+  },
+  "commands": {
+    "sphinx-build": null,
+    "plantuml": null,
+    "java": "/usr/bin/java",
+    "dot": "/usr/bin/dot"
+  },
+  "priority_originals": 30,
+  "inventory_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+  "sphinx_build": "not_executed",
+  "plantuml_render": "not_executed",
+  "scope": "Static references, markers, identities and XML only; no RST parser, renderer, native build or install."
+}

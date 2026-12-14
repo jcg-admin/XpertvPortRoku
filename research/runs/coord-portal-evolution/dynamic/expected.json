@@ -1,0 +1,37 @@
+[
+  {
+    "id": "E32",
+    "observation": "probe skips malformed JSON",
+    "expected": true
+  },
+  {
+    "id": "E33",
+    "observation": "probe persists logical failure without stale signal",
+    "expected": true
+  },
+  {
+    "id": "E34",
+    "observation": "probe uses passed kit to decode",
+    "expected": true
+  },
+  {
+    "id": "E35",
+    "observation": "probe four attempt bound",
+    "expected": true
+  },
+  {
+    "id": "E36",
+    "observation": "poster alternate ahead of dead host",
+    "expected": true
+  },
+  {
+    "id": "E37",
+    "observation": "poster no rewrite outside public path",
+    "expected": true
+  },
+  {
+    "id": "E38",
+    "observation": "poster preserves scheme and deduplicates",
+    "expected": true
+  }
+]

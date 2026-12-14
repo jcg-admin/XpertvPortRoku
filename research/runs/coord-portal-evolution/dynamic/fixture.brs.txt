@@ -1,0 +1,32 @@
+sub Api_SavePreferredPortalHost(host as String)
+    m.sim.saved.Push(host)
+end sub
+sub Main()
+    InitState()
+    m.kit.hosts = ["a.invalid", "b.invalid"]
+    k = m.kit
+    StartMock([], [Reply(200,"{broken"),Reply(200,Result({x:1}))])
+    data = ProbeOp(k,"columns",{})
+    Report("E32", data.x = 1 and m.sim.requests = 2 and m.sim.saved[0] = "b.invalid")
+    StartMock([], [Reply(503,""),Reply(200,FormatJson({returnCode:"synthetic-error"}))])
+    m.renewAllowed = true
+    data = ProbeOp(k,"columns",{})
+    Report("E33", data = invalid and m.sim.saved[0] = "b.invalid" and not m.top.scene.sessionStale)
+    StartMock([], [Reply(200,FormatJson({returnCode:"0",data:"a"}))])
+    m.kit = Kit("b",11,"kv-b")
+    data = ProbeOp(k,"columns",{})
+    Report("E34", data <> invalid and m.sim.requests = 1)
+    m.kit = k
+    m.kit.hosts = ["a.invalid","b.invalid","c.invalid","d.invalid","e.invalid"]
+    StartMock([], [TimeoutReply(),TimeoutReply(),TimeoutReply(),TimeoutReply(),Reply(200,Result({x:1}))])
+    Report("E35", ProbeOp(k,"columns",{}) = invalid and m.sim.requests = 4 and m.sim.cancels = 4 and m.sim.waits[0] = 6500)
+    InitState()
+    m.workingImageHosts = ["working.invalid"]
+    m.deadImageHosts = {"retired.invalid":true}
+    u = ExpandPosterFallbacks(["https://retired.invalid/public/synthetic.png"])
+    Report("E36", u.Count() = 2 and u[0] = "https://working.invalid/public/synthetic.png" and u[1] = "https://retired.invalid/public/synthetic.png")
+    u = ExpandPosterFallbacks(["https://retired.invalid/private/synthetic.png"])
+    Report("E37", u.Count() = 1 and u[0] = "https://retired.invalid/private/synthetic.png")
+    u = ExpandPosterFallbacks(["http://retired.invalid/public/synthetic.png","http://retired.invalid/public/synthetic.png"])
+    Report("E38", u.Count() = 2 and u[0] = "http://working.invalid/public/synthetic.png")
+end sub

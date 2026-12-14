@@ -26,3 +26,13 @@ Vistas relacionadas: :doc:`/analysis/portal-operations`,
 El inventario verificable y la matriz de control se encuentran en
 ``research/runs/coord-portal-consolidation/``. Las decisiones institucionales
 sobre seguridad, protocolos, restauración y autorización siguen reservadas.
+
+Evolución 0.2.0
+----------------
+
+Las siete obligaciones de evolución pertenecen a XPR-COORD-01.
+Se amplían las caracterizaciones de NET-02/04/05/06/07/08 y la procedencia
+NET-01, con NET-09 actualizado en fuente. La matriz de control versionada
+se conserva en ``research/runs/coord-portal-evolution``. No hay despachos
+nuevos, cambios de producto ni nueva autoridad; las obligaciones
+SEM-01–SEM-05 se concilian en versión 0.3.0 y permanecen abiertas.
