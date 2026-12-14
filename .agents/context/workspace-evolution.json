@@ -1365,10 +1365,10 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "desktop-build-resource/coord-0019/doc/channel/build-engineering.rst",
@@ -2517,10 +2517,10 @@
       },
       "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0020/doc/channel/build-engineering.rst",
@@ -2877,10 +2877,10 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0020/.agents/workspace/roku-build-reconstruction/findings/result.md",
@@ -2925,10 +2925,10 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-0022/doc/project_manager/dashboard.rst",
@@ -3165,10 +3165,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0022/.agents/workspace/roku-build-reconstruction/findings/result.md",
@@ -3213,10 +3213,10 @@
       },
       "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
       "active": {
-        "size": 6856,
-        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
+        "size": 8296,
+        "sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/worker-01-inc-0013/doc/channel/reach.rst",
@@ -3237,10 +3237,10 @@
       },
       "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-0025/doc/channel/build-engineering.rst",
@@ -3477,10 +3477,10 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0026/doc/channel/duration.rst",
@@ -3501,10 +3501,10 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 6856,
-        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
+        "size": 8296,
+        "sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0026/.agents/workspace/roku-build-reconstruction/findings/result.md",
@@ -3621,10 +3621,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "desktop-build-resource/coord-0022/.agents/workspace/desktop-build-resource/findings/result.md",
@@ -3669,10 +3669,10 @@
       },
       "effective_revision": "e32b756f287a3418198478d5692a74daa140474e",
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/project_manager/dashboard.rst",
@@ -3765,10 +3765,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/channel/ts_proxy.rst",
@@ -3789,10 +3789,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 8510,
-        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe"
+        "size": 9967,
+        "sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/channel/player_integration.rst",
@@ -3813,10 +3813,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 7547,
-        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832"
+        "size": 9087,
+        "sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/channel/duration.rst",
@@ -3837,10 +3837,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 6856,
-        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
+        "size": 8296,
+        "sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-0030-review/research/workspace.py",
@@ -3885,10 +3885,10 @@
       },
       "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-0027/doc/index.rst",
@@ -4173,10 +4173,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 3332,
-        "sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
+        "size": 4142,
+        "sha256": "bd59b92ad650e34670353437506ee6116da7f68b4528000481afbaaeabbcc376"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-0027/doc/channel/windows_hls.rst",
@@ -4197,10 +4197,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 5855,
-        "sha256": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd"
+        "size": 7214,
+        "sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-0027/doc/project_manager/continuity/verify.rst",
@@ -4293,10 +4293,10 @@
       },
       "effective_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "desktop-build-resource/w02-inc-0014-candidate/research/workspace.py",
@@ -4389,10 +4389,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 1529,
-        "sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737"
+        "size": 2363,
+        "sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/analysis/capabilities.rst",
@@ -4797,10 +4797,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 1289,
-        "sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3"
+        "size": 2143,
+        "sha256": "14c843de940e5c1e0bbc201452127b79aebcc370b0ccfdaecffc539655da564c"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/engineering/development-case.rst",
@@ -4941,10 +4941,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 1042,
-        "sha256": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956"
+        "size": 1889,
+        "sha256": "647d442ed92de597528fb173e4867076b4782519c91c8b250cde612aa4d3a840"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/index.rst",
@@ -5301,10 +5301,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 1317,
-        "sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45"
+        "size": 3540,
+        "sha256": "3bd9cb8263e5c6a1afe46ec9bb10c5de1f97608eeb0d16c1a29d1819015c6012"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/requirements/business-requirements.rst",
@@ -5373,10 +5373,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 1291,
-        "sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54"
+        "size": 2115,
+        "sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/requirements/functional-requirements.rst",
@@ -6237,10 +6237,10 @@
       },
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/research/knowledge/registry.json",
@@ -6261,10 +6261,10 @@
       },
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/research/knowledge_index.py",
@@ -6429,10 +6429,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/research/knowledge/registry.json",
@@ -6453,10 +6453,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/research/runs/coord-activity-control/diagram-versions.json",
@@ -6717,10 +6717,10 @@
       },
       "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
       "active": {
-        "size": 2898,
-        "sha256": "c5dfcd613181e5ad35c36d3fbd4a6e8e96737787b0657e00ba583a89dbd06664"
+        "size": 3719,
+        "sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3"
       },
-      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-portal-consolidation/doc/quality/portal-contracts.rst",
@@ -6789,10 +6789,10 @@
       },
       "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-portal-consolidation/research/knowledge/registry.json",
@@ -6813,10 +6813,10 @@
       },
       "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-portal-consolidation/research/runs/coord-activity-control/diagram-versions.json",
@@ -6933,10 +6933,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/engineering/documentation-strategy.rst",
@@ -7029,10 +7029,10 @@
       },
       "effective_revision": "216682c6ab7d50d97b6d0347517b84aeec0b31e0",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-portal-evolution/research/knowledge/registry.json",
@@ -7053,10 +7053,10 @@
       },
       "effective_revision": "216682c6ab7d50d97b6d0347517b84aeec0b31e0",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "desktop-build-resource/coord-0030/.agents/workspace/desktop-build-resource/findings/result.md",
@@ -7293,10 +7293,10 @@
       },
       "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-document-paths/research/knowledge/registry.json",
@@ -7317,10 +7317,10 @@
       },
       "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/research/test_workspace_history.py",
@@ -7701,10 +7701,10 @@
       },
       "effective_revision": "d2df58c9f19914261053626b0e4da41068f155a8",
       "active": {
-        "size": 26882,
-        "sha256": "55a61cba15a46b1ff65d628587c33c1e3bcc9739b7ad2b27f59220e3b63bcaf3"
+        "size": 27161,
+        "sha256": "badd8f34eae52e18a79e46807a6acad68c6d3dbb25f737026e153d117e2ff5d2"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-agent-planning/AGENTS.md",
@@ -7749,10 +7749,10 @@
       },
       "effective_revision": "d2df58c9f19914261053626b0e4da41068f155a8",
       "active": {
-        "size": 4966,
-        "sha256": "43da9f8fd61a96e170a833d3744cf756c43219733ed11c80babd79a99d3caa27"
+        "size": 5703,
+        "sha256": "5a11b4fd2cce3bccacec1e7d0a13f5364cb5e810c11713b6171762233638f3cf"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-agent-planning/research/README.md",
@@ -7797,10 +7797,10 @@
       },
       "effective_revision": "d2df58c9f19914261053626b0e4da41068f155a8",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-agent-planning/research/knowledge/registry.json",
@@ -7821,10 +7821,10 @@
       },
       "effective_revision": "d2df58c9f19914261053626b0e4da41068f155a8",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/doc/knowledge-base/methodology/modular-knowledge.rst",
@@ -7941,10 +7941,10 @@
       },
       "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-migration/doc/knowledge-base/registry.json",
@@ -7965,10 +7965,10 @@
       },
       "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-migration/doc/project-management/dashboard-detail.rst",
@@ -8037,10 +8037,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 6856,
-        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
+        "size": 8296,
+        "sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/player-integration.rst",
@@ -8061,10 +8061,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 7547,
-        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832"
+        "size": 9087,
+        "sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/ts-proxy.rst",
@@ -8085,10 +8085,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 8510,
-        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe"
+        "size": 9967,
+        "sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/engineering/build-dependencies-detail.rst",
@@ -8157,10 +8157,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 1289,
-        "sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3"
+        "size": 2143,
+        "sha256": "14c843de940e5c1e0bbc201452127b79aebcc370b0ccfdaecffc539655da564c"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/engineering/reach.rst",
@@ -8181,10 +8181,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/engineering/semantic-baseline.rst",
@@ -8493,10 +8493,10 @@
       },
       "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
       "active": {
-        "size": 26882,
-        "sha256": "55a61cba15a46b1ff65d628587c33c1e3bcc9739b7ad2b27f59220e3b63bcaf3"
+        "size": 27161,
+        "sha256": "badd8f34eae52e18a79e46807a6acad68c6d3dbb25f737026e153d117e2ff5d2"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-migration/doc/engineering/decompilation-detail.rst",
@@ -8613,10 +8613,10 @@
       },
       "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
       "active": {
-        "size": 6856,
-        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
+        "size": 8296,
+        "sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-archives/doc/architecture/player-integration.rst",
@@ -8637,10 +8637,10 @@
       },
       "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
       "active": {
-        "size": 7547,
-        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832"
+        "size": 9087,
+        "sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-archives/doc/architecture/ts-proxy.rst",
@@ -8661,10 +8661,10 @@
       },
       "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
       "active": {
-        "size": 8510,
-        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe"
+        "size": 9967,
+        "sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-archives/doc/engineering/reach.rst",
@@ -8685,10 +8685,10 @@
       },
       "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-archives/doc/engineering/toolchain.rst",
@@ -8733,10 +8733,10 @@
       },
       "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-archives/doc/knowledge-base/registry.json",
@@ -8757,10 +8757,10 @@
       },
       "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "resource-lifecycle/research/duration.py",
@@ -8901,10 +8901,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 4877,
-        "sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97"
+        "size": 7214,
+        "sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/bridge-flow.rst",
@@ -8925,10 +8925,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 6561,
-        "sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757"
+        "size": 7423,
+        "sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/bridge.rst",
@@ -8949,10 +8949,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 1391,
-        "sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b"
+        "size": 2218,
+        "sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/deadline.rst",
@@ -9021,10 +9021,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 8420,
-        "sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96"
+        "size": 9267,
+        "sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/installer.rst",
@@ -9069,10 +9069,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 6581,
-        "sha256": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7"
+        "size": 7417,
+        "sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/pipes.rst",
@@ -9141,10 +9141,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 11493,
-        "sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2"
+        "size": 14645,
+        "sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/structure-detail.rst",
@@ -9189,10 +9189,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 6257,
-        "sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8"
+        "size": 7691,
+        "sha256": "9722b80d894279e88dcfd206230a091b3e7a0eb1c48d01cff62bf4b422419393"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/architecture/upstream.rst",
@@ -9309,10 +9309,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 4608,
-        "sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e"
+        "size": 5457,
+        "sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/engineering/package-admission.rst",
@@ -9453,10 +9453,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 2950,
-        "sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974"
+        "size": 3799,
+        "sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/quality/experiments/lab.rst",
@@ -9525,10 +9525,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 5855,
-        "sha256": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd"
+        "size": 7214,
+        "sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/requirements/audio-selection.rst",
@@ -9549,10 +9549,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 3830,
-        "sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6"
+        "size": 6262,
+        "sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/requirements/installer-contracts.rst",
@@ -9573,10 +9573,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 4515,
-        "sha256": "25b240c3592033c2b2c42b88a0cdb5bc41638fb22bef9b8f2ae54d328d04be2e"
+        "size": 5404,
+        "sha256": "463f40b3ad6b589f626381fc5572e2b143273b9ba53971ba602ede5ae88307d6"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/requirements/subtitle-contracts.rst",
@@ -9837,10 +9837,10 @@
       },
       "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       },
-      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "build-engineering/coord-document-paths/doc/quality/recovery-verification.rst",
@@ -10149,10 +10149,10 @@
       },
       "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-tools/doc/knowledge-base/registry.json",
@@ -10173,10 +10173,10 @@
       },
       "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; preserve original record and identify current bytes"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-tools/doc/quality/experiments/lab.rst",
@@ -10245,10 +10245,10 @@
       },
       "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
       "active": {
-        "size": 5855,
-        "sha256": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd"
+        "size": 7214,
+        "sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59"
       },
-      "basis": "Candidate AS-IS documentation baseline; original record preserved and exact postimage identified"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-migration/doc/project-management/planning/agent-engineering.rst",
@@ -10269,10 +10269,10 @@
       },
       "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
       "active": {
-        "size": 4966,
-        "sha256": "43da9f8fd61a96e170a833d3744cf756c43219733ed11c80babd79a99d3caa27"
+        "size": 5703,
+        "sha256": "5a11b4fd2cce3bccacec1e7d0a13f5364cb5e810c11713b6171762233638f3cf"
       },
-      "basis": "Candidate AS-IS readiness; no modification of original record"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-workspace-tools/.agents/tools/catalog.json",
@@ -10293,10 +10293,10 @@
       },
       "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
       "active": {
-        "size": 26882,
-        "sha256": "55a61cba15a46b1ff65d628587c33c1e3bcc9739b7ad2b27f59220e3b63bcaf3"
+        "size": 27161,
+        "sha256": "badd8f34eae52e18a79e46807a6acad68c6d3dbb25f737026e153d117e2ff5d2"
       },
-      "basis": "Candidate AS-IS readiness; no modification of original record"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-architecture-as-is/doc/architecture/index.rst",
@@ -10341,10 +10341,10 @@
       },
       "effective_revision": "1c2fb3782e36d52638ed039f541383046fed2769",
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       },
-      "basis": "Candidate AS-IS readiness; no modification of original record"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-architecture-as-is/doc/knowledge-base/registry.json",
@@ -10365,10 +10365,10 @@
       },
       "effective_revision": "1c2fb3782e36d52638ed039f541383046fed2769",
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       },
-      "basis": "Candidate AS-IS readiness; no modification of original record"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-architecture-as-is/doc/project-management/planning/as-is-documentation.rst",
@@ -10389,10 +10389,10 @@
       },
       "effective_revision": "1c2fb3782e36d52638ed039f541383046fed2769",
       "active": {
-        "size": 2344,
-        "sha256": "4c648c4a3bf2a49689db6c70f5e26e4bed793196042f42158efc0cc67f50139a"
+        "size": 3191,
+        "sha256": "6dcc4619ef6620dda23828d87c58d6705e50b7677a45972ffa5d6567ffad066b"
       },
-      "basis": "Candidate AS-IS readiness; no modification of original record"
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     },
     {
       "id": "agent-engineering/coord-architecture-as-is/research/runs/coord-activity-control/diagram-versions.json",
@@ -10417,6 +10417,774 @@
         "sha256": "b4406f707d8a68ccd82c8fcbb4199e40e05c86f36daf5078fd9f5918eaa31551"
       },
       "basis": "Candidate AS-IS readiness; no modification of original record"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/analysis/behavior-models.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/analysis/behavior-models.rst",
+        "path": "doc/analysis/behavior-models.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 1529,
+        "sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/behavior-models.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/analysis/behavior-models.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 2363,
+        "sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/desktop.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/desktop.rst",
+        "path": "doc/architecture/desktop.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 19467,
+        "sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/desktop.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/desktop.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 21010,
+        "sha256": "fb389bfeed26b958f9a446ba6eb1e102fba8c1897435b56db23f649b4069b915"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/media.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/media.rst",
+        "path": "doc/architecture/media.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 5834,
+        "sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/media.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/media.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 6720,
+        "sha256": "b1f4a4e329e195d0cf441ee3fa44333e6c8b7181463d909d982b1f8fc83e1a00"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/operational-profiles.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/operational-profiles.rst",
+        "path": "doc/engineering/operational-profiles.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 3332,
+        "sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/operational-profiles.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/operational-profiles.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4142,
+        "sha256": "bd59b92ad650e34670353437506ee6116da7f68b4528000481afbaaeabbcc376"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/source-reconciliation.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/source-reconciliation.rst",
+        "path": "doc/engineering/source-reconciliation.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 1042,
+        "sha256": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/source-reconciliation.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/source-reconciliation.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 1889,
+        "sha256": "647d442ed92de597528fb173e4867076b4782519c91c8b250cde612aa4d3a840"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/quality/verification-model.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/quality/verification-model.rst",
+        "path": "doc/quality/verification-model.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 1317,
+        "sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/verification-model.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/quality/verification-model.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 3540,
+        "sha256": "3bd9cb8263e5c6a1afe46ec9bb10c5de1f97608eeb0d16c1a29d1819015c6012"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/requirements/failure-conditions.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/requirements/failure-conditions.rst",
+        "path": "doc/requirements/failure-conditions.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 1291,
+        "sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/failure-conditions.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/requirements/failure-conditions.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 2115,
+        "sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "build-engineering/coord-portal-evolution/doc/architecture/portal-api/ota-session.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-evolution/doc/architecture/portal-api/ota-session.rst",
+        "path": "doc/architecture/portal-api/ota-session.rst",
+        "type": "rst",
+        "role": "NET evolution evidence and coordination control",
+        "size": 2898,
+        "sha256": "c5dfcd613181e5ad35c36d3fbd4a6e8e96737787b0657e00ba583a89dbd06664",
+        "provenance": "XPR-COORD-PORTAL-0001 0.2.0",
+        "revision": "216682c6ab7d50d97b6d0347517b84aeec0b31e0",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/portal-api/ota-session.rst",
+        "recovery": "git show 216682c6ab7d50d97b6d0347517b84aeec0b31e0:doc/architecture/portal-api/ota-session.rst",
+        "access": "public"
+      },
+      "effective_revision": "216682c6ab7d50d97b6d0347517b84aeec0b31e0",
+      "active": {
+        "size": 3719,
+        "sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "build-engineering/coord-agent-planning/.agents/schemas/execution-state.schema.json",
+      "record": {
+        "id": "build-engineering/coord-agent-planning/.agents/schemas/execution-state.schema.json",
+        "path": ".agents/schemas/execution-state.schema.json",
+        "type": "json",
+        "role": "Adaptive planning and agent infrastructure",
+        "size": 2232,
+        "sha256": "05fe36d9785c1a08ef68a1e94e0c24500b15ca1f3115e909ec407ba9f6c9abbf",
+        "provenance": "XPR-COORD agent planning reconciliation",
+        "revision": "d2df58c9f19914261053626b0e4da41068f155a8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/schemas/execution-state.schema.json",
+        "recovery": "git show d2df58c9f19914261053626b0e4da41068f155a8:.agents/schemas/execution-state.schema.json",
+        "access": "public"
+      },
+      "effective_revision": "d2df58c9f19914261053626b0e4da41068f155a8",
+      "active": {
+        "size": 2281,
+        "sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/doc/engineering/dependency-register.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/doc/engineering/dependency-register.rst",
+        "path": "doc/engineering/dependency-register.rst",
+        "type": "rst",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 1289,
+        "sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/dependency-register.rst",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:doc/engineering/dependency-register.rst",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 2143,
+        "sha256": "14c843de940e5c1e0bbc201452127b79aebcc370b0ccfdaecffc539655da564c"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/audio.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/audio.rst",
+        "path": "doc/architecture/audio.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 4877,
+        "sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/audio.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/audio.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 7214,
+        "sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/bridge-flow.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/bridge-flow.rst",
+        "path": "doc/architecture/bridge-flow.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 6561,
+        "sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/bridge-flow.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/bridge-flow.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 7423,
+        "sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/bridge.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/bridge.rst",
+        "path": "doc/architecture/bridge.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 1391,
+        "sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/bridge.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/bridge.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 2218,
+        "sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/desktop-delta.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/desktop-delta.rst",
+        "path": "doc/architecture/desktop-delta.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/desktop-delta.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/desktop-delta.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/duration.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/duration.rst",
+        "path": "doc/architecture/duration.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 6856,
+        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/duration.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/duration.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 8296,
+        "sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/installer-flow.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/installer-flow.rst",
+        "path": "doc/architecture/installer-flow.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 8420,
+        "sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/installer-flow.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/installer-flow.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 9267,
+        "sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/ota.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/ota.rst",
+        "path": "doc/architecture/ota.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 6581,
+        "sha256": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/ota.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/ota.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 7417,
+        "sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/player-integration.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/player-integration.rst",
+        "path": "doc/architecture/player-integration.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 7547,
+        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/player-integration.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/player-integration.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 9087,
+        "sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/session-race.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/session-race.rst",
+        "path": "doc/architecture/session-race.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 11493,
+        "sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/session-race.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/session-race.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 14645,
+        "sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/transports.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/transports.rst",
+        "path": "doc/architecture/transports.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 6257,
+        "sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/transports.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/transports.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 7691,
+        "sha256": "9722b80d894279e88dcfd206230a091b3e7a0eb1c48d01cff62bf4b422419393"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/architecture/ts-proxy.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/architecture/ts-proxy.rst",
+        "path": "doc/architecture/ts-proxy.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 8510,
+        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/ts-proxy.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/architecture/ts-proxy.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 9967,
+        "sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/engineering/managed-inventory.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/engineering/managed-inventory.rst",
+        "path": "doc/engineering/managed-inventory.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 4608,
+        "sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/managed-inventory.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/engineering/managed-inventory.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 5457,
+        "sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/engineering/reach.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/engineering/reach.rst",
+        "path": "doc/engineering/reach.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/reach.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/engineering/reach.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/quality/desktop-check.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/quality/desktop-check.rst",
+        "path": "doc/quality/desktop-check.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 2950,
+        "sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/desktop-check.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/quality/desktop-check.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 3799,
+        "sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/requirements/audio-selection.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/requirements/audio-selection.rst",
+        "path": "doc/requirements/audio-selection.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 3830,
+        "sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/audio-selection.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/requirements/audio-selection.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 6262,
+        "sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-tools/doc/requirements/installer-contracts.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-tools/doc/requirements/installer-contracts.rst",
+        "path": "doc/requirements/installer-contracts.rst",
+        "type": "rst",
+        "role": "Relocated tool or candidate control postimage",
+        "size": 4515,
+        "sha256": "25b240c3592033c2b2c42b88a0cdb5bc41638fb22bef9b8f2ae54d328d04be2e",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/installer-contracts.rst",
+        "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:doc/requirements/installer-contracts.rst",
+        "access": "public"
+      },
+      "effective_revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "active": {
+        "size": 5404,
+        "sha256": "463f40b3ad6b589f626381fc5572e2b143273b9ba53971ba602ede5ae88307d6"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-architecture-as-is/doc/quality/experiments/windows-hls.rst",
+      "record": {
+        "id": "agent-engineering/coord-architecture-as-is/doc/quality/experiments/windows-hls.rst",
+        "path": "doc/quality/experiments/windows-hls.rst",
+        "type": "rst",
+        "role": "AS-IS documentation or static inventory evidence",
+        "size": 5855,
+        "sha256": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd",
+        "provenance": "XPR-COORD-01; recovered baseline 561b6bd691d7fafb275bccfa312793b8e2d51726",
+        "revision": "1c2fb3782e36d52638ed039f541383046fed2769",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/experiments/windows-hls.rst",
+        "recovery": "git show 1c2fb3782e36d52638ed039f541383046fed2769:doc/quality/experiments/windows-hls.rst",
+        "access": "public"
+      },
+      "effective_revision": "1c2fb3782e36d52638ed039f541383046fed2769",
+      "active": {
+        "size": 7214,
+        "sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-as-is-readiness/.agents/tools/catalog.json",
+      "record": {
+        "id": "agent-engineering/coord-as-is-readiness/.agents/tools/catalog.json",
+        "path": ".agents/tools/catalog.json",
+        "type": "json",
+        "role": "AS-IS readiness evidence or candidate planning product",
+        "size": 26882,
+        "sha256": "55a61cba15a46b1ff65d628587c33c1e3bcc9739b7ad2b27f59220e3b63bcaf3",
+        "provenance": "XPR-COORD-01; AS-IS baseline and user methodology source",
+        "revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/tools/catalog.json",
+        "recovery": "git show b0eeb63c58115bee1c535cede35450610743f6ed:.agents/tools/catalog.json",
+        "access": "public"
+      },
+      "effective_revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+      "active": {
+        "size": 27161,
+        "sha256": "badd8f34eae52e18a79e46807a6acad68c6d3dbb25f737026e153d117e2ff5d2"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-as-is-readiness/doc/knowledge-base/index.json",
+      "record": {
+        "id": "agent-engineering/coord-as-is-readiness/doc/knowledge-base/index.json",
+        "path": "doc/knowledge-base/index.json",
+        "type": "json",
+        "role": "AS-IS readiness evidence or candidate planning product",
+        "size": 439126,
+        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c",
+        "provenance": "XPR-COORD-01; AS-IS baseline and user methodology source",
+        "revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/knowledge-base/index.json",
+        "recovery": "git show b0eeb63c58115bee1c535cede35450610743f6ed:doc/knowledge-base/index.json",
+        "access": "public"
+      },
+      "effective_revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+      "active": {
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-as-is-readiness/doc/knowledge-base/registry.json",
+      "record": {
+        "id": "agent-engineering/coord-as-is-readiness/doc/knowledge-base/registry.json",
+        "path": "doc/knowledge-base/registry.json",
+        "type": "json",
+        "role": "AS-IS readiness evidence or candidate planning product",
+        "size": 94253,
+        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198",
+        "provenance": "XPR-COORD-01; AS-IS baseline and user methodology source",
+        "revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/knowledge-base/registry.json",
+        "recovery": "git show b0eeb63c58115bee1c535cede35450610743f6ed:doc/knowledge-base/registry.json",
+        "access": "public"
+      },
+      "effective_revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+      "active": {
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-as-is-readiness/doc/project-management/planning/agent-engineering.rst",
+      "record": {
+        "id": "agent-engineering/coord-as-is-readiness/doc/project-management/planning/agent-engineering.rst",
+        "path": "doc/project-management/planning/agent-engineering.rst",
+        "type": "rst",
+        "role": "AS-IS readiness evidence or candidate planning product",
+        "size": 4966,
+        "sha256": "43da9f8fd61a96e170a833d3744cf756c43219733ed11c80babd79a99d3caa27",
+        "provenance": "XPR-COORD-01; AS-IS baseline and user methodology source",
+        "revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/planning/agent-engineering.rst",
+        "recovery": "git show b0eeb63c58115bee1c535cede35450610743f6ed:doc/project-management/planning/agent-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+      "active": {
+        "size": 5703,
+        "sha256": "5a11b4fd2cce3bccacec1e7d0a13f5364cb5e810c11713b6171762233638f3cf"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
+    },
+    {
+      "id": "agent-engineering/coord-as-is-readiness/doc/project-management/planning/as-is-documentation.rst",
+      "record": {
+        "id": "agent-engineering/coord-as-is-readiness/doc/project-management/planning/as-is-documentation.rst",
+        "path": "doc/project-management/planning/as-is-documentation.rst",
+        "type": "rst",
+        "role": "AS-IS readiness evidence or candidate planning product",
+        "size": 2344,
+        "sha256": "4c648c4a3bf2a49689db6c70f5e26e4bed793196042f42158efc0cc67f50139a",
+        "provenance": "XPR-COORD-01; AS-IS baseline and user methodology source",
+        "revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/planning/as-is-documentation.rst",
+        "recovery": "git show b0eeb63c58115bee1c535cede35450610743f6ed:doc/project-management/planning/as-is-documentation.rst",
+        "access": "public"
+      },
+      "effective_revision": "b0eeb63c58115bee1c535cede35450610743f6ed",
+      "active": {
+        "size": 3191,
+        "sha256": "6dcc4619ef6620dda23828d87c58d6705e50b7677a45972ffa5d6567ffad066b"
+      },
+      "basis": "Candidate AS-IS receipt; preserve historical record"
     }
   ],
   "document_relocations": {
@@ -10440,8 +11208,8 @@
         "sha256": "e8ac4f84e55699ba0aa8e815bcd2f4ed4434154f0365e9718e9141943b92d354"
       },
       "active": {
-        "size": 4877,
-        "sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97"
+        "size": 7214,
+        "sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9"
       }
     },
     "doc/channel/baseline.rst": {
@@ -10476,8 +11244,8 @@
         "sha256": "9995e9a1285b0b09576c0a454943732ab462ed10f12b919bf4a84fc56a796b53"
       },
       "active": {
-        "size": 1391,
-        "sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b"
+        "size": 2218,
+        "sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249"
       }
     },
     "doc/channel/bridge.svg": {
@@ -10512,8 +11280,8 @@
         "sha256": "0a74c59875b347e8d07f51eb90c75f97671c4b0e0044eed33168fab79a6b96b4"
       },
       "active": {
-        "size": 6561,
-        "sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757"
+        "size": 7423,
+        "sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79"
       }
     },
     "doc/channel/build-dependencies.rst": {
@@ -10668,8 +11436,8 @@
         "sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146"
       },
       "active": {
-        "size": 19467,
-        "sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146"
+        "size": 21010,
+        "sha256": "fb389bfeed26b958f9a446ba6eb1e102fba8c1897435b56db23f649b4069b915"
       }
     },
     "doc/channel/desktop_check.puml": {
@@ -10692,8 +11460,8 @@
         "sha256": "37a6845faad5aff79bfa4286534919b049cd96148b7c272c8b6c2290796547f8"
       },
       "active": {
-        "size": 2950,
-        "sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974"
+        "size": 3799,
+        "sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2"
       }
     },
     "doc/channel/desktop_check.svg": {
@@ -10716,8 +11484,8 @@
         "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
       },
       "active": {
-        "size": 25730,
-        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        "size": 26517,
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55"
       }
     },
     "doc/channel/duration.puml": {
@@ -10740,8 +11508,8 @@
         "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
       },
       "active": {
-        "size": 6856,
-        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
+        "size": 8296,
+        "sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48"
       }
     },
     "doc/channel/epochs.rst": {
@@ -10824,8 +11592,8 @@
         "sha256": "1dc81f509d9b8ec85daf6cbc2481e806936989651d000bd4143bbda8ddd5ca19"
       },
       "active": {
-        "size": 4515,
-        "sha256": "25b240c3592033c2b2c42b88a0cdb5bc41638fb22bef9b8f2ae54d328d04be2e"
+        "size": 5404,
+        "sha256": "463f40b3ad6b589f626381fc5572e2b143273b9ba53971ba602ede5ae88307d6"
       }
     },
     "doc/channel/installer_flow.puml": {
@@ -10848,8 +11616,8 @@
         "sha256": "7a00219c17a4151115ec4e815ddd349a833a9f6e03995d03c077beda702eea54"
       },
       "active": {
-        "size": 8420,
-        "sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96"
+        "size": 9267,
+        "sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7"
       }
     },
     "doc/channel/lab.rst": {
@@ -10872,8 +11640,8 @@
         "sha256": "37efb4f7d519d837fb9b238288d12cd5c273a5d52f1fb470cf7944dab527341a"
       },
       "active": {
-        "size": 3830,
-        "sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6"
+        "size": 6262,
+        "sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3"
       }
     },
     "doc/channel/managed-build-admission.rst": {
@@ -10896,8 +11664,8 @@
         "sha256": "8eceeb2d631a50d8637bc5db4148aa9bd678a275f07edd8dd95252824d257f46"
       },
       "active": {
-        "size": 4608,
-        "sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e"
+        "size": 5457,
+        "sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1"
       }
     },
     "doc/channel/media.rst": {
@@ -10908,8 +11676,8 @@
         "sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6"
       },
       "active": {
-        "size": 5834,
-        "sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6"
+        "size": 6720,
+        "sha256": "b1f4a4e329e195d0cf441ee3fa44333e6c8b7181463d909d982b1f8fc83e1a00"
       }
     },
     "doc/channel/network.rst": {
@@ -10932,8 +11700,8 @@
         "sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
       },
       "active": {
-        "size": 3332,
-        "sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
+        "size": 4142,
+        "sha256": "bd59b92ad650e34670353437506ee6116da7f68b4528000481afbaaeabbcc376"
       }
     },
     "doc/channel/ota.rst": {
@@ -10944,8 +11712,8 @@
         "sha256": "9a619b312daf9b933ac452d4d486d8d7a3ba30d70e4b41255662adea56ffda96"
       },
       "active": {
-        "size": 6581,
-        "sha256": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7"
+        "size": 7417,
+        "sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d"
       }
     },
     "doc/channel/ownership.puml": {
@@ -11004,8 +11772,8 @@
         "sha256": "31d2a91d9bfeab9507613c9de9c31d0098a921d94c5747abd934aae319c01f64"
       },
       "active": {
-        "size": 7547,
-        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832"
+        "size": 9087,
+        "sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4"
       }
     },
     "doc/channel/probe.rst": {
@@ -11040,8 +11808,8 @@
         "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
       },
       "active": {
-        "size": 17809,
-        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+        "size": 19169,
+        "sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022"
       }
     },
     "doc/channel/rebuild.rst": {
@@ -11088,8 +11856,8 @@
         "sha256": "5509d06db225cb5a2a7ae92f91791946b3dd5dda47058bbb7bbc766df9ae5e0b"
       },
       "active": {
-        "size": 11493,
-        "sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2"
+        "size": 14645,
+        "sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539"
       }
     },
     "doc/channel/structure.rst": {
@@ -11136,8 +11904,8 @@
         "sha256": "3ce1e656ebfe6af8a4e9625e5b1f7578769ff7f6ec52c39086c29f2936efe420"
       },
       "active": {
-        "size": 6257,
-        "sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8"
+        "size": 7691,
+        "sha256": "9722b80d894279e88dcfd206230a091b3e7a0eb1c48d01cff62bf4b422419393"
       }
     },
     "doc/channel/ts_proxy.puml": {
@@ -11160,8 +11928,8 @@
         "sha256": "14b21b0dbe183fcd490d4d3b42f64fbcbc77c1208925a61973e414b5012cad1b"
       },
       "active": {
-        "size": 8510,
-        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe"
+        "size": 9967,
+        "sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96"
       }
     },
     "doc/channel/upstream.puml": {
@@ -11208,8 +11976,8 @@
         "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a"
       },
       "active": {
-        "size": 5855,
-        "sha256": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd"
+        "size": 7214,
+        "sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59"
       }
     },
     "doc/channel/workspace-evolution.rst": {
@@ -11510,8 +12278,8 @@
         "sha256": "0e7ea13a56cefc8d37690e002b874c502cd6a6d9218f3649a49dc60e68d4f08e"
       },
       "active": {
-        "size": 439126,
-        "sha256": "ac56b6fb2fe4edb46597e50b55a494f56d948a54351ac4cbdd7d25237063ce5c"
+        "size": 464892,
+        "sha256": "fc3905a6c50490988b65f9bfc250521efc5357231c05d4ef93eab137b297f5d6"
       }
     },
     "research/knowledge/registry.json": {
@@ -11522,8 +12290,8 @@
         "sha256": "97b4f4f37d531620458f375ab4a37e743bc993de7756bbde381833120ca76b2b"
       },
       "active": {
-        "size": 94253,
-        "sha256": "d1f9076ece995746af6cafdffffb76d08a7478539622014fe2ba646e99d57198"
+        "size": 98789,
+        "sha256": "37a85ee3bb1da09e4e16a4ab28b76eb0a0c69eb26e4f7d34768bbb0c9d7a7517"
       }
     },
     "research/knowledge_index.py": {
