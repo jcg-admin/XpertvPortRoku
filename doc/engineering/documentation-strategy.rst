@@ -71,3 +71,15 @@ VM-a753-log-20261128T151116.txt, VM-a753-log-20261128T191120.txt y
 VM-a753-log-20261129T142310.txt sustentan el enfoque de inventario,
 autoridades, disposición y verificación por etapas. No se importan sus
 productos como requisitos de XpertvPortRoku.
+
+Primera transición materializada
+--------------------------------
+
+La matriz anterior conserva la población congelada y sus identidades.
+La organización de diez áreas se materializa en una rama candidata.
+Tres documentos se trasladan preservando bytes; el resto permanece en
+sus rutas históricas mientras existan consumidores o registros.
+La disposición efectiva del lote se registra en
+``research/runs/coord-doc-structure/structure-transition.json`` y en
+:doc:`document-transition`. No se confunde la ejecución de la transición
+local con la aprobación de BLD07.

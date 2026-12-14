@@ -1,0 +1,12 @@
+doc/business/index.rst:3: leftover conflict marker
+doc/business/index.rst:5: leftover conflict marker
+doc/make.bat:1: trailing whitespace.
++@echo off\r
+doc/make.bat:2: trailing whitespace.
++if "%SPHINXBUILD%"=="" set SPHINXBUILD=sphinx-build\r
+doc/make.bat:3: trailing whitespace.
++%SPHINXBUILD% -W --keep-going -b html "%~dp0" "%~dp0_build\html"\r
+doc/make.bat:4: trailing whitespace.
++exit /b %errorlevel%\r
+doc/quality/index.rst:3: leftover conflict marker
+doc/quality/index.rst:5: leftover conflict marker

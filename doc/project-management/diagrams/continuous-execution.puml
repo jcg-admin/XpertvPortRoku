@@ -1,0 +1,11 @@
+@startuml
+start
+:Seleccionar actividad pendiente;
+while (Actividad ejecutable?) is (si)
+ :Ejecutar y preservar avance;
+ :Conciliar dependencias y restricciones;
+ :Seleccionar otra actividad;
+endwhile (no)
+:Registrar impedimento concreto y estado;
+stop
+@enduml

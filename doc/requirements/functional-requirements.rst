@@ -1,0 +1,39 @@
+.. _xpr-requirements-functional-requirements:
+
+==================================
+Requisitos funcionales recuperados
+==================================
+
+:Estado: Propuesta de organización; no constituye aprobación de producto.
+:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+
+Identificadores REC son candidatos de especificación para trazabilidad, no requisitos aprobados ni sustitutos de contratos históricos.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - ID
+     - Comportamiento recuperado
+     - Origen y verificación
+   * - REC-01
+     - Conservar página pendiente ante error de catálogo
+     - :doc:`/channel/catalog`; F-01
+   * - REC-02
+     - Recuperar consulta vigente al renovar sesión
+     - :doc:`/channel/catalog`; F-02
+   * - REC-03
+     - Distinguir inventario desconocido, vacío y conocido
+     - :doc:`/channel/ts_proxy`; T06/T07 candidato
+   * - REC-04
+     - No publicar resultado de rango contradictorio
+     - :doc:`/channel/duration`; H04/H12/H13 candidato
+   * - REC-05
+     - Preservar propietario sucesor ante admisión antigua
+     - :doc:`/channel/session_race`; F04 candidato
+   * - REC-06
+     - Rechazar actualización sin autoridad vigente
+     - :doc:`/channel/desktop_delta`; D04 candidato
+
+SK05, AT03, AT04 y AS01–AS03 son caracterizaciones que requieren adjudicar expectativas; no se presentan como nuevos requisitos aprobados.

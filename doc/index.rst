@@ -1,56 +1,21 @@
 XpertvPortRoku
 ==============
 
+Sistema documental organizado por responsabilidad, inspirado en ehangor.
+Los modelos recuperados son candidatos salvo disposición expresa;
+la revisión integrada activa permanece en coord-0031.
+Las fuentes de detalle históricas se conservan durante la transición.
+
 .. toctree::
    :maxdepth: 2
 
-   project_manager/index
+   business/index
+   product/index
+   analysis/index
+   requirements/index
+   architecture/index
    engineering/index
-   channel/baseline
-   channel/flows
-   channel/network
-   channel/media
-   channel/desktop
-   channel/windows_hls
-   channel/desktop_check
-   channel/bridge
-   channel/catalog
-   channel/ota
-   channel/audio
-   channel/subtitles
-   channel/assembly
-   channel/probe
-   channel/installer
-   channel/deadline
-   channel/structure
-   channel/transports
-   channel/provenance
-   channel/managed
-   channel/reach
-   channel/languages
-   channel/lab
-   channel/toolchain
-   channel/operational-profiles
-   channel/build
-   channel/build-engineering
-   channel/package-admission
-   channel/managed-build-admission
-   channel/build-dependencies
-   channel/workspace-evolution
-   channel/groups
-   channel/recovery
-   channel/pipes
-   channel/installer_contracts
-   channel/decompilation
-   channel/rebuild
-   channel/bridge_flow
-   channel/installer_flow
-   channel/epochs
-   channel/selector
-   channel/session_race
-   channel/external
-   channel/desktop_delta
-   channel/player_integration
-   channel/ts_proxy
-   channel/duration
-   channel/upstream
+   project-management/index
+   quality/index
+   knowledge-base/index
+   standards/index

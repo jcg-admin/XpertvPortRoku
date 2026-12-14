@@ -15,3 +15,10 @@ Ingeniería
    documentation-strategy
    semantic-baseline
    document-disposition
+   document-transition
+   development-case
+   dependency-register
+   mechanism-inventory
+   reverse-engineering
+   source-reconciliation
+   /channel/index

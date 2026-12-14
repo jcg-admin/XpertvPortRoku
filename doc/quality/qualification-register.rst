@@ -1,0 +1,142 @@
+.. _xpr-quality-qualification-register:
+
+=========================
+Registro de cualificación
+=========================
+
+:Estado: Propuesta de organización; no constituye aprobación de producto.
+:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+
+La fuente estructurada de los casos W01 es ``research/worker01/inc-0016/qualification-results.json``; de W03, ``research/worker03/inc-0013/activities.json``; y de W02, el Result Contract externo preservado en ``research/runs/coord-doc-consolidation/``. Se distinguen las reproducciones de Coordinación de los resultados solo reportados.
+
+Roku: 14 contratos
+------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Contrato
+     - Disposición
+     - Resultado
+     - Límite
+   * - AS01
+     - CHARACTERIZED
+     - Ordinal 1 permanece; PID preparado 263→257→257→263 con CRC válido.
+     - PID no es identidad universal; no acredita continuidad audible.
+   * - AS02
+     - CHARACTERIZED
+     - Índices 1→0→-1→1; PID 257→263→ninguno→263; todos los CRC válidos.
+     - No establece fallback nuevo ni selección audible.
+   * - AS03
+     - CHARACTERIZED
+     - Serial avanza, selección manual/objetivo 1 permanecen; aviso retirado no altera sucesor.
+     - No acredita que el objetivo siga identificando la pista original en el nuevo productor.
+   * - AS04
+     - PASS
+     - Nuevo productor con lista cambiada o idéntica exige otro OK; la segunda confirmación aplica.
+     - No reclasifica A02–A05 directos ni A09; PlayVodUrlAt es doble.
+   * - AT01
+     - PASS
+     - ready/error/tracks retirados no alteran reproducción; duración anterior no se adopta.
+     - Dobles de Task; no entrega nativa.
+   * - AT02
+     - PASS
+     - Rechazo del anterior y del intercalado instrumentado; duplicado conserva estado.
+     - Barrera sustituye una lectura de índice únicamente; no afirma intercalado nativo.
+   * - AT03
+     - CHARACTERIZED
+     - Par anterior/índice nuevo se admite en intercalado hipotético; -1 con lista no vacía se admite; reporte nuevo restaura concordancia.
+     - Campos simulados en orden explícito; sin prueba de atomicidad o calendario nativo.
+   * - AT04
+     - CHARACTERIZED
+     - Dos ready vigentes provocan dos PlayUrl; fallback una vez y ninguna reproducción por retirados.
+     - Invocaciones sintéticas; idempotencia de ready no adjudicada.
+   * - AT05
+     - PASS
+     - 564 consumidos, 188 aceptados por doble, -1 segundo envío; reporte coincide con consumidor y se retira ante error.
+     - PMT del tercer paquete no fue aceptada; error notificado por doble separado, no cadena de red nativa.
+   * - SK01
+     - PASS
+     - Captura [0,4,4,9]; tres solicitudes de reproducción.
+     - No acredita posición física.
+   * - SK02
+     - PASS
+     - Primera asignación seek=12; la segunda no escribe (sentinela -777).
+     - Sentinela del doble, no seek nativo.
+   * - SK03
+     - PASS
+     - Bridge recibe 12 una vez; Bridge posterior a Video recibe 0.
+     - Payload Task observado; sin HTTP ni Desktop.
+   * - SK04
+     - PASS_SEEK_SCOPE
+     - Tres resets correctos; un playing sin atribución puede cambiar el estado VOD a PLAYBACK_PLAYING.
+     - La entrega tardía del mismo Video es inyección; estado nativo no acreditado.
+   * - SK05
+     - CHARACTERIZED
+     - Fallback conserva 12 hasta playing; error Bridge no restaura seek; nueva intención 19 consumida por playing sin identidad de intento.
+     - No se puede distinguir evento nuevo de uno tardío del mismo Video; no adjudica restauración tras error.
+
+Build: actividades
+------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Actividad
+     - Caracterizaciones
+     - Frontera
+   * - A01
+     - Recuperación
+     - Estado recuperado
+   * - A02
+     - 9
+     - Documentos sintéticos y dobles; modelo de permisos no integrado
+   * - A03
+     - 7
+     - Intervalos deterministas; no garantiza resistencia a concurrencia hostil
+   * - A04
+     - 7
+     - Seis avisos exactos pendientes
+   * - A05
+     - 5
+     - 37 sin recibo verificado; sin adquisición
+   * - A06
+     - 6
+     - Receptor efectivo; extracción no cualificada
+   * - A07
+     - 1
+     - Recuperación Git y manifiesto diferencial verificados independientemente fuera del commit
+
+Desktop: resultados reportados
+------------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Actividad
+     - Alcance reportado
+     - Recepción
+   * - A01
+     - Barrera inyectada de invalidación después de escritura: 2 RED, 8 GREEN, 9 REFACTOR y 15 regresiones impactadas. No proveedor OTA productivo.
+     - Controles externos; delta no recibido
+   * - A02
+     - Dos contratos efectivos: tres propietarios y retiro; respuesta retenida 200 con SID anterior, sin alterar sucesor. No X01.
+     - Controles externos; delta no recibido
+   * - A03
+     - 16 casos estructurales: 15 coinciden; dos lecturas parciales pasan. Consumo DEFLATE con byte sobrante admitido. Sonda alternativa 3/9 coincidencias y tres válidos rechazados.
+     - Controles externos; delta no recibido
+   * - A04
+     - 3 revisiones, 6 stagings, 25/25 controles; 76 entradas Roku pre-bsc por revisión. No ZIP ni PE de distribución.
+     - Controles externos; delta no recibido
+   * - A05
+     - 5/5 compilaciones diagnósticas net48; 12/12 controles portables y timeout sintético; ningún PE ejecutado.
+     - Controles externos; delta no recibido
+   * - A06
+     - 164 identidades, 27 prioridades, 130 L5, 34 L6, 13 rutinas mantenibles y 5 relaciones históricas nominales; 9/9 negativos rechazados.
+     - Controles externos; delta no recibido
+
+No se suman los reportes externos a resultados independientes ni se promueve el nivel de plataforma.

@@ -1,0 +1,46 @@
+.. _xpr-requirements-traceability:
+
+====================
+Trazabilidad inicial
+====================
+
+:Estado: Propuesta de organización; no constituye aprobación de producto.
+:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+
+Relaciones propuestas siguiendo :doc:`/knowledge-base/traceability/semantic-relations`. Los localizadores se refieren a autoridades de detalle preservadas.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Requisito
+     - Realización identificada
+     - Verificación
+     - Fuente
+   * - REC-01
+     - MaybeLoadMoreVod / OnVodPageResp
+     - F-01, nueve casos de catálogo
+     - :doc:`/channel/catalog`
+   * - REC-02
+     - OnCategoriesResp / OnRenewActive
+     - F-02
+     - :doc:`/channel/catalog`
+   * - REC-03
+     - ScanAndPatchChunk / campos Task
+     - T06/T07; AS01–AS04 caracterizaciones
+     - :doc:`/channel/ts_proxy`
+   * - REC-04
+     - ReadVodRange
+     - H04/H12/H13
+     - :doc:`/channel/duration`
+   * - REC-05
+     - Admisión legacy Bridge
+     - F04
+     - :doc:`/channel/session_race`
+   * - REC-06
+     - CheckGitHubUpdate y validación
+     - D04 inc-0014; inc-0015 reportado
+     - :doc:`/channel/desktop_delta`
+
+La evidencia de las últimas entregas está en :doc:`/quality/qualification-register`. La cobertura de esta matriz es seis requisitos candidatos, no cobertura de todas las rutinas.

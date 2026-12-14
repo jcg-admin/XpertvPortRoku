@@ -1,0 +1,15 @@
+@startuml
+start
+:Identificar artefacto y revision;
+:Inspeccionar estructura y relaciones;
+:Recuperar contrato y oraculo;
+:Ejecutar caracterizacion delimitada;
+if (Defecto demostrado?) then (si)
+ :RED GREEN REFACTOR autorizado;
+else (no)
+ :Preservar caracterizacion;
+endif
+:Persistir evidencia y localizadores;
+:Conciliar documentacion;
+stop
+@enduml

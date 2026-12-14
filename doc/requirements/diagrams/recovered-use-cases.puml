@@ -1,0 +1,15 @@
+@startuml
+actor Usuario
+actor Operador
+rectangle XpertvPortRoku {
+ usecase "Consultar catalogo" as UC01
+ usecase "Reproducir contenido" as UC02
+ usecase "Seleccionar pista" as UC03
+ usecase "Preparar paquete" as UC04
+}
+Usuario -- UC01
+Usuario -- UC02
+Usuario -- UC03
+Operador -- UC04
+note bottom of UC04 : candidato; no autoriza OTA
+@enduml

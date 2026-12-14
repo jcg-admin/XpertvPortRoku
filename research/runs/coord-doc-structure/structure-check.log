@@ -1,0 +1,15 @@
+{
+  "previous_files": 88,
+  "current_files_excluding_generated_view": 170,
+  "moves": 3,
+  "updates": 6,
+  "preserved": 79,
+  "new_rst": 71,
+  "new_plantuml_sources": 9,
+  "rst": 135,
+  "areas": 10,
+  "unique_labels": 88,
+  "added_files_excluding_generated_view": 82,
+  "generated_view_self_exclusion": "doc/engineering/document-transition.csv",
+  "render": "not_executed"
+}

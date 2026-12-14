@@ -286,7 +286,7 @@ XPR-COORD-01 · Integración provisional coord-0003
   combinadas de cliente y servidor pendientes. X02: aprovisionamiento
   bloqueado; informe W03 localizado, Delta no recibido.
 * N5 integral no acreditado; no se modifica el estado canónico.
-* Véase :doc:`lessons-learned/continuous-integration`.
+* Véase :doc:`/project-management/lessons-learned/continuous-integration`.
 
 XPR-COORD-01 · Integración provisional coord-0004
 --------------------------------------------------

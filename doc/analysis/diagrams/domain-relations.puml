@@ -1,0 +1,13 @@
+@startuml
+class Usuario
+class Contenido
+class "Solicitud de reproduccion" as Solicitud
+class Intento
+class "Inventario observado" as Inventario
+class Pista
+Usuario -- Contenido : selecciona
+Solicitud -- Intento : realizacion
+Intento -- Inventario : observacion
+Inventario -- Pista : describe
+note bottom of Intento : cardinalidad exacta no acreditada
+@enduml

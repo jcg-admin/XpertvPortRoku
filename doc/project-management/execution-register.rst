@@ -1,0 +1,32 @@
+.. _xpr-project-management-execution-register:
+
+==============================
+Registro efectivo de ejecución
+==============================
+
+:Estado: Propuesta de organización; no constituye aprobación de producto.
+:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+
+La autoridad histórica del tablero se conserva en :doc:`/project_manager/dashboard`. Esta vista separa estado activo, candidato y evidencia reportada.
+
+.. list-table::
+   :header-rows: 1
+   :widths: auto
+
+   * - Revisión
+     - Estado
+   * - coord-0031
+     - Activa, 1926 archivos y 988 registros
+   * - fd0c16c
+     - Candidato documental anterior, 2211 archivos y 1273 registros
+   * - W01 inc-0016
+     - 14 contratos reproducidos, 58 observaciones
+   * - W02 inc-0015
+     - Cuatro documentos de control; 45 postimágenes no verificadas
+   * - W03 inc-0013
+     - 35 caracterizaciones, seis RED, siete GREEN y 54 regresiones
+   * - Reorganización documental
+     - Rama independiente; no promoción
+
+La transición se mide mediante :doc:`/engineering/document-disposition`.

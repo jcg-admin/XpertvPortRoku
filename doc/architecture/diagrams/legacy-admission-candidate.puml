@@ -1,0 +1,13 @@
+@startuml
+title F04 candidato, alcance CoreCLR adaptado
+participant Predecesor
+participant Sucesor
+participant Bridge
+Predecesor -> Bridge : admision retenida
+Sucesor -> Bridge : nueva sesion
+Bridge -> Bridge : propietario y epoca vigentes
+Predecesor -> Bridge : reanudar admision
+Bridge -> Bridge : contrastar epoca bajo procLock
+Bridge --> Predecesor : HTTP 409
+note over Bridge,Sucesor : sucesor preservado en contrato
+@enduml

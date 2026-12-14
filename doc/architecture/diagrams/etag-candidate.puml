@@ -1,0 +1,12 @@
+@startuml
+title H04 H12 H13 candidato
+participant VodDurTask
+participant "Mapa de respuesta" as Headers
+VodDurTask -> Headers : leer valores ETag visibles
+alt contradiccion visible
+ VodDurTask -> VodDurTask : rechazar rango
+else valores compatibles
+ VodDurTask -> VodDurTask : continuar controles existentes
+end
+note over Headers : H11 no recupera claves colapsadas
+@enduml

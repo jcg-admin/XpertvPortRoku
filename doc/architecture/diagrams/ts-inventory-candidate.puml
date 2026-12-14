@@ -1,0 +1,16 @@
+@startuml
+title Candidato T06/T07 y frontera T10
+participant VideoPlayer as Player
+participant TsAudioProxy as Task
+participant Video
+Task -> Task : primera PMT valida
+alt cero pistas
+  Task --> Player : inventario vacio, indice -1
+else una pista
+  Task --> Player : inventario observado, indice 0
+else multiples pistas
+  Task --> Player : inventario observado, indice seleccionado
+end
+Task --> Video : intento de envio
+note over Task,Video : PMT procesada no acredita bytes entregados
+@enduml

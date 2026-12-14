@@ -1,0 +1,24 @@
+.. _xpr-requirements-index:
+
+==========
+Requisitos
+==========
+
+:Estado: Propuesta de organización; no constituye aprobación de producto.
+:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+
+Requisitos recuperados candidatos, sin aprobación implícita.
+
+.. toctree::
+   :maxdepth: 1
+
+   business-requirements
+   business-rules
+   failure-conditions
+   functional-requirements
+   requirements-analysis
+   requirements-classification
+   supplementary-specification
+   use-case-model
+   traceability

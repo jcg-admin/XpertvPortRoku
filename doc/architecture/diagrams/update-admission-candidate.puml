@@ -1,0 +1,16 @@
+@startuml
+title D04 inc-0014 candidato
+start
+if (Autoridad explicita vigente?) then (si)
+ :Validar identidad y descarga acotada;
+ :Validar estructura ZIP y manifest;
+ if (Controles y vigencia conformes?) then (si)
+  :Publicacion condicionada de prueba;
+ else (no)
+  :Rechazar y conservar vigente;
+ endif
+else (no)
+ :Rechazar antes de acceder a red;
+endif
+stop
+@enduml

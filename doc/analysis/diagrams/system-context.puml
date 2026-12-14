@@ -1,0 +1,11 @@
+@startuml
+actor Usuario
+actor Operador
+rectangle XpertvPortRoku as Sistema
+rectangle "Servicio de datos" as Datos
+rectangle "Origen multimedia" as Origen
+Usuario --> Sistema : seleccion y reproduccion
+Operador --> Sistema : preparacion
+Sistema --> Datos : sesion y catalogo
+Sistema --> Origen : recursos
+@enduml
