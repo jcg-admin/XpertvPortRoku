@@ -1,0 +1,8 @@
+test_changed_plan_no_positive_receipt (__main__.ReceiptIdentity.test_changed_plan_no_positive_receipt) ... ok
+test_removed_plan_no_positive_receipt (__main__.ReceiptIdentity.test_removed_plan_no_positive_receipt) ... ok
+test_stable_snapshot (__main__.ReceiptIdentity.test_stable_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK

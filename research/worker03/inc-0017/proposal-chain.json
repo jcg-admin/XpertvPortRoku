@@ -1,0 +1,49 @@
+{
+  "state": "proposal_only",
+  "reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "active_receiver_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+  "active_policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+  "patches": [
+    {
+      "id": "inc0013",
+      "sha256": "2b9438f845721f841a6e4ddd28236152cfd04d62f097db855b98578f21b12327"
+    },
+    {
+      "id": "inc0014",
+      "sha256": "84212da4e8f9956286e216a489c3995f2afe452a9069879b5d56ac15132afc37"
+    },
+    {
+      "id": "inc0015",
+      "sha256": "4530640dd09f9b8b607f144cf6d1d41d48f340073838730c2f372ab163f25f1b"
+    },
+    {
+      "id": "inc0016",
+      "sha256": "c96f2d3ffdfcbb1e044c1155c574281b77739d4b66c073a060fbb6e25e678ca5"
+    }
+  ],
+  "candidate_before_sha256": "f3cc6b9815e2cbee9a27f263eadf02a1ac29e9f1d0ccdb0430298014010b0b8d",
+  "candidate_after_sha256": "83905c2e93761ccb0402796bac0b97688beb04f78fd8fca51183a2b3e84ce25b",
+  "new_patch": {
+    "path": "shared-inventory-snapshot-proposal.patch",
+    "sha256": "119a02e4af916e6c1ecf2ff22f108de73c52a41eb35b96694a152221c783a2c4"
+  },
+  "candidate_before": {
+    "acquire_x02": "83905c2e93761ccb0402796bac0b97688beb04f78fd8fca51183a2b3e84ce25b",
+    "offline_provision": "88c875663990d959f34742e6f52c78502f791675e2283b1722960699b38cf762"
+  },
+  "candidate_after": {
+    "acquire_x02": "3aa085ff04d080baedaa610cb709f02dc1836eb19ca654225dc9786d05893a04",
+    "offline_provision": "1cb059516493e1e494661d606628fb23bfb87ab6965c9a438cb9ab1de8bd362d"
+  },
+  "active": {
+    "acquire_x02": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+    "offline_provision": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+    "native_activation": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c"
+  },
+  "active_policy_path": "research/workspace-evolution.json",
+  "initial_policy_path_check": {
+    "path": "research/runs/coord-0030/installer-admission-policy.json",
+    "observed_sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+    "disposition": "incorrect file selection corrected; no policy modification"
+  }
+}
