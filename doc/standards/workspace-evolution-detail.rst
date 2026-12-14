@@ -6,7 +6,7 @@ históricos no se sustituyen por las versiones activas. Para las ocho
 discrepancias adjudicadas se verifica el registro completo, la revisión
 ancestral, el blob Git, su tamaño y SHA-256. Dos revisiones declaradas
 requieren las correcciones efectivas preservadas por Coordinación.
-La política ``research/workspace-evolution.json`` fija cada identidad
+La política ``.agents/context/workspace-evolution.json`` fija cada identidad
 activa autorizada; el archivo de trabajo debe coincidir con HEAD y con
 esa identidad. Agregar una evolución exige una nueva adjudicación.
 
@@ -21,7 +21,7 @@ Los registros agregados sí deben recuperar sus bytes de revision:path.
 
 Ejecutar, después de adjudicar e incorporar las postimágenes::
 
-   python -B research/workspace.py --baseline REVISION_ANTERIOR \
+   python -B .agents/tools/workspace.py --baseline REVISION_ANTERIOR \
        --evolution-sha256 SHA256_ADJUDICADO_INDEPENDIENTEMENTE
 
 La huella de la política se comunica por separado y no se autoautoriza

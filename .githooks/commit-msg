@@ -1,2 +1,2 @@
 #!/bin/sh
-exec python3 -B research/git_gate.py --message "$1"
+exec python3 -B .agents/tools/git_gate.py --message "$1"

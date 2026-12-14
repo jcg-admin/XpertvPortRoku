@@ -2,6 +2,9 @@
 import json
 import subprocess
 import unittest
+import sys
+from pathlib import Path as _ToolPath
+sys.path.insert(0, str(_ToolPath(__file__).resolve().parents[1]))
 from unittest.mock import patch
 
 import workspace as ws

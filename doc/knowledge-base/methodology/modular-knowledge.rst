@@ -19,7 +19,7 @@ Identidades y revisiones
 Recuperación para personas e IA
 -------------------------------
 
-Sphinx organiza la navegación. El catálogo JSON conserva metadatos, no otra copia de la narrativa. El mecanismo ``research/knowledge_index.py`` permite localizar por ID o búsqueda léxica y extraer la unidad exacta del blob Git, además de sus estados y vínculos declarados. El consumo debe verificar la huella; los resultados se restringen a la revisión indicada. No se acredita un sistema RAG vectorial, un modelo de embeddings ni calidad de respuestas generadas.
+Sphinx organiza la navegación. El catálogo JSON conserva metadatos, no otra copia de la narrativa. El mecanismo ``.agents/tools/knowledge_index.py`` permite localizar por ID o búsqueda léxica y extraer la unidad exacta del blob Git, además de sus estados y vínculos declarados. El consumo debe verificar la huella; los resultados se restringen a la revisión indicada. No se acredita un sistema RAG vectorial, un modelo de embeddings ni calidad de respuestas generadas.
 
 Gobernanza
 ----------
@@ -45,10 +45,10 @@ Desde el repositorio recuperado:
 
 .. code-block:: console
 
-   python -B research/knowledge_index.py check
-   python -B research/knowledge_index.py get XPR-LA-0003
-   python -B research/knowledge_index.py get LE-03
-   python -B research/knowledge_index.py search "recuperación incremental"
+   python -B .agents/tools/knowledge_index.py check
+   python -B .agents/tools/knowledge_index.py get XPR-LA-0003
+   python -B .agents/tools/knowledge_index.py get LE-03
+   python -B .agents/tools/knowledge_index.py search "recuperación incremental"
 
 La consulta de una aplicación devuelve el registro y los localizadores de
 sus unidades; una consulta por XPR-KU recupera el texto exacto y sus

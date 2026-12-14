@@ -29,7 +29,7 @@ Mecanismos existentes con responsabilidades comprobables, no equivalentes a cobe
    * - build/toolchain/acquire_x02.py
      - Recepción de originales; duplicados candidato
      - :doc:`/engineering/operational-profiles`
-   * - research/workspace.py
+   * - .agents/tools/workspace.py
      - Identidades y preservación BLD07
      - :doc:`/standards/workspace-evolution-detail`
    * - build_document_baseline.py / check_document_baseline.py

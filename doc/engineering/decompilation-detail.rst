@@ -74,8 +74,9 @@ Hallazgos y continuidad
 
 Desde la raíz ejecutar los controles siguientes con historial completo::
 
-   python3 -B research/workspace.py --baseline HEAD
-   python3 -B -m unittest research/test_workspace.py
+   python3 -B .agents/tools/workspace.py --baseline HEAD \
+       --evolution-sha256 SHA256_ADJUDICADO_INDEPENDIENTEMENTE
+   python3 -B -m unittest discover -s .agents/tools/tests -p test_workspace.py
 
 Para detectar pérdidas publicadas sustituir HEAD por el commit previo.
 El verificador compara inventario, rutas, disposición y bytes, revisa

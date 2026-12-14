@@ -45,10 +45,10 @@ de sólo lectura. La norma incluye agentes, scripts y automatizaciones.
 Al iniciar un clon y tras cambiar remotos, revisar los hooks según
 :doc:`/standards/governance-detail` y ejecutar desde la raíz::
 
-   python3 -B research/publication.py install
+   python3 -B .agents/tools/publication.py install
    git remote -v
-   python3 -B research/publication.py check
-   python3 -B -m unittest research/test_publication.py
+   python3 -B .agents/tools/publication.py check
+   python3 -B -m unittest discover -s .agents/tools/tests -p test_publication.py
 
 Se exige origin con una sola URL efectiva de lectura y escritura,
 https://github.com/jcg-admin/XpertvPortRoku.git. El instalador local
@@ -59,7 +59,7 @@ nombre y la URL efectiva y rechaza destinos adicionales y reescrituras.
 Se prohíbe omitir los controles. Para crear un PR desde la rama publicada
 usar el comando con repositorio fijo y descripción por entrada estándar::
 
-   python3 -B research/publication.py pr "$(git branch --show-current)" "Título" < descripcion.txt
+   python3 -B .agents/tools/publication.py pr "$(git branch --show-current)" "Título" < descripcion.txt
 
 Los hooks locales no interceptan clientes de API independientes.
 Limitar también los permisos de escritura de las credenciales al

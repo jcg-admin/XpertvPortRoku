@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "source_revision": "48d1f87ed00a5c2705b6e90d916095b0a29f947f",
+  "version": "0.2.0",
+  "source_revision": "f71be82487c2f94196685b704809264af5a4c791",
   "status": "candidate_inventory",
   "tools": [
     {
@@ -286,9 +286,9 @@
       "sha256": "6dd6aa04346fc7b3c19c7ffef6bdb9bd4eb0a80134c2ca2bc0c3f724cdeea343"
     },
     {
-      "path": "research/git_gate.py",
+      "path": ".agents/tools/git_gate.py",
       "purpose": "Identidades y formato Git",
-      "disposition": "reuse_in_place",
+      "disposition": "relocated_candidate",
       "sha256": "a00bfabecce919fb53785742c834b2809c87eded0ddcd46b9b13ab649512540c"
     },
     {
@@ -322,10 +322,10 @@
       "sha256": "55bc8062cee0a48b6ba204053bc167029a985fba68a543f4316cc410a065d0d9"
     },
     {
-      "path": "research/knowledge_index.py",
+      "path": ".agents/tools/knowledge_index.py",
       "purpose": "Índice de conocimiento, búsqueda y contexto",
-      "disposition": "reuse_in_place",
-      "sha256": "362896f5dd18871fcfec32894b2047c7dd1108935243463a3a4adfcba830c70b"
+      "disposition": "relocated_candidate",
+      "sha256": "14685425e2eea097b5049b8cee3e174432058d8351a427d4532dccb457588055"
     },
     {
       "path": "research/lab.py",
@@ -412,9 +412,9 @@
       "sha256": "e4e420ad7606204c1b5504ad7d51ff4b3b3832e6355aa76f9a8d68e75cf88338"
     },
     {
-      "path": "research/publication.py",
+      "path": ".agents/tools/publication.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "inspect_before_adaptation",
+      "disposition": "relocated_candidate",
       "sha256": "abcefaaed9b891c507a0c7a5e0984f310f675ab193329391cb593a1de990e2c5"
     },
     {
@@ -448,9 +448,9 @@
       "sha256": "ecf7e0b633b52ba149881eea246befe817d44103e8c17744ad4a97fe6b30ab1e"
     },
     {
-      "path": "research/register_workspace_products.py",
+      "path": ".agents/tools/register_workspace_products.py",
       "purpose": "Registro de productos adjudicados",
-      "disposition": "reuse_in_place",
+      "disposition": "relocated_candidate",
       "sha256": "d3b1f6740250c874c62d09590146cfd86baeba1a5d086a20491372a6b44039e6"
     },
     {
@@ -505,37 +505,37 @@
       "path": "research/test_activity_control.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
       "disposition": "inspect_before_adaptation",
-      "sha256": "e12114367183e6c5e13c0256f329c4d9f2a7636bde94d44d0e6913fa9565c18c"
+      "sha256": "41257926d727396d571a26a838a95e835d4a6ad76b8c7a3686e82262217f9dc0"
     },
     {
-      "path": "research/test_git_gate.py",
+      "path": ".agents/tools/tests/test_git_gate.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "inspect_before_adaptation",
-      "sha256": "738b8b39fa96ce4fb5431f753e0c866bc6f2db68d71a64b39f2da765df13f618"
+      "disposition": "relocated_candidate",
+      "sha256": "4883a4d7cb1c5fca2a9e6b393e6896725ded261caf2d8527cb367eed3381eba6"
     },
     {
-      "path": "research/test_knowledge_index.py",
+      "path": ".agents/tools/tests/test_knowledge_index.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "inspect_before_adaptation",
-      "sha256": "6b517e495148d719e8d26310ec2a3a4494a25bf45f33c31211b9603a889e31df"
+      "disposition": "relocated_candidate",
+      "sha256": "4808881b139422ac7ab46d740dbd49f48273a5929efbc8397489dc2733e1ed42"
     },
     {
-      "path": "research/test_publication.py",
+      "path": ".agents/tools/tests/test_publication.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "inspect_before_adaptation",
-      "sha256": "bb0f56c780f802b6aa6915348ef7bd790192f2f21c8ae31c1d113cd77e758a3f"
+      "disposition": "relocated_candidate",
+      "sha256": "2acf3127d968d79847c5412578ac8bde41c38fca155fbbec2750394f6ffd4790"
     },
     {
-      "path": "research/test_workspace.py",
+      "path": ".agents/tools/tests/test_workspace.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "inspect_before_adaptation",
-      "sha256": "05970366e62bc4f45c9706685a8345d34d9a78bbea3ac3e9bf7a6eff40baaf99"
+      "disposition": "relocated_candidate",
+      "sha256": "954a41f0b6aa6bd6e5f126c1cb8648ab34e6be129e97c756762e2011400495b2"
     },
     {
-      "path": "research/test_workspace_history.py",
+      "path": ".agents/tools/tests/test_workspace_history.py",
       "purpose": "Automatización existente; pendiente de revisión funcional individual",
-      "disposition": "inspect_before_adaptation",
-      "sha256": "ebebd996845a8e79d05084d5e55222bc899efcb8bac729b810e53e9d202229f7"
+      "disposition": "relocated_candidate",
+      "sha256": "4de8e77aed6175caa5310433433c68b6b11f0cb6c82b3220693acd5e4e9c0c59"
     },
     {
       "path": "research/transports.py",
@@ -574,10 +574,10 @@
       "sha256": "d7653f51329b7f8ead6ce2a0ebe4c7c8355e36a19611e3d03ca8d958cff94917"
     },
     {
-      "path": "research/workspace.py",
+      "path": ".agents/tools/workspace.py",
       "purpose": "Verificación BLD07, manifiestos e identidades",
-      "disposition": "reuse_in_place",
-      "sha256": "6fd6164efcfd017d388c1afdf17c881853503cee220f7ca67490bdaa7b2252e4"
+      "disposition": "relocated_candidate",
+      "sha256": "c990eead74c2ac01efbbb690c88d38209c1c0ad03760d945298eac8b5d156ea2"
     }
   ]
 }

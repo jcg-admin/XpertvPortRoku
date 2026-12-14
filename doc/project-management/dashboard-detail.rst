@@ -212,9 +212,9 @@ La comparación devuelve 1 y no se cuenta como aprobada.
    CC24, Verificado, channel.log con 46 ventanas por perfil, Multimedia distingue reinicio
    CC25, Verificado, dispatch.tsv con 29 disposiciones, No eliminar por ausencia léxica
    CC26, Verificado, Regresiones conservadas en outcomes.json, QA repite al cambiar fuentes
-   CC27, Verificado, research/workspace.py y workspace.log, Verificar custodia por separado
+   CC27, Verificado, .agents/tools/workspace.py y workspace.log, Verificar custodia por separado
    CC28, Verificado, Pérdida simulada de actividad detectada, Comparar ancestro publicado
-   CC29, Verificado, Once pruebas de research/test_workspace.py, Revisar además contenidos
+   CC29, Verificado, Once pruebas de .agents/tools/tests/test_workspace.py, Revisar además contenidos
    CC30, Verificado, isolation.log y lista explícita de entradas, Repetir al cambiar empaquetado
    CC31, Verificado, Clones de 1381215 y 627d4b1, GitHub excluye los privados
    CC32, Verificado, optimized.json y diagnostic.json, N4 sólo en Linux ensayado

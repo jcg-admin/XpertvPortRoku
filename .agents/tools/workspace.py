@@ -8,7 +8,7 @@ import re
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BASE = ".agents/workspace"
 # Fuentes de prueba y extracción revisadas. Toda modificación exige revisar su contenido.
 REVIEWED = {
@@ -119,7 +119,7 @@ def preserved(current, previous, activity):
             require(item[key] == indexed[identity][key], f"{activity}: cambió {key} de {identity}")
 
 
-EVOLUTION_POLICY = "research/workspace-evolution.json"
+EVOLUTION_POLICY = ".agents/context/workspace-evolution.json"
 EVOLUTION_BASE = "dc8bc37924c147cc3ceeca4de5ad22054a7c01dd"
 
 
@@ -149,13 +149,15 @@ def relocation_path(root, name, policy):
         "target", name))
 
 
-def validate_relocations(root, history, relocations):
+def validate_relocations(root, history, relocations, *, workspace=False):
     targets = set()
     for source, record in relocations.items():
         target = record["target"]
-        require(source.startswith("doc/") and target.startswith("doc/") and
-                source != target and target not in targets and
-                target not in relocations, "traslado documental ambiguo")
+        allowed = (source.startswith("research/") and target.startswith((
+            ".agents/tools/", ".agents/workspace/", "doc/knowledge-base/"))
+            if workspace else source.startswith("doc/") and target.startswith("doc/"))
+        require(allowed and source != target and target not in targets and
+                target not in relocations, "traslado ambiguo o fuera de alcance")
         for value in (source, target):
             path = Path(value)
             require(path.as_posix() == value and ".." not in path.parts and
@@ -163,6 +165,9 @@ def validate_relocations(root, history, relocations):
                     "traslado documental inválido")
         require(not (root / source).exists() and
                 not (root / source).is_symlink(), "ruta anterior aún presente")
+        if workspace:
+            publishable(source)
+            publishable(target)
         revision = record["source_revision"]
         require(revision in history, "revisión de traslado ausente")
         require(identity(blob_bytes(root, revision, source)) == record["source"],
@@ -196,8 +201,16 @@ def evolution_policy(root, history, expected_sha256=None):
             "autorización duplicada")
     relocations = policy.get("document_relocations", {})
     require(isinstance(relocations, dict), "traslados inválidos")
+    workspace_moves = policy.get("workspace_relocations", {})
+    require(isinstance(workspace_moves, dict), "traslados de workspace inválidos")
+    require(not set(relocations) & set(workspace_moves), "origen duplicado")
+    combined = {**relocations, **workspace_moves}
+    targets = [r["target"] for r in combined.values()]
+    require(len(targets) == len(set(targets)) and not set(targets) & set(combined),
+            "destino duplicado o cadena de traslados")
     validate_relocations(root, history, relocations)
-    return EvolutionPolicy({r["id"]: r for r in records}, relocations)
+    validate_relocations(root, history, workspace_moves, workspace=True)
+    return EvolutionPolicy({r["id"]: r for r in records}, combined)
 
 
 def verify_artifact_bytes(root, path, item, history, policy=None):
@@ -270,7 +283,7 @@ def inspect(root, folder, history, policy=None):
         require(version not in versions and item["id"] not in ids,
                 f"{name}: identidad duplicada {rel}")
         versions.add(version)
-        paths.add(rel)
+        paths.add(path.relative_to(root).as_posix())
         ids.add(item["id"])
         if rel in REVIEWED:
             require(item["sha256"] == REVIEWED[rel], f"{rel}: revisar publicación")

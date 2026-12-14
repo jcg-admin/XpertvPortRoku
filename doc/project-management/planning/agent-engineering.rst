@@ -19,14 +19,13 @@ Los esquemas de planificación se mantienen en ``planning/schemas/``.
 Investigación y evidencia
 -------------------------
 
-Los productos nuevos se clasifican por propósito: ejecuciones en
-``research/runs/``, experimentos reutilizables en ``research/experiments/``
-y conocimiento derivado en ``research/knowledge/``. La identidad del
-agente permanece en los metadatos. No se crean nuevas raíces por Worker.
-El traslado de expedientes existentes se realizará por lotes tras verificar
-los consumidores, los hashes de las revisiones originales, los arneses y
-los permisos de custodia. No se rompe la genealogía ni se reescriben
-manifiestos originales.
+Las investigaciones nuevas se organizan por finalidad dentro de
+``.agents/workspace/``; las ejecuciones y experimentos pertenecen al
+workspace correspondiente. La identidad del agente es metadato, no ruta.
+El conocimiento derivado reside en ``doc/knowledge-base/`` y las herramientas
+reutilizables en ``.agents/tools/``. Las fuentes de planificación permanecen
+en esta área. Los traslados se cualifican por lotes y no cambian Ownership.
+Los registros de custodia fijados a revisiones Git conservan su identidad.
 
 Evolución adaptativa
 --------------------

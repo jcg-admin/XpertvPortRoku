@@ -4,8 +4,11 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import sys
+from pathlib import Path as _ToolPath
+sys.path.insert(0, str(_ToolPath(__file__).resolve().parents[1]))
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 OWN = "https://github.com/jcg-admin/XpertvPortRoku.git"
 OTHER = "https://github.com/hgarpersonal-ops/XpertvPortRoku.git"
 
@@ -20,12 +23,12 @@ class Publication(unittest.TestCase):
         self.root = Path(temp.name)
         self.git("init", "-q")
         shutil.copytree(ROOT / ".githooks", self.root / ".githooks")
-        (self.root / "research").mkdir()
-        shutil.copy(ROOT / "research/publication.py", self.root / "research")
+        (self.root / ".agents/tools").mkdir(parents=True)
+        shutil.copy(ROOT / ".agents/tools/publication.py", self.root / ".agents/tools")
         self.git("remote", "add", "origin", OWN)
         self.git("remote", "add", "upstream", OTHER)
         for _ in range(2):
-            subprocess.run(["python3", "-B", "research/publication.py", "install"],
+            subprocess.run(["python3", "-B", ".agents/tools/publication.py", "install"],
                            cwd=self.root, check=True)
 
     def hook(self, remote, url, accepted=False):

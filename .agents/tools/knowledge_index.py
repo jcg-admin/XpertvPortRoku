@@ -7,9 +7,9 @@ import re
 import subprocess
 import unicodedata
 
-ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = 'research/knowledge/registry.json'
-INDEX = 'research/knowledge/index.json'
+ROOT = Path(__file__).resolve().parents[2]
+REGISTRY = 'doc/knowledge-base/registry.json'
+INDEX = 'doc/knowledge-base/index.json'
 RECORDS = 'research/runs/coord-modular-knowledge/register-source.json'
 STATUS_VIEW = 'doc/project-management/registers/status-view.rst'
 STATE_VALUES = {

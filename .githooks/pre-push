@@ -1,2 +1,2 @@
 #!/bin/sh
-exec python3 -B research/publication.py push "$1" "$2"
+exec python3 -B .agents/tools/publication.py push "$1" "$2"

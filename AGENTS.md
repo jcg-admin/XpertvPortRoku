@@ -19,5 +19,5 @@ Aplica G02 de doc/project-management/repository-management-detail.rst al iniciar
 Escritura remota exclusiva en jcg-admin/XpertvPortRoku.
 
 La planificación reside en doc/project-management/planning/. Para nuevas
-investigaciones de Coordinación utiliza la finalidad de la actividad, no
+investigaciones utiliza .agents/workspace/ y la finalidad de la actividad, no
 la identidad del agente, como organización de rutas. Consulta .agents/README.md.

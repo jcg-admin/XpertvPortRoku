@@ -1,0 +1,147 @@
+{
+  "version": "0.1.0",
+  "source_revision": "f71be82487c2f94196685b704809264af5a4c791",
+  "status": "candidate_refinement",
+  "items": [
+    {
+      "id": "WSP-01",
+      "pbi_id": "XPR-PLN-PBI-0002",
+      "title": "Inventario integral",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-02",
+      "pbi_id": "XPR-PLN-PBI-0002",
+      "title": "Clasificación",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-03",
+      "pbi_id": "XPR-PLN-PBI-0002",
+      "title": "Conciliación de workspaces",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-04",
+      "pbi_id": "XPR-PLN-PBI-0003",
+      "title": "Esquema común",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-05",
+      "pbi_id": "XPR-PLN-PBI-0003",
+      "title": "Identidades",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-06",
+      "pbi_id": "XPR-PLN-PBI-0003",
+      "title": "Herramientas",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-07",
+      "pbi_id": "XPR-PLN-PBI-0002",
+      "title": "Experimentos",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-08",
+      "pbi_id": "XPR-PLN-PBI-0002",
+      "title": "Ejecuciones y evidencias",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-09",
+      "pbi_id": "XPR-PLN-PBI-0002",
+      "title": "Manifiestos y consumidores",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-10",
+      "pbi_id": "XPR-PLN-PBI-0006",
+      "title": "Execution State",
+      "status": "refinement",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-11",
+      "pbi_id": "XPR-PLN-PBI-0005",
+      "title": "Task Context Package",
+      "status": "refinement",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-12",
+      "pbi_id": "XPR-PLN-PBI-0008",
+      "title": "Compact y Handoff",
+      "status": "refinement",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-13",
+      "pbi_id": "XPR-PLN-PBI-0011",
+      "title": "Knowledge Index",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-14",
+      "pbi_id": "XPR-PLN-PBI-0011",
+      "title": "Knowledge Graph",
+      "status": "refinement",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-15",
+      "pbi_id": "XPR-PLN-PBI-0011",
+      "title": "Experience Repository",
+      "status": "refinement",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-16",
+      "pbi_id": "XPR-PLN-PBI-0002",
+      "title": "Referencias operativas",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-17",
+      "pbi_id": "XPR-PLN-PBI-0012",
+      "title": "Regresiones",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-18",
+      "pbi_id": "XPR-PLN-PBI-0008",
+      "title": "Recuperación independiente",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-19",
+      "pbi_id": "XPR-PLN-PBI-0002",
+      "title": "Retiro de estructuras",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    },
+    {
+      "id": "WSP-20",
+      "pbi_id": "XPR-PLN-PBI-0012",
+      "title": "Cualificación integral",
+      "status": "partial_candidate",
+      "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
+    }
+  ]
+}

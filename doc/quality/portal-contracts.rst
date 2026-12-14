@@ -46,7 +46,7 @@ E01–E31 (configuración, transporte, renovación y OTA) y E32–E38 (sonda e
 imágenes), 38/38 observaciones con rutinas recuperadas y dobles. M01–M16
 son contratos de un modelo abstracto independiente, no pruebas adicionales
 del código productivo. Se conserva cada población, oráculo, fuente extraída,
-programa, salida bruta y resultado; ``research/runs/coord-portal-evolution``.
+programa, salida bruta y resultado; ``.agents/workspace/portal-api/runs/coord-portal-evolution``.
 Los resultados satisfactorios confirman caracterizaciones, incluyendo
 comportamientos indeseables; no implican conformidad productiva.
 No se ejecutó red externa, OTA real, cifrado real ni SceneGraph nativo.

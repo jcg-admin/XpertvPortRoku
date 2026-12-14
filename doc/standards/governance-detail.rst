@@ -26,13 +26,13 @@ En clones nuevos revisar los hooks existentes antes de habilitar el
 versionado con la opción local core.hooksPath. Si ya existe uno, integrar
 ambas comprobaciones sin sustituirlo a ciegas::
 
-   python3 -B research/publication.py install
-   python3 -B -m unittest research/test_git_gate.py
+   python3 -B .agents/tools/publication.py install
+   python3 -B -m unittest discover -s .agents/tools/tests -p test_git_gate.py
 
 El hook comprueba la intención. Antes de cada publicación revisar los
 objetos efectivos desde la base publicada elegida::
 
-   python3 research/git_gate.py origin/main..HEAD
+   python3 .agents/tools/git_gate.py origin/main..HEAD
    git log -1 --format='%H%n%an <%ae>%n%cn <%ce>%n%n%B'
    git log --reverse --format='%H%n%an <%ae>%n%cn <%ce>%n%n%B' origin/main..HEAD
 

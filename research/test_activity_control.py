@@ -6,6 +6,8 @@ import subprocess
 import unittest
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".agents/tools"))
 import knowledge_index as k
 import workspace as ws
 
@@ -114,7 +116,7 @@ class ActivityControlTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'postimagen'):
             ws.validate_relocations(ROOT, history, {source: bad})
         bad = copy.deepcopy(row)
-        bad['target'] = 'doc/../research/workspace.py'
+        bad['target'] = 'doc/../.agents/tools/workspace.py'
         with self.assertRaisesRegex(ValueError, 'inválido'):
             ws.validate_relocations(ROOT, history, {source: bad})
 

@@ -4,6 +4,9 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import sys
+from pathlib import Path as _ToolPath
+sys.path.insert(0, str(_ToolPath(__file__).resolve().parents[1]))
 from unittest.mock import patch
 
 if __package__:
