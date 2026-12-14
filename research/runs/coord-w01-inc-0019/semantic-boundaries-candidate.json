@@ -1,0 +1,66 @@
+{
+  "id": "XPR-COORD-SEMANTIC-BOUNDARIES-0001",
+  "version": "0.1.0",
+  "status": "candidate_requirements_not_approved",
+  "source_revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+  "evidence": {
+    "roku": "research/worker01/inc-0019/result.json",
+    "roku_sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+    "desktop": "research/runs/coord-w02-inc-0017/receipt.json",
+    "desktop_sha256": "6c4cc1d730402443d01cb8bc339be8c2131d4e3e572065c5d167b32ed799cbf7"
+  },
+  "dimensions": [
+    {
+      "id": "SEM-01",
+      "concept": "Operation, result and owner identity",
+      "evidence": [
+        "F12",
+        "F13",
+        "DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP"
+      ],
+      "obligation": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+      "open": "Native event multiplicity; policy for repeated effects."
+    },
+    {
+      "id": "SEM-02",
+      "concept": "Observation coherence",
+      "evidence": [
+        "F14"
+      ],
+      "obligation": "Identify provenance of event payload and separately read fields before admitting an effect.",
+      "open": "Native scheduling and observation consistency; no assumption that rereading ready alone repairs the contract."
+    },
+    {
+      "id": "SEM-03",
+      "concept": "Inventory state and preference",
+      "evidence": [
+        "F15"
+      ],
+      "obligation": "Distinguish unknown, retained and observed-empty inventory; distinguish ordinal preference from selected track identity.",
+      "open": "Track identity across producers, PID reuse, invalidation and selection policies."
+    },
+    {
+      "id": "SEM-04",
+      "concept": "Producer publication and consumer idempotence",
+      "evidence": [
+        "F12",
+        "F15",
+        "F16"
+      ],
+      "obligation": "Keep publication suppression, observation occurrence and effect admission separate.",
+      "open": "Identity of observation and admissible repetition; do not deduplicate globally by value."
+    },
+    {
+      "id": "SEM-05",
+      "concept": "Resource responsibility and finalization",
+      "evidence": [
+        "F09",
+        "F10",
+        "F13"
+      ],
+      "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+      "open": "SceneGraph and native sockets; STOP completion not demonstrated."
+    }
+  ],
+  "limits": "Proposed semantic obligations, not approved interface, policy, or claim of native reachability."
+}

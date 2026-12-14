@@ -1,0 +1,116 @@
+{
+  "runtime": "brs 0.45.0 previously qualified",
+  "contracts": 4,
+  "observations": 17,
+  "final_control": 1,
+  "byte_identical": [
+    {
+      "name": "boundary.brs",
+      "sha256": "624700e5a3229308cedb753440cdc2c377ac39507e3008b2dc5b98a2a55fa309"
+    },
+    {
+      "name": "source.json",
+      "sha256": "bfbd5ca9ad0c3be7c95dee19ea04591ff9b7e671eec108c6d1bdbc5f9af75734"
+    },
+    {
+      "name": "execution.raw.b64",
+      "sha256": "df438c78eb4c4400bda4161473a97375e4a45046a3878cfa9a70097545cf2d7c"
+    },
+    {
+      "name": "execution.log",
+      "sha256": "15bf45fa2c9d64102950de18a5d635b54de0d88e72c43b7be3e454914c96eb50"
+    },
+    {
+      "name": "execution.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "execution.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "result.json",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14"
+    }
+  ],
+  "clean_replay": true,
+  "source_identities_verified": 5,
+  "declared_fields": {
+    "BridgeTask": {
+      "generation": {
+        "id": "generation",
+        "type": "integer"
+      },
+      "action": {
+        "id": "action",
+        "type": "string"
+      },
+      "bridgeHost": {
+        "id": "bridgeHost",
+        "type": "string"
+      },
+      "payload": {
+        "id": "payload",
+        "type": "assocarray"
+      },
+      "result": {
+        "id": "result",
+        "type": "assocarray",
+        "alwaysNotify": "true"
+      }
+    },
+    "TsAudioProxy": {
+      "generation": {
+        "id": "generation",
+        "type": "integer"
+      },
+      "srcUrl": {
+        "id": "srcUrl",
+        "type": "string"
+      },
+      "headers": {
+        "id": "headers",
+        "type": "assocarray"
+      },
+      "audioInfo": {
+        "id": "audioInfo",
+        "type": "string"
+      },
+      "targetAudioIdx": {
+        "id": "targetAudioIdx",
+        "type": "integer",
+        "value": "-1"
+      },
+      "stopReq": {
+        "id": "stopReq",
+        "type": "boolean",
+        "value": "false"
+      },
+      "ready": {
+        "id": "ready",
+        "type": "boolean",
+        "alwaysNotify": "true"
+      },
+      "proxyUrl": {
+        "id": "proxyUrl",
+        "type": "string"
+      },
+      "detectedTracksJson": {
+        "id": "detectedTracksJson",
+        "type": "string",
+        "alwaysNotify": "true"
+      },
+      "selectedAudioIdx": {
+        "id": "selectedAudioIdx",
+        "type": "integer",
+        "value": "-1"
+      },
+      "error": {
+        "id": "error",
+        "type": "string",
+        "alwaysNotify": "true"
+      }
+    }
+  },
+  "native_event_delivery": "not demonstrated"
+}
