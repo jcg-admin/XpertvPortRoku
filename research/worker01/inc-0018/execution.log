@@ -1,0 +1,4 @@
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 0
+@{"accepted":188,"calls":1,"closed":false,"consumed":564,"id":"P3-valid","inventory":true,"pending":"GET /current HTTP/1.1","sendFailed":true,"successor":true}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 0
+@{"accepted":564,"calls":2,"closed":true,"consumed":564,"id":"P3-retired","inventory":true,"pending":"","sendFailed":false,"successor":false}

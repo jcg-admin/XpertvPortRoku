@@ -1,0 +1,7 @@
+{
+  "id": "RKU-04-P3",
+  "parent": "cca24c246f7980c19be9d64c715532a2c3b07893",
+  "hypothesis": "Una solicitud válida reemplaza al cliente durante un envío parcial; una solicitud de ruta retirada no interrumpe ese envío.",
+  "oracle": "ValidProxyRequest y PendingProxyClient vigentes: rechazo de ruta ajena y conservación del cliente; contraste de bytes consumidos, aceptados y retorno del sucesor.",
+  "limits": "Lectura de cabeceras, listener, socket y momento de disponibilidad simulados. No prueba transporte nativo ni notificación al consumidor."
+}

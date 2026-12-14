@@ -1,0 +1,46 @@
+function listenerReady() as Boolean
+    m.polls = m.polls + 1
+    return m.polls = 3
+end function
+function acceptNext() as Object
+    return m.nextClient
+end function
+function readHeaders(c as Object) as String
+    return c.req
+end function
+function ReadClientHeaders(c as Object) as String
+    return readHeaders(c)
+end function
+sub ignorePort(port as Dynamic)
+end sub
+sub ignoreFlag(flag as Boolean)
+end sub
+sub closeNext()
+    m.closed = true
+end sub
+function partialSend(buf as Object, offset as Integer, amount as Integer) as Integer
+    m.calls = m.calls + 1
+    n = amount
+    if m.calls = 1 then n = 188
+    m.accepted = m.accepted + n
+    return n
+end function
+sub ReplacementCase(block as Object, req as String, id as String)
+    m.crcTable = BuildMpeg2CrcTable()
+    m.pmtPid = -1
+    m.targetAudioIdx = 0
+    m.varTokens = []
+    m.reportedPmt = false
+    m.stopFlag = false
+    m.top = {stopReq:false,selectedAudioIdx:-1,detectedTracksJson:""}
+    m.requestPath = "/current"
+    m.pendingRequest = ""
+    m.mp = invalid
+    nc = {req:req,closed:false,SetMessagePort:ignorePort,NotifyReadable:ignoreFlag,NotifyException:ignoreFlag,Close:closeNext}
+    m.listener = {polls:0,IsReadable:listenerReady,Accept:acceptNext,nextClient:nc}
+    c = {send:partialSend,isException:noEvent,eWouldBlock:noEvent,accepted:0,calls:0}
+    up = {sizes:[block.Count(),0],cursor:0,bytes:block,isReadable:readable,receive:readChunk}
+    result = StreamAndPatch(c,up,[],0,0)
+    returned = result <> invalid
+    print "@" + FormatJson({id:id,consumed:up.cursor,accepted:c.accepted,calls:c.calls,successor:returned,closed:nc.closed,sendFailed:m.sendFailed,pending:m.pendingRequest,inventory:m.top.detectedTracksJson <> ""})
+end sub
