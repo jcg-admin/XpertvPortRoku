@@ -24,3 +24,12 @@ Otro responsable puede reproducir la observación y distinguir lo descartado de 
 ## Límites
 
 Excluye conversaciones, razonamientos internos y material sin derechos de publicación. Una huella sola no recupera bytes.
+
+## Cierre documental
+
+Actualiza RST y PlantUML pertinentes, concilia backlog y registros,
+verifica sus referencias e identidades y versiona. Distingue la revisión
+AS-IS, los experimentos y las propuestas TO-BE. Declara comprobaciones
+no ejecutadas; una comunicación en chat no sustituye evidencia ni
+documentación. Esta regla no modifica Assignment, Ownership o autoridad
+de aceptación.

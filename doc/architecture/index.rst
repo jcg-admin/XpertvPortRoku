@@ -6,15 +6,18 @@ Arquitectura
 
 :Estado: Propuesta de organización; no constituye aprobación de producto.
 :Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
-:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+:Baseline AS-IS de código candidato: ``561b6bd691d7fafb275bccfa312793b8e2d51726``.
 
-Separar original, AS-IS y candidato; los diagramas históricos mantienen su procedencia.
+Consultar primero el AS-IS del código; las vistas de evolución y sus
+evidencias permanecen separadas. No hay promoción ni diseño TO-BE
+materializado por esta actualización.
 
 .. toctree::
    :maxdepth: 1
 
    architecture-classification
    current-architecture
+   as-is-code-baseline
    current-flows-persistence-and-operations
    design-vocabulary
    target-architecture-and-evolution

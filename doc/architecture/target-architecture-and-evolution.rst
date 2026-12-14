@@ -8,7 +8,10 @@ Evolución arquitectónica candidata
 :Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
-No existe una nueva arquitectura objetivo aprobada en esta actividad. Se documentan diferencias cualificadas o reportadas y su disposición.
+Esta página conserva diferencias candidatas de las revisiones que
+identifica; no es el AS-IS actualizado ni el diseño TO-BE Roku-only.
+El diseño futuro queda separado hasta conciliar el baseline en
+:doc:`as-is-code-baseline`.
 
 .. list-table::
    :header-rows: 1
@@ -42,6 +45,5 @@ Fuentes PlantUML candidatas: ``diagrams/ts-inventory-candidate.puml`` y ``diagra
 
 Fuentes PlantUML pendientes de render: ``diagrams/etag-candidate.puml``, ``diagrams/update-admission-candidate.puml``.
 
-Las cuatro correcciones implementadas se describen además en los flujos
-versionados de :doc:`current-flows-persistence-and-operations`; no se
-clasifican como objetivos futuros no implementados.
+La situación de cada corrección debe verificarse contra la revisión
+que se documenta; no se extrapola su cualificación al AS-IS actual.

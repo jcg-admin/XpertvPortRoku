@@ -1,0 +1,50 @@
+@startuml
+title AS-IS del candidato 561b6bd / Componentes actuales
+' Baseline: 561b6bd691d7fafb275bccfa312793b8e2d51726
+' Localizadores: Main, Api_OpTask, XuperTask, CheckOtaKit, RunOtaCheck, TryStartVod, LaunchVodStream, StartTsAudioProxy, StartVodDurTask, TryStartVodViaBridge, RunBridgeTask, LaunchTranscode, PostPluginInstall
+skinparam componentStyle rectangle
+package "Canal Roku" {
+ [MainScene] as Main
+ [HomeScreen] as Home
+ [VideoPlayer] as Player
+ [XuperTask] as API
+ [OtaKitTask] as OTA
+ [CodecProbeTask] as Codec
+ [ProbeTask] as Probe
+ [ManifestProxy] as Manifest
+ [TsAudioProxy] as TS
+ [VodDurTask] as Dur
+ [BridgeTask] as BT
+ [Video (SceneGraph)] as Video
+ Main --> Home
+ Home --> Player
+ Main --> API
+ Home --> API
+ Player --> API
+ Main --> OTA
+ Player --> Probe
+ Player --> Manifest
+ Player --> TS
+ Player --> Dur
+ Player --> BT
+ Player --> Video
+}
+node "PC Windows (auxiliares actuales)" {
+ [XuperTvInstaller] as Inst
+ [XuperTvBridge] as Bridge
+ [FFmpeg] as FF
+ Bridge --> FF : proceso externo
+}
+cloud "Portal / SLB / CDN / recursos" as Remote
+API --> Remote
+OTA --> Remote
+Codec --> Remote
+Manifest --> Remote
+TS --> Remote
+Video --> Remote
+BT --> Bridge : HTTP / session, stop, ping
+Bridge --> Video : URL HLS
+FF --> Remote : fuente multimedia
+Inst --> Main : instalación del ZIP por Roku
+
+@enduml

@@ -1,0 +1,4908 @@
+{
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "tree": "0487167c2f3f3617e58d95742b1f0fc1ef955ff5",
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "source_root": "XuperTV Roku vmanguangua fixed",
+  "counts": {
+    "files": 79,
+    "extensions": {
+      ".brs": 25,
+      ".xml": 15,
+      ".png": 30,
+      ".jpg": 2,
+      ".cs": 2,
+      ".py": 1,
+      "(sin extensión)": 1,
+      ".dat": 1,
+      ".mp3": 1,
+      ".json": 1
+    },
+    "xml_components": 15,
+    "xml_script_imports": 61,
+    "lexical_brs_routines": 575,
+    "anchors": 44
+  },
+  "files": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "bytes": 3055,
+      "sha256": "097cca911daaad98e6b65003e0fd6ba2cb5348586c672608ff81815766c7ae21",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "bytes": 186505,
+      "sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "bytes": 9250,
+      "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "bytes": 13852,
+      "sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "bytes": 114425,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+      "bytes": 2667,
+      "sha256": "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+      "bytes": 14592,
+      "sha256": "70d58445225f8f64786858dfa14bb507076da275b30016a84d33f5df4eb54ece",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+      "bytes": 1222,
+      "sha256": "9032302ae20e96e5c2496c42abb65e9cdb74c79d562b82f79cb29f07c09e297e",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+      "bytes": 4601,
+      "sha256": "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/SetupScreen.xml",
+      "bytes": 1060,
+      "sha256": "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "bytes": 10012,
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+      "bytes": 1329,
+      "sha256": "e03bd94129c3629d4886131b89806fc3b09aa4458b62eb981641a51d6d1d3707",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "bytes": 4578,
+      "sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "bytes": 2566,
+      "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "bytes": 4435,
+      "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+      "bytes": 523,
+      "sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "bytes": 13804,
+      "sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+      "bytes": 823,
+      "sha256": "6fdd220a3d916ab5cb18c1bf99b06ccfd3e5926bc48857c4cd3689324b938021",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+      "bytes": 571,
+      "sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "bytes": 3213,
+      "sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+      "bytes": 1045,
+      "sha256": "0b31ec188744b81f6285dc1fed1648a2b8d5e9356ba2115394a1bfb33dcff0ee",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml",
+      "bytes": 437,
+      "sha256": "6866b10f5141a6eb5825208dda93a98ea424ace66eb43ddfbb50e59c01daca91",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
+      "bytes": 254,
+      "sha256": "1794b2171b5fd27b124d5f6ddcd3b13fdb4f5e456de1d5eff1628f998288091c",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "bytes": 30758,
+      "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+      "bytes": 862,
+      "sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "bytes": 6920,
+      "sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+      "bytes": 532,
+      "sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml",
+      "bytes": 490,
+      "sha256": "91dfc5edd522373ba27ea19cd1995abb6e7aaebbe840093e6d59cc1a8d4f0b9a",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+      "bytes": 12680,
+      "sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+      "extension": ".xml"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/brand_mini.png",
+      "bytes": 4894,
+      "sha256": "c2f8c9b0c5afb5895f41ca7de49efc324794ac566e043386c6fee1683c19a81c",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/brand_rail.png",
+      "bytes": 16472,
+      "sha256": "35f34126579583006700fa1108ebff9418c4045e92ca8037edc01cc17bbaeb51",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/icon_focus_hd.png",
+      "bytes": 56012,
+      "sha256": "d0e0a409280d5f4a7924f0a3c7b38a8a57c0a346732e82ff6cfe84efd840f2df",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/icon_side_hd.png",
+      "bytes": 7885,
+      "sha256": "fd1a9e2494c7ae26a008a577de18ef02fd1aec2da195cbd3ffb84f76c258204b",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/jglcustoms_logo.png",
+      "bytes": 52697,
+      "sha256": "43fdbe46dca051665d87494cca6a80005a97a9bfe7442a9c7c56903bd46d43ec",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/anime.png",
+      "bytes": 2567,
+      "sha256": "af84d94971eee6d03e408cc8af766885b39d83c7e1a4d988e495662f413ca0c5",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/favs.png",
+      "bytes": 2629,
+      "sha256": "f2054aa3c086fa1029ccf1ab943bd86112d6d8e5dfb12405b94ddef6efbdbde4",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/history.png",
+      "bytes": 2665,
+      "sha256": "fc9aa56c20553ef983907d89ba785083373c84c77d299798106aaca94f7b8206",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/home.png",
+      "bytes": 1690,
+      "sha256": "8fa32b6d3482c020cbd879c7e200960107645f20d1e9e732916faa52e1a4aba6",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/kids.png",
+      "bytes": 2983,
+      "sha256": "271d676d48d9becd1b291a47a17e624992bdefc25b0a10ce18d9a6328e91277b",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/live.png",
+      "bytes": 2400,
+      "sha256": "3dd8c642bf5e72c92289b4f3a80d41fd0f20020d8e553fc5582d53e355abf9d4",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/movies.png",
+      "bytes": 1664,
+      "sha256": "d2716a190877049cf3be116f80f569bf3ed07730914f53d41d8e3be744babd5f",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/search.png",
+      "bytes": 2013,
+      "sha256": "3bfdcaf874875776cd31e96e730955ced3741d4015fa54336debb61ddc8c3f4a",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/series.png",
+      "bytes": 1825,
+      "sha256": "ee5c2afb00089458d74a07866a1bdfc69208a3acbca9d3d0a4ae67965f4fa2ec",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/nav/settings.png",
+      "bytes": 3195,
+      "sha256": "73ac329c62a62dec60987353ef2c1ebef20af125eee071e606dff3caa79aa8ce",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ruco_logo.png",
+      "bytes": 90096,
+      "sha256": "35ffcceeaecfbb883b25f86c48ff9346657772477dbb461dd76e1015fd37c145",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/splash_fhd.jpg",
+      "bytes": 343875,
+      "sha256": "4b479685ad095a8379ba4251afa26d2bb4c8f75caf409fc0d6345f1abf1006a4",
+      "extension": ".jpg"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/splash_hd.jpg",
+      "bytes": 198713,
+      "sha256": "4c0ad768c0e6aea04ace73e584e29a374a28b3ad5195864690c7b277832ab124",
+      "extension": ".jpg"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/badge_pill.9.png",
+      "bytes": 438,
+      "sha256": "445093eb591588fcbb1a096978ced621fcec69c55fafcbcf7c0024242970ba13",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/card_white.9.png",
+      "bytes": 722,
+      "sha256": "fc763f37eae9edfa0e0b7d42cacb0c4f396b47e66a2e2d72974ceda688d1dfac",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/categories.png",
+      "bytes": 690,
+      "sha256": "7f2a2e083406ecec9609ce5d0109b5656a3f918b7ceb4e381317a6cf53574202",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/focus_ring.9.png",
+      "bytes": 885,
+      "sha256": "5c8b8275e9797f113a27ae40e5d9f768ef7ad2cce849c47d4ec8f6ef4c92bdc3",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/fullscreen.png",
+      "bytes": 904,
+      "sha256": "54838f7c85e416a97e3995ac9c43827260c5a25f0ecc44c0aba6825804c3d47d",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/lock.png",
+      "bytes": 2056,
+      "sha256": "dd32dac86e106e9a7dc7ac570cbf2264864f4b9eeddb94ccbf67fc88a39487a0",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/pill_white.9.png",
+      "bytes": 656,
+      "sha256": "e634c46af141712b6b627f66c33ba7b96174399d116153e032615eb6c7d4de8d",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/play.png",
+      "bytes": 616,
+      "sha256": "a53084cd1a59b89ed042fa421ee32ebd0523a10c272d5cf33a7df6d5f57aee9a",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/poster_placeholder.png",
+      "bytes": 1781,
+      "sha256": "dd5ea4157150c2f437b768db2e78c8b767944f58d7be8285cb335a0ca55ba246",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/star_dark.png",
+      "bytes": 1447,
+      "sha256": "10510601183447365da3c7104edbc72db2a16838917b749ed2a7a79263f4b598",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/star_gold.png",
+      "bytes": 2005,
+      "sha256": "3ca344e94e41ac6c4c6bcf9456d8e24b049eac6bc43307d7ffa69f2b14c18121",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/star_outline.png",
+      "bytes": 2539,
+      "sha256": "9b1dae814b91b51af90aaf4c12b55f7727e14c5ad5b397c8c2ae78cba34a0263",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui/star_white.png",
+      "bytes": 1298,
+      "sha256": "e5c054e7aadce2d1257d9f3656675f32ccd0036ba831d134aa26aefdf29fd531",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/images/ui_rail_identity_fhd.png",
+      "bytes": 22754,
+      "sha256": "087af1650bc109bb1d40de92e1d10bb3b1fa649ed49a04734422be68d56aba56",
+      "extension": ".png"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "bytes": 46108,
+      "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "extension": ".cs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "bytes": 67442,
+      "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "extension": ".cs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+      "bytes": 4086,
+      "sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "extension": ".py"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/manifest",
+      "bytes": 456,
+      "sha256": "81ae37c8097107cc4c6b0f79f677e4beb0c8fb3ef47cecaa8549edfb9600c782",
+      "extension": "(sin extensión)"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/rsc/4d91.dat",
+      "bytes": 23872,
+      "sha256": "b8f6f0a7ad0019a934e4021a9540dfe0b8d6a3c4896530ed0f9895f1b6a7629c",
+      "extension": ".dat"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/rsc/intro.mp3",
+      "bytes": 125884,
+      "sha256": "e84091ea5ddb92a013d186c2bd1a51b060c3b1b35024875922842c3c74722e73",
+      "extension": ".mp3"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/rsc/vod_codecs.json",
+      "bytes": 776453,
+      "sha256": "3e0bc868dbec399591af0eda92c0d1ae39354ef950eabcb4a8c05b53ff7fd31a",
+      "extension": ".json"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "bytes": 11507,
+      "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/64be0.brs",
+      "bytes": 423,
+      "sha256": "e100a798f6de84193aa5effeff3239724314550eb973d66dc7abeaaba2d94f4f",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "bytes": 10817,
+      "sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/8ce21.brs",
+      "bytes": 398,
+      "sha256": "a7bb40117ca105f1c4a06180f15458d9f06c734419ca7329143d9d8615957f4c",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "bytes": 5631,
+      "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "bytes": 2835,
+      "sha256": "8be09681de0ccaa9f11233360246b7d7deaacf5b66e1b426f2ea799a3907ca82",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/c31d8.brs",
+      "bytes": 154,
+      "sha256": "990b53682990e0b7bdb1c7c5e21f9ceb089f3ebe7c44ddcefd285db2609968fa",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "bytes": 1997,
+      "sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "bytes": 5187,
+      "sha256": "0c6418edc62730b0d595f5da6fe135b85762ef3886351ccd8d63307e6e75723d",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/f08ac.brs",
+      "bytes": 7398,
+      "sha256": "1615030b6b7e256d1a9e7566365417bedd306cf25b11912ea2e011df6263de59",
+      "extension": ".brs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "bytes": 398,
+      "sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "extension": ".brs"
+    }
+  ],
+  "xml_components": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+      "name": "DebugScreen",
+      "extends": "Group",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/source/19d6e.brs",
+        "pkg:/source/b540f.brs",
+        "pkg:/source/e4b72.brs",
+        "pkg:/source/a7f19.brs",
+        "pkg:/source/72ab4.brs",
+        "pkg:/source/8ce21.brs",
+        "pkg:/components/03fa1.brs"
+      ],
+      "interface": [
+        {
+          "id": "action",
+          "type": "string",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+      "name": "HomeScreen",
+      "extends": "Group",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/source/19d6e.brs",
+        "pkg:/source/f08ac.brs",
+        "pkg:/source/b540f.brs",
+        "pkg:/source/e4b72.brs",
+        "pkg:/source/a7f19.brs",
+        "pkg:/source/72ab4.brs",
+        "pkg:/source/8ce21.brs",
+        "pkg:/components/17c82.brs"
+      ],
+      "interface": [
+        {
+          "id": "sessionRenewed",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "start",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "halt",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "hardwareInfo",
+          "type": "assocarray",
+          "onChange": null
+        },
+        {
+          "id": "showSettings",
+          "type": "boolean",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+      "name": "MainScene",
+      "extends": "Scene",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/source/e4b72.brs",
+        "pkg:/source/a7f19.brs",
+        "pkg:/source/72ab4.brs",
+        "pkg:/source/8ce21.brs",
+        "pkg:/source/64be0.brs",
+        "pkg:/components/29bd4.brs"
+      ],
+      "interface": [
+        {
+          "id": "sessionStale",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "showDebug",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "showSettings",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "otaInfo",
+          "type": "string",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+      "name": "SettingsScreen",
+      "extends": "Group",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/source/19d6e.brs",
+        "pkg:/source/e4b72.brs",
+        "pkg:/source/b540f.brs",
+        "pkg:/components/41e70.brs"
+      ],
+      "interface": [
+        {
+          "id": "action",
+          "type": "string",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/SetupScreen.xml",
+      "name": "SetupScreen",
+      "extends": "Group",
+      "imports": [],
+      "interface": [
+        {
+          "id": "status",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "busy",
+          "type": "boolean",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+      "name": "BridgeTask",
+      "extends": "Task",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/components/Tasks/BridgeTask.brs"
+      ],
+      "interface": [
+        {
+          "id": "generation",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "action",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "bridgeHost",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "payload",
+          "type": "assocarray",
+          "onChange": null
+        },
+        {
+          "id": "result",
+          "type": "assocarray",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+      "name": "CodecProbeTask",
+      "extends": "Task",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/source/e4b72.brs",
+        "pkg:/source/a7f19.brs",
+        "pkg:/source/72ab4.brs",
+        "pkg:/source/8ce21.brs",
+        "pkg:/source/19d6e.brs",
+        "pkg:/components/Tasks/CodecProbeTask.brs"
+      ],
+      "interface": [
+        {
+          "id": "generation",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "items",
+          "type": "array",
+          "onChange": null
+        },
+        {
+          "id": "probeResult",
+          "type": "assocarray",
+          "onChange": null
+        },
+        {
+          "id": "done",
+          "type": "boolean",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+      "name": "ManifestProxy",
+      "extends": "Task",
+      "imports": [
+        "pkg:/source/b540f.brs",
+        "pkg:/components/Tasks/68d2f.brs"
+      ],
+      "interface": [
+        {
+          "id": "generation",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "srcUrl",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "headers",
+          "type": "assocarray",
+          "onChange": null
+        },
+        {
+          "id": "fallbackUrls",
+          "type": "array",
+          "onChange": null
+        },
+        {
+          "id": "fallbackHeaders",
+          "type": "array",
+          "onChange": null
+        },
+        {
+          "id": "ready",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "error",
+          "type": "string",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+      "name": "OtaKitTask",
+      "extends": "Task",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/source/e4b72.brs",
+        "pkg:/source/a7f19.brs",
+        "pkg:/source/72ab4.brs",
+        "pkg:/source/8ce21.brs",
+        "pkg:/components/Tasks/OtaKitTask.brs"
+      ],
+      "interface": [
+        {
+          "id": "forceRenew",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "kitUpdated",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "needsRenew",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "remoteBuild",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "kitVer",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "status",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "done",
+          "type": "boolean",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml",
+      "name": "ProbeTask",
+      "extends": "Task",
+      "imports": [
+        "pkg:/components/Tasks/7be14.brs"
+      ],
+      "interface": [
+        {
+          "id": "generation",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "attempt",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "urls",
+          "type": "array",
+          "onChange": null
+        },
+        {
+          "id": "headers",
+          "type": "assocarray",
+          "onChange": null
+        },
+        {
+          "id": "headerList",
+          "type": "array",
+          "onChange": null
+        },
+        {
+          "id": "okUrl",
+          "type": "string",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
+      "name": "SrtTask",
+      "extends": "Task",
+      "imports": [
+        "pkg:/components/Tasks/8f036.brs"
+      ],
+      "interface": [
+        {
+          "id": "url",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "cues",
+          "type": "array",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+      "name": "TsAudioProxy",
+      "extends": "Task",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/components/Tasks/TsAudioProxy.brs"
+      ],
+      "interface": [
+        {
+          "id": "generation",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "srcUrl",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "headers",
+          "type": "assocarray",
+          "onChange": null
+        },
+        {
+          "id": "audioInfo",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "targetAudioIdx",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "stopReq",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "ready",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "proxyUrl",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "detectedTracksJson",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "selectedAudioIdx",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "error",
+          "type": "string",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+      "name": "VodDurTask",
+      "extends": "Task",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/components/Tasks/VodDurTask.brs"
+      ],
+      "interface": [
+        {
+          "id": "generation",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "cancelled",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "url",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "headers",
+          "type": "assocarray",
+          "onChange": null
+        },
+        {
+          "id": "duration",
+          "type": "integer",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml",
+      "name": "XuperTask",
+      "extends": "Task",
+      "imports": [
+        "pkg:/components/Tasks/9c751.brs"
+      ],
+      "interface": [
+        {
+          "id": "generation",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "url",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "urls",
+          "type": "array",
+          "onChange": null
+        },
+        {
+          "id": "headers",
+          "type": "assocarray",
+          "onChange": null
+        },
+        {
+          "id": "body",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "rawResp",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "error",
+          "type": "string",
+          "onChange": null
+        }
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+      "name": "VideoPlayer",
+      "extends": "Group",
+      "imports": [
+        "pkg:/source/d29a3.brs",
+        "pkg:/source/b540f.brs",
+        "pkg:/source/19d6e.brs",
+        "pkg:/source/e4b72.brs",
+        "pkg:/source/a7f19.brs",
+        "pkg:/source/72ab4.brs",
+        "pkg:/source/8ce21.brs",
+        "pkg:/components/5ac93.brs"
+      ],
+      "interface": [
+        {
+          "id": "columnId",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "channelCode",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "channelName",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "channelLogo",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "vodPosterUrls",
+          "type": "stringarray",
+          "onChange": null
+        },
+        {
+          "id": "channelCategory",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "channelNumber",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "isFavorite",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "vodUrl",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "vodTitle",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "vodSeriesContentId",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "vodContentId",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "state",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "control",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "poke",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "transport",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "displayMode",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "detectedVideoFormat",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "detectedVideoCodec",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "detectedAudioFormat",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "requestGeneration",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "stateGeneration",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "statusMessage",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "lastErrorCode",
+          "type": "integer",
+          "onChange": null
+        },
+        {
+          "id": "lastErrorMessage",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "lastErrorDetail",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "vodPlaybackState",
+          "type": "string",
+          "onChange": null
+        },
+        {
+          "id": "menuOpen",
+          "type": "boolean",
+          "onChange": null
+        },
+        {
+          "id": "menuAction",
+          "type": "string",
+          "onChange": null
+        }
+      ]
+    }
+  ],
+  "brs_routines": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "line": 9,
+      "kind": "sub",
+      "name": "OnShown"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "line": 16,
+      "kind": "sub",
+      "name": "Fill"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "line": 51,
+      "kind": "sub",
+      "name": "Highlight"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "line": 58,
+      "kind": "function",
+      "name": "onKeyEvent"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+      "line": 77,
+      "kind": "sub",
+      "name": "Activate"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 181,
+      "kind": "function",
+      "name": "CountStarPress"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 196,
+      "kind": "sub",
+      "name": "OnClockTick"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 199,
+      "kind": "sub",
+      "name": "UpdateClock"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 204,
+      "kind": "sub",
+      "name": "OnStart"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 222,
+      "kind": "sub",
+      "name": "OnHalt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 226,
+      "kind": "function",
+      "name": "IsVodSection"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 229,
+      "kind": "function",
+      "name": "IsLiveSection"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 232,
+      "kind": "function",
+      "name": "PreviewBtnCount"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 236,
+      "kind": "sub",
+      "name": "SetGridError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 242,
+      "kind": "sub",
+      "name": "LoadCategoriesForSection"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 339,
+      "kind": "sub",
+      "name": "OnCategoriesResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 371,
+      "kind": "sub",
+      "name": "OnCategoriesError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 377,
+      "kind": "sub",
+      "name": "LoadVodPage"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 393,
+      "kind": "sub",
+      "name": "OnVodPageResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 430,
+      "kind": "sub",
+      "name": "OnVodPageError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 439,
+      "kind": "sub",
+      "name": "MaybeLoadMoreVod"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 448,
+      "kind": "sub",
+      "name": "LoadItemsForCurrentCategory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 515,
+      "kind": "sub",
+      "name": "OnItemsResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 541,
+      "kind": "sub",
+      "name": "OnVodItemsResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 564,
+      "kind": "sub",
+      "name": "OnItemsError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 577,
+      "kind": "function",
+      "name": "VisRows"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 582,
+      "kind": "sub",
+      "name": "EnsureRowVisible"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 591,
+      "kind": "function",
+      "name": "GetCatId"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 596,
+      "kind": "function",
+      "name": "LastLiveLoad"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 603,
+      "kind": "function",
+      "name": "LiveProviderId"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 607,
+      "kind": "function",
+      "name": "LiveStableId"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 613,
+      "kind": "function",
+      "name": "FindLiveCategory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 627,
+      "kind": "sub",
+      "name": "StartLiveCategory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 637,
+      "kind": "sub",
+      "name": "BeginLiveStartup"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 665,
+      "kind": "function",
+      "name": "TryNextStartupCategory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 675,
+      "kind": "function",
+      "name": "FindStartupChannel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 696,
+      "kind": "sub",
+      "name": "ContinueLiveStartup"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 720,
+      "kind": "function",
+      "name": "TryStartupFallback"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 733,
+      "kind": "sub",
+      "name": "SavePendingLive"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 753,
+      "kind": "sub",
+      "name": "ContinueLiveResume"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 767,
+      "kind": "sub",
+      "name": "FavLoad"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 782,
+      "kind": "sub",
+      "name": "FavSave"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 787,
+      "kind": "function",
+      "name": "FavItems"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 794,
+      "kind": "function",
+      "name": "IsChannelFav"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 799,
+      "kind": "function",
+      "name": "IsFavCat"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 803,
+      "kind": "function",
+      "name": "InjectFavCategory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 812,
+      "kind": "sub",
+      "name": "RefreshFavCategoryLabel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 827,
+      "kind": "sub",
+      "name": "ShowUiNotice"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 838,
+      "kind": "sub",
+      "name": "OnUiNoticeHide"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 842,
+      "kind": "sub",
+      "name": "ShowFavToast"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 852,
+      "kind": "sub",
+      "name": "OnFavToastHide"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 857,
+      "kind": "function",
+      "name": "ToggleFavItem"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 892,
+      "kind": "function",
+      "name": "HistoryItems"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 903,
+      "kind": "sub",
+      "name": "HistoryAdd"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 924,
+      "kind": "sub",
+      "name": "RenderRail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 968,
+      "kind": "sub",
+      "name": "RenderHeader"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1051,
+      "kind": "sub",
+      "name": "SetHardwareIndicator"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1060,
+      "kind": "sub",
+      "name": "RenderHardwareSummary"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1088,
+      "kind": "sub",
+      "name": "RenderCategories"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1166,
+      "kind": "sub",
+      "name": "RenderLiveCategories"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1278,
+      "kind": "sub",
+      "name": "CalculateFullPanelWidth"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1308,
+      "kind": "sub",
+      "name": "RenderFullLivePanel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1486,
+      "kind": "sub",
+      "name": "OpenFullLivePanel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1503,
+      "kind": "sub",
+      "name": "CloseFullLivePanel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1509,
+      "kind": "sub",
+      "name": "FullCategoryLoaded"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1520,
+      "kind": "sub",
+      "name": "RenderGrid"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1555,
+      "kind": "sub",
+      "name": "ClearGridArea"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1560,
+      "kind": "sub",
+      "name": "MakeLiveBrowser"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1880,
+      "kind": "sub",
+      "name": "EnsureLiveChannelVisible"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1888,
+      "kind": "sub",
+      "name": "MakeStatusLabel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1910,
+      "kind": "sub",
+      "name": "MakeLockedState"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1962,
+      "kind": "sub",
+      "name": "MakeNoHevcState"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 1981,
+      "kind": "sub",
+      "name": "MakeErrorState"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2043,
+      "kind": "sub",
+      "name": "MakeEmptyState"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2095,
+      "kind": "sub",
+      "name": "MakeTileGrid"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2252,
+      "kind": "sub",
+      "name": "ApplyTileCodecBadge"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2283,
+      "kind": "function",
+      "name": "UrlHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2297,
+      "kind": "function",
+      "name": "RewriteUrlHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2313,
+      "kind": "function",
+      "name": "ExpandPosterFallbacks"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2354,
+      "kind": "sub",
+      "name": "SetupPoster"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2385,
+      "kind": "sub",
+      "name": "OnPosterLoadStatus"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2417,
+      "kind": "function",
+      "name": "ImageUrlsForItem"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2453,
+      "kind": "function",
+      "name": "FirstImageUrl"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2459,
+      "kind": "function",
+      "name": "IsLocked"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2464,
+      "kind": "function",
+      "name": "ItemCode"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2470,
+      "kind": "function",
+      "name": "VodContentVersion"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2477,
+      "kind": "function",
+      "name": "VodCodecKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2482,
+      "kind": "function",
+      "name": "VodCodecForItem"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2492,
+      "kind": "sub",
+      "name": "SaveVodCodec"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2500,
+      "kind": "sub",
+      "name": "OnDetectedVideoCodec"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2508,
+      "kind": "function",
+      "name": "IsVodFilterContext"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2514,
+      "kind": "function",
+      "name": "VodFilterLabel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2520,
+      "kind": "sub",
+      "name": "CycleVodFilter"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2536,
+      "kind": "sub",
+      "name": "ApplyVodFilter"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2581,
+      "kind": "sub",
+      "name": "ScheduleGridCodecProbe"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2590,
+      "kind": "sub",
+      "name": "OnGridCodecProbeTimer"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2641,
+      "kind": "sub",
+      "name": "StartGridCodecProbe"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2658,
+      "kind": "sub",
+      "name": "OnGridCodecProbeDone"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2681,
+      "kind": "sub",
+      "name": "ProbeDetailItemCodec"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2707,
+      "kind": "sub",
+      "name": "OnCodecProbeResult"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2725,
+      "kind": "sub",
+      "name": "OnDetailCodecProbeResult"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2742,
+      "kind": "sub",
+      "name": "OnDetectedAudioFormat"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2747,
+      "kind": "function",
+      "name": "VodAudioForItem"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2754,
+      "kind": "function",
+      "name": "VodRawValue"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2768,
+      "kind": "function",
+      "name": "VodTextValue"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2784,
+      "kind": "function",
+      "name": "VodSynopsis"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2807,
+      "kind": "function",
+      "name": "VodSecondaryLine"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2821,
+      "kind": "function",
+      "name": "AddVodTag"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2837,
+      "kind": "sub",
+      "name": "AddVodTechnicalTags"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2861,
+      "kind": "function",
+      "name": "EpisodeSeasonKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2864,
+      "kind": "function",
+      "name": "EpisodeNumberText"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2867,
+      "kind": "sub",
+      "name": "BuildVodSeasons"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2888,
+      "kind": "sub",
+      "name": "OpenVodDetail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2923,
+      "kind": "sub",
+      "name": "OnVodDetailResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2953,
+      "kind": "sub",
+      "name": "OnVodDetailError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2968,
+      "kind": "sub",
+      "name": "CloseVodDetail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2985,
+      "kind": "sub",
+      "name": "RenderVodDetail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3005,
+      "kind": "sub",
+      "name": "RenderVodErrorPanel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3087,
+      "kind": "sub",
+      "name": "RenderVodPlayableDetail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3150,
+      "kind": "sub",
+      "name": "RenderVodSeriesDetail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3256,
+      "kind": "sub",
+      "name": "OpenVodEpisodeDetail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3267,
+      "kind": "sub",
+      "name": "ReturnToVodSeriesDetail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3274,
+      "kind": "sub",
+      "name": "StartVodDetailPlayback"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3282,
+      "kind": "sub",
+      "name": "PlayVodDetail"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3297,
+      "kind": "sub",
+      "name": "OnVodDetailWarning"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3302,
+      "kind": "function",
+      "name": "HandleVodDetailKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3350,
+      "kind": "function",
+      "name": "HandleVodErrorKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3369,
+      "kind": "function",
+      "name": "IsSeries"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3372,
+      "kind": "sub",
+      "name": "OpenSeries"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3391,
+      "kind": "sub",
+      "name": "OnEpisodesResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3408,
+      "kind": "sub",
+      "name": "ExitSeries"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3423,
+      "kind": "sub",
+      "name": "OpenItem"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3458,
+      "kind": "sub",
+      "name": "DoOpenItem"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3494,
+      "kind": "sub",
+      "name": "StartVodPlayback"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3532,
+      "kind": "sub",
+      "name": "ShowCodecWarning"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3544,
+      "kind": "sub",
+      "name": "OnCodecWarningButton"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3562,
+      "kind": "sub",
+      "name": "OnCodecWarningClosed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3572,
+      "kind": "sub",
+      "name": "PlayLiveItem"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3633,
+      "kind": "sub",
+      "name": "StopRecoveryTimers"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3639,
+      "kind": "sub",
+      "name": "RecoveryCancel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3645,
+      "kind": "sub",
+      "name": "RecoveryWatch"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3658,
+      "kind": "sub",
+      "name": "OnRecoveryWatch"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3667,
+      "kind": "function",
+      "name": "RecoveryKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3673,
+      "kind": "function",
+      "name": "RecoveryEligible"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3682,
+      "kind": "sub",
+      "name": "RecoveryQueue"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3702,
+      "kind": "sub",
+      "name": "OnRecoveryTransition"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3731,
+      "kind": "sub",
+      "name": "OnPlayerState"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3782,
+      "kind": "sub",
+      "name": "ShowVodPlaybackError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3803,
+      "kind": "sub",
+      "name": "ClosePlayer"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3837,
+      "kind": "function",
+      "name": "PinLoad"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3841,
+      "kind": "sub",
+      "name": "PinSave"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3844,
+      "kind": "sub",
+      "name": "PinShowCreate"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3855,
+      "kind": "sub",
+      "name": "OnPinCreateChange"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3857,
+      "kind": "sub",
+      "name": "OnPinCreateButton"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3900,
+      "kind": "sub",
+      "name": "OnPinCreateClosed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3912,
+      "kind": "sub",
+      "name": "PinShowVerify"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3928,
+      "kind": "sub",
+      "name": "OnPinVerifyChange"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3930,
+      "kind": "sub",
+      "name": "OnPinVerifyButton"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3967,
+      "kind": "sub",
+      "name": "OnPinVerifyClosed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3979,
+      "kind": "sub",
+      "name": "PinScheduleReset"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3991,
+      "kind": "sub",
+      "name": "OnPinResetFire"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4004,
+      "kind": "sub",
+      "name": "UnlockAndOpenPending"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4047,
+      "kind": "sub",
+      "name": "PinCancel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4068,
+      "kind": "sub",
+      "name": "PinShowError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4077,
+      "kind": "sub",
+      "name": "OnErrorDlgClosed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4086,
+      "kind": "sub",
+      "name": "ClearHistoryMemory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4094,
+      "kind": "sub",
+      "name": "ClearFavoritesMemory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4107,
+      "kind": "sub",
+      "name": "ToggleFav"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4136,
+      "kind": "sub",
+      "name": "SetSection"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4155,
+      "kind": "sub",
+      "name": "EnterContent"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4202,
+      "kind": "sub",
+      "name": "MaybeEnterPending"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4208,
+      "kind": "sub",
+      "name": "ShowSearchDialog"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4224,
+      "kind": "sub",
+      "name": "OnSearchText"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4227,
+      "kind": "sub",
+      "name": "OnSearchButton"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4232,
+      "kind": "sub",
+      "name": "OnSearchClosed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4239,
+      "kind": "sub",
+      "name": "RunSearch"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4257,
+      "kind": "sub",
+      "name": "OnSearchResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4284,
+      "kind": "sub",
+      "name": "OnSearchErr"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4288,
+      "kind": "function",
+      "name": "IsCatAdult"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4295,
+      "kind": "sub",
+      "name": "ChooseCat"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4315,
+      "kind": "function",
+      "name": "onKeyEvent"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4319,
+      "kind": "sub",
+      "name": "RequestFullLiveChannel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4337,
+      "kind": "sub",
+      "name": "SelectFullLiveCategory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4369,
+      "kind": "sub",
+      "name": "ExitLiveFullscreen"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4378,
+      "kind": "function",
+      "name": "HandleFullLiveKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4499,
+      "kind": "sub",
+      "name": "OnPlayerMenuAction"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4523,
+      "kind": "function",
+      "name": "HandleRemoteKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4594,
+      "kind": "sub",
+      "name": "Select_"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4678,
+      "kind": "sub",
+      "name": "PinDispatch"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4688,
+      "kind": "function",
+      "name": "MoveBack"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4722,
+      "kind": "sub",
+      "name": "Move"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4884,
+      "kind": "function",
+      "name": "Max"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4888,
+      "kind": "function",
+      "name": "Min"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 36,
+      "kind": "sub",
+      "name": "PlayStartupIntro"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 44,
+      "kind": "sub",
+      "name": "OnIntroAudioState"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 51,
+      "kind": "sub",
+      "name": "OnIntroTimeout"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 54,
+      "kind": "sub",
+      "name": "FinishIntro"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 68,
+      "kind": "sub",
+      "name": "TryEnterHome"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 74,
+      "kind": "function",
+      "name": "onKeyEvent"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 82,
+      "kind": "sub",
+      "name": "OnShowSettings"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 89,
+      "kind": "sub",
+      "name": "OnSettingsAction"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 101,
+      "kind": "sub",
+      "name": "ShowSetup"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 114,
+      "kind": "sub",
+      "name": "ShowHome"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 122,
+      "kind": "sub",
+      "name": "OnShowDebug"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 129,
+      "kind": "sub",
+      "name": "OnDebugAction"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 143,
+      "kind": "sub",
+      "name": "CloseDebug"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 146,
+      "kind": "sub",
+      "name": "OnSessionStale"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 154,
+      "kind": "sub",
+      "name": "RegisterAccount"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 169,
+      "kind": "sub",
+      "name": "OnRenewSnToken"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 193,
+      "kind": "sub",
+      "name": "OnRenewActive"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 227,
+      "kind": "sub",
+      "name": "OnRenewError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 230,
+      "kind": "sub",
+      "name": "RenewFailed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 250,
+      "kind": "sub",
+      "name": "OnRetryTick"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 255,
+      "kind": "sub",
+      "name": "CheckOtaKit"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 267,
+      "kind": "sub",
+      "name": "OnOtaDone"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 22,
+      "kind": "sub",
+      "name": "OnSettingsShown"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 58,
+      "kind": "sub",
+      "name": "RefreshBridgeLabel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 66,
+      "kind": "function",
+      "name": "CodecMarkColor"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 71,
+      "kind": "sub",
+      "name": "HighlightSettings"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 78,
+      "kind": "function",
+      "name": "onKeyEvent"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 100,
+      "kind": "sub",
+      "name": "ActivateSetting"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 129,
+      "kind": "sub",
+      "name": "OpenBridgeDialog"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 142,
+      "kind": "sub",
+      "name": "OnBridgeDlgButton"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 159,
+      "kind": "sub",
+      "name": "OnBridgeDlgClosed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 164,
+      "kind": "sub",
+      "name": "CloseBridgeDlg"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 171,
+      "kind": "sub",
+      "name": "TestBridgeConnection"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 184,
+      "kind": "sub",
+      "name": "OnBridgePingResult"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 195,
+      "kind": "sub",
+      "name": "OnConfirmChoice"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 207,
+      "kind": "sub",
+      "name": "OnConfirmClosed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 212,
+      "kind": "sub",
+      "name": "CloseConfirm"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 218,
+      "kind": "sub",
+      "name": "ClearLocalHistory"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 231,
+      "kind": "sub",
+      "name": "ClearLocalFavorites"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 242,
+      "kind": "sub",
+      "name": "OpenPin"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 255,
+      "kind": "sub",
+      "name": "OnSettingsPinButton"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 304,
+      "kind": "sub",
+      "name": "RefreshParentalOptions"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 311,
+      "kind": "sub",
+      "name": "OnSettingsPinClosed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 316,
+      "kind": "sub",
+      "name": "CloseSettingsPin"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 322,
+      "kind": "sub",
+      "name": "SettingsPinScheduleReset"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "line": 332,
+      "kind": "sub",
+      "name": "OnSettingsPinResetFire"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 148,
+      "kind": "sub",
+      "name": "OnFavoriteChanged"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 159,
+      "kind": "sub",
+      "name": "OnStatusMessage"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 164,
+      "kind": "sub",
+      "name": "OnVideoFormat"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 170,
+      "kind": "sub",
+      "name": "OnAudioFormat"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 174,
+      "kind": "sub",
+      "name": "OnDisplayMode"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 199,
+      "kind": "sub",
+      "name": "OnTransport"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 224,
+      "kind": "sub",
+      "name": "NudgeSub"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 231,
+      "kind": "sub",
+      "name": "SeekBy"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 242,
+      "kind": "sub",
+      "name": "OnChannelLogoChanged"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 251,
+      "kind": "sub",
+      "name": "OnVodPosterUrlsChanged"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 254,
+      "kind": "sub",
+      "name": "ApplyVodCoverUrls"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 268,
+      "kind": "sub",
+      "name": "OnVodCoverStatus"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 281,
+      "kind": "sub",
+      "name": "OnVodContentSet"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 387,
+      "kind": "function",
+      "name": "GetCachedSlb"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 396,
+      "kind": "sub",
+      "name": "SaveCachedSlb"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 401,
+      "kind": "sub",
+      "name": "OnVodSlbResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 414,
+      "kind": "sub",
+      "name": "OnVodLicResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 428,
+      "kind": "function",
+      "name": "ExtractVodLicense"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 485,
+      "kind": "function",
+      "name": "VodFirstStr"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 496,
+      "kind": "function",
+      "name": "VodTrackNumber"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 507,
+      "kind": "function",
+      "name": "VodTrackBitrate"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 523,
+      "kind": "function",
+      "name": "VodTrackHeight"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 537,
+      "kind": "function",
+      "name": "VodDurationOf"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 566,
+      "kind": "function",
+      "name": "VodCollectCdns"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 603,
+      "kind": "function",
+      "name": "AudioTokenPenalty"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 613,
+      "kind": "function",
+      "name": "VodVariantAudioTokens"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 626,
+      "kind": "function",
+      "name": "VodAudioPenalty"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 639,
+      "kind": "function",
+      "name": "VodVariantScore"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 688,
+      "kind": "sub",
+      "name": "TryStartVod"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 772,
+      "kind": "sub",
+      "name": "RetireVodSelection"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 790,
+      "kind": "sub",
+      "name": "TryStartVodViaBridge"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 827,
+      "kind": "sub",
+      "name": "OnBridgeSessionResult"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 851,
+      "kind": "sub",
+      "name": "StopPcBridge"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 866,
+      "kind": "function",
+      "name": "StreamFormatForUrl"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 878,
+      "kind": "sub",
+      "name": "PlayVodUrl"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 900,
+      "kind": "sub",
+      "name": "OnVodHostPicked"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 923,
+      "kind": "sub",
+      "name": "PlayVodUrlAt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 935,
+      "kind": "sub",
+      "name": "LaunchVodStream"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 973,
+      "kind": "sub",
+      "name": "StartVodDurTask"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 984,
+      "kind": "sub",
+      "name": "StopVodDurTask"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 992,
+      "kind": "sub",
+      "name": "OnVodDurDone"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1006,
+      "kind": "sub",
+      "name": "StartTsAudioProxy"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1025,
+      "kind": "sub",
+      "name": "StopTsProxy"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1035,
+      "kind": "sub",
+      "name": "OnTsProxyReady"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1045,
+      "kind": "sub",
+      "name": "OnTsProxyError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1058,
+      "kind": "sub",
+      "name": "OnTsProxyTracks"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1079,
+      "kind": "function",
+      "name": "TryNextVodVariant"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1104,
+      "kind": "sub",
+      "name": "OnVodFallbackTimer"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1111,
+      "kind": "function",
+      "name": "SingleLangName"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1123,
+      "kind": "function",
+      "name": "LangName"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1141,
+      "kind": "sub",
+      "name": "OnChannelCodeSet"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1214,
+      "kind": "function",
+      "name": "RetryLiveLicenseFallback"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1228,
+      "kind": "function",
+      "name": "IsFormatError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1234,
+      "kind": "sub",
+      "name": "OnStreamError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1243,
+      "kind": "sub",
+      "name": "OnVodStreamError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1250,
+      "kind": "sub",
+      "name": "OnSlbResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1265,
+      "kind": "sub",
+      "name": "OnLicResp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1287,
+      "kind": "sub",
+      "name": "TryStartPlayback"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1307,
+      "kind": "sub",
+      "name": "StartLive"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1321,
+      "kind": "sub",
+      "name": "OnProxyReady"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1331,
+      "kind": "sub",
+      "name": "OnProxyError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1341,
+      "kind": "function",
+      "name": "BuildStreamRequests"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1402,
+      "kind": "function",
+      "name": "SignLiveAuthO3"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1414,
+      "kind": "function",
+      "name": "LivePairAdd"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1419,
+      "kind": "function",
+      "name": "LiveRotl"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1433,
+      "kind": "function",
+      "name": "LiveBitXor"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1436,
+      "kind": "function",
+      "name": "LiveSignO3"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1515,
+      "kind": "function",
+      "name": "StreamHeaders"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1526,
+      "kind": "function",
+      "name": "HostOf"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1532,
+      "kind": "sub",
+      "name": "OnVodUrlSet"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1555,
+      "kind": "sub",
+      "name": "PlayUrl"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1598,
+      "kind": "sub",
+      "name": "CycleSub"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1617,
+      "kind": "sub",
+      "name": "ResetSubContent"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1623,
+      "kind": "sub",
+      "name": "SubOff"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1635,
+      "kind": "sub",
+      "name": "LoadSub"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1650,
+      "kind": "sub",
+      "name": "OnSrtParsed"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1670,
+      "kind": "function",
+      "name": "CurPos"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1675,
+      "kind": "sub",
+      "name": "RenderSubAt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1699,
+      "kind": "sub",
+      "name": "FlashAV"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1709,
+      "kind": "sub",
+      "name": "HideAV"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1712,
+      "kind": "sub",
+      "name": "ShowOSD"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1741,
+      "kind": "sub",
+      "name": "UpdateClock"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1746,
+      "kind": "sub",
+      "name": "SyncVodDurationFromVideo"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1753,
+      "kind": "sub",
+      "name": "UpdateVodOsdMeta"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1805,
+      "kind": "sub",
+      "name": "UpdateVodProgress"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1847,
+      "kind": "sub",
+      "name": "HideOSD"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1851,
+      "kind": "sub",
+      "name": "OnVideoState"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1948,
+      "kind": "sub",
+      "name": "OnAvailableAudioTracks"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1954,
+      "kind": "sub",
+      "name": "AutoSelectSpanishAudio"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1996,
+      "kind": "sub",
+      "name": "OnPosition"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2006,
+      "kind": "function",
+      "name": "FmtTime"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2017,
+      "kind": "sub",
+      "name": "OnControlChanged"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2059,
+      "kind": "sub",
+      "name": "SetVodPlaybackState"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2063,
+      "kind": "sub",
+      "name": "ClearPlaybackError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2068,
+      "kind": "sub",
+      "name": "CapturePlaybackError"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2076,
+      "kind": "sub",
+      "name": "OnPoke"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2080,
+      "kind": "function",
+      "name": "LoadPlayerPrefInt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2089,
+      "kind": "sub",
+      "name": "SavePlayerPrefInt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2095,
+      "kind": "function",
+      "name": "ScreenFormats"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2105,
+      "kind": "sub",
+      "name": "ApplyScreenFormat"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2117,
+      "kind": "function",
+      "name": "SubSizeConfigs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2125,
+      "kind": "sub",
+      "name": "ApplySubSize"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2137,
+      "kind": "function",
+      "name": "OpenPlayerMenu"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2156,
+      "kind": "function",
+      "name": "ClosePlayerMenu"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2169,
+      "kind": "function",
+      "name": "FormatMenuText"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2176,
+      "kind": "function",
+      "name": "GetActiveAudioTrackId"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2196,
+      "kind": "function",
+      "name": "VodQualityShort"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2211,
+      "kind": "function",
+      "name": "VodQualityOptionLabel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2227,
+      "kind": "function",
+      "name": "VodVariantLabel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2248,
+      "kind": "function",
+      "name": "GetAudioChoices"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2349,
+      "kind": "function",
+      "name": "GetSubChoices"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2395,
+      "kind": "function",
+      "name": "GetQualityChoices"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2462,
+      "kind": "function",
+      "name": "GetSubCfgChoices"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2485,
+      "kind": "function",
+      "name": "GetSubListForMode"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2501,
+      "kind": "function",
+      "name": "ActiveLabelOf"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2508,
+      "kind": "function",
+      "name": "BuildPlayerMenuRows"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2557,
+      "kind": "sub",
+      "name": "SwitchVodVariantByIndex"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2582,
+      "kind": "sub",
+      "name": "ApplyAudioChoice"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2605,
+      "kind": "sub",
+      "name": "ApplySubChoice"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2630,
+      "kind": "sub",
+      "name": "ApplySubItemChoice"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2665,
+      "kind": "sub",
+      "name": "QuickCycleRow"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2689,
+      "kind": "function",
+      "name": "AudioKeyPart"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2694,
+      "kind": "function",
+      "name": "AudioMenuKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2712,
+      "kind": "function",
+      "name": "HandleMenuKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 2825,
+      "kind": "sub",
+      "name": "RenderPlayerMenu"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 4,
+      "kind": "sub",
+      "name": "RunProxy"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 69,
+      "kind": "sub",
+      "name": "ServeOne"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 90,
+      "kind": "function",
+      "name": "AccumulateAndBuild"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 142,
+      "kind": "sub",
+      "name": "IngestManifest"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 198,
+      "kind": "function",
+      "name": "IsSegmentLine"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 210,
+      "kind": "sub",
+      "name": "AddSeg"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 239,
+      "kind": "function",
+      "name": "SegKey"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 254,
+      "kind": "function",
+      "name": "FetchManifest"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "line": 271,
+      "kind": "sub",
+      "name": "SendManifest"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+      "line": 4,
+      "kind": "sub",
+      "name": "Probe"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+      "line": 25,
+      "kind": "function",
+      "name": "TryHead"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 4,
+      "kind": "sub",
+      "name": "RunSrt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 31,
+      "kind": "function",
+      "name": "BytesToUtf8"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 54,
+      "kind": "sub",
+      "name": "EncodeUtf8"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 66,
+      "kind": "function",
+      "name": "IsValidUtf8"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 87,
+      "kind": "function",
+      "name": "Cp1252"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 99,
+      "kind": "function",
+      "name": "ParseSrt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 112,
+      "kind": "function",
+      "name": "ParseBlock"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "line": 140,
+      "kind": "function",
+      "name": "HmsToSec"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "line": 4,
+      "kind": "sub",
+      "name": "XuperTask"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "line": 70,
+      "kind": "sub",
+      "name": "XuperSaveHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "line": 5,
+      "kind": "sub",
+      "name": "RunBridgeTask"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 5,
+      "kind": "sub",
+      "name": "RunCodecProbe"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 39,
+      "kind": "function",
+      "name": "ProbeCollectVodCdns"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 75,
+      "kind": "function",
+      "name": "ProbeSingleItem"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 138,
+      "kind": "function",
+      "name": "ProbeVariantBytes"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 167,
+      "kind": "function",
+      "name": "ProbeHlsManifest"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 184,
+      "kind": "function",
+      "name": "ProbeSupportsRange"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 199,
+      "kind": "function",
+      "name": "FetchByteRange"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 228,
+      "kind": "function",
+      "name": "DetectCodecFromBytes"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 250,
+      "kind": "function",
+      "name": "ParseMpegTsCodec"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 305,
+      "kind": "function",
+      "name": "ProbeOp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 342,
+      "kind": "function",
+      "name": "NewHttpReq"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 355,
+      "kind": "function",
+      "name": "ProbeStreamHeaders"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 367,
+      "kind": "function",
+      "name": "ProbeHostOf"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "line": 5,
+      "kind": "sub",
+      "name": "RunOtaCheck"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "line": 65,
+      "kind": "function",
+      "name": "FetchOtaText"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "line": 88,
+      "kind": "function",
+      "name": "ParseManifestBuild"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 5,
+      "kind": "sub",
+      "name": "RunTsProxy"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 89,
+      "kind": "sub",
+      "name": "ProxyWait"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 99,
+      "kind": "function",
+      "name": "ValidProxyRequest"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 109,
+      "kind": "function",
+      "name": "PendingProxyClient"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 124,
+      "kind": "function",
+      "name": "ServeClient"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 260,
+      "kind": "function",
+      "name": "ReadClientHeaders"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 291,
+      "kind": "function",
+      "name": "ConnectUpstream"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 313,
+      "kind": "function",
+      "name": "ReadUpstreamHeaders"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 408,
+      "kind": "function",
+      "name": "BuildClientResponseHeaders"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 454,
+      "kind": "function",
+      "name": "StreamAndPatch"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 533,
+      "kind": "function",
+      "name": "SendBytesNonBlocking"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 564,
+      "kind": "function",
+      "name": "SendStringAll"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 588,
+      "kind": "sub",
+      "name": "ScanAndPatchChunk"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 611,
+      "kind": "function",
+      "name": "ParsePatPmtPid"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 639,
+      "kind": "sub",
+      "name": "PatchPmtPacket"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 762,
+      "kind": "function",
+      "name": "ValidDescriptors"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 771,
+      "kind": "function",
+      "name": "IsAudioEs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 788,
+      "kind": "function",
+      "name": "ExtractIso639Lang"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 804,
+      "kind": "function",
+      "name": "ProxyAudioPenalty"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 815,
+      "kind": "function",
+      "name": "ParseAudioInfoTokens"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 827,
+      "kind": "function",
+      "name": "BuildMpeg2CrcTable"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 848,
+      "kind": "function",
+      "name": "ComputeMpeg2Crc32"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 864,
+      "kind": "function",
+      "name": "ParseHttpUrl"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 887,
+      "kind": "function",
+      "name": "IsDigitsOnly"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 896,
+      "kind": "function",
+      "name": "ParseLong"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 907,
+      "kind": "function",
+      "name": "LongToInt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "line": 911,
+      "kind": "function",
+      "name": "LongToStr"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "init"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "line": 5,
+      "kind": "sub",
+      "name": "RunVodDur"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "line": 31,
+      "kind": "function",
+      "name": "FetchVodRange"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "line": 54,
+      "kind": "function",
+      "name": "ReadVodRange"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "line": 95,
+      "kind": "function",
+      "name": "VodRangeTotal"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "line": 114,
+      "kind": "function",
+      "name": "VodPtsSeconds"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "line": 122,
+      "kind": "function",
+      "name": "ExtractPtsFromTs"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "line": 154,
+      "kind": "function",
+      "name": "VodVideoPts"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "Hardware_Decode"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 7,
+      "kind": "function",
+      "name": "Hardware_YesNo"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 12,
+      "kind": "function",
+      "name": "Hardware_Mark"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 17,
+      "kind": "function",
+      "name": "Hardware_CodecLabel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 28,
+      "kind": "function",
+      "name": "Hardware_CodecFromMetadata"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 43,
+      "kind": "function",
+      "name": "Hardware_CodecSupported"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 51,
+      "kind": "function",
+      "name": "Hardware_Detect"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 108,
+      "kind": "function",
+      "name": "Hardware_Summary"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 116,
+      "kind": "function",
+      "name": "Hardware_DetailText"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 128,
+      "kind": "function",
+      "name": "CodecCache_CodeToLabel"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 136,
+      "kind": "function",
+      "name": "CodecCache_LabelToCode"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 144,
+      "kind": "function",
+      "name": "CodecCache_Load"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 174,
+      "kind": "sub",
+      "name": "CodecCache_Save"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 197,
+      "kind": "function",
+      "name": "VodFilterPref_Load"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 204,
+      "kind": "sub",
+      "name": "VodFilterPref_Save"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 210,
+      "kind": "function",
+      "name": "PcBridge_DefaultHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 213,
+      "kind": "function",
+      "name": "PcBridge_LoadHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "line": 222,
+      "kind": "sub",
+      "name": "PcBridge_SaveHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/64be0.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "v4a38"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/64be0.brs",
+      "line": 4,
+      "kind": "function",
+      "name": "v4a39"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/64be0.brs",
+      "line": 11,
+      "kind": "function",
+      "name": "v4a40"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "v4a18"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 2,
+      "kind": "function",
+      "name": "v4a19"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 3,
+      "kind": "function",
+      "name": "q9"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 10,
+      "kind": "function",
+      "name": "v4a20"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 15,
+      "kind": "function",
+      "name": "v4a19_otaPaths"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 18,
+      "kind": "function",
+      "name": "v4a21_parseHex"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 28,
+      "kind": "function",
+      "name": "v4a19_otaPref"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 35,
+      "kind": "sub",
+      "name": "v4a19_setOtaPref"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 47,
+      "kind": "function",
+      "name": "v4a21_readRawActive"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 64,
+      "kind": "function",
+      "name": "v4a21_saveOta"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 92,
+      "kind": "sub",
+      "name": "v4a21_resetCache"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 96,
+      "kind": "function",
+      "name": "v4a21_activeKv"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 101,
+      "kind": "function",
+      "name": "v4a21"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 128,
+      "kind": "function",
+      "name": "v4a22"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 131,
+      "kind": "sub",
+      "name": "v4a23"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 136,
+      "kind": "sub",
+      "name": "v4a24"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 142,
+      "kind": "function",
+      "name": "v4a25"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 149,
+      "kind": "function",
+      "name": "v4a26"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 154,
+      "kind": "function",
+      "name": "v4a27"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 170,
+      "kind": "function",
+      "name": "v4a28"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 177,
+      "kind": "function",
+      "name": "v4a29"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 181,
+      "kind": "function",
+      "name": "v4a30"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 184,
+      "kind": "function",
+      "name": "v4a31"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 203,
+      "kind": "function",
+      "name": "v4a32"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 217,
+      "kind": "function",
+      "name": "v4a33"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 224,
+      "kind": "function",
+      "name": "v4a34"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 240,
+      "kind": "function",
+      "name": "v4a35"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 243,
+      "kind": "function",
+      "name": "v4a36"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "line": 254,
+      "kind": "function",
+      "name": "v4a37"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/8ce21.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "v4a16"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/8ce21.brs",
+      "line": 8,
+      "kind": "function",
+      "name": "v4a17"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "Q"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 4,
+      "kind": "function",
+      "name": "JsonEsc"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 13,
+      "kind": "function",
+      "name": "AsInt"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 18,
+      "kind": "function",
+      "name": "Api_PortalHosts"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 36,
+      "kind": "function",
+      "name": "Api_HostFromUrl"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 42,
+      "kind": "function",
+      "name": "Api_BasePathOf"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 48,
+      "kind": "function",
+      "name": "Api_PreferredPortalHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 55,
+      "kind": "sub",
+      "name": "Api_SavePreferredPortalHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 64,
+      "kind": "sub",
+      "name": "Api_ClearPreferredPortalHost"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 71,
+      "kind": "function",
+      "name": "Api_PortalHeaders"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 90,
+      "kind": "function",
+      "name": "Api_BuildPortalUrls"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 135,
+      "kind": "function",
+      "name": "Api_OpTask"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 149,
+      "kind": "function",
+      "name": "Api_ParseOp"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "line": 172,
+      "kind": "function",
+      "name": "Api_LicenseGone"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "THEME_BG"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 2,
+      "kind": "function",
+      "name": "THEME_SURFACE"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 3,
+      "kind": "function",
+      "name": "THEME_SURFACE2"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 4,
+      "kind": "function",
+      "name": "THEME_LINE"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 5,
+      "kind": "function",
+      "name": "THEME_RAIL"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 6,
+      "kind": "function",
+      "name": "THEME_TEXT"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 7,
+      "kind": "function",
+      "name": "THEME_MUTED"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 8,
+      "kind": "function",
+      "name": "THEME_MUTED2"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 9,
+      "kind": "function",
+      "name": "THEME_ACCENT"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 10,
+      "kind": "function",
+      "name": "THEME_ACCENT_LT"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 11,
+      "kind": "function",
+      "name": "THEME_ACCENT2"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 12,
+      "kind": "function",
+      "name": "THEME_LIVE"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 13,
+      "kind": "function",
+      "name": "THEME_GREEN"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 14,
+      "kind": "function",
+      "name": "THEME_GOLD"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 15,
+      "kind": "function",
+      "name": "THEME_ERR_BG"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 16,
+      "kind": "function",
+      "name": "THEME_ERR_LINE"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 17,
+      "kind": "function",
+      "name": "THEME_ERR_ICON"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 18,
+      "kind": "function",
+      "name": "ThemeScaledSize"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 23,
+      "kind": "function",
+      "name": "ThemeFont"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 38,
+      "kind": "function",
+      "name": "TextW"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 42,
+      "kind": "function",
+      "name": "RAIL_W_COLLAPSED"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 43,
+      "kind": "function",
+      "name": "RAIL_W_EXPANDED"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 44,
+      "kind": "function",
+      "name": "Tern"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 48,
+      "kind": "function",
+      "name": "PROXY_PORT"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 49,
+      "kind": "function",
+      "name": "GRID_COLS"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 50,
+      "kind": "function",
+      "name": "GRID_GAP"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 51,
+      "kind": "function",
+      "name": "TILE_W"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 52,
+      "kind": "function",
+      "name": "CH_TILE_H"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 53,
+      "kind": "function",
+      "name": "POSTER_TILE_H"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 54,
+      "kind": "function",
+      "name": "TILE_LABEL_H"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+      "line": 55,
+      "kind": "function",
+      "name": "VISIBLE_ROWS"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/c31d8.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "Brand_Author"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/c31d8.brs",
+      "line": 4,
+      "kind": "function",
+      "name": "Brand_Copyright"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "BuildQueryString"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 8,
+      "kind": "function",
+      "name": "EncodeUrl"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 21,
+      "kind": "function",
+      "name": "GetDeviceId"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 25,
+      "kind": "function",
+      "name": "GetAppVersion"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 28,
+      "kind": "function",
+      "name": "IsValidStr"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 31,
+      "kind": "function",
+      "name": "SafeStr"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 35,
+      "kind": "function",
+      "name": "FormatClock12h"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 49,
+      "kind": "function",
+      "name": "CanPlayVod"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "line": 53,
+      "kind": "function",
+      "name": "HevcDetalle"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "v4a01"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 2,
+      "kind": "function",
+      "name": "v4a02"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 10,
+      "kind": "function",
+      "name": "v4a03"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 20,
+      "kind": "function",
+      "name": "v4a04"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 35,
+      "kind": "function",
+      "name": "v4a05"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 51,
+      "kind": "function",
+      "name": "v4a06"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 61,
+      "kind": "function",
+      "name": "v4a07"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 75,
+      "kind": "function",
+      "name": "v4a08"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 86,
+      "kind": "function",
+      "name": "v4a09"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 89,
+      "kind": "function",
+      "name": "v4a10"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 98,
+      "kind": "function",
+      "name": "v4a11"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 117,
+      "kind": "function",
+      "name": "v4a12"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 124,
+      "kind": "function",
+      "name": "v4a13"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 135,
+      "kind": "function",
+      "name": "v4a14"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+      "line": 148,
+      "kind": "sub",
+      "name": "v4a15"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/f08ac.brs",
+      "line": 1,
+      "kind": "function",
+      "name": "Help_Get"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "line": 1,
+      "kind": "sub",
+      "name": "Main"
+    }
+  ],
+  "anchors": {
+    "Main": {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "symbol": "Main",
+      "line": 1,
+      "sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+    },
+    "Hardware_Detect": {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "symbol": "Hardware_Detect",
+      "line": 51,
+      "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    },
+    "Hardware_CodecSupported": {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "symbol": "Hardware_CodecSupported",
+      "line": 43,
+      "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    },
+    "PcBridge_LoadHost": {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "symbol": "PcBridge_LoadHost",
+      "line": 213,
+      "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    },
+    "PcBridge_DefaultHost": {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "symbol": "PcBridge_DefaultHost",
+      "line": 210,
+      "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    },
+    "Api_OpTask": {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "symbol": "Api_OpTask",
+      "line": 135,
+      "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+    },
+    "Api_ParseOp": {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "symbol": "Api_ParseOp",
+      "line": 149,
+      "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+    },
+    "RegisterAccount": {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "symbol": "RegisterAccount",
+      "line": 154,
+      "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d"
+    },
+    "OnRenewSnToken": {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "symbol": "OnRenewSnToken",
+      "line": 169,
+      "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d"
+    },
+    "OnRenewActive": {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "symbol": "OnRenewActive",
+      "line": 193,
+      "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d"
+    },
+    "CheckOtaKit": {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "symbol": "CheckOtaKit",
+      "line": 255,
+      "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d"
+    },
+    "OnOtaDone": {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "symbol": "OnOtaDone",
+      "line": 267,
+      "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d"
+    },
+    "TryStartVod": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "TryStartVod",
+      "line": 688,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "VodVariantScore": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "VodVariantScore",
+      "line": 639,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "RetireVodSelection": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "RetireVodSelection",
+      "line": 772,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "TryStartVodViaBridge": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "TryStartVodViaBridge",
+      "line": 790,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "OnBridgeSessionResult": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnBridgeSessionResult",
+      "line": 827,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "StopPcBridge": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopPcBridge",
+      "line": 851,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "PlayVodUrl": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "PlayVodUrl",
+      "line": 878,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "LaunchVodStream": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "LaunchVodStream",
+      "line": 935,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "OnVideoState": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnVideoState",
+      "line": 1851,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "TryNextVodVariant": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "TryNextVodVariant",
+      "line": 1079,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "StartTsAudioProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StartTsAudioProxy",
+      "line": 1006,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "StartVodDurTask": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StartVodDurTask",
+      "line": 973,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "SetVodPlaybackState": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "SetVodPlaybackState",
+      "line": 2059,
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    "RunBridgeTask": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "symbol": "RunBridgeTask",
+      "line": 5,
+      "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+    },
+    "RunTsProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "RunTsProxy",
+      "line": 5,
+      "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+    },
+    "ServeClient": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ServeClient",
+      "line": 124,
+      "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+    },
+    "PatchPmtPacket": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "PatchPmtPacket",
+      "line": 639,
+      "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+    },
+    "ParseHttpUrl": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ParseHttpUrl",
+      "line": 864,
+      "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+    },
+    "RunProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "RunProxy",
+      "line": 4,
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    },
+    "AccumulateAndBuild": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "AccumulateAndBuild",
+      "line": 90,
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    },
+    "IngestManifest": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "IngestManifest",
+      "line": 142,
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    },
+    "RunVodDur": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "RunVodDur",
+      "line": 5,
+      "sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca"
+    },
+    "FetchVodRange": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "FetchVodRange",
+      "line": 31,
+      "sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca"
+    },
+    "VodPtsSeconds": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "VodPtsSeconds",
+      "line": 114,
+      "sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca"
+    },
+    "RunOtaCheck": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "symbol": "RunOtaCheck",
+      "line": 5,
+      "sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841"
+    },
+    "XuperTask": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "symbol": "XuperTask",
+      "line": 4,
+      "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6"
+    },
+    "LaunchTranscode": {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "symbol": "LaunchTranscode",
+      "line": 593,
+      "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+    },
+    "HandleHlsFile": {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "symbol": "HandleHlsFile",
+      "line": 705,
+      "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+    },
+    "DiscoverRokus": {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "symbol": "DiscoverRokus",
+      "line": 969,
+      "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+    },
+    "PostPluginInstall": {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "symbol": "PostPluginInstall",
+      "line": 1388,
+      "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+    },
+    "CheckGitHubUpdate": {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "symbol": "CheckGitHubUpdate",
+      "line": 868,
+      "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+    },
+    "build_all": {
+      "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+      "symbol": "build_all",
+      "line": 48,
+      "sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c"
+    }
+  },
+  "vod_state_assignments": [
+    "PLAYBACK_CANCELLED",
+    "PLAYBACK_FAILED",
+    "PLAYBACK_FINISHED",
+    "PLAYBACK_LOADING",
+    "PLAYBACK_PLAYING"
+  ],
+  "limitations": [
+    "Inventario Git estático, no ejecución del canal.",
+    "Declaraciones léxicas; no grafo dinámico ni equivalencia binaria.",
+    "No se registran valores de credenciales, configuración ni endpoints concretos."
+  ]
+}

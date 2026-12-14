@@ -1,0 +1,30 @@
+@startuml
+title AS-IS del candidato 561b6bd / Rutas de reproducción actuales
+' Baseline: 561b6bd691d7fafb275bccfa312793b8e2d51726
+' Localizadores: LaunchVodStream, StartTsAudioProxy, TryStartVodViaBridge, RunBridgeTask, OnBridgeSessionResult, LaunchTranscode, OnVideoState
+participant VideoPlayer as P
+participant "TsAudioProxy" as T
+participant "BridgeTask" as BT
+participant "XuperTvBridge" as B
+participant FFmpeg as F
+participant "Video SceneGraph" as V
+alt TS HTTP y criterio de pista
+ P -> T : StartTsAudioProxy
+ T --> P : ready / proxyUrl / pistas o error
+ P -> V : URL del proxy si se admite
+else reproducción directa
+ P -> V : PlayUrl(url, headers, formato)
+end
+opt recuperación por Bridge según selección
+ P -> BT : action=session, generation, payload
+ BT -> B : POST /session
+ B -> F : LaunchTranscode
+ B --> BT : resultado / SID / playUrl o error
+ BT --> P : result
+ P -> P : comprobar nodo emisor y generation
+ P -> V : PlayUrl HLS si resultado positivo admitido
+end
+V --> P : estado observado
+P -> P : OnVideoState / recuperación / seek
+
+@enduml

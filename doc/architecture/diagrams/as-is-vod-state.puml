@@ -1,0 +1,25 @@
+@startuml
+title AS-IS del candidato 561b6bd / Estados VOD asignados en el código
+' Baseline: 561b6bd691d7fafb275bccfa312793b8e2d51726
+' Localizadores: SetVodPlaybackState, TryStartVodViaBridge, TryNextVodVariant, OnBridgeSessionResult, OnVideoState
+state "PLAYBACK_LOADING" as L
+state "PLAYBACK_PLAYING" as P
+state "PLAYBACK_FAILED" as E
+state "PLAYBACK_FINISHED" as F
+state "PLAYBACK_CANCELLED" as C
+[*] --> L : selección / inicio VOD
+L --> P : evento playing admitido
+L --> E : falla terminal / Bridge rechazado
+L --> L : variante siguiente / timer
+P --> E : error admitido sin recuperación
+P --> F : evento finished
+P --> L : nuevo intento / selección
+L --> C : cancelación aplicable
+P --> C : cancelación aplicable
+note right of L
+  Proyección de asignaciones y ramas observables;
+  no es autómata exhaustivo ni prueba de exclusividad.
+  Video.state y vodPlaybackState son distintos.
+end note
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+title AS-IS del candidato 561b6bd / Despliegue lógico actual
+' Baseline: 561b6bd691d7fafb275bccfa312793b8e2d51726
+' Localizadores: Main, RunBridgeTask, LaunchTranscode, HandleHlsFile, PostPluginInstall, CheckGitHubUpdate, RunOtaCheck
+node "Dispositivo Roku" {
+ artifact "Canal (manifest, source, components, images, rsc)" as Channel
+ component "Roku OS / SceneGraph Video" as Runtime
+ Channel --> Runtime
+ database "Registry / almacenamiento local" as Reg
+ Channel --> Reg
+}
+node "PC Windows (cuando se utiliza)" {
+ artifact "XuperTV-Instalador.exe" as Installer
+ artifact "XuperTV-Puente-PC.exe" as Bridge
+ component "FFmpeg" as FF
+ folder "Segmentos temporales HLS" as Temp
+ Bridge --> FF
+ FF --> Temp
+}
+cloud "Portal y medios remotos" as Remote
+cloud "Recursos y versiones remotos" as Update
+Installer --> Channel : interfaz de instalación de Roku
+Channel --> Bridge : control de sesión HTTP
+Bridge --> Channel : HLS por red local
+Channel --> Remote
+FF --> Remote
+Channel --> Update : configuración
+Installer --> Update : paquetes
+
+@enduml

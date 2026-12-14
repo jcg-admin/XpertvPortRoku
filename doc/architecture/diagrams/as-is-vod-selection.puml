@@ -1,0 +1,36 @@
+@startuml
+title AS-IS del candidato 561b6bd / Selección y recuperación VOD actuales
+' Baseline: 561b6bd691d7fafb275bccfa312793b8e2d51726
+' Localizadores: TryStartVod, VodVariantScore, PlayVodUrl, LaunchVodStream, TryNextVodVariant, TryStartVodViaBridge, OnVideoState
+start
+:Reunir variantes y CDN;
+:Calcular puntuación y compatibilidad;
+:Seleccionar variante / URL;
+if (TS HTTP y selección de audio aplicable?) then (sí)
+ :StartTsAudioProxy;
+else (no)
+ :PlayUrl directo;
+endif
+:Observar estado de Video;
+if (error durante intento VOD?) then (sí)
+ if (formato incompatible?) then (sí)
+  :TryNextVodVariant;
+ else (no)
+  :Intentar URL siguiente;
+si se agota, TryNextVodVariant;
+ endif
+ if (variante siguiente disponible?) then (sí)
+  :Retirar selección y programar timer;
+ else (no)
+  if (Bridge no usado, variante candidata y host no vacío?) then (sí)
+   :TryStartVodViaBridge;
+  else (no)
+   :Propagar falla según rama;
+  endif
+ endif
+else (no)
+ :Procesar playing, finished u otro estado;
+endif
+stop
+
+@enduml

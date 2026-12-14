@@ -1,0 +1,20 @@
+@startuml
+title AS-IS del candidato 561b6bd / Construcción e instalación existentes
+' Baseline: 561b6bd691d7fafb275bccfa312793b8e2d51726
+' Localizadores: build_all, PostPluginInstall, CheckGitHubUpdate
+start
+:publicar_ota.py / build_all;
+:Empaquetar manifest, source, components, images, rsc;
+:Crear XuperTV-v3-fixed.zip;
+:Copiar ZIP a XuperTV-vManguangua-fixed.zip;
+:Invocar compilador C# para Bridge;
+:Invocar compilador C# para Installer
+con ZIP como recurso;
+if (copy_desktop y directorio disponible?) then (sí)
+ :Copiar ZIP y EXE a Desktop;
+endif
+:Installer selecciona paquete y llama PostPluginInstall;
+:Interfaz Roku recibe paquete;
+stop
+
+@enduml

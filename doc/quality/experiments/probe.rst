@@ -44,5 +44,5 @@ Usar un origen local con respuesta demorada, repetir cambios de contenido
 durante el sondeo y comparar solicitudes activas, memoria y eventos tardíos
 frente al estado inicial. No registrar direcciones ni encabezados reales.
 
-.. literalinclude:: ../../research/runs/probe.log
+.. literalinclude:: ../../../research/runs/probe.log
    :language: text

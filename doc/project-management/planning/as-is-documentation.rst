@@ -1,0 +1,31 @@
+.. _xpr-as-is-documentation:
+
+Control de documentación AS-IS
+==============================
+
+:Responsable de refinamiento: Coordinación.
+:Estado: documentación inicial del baseline; no despacho.
+
+Dirección establece documentar primero el código actual. No se mezclan
+las alternativas Roku-only con las funciones existentes. Las restricciones
+ya comunicadas (sin Datadog remoto y distribución por Developer Mode)
+son restricciones de Dirección, no afirmaciones sobre el código. Nunca
+se autoriza conectar el proyecto a servicios externos de Datadog. El
+producto instalable objetivo es XpertvPortRoku.zip, exclusivamente
+mediante navegador y Developer Mode, sin catálogo oficial.
+La retirada de Desktop y la reorganización de responsabilidades se
+conciliarán después. Los Assignments originales no se modifican; no se
+asignan nuevas actividades a los Workers.
+
+El cierre del AS-IS requiere inventario de fuentes y recursos, vistas
+componentes, despliegue, paquetes, actividades, secuencias y estados,
+flujos de construcción, localizadores verificables, límites y brechas.
+El inventario inicial está en :doc:`/architecture/as-is-code-baseline`.
+No se habilita TO-BE por el simple conteo de modelos. No se suspenden
+ni reescriben autoridades previamente adjudicadas.
+
+Definition of Done documental, cuando corresponda: investigar,
+experimentar si es necesario, preservar, actualizar RST y PlantUML,
+conciliar backlog y registros, verificar y versionar. Distinguir
+observación estática, resultado reproducido, inferencia y pendiente.
+Una investigación comunicada solo en chat no satisface el cierre.

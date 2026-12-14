@@ -4,41 +4,27 @@
 Arquitectura vigente
 ====================
 
-:Estado: Propuesta de organización; no constituye aprobación de producto.
-:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
-:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+:Baseline de código: ``561b6bd691d7fafb275bccfa312793b8e2d51726``.
+:Referencia institucional activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Perspectiva: AS-IS del código candidato; inspección estática, sin promoción.
 
-La arquitectura original del informe 8656d3b distingue componentes visuales, tareas y auxiliares Windows. La revisión activa es coord-0031; los componentes se documentan con localizadores y no se atribuye equivalencia integral.
+Esta página describe exclusivamente el código existente en el baseline.
+La referencia institucional activa no se sustituye por este inventario.
+No se deduce la arquitectura objetivo de la presencia de un componente,
+ni se confunde un arnés experimental con una capacidad del canal.
 
-.. list-table::
-   :header-rows: 1
-   :widths: auto
+El canal contiene MainScene, HomeScreen, SettingsScreen, SetupScreen,
+DebugScreen y VideoPlayer; las tareas SceneGraph realizan operaciones de
+Portal, transporte, adaptación y duración. El repositorio conserva también
+Bridge e Installer Windows. Sus fuentes C# y los paquetes históricos no
+acreditan ejecución nativa ni equivalencia integral.
 
-   * - Componente
-     - Responsabilidad
-     - Autoridad de detalle
-   * - MainScene / HomeScreen
-     - Sesión, foco y catálogo
-     - :doc:`/architecture/flows-detail`
-   * - VideoPlayer
-     - Control de reproducción y tareas
-     - :doc:`/architecture/player-integration`
-   * - ManifestProxy / TsAudioProxy
-     - Adaptación de listas y transporte TS
-     - :doc:`/architecture/media`; :doc:`/architecture/ts-proxy`
-   * - VodDurTask
-     - Estimación por ventanas de rango
-     - :doc:`/architecture/duration`
-   * - BridgeTask / XuperTvBridge
-     - Solicitud y relevo multimedia opcional
-     - :doc:`/architecture/bridge-flow`
-   * - XuperTvInstaller
-     - Selección, preparación y tareas de instalación
-     - :doc:`/architecture/installer-flow`
+Vistas y localizadores: :doc:`as-is-code-baseline`.
+Flujos: :doc:`current-flows-persistence-and-operations`.
+La evolución y las propuestas permanecen separadas en
+:doc:`target-architecture-and-evolution`.
 
-.. figure:: diagrams/channel.svg
-   :alt: Vista histórica de componentes
-
-   Vista histórica; fuente PlantUML conservada en architecture/diagrams/channel.puml.
-
-Las aristas son relaciones documentadas, no prueba de ejecución simultánea.
+Vista de componentes: ``diagrams/as-is-components.puml``.
+Vista de despliegue: ``diagrams/as-is-deployment.puml``.
+Vista de paquetes: ``diagrams/as-is-packages.puml``.
+Los tres renders nuevos permanecen pendientes de PlantUML.

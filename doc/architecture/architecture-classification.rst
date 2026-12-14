@@ -4,29 +4,32 @@
 Clasificación arquitectónica
 ============================
 
-:Estado: Propuesta de organización; no constituye aprobación de producto.
-:Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
-:Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
+:Baseline de código: ``561b6bd691d7fafb275bccfa312793b8e2d51726``.
+:Referencia institucional activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
+:Perspectiva: AS-IS del código candidato; inspección estática, sin promoción.
 
-La perspectiva no es un nivel de cualificación. Un artefacto histórico puede estar verificado por bytes sin haber sido ejecutado.
+La perspectiva de un documento no equivale a su nivel de cualificación.
 
 .. list-table::
    :header-rows: 1
-   :widths: auto
 
    * - Perspectiva
-     - Identidad y autoridad
-   * - Original
-     - Artefactos ART-001–ART-004 e historia; :doc:`/engineering/provenance`
-   * - Reconstruida
-     - Interpretación estática de fuente, CIL y contratos; :doc:`/engineering/decompilation-detail`
-   * - AS-IS
-     - coord-0031, xpr-integrated-0029; 988 registros activos
-   * - Candidata
-     - W01 inc-0016, W02 inc-0014, W03 inc-0013; W03 parche no aplicado
-   * - Objetivo aprobado
-     - No se deduce de un candidato; Dirección decide
+     - Disposición
+   * - Original / reconstruida
+     - Artefactos y fuente recuperada; no equivalencia binaria implícita.
+   * - AS-IS institucional
+     - coord-0031; conserva la autoridad activa y su genealogía.
+   * - AS-IS del código candidato
+     - Baseline congelado de esta inspección; hechos del árbol Git.
+   * - Evidencia experimental
+     - Resultado vinculado a su revisión y condiciones; no producto.
+   * - TO-BE
+     - Diseño separado, aún no elaborado en esta etapa.
    * - Transición
-     - Lotes documentales y propuestas BLD07; sin promoción
+     - Se planifica después de conciliar AS-IS y objetivo.
 
-W02 inc-0015 es evidencia externa pendiente de recepción de bytes, no una fuente incorporada.
+Las decisiones de distribución y restricciones de Dirección no convierten
+una capacidad futura en existente. La clasificación también aplica a
+requisitos, modelos UML, backlog y criterios de aceptación. Las propuestas
+anteriores permanecen en :doc:`target-architecture-and-evolution`, con
+sus límites de cualificación. No se habilitan nuevas tareas de Worker.

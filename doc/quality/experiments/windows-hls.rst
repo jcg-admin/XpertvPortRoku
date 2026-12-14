@@ -82,13 +82,13 @@ del listener. No se modificaron los tiempos de espera ni el reproductor.
 Evidencia inicial de M-02
 --------------------------
 
-.. literalinclude:: ../../research/runs/hls_green.log
+.. literalinclude:: ../../../research/runs/hls_green.log
    :language: text
 
 Caracterización histórica
 -------------------------
 
-.. literalinclude:: ../../research/runs/hls.log
+.. literalinclude:: ../../../research/runs/hls.log
    :language: text
 
 M-04 · Identidad del segmento
@@ -114,4 +114,4 @@ las diferencias. El ensayo actual verifica nombres opacos, respuestas
 atrasadas, rotación, repetición de URI, ausencia de secuencia y cambio
 al segundo candidato después de tres descargas sin datos.
 
-.. literalinclude:: ../../research/runs/identity_green.log
+.. literalinclude:: ../../../research/runs/identity_green.log

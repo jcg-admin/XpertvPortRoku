@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "candidate_model",
   "initial": "planned",
   "transitions": {
@@ -54,6 +54,7 @@
     "No transición automática por texto del LLM.",
     "No reabrir trabajo aceptado sin nuevo PBI o hipótesis adjudicada.",
     "Blocked afecta a la ejecución, no a todo el proyecto.",
-    "No constituye permiso de ejecución ni promoción."
+    "No constituye permiso de ejecución ni promoción.",
+    "Antes de proponer aceptación, conciliar documentación RST y PlantUML, evidencias, backlog y registros cuando aplique; distinguir AS-IS, experimentos y TO-BE. Registrar verificaciones pendientes."
   ]
 }

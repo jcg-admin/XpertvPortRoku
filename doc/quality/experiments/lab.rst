@@ -61,7 +61,7 @@ bibliotecas. Falta un ensayo prolongado en Windows. La prueba no ejecuta
 el formulario, la línea de transcodificación de producción, los EXE
 históricos ni un canal en un televisor.
 
-.. literalinclude:: ../../research/runs/lab.log
+.. literalinclude:: ../../../research/runs/lab.log
    :language: text
 
 Repetición y descriptores
