@@ -893,7 +893,9 @@
   "dependencies": [
     ".agents/tools/workspace.py"
   ],
-  "evidence": [],
+  "evidence": [
+    ".agents/workspace/portal-api/runs/coord-portal-evolution/results.json"
+  ],
   "target_authorities": [
     "doc/project-management/planning/agent-engineering.rst"
   ],

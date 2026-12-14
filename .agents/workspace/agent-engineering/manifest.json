@@ -623,7 +623,9 @@
   "dependencies": [
     ".agents/tools/workspace.py"
   ],
-  "evidence": [],
+  "evidence": [
+    ".agents/workspace/agent-engineering/runs/coord-workspace-migration/portal-replay.json"
+  ],
   "target_authorities": [
     "doc/project-management/planning/agent-engineering.rst",
     "doc/architecture/portal-api/index.rst",
