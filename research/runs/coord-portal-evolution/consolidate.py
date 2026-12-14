@@ -24,6 +24,12 @@ def rel(p):
     return p.relative_to(ROOT).as_posix()
 
 
+# Este generador solo transforma preimágenes documentales congeladas.
+# La conciliación editorial posterior se conserva en el commit de contenido.
+for path in (ROOT/'doc/architecture/portal-api').glob('*.rst'):
+    if 'Evolución 0.2.0' in path.read_text():
+        raise SystemExit('Transición ya aplicada; no duplicar documentación')
+
 # Inventario de procedencia, sin reconstruir URLs operativas ni valores de sesión.
 specs = [
     ('source/a7f19.brs','Api_BuildPortalUrls','Portal','kit, preferencia y población alternativa','URLs ordenadas; alternativa HTTP explícita','E08/E09'),

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "f6bbebc9c33db9e30f0c74693ce0fc9725eea5c5",
+  "source_revision": "7d5f8a95b12642352021c8edf8f602e0ba3a4f93",
   "next_document_id": 172,
   "next_unit_id": 325,
   "documents": [
@@ -3360,12 +3360,12 @@
         {
           "id": "XPR-KU-00316",
           "first": 1,
-          "last": 31,
+          "last": 50,
           "heading": "NET-05 — Ciclo de vida de sesión"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0164",
@@ -3375,12 +3375,12 @@
         {
           "id": "XPR-KU-00317",
           "first": 1,
-          "last": 26,
+          "last": 42,
           "heading": "NET-02 — Configuración del Portal"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0165",
@@ -3390,12 +3390,12 @@
         {
           "id": "XPR-KU-00318",
           "first": 1,
-          "last": 24,
+          "last": 37,
           "heading": "NET-09 — Vistas UML del Portal"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0166",
@@ -3405,12 +3405,12 @@
         {
           "id": "XPR-KU-00319",
           "first": 1,
-          "last": 46,
+          "last": 58,
           "heading": "NET-01 — Destinos externos y procedencia"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0167",
@@ -3420,12 +3420,12 @@
         {
           "id": "XPR-KU-00320",
           "first": 1,
-          "last": 33,
+          "last": 53,
           "heading": "NET-04 — Selección y recuperación de servidores"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0168",
@@ -3435,12 +3435,12 @@
         {
           "id": "XPR-KU-00321",
           "first": 1,
-          "last": 28,
+          "last": 38,
           "heading": "Portal API, External Services and Session Lifecycle"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0169",
@@ -3450,12 +3450,12 @@
         {
           "id": "XPR-KU-00322",
           "first": 1,
-          "last": 26,
+          "last": 48,
           "heading": "NET-06 — OTA, configuración y sesión"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0170",
@@ -3465,12 +3465,12 @@
         {
           "id": "XPR-KU-00323",
           "first": 1,
-          "last": 39,
+          "last": 52,
           "heading": "NET-08 — Contratos de comunicación simulada"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0171",
@@ -3480,12 +3480,12 @@
         {
           "id": "XPR-KU-00324",
           "first": 1,
-          "last": 34,
+          "last": 47,
           "heading": "NET-07 — Fronteras de confianza y datos"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }
