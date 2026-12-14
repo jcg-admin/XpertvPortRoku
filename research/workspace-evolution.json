@@ -1413,8 +1413,8 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2565,8 +2565,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "explicit recovery/evolution adjudication coord-0021"
     },
@@ -2949,8 +2949,8 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "coord-0023 adjudicated evolution; historical bytes preserved"
     },
@@ -2997,8 +2997,8 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
     },
@@ -3069,8 +3069,8 @@
       },
       "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "coord-0025 explicit document evolution; preserve historical object"
     },
@@ -3141,8 +3141,8 @@
       },
       "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "coord-0026 exact historic evidence and authorized evolution"
     },
@@ -3333,8 +3333,8 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "coord-0027 exact historic evidence and independently adjudicated evolution"
     },
@@ -3405,8 +3405,8 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "coord-0028 exact historic evidence and authorized evolution"
     },
@@ -3453,8 +3453,8 @@
       },
       "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "coord-0029 exact historic evidence and authorized evolution"
     },
@@ -3693,8 +3693,8 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 35142,
-        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4"
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
       },
       "basis": "coord-0030 exact historic evidence and authorized evolution"
     },
@@ -3909,10 +3909,82 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 1152,
-        "sha256": "5b8e18a969fa551bf58d2574a65400d7f2847a9515c315cb9bc6500110a6783b"
+        "size": 535,
+        "sha256": "4c51715406d47a7c9f8225c24c7aef57449578c7a49868d124161df6a3434737"
       },
       "basis": "Propuesta exacta de evolución documental; no autorización activa"
+    },
+    {
+      "id": "build-engineering/coord-0030/doc/project_manager/dashboard.rst",
+      "record": {
+        "id": "build-engineering/coord-0030/doc/project_manager/dashboard.rst",
+        "path": "doc/project_manager/dashboard.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 35142,
+        "sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4",
+        "provenance": "coord-0030",
+        "revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/dashboard.rst",
+        "recovery": "git show 86cde62f3a7a3d9eea0bae1fcb62b8e236febc89:doc/project_manager/dashboard.rst",
+        "access": "public"
+      },
+      "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
+      "active": {
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+      },
+      "basis": "Propuesta de transición documental; requiere adjudicación independiente"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-consolidation/doc/engineering/documentation-strategy.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-consolidation/doc/engineering/documentation-strategy.rst",
+        "path": "doc/engineering/documentation-strategy.rst",
+        "type": "rst",
+        "role": "evidencia candidata; no autorización",
+        "size": 4020,
+        "sha256": "b501ba9e722fffda4e265fc9a334e3df7b6fa743eef347e218aab839392fded7",
+        "provenance": "coord-doc-consolidation",
+        "revision": "13b84c86f0bd52ad0156002254e1d4ffc825df86",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/documentation-strategy.rst",
+        "recovery": "git show 13b84c86f0bd52ad0156002254e1d4ffc825df86:doc/engineering/documentation-strategy.rst",
+        "access": "public"
+      },
+      "effective_revision": "13b84c86f0bd52ad0156002254e1d4ffc825df86",
+      "active": {
+        "size": 4593,
+        "sha256": "27a63b89ba81ae2af8981ceee4a903e2ed42c8ec265209f2d435db4d3d296768"
+      },
+      "basis": "Propuesta de transición documental; requiere adjudicación independiente"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-consolidation/doc/engineering/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-consolidation/doc/engineering/index.rst",
+        "path": "doc/engineering/index.rst",
+        "type": "rst",
+        "role": "evidencia candidata; no autorización",
+        "size": 429,
+        "sha256": "dd8553b9a37f79ac1b56cc6e1d0d61349533af8b72ba7c0247fda54d37bc8511",
+        "provenance": "coord-doc-consolidation",
+        "revision": "13b84c86f0bd52ad0156002254e1d4ffc825df86",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/index.rst",
+        "recovery": "git show 13b84c86f0bd52ad0156002254e1d4ffc825df86:doc/engineering/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "13b84c86f0bd52ad0156002254e1d4ffc825df86",
+      "active": {
+        "size": 584,
+        "sha256": "d1c6f4b1c4dc0956a82d3f25312f7c4d1ae3cfee020a746e33f1f5f94f351807"
+      },
+      "basis": "Propuesta de transición documental; requiere adjudicación independiente"
     }
   ]
 }
