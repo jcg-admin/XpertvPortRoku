@@ -1,0 +1,98 @@
+{
+  "checkpoint": "worker-02-inc-0015",
+  "state": "private_local_recoverable_held_bld07",
+  "archive_sha256": "a0a48367d94b0c26bac0c4a440a6b51230327042f7c805da6937630e91f8c7cd",
+  "archive_bytes": 114660,
+  "bundle": {
+    "path": "worker-02-inc-0015.bundle",
+    "sha256": "eb65b3e0ce2bda55c7ebaa7b1a857d22eda52579d567a0367eb924c86915df0c",
+    "size_bytes": 87286,
+    "prerequisite": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+    "ref": "refs/heads/worker-02-inc-0015",
+    "access": "private local; BLD07 held"
+  },
+  "members": 7,
+  "checksums_verified": 6,
+  "parent_git": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+  "head": "b1a8a473b54813fa962b46c4493900d1f77604de",
+  "tree": "59a30a52ecea64c7e2dc345449dceef453581866",
+  "commits": [
+    "bbe91d368245a887b5d52918a93f140b5edcb130",
+    "b1a8a473b54813fa962b46c4493900d1f77604de"
+  ],
+  "postimages_verified": 45,
+  "preimages_verified": 2,
+  "bundle_verified": true,
+  "new_commit_absent_before_recovery": true,
+  "independent_recovery": true,
+  "git_fsck": "pass",
+  "clean": true,
+  "evidence_manifest_verified": 42,
+  "zip_fixture_hashes_reproduced": 16,
+  "publication_gate": {
+    "state": "HELD_LOCAL_ONLY",
+    "active_authority": "XPR-COORD-0030-BLD07",
+    "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+    "verifier_sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771",
+    "active_workspace_check": {
+      "activities": 12,
+      "records": 988,
+      "exit": 0
+    },
+    "path_admission_checked": 45,
+    "rejected": [
+      {
+        "path": "research/worker02/inc-0015/DeflateBoundaryProbe.cs",
+        "sha256": "af1be78e7bf5dc1ddc6d90c6abbbae005e884803908219f55b810e0ac0014e6a",
+        "size_bytes": 1755,
+        "git_blob": "ea5710c78225684eeafc342aa76be58b271ae208",
+        "reason": "material no publicable research/worker02/inc-0015/DeflateBoundaryProbe.cs"
+      },
+      {
+        "path": "research/worker02/inc-0015/bridge-new/BridgeDirected.cs",
+        "sha256": "cf4302cc42e6caf18d8ac33f2fc84f3bf597becd1e025449892adfe59878b88d",
+        "size_bytes": 46492,
+        "git_blob": "b5d70352e151c1ea02751d3671a45e03e3a195bb",
+        "reason": "material no publicable research/worker02/inc-0015/bridge-new/BridgeDirected.cs"
+      },
+      {
+        "path": "research/worker02/inc-0015/green-update/InstallerUpdateDirected.cs",
+        "sha256": "4d93fe80d546f9e42e97514511b8cbfe81b64f924ccab00e9c6460c4760f5e36",
+        "size_bytes": 28681,
+        "git_blob": "27a33392c81448b85414a37a2f9bb90c18a5e2cd",
+        "reason": "material no publicable research/worker02/inc-0015/green-update/InstallerUpdateDirected.cs"
+      },
+      {
+        "path": "research/worker02/inc-0015/publication-regression/InstallerUpdateDirected.cs",
+        "sha256": "1e6acff395d90da04190e174b76f24e087c03a997fe9ef398aace1973c8da72a",
+        "size_bytes": 27286,
+        "git_blob": "7f800d44874b62a568b084c32505b81e1bf8f9e6",
+        "reason": "material no publicable research/worker02/inc-0015/publication-regression/InstallerUpdateDirected.cs"
+      },
+      {
+        "path": "research/worker02/inc-0015/red-update/InstallerUpdateDirected.cs",
+        "sha256": "97cbd168a5e6530ca536148298ab243dd1eaac468c2c0d78884f0d778317fa0a",
+        "size_bytes": 28089,
+        "git_blob": "a34f902646ee85152d44cbfc1c08b9f026652ee1",
+        "reason": "material no publicable research/worker02/inc-0015/red-update/InstallerUpdateDirected.cs"
+      },
+      {
+        "path": "research/worker02/inc-0015/refactor-update/InstallerUpdateDirected.cs",
+        "sha256": "dfb7cba0104e963eaa570506c46cd0fd664b76de8538be427671453417af4740",
+        "size_bytes": 28709,
+        "git_blob": "8d00f5d2aab516a5c7f2f363dfcf20a3417e00d6",
+        "reason": "material no publicable research/worker02/inc-0015/refactor-update/InstallerUpdateDirected.cs"
+      },
+      {
+        "path": "research/worker02/inc-0015/zip/InstallerUpdateDirected.cs",
+        "sha256": "4d93fe80d546f9e42e97514511b8cbfe81b64f924ccab00e9c6460c4760f5e36",
+        "size_bytes": 28681,
+        "git_blob": "27a33392c81448b85414a37a2f9bb90c18a5e2cd",
+        "reason": "material no publicable research/worker02/inc-0015/zip/InstallerUpdateDirected.cs"
+      }
+    ],
+    "scope": "Executed active publishable() for every changed path; not a full integrated candidate workspace run. No publication or self-authorization.",
+    "required_decision": "Independent review of exact new C# sources and applicable historical transitions before institutional publication."
+  },
+  "scope": "Local Git recovery and fixture identity regeneration, not a repeat of runtime tests. No archive upload."
+}

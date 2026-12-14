@@ -1,0 +1,48 @@
+{
+  "state": "candidate_not_authorized",
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "prior_joint": "76edd2937c9b546e3c4efe7840a3e478a812c2d7",
+  "received_head": "510cd22fbec4db40d01f155efb8811b284abccc0",
+  "worker01": {
+    "head": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+    "archive_sha256": "2a70dfd5a3f51791f67fc7eb17936e41ba136ff6f8d72eb3152154b77300927e",
+    "verified_postimages": 80,
+    "verified_preimages": 3,
+    "characterizations": 6,
+    "conforming": 8,
+    "observations": 58,
+    "evidence_tests": 11,
+    "instruction_note": "build_authority and intake match correct 1.0.1 SHA; top-level instruction_sha256 is inherited unchanged from inc-0015, preserve and flag for normalization"
+  },
+  "worker02": {
+    "latest_merged": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+    "reported_head": "b1a8a473b54813fa962b46c4493900d1f77604de",
+    "state": "controls_only_delta_not_recovered",
+    "declared_rejected_sources": 7,
+    "verified_parent_preimages": 2,
+    "declared_postimages_not_verified": 45,
+    "documents": {
+      "xpr-worker-02-inc-0015-delta-manifest.json": "460c48f2e2f23a54a892b2803e5d005db6e70f8dcbd02822bc64dc264ffb3394",
+      "xpr-worker-02-inc-0015-result-contract.json": "203bd1ffb03bd6432756017f75d9ee8734bce28e820dcfb1f9dfb687f8c9a77e",
+      "xpr-worker-02-inc-0015-adjudication.json": "75e4eaaedb97f5f4484c8c62fa4f59b5fb854424e095e86dd0b0f45267751077",
+      "xpr-worker-02-inc-0015-verification.json": "b998b1536da854da199b7a098ce3e5f608623ac2424d8963ce9f5b6f549e4d3a"
+    }
+  },
+  "worker03": {
+    "head": "856b4da2b4b11b06084ee1670695b9dc7c52f908",
+    "archive_sha256": "b1f0c158661fe7db86eccb0c9d07112a24fa6658c8c481cdfcd964ae8bac84fa",
+    "verified_postimages": 28,
+    "characterizations": 35,
+    "red_failures": 6,
+    "green": 7,
+    "regression": 54,
+    "patch_state": "verified_in_isolated_copy_not_applied",
+    "environment_incident": "4 failures with inherited NODE_PATH; 54 pass after clearing it only for test subprocess"
+  },
+  "limits": [
+    "No canonical promotion, no active BLD07 authorization, no new Worker instructions",
+    "No PE, native Windows/Roku, OTA or shared activation",
+    "W02 inc-0015 unavailable; private material not admitted",
+    "No documentation migration; no Sphinx/PlantUML rendering"
+  ]
+}

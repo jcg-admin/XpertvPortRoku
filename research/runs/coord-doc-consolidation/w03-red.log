@@ -1,0 +1,58 @@
+======================================================================
+FAIL: test_reject_ambiguous_document (test_candidate.Contract.test_reject_ambiguous_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/doc-consolidation/w03-patch-review/research/worker03/inc-0013/test_candidate.py", line 25, in test_reject_ambiguous_document
+    with self.assertRaises(ValueError): op.load_approval(p,digest(raw))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_duplicate_inventory_rows (test_candidate.Contract.test_reject_duplicate_inventory_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/doc-consolidation/w03-patch-review/research/worker03/inc-0013/test_candidate.py", line 34, in test_reject_duplicate_inventory_rows
+    with self.assertRaises(ValueError): ac.selected(plan,['fixture'])
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_duplicate_lot_membership (test_candidate.Contract.test_reject_duplicate_lot_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/doc-consolidation/w03-patch-review/research/worker03/inc-0013/test_candidate.py", line 38, in test_reject_duplicate_lot_membership
+    with self.assertRaises(ValueError): ac.selected(plan,['fixture'])
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_mutation_during_cli_probe_before_export (test_candidate.Contract.test_reject_mutation_during_cli_probe_before_export)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/doc-consolidation/w03-patch-review/research/worker03/inc-0013/test_candidate.py", line 73, in test_reject_mutation_during_cli_probe_before_export
+    with self.assertRaises(ValueError): na.exports({'activation':{'brs':record}})
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_nonobject_document (test_candidate.Contract.test_reject_nonobject_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/doc-consolidation/w03-patch-review/research/worker03/inc-0013/test_candidate.py", line 29, in test_reject_nonobject_document
+    with self.assertRaises(ValueError): op.load_approval(p,digest(raw))
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_swap_before_cli_probe (test_candidate.Contract.test_reject_swap_before_cli_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/doc-consolidation/w03-patch-review/research/worker03/inc-0013/test_candidate.py", line 56, in test_reject_swap_before_cli_probe
+    with self.assertRaises(ValueError): na.exports({'activation':{'brs':record}})
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.010s
+
+FAILED (failures=6)

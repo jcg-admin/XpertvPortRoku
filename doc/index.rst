@@ -5,6 +5,7 @@ XpertvPortRoku
    :maxdepth: 2
 
    project_manager/index
+   engineering/index
    channel/baseline
    channel/flows
    channel/network
