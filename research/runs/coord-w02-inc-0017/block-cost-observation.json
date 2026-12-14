@@ -1,0 +1,77 @@
+{
+  "scope": "CoreCLR end-to-end process elapsed; synthetic empty fixed blocks; not a worst-case bound or native benchmark",
+  "cases": [
+    {
+      "blocks": 1,
+      "compressed_bytes": 2,
+      "expanded_bytes": 0,
+      "sha256": "9b4fb24edd6d1d8830e272398263cdbf026b97392cc35387b991dc0248a628f9",
+      "logical_bits": 10,
+      "expected": true,
+      "accepted": true,
+      "elapsed_seconds": 0.073983
+    },
+    {
+      "blocks": 1024,
+      "compressed_bytes": 1280,
+      "expanded_bytes": 0,
+      "sha256": "b10bf66604e48f1f910d8627e1863d6db8c165b281d1fb15ed03ac1c94332a2d",
+      "logical_bits": 10240,
+      "expected": true,
+      "accepted": true,
+      "elapsed_seconds": 0.059493
+    },
+    {
+      "blocks": 16384,
+      "compressed_bytes": 20480,
+      "expanded_bytes": 0,
+      "sha256": "0d55c168ddc682e516eaeadc06855041550539ffc8773cb409b69c3456de393e",
+      "logical_bits": 163840,
+      "expected": true,
+      "accepted": true,
+      "elapsed_seconds": 0.049661
+    },
+    {
+      "blocks": 262144,
+      "compressed_bytes": 327680,
+      "expanded_bytes": 0,
+      "sha256": "96b2c66d13089a8d4e6dc4f8787c914f433cc54e89936d646ce357ec0582f01e",
+      "logical_bits": 2621440,
+      "expected": true,
+      "accepted": true,
+      "elapsed_seconds": 0.114715
+    },
+    {
+      "blocks": 1048576,
+      "compressed_bytes": 1310720,
+      "expanded_bytes": 0,
+      "sha256": "0244fb5bcd51e6b11a75bb7d81bdf9c25973416f4d8deecfa313fb118b5770a5",
+      "logical_bits": 10485760,
+      "expected": true,
+      "accepted": true,
+      "elapsed_seconds": 0.237309
+    }
+  ],
+  "negative": [
+    {
+      "case": "wrong-crc",
+      "sha256": "b10bf66604e48f1f910d8627e1863d6db8c165b281d1fb15ed03ac1c94332a2d",
+      "result": "crc-or-length"
+    },
+    {
+      "case": "wrong-expanded-length",
+      "sha256": "b10bf66604e48f1f910d8627e1863d6db8c165b281d1fb15ed03ac1c94332a2d",
+      "result": "expanded-length"
+    },
+    {
+      "case": "trailing-byte",
+      "sha256": "e12519bead2b039d51d275846ce68a3f28eae0f43e3d5f2effb07bcbe041b5f2",
+      "result": "trailing-bytes"
+    },
+    {
+      "case": "truncated-eob",
+      "sha256": "f1d0263fdb13f74b443d2a92ef5142117efbc1f723d5b92fbcfd19174423ec04",
+      "result": "truncated"
+    }
+  ]
+}

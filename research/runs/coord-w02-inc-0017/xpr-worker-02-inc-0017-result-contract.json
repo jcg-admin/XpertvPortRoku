@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0.0",
+  "assignment_id": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "branch": "worker-02-reexecution-from-inc-0014",
+  "integrated_reference": {
+    "id": "xpr-integrated-0029",
+    "checkpoint": "coord-0031",
+    "head": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "tree": "4e6214b6369f78540a16a0b32988fffae8448617",
+    "reference_only": true
+  },
+  "canonical_promotion": false,
+  "responsibilities": [
+    {
+      "id": "D01",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D02",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D03",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D04",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D05",
+      "state": "partially_verified"
+    }
+  ],
+  "methods": {
+    "historical_total": 164,
+    "L5": 130,
+    "priority_L5": 27,
+    "preserved_L6": 34,
+    "new_L6_promotions": 0
+  },
+  "checkpoint": "worker-02-inc-0017",
+  "parent": "worker-02-inc-0016",
+  "parent_git": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+  "git_head": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+  "git_tree": "989a59ef38d461de36883f855c90fcfd2e53f107",
+  "control": "XPR-COORD-W02-QUALIFICATION-0001",
+  "instruction_version": "1.0.0",
+  "historical_unavailable_checkpoint": "worker-02-inc-0015",
+  "coordinator_acceptance": "pending",
+  "status": "partially_verified",
+  "change_counts": {
+    "add": 19,
+    "modify": 0,
+    "delete": 0
+  },
+  "parent_archive_sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+  "tests": {
+    "DSK01": {
+      "new_directed_contract_failures": 2,
+      "scenarios": [
+        "revoke-after-check",
+        "replace-after-check"
+      ],
+      "scope": "extracted CoreCLR instrumented provider thread; no current trusted provider or natural race claimed",
+      "status": "open atomicity; no product change"
+    },
+    "DSK02": {
+      "fixtures": 350,
+      "new": 338,
+      "regressions": 12,
+      "expected_accept": 91,
+      "expected_reject": 259,
+      "red_matches": 232,
+      "green_matches": 350,
+      "net48_diagnostic_compile_pass": 1,
+      "coreclr_compile_pass": 1,
+      "native_net48_executed": 0,
+      "population_sha256": "fb3ef1b6db16786ed923fdac6016405d4a8b6690e0d29a05b1f2364cac3b68de",
+      "source_sha256": "c7c3f041664409e1b44df953227a21634e0645d756120efdb9e246120ac4e75d",
+      "status": "experimental candidate; no production reader replacement"
+    },
+    "DSK03": {
+      "new_contract_pass": 1,
+      "scenario": "retained result after successor stop; stale SID stop 409; no owner revival",
+      "scope": "CoreCLR adapted, FFmpeg synthetic, loopback; no protocol change"
+    },
+    "DSK04": {
+      "profiles": 4,
+      "prior_STA_identities": 5,
+      "native_obligations": 8,
+      "native_executed": 0,
+      "status": "matrix by source/profile/resource/medium; native build and execution pending"
+    }
+  },
+  "production_changes": [],
+  "document_changes": [
+    {
+      "path": "research/worker02/inc-0017/README.rst",
+      "scope": "worker evidence only"
+    }
+  ],
+  "quality_gates": {
+    "BLD07": {
+      "active_policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+      "active_verifier_sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771",
+      "path_pass": 16,
+      "held_paths": 3,
+      "full_delta_publication": "held; no route pass treated as institutional incorporation"
+    },
+    "git_fsck": "pass",
+    "git_gate": "pass",
+    "checksums": "18/18",
+    "postimages": "19/19",
+    "population_sha256_identities": "350/350"
+  },
+  "products": {
+    "private_delta": {
+      "name": "xpr-worker-02-inc-0017-private-delta.bundle",
+      "bytes": 4565222,
+      "sha256": "baa5809031eccb70401e7dd89829f2e80d8336c46bff5096ca341218aa279eb5",
+      "library_path": "/XPR-Private-Custody/worker-02/inc-0017/xpr-worker-02-inc-0017-private-delta.bundle",
+      "library_file_id": "libfile_df0fd915010881919418b1350f74a7e5",
+      "folder_id": "6b1f76f29f188191b3e74a8f9b2ecde7",
+      "autonomous": false,
+      "prerequisite": {
+        "checkpoint": "worker-02-inc-0016",
+        "git_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+        "library_path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+        "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+        "bytes": 6347575
+      },
+      "enumeration_pass": true,
+      "rematerialization_pass": true,
+      "binary_equality_pass": true,
+      "independent_recovery_pass": true,
+      "sharing_actions_performed": false,
+      "acl_limit": "Effective complete ACL not auditable. No sharing action performed.",
+      "scope": "private-purpose custody, not institutional publication"
+    },
+    "distribution": null
+  },
+  "persistent_custody": {
+    "name": "xpr-worker-02-inc-0017-private-delta.bundle",
+    "bytes": 4565222,
+    "sha256": "baa5809031eccb70401e7dd89829f2e80d8336c46bff5096ca341218aa279eb5",
+    "library_path": "/XPR-Private-Custody/worker-02/inc-0017/xpr-worker-02-inc-0017-private-delta.bundle",
+    "library_file_id": "libfile_df0fd915010881919418b1350f74a7e5",
+    "folder_id": "6b1f76f29f188191b3e74a8f9b2ecde7",
+    "autonomous": false,
+    "prerequisite": {
+      "checkpoint": "worker-02-inc-0016",
+      "git_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+      "library_path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+      "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+      "bytes": 6347575
+    },
+    "enumeration_pass": true,
+    "rematerialization_pass": true,
+    "binary_equality_pass": true,
+    "independent_recovery_pass": true,
+    "sharing_actions_performed": false,
+    "acl_limit": "Effective complete ACL not auditable. No sharing action performed.",
+    "scope": "private-purpose custody, not institutional publication"
+  },
+  "limitations": [
+    "No Windows/native net48/STA execution.",
+    "No ZIP end-to-end integration, adversarial CPU cost or full RFC conformance established.",
+    "RED/ GREEN compared diagnostic reader and experimental scanner; no separate REFACTOR stage claimed.",
+    "Diagnostic assembly identities recorded; binaries remain temporary, no distribution produced.",
+    "No concurrent provider atomicity correction or new root of trust; Windows handle ownership pending.",
+    "No effective ACL audit; no share.",
+    "No X01, X02 closure, X03 closure, N4 integral, N5, canonical promotion."
+  ],
+  "dependencies": {
+    "DSK02": "independent review, full ZIP integration and resource cost; native net48",
+    "DSK01": "provider/selection linearization and Windows handles",
+    "DSK03": "coordination protocol reconciliation",
+    "DSK04": "native qualification medium and reserved authorization"
+  }
+}

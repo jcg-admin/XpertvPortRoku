@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "assignment_id": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "branch": "worker-02-reexecution-from-inc-0014",
+  "integrated_reference": {
+    "id": "xpr-integrated-0029",
+    "checkpoint": "coord-0031",
+    "head": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "tree": "4e6214b6369f78540a16a0b32988fffae8448617",
+    "reference_only": true
+  },
+  "canonical_promotion": false,
+  "responsibilities": [
+    {
+      "id": "D01",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D02",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D03",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D04",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D05",
+      "state": "partially_verified"
+    }
+  ],
+  "methods": {
+    "historical_total": 164,
+    "L5": 130,
+    "priority_L5": 27,
+    "preserved_L6": 34,
+    "new_L6_promotions": 0
+  },
+  "checkpoint": "worker-02-inc-0017",
+  "parent": "worker-02-inc-0016",
+  "parent_git": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+  "git_head": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+  "git_tree": "989a59ef38d461de36883f855c90fcfd2e53f107",
+  "control": "XPR-COORD-W02-QUALIFICATION-0001",
+  "instruction_version": "1.0.0",
+  "historical_unavailable_checkpoint": "worker-02-inc-0015",
+  "coordinator_acceptance": "pending",
+  "status": "partially_verified",
+  "independent_recovery": {
+    "head": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+    "tree": "989a59ef38d461de36883f855c90fcfd2e53f107",
+    "parent": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+    "commits": 78,
+    "tracked_files": 849,
+    "clean": true,
+    "strict_fsck": "pass",
+    "postimages": 19,
+    "preimages": 0,
+    "checksums": 18,
+    "population_identities": 350,
+    "medium": "already independently recovered parent inc-0016 + newly recovered Library differential bundle"
+  },
+  "publication_gate": {
+    "active_policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+    "active_verifier_sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771",
+    "path_pass": 16,
+    "held_paths": 3,
+    "full_delta_publication": "held; no route pass treated as institutional incorporation"
+  },
+  "private_delta": {
+    "name": "xpr-worker-02-inc-0017-private-delta.bundle",
+    "bytes": 4565222,
+    "sha256": "baa5809031eccb70401e7dd89829f2e80d8336c46bff5096ca341218aa279eb5",
+    "library_path": "/XPR-Private-Custody/worker-02/inc-0017/xpr-worker-02-inc-0017-private-delta.bundle",
+    "library_file_id": "libfile_df0fd915010881919418b1350f74a7e5",
+    "folder_id": "6b1f76f29f188191b3e74a8f9b2ecde7",
+    "autonomous": false,
+    "prerequisite": {
+      "checkpoint": "worker-02-inc-0016",
+      "git_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+      "library_path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+      "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+      "bytes": 6347575
+    },
+    "enumeration_pass": true,
+    "rematerialization_pass": true,
+    "binary_equality_pass": true,
+    "independent_recovery_pass": true,
+    "sharing_actions_performed": false,
+    "acl_limit": "Effective complete ACL not auditable. No sharing action performed.",
+    "scope": "private-purpose custody, not institutional publication"
+  },
+  "checks": {
+    "bundle_requires_parent": true,
+    "delta_binary_equality": true,
+    "git_gate": true,
+    "git_remote_absent": true,
+    "product_changes": 0
+  },
+  "scope": "recovery verification, not independent technical replay by Coordination"
+}

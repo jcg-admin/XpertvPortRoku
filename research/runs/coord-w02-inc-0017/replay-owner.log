@@ -1,0 +1,7 @@
+DSK01 revoke-after-check contract_failure
+DSK01 replace-after-check contract_failure
+127.0.0.1 - - [14/Dec/2026 05:06:16] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 05:06:16] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 05:06:17] "GET /fixture.mkv HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 05:06:17] "GET /fixture.mkv HTTP/1.1" 200 -
+DSK03 {'exit': 0, 'stdout': 'Solicitud Roku (1 fuentes)\nListo [libx264]\nSolicitud Roku (1 fuentes)\nListo [libx264]\nPASS DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP\n', 'stderr': '', 'fixture_disconnects': 0}

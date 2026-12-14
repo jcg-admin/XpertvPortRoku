@@ -1,0 +1,113 @@
+{
+  "control": "XPR-COORD-RECEIPT-W02-0017",
+  "verdict": "RECEIVED_AND_REPRODUCED_PRIVATE_CUSTODY",
+  "worker_checkpoint": "worker-02-inc-0017",
+  "parent": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+  "head": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+  "tree": "989a59ef38d461de36883f855c90fcfd2e53f107",
+  "assignment_verified": true,
+  "authority_verified": true,
+  "originals": [
+    {
+      "name": "XPR-COORD-01-worker-02-inc-0017-handoff.md",
+      "bytes": 3526,
+      "sha256": "50035d16d286e0c1d15561a01e1198254143607b8ff400ae64a91a5aa9f507eb"
+    },
+    {
+      "name": "xpr-worker-02-inc-0017-delta-manifest.json",
+      "bytes": 10647,
+      "sha256": "c5a2aa1b61266b04fd38efe73f5c74b57de62932561d239086e2d01525d74381"
+    },
+    {
+      "name": "xpr-worker-02-inc-0017-private-delta.bundle",
+      "bytes": 4565222,
+      "sha256": "baa5809031eccb70401e7dd89829f2e80d8336c46bff5096ca341218aa279eb5"
+    },
+    {
+      "name": "xpr-worker-02-inc-0017-result-contract.json",
+      "bytes": 7036,
+      "sha256": "00da425088c4790d3faf28e5ce4c5d84437ae9e088114ec2f0d9351d54156f27"
+    },
+    {
+      "name": "xpr-worker-02-inc-0017-verification.json",
+      "bytes": 3780,
+      "sha256": "50dfbf1187f44ff95e4130d2c30f3e06234505a467c07f479eb9764429911293"
+    }
+  ],
+  "parent_bundle": {
+    "checkpoint": "worker-02-inc-0016",
+    "git_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+    "library_path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+    "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+    "bytes": 6347575
+  },
+  "postimages": 19,
+  "preimages": 0,
+  "checksums": 18,
+  "population_identities": 350,
+  "commits": 78,
+  "files": 849,
+  "product_changes": 0,
+  "private_review_head": "5c54c21df91356cd0855e2b492f8322263aabf20",
+  "private_review_tree": "fd09e647f7d63b125273edb53bca239e3fb871b6",
+  "independent_replay": {
+    "deflate_stats": {
+      "all": {
+        "total": 350,
+        "expected_accept": 91,
+        "baseline_matches": 232,
+        "candidate_matches": 350
+      },
+      "regression": {
+        "total": 12,
+        "expected_accept": 3,
+        "baseline_matches": 7,
+        "candidate_matches": 12
+      },
+      "directed": {
+        "total": 18,
+        "expected_accept": 8,
+        "baseline_matches": 14,
+        "candidate_matches": 18
+      },
+      "generated": {
+        "total": 320,
+        "expected_accept": 80,
+        "baseline_matches": 211,
+        "candidate_matches": 320
+      }
+    },
+    "byte_identical": [
+      "population.json",
+      "red.json",
+      "green.json",
+      "results.json",
+      "installer/InstallerUpdateDirected.cs",
+      "bridge/BridgeDirected.cs"
+    ],
+    "atomicity_failures": 2,
+    "atomicity_case_results_equal": true,
+    "bridge_contract_pass": true,
+    "bridge_original_fixture_sha256": "ff8d7c677abefa38b1103c4bc5fb16096ce238b5a3123ea35564da03467f2833",
+    "bridge_replay_fixture_sha256": "7821a21d711f81daae740e959697104c944b9c928951bd8d91d908499186d2f2",
+    "bridge_original_disconnects": 1,
+    "bridge_replay_disconnects": 0,
+    "native_identity_review": "native-identity-review.json",
+    "block_cost_review": "block-cost-observation.json"
+  },
+  "adjudication": {
+    "DSK01": "open: provider/selection/publication linearization; no new trust root",
+    "DSK02": "experimental candidate accepted; ZIP composition, bounded work and native execution pending",
+    "DSK03": "bounded contract passed with regenerated synthetic fixture; no protocol change",
+    "DSK04": "static identity review only",
+    "BLD07": "16 pass by path, 3 exact reviewed C# held; no policy change",
+    "custody": "verified from Library; complete effective ACL not auditable",
+    "common_integration": "controls only"
+  },
+  "limits": [
+    "No native net48 or Windows/STA execution, no distribution or promotion.",
+    "Bridge replay used equivalent synthetic media of different SHA-256; disconnect count differs, not byte-identical full replay.",
+    "Cost observation includes process startup and base64; no adversarial bound or SLA.",
+    "Parent inc-0016 contains 22 held paths; authentic lineage remains separate."
+  ]
+}

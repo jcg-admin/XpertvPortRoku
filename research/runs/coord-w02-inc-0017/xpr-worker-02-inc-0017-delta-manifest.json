@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0.0",
+  "assignment_id": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "branch": "worker-02-reexecution-from-inc-0014",
+  "integrated_reference": {
+    "id": "xpr-integrated-0029",
+    "checkpoint": "coord-0031",
+    "head": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "tree": "4e6214b6369f78540a16a0b32988fffae8448617",
+    "reference_only": true
+  },
+  "canonical_promotion": false,
+  "responsibilities": [
+    {
+      "id": "D01",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D02",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D03",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D04",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D05",
+      "state": "partially_verified"
+    }
+  ],
+  "methods": {
+    "historical_total": 164,
+    "L5": 130,
+    "priority_L5": 27,
+    "preserved_L6": 34,
+    "new_L6_promotions": 0
+  },
+  "checkpoint": "worker-02-inc-0017",
+  "parent": "worker-02-inc-0016",
+  "parent_git": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+  "git_head": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+  "git_tree": "989a59ef38d461de36883f855c90fcfd2e53f107",
+  "control": "XPR-COORD-W02-QUALIFICATION-0001",
+  "instruction_version": "1.0.0",
+  "historical_unavailable_checkpoint": "worker-02-inc-0015",
+  "coordinator_acceptance": "pending",
+  "status": "partially_verified",
+  "change_counts": {
+    "add": 19,
+    "modify": 0,
+    "delete": 0
+  },
+  "entries": [
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/DeflateLogicalProbe.cs",
+      "before": null,
+      "after": {
+        "bytes": 8465,
+        "sha256": "c7c3f041664409e1b44df953227a21634e0645d756120efdb9e246120ac4e75d",
+        "git_blob": "00e9fcb390a4107547cd7c61b0773f803b4881fe"
+      },
+      "path_admission": "held",
+      "reason": "material no publicable research/worker02/inc-0017/DeflateLogicalProbe.cs"
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/README.rst",
+      "before": null,
+      "after": {
+        "bytes": 4015,
+        "sha256": "217a9e0f16f84756ed58452162429b23f1f7a050a8402b310e9d62c7c939a145",
+        "git_blob": "1fc49372c81e515e0640f49149da101137c7718c"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/bridge/BridgeDirected-compile.log",
+      "before": null,
+      "after": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/bridge/BridgeDirected.cs",
+      "before": null,
+      "after": {
+        "bytes": 46353,
+        "sha256": "0a1e22d24da77582d08a406de4c89b0472b6b5f87fe6fa573c24310714fbbcd1",
+        "git_blob": "25c922d99fd3e6f0ef1ab8c2aca5ef27be9a2858"
+      },
+      "path_admission": "held",
+      "reason": "material no publicable research/worker02/inc-0017/bridge/BridgeDirected.cs"
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/bridge/BridgeDirected.runtimeconfig.json",
+      "before": null,
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/bridge-boundaries.json",
+      "before": null,
+      "after": {
+        "bytes": 20688,
+        "sha256": "29b99308b11e998638bbcc089aac16f5c07063fcc1c09f304646f0bb9990582a",
+        "git_blob": "cd90789a460523d29c9b469ed9384856f9802fde"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/checksums.sha256",
+      "before": null,
+      "after": {
+        "bytes": 1680,
+        "sha256": "73b88b0824dd43e89eb0c401f81929e93bcc4a5864bd25ad7eaf064c456c19d2",
+        "git_blob": "13d2d84a84c346d3d26312d2b7e571acd43125c0"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/green.json",
+      "before": null,
+      "after": {
+        "bytes": 28515,
+        "sha256": "94e7921889af205e35940a26bc28d603db00e0ac6879a9c04a661c0657795a86",
+        "git_blob": "b75d66d2dc71766ce7b401a5286edc3f68c1dfa8"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/installer/InstallerUpdateDirected-compile.log",
+      "before": null,
+      "after": {
+        "bytes": 275,
+        "sha256": "77e9e6f2beecf15c7a52f9e5891defb3ca6071098e7139def4451cd6a1a7a63d",
+        "git_blob": "d5dc7c3a085733ac69dc7be89246e4f88b09b987"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/installer/InstallerUpdateDirected.cs",
+      "before": null,
+      "after": {
+        "bytes": 30145,
+        "sha256": "92c47b8adc70b1d70719b072cdf4da907c6aeaf4f2e2db6d4730030f8eb3fb8e",
+        "git_blob": "daa8b1e17a1f95a4449daec53d66bb6741b9ede4"
+      },
+      "path_admission": "held",
+      "reason": "material no publicable research/worker02/inc-0017/installer/InstallerUpdateDirected.cs"
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/installer/InstallerUpdateDirected.runtimeconfig.json",
+      "before": null,
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/installer-boundaries.json",
+      "before": null,
+      "after": {
+        "bytes": 22075,
+        "sha256": "eb541cd70546a23a29cdaa4fa00f64f8f1065bbc7f50448d40ba0ef8645c2d7c",
+        "git_blob": "bf98d6a3f76c8cddbe982b8d4fb0d0447827f09a"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/native-obligations.json",
+      "before": null,
+      "after": {
+        "bytes": 9760,
+        "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+        "git_blob": "078db8863b23a860dd606dd51f122e5fb59c63da"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/population.json",
+      "before": null,
+      "after": {
+        "bytes": 6677948,
+        "sha256": "fb3ef1b6db16786ed923fdac6016405d4a8b6690e0d29a05b1f2364cac3b68de",
+        "git_blob": "74dbba9918087fe495f0eb9824160646ced271ef"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/prepare_native_matrix.py",
+      "before": null,
+      "after": {
+        "bytes": 4536,
+        "sha256": "57e8bb39557446e30eaaa6b6ae321705fafa8e5b3ffbe6211a14547cb3555f92",
+        "git_blob": "71b6206a9c3b8ef722774c17a847fdf895e37634"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/red.json",
+      "before": null,
+      "after": {
+        "bytes": 27057,
+        "sha256": "a0f5b9d4394fdd042a47201684b2eb24372981bef5d239d29df234b24f7ceefb",
+        "git_blob": "5564185dc81903e65101e8fb98c437de32d89540"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/results.json",
+      "before": null,
+      "after": {
+        "bytes": 114935,
+        "sha256": "d6540a86adea245478f9fb21c09c219e02614911080644ef39ee9fdb6cf48467",
+        "git_blob": "d40882add2df5e0c7a540370988861442f6e0a79"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/run_logical.py",
+      "before": null,
+      "after": {
+        "bytes": 7412,
+        "sha256": "2da8bece2f44ab76bdcb404199ae7df319e81bda18c6c955818333ac932b9938",
+        "git_blob": "5a4e8358b3d42fe50c54a08f0b99e4ac2eb9260c"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    },
+    {
+      "status": "A",
+      "path": "research/worker02/inc-0017/run_owner_boundaries.py",
+      "before": null,
+      "after": {
+        "bytes": 6460,
+        "sha256": "1f06cf4b495e36aa0036be58df2539b46b56dd9d080e27f422eb7c7dcab4847a",
+        "git_blob": "532d6974fb6fdbf9641acf59cd3bb2f8cc857af1"
+      },
+      "path_admission": "path_pass",
+      "reason": null
+    }
+  ],
+  "parent_custody": {
+    "checkpoint": "worker-02-inc-0016",
+    "git_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+    "library_path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+    "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+    "bytes": 6347575
+  },
+  "private_delta": {
+    "name": "xpr-worker-02-inc-0017-private-delta.bundle",
+    "bytes": 4565222,
+    "sha256": "baa5809031eccb70401e7dd89829f2e80d8336c46bff5096ca341218aa279eb5",
+    "library_path": "/XPR-Private-Custody/worker-02/inc-0017/xpr-worker-02-inc-0017-private-delta.bundle",
+    "library_file_id": "libfile_df0fd915010881919418b1350f74a7e5",
+    "folder_id": "6b1f76f29f188191b3e74a8f9b2ecde7",
+    "autonomous": false,
+    "prerequisite": {
+      "checkpoint": "worker-02-inc-0016",
+      "git_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+      "library_path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+      "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+      "bytes": 6347575
+    },
+    "enumeration_pass": true,
+    "rematerialization_pass": true,
+    "binary_equality_pass": true,
+    "independent_recovery_pass": true,
+    "sharing_actions_performed": false,
+    "acl_limit": "Effective complete ACL not auditable. No sharing action performed.",
+    "scope": "private-purpose custody, not institutional publication"
+  },
+  "checksums_file": "research/worker02/inc-0017/checksums.sha256",
+  "checksums_count": 18
+}

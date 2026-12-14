@@ -1,0 +1,10 @@
+{
+  "parent": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+  "profiles": 4,
+  "prior_probes": 5,
+  "obligations": 8,
+  "reference_assemblies_verified": 8,
+  "source_declaration_resource_identity_records": 16,
+  "native_executed": 0,
+  "scope": "Identity review, no product build or native execution."
+}

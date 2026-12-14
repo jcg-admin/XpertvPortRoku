@@ -1,0 +1,26 @@
+{
+  "all": {
+    "total": 350,
+    "expected_accept": 91,
+    "baseline_matches": 232,
+    "candidate_matches": 350
+  },
+  "regression": {
+    "total": 12,
+    "expected_accept": 3,
+    "baseline_matches": 7,
+    "candidate_matches": 12
+  },
+  "directed": {
+    "total": 18,
+    "expected_accept": 8,
+    "baseline_matches": 14,
+    "candidate_matches": 18
+  },
+  "generated": {
+    "total": 320,
+    "expected_accept": 80,
+    "baseline_matches": 211,
+    "candidate_matches": 320
+  }
+}

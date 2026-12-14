@@ -1,0 +1,216 @@
+{
+  "control": "XPR-COORD-RECEIPT-W02-0017",
+  "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+  "records": [
+    {
+      "path": "research/worker02/inc-0017/DeflateLogicalProbe.cs",
+      "after": {
+        "bytes": 8465,
+        "sha256": "c7c3f041664409e1b44df953227a21634e0645d756120efdb9e246120ac4e75d",
+        "git_blob": "00e9fcb390a4107547cd7c61b0773f803b4881fe"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "held",
+      "disposition": "EXACT_SOURCE_REVIEWED_PENDING_INDEPENDENT_POLICY_ADJUDICATION"
+    },
+    {
+      "path": "research/worker02/inc-0017/README.rst",
+      "after": {
+        "bytes": 4015,
+        "sha256": "217a9e0f16f84756ed58452162429b23f1f7a050a8402b310e9d62c7c939a145",
+        "git_blob": "1fc49372c81e515e0640f49149da101137c7718c"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/bridge/BridgeDirected-compile.log",
+      "after": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/bridge/BridgeDirected.cs",
+      "after": {
+        "bytes": 46353,
+        "sha256": "0a1e22d24da77582d08a406de4c89b0472b6b5f87fe6fa573c24310714fbbcd1",
+        "git_blob": "25c922d99fd3e6f0ef1ab8c2aca5ef27be9a2858"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "held",
+      "disposition": "EXACT_SOURCE_REVIEWED_PENDING_INDEPENDENT_POLICY_ADJUDICATION"
+    },
+    {
+      "path": "research/worker02/inc-0017/bridge/BridgeDirected.runtimeconfig.json",
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/bridge-boundaries.json",
+      "after": {
+        "bytes": 20688,
+        "sha256": "29b99308b11e998638bbcc089aac16f5c07063fcc1c09f304646f0bb9990582a",
+        "git_blob": "cd90789a460523d29c9b469ed9384856f9802fde"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/checksums.sha256",
+      "after": {
+        "bytes": 1680,
+        "sha256": "73b88b0824dd43e89eb0c401f81929e93bcc4a5864bd25ad7eaf064c456c19d2",
+        "git_blob": "13d2d84a84c346d3d26312d2b7e571acd43125c0"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/green.json",
+      "after": {
+        "bytes": 28515,
+        "sha256": "94e7921889af205e35940a26bc28d603db00e0ac6879a9c04a661c0657795a86",
+        "git_blob": "b75d66d2dc71766ce7b401a5286edc3f68c1dfa8"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/installer/InstallerUpdateDirected-compile.log",
+      "after": {
+        "bytes": 275,
+        "sha256": "77e9e6f2beecf15c7a52f9e5891defb3ca6071098e7139def4451cd6a1a7a63d",
+        "git_blob": "d5dc7c3a085733ac69dc7be89246e4f88b09b987"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/installer/InstallerUpdateDirected.cs",
+      "after": {
+        "bytes": 30145,
+        "sha256": "92c47b8adc70b1d70719b072cdf4da907c6aeaf4f2e2db6d4730030f8eb3fb8e",
+        "git_blob": "daa8b1e17a1f95a4449daec53d66bb6741b9ede4"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "held",
+      "disposition": "EXACT_SOURCE_REVIEWED_PENDING_INDEPENDENT_POLICY_ADJUDICATION"
+    },
+    {
+      "path": "research/worker02/inc-0017/installer/InstallerUpdateDirected.runtimeconfig.json",
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/installer-boundaries.json",
+      "after": {
+        "bytes": 22075,
+        "sha256": "eb541cd70546a23a29cdaa4fa00f64f8f1065bbc7f50448d40ba0ef8645c2d7c",
+        "git_blob": "bf98d6a3f76c8cddbe982b8d4fb0d0447827f09a"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/native-obligations.json",
+      "after": {
+        "bytes": 9760,
+        "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+        "git_blob": "078db8863b23a860dd606dd51f122e5fb59c63da"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/population.json",
+      "after": {
+        "bytes": 6677948,
+        "sha256": "fb3ef1b6db16786ed923fdac6016405d4a8b6690e0d29a05b1f2364cac3b68de",
+        "git_blob": "74dbba9918087fe495f0eb9824160646ced271ef"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/prepare_native_matrix.py",
+      "after": {
+        "bytes": 4536,
+        "sha256": "57e8bb39557446e30eaaa6b6ae321705fafa8e5b3ffbe6211a14547cb3555f92",
+        "git_blob": "71b6206a9c3b8ef722774c17a847fdf895e37634"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/red.json",
+      "after": {
+        "bytes": 27057,
+        "sha256": "a0f5b9d4394fdd042a47201684b2eb24372981bef5d239d29df234b24f7ceefb",
+        "git_blob": "5564185dc81903e65101e8fb98c437de32d89540"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/results.json",
+      "after": {
+        "bytes": 114935,
+        "sha256": "d6540a86adea245478f9fb21c09c219e02614911080644ef39ee9fdb6cf48467",
+        "git_blob": "d40882add2df5e0c7a540370988861442f6e0a79"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/run_logical.py",
+      "after": {
+        "bytes": 7412,
+        "sha256": "2da8bece2f44ab76bdcb404199ae7df319e81bda18c6c955818333ac932b9938",
+        "git_blob": "5a4e8358b3d42fe50c54a08f0b99e4ac2eb9260c"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    },
+    {
+      "path": "research/worker02/inc-0017/run_owner_boundaries.py",
+      "after": {
+        "bytes": 6460,
+        "sha256": "1f06cf4b495e36aa0036be58df2539b46b56dd9d080e27f422eb7c7dcab4847a",
+        "git_blob": "532d6974fb6fdbf9641acf59cd3bb2f8cc857af1"
+      },
+      "revision": "d2329eae3a33b47d9006e747678cdccde775d0f0",
+      "gate": "pass",
+      "disposition": "PATH_FILTER_PASS_PRIVATE_INCREMENT_NOT_INTEGRATED"
+    }
+  ],
+  "scope": "Three C# exact identities; no broad extension permission, no policy activation. Parent has 22 held paths. Preserve private original lineage; control-only common candidate."
+}
