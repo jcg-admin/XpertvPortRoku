@@ -1,0 +1,75 @@
+{
+  "records": [
+    {
+      "path": "research/worker01/inc-0019/backlog.json",
+      "size_bytes": 1019,
+      "sha256": "03b1a6600db4a0d5f85a32534e04570cbd39f7cf052fa330ac8ae920c0cf9425"
+    },
+    {
+      "path": "research/worker01/inc-0019/boundary.brs",
+      "size_bytes": 9267,
+      "sha256": "624700e5a3229308cedb753440cdc2c377ac39507e3008b2dc5b98a2a55fa309"
+    },
+    {
+      "path": "research/worker01/inc-0019/contract.json",
+      "size_bytes": 1186,
+      "sha256": "61987e5de7a71033b26d37080cd911977a2849e6027529e4017e3df0f5d47f39"
+    },
+    {
+      "path": "research/worker01/inc-0019/evaluate.py",
+      "size_bytes": 3139,
+      "sha256": "5367882837114fd9e51ce4e0bc6a74a648189478d9394fedd16ffd6f64ec6abf"
+    },
+    {
+      "path": "research/worker01/inc-0019/execute.py",
+      "size_bytes": 943,
+      "sha256": "cc2f393fec2740462ac0078fe7e715218abc249904cd95e5d4995f382fd34d71"
+    },
+    {
+      "path": "research/worker01/inc-0019/execution.err",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/worker01/inc-0019/execution.exit",
+      "size_bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "research/worker01/inc-0019/execution.log",
+      "size_bytes": 1658,
+      "sha256": "15bf45fa2c9d64102950de18a5d635b54de0d88e72c43b7be3e454914c96eb50"
+    },
+    {
+      "path": "research/worker01/inc-0019/execution.raw.b64",
+      "size_bytes": 2242,
+      "sha256": "df438c78eb4c4400bda4161473a97375e4a45046a3878cfa9a70097545cf2d7c"
+    },
+    {
+      "path": "research/worker01/inc-0019/fixture.brs.txt",
+      "size_bytes": 5251,
+      "sha256": "beaca08361e70b595df2eab164eb56eb629632e7253bb863c28eb8e4e424e080"
+    },
+    {
+      "path": "research/worker01/inc-0019/prepare.py",
+      "size_bytes": 2316,
+      "sha256": "5065ff9c4364246730f2dc6e9f6cd5d244911b27cc7491262116f849bfa3fc3c"
+    },
+    {
+      "path": "research/worker01/inc-0019/qualification.rst",
+      "size_bytes": 4694,
+      "sha256": "b3c51043aff0cf882fe32cd27ec75f479a674a4638731cda3435b954d8cf450f"
+    },
+    {
+      "path": "research/worker01/inc-0019/result.json",
+      "size_bytes": 3656,
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14"
+    },
+    {
+      "path": "research/worker01/inc-0019/source.json",
+      "size_bytes": 1528,
+      "sha256": "bfbd5ca9ad0c3be7c95dee19ea04591ff9b7e671eec108c6d1bdbc5f9af75734"
+    }
+  ],
+  "disposition": "candidate evidence; no BLD07 admission"
+}

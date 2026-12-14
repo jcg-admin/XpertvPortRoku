@@ -1,0 +1,173 @@
+{
+  "status": "PASS_CHARACTERIZATION",
+  "contracts": [
+    {
+      "id": "RKU-01-B2",
+      "observations": [
+        {
+          "id": "positive-then-error",
+          "oldControl": "RUN",
+          "owner": true,
+          "playback": "PLAYBACK_FAILED",
+          "playing": false,
+          "plays": 1,
+          "sid": "sid-a",
+          "stops": 0,
+          "topState": "nocodec"
+        },
+        {
+          "id": "positive-after-error",
+          "oldControl": "RUN",
+          "owner": true,
+          "playback": "PLAYBACK_FAILED",
+          "playing": true,
+          "plays": 2,
+          "sid": "sid-a",
+          "stops": 0,
+          "topState": "nocodec"
+        },
+        {
+          "id": "positive-after-retire",
+          "oldControl": "STOP",
+          "owner": false,
+          "playback": "PLAYBACK_FAILED",
+          "playing": false,
+          "plays": 2,
+          "sid": "",
+          "stops": 1,
+          "topState": "nocodec"
+        },
+        {
+          "id": "equal-positive-new-owner",
+          "oldControl": "STOP",
+          "owner": true,
+          "playback": "PLAYBACK_FAILED",
+          "playing": true,
+          "plays": 3,
+          "sid": "sid-a",
+          "stops": 1,
+          "topState": "nocodec"
+        }
+      ]
+    },
+    {
+      "id": "RKU-02-T5",
+      "observations": [
+        {
+          "currentReady": false,
+          "id": "retained-ready",
+          "plays": 1,
+          "url": "http://synthetic.invalid/b"
+        },
+        {
+          "id": "false-after-retained-ready",
+          "plays": 1
+        },
+        {
+          "id": "true-with-cleared-url",
+          "plays": 1
+        }
+      ]
+    },
+    {
+      "id": "RKU-02-T6/RKU-03-A2",
+      "observations": [
+        {
+          "count": 2,
+          "id": "equal-observations",
+          "index": 1,
+          "pid": 258,
+          "renders": 2,
+          "target": 1
+        },
+        {
+          "count": 2,
+          "id": "retained-inventory",
+          "index": 1,
+          "pid": 258,
+          "renders": 2,
+          "target": 1
+        },
+        {
+          "count": 2,
+          "id": "reordered-equal-labels",
+          "index": 1,
+          "pid": 257,
+          "renders": 3,
+          "target": 1
+        },
+        {
+          "count": 2,
+          "id": "retired-inventory",
+          "index": 1,
+          "pid": 257,
+          "renders": 3,
+          "target": 1
+        },
+        {
+          "count": 0,
+          "id": "new-owner-observed-empty",
+          "index": -1,
+          "pid": -1,
+          "renders": 4,
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "RKU-02-T7",
+      "observations": [
+        {
+          "id": "first",
+          "publications": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "equal",
+          "publications": []
+        },
+        {
+          "id": "index-only",
+          "publications": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "empty",
+          "publications": [
+            [
+              0,
+              -1
+            ]
+          ]
+        },
+        {
+          "id": "return",
+          "publications": [
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "final_control": {
+        "count": 2,
+        "id": "publication-final",
+        "index": 1
+      }
+    }
+  ],
+  "limits": [
+    "Eventos inyectados y efectos simulados.",
+    "La publicación PMT aislada recibe entradas preparadas.",
+    "No se acredita causalidad, STOP efectivo ni entrega."
+  ]
+}
