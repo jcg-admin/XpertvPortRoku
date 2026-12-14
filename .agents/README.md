@@ -12,3 +12,16 @@ Usa únicamente los procedimientos pertinentes a la actividad.
 - [Preservación por hito](skills/findings-preservation/SKILL.md) y [publicación](skills/git-workflow/SKILL.md).
 
 La [planificación adaptativa](../doc/project-management/planning/index.rst) reside en la única raíz de gestión documental. Consulta los destinos efectivos; no uses localizadores de revisiones previas como rutas operativas.
+
+## Infraestructura candidata de ejecución
+
+- [Catálogo de herramientas](tools/catalog.json): reutiliza automatizaciones existentes.
+- [Esquema de estado](schemas/execution-state.schema.json): referencia identidades de planificación.
+- [Flujo Plan-Execute-RePlan](workflows/plan-execute-replan.json): modelo candidato, no concede autoridad.
+- [Backlog de infraestructura](../doc/project-management/planning/backlog/coordination-backlog.json): refinamiento de Coordinación, no instrucción para Workers.
+
+Los productos de investigación nuevos se organizan por finalidad y ejecución. La identidad del agente es metadato de procedencia. No se trasladan expedientes existentes sin cualificar sus consumidores y recuperación.
+
+El control inicial se ejecuta con `python -B .agents/tools/planning_control.py check`.
+Sus resultados son diagnósticos sobre declaraciones del backlog, no una
+validación de autoridad ni un permiso de ejecución.

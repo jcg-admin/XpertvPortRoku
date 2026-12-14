@@ -1,0 +1,583 @@
+{
+  "version": "0.1.0",
+  "source_revision": "48d1f87ed00a5c2705b6e90d916095b0a29f947f",
+  "status": "candidate_inventory",
+  "tools": [
+    {
+      "path": "build/candidates.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672"
+    },
+    {
+      "path": "build/contracts.py",
+      "purpose": "Contratos de construcción",
+      "disposition": "reuse_in_place",
+      "sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864"
+    },
+    {
+      "path": "build/declarative/managed_build.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "25d83cc0e764b056e72db12554006298bc1dfbf0c4bf7e1c3ff2b196e737f860"
+    },
+    {
+      "path": "build/declarative/package_channel.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "187f23ee084e30957adb7fe8e2d779e399ece7983c121084952bcce561d4a032"
+    },
+    {
+      "path": "build/declarative/test_managed_integration.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "eda79616a9ccc6268f9a4ae39ca28075ad420767a28b0a714ddd9afe35ecaace"
+    },
+    {
+      "path": "build/declarative/test_package_facade.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "c7e81dda7cfb4b639ddf5573db05d6e71f89f9a3a73d63ad0b411ccdf94a5e6b"
+    },
+    {
+      "path": "build/env.sh",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237"
+    },
+    {
+      "path": "build/historical-zip.sh",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "30e639567200a54c16e26da521a641b399528bd7dd8766f33aa6f0be49ac7745"
+    },
+    {
+      "path": "build/isolation.py",
+      "purpose": "Aislamiento de construcción",
+      "disposition": "reuse_in_place",
+      "sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e"
+    },
+    {
+      "path": "build/node-tools.sh",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93"
+    },
+    {
+      "path": "build/provision.sh",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78"
+    },
+    {
+      "path": "build/reconcile.py",
+      "purpose": "Conciliación de construcción",
+      "disposition": "reuse_in_place",
+      "sha256": "dd7b4dba9f526ab9367b7e39f81523a9d3e0ae1d5385680431a3135e2fe61a41"
+    },
+    {
+      "path": "build/recover.sh",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f"
+    },
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912"
+    },
+    {
+      "path": "build/toolchain/inventory.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "b06f82e2484b1d61d012b23692b9639dacd342f4aa6a2c020a046be72290e836"
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c"
+    },
+    {
+      "path": "build/toolchain/native_discovery.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "a9fdad4846a04924d18da6b59519521998cbc73234dc3a4fd76359d2bd0217fb"
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1"
+    },
+    {
+      "path": "build/toolchain/private_node_restore.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "ce842d1231ead9bb0d3fe256a4174478d14e70411981d7da49b14f5482c58274"
+    },
+    {
+      "path": "build/toolchain/test_legacy_interfaces.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "de484085de8843389e581872c43147e1beb880066772d8520ef964c7a4cfaf80"
+    },
+    {
+      "path": "build/toolchain/test_node_environment.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "e7abd18be0230e86fc50b3c13eebd8bdb385f3fdcc8012180bf6c8df7ca719c0"
+    },
+    {
+      "path": "build/toolchain/test_node_restore.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "660cfb787d773169efb713bbddf5e9807d1894027791352ebcf31e660316889a"
+    },
+    {
+      "path": "build/toolchain/test_offline_custody.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "ffc89517340a6b5ed1f91546ac922d616c0c8e11f735d30e87455e8569c861f9"
+    },
+    {
+      "path": "build/toolchain/test_x02_ancestry.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "4d7ca1062b5a1d322892e892e90993d3143303dc1644a0fc7cba04377f2a8f68"
+    },
+    {
+      "path": "build/toolchain/test_x02_host_gate.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "0aa92b657396f4079c99311243f8304d1615a6cd06a874a146fcc20b56f9604a"
+    },
+    {
+      "path": "build/toolchain/test_x02_lots.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "a7d68d65c78193dac0bf4cb0b90d2ba5bab22e8d5f690e6be94cb5194b52233c"
+    },
+    {
+      "path": "build/toolchain/verify.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39"
+    },
+    {
+      "path": "research/assembly.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "3cdbccdedcbe1c35998fe396e6356ed9020b024d403a6a93b9d6c561221cedcc"
+    },
+    {
+      "path": "research/audio.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "82ef6123b85fa787c211506f46bdfeaa558607134ad1af213c3dc69100f8d8c4"
+    },
+    {
+      "path": "research/audit.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "a553ae0591e96a9c435a89fd938465116485f6864a0e77e2e9e1ec8ae1daa383"
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "2965ed4b655fb6b6e5b092986b8de7f484ea8e4f11ae98fbb1dc40235560d843"
+    },
+    {
+      "path": "research/bridge.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "57112a1542de2832a607a71688e490b5f200cd12d42ac0acdf6caa2905ac8b2c"
+    },
+    {
+      "path": "research/bridge_roles.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "a8d093bf93ed9e980492f772265fcbbb6437f608d9acbf3af2cc4cc471cee99f"
+    },
+    {
+      "path": "research/catalog.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "77584e675243941e1c96ce4b02555bd089c03d7c47f395ccd4552effba72d7db"
+    },
+    {
+      "path": "research/channel_contracts.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "35ab2b60e4a43c91a8b74ceee7f8a54938e5f0e48ff26f04167b5cb6a20c9f0f"
+    },
+    {
+      "path": "research/check_context.py",
+      "purpose": "Comprobación de custodia privada",
+      "disposition": "reuse_in_place",
+      "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e"
+    },
+    {
+      "path": "research/crossbuild.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "67bced0356114901c7b7eb8aed93a2780bf435a4ffb267f3249eb7196980299d"
+    },
+    {
+      "path": "research/deadline.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "62b3b410bdea147edcedf9605639bef9e6f28c8768c477a5a755a49467007ae0"
+    },
+    {
+      "path": "research/decompile.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd"
+    },
+    {
+      "path": "research/desktop_check.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "3bff2997587429832afe02b351bbd531f48c7cabf5a73ed10464f584f1576c17"
+    },
+    {
+      "path": "research/desktop_delta.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "4339c09d16db751b6decb92ac191301c01e35465e66853870d851c57d78c71af"
+    },
+    {
+      "path": "research/device_order.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "1fb742e7c922f5dfc0441445dd67a395ee6281a73ccd487ad907d231401293c2"
+    },
+    {
+      "path": "research/differential.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "788112b5cb3a2de61c10b4bf8aa9387ee8c5d69f66c44d1b01bbc6d5b0d46806"
+    },
+    {
+      "path": "research/dispatch_history.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "c6260d46396d70636a1f51b282bf99ec739c54c0288e9f2954b099a8e555a884"
+    },
+    {
+      "path": "research/duration.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "7402c84adae27efa30085559f86bcd915fb7aeb9be603fc6a900e8f682e24340"
+    },
+    {
+      "path": "research/epochs.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "e90a8811d501ad80d18e41efeedfbfbd97d02f89a5e407b263c3c9682c5a7e34"
+    },
+    {
+      "path": "research/external.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "6dd6aa04346fc7b3c19c7ffef6bdb9bd4eb0a80134c2ca2bc0c3f724cdeea343"
+    },
+    {
+      "path": "research/git_gate.py",
+      "purpose": "Identidades y formato Git",
+      "disposition": "reuse_in_place",
+      "sha256": "a00bfabecce919fb53785742c834b2809c87eded0ddcd46b9b13ab649512540c"
+    },
+    {
+      "path": "research/groups.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "ae713fe53cc86736cf26d60cfe00c03592f71b13d394aeb767b95cd162acfb50"
+    },
+    {
+      "path": "research/home_contracts.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "d955df4abfed265b0aeb2a7e05ec53706659675a8a45957d4729424cd053ccc6"
+    },
+    {
+      "path": "research/installer.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "2d15ae0cbf8e1e56847b88107d2767a7d6e6942a04b66cb060e8cc7e01a47b16"
+    },
+    {
+      "path": "research/installer_contracts.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "5a35c908392f340b3c4d1f48c33189c783e6d492e563aa0c0db4f890b9905012"
+    },
+    {
+      "path": "research/installer_roles.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "55bc8062cee0a48b6ba204053bc167029a985fba68a543f4316cc410a065d0d9"
+    },
+    {
+      "path": "research/knowledge_index.py",
+      "purpose": "Índice de conocimiento, búsqueda y contexto",
+      "disposition": "reuse_in_place",
+      "sha256": "362896f5dd18871fcfec32894b2047c7dd1108935243463a3a4adfcba830c70b"
+    },
+    {
+      "path": "research/lab.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "5a104197b2845522575db4839b25965d4f549349956f71000362a2200cbc8d1d"
+    },
+    {
+      "path": "research/languages.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "31c46dbf3267f5be05382a39706af3f42ae6bcb4d1956a54fe210e9102816bd2"
+    },
+    {
+      "path": "research/legacy_stop.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "5dd3e4a9ee0dfb59e8313ae5842fc65212c3269cf639a2b025b38ae553811762"
+    },
+    {
+      "path": "research/loopback.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "c60aef28f81d7a22fcb0f33fd5a755f66b2fbad77fa1a685b42c38eb9d9c578b"
+    },
+    {
+      "path": "research/managed.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "9d90e7b8ded173e15fa19aef2256da2bfe6041ae69500d034f4606e7be5bd582"
+    },
+    {
+      "path": "research/method_context.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9"
+    },
+    {
+      "path": "research/ota.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "f2637b7fc22beb706838a9edf0601488d8c8940b8104198df0ec6fe09a78d2c6"
+    },
+    {
+      "path": "research/packages.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "fc578313633f0033fde853c4bd7338d28695759a0a3bb7e167e0b2a675e32399"
+    },
+    {
+      "path": "research/partial_read.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "6901b6cd24f2fa0645b13aaef06453f2288d16dcf2b1df42cc7c32ac0bcbfd7f"
+    },
+    {
+      "path": "research/pipes.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "c2a15416435c17a1efd2add4674379de9f83a3e5c8ae0f0886a9d124077c0137"
+    },
+    {
+      "path": "research/pipes_encoder.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "36be75ccfe6614ae36b93d7bfabc220ccda4b41053e57ecc95d784d5b299245d"
+    },
+    {
+      "path": "research/player_integration.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "086a6b3f5c928332c1ac560125daf6dc00fc6925bfe84bbc79560f80fc38a388"
+    },
+    {
+      "path": "research/probe.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "0928ac3d72129c068fbe444c250b3ce29e24a6cd3eef872fea7be248e4374ef4"
+    },
+    {
+      "path": "research/provenance.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "e4e420ad7606204c1b5504ad7d51ff4b3b3832e6355aa76f9a8d68e75cf88338"
+    },
+    {
+      "path": "research/publication.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "abcefaaed9b891c507a0c7a5e0984f310f675ab193329391cb593a1de990e2c5"
+    },
+    {
+      "path": "research/qualification.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "187c422ef995105fdee5e5587c2582f4a3073548c867c67aeadbd87b39fe5e8c"
+    },
+    {
+      "path": "research/quality.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "232eb645dc85a50163557bd8eb640d373d3375c80042ce25e7f5581144902747"
+    },
+    {
+      "path": "research/reach.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "09e9c0c4feff3f4f02c5513426519871bc39468144a261e86f4fed3ba0ff0bc3"
+    },
+    {
+      "path": "research/rebuild.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "ff5e7130cc5bc933001e2fa8062bd634ca53c76d36128c72a02eb0e9fcdea7fa"
+    },
+    {
+      "path": "research/recovery.py",
+      "purpose": "Recuperación de investigaciones",
+      "disposition": "reuse_in_place",
+      "sha256": "ecf7e0b633b52ba149881eea246befe817d44103e8c17744ad4a97fe6b30ab1e"
+    },
+    {
+      "path": "research/register_workspace_products.py",
+      "purpose": "Registro de productos adjudicados",
+      "disposition": "reuse_in_place",
+      "sha256": "d3b1f6740250c874c62d09590146cfd86baeba1a5d086a20491372a6b44039e6"
+    },
+    {
+      "path": "research/restart.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "bea67ebc3d817e628acc65f8569227d12c7431f567dfbc1bd4d84f3aae0981b9"
+    },
+    {
+      "path": "research/selection_order.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "c99ccadcf3a0fd22c6fc49de951db8a838b55a7dc23ead26913d4aacddec493c"
+    },
+    {
+      "path": "research/selector.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "07bee650785e7f20d476e10bcbd1209138192208166d6f12c6cfe92d1a8a180e"
+    },
+    {
+      "path": "research/semantics.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "9aed9ae8af462d477ec0341df7cd9468467059945d9cff99f83fb27f07a87f5f"
+    },
+    {
+      "path": "research/session_race.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "56410e7ea26e8a429b06ae044e33a875cdbc61fdddef148c125945d5d7d6539e"
+    },
+    {
+      "path": "research/session_stop.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "261d00ae52bc9970ab01267a7ef078d19ff83838be84b6d63b9c4952c57027b9"
+    },
+    {
+      "path": "research/structure.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "b969cc1473c909064f029e63d13d72e17f8593f1b61fe209b2c316cdd0675bdf"
+    },
+    {
+      "path": "research/subtitles.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "9f7043c571576ee8a4bfc3c61dc57824a20605016e80887dc53c14e0c3ad4a51"
+    },
+    {
+      "path": "research/test_activity_control.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "e12114367183e6c5e13c0256f329c4d9f2a7636bde94d44d0e6913fa9565c18c"
+    },
+    {
+      "path": "research/test_git_gate.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "738b8b39fa96ce4fb5431f753e0c866bc6f2db68d71a64b39f2da765df13f618"
+    },
+    {
+      "path": "research/test_knowledge_index.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "6b517e495148d719e8d26310ec2a3a4494a25bf45f33c31211b9603a889e31df"
+    },
+    {
+      "path": "research/test_publication.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "bb0f56c780f802b6aa6915348ef7bd790192f2f21c8ae31c1d113cd77e758a3f"
+    },
+    {
+      "path": "research/test_workspace.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "05970366e62bc4f45c9706685a8345d34d9a78bbea3ac3e9bf7a6eff40baaf99"
+    },
+    {
+      "path": "research/test_workspace_history.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "ebebd996845a8e79d05084d5e55222bc899efcb8bac729b810e53e9d202229f7"
+    },
+    {
+      "path": "research/transports.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "e5b2f5f072bd08b6dbb4808f534ec777622bab2c631641e67ee70cabe52a977b"
+    },
+    {
+      "path": "research/ts_proxy.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "065349f69bd5d140c60c7c84417c6e09824bca2205e940e42f53ca9291e36d9e"
+    },
+    {
+      "path": "research/turnover.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "af5f172b73d07e1a7130faa89aa6e2e32b73df93b124c93cb801fc4b88c33cb5"
+    },
+    {
+      "path": "research/upstream_review.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "8908a483c180444c937be9a37e8c36f6fece73ae6348e368c778b583b86cef9b"
+    },
+    {
+      "path": "research/verify.py",
+      "purpose": "Verificación del repositorio y evidencias",
+      "disposition": "reuse_in_place",
+      "sha256": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24"
+    },
+    {
+      "path": "research/windows_hls.py",
+      "purpose": "Automatización existente; pendiente de revisión funcional individual",
+      "disposition": "inspect_before_adaptation",
+      "sha256": "d7653f51329b7f8ead6ce2a0ebe4c7c8355e36a19611e3d03ca8d958cff94917"
+    },
+    {
+      "path": "research/workspace.py",
+      "purpose": "Verificación BLD07, manifiestos e identidades",
+      "disposition": "reuse_in_place",
+      "sha256": "6fd6164efcfd017d388c1afdf17c881853503cee220f7ca67490bdaa7b2252e4"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xpr:agents:execution-state:0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "execution_id",
+    "pbi_id",
+    "plan_revision",
+    "base_revision",
+    "agent_id",
+    "workflow_version",
+    "state",
+    "steps",
+    "evidence_refs",
+    "blocker_refs"
+  ],
+  "properties": {
+    "execution_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pbi_id": {
+      "type": "string",
+      "pattern": "^XPR-PLN-PBI-[0-9]{4}$"
+    },
+    "plan_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "base_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflow_version": {
+      "const": "0.1.0"
+    },
+    "state": {
+      "enum": [
+        "planned",
+        "executing",
+        "observed",
+        "verifying",
+        "replanning",
+        "awaiting_review",
+        "accepted",
+        "blocked"
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "in_progress",
+              "completed",
+              "failed"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "blocker_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  }
+}

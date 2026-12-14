@@ -1,0 +1,341 @@
+{
+  "version": "0.1.0",
+  "scope": "coordination_infrastructure_only",
+  "source_revision": "48d1f87ed00a5c2705b6e90d916095b0a29f947f",
+  "items": [
+    {
+      "id": "XPR-PLN-PBI-0001",
+      "title": "Alcance, valor y cobertura",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "PLN-01",
+        "PLN-02",
+        "PLN-03",
+        "PLN-04",
+        "PLN-05",
+        "PLN-06",
+        "PLN-07",
+        "PLN-08"
+      ],
+      "dependencies": [],
+      "objective": "Conciliar visión, capacidades, Assignments, 91 entradas preliminares y evidencia histórica.",
+      "acceptance": [
+        "Product Backlog depurado con fuentes, tipo y cobertura contractual; ninguna entrada desaparece sin disposición."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0002",
+      "title": "Gobernanza y rutas efectivas",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "AGT-01",
+        "AGT-02",
+        "AGT-03",
+        "AGT-05",
+        "AGT-06",
+        "AGT-14"
+      ],
+      "dependencies": [],
+      "objective": "Conciliar directrices, roles, Ownership, referencias y rutas de investigación.",
+      "acceptance": [
+        "Inventario y matriz de autoridad; migraciones verificadas sin pérdida de procedencia."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0003",
+      "title": "Contratos de planificación y herramientas",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "AIE-09",
+        "PLN-10",
+        "PLN-11",
+        "AGT-12"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0001",
+        "XPR-PLN-PBI-0002"
+      ],
+      "objective": "Definir esquemas canónicos, criterios de aceptación, DoR y DoD; reutilizar automatizaciones.",
+      "acceptance": [
+        "Esquemas validados, criterios observables y verificadores sin autoautorización."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0004",
+      "title": "Grafo, selección y prioridades",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "PLN-09",
+        "PLN-12",
+        "AIE-03",
+        "AIE-04"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0003"
+      ],
+      "objective": "Construir dependencias, precondiciones y priorización separada de ejecutabilidad.",
+      "acceptance": [
+        "Sin ciclos ni referencias ausentes; rechazo de tareas bloqueadas o no autorizadas."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0005",
+      "title": "Contexto y Skills",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "AGT-04",
+        "AGT-07",
+        "AGT-08",
+        "AIE-05",
+        "AIE-06",
+        "AIE-07",
+        "AIE-08"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0002",
+        "XPR-PLN-PBI-0003"
+      ],
+      "objective": "Diseñar contexto por tarea y carga progresiva de procedimientos existentes.",
+      "acceptance": [
+        "Contexto recuperable por identidad; Skills pertinentes y permisos comprobados."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0006",
+      "title": "Flujo operativo y replanificación",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "PLN-13",
+        "PLN-14",
+        "AGT-10",
+        "AIE-01",
+        "AIE-02"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0003",
+        "XPR-PLN-PBI-0004",
+        "XPR-PLN-PBI-0005"
+      ],
+      "objective": "Definir ejecución, observación, verificación y replanificación persistentes.",
+      "acceptance": [
+        "Transiciones legales; no repetir trabajo aceptado sin nueva hipótesis; bloqueo local."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0007",
+      "title": "Evaluación y hallazgos",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "AIE-10",
+        "AIE-11",
+        "AGT-15"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0003",
+        "XPR-PLN-PBI-0005",
+        "XPR-PLN-PBI-0006"
+      ],
+      "objective": "Consolidar productor, verificador, adjudicación y hallazgos convertibles en PBI.",
+      "acceptance": [
+        "Oráculos independientes, decisión trazable y trabajo pendiente sin duplicados."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0008",
+      "title": "Continuidad y custodia",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "AGT-09",
+        "AGT-13",
+        "AIE-12"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0002",
+        "XPR-PLN-PBI-0003",
+        "XPR-PLN-PBI-0006"
+      ],
+      "objective": "Vincular estado, workspaces, Git y manifiestos para Handoff.",
+      "acceptance": [
+        "Restauración independiente con identidad; sin confundir resumen con custodia."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0009",
+      "title": "Vistas de ejecución y entregas",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P0",
+      "source_ids": [
+        "PLN-15",
+        "PLN-17",
+        "AGT-11"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0004",
+        "XPR-PLN-PBI-0006",
+        "XPR-PLN-PBI-0007",
+        "XPR-PLN-PBI-0008"
+      ],
+      "objective": "Derivar vistas por Worker y Release Backlog del registro común.",
+      "acceptance": [
+        "Vistas coherentes y no duplicadas; sin generar nuevos Assignments."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0010",
+      "title": "Trazas, métricas y mejora",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P1",
+      "source_ids": [
+        "PLN-16",
+        "PLN-18",
+        "AIE-13",
+        "AIE-18"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0006",
+        "XPR-PLN-PBI-0007"
+      ],
+      "objective": "Registrar flujo, valor y aprendizaje sin premiar volumen de resultados.",
+      "acceptance": [
+        "Métricas reproducibles con datos observados; retrospectiva vinculada al backlog."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0011",
+      "title": "Conocimiento y experiencia",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P1",
+      "source_ids": [
+        "AIE-14",
+        "AIE-15",
+        "AIE-16",
+        "AIE-17"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0005",
+        "XPR-PLN-PBI-0007",
+        "XPR-PLN-PBI-0008"
+      ],
+      "objective": "Extender el índice actual y evaluar relaciones y recuperación semántica.",
+      "acceptance": [
+        "Comparar con línea base determinista; preservación de fuente, revisión y acceso."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0012",
+      "title": "Cualificación integral y comparativa",
+      "type": "technical_enabler",
+      "owner": "XPR-COORD-01",
+      "priority": "P1",
+      "source_ids": [
+        "AGT-16",
+        "AIE-19",
+        "AIE-20"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0006",
+        "XPR-PLN-PBI-0007",
+        "XPR-PLN-PBI-0008",
+        "XPR-PLN-PBI-0009",
+        "XPR-PLN-PBI-0010",
+        "XPR-PLN-PBI-0011"
+      ],
+      "objective": "Medir eficacia de workflows y controles mediante comparación y ablación.",
+      "acceptance": [
+        "Resultados comparables; límites, regresiones y disposición registrados."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    },
+    {
+      "id": "XPR-PLN-PBI-0013",
+      "title": "Investigación avanzada",
+      "type": "spike",
+      "owner": "XPR-COORD-01",
+      "priority": "P2",
+      "source_ids": [
+        "AIE-21",
+        "AIE-22",
+        "AIE-23",
+        "AIE-24"
+      ],
+      "dependencies": [
+        "XPR-PLN-PBI-0011",
+        "XPR-PLN-PBI-0012"
+      ],
+      "objective": "Evaluar planificación simbólica, selección aprendida y mejora de Skills.",
+      "acceptance": [
+        "Hipótesis discriminantes, datos suficientes, línea base y autorización previa; sin despliegue autónomo."
+      ],
+      "state": "refinement",
+      "authorization": "proposed",
+      "blockers": [],
+      "evidence": []
+    }
+  ]
+}

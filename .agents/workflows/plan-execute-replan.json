@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0",
+  "status": "candidate_model",
+  "initial": "planned",
+  "transitions": {
+    "planned": [
+      "executing",
+      "blocked"
+    ],
+    "executing": [
+      "observed",
+      "blocked"
+    ],
+    "observed": [
+      "verifying",
+      "replanning",
+      "blocked"
+    ],
+    "verifying": [
+      "awaiting_review",
+      "replanning",
+      "blocked"
+    ],
+    "replanning": [
+      "planned",
+      "blocked"
+    ],
+    "awaiting_review": [
+      "accepted",
+      "replanning",
+      "blocked"
+    ],
+    "blocked": [
+      "replanning"
+    ],
+    "accepted": []
+  },
+  "guards": {
+    "executing": [
+      "ready_adjudicated",
+      "ownership_verified",
+      "authority_verified",
+      "dependencies_satisfied"
+    ],
+    "awaiting_review": [
+      "criteria_evidence_present",
+      "recovery_checked"
+    ],
+    "accepted": [
+      "independent_adjudication"
+    ]
+  },
+  "rules": [
+    "No transición automática por texto del LLM.",
+    "No reabrir trabajo aceptado sin nuevo PBI o hipótesis adjudicada.",
+    "Blocked afecta a la ejecución, no a todo el proyecto.",
+    "No constituye permiso de ejecución ni promoción."
+  ]
+}

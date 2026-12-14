@@ -1,0 +1,26 @@
+{
+  "source_revision": "48d1f87ed00a5c2705b6e90d916095b0a29f947f",
+  "source_entries": 58,
+  "pbi": 13,
+  "all_refinement": true,
+  "worker_files": 1470,
+  "reference_files": 210,
+  "automation_inventory": 96,
+  "reusable_identified": 10,
+  "contracts": 16,
+  "contracts_passed": 16,
+  "schema_checks": {
+    "planning_schema": "PASS",
+    "planning_instance": "PASS",
+    "execution_schema": "PASS",
+    "synthetic_execution_instance": "PASS",
+    "duplicate_planning_field_rejected": "PASS"
+  },
+  "limitations": [
+    "Initial RED was a missing module import failure, not 16 independently observed RED failures.",
+    "Eligibility uses declared status, not authentication or proof of authority.",
+    "Existing research files not relocated.",
+    "No worker dispatch or changes to active authority.",
+    "Full product backlog and automated execution not implemented."
+  ]
+}

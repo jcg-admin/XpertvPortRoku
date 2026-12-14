@@ -4,22 +4,24 @@
 Planificación Agile
 =====================
 
-:Estado: organización adoptada por Dirección; detalle operativo en elaboración.
+:Estado: arquitectura de organización adoptada; infraestructura candidata.
 
-La gestión de planificación reside en esta área. No se crea una raíz de
-Project Management paralela. Los registros estructurados de planificación
-se alojarán aquí junto con sus esquemas y vistas documentales. La fuente
-canónica de trabajo será el Product Backlog; las vistas de ejecución serán
-derivadas, no copias independientes.
+La gestión de planificación reside exclusivamente en esta área. Los
+registros estructurados y sus esquemas pertenecen a esta raíz; las vistas
+se derivan del Product Backlog, sin copias independientes.
 
 La elaboración progresiva combina PMBOK 8, Agile y Kanban con
-Plan-Execute-RePlan, Context Engineering, Skills, evaluación independiente
-y aprendizaje basado en evidencia. El refinamiento concilia PLN, AGT y AIE
-sin duplicar actividades. Los Assignments y el Ownership no cambian.
+Plan-Execute-RePlan, Context Engineering, Skills y evaluación independiente.
+El registro ``backlog/coordination-backlog.json`` concilia las 58 líneas
+PLN, AGT y AIE en 13 PBI candidatos de infraestructura. No representa el
+Product Backlog integral ni una instrucción de ejecución. Los Assignments
+vigentes y el Ownership no cambian.
 
-``.agents/context/`` conserva el contexto operativo, ``.agents/roles/``
-las responsabilidades, ``.agents/skills/`` los procedimientos y
-``.agents/workspace/`` las evidencias y el estado de ejecución. Los enlaces
-entre planificación y operación emplearán identidades persistentes.
+``schemas/coordination-backlog.schema.json`` define entidades de
+planificación. Los esquemas de ejecución residen en ``.agents/schemas/``
+y referencian identificadores de planificación, sin redefinirlos.
 
-No se materializa todavía un backlog ficticio ni se emiten despachos.
+.. toctree::
+   :maxdepth: 1
+
+   agent-engineering
