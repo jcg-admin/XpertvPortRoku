@@ -1,0 +1,28 @@
+[
+  {
+    "checkpoint": "0014",
+    "head": "638221cf9c27aade8fb3fb5f4cd1526b3b8b1530",
+    "tree": "56601dcc5f4afe3f714e42af77f5cb172fd59e28",
+    "parent": "856b4da2b4b11b06084ee1670695b9dc7c52f908",
+    "postimages": 23,
+    "evidence": 22,
+    "commits": 77,
+    "tracked": 955,
+    "archive_sha256": "3c12659ff74fe53aaf455f3227e0dc4e7ee421e782c6eba917795c01ad55d239",
+    "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326"
+  },
+  {
+    "checkpoint": "0015",
+    "head": "bd55c64f7ff38cffdf5613bf969a5b9c17f9bfe2",
+    "tree": "a1f7dc20cfc74a7a1739423cdc60ac9bf7af169c",
+    "parent": "638221cf9c27aade8fb3fb5f4cd1526b3b8b1530",
+    "postimages": 14,
+    "evidence": 13,
+    "commits": 78,
+    "tracked": 969,
+    "archive_sha256": "7dc44d1d56532c0412ba95b996681d54281fade46a8b722ac9ebfa997da90403",
+    "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326"
+  }
+]

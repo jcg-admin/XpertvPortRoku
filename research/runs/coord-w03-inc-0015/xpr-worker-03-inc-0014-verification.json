@@ -1,0 +1,19 @@
+{
+  "status": "pass_recovery_only_not_independent_semantic_adjudication",
+  "archive": "xpr-worker-03-inc-0014-delta.tar.xz",
+  "archive_sha256": "3c12659ff74fe53aaf455f3227e0dc4e7ee421e782c6eba917795c01ad55d239",
+  "archive_size": 34616,
+  "members": 7,
+  "checksums_verified": 6,
+  "parent_archive_sha256": "b1f0c158661fe7db86eccb0c9d07112a24fa6658c8c481cdfcd964ae8bac84fa",
+  "parent": "856b4da2b4b11b06084ee1670695b9dc7c52f908",
+  "head": "638221cf9c27aade8fb3fb5f4cd1526b3b8b1530",
+  "tree": "56601dcc5f4afe3f714e42af77f5cb172fd59e28",
+  "postimages_verified": 23,
+  "evidence_manifest_entries_verified": 22,
+  "git_fsck": "pass",
+  "working_tree_clean": true,
+  "active_reference_unchanged": true,
+  "no_shared_activation": true,
+  "bld07_policy_unchanged": true
+}

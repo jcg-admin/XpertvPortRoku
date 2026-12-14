@@ -1,0 +1,47 @@
+test_proposed_gate_before_double (test_receiver_contract.CompositionContract.test_proposed_gate_before_double) ... ok
+test_no_positive_receipt_for_inconsistent_count (test_receiver_contract.ReceiverContract.test_no_positive_receipt_for_inconsistent_count) ... FAIL
+test_nominal_fixture_and_real_inventory (test_receiver_contract.ReceiverContract.test_nominal_fixture_and_real_inventory) ... ok
+test_reject_count (test_receiver_contract.ReceiverContract.test_reject_count) ... FAIL
+test_reject_duplicate_reverse_membership (test_receiver_contract.ReceiverContract.test_reject_duplicate_reverse_membership) ... FAIL
+test_reject_inverse_membership (test_receiver_contract.ReceiverContract.test_reject_inverse_membership) ... FAIL
+
+======================================================================
+FAIL: test_no_positive_receipt_for_inconsistent_count (test_receiver_contract.ReceiverContract.test_no_positive_receipt_for_inconsistent_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0015/repo/research/worker03/inc-0014/test_receiver_contract.py", line 46, in test_no_positive_receipt_for_inconsistent_count
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_count (test_receiver_contract.ReceiverContract.test_reject_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0015/repo/research/worker03/inc-0014/test_receiver_contract.py", line 22, in test_reject_count
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_duplicate_reverse_membership (test_receiver_contract.ReceiverContract.test_reject_duplicate_reverse_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0015/repo/research/worker03/inc-0014/test_receiver_contract.py", line 34, in test_reject_duplicate_reverse_membership
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_inverse_membership (test_receiver_contract.ReceiverContract.test_reject_inverse_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0015/repo/research/worker03/inc-0014/test_receiver_contract.py", line 28, in test_reject_inverse_membership
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+FAILED (failures=4)

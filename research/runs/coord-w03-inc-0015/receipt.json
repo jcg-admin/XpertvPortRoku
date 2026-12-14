@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "control": "XPR-COORD-RECEIPT-W03-0015",
+  "assignment": "XPR-W03-A0001",
+  "status": "accepted_experimental_evidence_only",
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "candidate_parent": "4c43b51037c882d182e32aa13fc0339fbfee2467",
+  "merge_head": "d38312f1fc6e0f0b65398de7e5e7ed56af1a502e",
+  "worker_increment_checks": [
+    {
+      "checkpoint": "0014",
+      "head": "638221cf9c27aade8fb3fb5f4cd1526b3b8b1530",
+      "tree": "56601dcc5f4afe3f714e42af77f5cb172fd59e28",
+      "parent": "856b4da2b4b11b06084ee1670695b9dc7c52f908",
+      "postimages": 23,
+      "evidence": 22,
+      "commits": 77,
+      "tracked": 955,
+      "archive_sha256": "3c12659ff74fe53aaf455f3227e0dc4e7ee421e782c6eba917795c01ad55d239",
+      "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+      "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326"
+    },
+    {
+      "checkpoint": "0015",
+      "head": "bd55c64f7ff38cffdf5613bf969a5b9c17f9bfe2",
+      "tree": "a1f7dc20cfc74a7a1739423cdc60ac9bf7af169c",
+      "parent": "638221cf9c27aade8fb3fb5f4cd1526b3b8b1530",
+      "postimages": 14,
+      "evidence": 13,
+      "commits": 78,
+      "tracked": 969,
+      "archive_sha256": "7dc44d1d56532c0412ba95b996681d54281fade46a8b722ac9ebfa997da90403",
+      "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+      "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326"
+    }
+  ],
+  "original_inputs": [
+    {
+      "path": "xpr-worker-03-inc-0014-delta.tar.xz",
+      "sha256": "3c12659ff74fe53aaf455f3227e0dc4e7ee421e782c6eba917795c01ad55d239",
+      "size_bytes": 34616
+    },
+    {
+      "path": "xpr-worker-03-inc-0014-verification.json",
+      "sha256": "89696d168cfa5f40cfd9a9d07d9c73cbaa0869b94d6d91b0f145e55d07da232e",
+      "size_bytes": 771
+    },
+    {
+      "path": "xpr-worker-03-inc-0015-delta.tar.xz",
+      "sha256": "7dc44d1d56532c0412ba95b996681d54281fade46a8b722ac9ebfa997da90403",
+      "size_bytes": 16752
+    },
+    {
+      "path": "xpr-worker-03-inc-0015-verification.json",
+      "sha256": "81ea680c9cae8cbc30d7a2cb414d776c3ab46bcbb00428799b02347ec5b70c0d",
+      "size_bytes": 771
+    }
+  ],
+  "replay": {
+    "directed_original_pass": 9,
+    "directed_prior_pass": 9,
+    "membership_red_pass": 2,
+    "membership_red_fail": 4,
+    "membership_green": 6,
+    "receipt_red_pass": 1,
+    "receipt_red_fail": 1,
+    "receipt_red_error": 1,
+    "receipt_green": 3,
+    "migration_pass": 7,
+    "membership_regression_pass": 6,
+    "misbinding_byte_identical": true,
+    "historical_prior_pass": 54,
+    "historical_snapshot_pass": 43,
+    "historical_snapshot_fail": 7,
+    "historical_snapshot_error": 4
+  },
+  "proposal_receiver_sha256": {
+    "original": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+    "prior": "77240a68b88fd1f5c1fee1a4982ff7782737888ac07ea3fc5653b0e9d5f27ace",
+    "membership": "85750692af44c60ddcdc03ae8e6e8b467820f2a2df08d20cdaccbd8efae5dcfb",
+    "snapshot": "f3cc6b9815e2cbee9a27f263eadf02a1ac29e9f1d0ccdb0430298014010b0b8d"
+  },
+  "dispositions": {
+    "BLD-01": "accept synthetic scoped admission characterization; no authority schema activation",
+    "BLD-02": "accept reproducible misbinding and narrow snapshot fix; hold cumulative receiver and migration adapter pending compatibility and parser validation",
+    "BLD-03": "37 exact plan entries, 250 historical receipts not reverified; six notice requests pending; no acquisitions authorized here",
+    "BLD-04": "13 exact candidate fixture identities verified; no renderer or Sphinx run"
+  },
+  "new_observation": "duplicate required_unique JSON key retained last value; positive receipt in synthetic verification; no actual authorization bypass asserted",
+  "remaining": [
+    "11 historical regressions; distinguish intentional schema migration and preserved oracle coverage",
+    "strict duplicate-key parsing of plan, not only authority or migration input",
+    "source and derived identity provenance, compatibility adapter explicitly invoked",
+    "late substitution and probe effects; no universal TOCTOU guarantee",
+    "37 originals and six notices; explicit operation decisions",
+    "13 renders and Sphinx build pending"
+  ],
+  "no_activation": true,
+  "no_policy_authorization": true,
+  "canonical": false,
+  "preparation_note": "Initial full regression runs lacked build shell and research/bootstrap.sh; final runs restored exact sources and removed NODE_OPTIONS and NODE_PATH; only final counts adjudicated."
+}

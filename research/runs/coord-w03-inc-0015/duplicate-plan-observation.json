@@ -1,0 +1,25 @@
+{
+  "fixture": "synthetic duplicate top-level required_unique, last value retained",
+  "exit": 0,
+  "verified": 1,
+  "raw_plan": "{\"required_unique\": 999, \"required_unique\": 1, \"entries\": [{\"file\": \"a\", \"lots\": [\"fixture\"], \"hashes\": {\"sha256\": \"f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d\"}}], \"lots\": {\"fixture\": {\"files\": [\"a\"], \"count\": 1}}}",
+  "receipt": {
+    "plan_sha256": "a9789185607583bf0580004a9567aa0dbb01984a3588ea8e7945ea8f66117a94",
+    "lots": [
+      "fixture"
+    ],
+    "required": 1,
+    "verified": 1,
+    "entries": [
+      {
+        "file": "a",
+        "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "size_bytes": 7,
+        "status": "verified_bytes_only"
+      }
+    ],
+    "license_approval": "not_granted",
+    "installation": "not_executed"
+  },
+  "limit": "No authority granted; parser ambiguity on plan, not authority document; verify only."
+}

@@ -1,0 +1,24 @@
+{
+  "exit": 0,
+  "parsed_sha256": "6556cdf09849261c5e0986869c2d940852ca08fbe0090c18bcc0882fd0e5c693",
+  "later_sha256": "4a7252edd46db52efe5a50408d34dd42d0cb09c06407b09cfc43344fae0c90e7",
+  "receipt": {
+    "plan_sha256": "4a7252edd46db52efe5a50408d34dd42d0cb09c06407b09cfc43344fae0c90e7",
+    "lots": [
+      "fixture"
+    ],
+    "required": 1,
+    "verified": 1,
+    "entries": [
+      {
+        "file": "a",
+        "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "size_bytes": 7,
+        "status": "verified_bytes_only"
+      }
+    ],
+    "license_approval": "not_granted",
+    "installation": "not_executed"
+  },
+  "mismatch": true
+}
