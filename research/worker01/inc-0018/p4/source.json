@@ -1,0 +1,34 @@
+{
+  "parent": "cb39196cfd412079ae254ce7f6310dc7879bdeca",
+  "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+  "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+  "error_assignments": [
+    {
+      "line": 9,
+      "source": "m.top.error = \"url_no_http\""
+    },
+    {
+      "line": 41,
+      "source": "m.top.error = \"bind_failed\""
+    }
+  ],
+  "substitution": "StreamAndPatch: roByteArray replaced by array",
+  "exact_routines": [
+    "ServeClient",
+    "ParseHttpUrl",
+    "IsDigitsOnly",
+    "ParseLong",
+    "LongToStr",
+    "BuildClientResponseHeaders",
+    "SendBytesNonBlocking",
+    "PendingProxyClient",
+    "ValidProxyRequest"
+  ],
+  "doubles": [
+    "socket",
+    "upstream response",
+    "SendStringAll",
+    "ReadClientHeaders",
+    "listener availability"
+  ]
+}

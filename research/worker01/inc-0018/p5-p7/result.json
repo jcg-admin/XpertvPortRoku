@@ -1,0 +1,161 @@
+{
+  "status": "PASS_CHARACTERIZATION",
+  "contracts": [
+    {
+      "id": "RKU-04-P5",
+      "observations": [
+        {
+          "error": "",
+          "id": "successor",
+          "ready": false,
+          "trace": [
+            "wait:1",
+            "accept:first",
+            "serve:first",
+            "ready:true",
+            "close:first",
+            "serve:successor",
+            "ready:true",
+            "close:successor",
+            "wait:2",
+            "accept:later",
+            "serve:later",
+            "ready:true",
+            "close:later",
+            "wait:3",
+            "close:listener"
+          ],
+          "url": ""
+        },
+        {
+          "error": "",
+          "id": "no-successor",
+          "ready": false,
+          "trace": [
+            "wait:1",
+            "accept:first",
+            "serve:first",
+            "ready:true",
+            "close:first",
+            "wait:2",
+            "accept:later",
+            "serve:later",
+            "ready:true",
+            "close:later",
+            "wait:3",
+            "close:listener"
+          ],
+          "url": ""
+        },
+        {
+          "error": "",
+          "id": "stop-with-successor",
+          "ready": false,
+          "trace": [
+            "wait:1",
+            "accept:first",
+            "serve:first",
+            "ready:true",
+            "close:first",
+            "close:listener"
+          ],
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "RKU-04-P6",
+      "observations": [
+        {
+          "control": "RUN",
+          "id": "retired-error",
+          "inventory": true,
+          "manual": true,
+          "ownerRetired": false,
+          "plays": [],
+          "stop": false,
+          "target": 1,
+          "unobserved": []
+        },
+        {
+          "control": "RUN",
+          "id": "generation-error",
+          "inventory": true,
+          "manual": true,
+          "ownerRetired": false,
+          "plays": [],
+          "stop": false,
+          "target": 1,
+          "unobserved": []
+        },
+        {
+          "control": "STOP",
+          "id": "current-empty-error",
+          "inventory": false,
+          "manual": false,
+          "ownerRetired": true,
+          "plays": [
+            {
+              "format": "ts",
+              "url": "http://synthetic.invalid/direct"
+            }
+          ],
+          "stop": true,
+          "target": -1,
+          "unobserved": [
+            "ready",
+            "error",
+            "detectedTracksJson"
+          ]
+        },
+        {
+          "control": "RUN",
+          "id": "current-ready-false",
+          "inventory": true,
+          "manual": true,
+          "ownerRetired": false,
+          "plays": [],
+          "stop": false,
+          "target": 1,
+          "unobserved": []
+        }
+      ]
+    },
+    {
+      "id": "RKU-01-B1",
+      "observations": [
+        {
+          "id": "retired-positive",
+          "playingBridge": false,
+          "plays": [],
+          "sid": "existing",
+          "spinner": true
+        },
+        {
+          "id": "generation-positive",
+          "playingBridge": false,
+          "plays": [],
+          "sid": "existing",
+          "spinner": true
+        },
+        {
+          "id": "current-positive",
+          "playingBridge": true,
+          "plays": [
+            {
+              "format": "hls",
+              "url": "http://synthetic.invalid/hls"
+            }
+          ],
+          "sid": "response-sid",
+          "spinner": false
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "La detención inyectada no prueba fuga de socket nativa.",
+    "El error vacío fue entregado explícitamente por el arnés.",
+    "PlayUrl registra intención, no reproducción efectiva."
+  ]
+}

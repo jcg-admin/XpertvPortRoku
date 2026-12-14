@@ -1,0 +1,11 @@
+{
+  "authority": "XPR-COORD-W01-QUALIFICATION-0001 v1.0.0",
+  "parent": "d5c8cd5ab2c7a86a16d461466690dcbac5860406",
+  "contracts": [
+    {"id": "RKU-04-P5", "hypothesis": "El ciclo exterior consume un sucesor sin volver a aceptar desde listener; la detención entre retorno y consumo interrumpe esa transferencia.", "oracle": "Secuencia exacta de accept, serve, close y wait; campos finales ready, proxyUrl y error; ServeClient y ProxyWait son dobles."},
+    {"id": "RKU-04-P6", "hypothesis": "La notificación error vigente incluso vacía provoca retiro, mientras ready=false no equivale a retiro; nodo y generación cercan los eventos obsoletos.", "oracle": "Invocaciones reales de OnTsProxyError, OnTsProxyReady y StopTsProxy; traza de efectos simulados e inventario."},
+    {"id": "RKU-01-B1", "hypothesis": "Una respuesta Bridge positiva no admite efectos si el productor o generación de resultado no coincide.", "oracle": "OnBridgeSessionResult exacto, tres eventos positivos con nodo y generación contrastados; PlayUrl sustituido por registro."}
+  ],
+  "classification": "characterization_only",
+  "limits": "No se ejecuta inicialización completa de RunTsProxy, sockets nativos, scheduler SceneGraph ni PlayUrl productivo. No se afirma fuga nativa, entrega ni notificación causal."
+}

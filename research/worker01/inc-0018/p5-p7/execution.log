@@ -1,0 +1,15 @@
+[XuperTsProxy] stopped port= 8889
+@{"error":"","id":"successor","ready":false,"trace":["wait:1","accept:first","serve:first","ready:true","close:first","serve:successor","ready:true","close:successor","wait:2","accept:later","serve:later","ready:true","close:later","wait:3","close:listener"],"url":""}
+[XuperTsProxy] stopped port= 8889
+@{"error":"","id":"no-successor","ready":false,"trace":["wait:1","accept:first","serve:first","ready:true","close:first","wait:2","accept:later","serve:later","ready:true","close:later","wait:3","close:listener"],"url":""}
+[XuperTsProxy] stopped port= 8889
+@{"error":"","id":"stop-with-successor","ready":false,"trace":["wait:1","accept:first","serve:first","ready:true","close:first","close:listener"],"url":""}
+@{"control":"RUN","id":"retired-error","inventory":true,"manual":true,"ownerRetired":false,"plays":[],"stop":false,"target":1,"unobserved":[]}
+@{"control":"RUN","id":"generation-error","inventory":true,"manual":true,"ownerRetired":false,"plays":[],"stop":false,"target":1,"unobserved":[]}
+[XuperTsProxy] Fallback directo error=
+@{"control":"STOP","id":"current-empty-error","inventory":false,"manual":false,"ownerRetired":true,"plays":[{"format":"ts","url":"http://synthetic.invalid/direct"}],"stop":true,"target":-1,"unobserved":["ready","error","detectedTracksJson"]}
+@{"control":"RUN","id":"current-ready-false","inventory":true,"manual":true,"ownerRetired":false,"plays":[],"stop":false,"target":1,"unobserved":[]}
+@{"id":"retired-positive","playingBridge":false,"plays":[],"sid":"existing","spinner":true}
+@{"id":"generation-positive","playingBridge":false,"plays":[],"sid":"existing","spinner":true}
+[XuperBridge] Playing HLS enc= H264
+@{"id":"current-positive","playingBridge":true,"plays":[{"format":"hls","url":"http://synthetic.invalid/hls"}],"sid":"response-sid","spinner":false}

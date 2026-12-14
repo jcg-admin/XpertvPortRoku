@@ -1,0 +1,56 @@
+{
+  "disposition": "candidate evidence, not institutional admission",
+  "parent": "cca24c246f7980c19be9d64c715532a2c3b07893",
+  "records": [
+    {
+      "path": "research/worker01/inc-0018/contract.json",
+      "sha256": "1c5775a7f6d549c785abd6bf2f6fc38d8d4fbe2f8c61804af3fe0c5e5f6e5ed6",
+      "size_bytes": 558
+    },
+    {
+      "path": "research/worker01/inc-0018/evaluate.py",
+      "sha256": "1d5a6ec793aff08c96d72ca9cb25889969e7fb9ce4c58157ca36ad95dfa6dba1",
+      "size_bytes": 1285
+    },
+    {
+      "path": "research/worker01/inc-0018/execution.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "research/worker01/inc-0018/execution.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size_bytes": 2
+    },
+    {
+      "path": "research/worker01/inc-0018/execution.log",
+      "sha256": "fd25e6150c4e71cecc5849e070c78dca484b65185a8a3548ab10d9b37b3232fe",
+      "size_bytes": 388
+    },
+    {
+      "path": "research/worker01/inc-0018/fixture.brs.txt",
+      "sha256": "a4af0c36bbbaad5a50fe0a44258f4454a2c46843834c17453b9aa277ed9471c5",
+      "size_bytes": 1721
+    },
+    {
+      "path": "research/worker01/inc-0018/prepare.py",
+      "sha256": "6bf566e8cc88468f4203213f7fec22bc1ebe6f6b37cad49c4da444199b7107ce",
+      "size_bytes": 1752
+    },
+    {
+      "path": "research/worker01/inc-0018/qualification.rst",
+      "sha256": "79028f8e5db558a1b02208e94ff9a5bb187ea84fa608ab38806251cfe92fa56b",
+      "size_bytes": 1216
+    },
+    {
+      "path": "research/worker01/inc-0018/replacement.brs",
+      "sha256": "60b26dc9c4ac968b9db76535003748d78f1acd8b336e709f0f461df291ad881e",
+      "size_bytes": 20760
+    },
+    {
+      "path": "research/worker01/inc-0018/result.json",
+      "sha256": "08aa3600f265b69dcc3b899fb64883d01e377cf1b2252be7ac6e31ce28ae608f",
+      "size_bytes": 646
+    }
+  ]
+}

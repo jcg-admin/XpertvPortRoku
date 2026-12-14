@@ -1,0 +1,8 @@
+{
+  "id": "RKU-04-P4",
+  "parent": "cb39196cfd412079ae254ce7f6310dc7879bdeca",
+  "hypothesis": "ServeClient no distingue un fallo parcial mediante el campo error frente al retorno de sucesor o fin normal, aunque conserva el retorno del sucesor y cierra el upstream.",
+  "oracle": "Contraste de tres retornos de ServeClient con StreamAndPatch y SendBytesNonBlocking, más inspección de asignaciones a m.top.error en TsAudioProxy.brs.",
+  "classification": "characterization_only",
+  "limits": "Socket y cabeceras simulados; sustitución roByteArray por arreglo; no acredita entrega de red ni evento SceneGraph. No cambia política compartida."
+}

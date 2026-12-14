@@ -1,0 +1,12 @@
+{
+  "authority": "XPR-COORD-W01-QUALIFICATION-0001",
+  "items": [
+    {"id":"RKU-04-P5","state":"VERIFIED","evidence":"result.json#contracts/0","next":"Contrastar vida del sucesor con runtime nativo cuando sea autorizado."},
+    {"id":"RKU-04-P6","state":"VERIFIED","evidence":"result.json#contracts/1","next":"Cualificar causalidad de notificación y terminación real del Task."},
+    {"id":"RKU-01-B1","state":"VERIFIED","evidence":"result.json#contracts/2","next":"Mantener separación de SID, vigencia y efecto; conciliación transversal por Coordinación."},
+    {"id":"RKU-01","state":"DEFERRED","dependency":"Política de restauración de seek e identidad del intento","next":"Adjudicación; no imponer política."},
+    {"id":"RKU-02","state":"READY","dependency":"Identidad de resultado no adjudicada","next":"Nuevos contrastes de resultado y estado; no cambiar interfaz."},
+    {"id":"RKU-03","state":"READY","dependency":"Política de invalidación no adjudicada","next":"Identidad de pista y metadatos ambiguos; no imponer selección."},
+    {"id":"RKU-04","state":"READY","dependency":"Scheduler y red nativos no acreditados","next":"Contrastar trazas adicionales sin confundir dobles con red."}
+  ]
+}
