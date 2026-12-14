@@ -1,0 +1,18 @@
+[
+  {
+    "file": "wheels/accessible_pygments-0.0.5-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/8d/3f/95338030883d8c8b91223b4e21744b04d11b161a3ef117295d8241f50ab4/accessible_pygments-0.0.5-py3-none-any.whl",
+    "mechanism": "urllib.request using configured environment",
+    "received": false,
+    "error_type": "URLError",
+    "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  {
+    "file": "binary/plantuml-1.2025.4.jar",
+    "url": "https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/plantuml-1.2025.4.jar",
+    "mechanism": "urllib.request using configured environment",
+    "received": false,
+    "error_type": "URLError",
+    "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  }
+]

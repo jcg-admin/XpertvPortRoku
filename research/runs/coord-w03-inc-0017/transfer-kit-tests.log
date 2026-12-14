@@ -1,0 +1,11 @@
+test_bad_digest (test_acquire_originals.ReceiptTests.test_bad_digest) ... ok
+test_bad_path (test_acquire_originals.ReceiptTests.test_bad_path) ... ok
+test_bad_size (test_acquire_originals.ReceiptTests.test_bad_size) ... ok
+test_exact_original (test_acquire_originals.ReceiptTests.test_exact_original) ... ok
+test_package_recovery (test_acquire_originals.ReceiptTests.test_package_recovery) ... ok
+test_plan_identity (test_acquire_originals.ReceiptTests.test_plan_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK

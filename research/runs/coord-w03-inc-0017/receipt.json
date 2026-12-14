@@ -1,0 +1,99 @@
+{
+  "control": "XPR-COORD-RECEIPT-W03-0017",
+  "verdict": "RECEIVED_AND_REPRODUCED_CANDIDATE_EVIDENCE",
+  "checkpoint": "worker-03-inc-0017",
+  "parent": "9e721b3982a9978f0ee08ff8c61e3f4fb22ad3be",
+  "head": "e5a868fa5af64ce2147ba1aeffdb011e46dba812",
+  "tree": "101e29146d418f59df0d7d813de1af0e7db3b8cb",
+  "originals": [
+    {
+      "name": "xpr-worker-03-inc-0017-delta.tar.xz",
+      "bytes": 27096,
+      "sha256": "375980ebcc6b60df34cc7312b52e8c818069cc73fe02af4235a99f2771c92f37"
+    },
+    {
+      "name": "xpr-worker-03-inc-0017-verification.json",
+      "bytes": 771,
+      "sha256": "8dc5c548093570a31abae97fff40bd1b8640e0b6a966fda17e7bfbd0e45e978d"
+    }
+  ],
+  "assignment_verified": true,
+  "authority_verified": true,
+  "postimages": 19,
+  "evidence_manifest_entries": 18,
+  "checksums": 6,
+  "reachable_commits": 80,
+  "files": 1024,
+  "product_changes": 0,
+  "red_failures": 6,
+  "red_pass": 2,
+  "replays": {
+    "historical-replay.log": 54,
+    "test_json_contract-replay.log": 15,
+    "test_receiver_contract-replay.log": 6,
+    "test_receipt_identity-replay.log": 3,
+    "consumer-green-replay.log": 8,
+    "operation-replay.log": 5,
+    "test_legacy_adapter-replay.log": 7,
+    "test_migration_provenance-replay.log": 4,
+    "test_operation_scope-replay.log": 4
+  },
+  "worker_matrix": 91,
+  "prior_additional": 15,
+  "total_replays": 106,
+  "lab_setup": "Required explicit XPR_TEST_TOOLCHAIN, XPR_TEST_INTEGRATED and XPR_TEST_RECEIVER variables; initial missing-variable runs were setup errors, final tests pass.",
+  "proposal_after": {
+    "acquire_x02": "3aa085ff04d080baedaa610cb709f02dc1836eb19ca654225dc9786d05893a04",
+    "offline_provision": "1cb059516493e1e494661d606628fb23bfb87ab6965c9a438cb9ab1de8bd362d"
+  },
+  "new_observation": {
+    "scope": "isolated synthetic direct API, host and runner mocked",
+    "stable": {
+      "mutation_injected": false,
+      "expected_sha256": "43ae2b4183bfc7f9e6a45d8ef7ca1776a9d285342e5ce4055414fffeb0adf1af",
+      "copied_sha256": "43ae2b4183bfc7f9e6a45d8ef7ca1776a9d285342e5ce4055414fffeb0adf1af",
+      "equal_to_verified": true,
+      "inventory_unchanged": true,
+      "mocked_calls": 3,
+      "destination_created": true,
+      "real_tool_execution": false,
+      "real_authority": false
+    },
+    "mutated": {
+      "mutation_injected": true,
+      "expected_sha256": "43ae2b4183bfc7f9e6a45d8ef7ca1776a9d285342e5ce4055414fffeb0adf1af",
+      "copied_sha256": "cf5a361bfd94e2a05850ce2fbe30128ba54529a4a15de41976fd56f392cf0fa9",
+      "equal_to_verified": false,
+      "inventory_unchanged": true,
+      "mocked_calls": 3,
+      "destination_created": true,
+      "real_tool_execution": false,
+      "real_authority": false
+    }
+  },
+  "acquisition": {
+    "priority": 30,
+    "known_size_bytes": 19878348,
+    "unfixed_size_count": 1,
+    "worker_attempts": 2,
+    "worker_not_individually_attempted": 28,
+    "coordinator_attempts": 2,
+    "coordinator_received": 0,
+    "network_result": "DNS resolution failed in standard client",
+    "kit": {
+      "name": "xpr-x02-docs-acquisition-kit.zip",
+      "bytes": 10573,
+      "sha256": "12b6fd98b12282e98283255fde4216b3a139a22ffe0145eb910704a096471c25",
+      "tests": 6,
+      "plan_sha256": "42ab753ccb76065eda36e7c4dcd5cc7ded881fa1d80991c9a1a35d7cdcf0e3f7",
+      "state": "verified_synthetic_only_requires_connected_authorized_environment"
+    }
+  },
+  "adjudication": {
+    "shared_snapshot": "accepted candidate responsibility; not activated",
+    "operation_boundaries": "five reproduced, operation not institutional",
+    "direct_payload": "synthetic replacement after check_lot copied differing bytes with mocked run; no real execution or authority",
+    "acquisition": "scope unchanged; external connected environment transfer necessary unless new local capability becomes available"
+  },
+  "scope": "No activation, installation, promotion, new original or actual render."
+}

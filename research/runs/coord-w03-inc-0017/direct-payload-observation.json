@@ -1,0 +1,25 @@
+{
+  "scope": "isolated synthetic direct API, host and runner mocked",
+  "stable": {
+    "mutation_injected": false,
+    "expected_sha256": "43ae2b4183bfc7f9e6a45d8ef7ca1776a9d285342e5ce4055414fffeb0adf1af",
+    "copied_sha256": "43ae2b4183bfc7f9e6a45d8ef7ca1776a9d285342e5ce4055414fffeb0adf1af",
+    "equal_to_verified": true,
+    "inventory_unchanged": true,
+    "mocked_calls": 3,
+    "destination_created": true,
+    "real_tool_execution": false,
+    "real_authority": false
+  },
+  "mutated": {
+    "mutation_injected": true,
+    "expected_sha256": "43ae2b4183bfc7f9e6a45d8ef7ca1776a9d285342e5ce4055414fffeb0adf1af",
+    "copied_sha256": "cf5a361bfd94e2a05850ce2fbe30128ba54529a4a15de41976fd56f392cf0fa9",
+    "equal_to_verified": false,
+    "inventory_unchanged": true,
+    "mocked_calls": 3,
+    "destination_created": true,
+    "real_tool_execution": false,
+    "real_authority": false
+  }
+}

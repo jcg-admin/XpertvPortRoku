@@ -1,0 +1,85 @@
+test_change_after_stage (__main__.ConsumerSnapshotTests.test_change_after_stage) ... FAIL
+test_change_before_check (__main__.ConsumerSnapshotTests.test_change_before_check) ... FAIL
+test_direct_provision_checks_before_profile_probe (__main__.ConsumerSnapshotTests.test_direct_provision_checks_before_profile_probe) ... FAIL
+test_duplicate_nested_stage (__main__.ConsumerSnapshotTests.test_duplicate_nested_stage) ... FAIL
+test_duplicate_root_check (__main__.ConsumerSnapshotTests.test_duplicate_root_check) ... FAIL
+test_same_rejection_as_receiver (__main__.ConsumerSnapshotTests.test_same_rejection_as_receiver) ... FAIL
+test_stable_check (__main__.ConsumerSnapshotTests.test_stable_check) ... ok
+test_stable_stage_uses_private_copy (__main__.ConsumerSnapshotTests.test_stable_stage_uses_private_copy) ... ok
+
+======================================================================
+FAIL: test_change_after_stage (__main__.ConsumerSnapshotTests.test_change_after_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 102, in test_change_after_stage
+    self.check_rejected(False)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 61, in check_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_change_before_check (__main__.ConsumerSnapshotTests.test_change_before_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 92, in test_change_before_check
+    self.check_rejected()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 61, in check_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_direct_provision_checks_before_profile_probe (__main__.ConsumerSnapshotTests.test_direct_provision_checks_before_profile_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 111, in test_direct_provision_checks_before_profile_probe
+    probe.assert_not_called()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/unittest/mock.py", line 940, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'admit_profile' to not have been called. Called 1 times.
+Calls: [call('plantuml', {'entries': {'fixture': {'sha256': 'ca024752f77de72f97a2bf8df753003b0de0099a92c95dab15ed823bb3fd9b96', 'disposition': 'approved_for_internal_use', 'license': 'synthetic', 'notice_reference': 'synthetic'}}, 'plan_sha256': '1cdf2d19529e0922d5f9c155f28038fd250b7c6d233864f170ec3e4452220ef6'}, 'historical')].
+
+======================================================================
+FAIL: test_duplicate_nested_stage (__main__.ConsumerSnapshotTests.test_duplicate_nested_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 75, in test_duplicate_nested_stage
+    self.check_rejected(False)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 61, in check_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate_root_check (__main__.ConsumerSnapshotTests.test_duplicate_root_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 70, in test_duplicate_root_check
+    self.check_rejected()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 61, in check_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_same_rejection_as_receiver (__main__.ConsumerSnapshotTests.test_same_rejection_as_receiver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 82, in test_same_rejection_as_receiver
+    self.check_rejected()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0017/lab/research/worker03/inc-0017/test_consumer_snapshot.py", line 61, in check_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.017s
+
+FAILED (failures=6)
