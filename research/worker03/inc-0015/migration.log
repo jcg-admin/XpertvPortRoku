@@ -1,0 +1,12 @@
+test_duplicate_keys (__main__.MigrationContract.test_duplicate_keys) ... ok
+test_duplicate_membership (__main__.MigrationContract.test_duplicate_membership) ... ok
+test_historical_fixture (__main__.MigrationContract.test_historical_fixture) ... ok
+test_mixed_schema (__main__.MigrationContract.test_mixed_schema) ... ok
+test_orphan (__main__.MigrationContract.test_orphan) ... ok
+test_unknown_member (__main__.MigrationContract.test_unknown_member) ... ok
+test_wrong_digest (__main__.MigrationContract.test_wrong_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

@@ -1,0 +1,211 @@
+{
+  "status": "source_identity_verified_render_not_executed",
+  "candidate_head": "4c43b51037c882d182e32aa13fc0339fbfee2467",
+  "active_head": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "manifest_sha256": "202c2853303d12f75c97e3e0ad65641fefcd6dabbe538a54e221f5549b40ed42",
+  "version_manifest_sha256": "1b9bba76851d41f6e7df6ea246a710752a0a4bde015d43a26805818686551a02",
+  "fixtures": [
+    {
+      "id": "XPR-DGM-0001",
+      "path": "doc/analysis/diagrams/domain-relations.puml",
+      "version": "1.0.0",
+      "sha256": "4bd29abcf193cd6920f2adab0e95310e9510d35daf4469cd1073988aafd64bb5",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 359,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0002",
+      "path": "doc/analysis/diagrams/system-context.puml",
+      "version": "1.0.0",
+      "sha256": "cc117cdeeb6ffc245a84845515e91a06324ec6d745314bb445f4c9bbc76e5b89",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 312,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0003",
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "version": "1.1.0",
+      "sha256": "cc43014c10559e87fc8aab598f5fcb20d23cb91d4afd269076eea3e7a7d6ff5d",
+      "perspective": "candidate_correction",
+      "render": "pending",
+      "basis": "F04; candidato Desktop inc-0014; no acredita toda respuesta legacy",
+      "bytes_verified": true,
+      "size_bytes": 2253,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0006",
+      "path": "doc/architecture/diagrams/duration.puml",
+      "version": "1.1.0",
+      "sha256": "f69b6f969076aca7dc1c4205429100176d91034f1126d78d4ee8c96df37f033f",
+      "perspective": "candidate_correction",
+      "render": "pending",
+      "basis": "H04/H12/H13; candidato Roku inc-0015",
+      "bytes_verified": true,
+      "size_bytes": 1137,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0007",
+      "path": "doc/architecture/diagrams/etag-candidate.puml",
+      "version": "1.0.0",
+      "sha256": "43652bffc5b468240b258e88e7dbcf64f31a95cfd6a91b22128839ae6cc1c0f0",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 374,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0008",
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "version": "1.1.0",
+      "sha256": "6ee2311cf507e1b2872445f9a6ff9eb47e125c162b661017bb8f53b1de4523cf",
+      "perspective": "candidate_correction",
+      "render": "pending",
+      "basis": "D04; candidato Desktop inc-0014; inc-0015 no recibido",
+      "bytes_verified": true,
+      "size_bytes": 2225,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0009",
+      "path": "doc/architecture/diagrams/legacy-admission-candidate.puml",
+      "version": "1.0.0",
+      "sha256": "ea00bc27837a419158ff1c3a4db61709498c710a13f3712cdfedb40452bbda03",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 430,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0011",
+      "path": "doc/architecture/diagrams/ts-inventory-candidate.puml",
+      "version": "1.0.0",
+      "sha256": "1f9164a04db2701b7daf5e027d77be8bce583901f916d4ae1cf7f7411a80258d",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 494,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0012",
+      "path": "doc/architecture/diagrams/ts-proxy.puml",
+      "version": "1.1.0",
+      "sha256": "21d516d87b2b7cac9bdff994fcea4be7de963c08f51ecb44a915f0d9d1123528",
+      "perspective": "candidate_correction",
+      "render": "pending",
+      "basis": "T06/T07, T10/AT05; candidato Roku inc-0015/0016",
+      "bytes_verified": true,
+      "size_bytes": 1654,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0013",
+      "path": "doc/architecture/diagrams/update-admission-candidate.puml",
+      "version": "1.0.0",
+      "sha256": "fb19c7d642079ef52dbef4d9fb38f098d840f3e8b58ea6af556c88b45b477f89",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 368,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0017",
+      "path": "doc/engineering/diagrams/reverse-engineering-workflow.puml",
+      "version": "1.0.0",
+      "sha256": "8b534e5dbc7805931531dbfa5521b7cce8008efe2df6644f187c83fb8fac1f1e",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 349,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0018",
+      "path": "doc/project-management/diagrams/continuous-execution.puml",
+      "version": "1.0.0",
+      "sha256": "a94eb0be1b04820166e9cfd03de6098f2d5f36a464c4a96581302acaaf2c023d",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 260,
+      "product": null
+    },
+    {
+      "id": "XPR-DGM-0020",
+      "path": "doc/requirements/diagrams/recovered-use-cases.puml",
+      "version": "1.0.0",
+      "sha256": "f8ec970a6cee004c11121513d104584db8fbf78168ab71a3db2cb7f2d671249f",
+      "perspective": "prior_source_as_preserved",
+      "render": "pending",
+      "basis": "initial documentary version; no semantic revision claimed",
+      "bytes_verified": true,
+      "size_bytes": 341,
+      "product": null
+    }
+  ],
+  "tools": {
+    "java": {
+      "invoked": "/usr/bin/java",
+      "path": "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+      "sha256": "6698f6f10143ed8463b06062281c727152d2e0ae2a3569b1716fbb2c6cedf0ba",
+      "stdout": "",
+      "stderr": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n",
+      "exit": 0
+    },
+    "dot": {
+      "invoked": "/usr/bin/dot",
+      "path": "/usr/sbin/libgvc6-config-update",
+      "sha256": "ce7aacafe81c76281b4ba22020b09fd1906b5b286d89f8acd5cc9d3725ece2ba",
+      "stdout": "",
+      "stderr": "dot - graphviz version 2.42.4 (0)\n",
+      "exit": 0
+    },
+    "python3.12": {
+      "available": false,
+      "path": null
+    },
+    "uv": {
+      "available": true,
+      "path": "/opt/pyvenv/bin/uv"
+    },
+    "plantuml": {
+      "available": false,
+      "path": null
+    },
+    "sphinx": {
+      "import_discoverable": false
+    },
+    "furo": {
+      "import_discoverable": false
+    }
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rendered": 0,
+  "sphinx_builds": 0,
+  "installation": false,
+  "limits": [
+    "Java and dot version probes only, not PlantUML compatibility qualification",
+    "Python 3.13 is not evidence of CPython 3.12 ABI equivalence",
+    "No authority for missing original acquisition or installation demonstrated"
+  ]
+}

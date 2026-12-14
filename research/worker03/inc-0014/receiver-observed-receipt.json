@@ -1,0 +1,27 @@
+{
+  "prior_candidate": {
+    "return": 0,
+    "receipt": {
+      "plan_sha256": "251efca2e3d32d93b5e17e1feeed29a759e1441590cb147f0657f96b5bc4a05e",
+      "lots": [
+        "fixture"
+      ],
+      "required": 1,
+      "verified": 1,
+      "entries": [
+        {
+          "file": "a",
+          "sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+          "size_bytes": 7,
+          "status": "verified_bytes_only"
+        }
+      ],
+      "license_approval": "not_granted",
+      "installation": "not_executed"
+    }
+  },
+  "extended_candidate": {
+    "rejected": "Pertenencia de lote inconsistente",
+    "receipt_exists": false
+  }
+}

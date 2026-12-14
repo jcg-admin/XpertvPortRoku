@@ -1,0 +1,766 @@
+{
+  "state": "request_only_no_authority_granted",
+  "reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "plan_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+  "lock_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+  "historical_verified": 250,
+  "missing": 37,
+  "lock_exact_matches": 35,
+  "root_library_listing": {
+    "pages": 2,
+    "matching_names": 0,
+    "scope": "direct children only; not proof of global absence"
+  },
+  "requested_operations": [
+    "acquire exact pinned bytes into private custody",
+    "verify original notices and identities"
+  ],
+  "not_requested_or_granted": [
+    "normal installation",
+    "shared activation",
+    "redistribution"
+  ],
+  "prioritized_lots": [
+    "python_docs",
+    "plantuml"
+  ],
+  "lots": {
+    "python_analysis": 4,
+    "python_diagnostics": 2,
+    "python_docs": 29,
+    "ilspy": 1,
+    "plantuml": 1
+  },
+  "entries": [
+    {
+      "kind": "wheel",
+      "package": "dncil",
+      "version": "1.0.2",
+      "file": "wheels/dncil-1.0.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/5b/2d/f6e3fa0832ce1d934a851757058235c9ec5741cff0129cfcf205a9359489/dncil-1.0.2-py3-none-any.whl",
+      "size": 27010,
+      "hashes": {
+        "sha256": "69d389e9b850fa9afa2e37ca252b01476379991eee88fd33ab76f924d36dd68d"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "Apache Software License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_analysis"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "dnfile",
+      "version": "0.17.0",
+      "file": "wheels/dnfile-0.17.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ff/04/07ed406e30c79e484114a420a7bf23e38b6a0abc5b446480cadd16eea8f9/dnfile-0.17.0-py3-none-any.whl",
+      "size": 47440,
+      "hashes": {
+        "sha256": "d477f2b371e87bd66f916e0e68fbfb336fa797b915f3ae1d329c984914b80775"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_analysis"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "networkx",
+      "version": "3.7",
+      "file": "wheels/networkx-3.7-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+      "size": 2142205,
+      "hashes": {
+        "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-3-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_analysis"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "pefile",
+      "version": "2024.8.26",
+      "file": "wheels/pefile-2024.8.26-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/54/16/12b82f791c7f50ddec566873d5bdd245baa1491bac11d15ffb98aecc8f8b/pefile-2024.8.26-py3-none-any.whl",
+      "size": 74766,
+      "hashes": {
+        "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_analysis"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "m3u8",
+      "version": "6.0.0",
+      "file": "wheels/m3u8-6.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/f8/31/50f3c38b38ff28635ff9c4a4afefddccc5f1b57457b539bdbdf75ce18669/m3u8-6.0.0-py3-none-any.whl",
+      "size": 24133,
+      "hashes": {
+        "sha256": "566d0748739c552dad10f8c87150078de6a0ec25071fa48e6968e96fc6dcba5d"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_diagnostics"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "psutil",
+      "version": "7.2.2",
+      "file": "wheels/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "size": 155560,
+      "hashes": {
+        "sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-3-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_diagnostics"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "accessible-pygments",
+      "version": "0.0.5",
+      "file": "wheels/accessible_pygments-0.0.5-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/8d/3f/95338030883d8c8b91223b4e21744b04d11b161a3ef117295d8241f50ab4/accessible_pygments-0.0.5-py3-none-any.whl",
+      "size": 1395903,
+      "hashes": {
+        "sha256": "88ae3211e68a1d0b011504b2ffc1691feafce124b845bd072ab6f9f66f34d4b7"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "alabaster",
+      "version": "1.0.0",
+      "file": "wheels/alabaster-1.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl",
+      "size": 13929,
+      "hashes": {
+        "sha256": "fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "babel",
+      "version": "2.19.0",
+      "file": "wheels/babel-2.19.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/71/3b/ddf4b07be846bfa361683729b5948c9c61a87fbdf09e69540d8e586bb7c5/babel-2.19.0-py3-none-any.whl",
+      "size": 10983582,
+      "hashes": {
+        "sha256": "6d49734aed1d595b2c065d012174df8c83964692f26fc461702281634dd7555b"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-3-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "beautifulsoup4",
+      "version": "4.15.0",
+      "file": "wheels/beautifulsoup4-4.15.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/88/c6/92fcd42f1ba33e1184263f25bfabf3d27c383410470f169e4b8163bf9c17/beautifulsoup4-4.15.0-py3-none-any.whl",
+      "size": 109924,
+      "hashes": {
+        "sha256": "d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "certifi",
+      "version": "2026.11.20",
+      "file": "wheels/certifi-2026.11.20-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "size": 127913,
+      "hashes": {
+        "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "charset-normalizer",
+      "version": "3.5.3",
+      "file": "wheels/charset_normalizer-3.5.3-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl",
+      "size": 68878,
+      "hashes": {
+        "sha256": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "docutils",
+      "version": "0.21.2",
+      "file": "wheels/docutils-0.21.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/8f/d7/9322c609343d929e75e7e5e6255e614fcc67572cfd083959cdef3b7aad79/docutils-0.21.2-py3-none-any.whl",
+      "size": 587408,
+      "hashes": {
+        "sha256": "dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "Public Domain, Python Software Foundation License, BSD License, GNU General Public License (GPL)"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "furo",
+      "version": "2025.9.25",
+      "file": "wheels/furo-2025.9.25-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ba/69/964b55f389c289e16ba2a5dfe587c3c462aac09e24123f09ddf703889584/furo-2025.9.25-py3-none-any.whl",
+      "size": 340409,
+      "hashes": {
+        "sha256": "2937f68e823b8e37b410c972c371bc2b1d88026709534927158e0cb3fac95afe"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "idna",
+      "version": "3.22",
+      "file": "wheels/idna-3.22-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+      "size": 70668,
+      "hashes": {
+        "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-3-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "imagesize",
+      "version": "2.0.1",
+      "file": "wheels/imagesize-2.0.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/01/f9/575c8d760eae1fc99651b7cc5efd96ad5379ca4d6b53750b0fb4fe983f34/imagesize-2.0.1-py3-none-any.whl",
+      "size": 14794,
+      "hashes": {
+        "sha256": "ea0c9a0384df69ed86a943a15cde37d0360b82491b3910dc2215e202e62b5b02"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "jinja2",
+      "version": "3.1.6",
+      "file": "wheels/jinja2-3.1.6-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl",
+      "size": 134899,
+      "hashes": {
+        "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "markupsafe",
+      "version": "3.0.4",
+      "file": "wheels/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "size": 22985,
+      "hashes": {
+        "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-3-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "packaging",
+      "version": "26.4",
+      "file": "wheels/packaging-26.4-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "size": 140049,
+      "hashes": {
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "Apache-2.0 OR BSD-2-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "pygments",
+      "version": "2.21.0",
+      "file": "wheels/pygments-2.21.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl",
+      "size": 1250147,
+      "hashes": {
+        "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-2-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "requests",
+      "version": "2.34.2",
+      "file": "wheels/requests-2.34.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+      "size": 73075,
+      "hashes": {
+        "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "Apache Software License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "roman-numerals",
+      "version": "4.1.0",
+      "file": "wheels/roman_numerals-4.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/04/54/6f679c435d28e0a568d8e8a7c0a93a09010818634c3c3907fc98d8983770/roman_numerals-4.1.0-py3-none-any.whl",
+      "size": 7676,
+      "hashes": {
+        "sha256": "647ba99caddc2cc1e55a51e4360689115551bf4476d90e8162cf8c345fe233c7"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "0BSD OR CC0-1.0"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "roman-numerals-py",
+      "version": "4.1.0",
+      "file": "wheels/roman_numerals_py-4.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/27/2c/daca29684cbe9fd4bc711f8246da3c10adca1ccc4d24436b17572eb2590e/roman_numerals_py-4.1.0-py3-none-any.whl",
+      "size": 4547,
+      "hashes": {
+        "sha256": "553114c1167141c1283a51743759723ecd05604a1b6b507225e91dc1a6df0780"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "0BSD OR CC0-1.0"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "snowballstemmer",
+      "version": "3.2.1",
+      "file": "wheels/snowballstemmer-3.2.1-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/c6/1b/9a7e232c5b4b9bfb260c9967c6439417cc7ce34e1b2fd5220ae54d4f63c1/snowballstemmer-3.2.1-py3-none-any.whl",
+      "size": 115895,
+      "hashes": {
+        "sha256": "694eb9753e14fb8ad77297fe440605711166191bdffe332027a36c58b5085d78"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-3-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "soupsieve",
+      "version": "4.1.5",
+      "file": "wheels/soupsieve-4.1.5-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/c5/3b/91a60d8304276888a5f4cbf0430de9d8fe68e5ac15e0721f858d368c4011/soupsieve-4.1.5-py3-none-any.whl",
+      "size": 62697,
+      "hashes": {
+        "sha256": "dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "sphinx",
+      "version": "8.2.3",
+      "file": "wheels/sphinx-8.2.3-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/31/53/136e9eca6e0b9dc0e1962e2c908fbea2e5ac000c2a2fbd9a35797958c48b/sphinx-8.2.3-py3-none-any.whl",
+      "size": 3589741,
+      "hashes": {
+        "sha256": "4405915165f13521d875a8c29c8970800a0141c14cc5416a38feca4ea5d9b9c3"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD-2-Clause"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "sphinx-basic-ng",
+      "version": "1.0.0b2",
+      "file": "wheels/sphinx_basic_ng-1.0.0b2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/3c/dd/018ce05c532a22007ac58d4f45232514cd9d6dd0ee1dc374e309db830983/sphinx_basic_ng-1.0.0b2-py3-none-any.whl",
+      "size": 22496,
+      "hashes": {
+        "sha256": "eb09aedbabfb650607e9b4b68c9d240b90b1e1be221d6ad71d61c52e29f7932b"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "sphinxcontrib-applehelp",
+      "version": "2.0.0",
+      "file": "wheels/sphinxcontrib_applehelp-2.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/5d/85/9ebeae2f76e9e77b952f4b274c27238156eae7979c5421fba91a28f4970d/sphinxcontrib_applehelp-2.0.0-py3-none-any.whl",
+      "size": 119300,
+      "hashes": {
+        "sha256": "4cd3f0ec4ac5dd9c17ec65e9ab272c9b867ea77425228e68ecf08d6b28ddbdb5"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "sphinxcontrib-devhelp",
+      "version": "2.0.0",
+      "file": "wheels/sphinxcontrib_devhelp-2.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/35/7a/987e583882f985fe4d7323774889ec58049171828b58c2217e7f79cdf44e/sphinxcontrib_devhelp-2.0.0-py3-none-any.whl",
+      "size": 82530,
+      "hashes": {
+        "sha256": "aefb8b83854e4b0998877524d1029fd3e6879210422ee3780459e28a1f03a8a2"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "sphinxcontrib-htmlhelp",
+      "version": "2.1.0",
+      "file": "wheels/sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/0a/7b/18a8c0bcec9182c05a0b3ec2a776bba4ead82750a55ff798e8d406dae604/sphinxcontrib_htmlhelp-2.1.0-py3-none-any.whl",
+      "size": 98705,
+      "hashes": {
+        "sha256": "166759820b47002d22914d64a075ce08f4c46818e17cfc9470a9786b759b19f8"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "sphinxcontrib-jsmath",
+      "version": "2.0.0",
+      "file": "wheels/sphinxcontrib_jsmath-2.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/da/c2/2965c35b39587d4b7a397f65a9c7d4b942b031061e7ac1ce91782f394a0d/sphinxcontrib_jsmath-2.0.0-py3-none-any.whl",
+      "size": 78095,
+      "hashes": {
+        "sha256": "15ca92fe0eec82f0baf91a7efcc51ffacdb605924be6327683a52ebdacb6744c"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "sphinxcontrib-qthelp",
+      "version": "2.0.0",
+      "file": "wheels/sphinxcontrib_qthelp-2.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/27/83/859ecdd180cacc13b1f7e857abf8582a64552ea7a061057a6c716e790fce/sphinxcontrib_qthelp-2.0.0-py3-none-any.whl",
+      "size": 88743,
+      "hashes": {
+        "sha256": "b18a828cdba941ccd6ee8445dbe72ffa3ef8cbe7505d8cd1fa0d42d3f2d5f3eb"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "sphinxcontrib-serializinghtml",
+      "version": "2.0.0",
+      "file": "wheels/sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/52/a7/d2782e4e3f77c8450f727ba74a8f12756d5ba823d81b941f1b04da9d033a/sphinxcontrib_serializinghtml-2.0.0-py3-none-any.whl",
+      "size": 92072,
+      "hashes": {
+        "sha256": "6e2cb0eef194e10c27ec0023bfeb25badbbb5868244cf5bc5bdc04e4464bf331"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "BSD License"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "file": "wheels/typing_extensions-4.16.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "size": 45571,
+      "hashes": {
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "PSF-2.0"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "wheel",
+      "package": "urllib3",
+      "version": "2.8.0",
+      "file": "wheels/urllib3-2.8.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
+      "size": 135717,
+      "hashes": {
+        "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+      },
+      "required": true,
+      "historical_license_declarations": [
+        "MIT"
+      ],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "python_docs"
+      ]
+    },
+    {
+      "kind": "binary",
+      "file": "binary/ilspycmd.9.1.0.7988.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/ilspycmd/9.1.0.7988/ilspycmd.9.1.0.7988.nupkg",
+      "hashes": {
+        "sha256": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c"
+      },
+      "required": true,
+      "historical_license_declarations": [],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "ilspy"
+      ]
+    },
+    {
+      "kind": "binary",
+      "file": "binary/plantuml-1.2025.4.jar",
+      "url": "https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.4/plantuml-1.2025.4.jar",
+      "hashes": {
+        "sha256": "1e7964277a6c3907c640af5d584364d42a2ec86aae7d608ea52d2f45fb281c13"
+      },
+      "required": true,
+      "historical_license_declarations": [],
+      "license_disposition": "pending_original_license_and_notice_review",
+      "custody": "private_pending_approval",
+      "lots": [
+        "plantuml"
+      ]
+    }
+  ]
+}

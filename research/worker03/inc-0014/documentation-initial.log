@@ -1,0 +1,1 @@
+Primera ejecución: AssertionError en len(versions)==13; el manifiesto de versiones contiene 20 diagramas (13 pendientes, 7 pares previos). Se corrige el consumidor para seleccionar solo render=pending; no se modifican autoridades.

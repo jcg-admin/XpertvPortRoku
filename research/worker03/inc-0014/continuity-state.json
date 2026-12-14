@@ -1,0 +1,57 @@
+{
+  "authority": "XPR-COORD-HANDOVER-W03-0001",
+  "assignment": "XPR-W03-A0001",
+  "instruction_sha256": "38c5db74cf85d196b32d06e3406b2ada06e19096352201fcd54bd1e61ad7c473",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "parent": "856b4da2b4b11b06084ee1670695b9dc7c52f908",
+  "parent_checkpoint": "worker-03-inc-0013",
+  "parent_checkpoint_parent": "808c483e9977f19be8f7baaf78f83c879ceb988f",
+  "parent_git_immediate_parent": "086ef39d86ac8407567c9c554d99eb6804c7f92c",
+  "bundle_sha256": "d53a93449fc85fb283a570dff1ec81e4b57cb7d0b24500c5c1a317c04aba55f3",
+  "intake_checksums_verified": 27,
+  "parent_delta_postimages_verified": 28,
+  "parent_delta_checksums_verified": 6,
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "active_tree": "4e6214b6369f78540a16a0b32988fffae8448617",
+  "active_clean": true,
+  "sources": [
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+      "git_blob": "a24c4522991efe8d23d91e3fa8d01a90c01f07c7"
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "git_blob": "ebe27ca7413ef48b569dd998e249c8c4c033e096"
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "git_blob": "427408e1d1fdd5c46b264a3e70365f6c0dbabe41"
+    },
+    {
+      "path": "build/toolchain/x02-lots.json",
+      "sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "git_blob": "e83e772c1be90b20068675b7f3be8579d67b57c6"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "git_blob": "74a1daaf7378a8c18e29f06398d954fd44084da5"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "git_blob": "3751091c55d4067578b10113c8e151b1c3fd3e1f"
+    },
+    {
+      "path": "research/workspace-evolution.json",
+      "sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+      "git_blob": "8ff876199d0139a291514ef2dbfec52b5b4636a8"
+    }
+  ],
+  "prior_patch_activated": false,
+  "candidate_policy_activated": false
+}

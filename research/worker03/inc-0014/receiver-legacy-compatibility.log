@@ -1,0 +1,17 @@
+test_validated_stage_before_consumer_still_independent (__main__.Contract.test_validated_stage_before_consumer_still_independent) ... ERROR
+
+======================================================================
+ERROR: test_validated_stage_before_consumer_still_independent (__main__.Contract.test_validated_stage_before_consumer_still_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-continuity-local/research/worker03/inc-0013/test_candidate.py", line 79, in test_validated_stage_before_consumer_still_independent
+    self.assertEqual(ac.selected({'required_unique':1,'entries':[{'file':'a'}], 'lots':{'fixture':{'files':['a']}}},['fixture']),[{'file':'a'}])
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-w03-proposal-lab/build/toolchain/acquire_x02.py", line 33, in selected
+    raise ValueError('Pertenencia de lote inconsistente')
+ValueError: Pertenencia de lote inconsistente
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

@@ -1,0 +1,41 @@
+test_changed_plan_no_positive_receipt (__main__.ReceiptIdentity.test_changed_plan_no_positive_receipt) ... FAIL
+test_removed_plan_no_positive_receipt (__main__.ReceiptIdentity.test_removed_plan_no_positive_receipt) ... ERROR
+test_stable_snapshot (__main__.ReceiptIdentity.test_stable_snapshot) ... ok
+
+======================================================================
+ERROR: test_removed_plan_no_positive_receipt (__main__.ReceiptIdentity.test_removed_plan_no_positive_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-continuity-local/research/worker03/inc-0015/test_receipt_identity.py", line 75, in test_removed_plan_no_positive_receipt
+    self.run_case('deleted')
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/mnt/data/xpr-w03-continuity-local/research/worker03/inc-0015/test_receipt_identity.py", line 57, in run_case
+    ac.main()
+    ~~~~~~~^^
+  File "/mnt/data/xpr-w03-inc0015-lab/original/acquire_x02.py", line 167, in main
+    report = {'plan_sha256': sha(args.plan), 'lots': args.lots,
+                             ~~~^^^^^^^^^^^
+  File "/mnt/data/xpr-w03-inc0015-lab/original/acquire_x02.py", line 19, in sha
+    with path.open('rb') as stream:
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpd9iecknm/plan.json'
+
+======================================================================
+FAIL: test_changed_plan_no_positive_receipt (__main__.ReceiptIdentity.test_changed_plan_no_positive_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-continuity-local/research/worker03/inc-0015/test_receipt_identity.py", line 72, in test_changed_plan_no_positive_receipt
+    self.run_case('changed')
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/mnt/data/xpr-w03-continuity-local/research/worker03/inc-0015/test_receipt_identity.py", line 56, in run_case
+    with self.assertRaisesRegex(ValueError, 'Inventario modificado'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+FAILED (failures=1, errors=1)

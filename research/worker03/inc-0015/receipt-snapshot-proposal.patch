@@ -1,0 +1,29 @@
+--- a/build/toolchain/acquire_x02.py
++++ b/build/toolchain/acquire_x02.py
+@@ -151,7 +151,9 @@
+     p.add_argument('lots', nargs='+')
+     p.add_argument('--report', required=True, type=pathlib.Path)
+     args = p.parse_args()
+-    plan = json.loads(args.plan.read_bytes())
++    plan_bytes = args.plan.read_bytes()
++    plan = json.loads(plan_bytes)
++    plan_digest = hashlib.sha256(plan_bytes).hexdigest()
+     root = args.payload.absolute()
+     rows = selected(plan, args.lots)
+     results = []
+@@ -164,7 +166,14 @@
+         except (ValueError, OSError, subprocess.SubprocessError) as error:
+             results.append({'file': row['file'], 'status': 'failed',
+                             'error': str(error)})
+-    report = {'plan_sha256': sha(args.plan), 'lots': args.lots,
++    # Vincula el recibo a los mismos bytes que se interpretaron.
++    try:
++        unchanged = args.plan.read_bytes() == plan_bytes
++    except FileNotFoundError:
++        unchanged = False
++    if not unchanged:
++        raise ValueError('Inventario modificado durante recepción')
++    report = {'plan_sha256': plan_digest, 'lots': args.lots,
+               'required': len(rows), 'verified': sum(
+                   r['status'] == 'verified_bytes_only' for r in results),
+               'entries': results, 'license_approval': 'not_granted',
