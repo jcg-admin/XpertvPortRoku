@@ -1,0 +1,10 @@
+{
+  "state": "proposal_only",
+  "reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "parent_proposal": "inc-0014/receiver-membership-proposal.patch",
+  "path": "build/toolchain/acquire_x02.py",
+  "preimage_sha256": "85750692af44c60ddcdc03ae8e6e8b467820f2a2df08d20cdaccbd8efae5dcfb",
+  "postimage_sha256": "f3cc6b9815e2cbee9a27f263eadf02a1ac29e9f1d0ccdb0430298014010b0b8d",
+  "patch_sha256": "4530640dd09f9b8b607f144cf6d1d41d48f340073838730c2f372ab163f25f1b",
+  "active_receiver_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912"
+}

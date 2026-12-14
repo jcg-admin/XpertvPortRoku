@@ -1,0 +1,55 @@
+{
+  "assignment": "XPR-W03-A0001",
+  "parent": "worker-03-inc-0014",
+  "instruction": "1.0.0 plus general disposition received in chat",
+  "activities": {
+    "BLD-01": {
+      "state": "partial_preserved",
+      "new_tests": 0
+    },
+    "BLD-02": {
+      "state": "partial_new_proposals",
+      "evidence": [
+        "test_receipt_identity.py",
+        "receipt-red.log",
+        "receipt-green.log",
+        "observe_misbinding.py",
+        "observed-misbinding.json",
+        "receipt-snapshot-proposal.patch",
+        "proposal-identity.json",
+        "legacy_adapter.py",
+        "test_legacy_adapter.py",
+        "migration.log"
+      ],
+      "limit": "candidate only, no general TOCTOU guarantee or approved migration"
+    },
+    "BLD-03": {
+      "state": "partial_preserved",
+      "historical_verified": 250,
+      "remaining": 37,
+      "notices_pending": 6
+    },
+    "BLD-04": {
+      "state": "partial_preserved",
+      "new_renders": 0,
+      "new_sphinx_builds": 0
+    }
+  },
+  "tests": {
+    "receipt_red_pass": 1,
+    "receipt_red_fail": 1,
+    "receipt_red_error": 1,
+    "receipt_green_pass": 3,
+    "migration_pass": 7,
+    "observation_reproduced": true
+  },
+  "limits": {
+    "X01": "disabled",
+    "X02": "open_P0",
+    "X03": "open",
+    "W03_C5_04": "open",
+    "canonical": false,
+    "shared_activation": false,
+    "policy_changed": false
+  }
+}

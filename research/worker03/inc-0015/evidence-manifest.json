@@ -1,0 +1,69 @@
+{
+  "entries": [
+    {
+      "path": "activities.json",
+      "size_bytes": 1376,
+      "sha256": "2d2d89bf1a801b1144c5b0db41422f33246c95c989e12f047e21a3da1206fc22"
+    },
+    {
+      "path": "legacy_adapter.py",
+      "size_bytes": 1691,
+      "sha256": "9c7e4006c97df1b19cd82581503864931d443c9ae9c5b88702289cf56cb9fda8"
+    },
+    {
+      "path": "migration.log",
+      "size_bytes": 626,
+      "sha256": "19d70e7118bc1b759687f7b05a0b159f9b99b8c33316a86109b7417f939a9667"
+    },
+    {
+      "path": "observe_misbinding.py",
+      "size_bytes": 1680,
+      "sha256": "33671e4fc78716102b325011459052f7234e0a7c4e9253cb6eb5a23fc3bf534a"
+    },
+    {
+      "path": "observed-misbinding.json",
+      "size_bytes": 677,
+      "sha256": "2fd9c33df54d8d268adace839d2f9a1bd47a735f135f3786f9a51284781689c3"
+    },
+    {
+      "path": "proposal-identity.json",
+      "size_bytes": 563,
+      "sha256": "45c550c244aaec2633f887416144906ec1dc58cfb2438ba071ac946755e9372d"
+    },
+    {
+      "path": "receipt-green.log",
+      "size_bytes": 394,
+      "sha256": "924f24fcd190c75973c83ee9170203be14efabc73debb2e70d17d8c3ee976819"
+    },
+    {
+      "path": "receipt-red.exit",
+      "size_bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "receipt-red.log",
+      "size_bytes": 2472,
+      "sha256": "e9d64eea43c49b302af4caf1fc505b1789a18cffcf9dc0aca5e30d13b8b46959"
+    },
+    {
+      "path": "receipt-snapshot-proposal.patch",
+      "size_bytes": 1329,
+      "sha256": "4530640dd09f9b8b607f144cf6d1d41d48f340073838730c2f372ab163f25f1b"
+    },
+    {
+      "path": "report.rst",
+      "size_bytes": 2577,
+      "sha256": "e5dd1184be8adb5c6e6e43acae1e781ef9d6332c7f6c76da58a16f59c3aef3c4"
+    },
+    {
+      "path": "test_legacy_adapter.py",
+      "size_bytes": 1894,
+      "sha256": "61dcfac6f10eb9b68be0c0d531be231534ece39ffb4a36343809159995399097"
+    },
+    {
+      "path": "test_receipt_identity.py",
+      "size_bytes": 2870,
+      "sha256": "0f5877421197239015c5e27cde45be4337c646bfb0dcc03ea2e14c77b1f81e3b"
+    }
+  ]
+}
