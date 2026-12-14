@@ -1125,10 +1125,10 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 20632,
-        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/doc/channel/build-dependencies.rst",
@@ -1149,10 +1149,10 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 3572,
-        "sha256": "1cbd9b6ef8cd011c634d1256227e93e1bc1522f343fb9e82a4379f38f5e0a19e"
+        "size": 3598,
+        "sha256": "09780c3445b35df8ec008f802ab5636bfa47c32461b3f548dd922f760d081f2a"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/README.md",
@@ -1341,10 +1341,10 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 20632,
-        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "desktop-build-resource/doc/channel/desktop_delta.rst",
@@ -1365,10 +1365,10 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 25624,
-        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
+        "size": 25637,
+        "sha256": "bf6e735012ee556ce85e4854981a3bb635dfe7f28d9e852edaf525864825633d"
       },
-      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "desktop-build-resource/coord-0019/doc/channel/build-engineering.rst",
@@ -1389,10 +1389,10 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 20632,
-        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "desktop-build-resource/coord-0019/doc/project_manager/dashboard.rst",
@@ -1413,10 +1413,10 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "hls-characterization/.agents/workspace/hls-characterization/README.md",
@@ -2517,10 +2517,10 @@
       },
       "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
       "active": {
-        "size": 17444,
-        "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
+        "size": 17499,
+        "sha256": "04afcabb8a8b467412581cdf4bd24b4ef77e113224d04d2503776efbeaf36e4b"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0020/doc/channel/build-engineering.rst",
@@ -2541,10 +2541,10 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 20632,
-        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0020/doc/project_manager/dashboard.rst",
@@ -2565,10 +2565,10 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "explicit recovery/evolution adjudication coord-0021"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "workspace-integrity/.agents/workspace/workspace-integrity/README.md",
@@ -2661,10 +2661,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 15484,
-        "sha256": "dc20535a7213c458766e3e29ad0f318542be4e01f822533346172565c8aca99c"
+        "size": 17792,
+        "sha256": "6fd6164efcfd017d388c1afdf17c881853503cee220f7ca67490bdaa7b2252e4"
       },
-      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "workspace-integrity/research/test_workspace.py",
@@ -2832,7 +2832,7 @@
         "size": 3465,
         "sha256": "4c43c5d65b94e8ed40f33d298bb75c27250494f071a3d803eaf1b60803a2a1d1"
       },
-      "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "desktop-build-resource/coord-0019/.agents/workspace/desktop-build-resource/findings/result.md",
@@ -2877,10 +2877,10 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 25624,
-        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
+        "size": 25637,
+        "sha256": "bf6e735012ee556ce85e4854981a3bb635dfe7f28d9e852edaf525864825633d"
       },
-      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0020/.agents/workspace/roku-build-reconstruction/findings/result.md",
@@ -2925,10 +2925,10 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 17444,
-        "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
+        "size": 17499,
+        "sha256": "04afcabb8a8b467412581cdf4bd24b4ef77e113224d04d2503776efbeaf36e4b"
       },
-      "basis": "coord-0022 adjudicated evolution; historical bytes preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0022/doc/project_manager/dashboard.rst",
@@ -2949,10 +2949,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "coord-0023 adjudicated evolution; historical bytes preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0023/doc/channel/toolchain.rst",
@@ -2973,10 +2973,10 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 20222,
-        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
+        "size": 20262,
+        "sha256": "bdf768d9cf15c6a0135eb7484f9575cf550b74ae91d3c6a3a42b94ff5ee053a8"
       },
-      "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0023/doc/project_manager/dashboard.rst",
@@ -2997,10 +2997,10 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "coord-0024 adjudicated evolution; historical bytes preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0023/.agents/workspace/build-engineering/findings/result.md",
@@ -3045,10 +3045,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 20632,
-        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
       },
-      "basis": "coord-0025 explicit document evolution; preserve historical object"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0024/doc/project_manager/dashboard.rst",
@@ -3069,10 +3069,10 @@
       },
       "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "coord-0025 explicit document evolution; preserve historical object"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0024/.agents/workspace/build-engineering/findings/result.md",
@@ -3117,10 +3117,10 @@
       },
       "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
       "active": {
-        "size": 20222,
-        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
+        "size": 20262,
+        "sha256": "bdf768d9cf15c6a0135eb7484f9575cf550b74ae91d3c6a3a42b94ff5ee053a8"
       },
-      "basis": "coord-0026 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0025/doc/project_manager/dashboard.rst",
@@ -3141,10 +3141,10 @@
       },
       "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "coord-0026 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0022/doc/channel/reach.rst",
@@ -3165,10 +3165,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 17444,
-        "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
+        "size": 17499,
+        "sha256": "04afcabb8a8b467412581cdf4bd24b4ef77e113224d04d2503776efbeaf36e4b"
       },
-      "basis": "coord-0026 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0022/.agents/workspace/roku-build-reconstruction/findings/result.md",
@@ -3213,10 +3213,10 @@
       },
       "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
       "active": {
-        "size": 6716,
-        "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
+        "size": 6734,
+        "sha256": "0bb3497d000ff13f50558c76aedc7ea1902914d63feb84bd954f67a660f8d756"
       },
-      "basis": "coord-0026 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/worker-01-inc-0013/doc/channel/reach.rst",
@@ -3237,10 +3237,10 @@
       },
       "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
       "active": {
-        "size": 17444,
-        "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
+        "size": 17499,
+        "sha256": "04afcabb8a8b467412581cdf4bd24b4ef77e113224d04d2503776efbeaf36e4b"
       },
-      "basis": "coord-0026 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0025/doc/channel/build-engineering.rst",
@@ -3261,10 +3261,10 @@
       },
       "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
       "active": {
-        "size": 20632,
-        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
       },
-      "basis": "coord-0027 exact historic evidence and independently adjudicated evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0025/.agents/workspace/build-engineering/findings/result.md",
@@ -3309,10 +3309,10 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 20222,
-        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
+        "size": 20262,
+        "sha256": "bdf768d9cf15c6a0135eb7484f9575cf550b74ae91d3c6a3a42b94ff5ee053a8"
       },
-      "basis": "coord-0027 exact historic evidence and independently adjudicated evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0026/doc/project_manager/dashboard.rst",
@@ -3333,10 +3333,10 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "coord-0027 exact historic evidence and independently adjudicated evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0027/doc/channel/toolchain.rst",
@@ -3357,10 +3357,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 20222,
-        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
+        "size": 20262,
+        "sha256": "bdf768d9cf15c6a0135eb7484f9575cf550b74ae91d3c6a3a42b94ff5ee053a8"
       },
-      "basis": "coord-0028 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0027/doc/channel/build-engineering.rst",
@@ -3381,10 +3381,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 20632,
-        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
       },
-      "basis": "coord-0028 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0027/doc/project_manager/dashboard.rst",
@@ -3405,10 +3405,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "coord-0028 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0027/.agents/workspace/build-engineering/findings/result.md",
@@ -3453,10 +3453,10 @@
       },
       "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "coord-0029 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0026/doc/channel/reach.rst",
@@ -3477,10 +3477,10 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 17444,
-        "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
+        "size": 17499,
+        "sha256": "04afcabb8a8b467412581cdf4bd24b4ef77e113224d04d2503776efbeaf36e4b"
       },
-      "basis": "coord-0029 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0026/doc/channel/duration.rst",
@@ -3501,10 +3501,10 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 6716,
-        "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
+        "size": 6734,
+        "sha256": "0bb3497d000ff13f50558c76aedc7ea1902914d63feb84bd954f67a660f8d756"
       },
-      "basis": "coord-0029 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0026/.agents/workspace/roku-build-reconstruction/findings/result.md",
@@ -3573,10 +3573,10 @@
       },
       "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
       "active": {
-        "size": 20632,
-        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
       },
-      "basis": "coord-0030 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0028/doc/channel/toolchain.rst",
@@ -3597,10 +3597,10 @@
       },
       "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
       "active": {
-        "size": 20222,
-        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
+        "size": 20262,
+        "sha256": "bdf768d9cf15c6a0135eb7484f9575cf550b74ae91d3c6a3a42b94ff5ee053a8"
       },
-      "basis": "coord-0030 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "desktop-build-resource/coord-0022/doc/channel/desktop_delta.rst",
@@ -3621,10 +3621,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 25624,
-        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
+        "size": 25637,
+        "sha256": "bf6e735012ee556ce85e4854981a3bb635dfe7f28d9e852edaf525864825633d"
       },
-      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "desktop-build-resource/coord-0022/.agents/workspace/desktop-build-resource/findings/result.md",
@@ -3669,10 +3669,10 @@
       },
       "effective_revision": "e32b756f287a3418198478d5692a74daa140474e",
       "active": {
-        "size": 25624,
-        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
+        "size": 25637,
+        "sha256": "bf6e735012ee556ce85e4854981a3bb635dfe7f28d9e852edaf525864825633d"
       },
-      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/project_manager/dashboard.rst",
@@ -3693,10 +3693,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "coord-0030 exact historic evidence and authorized evolution"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0022/research/workspace.py",
@@ -3717,10 +3717,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 15484,
-        "sha256": "dc20535a7213c458766e3e29ad0f318542be4e01f822533346172565c8aca99c"
+        "size": 17792,
+        "sha256": "6fd6164efcfd017d388c1afdf17c881853503cee220f7ca67490bdaa7b2252e4"
       },
-      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/worker-01-inc-0013/XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
@@ -3765,10 +3765,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 17444,
-        "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
+        "size": 17499,
+        "sha256": "04afcabb8a8b467412581cdf4bd24b4ef77e113224d04d2503776efbeaf36e4b"
       },
-      "basis": "proposed exact active transition; original provenance preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/channel/ts_proxy.rst",
@@ -3789,10 +3789,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 8372,
-        "sha256": "14b21b0dbe183fcd490d4d3b42f64fbcbc77c1208925a61973e414b5012cad1b"
+        "size": 8391,
+        "sha256": "9aa832aa6287548d57aff7e4b3aae7457bea5f29bd17005875117fc538cc4993"
       },
-      "basis": "proposed exact active transition; original provenance preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/channel/player_integration.rst",
@@ -3813,10 +3813,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 7444,
-        "sha256": "31d2a91d9bfeab9507613c9de9c31d0098a921d94c5747abd934aae319c01f64"
+        "size": 7471,
+        "sha256": "911dc61c2752a382b8fbd7311ca61913364f15ce42763eca1c88c6c6f88718bd"
       },
-      "basis": "proposed exact active transition; original provenance preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/channel/duration.rst",
@@ -3837,10 +3837,10 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 6716,
-        "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
+        "size": 6734,
+        "sha256": "0bb3497d000ff13f50558c76aedc7ea1902914d63feb84bd954f67a660f8d756"
       },
-      "basis": "proposed exact active transition; original provenance preserved"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0030-review/research/workspace.py",
@@ -3861,10 +3861,10 @@
       },
       "effective_revision": "46e56782b6558d48e39e000c0d445af107ac10de",
       "active": {
-        "size": 15484,
-        "sha256": "dc20535a7213c458766e3e29ad0f318542be4e01f822533346172565c8aca99c"
+        "size": 17792,
+        "sha256": "6fd6164efcfd017d388c1afdf17c881853503cee220f7ca67490bdaa7b2252e4"
       },
-      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "desktop-build-resource/coord-0030/doc/channel/desktop_delta.rst",
@@ -3885,10 +3885,10 @@
       },
       "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
       "active": {
-        "size": 25624,
-        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
+        "size": 25637,
+        "sha256": "bf6e735012ee556ce85e4854981a3bb635dfe7f28d9e852edaf525864825633d"
       },
-      "basis": "proposed exact evolution for Worker-02 inc-0014; independent decision pending"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0027/doc/index.rst",
@@ -3909,10 +3909,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 535,
-        "sha256": "4c51715406d47a7c9f8225c24c7aef57449578c7a49868d124161df6a3434737"
+        "size": 545,
+        "sha256": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d"
       },
-      "basis": "Propuesta exacta de evolución documental; no autorización activa"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "build-engineering/coord-0030/doc/project_manager/dashboard.rst",
@@ -3933,10 +3933,10 @@
       },
       "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
       "active": {
-        "size": 35162,
-        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
       },
-      "basis": "Propuesta de transición documental; requiere adjudicación independiente"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "workspace-integrity/coord-doc-consolidation/doc/engineering/documentation-strategy.rst",
@@ -3957,10 +3957,10 @@
       },
       "effective_revision": "13b84c86f0bd52ad0156002254e1d4ffc825df86",
       "active": {
-        "size": 4593,
-        "sha256": "27a63b89ba81ae2af8981ceee4a903e2ed42c8ec265209f2d435db4d3d296768"
+        "size": 5246,
+        "sha256": "d5241dc71d49346ab805b1bfdb5a980cf9875e6d43d630fcc4b1c1cb3a338a74"
       },
-      "basis": "Propuesta de transición documental; requiere adjudicación independiente"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "workspace-integrity/coord-doc-consolidation/doc/engineering/index.rst",
@@ -3981,10 +3981,10 @@
       },
       "effective_revision": "13b84c86f0bd52ad0156002254e1d4ffc825df86",
       "active": {
-        "size": 584,
-        "sha256": "d1c6f4b1c4dc0956a82d3f25312f7c4d1ae3cfee020a746e33f1f5f94f351807"
+        "size": 1013,
+        "sha256": "dbbdd5d4ba943dffc968107cf8814cdec782e2fb972e351144b26226a7e74073"
       },
-      "basis": "Propuesta de transición documental; requiere adjudicación independiente"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/index.rst",
@@ -4053,10 +4053,3336 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 672,
-        "sha256": "3b51a17bc49af67ac0bdb814d66059e2902090f5097c3a96a22b3a9224d44cc7"
+        "size": 949,
+        "sha256": "c08b07b0b4683b3c82e87341b72b9f5ea09cbc75e8b471f62351a22308184309"
       },
-      "basis": "Propuesta de evolución modular: conservar registro y objeto histórico; autorización independiente pendiente"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0022/doc/channel/workspace-evolution.rst",
+      "record": {
+        "id": "build-engineering/coord-0022/doc/channel/workspace-evolution.rst",
+        "path": "doc/channel/workspace-evolution.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 3465,
+        "sha256": "4c43c5d65b94e8ed40f33d298bb75c27250494f071a3d803eaf1b60803a2a1d1",
+        "provenance": "coord-0022",
+        "revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/workspace-evolution.rst",
+        "recovery": "git show 6969a1a3035d50051f5882a5d71bb133a2b902c6:doc/channel/workspace-evolution.rst",
+        "access": "public"
+      },
+      "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
+      "active": {
+        "size": 3465,
+        "sha256": "4c43c5d65b94e8ed40f33d298bb75c27250494f071a3d803eaf1b60803a2a1d1"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0025/doc/channel/package-admission.rst",
+      "record": {
+        "id": "build-engineering/coord-0025/doc/channel/package-admission.rst",
+        "path": "doc/channel/package-admission.rst",
+        "type": "rst",
+        "role": "evidencia o producto conciliado por Coordinación",
+        "size": 1654,
+        "sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042",
+        "provenance": "XPR-COORD-0025",
+        "revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/package-admission.rst",
+        "recovery": "git show 5f1f1c7484e843aba43a6fbc905c70fa29542296:doc/channel/package-admission.rst",
+        "access": "public"
+      },
+      "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
+      "active": {
+        "size": 1654,
+        "sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0025/doc/channel/managed-build-admission.rst",
+      "record": {
+        "id": "build-engineering/coord-0025/doc/channel/managed-build-admission.rst",
+        "path": "doc/channel/managed-build-admission.rst",
+        "type": "rst",
+        "role": "evidencia o producto conciliado por Coordinación",
+        "size": 1376,
+        "sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c",
+        "provenance": "XPR-COORD-0025",
+        "revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/managed-build-admission.rst",
+        "recovery": "git show 5f1f1c7484e843aba43a6fbc905c70fa29542296:doc/channel/managed-build-admission.rst",
+        "access": "public"
+      },
+      "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
+      "active": {
+        "size": 1376,
+        "sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0027/doc/channel/build.rst",
+      "record": {
+        "id": "build-engineering/coord-0027/doc/channel/build.rst",
+        "path": "doc/channel/build.rst",
+        "type": "rst",
+        "role": "integrated control",
+        "size": 10435,
+        "sha256": "f3091a23164b2454336b5bdefec793a5334ee31635750e62f53922ca629896d8",
+        "provenance": "coord-0027",
+        "revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build.rst",
+        "recovery": "git show c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62:doc/channel/build.rst",
+        "access": "public"
+      },
+      "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+      "active": {
+        "size": 10590,
+        "sha256": "659b681b7ca575bdc2e4dc7724ac37f5a5f5c3cb1a4077d47406803684601f4b"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0027/doc/channel/operational-profiles.rst",
+      "record": {
+        "id": "build-engineering/coord-0027/doc/channel/operational-profiles.rst",
+        "path": "doc/channel/operational-profiles.rst",
+        "type": "rst",
+        "role": "integrated control",
+        "size": 3332,
+        "sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+        "provenance": "coord-0027",
+        "revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/operational-profiles.rst",
+        "recovery": "git show c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62:doc/channel/operational-profiles.rst",
+        "access": "public"
+      },
+      "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+      "active": {
+        "size": 3332,
+        "sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0027/doc/channel/windows_hls.rst",
+      "record": {
+        "id": "build-engineering/coord-0027/doc/channel/windows_hls.rst",
+        "path": "doc/channel/windows_hls.rst",
+        "type": "rst",
+        "role": "integrated control",
+        "size": 5831,
+        "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a",
+        "provenance": "coord-0027",
+        "revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/windows_hls.rst",
+        "recovery": "git show c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62:doc/channel/windows_hls.rst",
+        "access": "public"
+      },
+      "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+      "active": {
+        "size": 5831,
+        "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0027/doc/project_manager/continuity/verify.rst",
+      "record": {
+        "id": "build-engineering/coord-0027/doc/project_manager/continuity/verify.rst",
+        "path": "doc/project_manager/continuity/verify.rst",
+        "type": "rst",
+        "role": "integrated control",
+        "size": 5123,
+        "sha256": "baba36cd61d1c49a303a42c1618f97d247d79e5fddb597fdb00239c59bc9f6bd",
+        "provenance": "coord-0027",
+        "revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/continuity/verify.rst",
+        "recovery": "git show c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62:doc/project_manager/continuity/verify.rst",
+        "access": "public"
+      },
+      "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+      "active": {
+        "size": 5129,
+        "sha256": "91cf2b1850e136a384b2ccea0715909c91de4c3f597f64e401081ebd02d5458b"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0030/doc/channel/toolchain.rst",
+      "record": {
+        "id": "build-engineering/coord-0030/doc/channel/toolchain.rst",
+        "path": "doc/channel/toolchain.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 20222,
+        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd",
+        "provenance": "coord-0030",
+        "revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/toolchain.rst",
+        "recovery": "git show 86cde62f3a7a3d9eea0bae1fcb62b8e236febc89:doc/channel/toolchain.rst",
+        "access": "public"
+      },
+      "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
+      "active": {
+        "size": 20262,
+        "sha256": "bdf768d9cf15c6a0135eb7484f9575cf550b74ae91d3c6a3a42b94ff5ee053a8"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-0030/doc/channel/build-engineering.rst",
+      "record": {
+        "id": "build-engineering/coord-0030/doc/channel/build-engineering.rst",
+        "path": "doc/channel/build-engineering.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a",
+        "provenance": "coord-0030",
+        "revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/build-engineering.rst",
+        "recovery": "git show 86cde62f3a7a3d9eea0bae1fcb62b8e236febc89:doc/channel/build-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
+      "active": {
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "desktop-build-resource/w02-inc-0014-candidate/doc/channel/desktop_delta.rst",
+      "record": {
+        "id": "desktop-build-resource/w02-inc-0014-candidate/doc/channel/desktop_delta.rst",
+        "path": "doc/channel/desktop_delta.rst",
+        "type": "rst",
+        "role": "evidence",
+        "size": 25624,
+        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/desktop_delta.rst",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:doc/channel/desktop_delta.rst",
+        "access": "public"
+      },
+      "effective_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+      "active": {
+        "size": 25637,
+        "sha256": "bf6e735012ee556ce85e4854981a3bb635dfe7f28d9e852edaf525864825633d"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "desktop-build-resource/w02-inc-0014-candidate/research/workspace.py",
+      "record": {
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/workspace.py",
+        "path": "research/workspace.py",
+        "type": "py",
+        "role": "evidence",
+        "size": 15484,
+        "sha256": "dc20535a7213c458766e3e29ad0f318542be4e01f822533346172565c8aca99c",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/workspace.py",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/workspace.py",
+        "access": "public"
+      },
+      "effective_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+      "active": {
+        "size": 17792,
+        "sha256": "6fd6164efcfd017d388c1afdf17c881853503cee220f7ca67490bdaa7b2252e4"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-consolidation/doc/engineering/semantic-baseline.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-consolidation/doc/engineering/semantic-baseline.rst",
+        "path": "doc/engineering/semantic-baseline.rst",
+        "type": "rst",
+        "role": "evidencia candidata; no autorización",
+        "size": 6297,
+        "sha256": "f2146c5239d86567d4b0ca566f03e553252c50447d59147c0404ca1e6dc45451",
+        "provenance": "coord-doc-consolidation",
+        "revision": "13b84c86f0bd52ad0156002254e1d4ffc825df86",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/semantic-baseline.rst",
+        "recovery": "git show 13b84c86f0bd52ad0156002254e1d4ffc825df86:doc/engineering/semantic-baseline.rst",
+        "access": "public"
+      },
+      "effective_revision": "13b84c86f0bd52ad0156002254e1d4ffc825df86",
+      "active": {
+        "size": 6557,
+        "sha256": "200e6bce5ec6ead8e7e7ef07b2a7cc02ce65ce0d0ea3a886980290ae42d4c81a"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/analysis/actors.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/analysis/actors.rst",
+        "path": "doc/analysis/actors.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1240,
+        "sha256": "b696d07c4720cbab3476f684eeeffa48f2ae451180e4e70d1f54cd859bd7db53",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/actors.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/analysis/actors.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1272,
+        "sha256": "7874e65820a93489e904d20b66283408dfa1dfebbf8ceba461fb9758f0afd7ab"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/analysis/behavior-models.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/analysis/behavior-models.rst",
+        "path": "doc/analysis/behavior-models.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1508,
+        "sha256": "1f65b2b58c5df0dfe85dfb5264e49b89301edd6babf8f66a3a76b2a1c69aeb66",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/behavior-models.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/analysis/behavior-models.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1529,
+        "sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/analysis/capabilities.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/analysis/capabilities.rst",
+        "path": "doc/analysis/capabilities.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1307,
+        "sha256": "05d9c27b3097dfd85736aed4d92bd9fb0df9abc31633e4b7dd6456b0a7d768c3",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/capabilities.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/analysis/capabilities.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1359,
+        "sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/analysis/domain-dictionary.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/analysis/domain-dictionary.rst",
+        "path": "doc/analysis/domain-dictionary.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1533,
+        "sha256": "387f1da749a3e628e6dd5287816b4d9e8856585102d9ebaa64b01db8e47f950d",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/domain-dictionary.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/analysis/domain-dictionary.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1567,
+        "sha256": "7cdab1c9e1edefe6f008fea68672965233f496236db788308797ee6af9c7439b"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/analysis/domain-model.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/analysis/domain-model.rst",
+        "path": "doc/analysis/domain-model.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1500,
+        "sha256": "12a4a7f0a089d5142d8c73e5998334b84c6695913e08005951d0d9a680b04366",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/domain-model.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/analysis/domain-model.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1518,
+        "sha256": "d11fb2b679e4b3371c6550b5ec6be893ae65a17062e4fa01f905cd853186c630"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/analysis/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/analysis/index.rst",
+        "path": "doc/analysis/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 484,
+        "sha256": "e6b2c972bf1c63ce4bee6e68985feeb23d045a2318d3b0284d46309b61219c5f",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/analysis/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 532,
+        "sha256": "a1ec0167d550292e81c82493f606b76db62e3d3771dc69eb3b7c5040988a6465"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/analysis/processes.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/analysis/processes.rst",
+        "path": "doc/analysis/processes.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1393,
+        "sha256": "e528332e62e675cb570ef160bf22bac80fdcb9f9200a3437959b4a6d1de5954e",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/processes.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/analysis/processes.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1428,
+        "sha256": "a0eb93ebb8dbe5a3e0254767430e3cc2b0e2f9a211e263cde6fe1f9bc808fa57"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/analysis/system-context.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/analysis/system-context.rst",
+        "path": "doc/analysis/system-context.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1413,
+        "sha256": "8184e197f7124d36849647476a036c0c9cc0b57acaccc0efd10aa0961e274ba7",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/system-context.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/analysis/system-context.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1467,
+        "sha256": "50fb9e9827051e3b843d2b6788b10c6bdf96f17b9e67b494e99adcb8dbc373b3"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/architecture/architecture-classification.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/architecture/architecture-classification.rst",
+        "path": "doc/architecture/architecture-classification.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1210,
+        "sha256": "3a8176cff4dc0046c6566df3802494363f8c8feeca5277e1390fde6c9046b529",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/architecture-classification.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/architecture/architecture-classification.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1225,
+        "sha256": "1446486159235e74adfaa953602b2c54aa5305fb665b6a20161a40cecab3c837"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/architecture/current-architecture.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/architecture/current-architecture.rst",
+        "path": "doc/architecture/current-architecture.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1558,
+        "sha256": "7265e83169f2e4e5857c0e7c46510ffc5f23719301dfc7336825b4fbbab871d1",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/current-architecture.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/architecture/current-architecture.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1612,
+        "sha256": "c2a0aed56c8b627358f05222e303a5809e318d262aa25e4debfcfabc06765702"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/architecture/current-flows-persistence-and-operations.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/architecture/current-flows-persistence-and-operations.rst",
+        "path": "doc/architecture/current-flows-persistence-and-operations.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 2896,
+        "sha256": "54ed3e241fe227fd3031f7be2e35cfc0b0b955e3e78b28a024461fc159e5bb57",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/current-flows-persistence-and-operations.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/architecture/current-flows-persistence-and-operations.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 2919,
+        "sha256": "1da247b24f78745d720e2f21dea7c30e59e7dad8bc299ab39925577ece9bb2d6"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/architecture/design-vocabulary.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/architecture/design-vocabulary.rst",
+        "path": "doc/architecture/design-vocabulary.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1311,
+        "sha256": "39416d6759feecbb369955135b1fdf4024a584bacf0682b76898e0c2c8a1e9b4",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/design-vocabulary.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/architecture/design-vocabulary.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1344,
+        "sha256": "52048d2348fa37794b6d2f2efcae407dc660619d728888d42d4d7b7770f58b6f"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/architecture/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/architecture/index.rst",
+        "path": "doc/architecture/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 578,
+        "sha256": "3003efbcd5947fff28cf185ae0dd79650cff5388e47e30f432ebd4c9b8c75825",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/architecture/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1131,
+        "sha256": "61159fa38685af9c8716559dfc05d4b88851ee4505be917252b0af881c3e68ca"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/architecture/target-architecture-and-evolution.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/architecture/target-architecture-and-evolution.rst",
+        "path": "doc/architecture/target-architecture-and-evolution.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1820,
+        "sha256": "12ca7e6af133deaf77b2fc709f4e7c42cc208a2e7edde4b7f748ab473f8f2afa",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/target-architecture-and-evolution.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/architecture/target-architecture-and-evolution.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 2016,
+        "sha256": "97683557c654bb83b73eaf04586bea24e33c3ceffdb9d96d1117f4254efc66cf"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/business/business-objectives.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/business/business-objectives.rst",
+        "path": "doc/business/business-objectives.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1074,
+        "sha256": "a5df208bcbcbe85da0fc7fd826f78e79ae90d664d95ca77d053190dfd9ae6014",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/business/business-objectives.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/business/business-objectives.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1100,
+        "sha256": "7807dc190f92ada592bc08937327f643935e9ac864ea6bf789785041d40866d0"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/business/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/business/index.rst",
+        "path": "doc/business/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 449,
+        "sha256": "d80fb5b97709e8cb712eb727e12d0e2e63333bfaa73fa2109595f00de860e52f",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/business/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/business/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 480,
+        "sha256": "97deb3b31f5772cc5bd301514e0a3ea32d79bf0f674f6f302b1dc53a5415f75f"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/business/stakeholders-and-needs.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/business/stakeholders-and-needs.rst",
+        "path": "doc/business/stakeholders-and-needs.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1287,
+        "sha256": "2ce50d0bfc650d16c2be69f019c9613e4d42ee5bcef81e0fc46ed8e9d4dffd51",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/business/stakeholders-and-needs.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/business/stakeholders-and-needs.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1344,
+        "sha256": "c634d10c39f56c0fb07427ef06ce0651ca30a1ba0f0df019fb65b3ca752608c2"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/channel/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/channel/index.rst",
+        "path": "doc/channel/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1283,
+        "sha256": "5a6eee72cc68626cee1066f320fc255a370eff7842de0bda7bd71c0999be5dbc",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/channel/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/channel/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1906,
+        "sha256": "801e687415e545c85c6283de52656d668352a4844138ee6d08a6ba13b57e54ac"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/engineering/dependency-register.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/engineering/dependency-register.rst",
+        "path": "doc/engineering/dependency-register.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1238,
+        "sha256": "9ab3cb8df6def0bbdacc0274f66ec58040db7dbba445b42aa29d11b90e43fde4",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/dependency-register.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/engineering/dependency-register.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1253,
+        "sha256": "b42492b6324a7ebf7386b4e9d9d0d494d67df07af07cbfee439fa79682b536ed"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/engineering/development-case.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/engineering/development-case.rst",
+        "path": "doc/engineering/development-case.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1035,
+        "sha256": "f6ae77da262ee595731561019516744d6cf90f8f9e217dc647c2a1602317333a",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/development-case.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/engineering/development-case.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1075,
+        "sha256": "86f0517b8e27e3df3a4cb388d5294bcbd65e242a1ebf5f23983f29c5799fd96e"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/engineering/documentation-strategy.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/engineering/documentation-strategy.rst",
+        "path": "doc/engineering/documentation-strategy.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 4593,
+        "sha256": "27a63b89ba81ae2af8981ceee4a903e2ed42c8ec265209f2d435db4d3d296768",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/documentation-strategy.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/engineering/documentation-strategy.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 5246,
+        "sha256": "d5241dc71d49346ab805b1bfdb5a980cf9875e6d43d630fcc4b1c1cb3a338a74"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/engineering/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/engineering/index.rst",
+        "path": "doc/engineering/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 584,
+        "sha256": "d1c6f4b1c4dc0956a82d3f25312f7c4d1ae3cfee020a746e33f1f5f94f351807",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/engineering/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1013,
+        "sha256": "dbbdd5d4ba943dffc968107cf8814cdec782e2fb972e351144b26226a7e74073"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/engineering/mechanism-inventory.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/engineering/mechanism-inventory.rst",
+        "path": "doc/engineering/mechanism-inventory.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1369,
+        "sha256": "22cfc5724de7368bc58e942499060a772f85e37d44faaaed28239050966f957b",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/mechanism-inventory.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/engineering/mechanism-inventory.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1408,
+        "sha256": "a927a938dbbe479fe7ce043774f471431199c0a3fcc14c8e444b9b55d89772f6"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/engineering/reverse-engineering.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/engineering/reverse-engineering.rst",
+        "path": "doc/engineering/reverse-engineering.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1436,
+        "sha256": "42db09a4d9d0e6e522807883aebc808a50f2fa57d12dd3b48dd807118ba2ffe7",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/reverse-engineering.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/engineering/reverse-engineering.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1465,
+        "sha256": "0f97d53dc4d3ee66b2148bf3f2b528cbd00c08d916dc74caa475519a45177b55"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/engineering/source-reconciliation.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/engineering/source-reconciliation.rst",
+        "path": "doc/engineering/source-reconciliation.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1004,
+        "sha256": "0a0014d33fa76044a499d0188bdaed0659d5ced248589300ae857c95426e996b",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/source-reconciliation.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/engineering/source-reconciliation.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1042,
+        "sha256": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/index.rst",
+        "path": "doc/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 535,
+        "sha256": "4c51715406d47a7c9f8225c24c7aef57449578c7a49868d124161df6a3434737",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 545,
+        "sha256": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/foundations/evidence-and-identity.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/foundations/evidence-and-identity.rst",
+        "path": "doc/knowledge-base/foundations/evidence-and-identity.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 794,
+        "sha256": "ea94154cea5d3e489a37227e64e31c416418b808b779c04fff31fa0bf481923b",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/knowledge-base/foundations/evidence-and-identity.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/knowledge-base/foundations/evidence-and-identity.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 807,
+        "sha256": "ef270681b1a49971302bd36d0c78eb32e11b62e596300868e24c479e5d65a6c1"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/research/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/research/index.rst",
+        "path": "doc/knowledge-base/research/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 801,
+        "sha256": "6b36cf2d9b5de844e788e1f00bb671edcc0083289cf62e19baf0394fe90b6571",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/knowledge-base/research/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/knowledge-base/research/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 825,
+        "sha256": "9f3b5c56f8961ac856276a617a75548b774bebf0b7efc8cb493c0133e38633c3"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/product/vision.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/product/vision.rst",
+        "path": "doc/product/vision.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 915,
+        "sha256": "c97f706c7f2952c1e054b7cb106da503437329c70a42737f1f16013f7982aa64",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/product/vision.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/product/vision.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 937,
+        "sha256": "151b6d524d62200a589c4e36604962dc1ed7bf89069ad7e2e0918524916790be"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project-management/agent-coordination.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project-management/agent-coordination.rst",
+        "path": "doc/project-management/agent-coordination.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1205,
+        "sha256": "0299c4415d04d50e00a4bd116b1d6cf57831e42094092a85d22315ff2ad6af6d",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/agent-coordination.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project-management/agent-coordination.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1369,
+        "sha256": "49360752a5c5d3ec53237fa2a0d834b9a7c4ae2248c2c345ac8992f8812f82b0"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project-management/continuity-plan.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project-management/continuity-plan.rst",
+        "path": "doc/project-management/continuity-plan.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 902,
+        "sha256": "3217daa8ad905e086ba5e4a3276868884dad9cf55f85095261286fb3685dec03",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/continuity-plan.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project-management/continuity-plan.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 916,
+        "sha256": "e356009ddd78d23daa5a2f60ac91c7ea3e1eac20dce8e58a27e5dc2f3fd682b4"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project-management/execution-register.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project-management/execution-register.rst",
+        "path": "doc/project-management/execution-register.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1138,
+        "sha256": "0d242f827ef08ca12819a6800e5993a308d37161455f654882f1ca6d44ef2601",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/execution-register.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project-management/execution-register.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1148,
+        "sha256": "4f6ff4d6ce8a662dd55876ee5b9ec03e238daf11d0d4e4c07f719f9b4cd48c84"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project-management/governance.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project-management/governance.rst",
+        "path": "doc/project-management/governance.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 827,
+        "sha256": "c6dcca6f948da4a651ba3cbf2f8441b5b965a9d4795ec8a081e020742a925db9",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/governance.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project-management/governance.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 847,
+        "sha256": "1cfae5680bb929acac26f7e7bbce9416a2919c215a96634f0009d2ca632ff936"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project-management/lessons-learned/continuous-integration.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project-management/lessons-learned/continuous-integration.rst",
+        "path": "doc/project-management/lessons-learned/continuous-integration.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1706,
+        "sha256": "286140108b31d297b187a7196e1dd7947d5edb27c91504a786b472c901b1b2e3",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/lessons-learned/continuous-integration.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project-management/lessons-learned/continuous-integration.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1761,
+        "sha256": "3c4e5b96025098d479c019f14b196581bdab577f8b9becaca34f507b89a50d3b"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project-management/repository-branches.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project-management/repository-branches.rst",
+        "path": "doc/project-management/repository-branches.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 807,
+        "sha256": "e171c6ea4c800d902e60a459a5cda75e441171bd2450826dd528a58e5e2e7e4b",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/repository-branches.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project-management/repository-branches.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 817,
+        "sha256": "eced652212fe1bfbb18c6aaf784a7231a91b4e72080556886365b0673a5237b6"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project_manager/dashboard.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project_manager/dashboard.rst",
+        "path": "doc/project_manager/dashboard.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/dashboard.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project_manager/dashboard.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project_manager/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project_manager/index.rst",
+        "path": "doc/project_manager/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 219,
+        "sha256": "23e7efec7fced921e0513827ee357153ca6b506de704084fd9d1c239715b5d09",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project_manager/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project_manager/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 456,
+        "sha256": "d35da0304b800fad4b6f2f5329236efdf5a29b4204cdb397ec710971728b1bde"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/quality/experiments/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/quality/experiments/index.rst",
+        "path": "doc/quality/experiments/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 912,
+        "sha256": "86692d60aefb6ac61ebcbd698eb7a6f48b74150eead5e71c355e2198b46f7be2",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/experiments/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/quality/experiments/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 958,
+        "sha256": "3a50cc55579c851ff8505fc7865fb4af23f1a88c5bc3a99fbd9d754be80394e9"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/quality/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/quality/index.rst",
+        "path": "doc/quality/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 429,
+        "sha256": "e2f633aad6f8960743e56af35400cdefbc5404319fa17d73cdc618000c257549",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/quality/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 610,
+        "sha256": "29a56a77aecb4a5d632af17296f6197a48b083fb14f19b90e927fc95a9a0cc73"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/quality/verification-model.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/quality/verification-model.rst",
+        "path": "doc/quality/verification-model.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1277,
+        "sha256": "795378a4f5babe0da96003740534bad95369901955588cdf5d6799e1f50114e1",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/verification-model.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/quality/verification-model.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1317,
+        "sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/business-requirements.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/business-requirements.rst",
+        "path": "doc/requirements/business-requirements.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 717,
+        "sha256": "cf8afb764fa966c21d0d4d0b83bce0d9caaa2dc4dde5e8604d1bd94a315cc7db",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/business-requirements.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/business-requirements.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 717,
+        "sha256": "2cefbda9a1dd57fe1f7654cf64970f4195195d51e18522e992375a94a7238215"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/business-rules.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/business-rules.rst",
+        "path": "doc/requirements/business-rules.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1213,
+        "sha256": "d23863158302cb0e7922d9e196ea78843664a7bf3aa4fadf2decb140a497f626",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/business-rules.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/business-rules.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1236,
+        "sha256": "43ba0530ede1279e3f1ee00861b88002a4ab236aa220f520ee630ae8ed704a5a"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/failure-conditions.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/failure-conditions.rst",
+        "path": "doc/requirements/failure-conditions.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1263,
+        "sha256": "3d41ae5877ca81bf133472715984e7092c12039b80a9d445ccf488d84130c439",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/failure-conditions.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/failure-conditions.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1291,
+        "sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/functional-requirements.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/functional-requirements.rst",
+        "path": "doc/requirements/functional-requirements.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1477,
+        "sha256": "ec12b9dd90c64cc88de3dd06008878ae67fdd9ccfef0d25dce21de698a09c2da",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/functional-requirements.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/functional-requirements.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1499,
+        "sha256": "5044f4f1103582d64ddc3f38a4e9490ec5eed1c07b458820de02e534052b500c"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/index.rst",
+        "path": "doc/requirements/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 583,
+        "sha256": "c6373c194a6b2a4d018e210e8b139e2d47ad340ca967054def5dc1d69810c0b2",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 689,
+        "sha256": "eb4d69c9630fb7bb2d5d23970da95e43e89aea5537520c27bcab8968be2236b5"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/supplementary-specification.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/supplementary-specification.rst",
+        "path": "doc/requirements/supplementary-specification.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1148,
+        "sha256": "b765fd53936f132f5c56e8a9b0d528c30994e06a07ffc75575ace427b4e376cc",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/supplementary-specification.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/supplementary-specification.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1163,
+        "sha256": "054eb2f5a0d1b50425d81b7070e40af6d901f09432b4a0a34f021cf5912a4e54"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/traceability.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/traceability.rst",
+        "path": "doc/requirements/traceability.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1448,
+        "sha256": "e18d7648eb853c6ee4627599e920f5b2fbf6a96807a8b4ef092b49e24ae77d4a",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/traceability.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/traceability.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1470,
+        "sha256": "9a64fa51540a19d18ab0f9a5b4b8af39fa6bbe3ac27869f2d5ea4683225bf391"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/use-cases/uc-01-catalog.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/use-cases/uc-01-catalog.rst",
+        "path": "doc/requirements/use-cases/uc-01-catalog.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 885,
+        "sha256": "20f5491017b94ee16299a834cb9e39ea275d94efac9294a544b19430fa8a7f6f",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/use-cases/uc-01-catalog.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/use-cases/uc-01-catalog.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 886,
+        "sha256": "e91cd673b7e98fe0c5ef757727d98d8d32fc299404388c882a0d181a1a9209b9"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/use-cases/uc-02-playback.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/use-cases/uc-02-playback.rst",
+        "path": "doc/requirements/use-cases/uc-02-playback.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 910,
+        "sha256": "d9987a9dfc07a7193208448d6ab5cb0611cdb638e75e9d08f5e5ca08d4e5197a",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/use-cases/uc-02-playback.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/use-cases/uc-02-playback.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 915,
+        "sha256": "9aaf8c9f1cfd72ac718817b46b11d21bfafe221c7d98fe114e18f5cbeecde3a6"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/use-cases/uc-03-audio.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/use-cases/uc-03-audio.rst",
+        "path": "doc/requirements/use-cases/uc-03-audio.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 873,
+        "sha256": "50ced07771021f0061a4da954eac6a56a381df2eacd5f62c51958ff8beb6d9e0",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/use-cases/uc-03-audio.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/use-cases/uc-03-audio.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 878,
+        "sha256": "9913e9f5369181c178a2f6c4074ed370d67a9af15bdec3af76e16edc836db6fc"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/requirements/use-cases/uc-04-package.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/requirements/use-cases/uc-04-package.rst",
+        "path": "doc/requirements/use-cases/uc-04-package.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 884,
+        "sha256": "b4a357e931fa0f29c911be095889296fae2ac72dd25cc467ca6598ebbc3b2f6c",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/use-cases/uc-04-package.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/requirements/use-cases/uc-04-package.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 889,
+        "sha256": "9da699ce5e6959e1381a8b6d789bc8453660fdfbfef68b18e76eb9c88352ef5b"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/standards/configuration-management.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/standards/configuration-management.rst",
+        "path": "doc/standards/configuration-management.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 680,
+        "sha256": "f137ed2c068b1cc587d6b9917c127d29ca3a2bc884551c203601f30f37d33ad2",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/standards/configuration-management.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/standards/configuration-management.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1571,
+        "sha256": "65cb4b630d1bac5290fabc7d179afac4779dd49fae001e2aa69c2bf778332767"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/standards/git-branches-commits-and-hooks.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/standards/git-branches-commits-and-hooks.rst",
+        "path": "doc/standards/git-branches-commits-and-hooks.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 728,
+        "sha256": "000223ca6c7b771de506986a12bc0c88c731e8d52d70fef70b8bd9b4a956f6bf",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/standards/git-branches-commits-and-hooks.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/standards/git-branches-commits-and-hooks.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 729,
+        "sha256": "4593fd8c2203722e7f01df0f3f34742ff232ec99a742847a701ebfb5dfc3830e"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/standards/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/standards/index.rst",
+        "path": "doc/standards/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 628,
+        "sha256": "27b39e619ba5b4978d559ad541340fb6d0bb8acad0d0f10ea17a76d6e5fe04b8",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/standards/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/standards/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 701,
+        "sha256": "7ee03f2db2572a343a7757b66dee93730e507dd6a66b47d7d19f00b37db17c9f"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/standards/rst-representation.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/standards/rst-representation.rst",
+        "path": "doc/standards/rst-representation.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 722,
+        "sha256": "632dc17f4c6a2c2272579f01a3c02d842a5d578f2672b3cf3548b6d432aa51b2",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/standards/rst-representation.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/standards/rst-representation.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 1368,
+        "sha256": "d8ea70d49026247b59c7b8f4f155bfb0c0e84cd51309397f169f58d1480a30d8"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/standards/verification-and-evidence.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/standards/verification-and-evidence.rst",
+        "path": "doc/standards/verification-and-evidence.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 698,
+        "sha256": "cbf85743cd1bf5c1f892ade1d4a617aa501589a85b8de57cd018fd231922a46b",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/standards/verification-and-evidence.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/standards/verification-and-evidence.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 707,
+        "sha256": "42c245d079a13484cc8e2ca1e2e189358813894319289cfc351dae0022f31f3b"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/actions/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/actions/index.rst",
+        "path": "doc/project-management/registers/actions/index.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 296,
+        "sha256": "7b4c9f90c92336448ec976ed1262bb03d6ceba092a43893357144fb63df4a2f5",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/actions/index.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/actions/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 356,
+        "sha256": "d8d8380ceac0ae2003d4555c99295dd8f7812b17323fae3a0f3b86e0c829dc90"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/actions/xpr-act-0001.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/actions/xpr-act-0001.rst",
+        "path": "doc/project-management/registers/actions/xpr-act-0001.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 428,
+        "sha256": "ca332f6c3d68ce7badbfa7ae604752c0d3cd2313422ca2a58c0c9a10f7670f1f",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/actions/xpr-act-0001.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/actions/xpr-act-0001.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 445,
+        "sha256": "fe1c1e928b69bb56fdab57e760558b0e340cbd63e8d8a57b9f0c8039b540fda4"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/assumptions/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/assumptions/index.rst",
+        "path": "doc/project-management/registers/assumptions/index.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 301,
+        "sha256": "4502cb3fe2d3e471f7c17f6ffd0bcb339149846bae0b5f03528c9ba9dd4d5786",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/assumptions/index.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/assumptions/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 374,
+        "sha256": "cefc3a5d446566f15ecbc8472d66c77bd5744b8b3793ad76e2c6822195ab4679"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+        "path": "doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 452,
+        "sha256": "1eac1556a2cc5c8ee6e1e31493c1520364770df87501436bd8232d0e3c7d3a46",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 469,
+        "sha256": "1e655d8e3a6bbbe707be98c1707f219648235de7f3c33ea014e5ca3d259e4f77"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/changes/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/changes/index.rst",
+        "path": "doc/project-management/registers/changes/index.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 295,
+        "sha256": "0f8f95281ff922337ff4115df08c96af55e52e1849cb5b3d4ddfafb2d82b4fcd",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/changes/index.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/changes/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 357,
+        "sha256": "24195fb17030188553012e4a59289d7b7d1e2bdba014c8ccd75f2e012dabe438"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/changes/xpr-chg-0001.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/changes/xpr-chg-0001.rst",
+        "path": "doc/project-management/registers/changes/xpr-chg-0001.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 425,
+        "sha256": "ba82f88fbf366f5044bd4d4da57b63894ada46e9fd49f2d1bfd040f7621d2482",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/changes/xpr-chg-0001.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/changes/xpr-chg-0001.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 442,
+        "sha256": "65bc081fac26950b32bd3a8a7ad034a71cfe02f5f35f8966bfca515ee49ec8fa"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/decisions/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/decisions/index.rst",
+        "path": "doc/project-management/registers/decisions/index.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 300,
+        "sha256": "3e47bb2f649fac73fd4a52c3ae6af3cc1e727d43a7b8ac646166247ca071890f",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/decisions/index.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/decisions/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 378,
+        "sha256": "15410e7a3a266a5275aae8c2106d9e2ebafaf21d409b0c8b4cee9f4850bce8ca"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/decisions/xpr-dec-0001.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/decisions/xpr-dec-0001.rst",
+        "path": "doc/project-management/registers/decisions/xpr-dec-0001.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 570,
+        "sha256": "6395f664cd00bfe302a7748a5621c83e81d83346a802cfbca8d0165fd649141c",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/decisions/xpr-dec-0001.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/decisions/xpr-dec-0001.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 587,
+        "sha256": "4fd0de4f6072ccae23ab78deae2cc183f8a18bc92b7c0f0ad38fd23a91e79e0c"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/issues/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/issues/index.rst",
+        "path": "doc/project-management/registers/issues/index.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 299,
+        "sha256": "e2c2c16630fa3cf7403316fef580ff7d31b7e1a9e10b14018c9dcd8630ee05f6",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/issues/index.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/issues/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 362,
+        "sha256": "fb9ac2f2d4b1514d113dd4e83845232b8aea700bac3da6eace7aa9a7fec49959"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/issues/xpr-iss-0001.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/issues/xpr-iss-0001.rst",
+        "path": "doc/project-management/registers/issues/xpr-iss-0001.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 404,
+        "sha256": "c1c2e04d35f556c50aaa5df3b56e1093b055785737b26326e1ff27d492e0eb82",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/issues/xpr-iss-0001.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/issues/xpr-iss-0001.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 421,
+        "sha256": "7ffb2751a1fbd24da789d422a57539786261f402e540c012b68f22a2f468e36c"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/index.rst",
+        "path": "doc/project-management/registers/lesson-applications/index.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 395,
+        "sha256": "d0b69f833542ea4a8db5be0009842a123caf9d51168504eadb002ab13152a869",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lesson-applications/index.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lesson-applications/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 723,
+        "sha256": "d9f14de733ec80872560aa6102d0557f98c2ced8e112bb4c3896c4cf740e7a00"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+        "path": "doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 822,
+        "sha256": "9b1bbcb2c865722b6ec45685d44d9efea9297fe81595205d06156107cb5168ce",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 839,
+        "sha256": "7d7f3008802d8bf9347343622ececc31c7ef09ed7ce4716297dca2539d383f56"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+        "path": "doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 729,
+        "sha256": "fa019017caf1d85cd265469868c1de946fb41a0ad12f7847354b05a83c7a04ea",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 746,
+        "sha256": "5e786a74db99e6f2574bfef4e8b66ea93cba8d35dfee1b5a93715b229c4f04e1"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+        "path": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 912,
+        "sha256": "830f6be407b1bf87b28abb619a8014cb17d753b77e1ed272f71973c0132b2c75",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 929,
+        "sha256": "3154081a33ea5e1621327d63963384db0e63bc5af0190a917cacf32d676d90b7"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+        "path": "doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 1020,
+        "sha256": "bb6665d2e68ead1e8b824af12731f78e71e06df0642628f2164ed242c5473850",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 1037,
+        "sha256": "b74c670b88d33b194072d643aee2b7bea01bff6c61f2787e30e0019f13246ddc"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lessons-learned/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lessons-learned/index.rst",
+        "path": "doc/project-management/registers/lessons-learned/index.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 423,
+        "sha256": "eaec1a689412e8332e9f657bbefcf0998aeabe54e16e4440d7daf651e24903cf",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lessons-learned/index.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lessons-learned/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 698,
+        "sha256": "85acb87e317363a7ec1dcafea62aa3b47ecd8f39aec238d44cb6f3f178540d36"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+        "path": "doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 791,
+        "sha256": "4d450f189840e65caea0e4fb4e242ae3113c98562254071256ffac62e6682072",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 808,
+        "sha256": "70dc85a3a5bd92c1833ebfe7f55b16d219d89e4bf59bbb048001f2876c9b90ea"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+        "path": "doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 837,
+        "sha256": "db92ae12712b793223fa6518e5616f1f782d34eb87f1ea7c62e08be7466d9cc3",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 854,
+        "sha256": "07236696897dc75c1523c8a9bc9a7e30544355a6c17042f800ddf914c407777c"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+        "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 957,
+        "sha256": "be07c05a2ae773a58ba0df265f6f0b777ff4047c85ccfa9560a35ce176522e5b",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 974,
+        "sha256": "3a1298e020fb1a305dd6905b83fa5e7ee4cd0f8a3110966156011b343638cdea"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/risks/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/risks/index.rst",
+        "path": "doc/project-management/registers/risks/index.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 293,
+        "sha256": "b641055b8749023d1c7d087f70fd71ac85b9f0c5a6376b6bbda664606862e185",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/risks/index.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/risks/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 359,
+        "sha256": "f3f99e5b4ea93e42dbbe7ab406a487b1753d8586f9cbf8eb96c3c9f0f65742e8"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/risks/xpr-rsk-0001.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/risks/xpr-rsk-0001.rst",
+        "path": "doc/project-management/registers/risks/xpr-rsk-0001.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 427,
+        "sha256": "f90bcfa306a4baaa350758e65317ee11bb85d0158bd3a7bbb624f3f18e262202",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/risks/xpr-rsk-0001.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/risks/xpr-rsk-0001.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 444,
+        "sha256": "313acf6e646aa4cf044efd04d30f624d44833df04a460645bb3bde864ca35f71"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/status-view.rst",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/doc/project-management/registers/status-view.rst",
+        "path": "doc/project-management/registers/status-view.rst",
+        "type": "rst",
+        "role": "producto documental modular o evidencia",
+        "size": 3000,
+        "sha256": "1a7170dd219d9c7962048d25a7583d6c9ae8c9f16bfe4c3dd2f7595ed7643c97",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/registers/status-view.rst",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:doc/project-management/registers/status-view.rst",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 3436,
+        "sha256": "7a31a29b3968722b86d298551d6d7179348c71eb578eff440c43985404f66471"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/research/knowledge/index.json",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/research/knowledge/index.json",
+        "path": "research/knowledge/index.json",
+        "type": "json",
+        "role": "producto documental modular o evidencia",
+        "size": 377589,
+        "sha256": "d7070ee4a568733f1e930c5863de07be33709332cb97ce88f5a50601c6ce809d",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge/index.json",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:research/knowledge/index.json",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 400887,
+        "sha256": "c785cc3499f039b09bd40fdef03913763dd5f05f680f4f4a17251155e7773c89"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/research/knowledge/registry.json",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/research/knowledge/registry.json",
+        "path": "research/knowledge/registry.json",
+        "type": "json",
+        "role": "producto documental modular o evidencia",
+        "size": 79967,
+        "sha256": "525d3490eaf304c2a6f142147a065a19ad17e890ba8d367888724f2c9fb4a909",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge/registry.json",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:research/knowledge/registry.json",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 85908,
+        "sha256": "ea553a7cff726a37f39b1c7cd128add609dda7622a7fcecff63722ccdcbf72ef"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/research/knowledge_index.py",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/research/knowledge_index.py",
+        "path": "research/knowledge_index.py",
+        "type": "py",
+        "role": "producto documental modular o evidencia",
+        "size": 17264,
+        "sha256": "798e35e5a4092f62a174230d8445084b82cefeb3133a3fbb360d87c9b6d862e1",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge_index.py",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:research/knowledge_index.py",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 17480,
+        "sha256": "362896f5dd18871fcfec32894b2047c7dd1108935243463a3a4adfcba830c70b"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "workspace-integrity/coord-modular-knowledge/research/runs/coord-modular-knowledge/register-source.json",
+      "record": {
+        "id": "workspace-integrity/coord-modular-knowledge/research/runs/coord-modular-knowledge/register-source.json",
+        "path": "research/runs/coord-modular-knowledge/register-source.json",
+        "type": "json",
+        "role": "producto documental modular o evidencia",
+        "size": 7407,
+        "sha256": "18542497c0adf500f28bf350647fd2fe9c81c72e45df1751f6f2d979b9661bb8",
+        "provenance": "XPR-COORD-01 modular knowledge continuity",
+        "revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/coord-modular-knowledge/register-source.json",
+        "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:research/runs/coord-modular-knowledge/register-source.json",
+        "access": "public"
+      },
+      "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
+      "active": {
+        "size": 7883,
+        "sha256": "03cd94099ea57f6a90ed55a596f9180b9c7cb4805c87935ed137e39febae9819"
+      },
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
     }
-  ]
+  ],
+  "document_relocations": {
+    "doc/channel/assembly.rst": {
+      "target": "doc/engineering/assembly-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 6245,
+        "sha256": "bf60db2b53121b4ddc38d835fee78a82b7e404b63ce6a322deeb9ed51844eeb9"
+      },
+      "active": {
+        "size": 6268,
+        "sha256": "30a63d29bdd933e817804a78de11cdd2c5ebc7f5a25b4f90de6a24f375655f6c"
+      }
+    },
+    "doc/channel/audio.rst": {
+      "target": "doc/architecture/audio.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4863,
+        "sha256": "e8ac4f84e55699ba0aa8e815bcd2f4ed4434154f0365e9718e9141943b92d354"
+      },
+      "active": {
+        "size": 4872,
+        "sha256": "09f4b24ae168bd65dd88f4b7070abb5675c32d21fe51a8d05324fcb263cd3692"
+      }
+    },
+    "doc/channel/baseline.rst": {
+      "target": "doc/project-management/succession/baseline.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 9782,
+        "sha256": "cd4a31f1c55a7aa5a92e8ae59d9b6fcd091e29afeafc9e0dc8c5644f21ea9d35"
+      },
+      "active": {
+        "size": 9810,
+        "sha256": "5f3add73b25844b1176d9f329f53c766be8b45d4fa0b4a2a39c9ac2a26fc752e"
+      }
+    },
+    "doc/channel/bridge.puml": {
+      "target": "doc/architecture/diagrams/bridge.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 461,
+        "sha256": "b184481ff59cffc4ce1eeac8a476c4476f45bc70824e8eb86ffdbff77608ef3a"
+      },
+      "active": {
+        "size": 461,
+        "sha256": "b184481ff59cffc4ce1eeac8a476c4476f45bc70824e8eb86ffdbff77608ef3a"
+      }
+    },
+    "doc/channel/bridge.rst": {
+      "target": "doc/architecture/bridge.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1377,
+        "sha256": "9995e9a1285b0b09576c0a454943732ab462ed10f12b919bf4a84fc56a796b53"
+      },
+      "active": {
+        "size": 1386,
+        "sha256": "2fa88e4f5e3f133a2527aab43c38abca278349353f50b9f00c07207202481bdf"
+      }
+    },
+    "doc/channel/bridge.svg": {
+      "target": "doc/architecture/diagrams/bridge.svg",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 9684,
+        "sha256": "63f4842232c25912dc8b53585a1597c7d5bb1cec202e0228377e5ef2fd1729aa"
+      },
+      "active": {
+        "size": 9684,
+        "sha256": "63f4842232c25912dc8b53585a1597c7d5bb1cec202e0228377e5ef2fd1729aa"
+      }
+    },
+    "doc/channel/bridge_flow.puml": {
+      "target": "doc/architecture/diagrams/bridge-flow.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1927,
+        "sha256": "b8ab6bdb810dcfa77aa6dee0b1c6f37d4d13da0ab730e47539077c81549cb3c0"
+      },
+      "active": {
+        "size": 2253,
+        "sha256": "cc43014c10559e87fc8aab598f5fcb20d23cb91d4afd269076eea3e7a7d6ff5d"
+      }
+    },
+    "doc/channel/bridge_flow.rst": {
+      "target": "doc/architecture/bridge-flow.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 6486,
+        "sha256": "0a74c59875b347e8d07f51eb90c75f97671c4b0e0044eed33168fab79a6b96b4"
+      },
+      "active": {
+        "size": 6556,
+        "sha256": "2a4a99372dba7836a457c267a5a9c09e149d89b893707c5838591882b656bb74"
+      }
+    },
+    "doc/channel/build-dependencies.rst": {
+      "target": "doc/engineering/build-dependencies-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3572,
+        "sha256": "1cbd9b6ef8cd011c634d1256227e93e1bc1522f343fb9e82a4379f38f5e0a19e"
+      },
+      "active": {
+        "size": 3598,
+        "sha256": "09780c3445b35df8ec008f802ab5636bfa47c32461b3f548dd922f760d081f2a"
+      }
+    },
+    "doc/channel/build-engineering.rst": {
+      "target": "doc/engineering/build-engineering.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 20632,
+        "sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a"
+      },
+      "active": {
+        "size": 20819,
+        "sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df"
+      }
+    },
+    "doc/channel/build.puml": {
+      "target": "doc/engineering/diagrams/build.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 619,
+        "sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af"
+      },
+      "active": {
+        "size": 619,
+        "sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af"
+      }
+    },
+    "doc/channel/build.rst": {
+      "target": "doc/engineering/build.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 10435,
+        "sha256": "f3091a23164b2454336b5bdefec793a5334ee31635750e62f53922ca629896d8"
+      },
+      "active": {
+        "size": 10590,
+        "sha256": "659b681b7ca575bdc2e4dc7724ac37f5a5f5c3cb1a4077d47406803684601f4b"
+      }
+    },
+    "doc/channel/build.svg": {
+      "target": "doc/engineering/diagrams/build.svg",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 10796,
+        "sha256": "65077708a173f6abb738b4c1e0bb9f7875f73dce130bca4cf2bfec1a28d278fc"
+      },
+      "active": {
+        "size": 10796,
+        "sha256": "65077708a173f6abb738b4c1e0bb9f7875f73dce130bca4cf2bfec1a28d278fc"
+      }
+    },
+    "doc/channel/catalog.rst": {
+      "target": "doc/analysis/catalog.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 2897,
+        "sha256": "fa6b69708bf151bf27c1be77d359e944ed2c9d114d8950069705870b01597e3b"
+      },
+      "active": {
+        "size": 2897,
+        "sha256": "fa6b69708bf151bf27c1be77d359e944ed2c9d114d8950069705870b01597e3b"
+      }
+    },
+    "doc/channel/channel.puml": {
+      "target": "doc/architecture/diagrams/channel.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 745,
+        "sha256": "5cd58bdbe668ca66a8c590ff6beb207e818c9bc3aafd5883a41e4f2af6a329f2"
+      },
+      "active": {
+        "size": 745,
+        "sha256": "5cd58bdbe668ca66a8c590ff6beb207e818c9bc3aafd5883a41e4f2af6a329f2"
+      }
+    },
+    "doc/channel/channel.svg": {
+      "target": "doc/architecture/diagrams/channel.svg",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 18139,
+        "sha256": "797f3faca5affa1e5c5de2130afa96b077821647520d743138250ec3d59c11ee"
+      },
+      "active": {
+        "size": 18139,
+        "sha256": "797f3faca5affa1e5c5de2130afa96b077821647520d743138250ec3d59c11ee"
+      }
+    },
+    "doc/channel/deadline.rst": {
+      "target": "doc/architecture/deadline.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3120,
+        "sha256": "ce8f724fdd70e14fb5d0b1c1ea5c228b358559dd67eb9c1eac26d45a6ce76254"
+      },
+      "active": {
+        "size": 3138,
+        "sha256": "b5328ee12f03ffbdf5200cc26dfef208d8b5e9a78c888f2c778e3f4ac7fd8977"
+      }
+    },
+    "doc/channel/decompilation.puml": {
+      "target": "doc/engineering/diagrams/decompilation.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 624,
+        "sha256": "7f980855a062289f35ade8ed6d4dacb0e2ce29ae8214422b422fa87712b36399"
+      },
+      "active": {
+        "size": 624,
+        "sha256": "7f980855a062289f35ade8ed6d4dacb0e2ce29ae8214422b422fa87712b36399"
+      }
+    },
+    "doc/channel/decompilation.rst": {
+      "target": "doc/engineering/decompilation-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 7314,
+        "sha256": "803e800542e7ba7fb5a3cb8a2c55f72c0310ce8800380d35aa9cc2a6a62082f1"
+      },
+      "active": {
+        "size": 7446,
+        "sha256": "12ca3e40dc8e46af1a6406a5e04cea7b56161614252a4d2b191b473279c9e773"
+      }
+    },
+    "doc/channel/decompilation.svg": {
+      "target": "doc/engineering/diagrams/decompilation.svg",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 11925,
+        "sha256": "0c97db027cbe84071cb498d50e6302013ee04f0ff63c8f7c2a5054a3d53680c3"
+      },
+      "active": {
+        "size": 11925,
+        "sha256": "0c97db027cbe84071cb498d50e6302013ee04f0ff63c8f7c2a5054a3d53680c3"
+      }
+    },
+    "doc/channel/desktop.rst": {
+      "target": "doc/architecture/desktop.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 19467,
+        "sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146"
+      },
+      "active": {
+        "size": 19467,
+        "sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146"
+      }
+    },
+    "doc/channel/desktop_check.puml": {
+      "target": "doc/quality/diagrams/desktop-check.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 473,
+        "sha256": "486a228931a9bc39ac40e0e570496fb453e914620c0a4589956645d3925793c5"
+      },
+      "active": {
+        "size": 473,
+        "sha256": "486a228931a9bc39ac40e0e570496fb453e914620c0a4589956645d3925793c5"
+      }
+    },
+    "doc/channel/desktop_check.rst": {
+      "target": "doc/quality/desktop-check.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 2891,
+        "sha256": "37a6845faad5aff79bfa4286534919b049cd96148b7c272c8b6c2290796547f8"
+      },
+      "active": {
+        "size": 2945,
+        "sha256": "7ac58fc2f6a894f436e172363e68d8894fb496377211e9702bbe1e5d562cb13b"
+      }
+    },
+    "doc/channel/desktop_check.svg": {
+      "target": "doc/quality/diagrams/desktop-check.svg",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 8722,
+        "sha256": "45ade6b2ffd5fa86b83b92264040141bfe713106418200bd31ae6f0c35eead0c"
+      },
+      "active": {
+        "size": 8722,
+        "sha256": "45ade6b2ffd5fa86b83b92264040141bfe713106418200bd31ae6f0c35eead0c"
+      }
+    },
+    "doc/channel/desktop_delta.rst": {
+      "target": "doc/architecture/desktop-delta.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 25624,
+        "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
+      },
+      "active": {
+        "size": 25637,
+        "sha256": "bf6e735012ee556ce85e4854981a3bb635dfe7f28d9e852edaf525864825633d"
+      }
+    },
+    "doc/channel/duration.puml": {
+      "target": "doc/architecture/diagrams/duration.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 832,
+        "sha256": "9b3bb57d22e4233eb5ff6249283d87f822d3a6611818e4c79d53272d1159ce50"
+      },
+      "active": {
+        "size": 1137,
+        "sha256": "f69b6f969076aca7dc1c4205429100176d91034f1126d78d4ee8c96df37f033f"
+      }
+    },
+    "doc/channel/duration.rst": {
+      "target": "doc/architecture/duration.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 6716,
+        "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
+      },
+      "active": {
+        "size": 6734,
+        "sha256": "0bb3497d000ff13f50558c76aedc7ea1902914d63feb84bd954f67a660f8d756"
+      }
+    },
+    "doc/channel/epochs.rst": {
+      "target": "doc/analysis/epochs-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4748,
+        "sha256": "61455c25aeb95333d92d7bd36366036a7e8de1bb103e45064ff7070e045f043b"
+      },
+      "active": {
+        "size": 4796,
+        "sha256": "2c5ac87fcb2ee89393a58de0e95ff35e8f8ae7598ba3f37aab100e85aec9c888"
+      }
+    },
+    "doc/channel/external.rst": {
+      "target": "doc/engineering/external-reconciliation.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4334,
+        "sha256": "cd0a499ab39fe3aed7157c3d3f14030be08752db7a38a547e1f10da685469410"
+      },
+      "active": {
+        "size": 4347,
+        "sha256": "a8ee3b3c20e1119a51b417f1f16ea8bc33df0c8fbf5a40a0ff9a4d3f5b91322e"
+      }
+    },
+    "doc/channel/flows.rst": {
+      "target": "doc/architecture/flows-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 18064,
+        "sha256": "59d1b29f09ace94093dc9beb0fbfaeb91c3706e4f1ddf50e54cc1a57d58ba530"
+      },
+      "active": {
+        "size": 18073,
+        "sha256": "efda675739b571139dfef652c1a14f58e3912c466fcd96f0cd910a74ff576bd5"
+      }
+    },
+    "doc/channel/groups.rst": {
+      "target": "doc/architecture/groups.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3356,
+        "sha256": "68d30d2a87608665281a9c8972144cf863f3822254f6bb44a468b921ccbe0cb4"
+      },
+      "active": {
+        "size": 3409,
+        "sha256": "73e8753cb13c1014bc31dbc9c3e2cbc935238b08cf111b75bd54dc4fb9bef5e0"
+      }
+    },
+    "doc/channel/index.rst": {
+      "target": "doc/engineering/source-document-inventory.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1283,
+        "sha256": "5a6eee72cc68626cee1066f320fc255a370eff7842de0bda7bd71c0999be5dbc"
+      },
+      "active": {
+        "size": 1906,
+        "sha256": "801e687415e545c85c6283de52656d668352a4844138ee6d08a6ba13b57e54ac"
+      }
+    },
+    "doc/channel/installer.rst": {
+      "target": "doc/architecture/installer.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4111,
+        "sha256": "167a8599105c5fa90360a5522ff6876ba3d4031f6e77661bc67fc8dfecb961ed"
+      },
+      "active": {
+        "size": 4145,
+        "sha256": "3dd5581fcfbfe892b108a88857a0954598d7a930691c3b02a2f1b5dcde36a01b"
+      }
+    },
+    "doc/channel/installer_contracts.rst": {
+      "target": "doc/requirements/installer-contracts.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4452,
+        "sha256": "1dc81f509d9b8ec85daf6cbc2481e806936989651d000bd4143bbda8ddd5ca19"
+      },
+      "active": {
+        "size": 4505,
+        "sha256": "5d41589f96ccdea470540e27cfd1c83595e2b11ab7019de44af79de95f5bd70a"
+      }
+    },
+    "doc/channel/installer_flow.puml": {
+      "target": "doc/architecture/diagrams/installer-flow.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1908,
+        "sha256": "fda5c55643ce567b4a73c9a74dac7a22dace94b41bf5061cfb9d3924003b336c"
+      },
+      "active": {
+        "size": 2225,
+        "sha256": "6ee2311cf507e1b2872445f9a6ff9eb47e125c162b661017bb8f53b1de4523cf"
+      }
+    },
+    "doc/channel/installer_flow.rst": {
+      "target": "doc/architecture/installer-flow.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 8363,
+        "sha256": "7a00219c17a4151115ec4e815ddd349a833a9f6e03995d03c077beda702eea54"
+      },
+      "active": {
+        "size": 8390,
+        "sha256": "3918678899994100cbec81f08894937e156691f1767fd502be47d34744ed00ae"
+      }
+    },
+    "doc/channel/lab.rst": {
+      "target": "doc/quality/experiments/lab.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4452,
+        "sha256": "28a0b613abf7c0c7bf9b9c46170d7ab725bda75d3b37fcaa49ee26e598d9183d"
+      },
+      "active": {
+        "size": 4452,
+        "sha256": "28a0b613abf7c0c7bf9b9c46170d7ab725bda75d3b37fcaa49ee26e598d9183d"
+      }
+    },
+    "doc/channel/languages.rst": {
+      "target": "doc/requirements/audio-selection.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3773,
+        "sha256": "37efb4f7d519d837fb9b238288d12cd5c273a5d52f1fb470cf7944dab527341a"
+      },
+      "active": {
+        "size": 3815,
+        "sha256": "f746dc54dc0246460bb6ae27425bd4ae7f5535a66f199cfcdd2f6cc2d68c60f6"
+      }
+    },
+    "doc/channel/managed-build-admission.rst": {
+      "target": "doc/engineering/managed-build-admission.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1376,
+        "sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c"
+      },
+      "active": {
+        "size": 1376,
+        "sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c"
+      }
+    },
+    "doc/channel/managed.rst": {
+      "target": "doc/engineering/managed-inventory.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4527,
+        "sha256": "8eceeb2d631a50d8637bc5db4148aa9bd678a275f07edd8dd95252824d257f46"
+      },
+      "active": {
+        "size": 4598,
+        "sha256": "5fd2ac162297732a41121bcda9766d218800fd75067a4dc5e0fdded3d0903c9f"
+      }
+    },
+    "doc/channel/media.rst": {
+      "target": "doc/architecture/media.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 5834,
+        "sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6"
+      },
+      "active": {
+        "size": 5834,
+        "sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6"
+      }
+    },
+    "doc/channel/network.rst": {
+      "target": "doc/architecture/network.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 11908,
+        "sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa"
+      },
+      "active": {
+        "size": 11908,
+        "sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa"
+      }
+    },
+    "doc/channel/operational-profiles.rst": {
+      "target": "doc/engineering/operational-profiles.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3332,
+        "sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
+      },
+      "active": {
+        "size": 3332,
+        "sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
+      }
+    },
+    "doc/channel/ota.rst": {
+      "target": "doc/architecture/ota.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 6568,
+        "sha256": "9a619b312daf9b933ac452d4d486d8d7a3ba30d70e4b41255662adea56ffda96"
+      },
+      "active": {
+        "size": 6576,
+        "sha256": "8b8fc70bffff6811bb87030962b37e8c883569e1ebae80b3256b68dc242dc52b"
+      }
+    },
+    "doc/channel/ownership.puml": {
+      "target": "doc/architecture/diagrams/ownership.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 474,
+        "sha256": "07d56facd190958bc62ca8fdcd5a892e8d9447ebbbd3f0b6d794a5d21439f640"
+      },
+      "active": {
+        "size": 474,
+        "sha256": "07d56facd190958bc62ca8fdcd5a892e8d9447ebbbd3f0b6d794a5d21439f640"
+      }
+    },
+    "doc/channel/ownership.svg": {
+      "target": "doc/architecture/diagrams/ownership.svg",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 9514,
+        "sha256": "3495e49f3eea0a4a1a2b082a655eee09c1f088dfe8141e5b2ae7f05067c9fc71"
+      },
+      "active": {
+        "size": 9514,
+        "sha256": "3495e49f3eea0a4a1a2b082a655eee09c1f088dfe8141e5b2ae7f05067c9fc71"
+      }
+    },
+    "doc/channel/package-admission.rst": {
+      "target": "doc/engineering/package-admission.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1654,
+        "sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042"
+      },
+      "active": {
+        "size": 1654,
+        "sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042"
+      }
+    },
+    "doc/channel/pipes.rst": {
+      "target": "doc/architecture/pipes.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4230,
+        "sha256": "3ff187ba4f33627c65f1576df89a7d9cb9f2ad2d04265784821d121c062ce518"
+      },
+      "active": {
+        "size": 4251,
+        "sha256": "86d86cb5827ba75ed4cd3c09cdc9e099297d0693249c6edafe3d5c9b27c50af5"
+      }
+    },
+    "doc/channel/player_integration.rst": {
+      "target": "doc/architecture/player-integration.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 7444,
+        "sha256": "31d2a91d9bfeab9507613c9de9c31d0098a921d94c5747abd934aae319c01f64"
+      },
+      "active": {
+        "size": 7471,
+        "sha256": "911dc61c2752a382b8fbd7311ca61913364f15ce42763eca1c88c6c6f88718bd"
+      }
+    },
+    "doc/channel/probe.rst": {
+      "target": "doc/quality/experiments/probe.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 2448,
+        "sha256": "c5b86a007e0cbb495ab5973ff5021e5f1fbc2da8cb599b2a357a4c580b7314d0"
+      },
+      "active": {
+        "size": 2448,
+        "sha256": "c5b86a007e0cbb495ab5973ff5021e5f1fbc2da8cb599b2a357a4c580b7314d0"
+      }
+    },
+    "doc/channel/provenance.rst": {
+      "target": "doc/engineering/provenance.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 5355,
+        "sha256": "e381e0d2ccae614f32a972be4012068e850288a133ec36f0ed6542acd91d0dab"
+      },
+      "active": {
+        "size": 5409,
+        "sha256": "ec5e5f3e0486b4ad93b933323d4df23c28daaa8cdbbff5c91b0bb475488f9adf"
+      }
+    },
+    "doc/channel/reach.rst": {
+      "target": "doc/engineering/reach.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 17444,
+        "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
+      },
+      "active": {
+        "size": 17499,
+        "sha256": "04afcabb8a8b467412581cdf4bd24b4ef77e113224d04d2503776efbeaf36e4b"
+      }
+    },
+    "doc/channel/rebuild.rst": {
+      "target": "doc/engineering/rebuild.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3889,
+        "sha256": "f0c9ace831834eff3682b1d6d3c4e250568faafa043998e01bf8aed4138d03e0"
+      },
+      "active": {
+        "size": 3945,
+        "sha256": "971caa949a69f0d71a5efaf9385c0d58aae73d044e1e5a23d0839f65d216d454"
+      }
+    },
+    "doc/channel/recovery.rst": {
+      "target": "doc/project-management/recovery-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3897,
+        "sha256": "22f82e51ad46a7cab87d3e95cd9ec41a065d04522b505e6860b6047e2489ba07"
+      },
+      "active": {
+        "size": 4112,
+        "sha256": "5e17f5fa6c674fd702919ace778a23b3fc4266f2a7737d947076c7c0ef0569fc"
+      }
+    },
+    "doc/channel/selector.rst": {
+      "target": "doc/architecture/selector.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 2911,
+        "sha256": "1a7735d50303e0388323fbb68f9fd628a7b291f0f6543bf26e3734a78d6ac748"
+      },
+      "active": {
+        "size": 2938,
+        "sha256": "9185bcaae7c92ef1ebb026114c36967afa398302544d6d7cbf87aa39e77c3816"
+      }
+    },
+    "doc/channel/session_race.rst": {
+      "target": "doc/architecture/session-race.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 11397,
+        "sha256": "5509d06db225cb5a2a7ae92f91791946b3dd5dda47058bbb7bbc766df9ae5e0b"
+      },
+      "active": {
+        "size": 11473,
+        "sha256": "04f606edab0e098a18ad9bae8c882d7f48b66a6d76f65719a6d18c505d97e596"
+      }
+    },
+    "doc/channel/structure.rst": {
+      "target": "doc/architecture/structure-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3368,
+        "sha256": "5b25390a9aa72567de74802f492d4338c7a1cc84700a27a61584813c05fbf96e"
+      },
+      "active": {
+        "size": 3388,
+        "sha256": "8587799a8ad3457473f5d9fb7f170e2c30912a08d4bfa2ff6ac45f7aeb98b44a"
+      }
+    },
+    "doc/channel/subtitles.rst": {
+      "target": "doc/requirements/subtitle-contracts.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 2734,
+        "sha256": "214b0f3b317e410608bbf466f96114b59065fde3662661f65a5b76577251d25f"
+      },
+      "active": {
+        "size": 2734,
+        "sha256": "214b0f3b317e410608bbf466f96114b59065fde3662661f65a5b76577251d25f"
+      }
+    },
+    "doc/channel/toolchain.rst": {
+      "target": "doc/engineering/toolchain.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 20222,
+        "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
+      },
+      "active": {
+        "size": 20262,
+        "sha256": "bdf768d9cf15c6a0135eb7484f9575cf550b74ae91d3c6a3a42b94ff5ee053a8"
+      }
+    },
+    "doc/channel/transports.rst": {
+      "target": "doc/architecture/transports.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 6098,
+        "sha256": "3ce1e656ebfe6af8a4e9625e5b1f7578769ff7f6ec52c39086c29f2936efe420"
+      },
+      "active": {
+        "size": 6242,
+        "sha256": "31cc8c5361d3cc3a5c4a5d977e331731ca07b99b20dcbb95a9561c84a9387f8f"
+      }
+    },
+    "doc/channel/ts_proxy.puml": {
+      "target": "doc/architecture/diagrams/ts-proxy.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1245,
+        "sha256": "4825ddcaf3e8fb34c882a8109b1284cb47b785305da7719eba63e7dba3a7a43c"
+      },
+      "active": {
+        "size": 1654,
+        "sha256": "21d516d87b2b7cac9bdff994fcea4be7de963c08f51ecb44a915f0d9d1123528"
+      }
+    },
+    "doc/channel/ts_proxy.rst": {
+      "target": "doc/architecture/ts-proxy.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 8372,
+        "sha256": "14b21b0dbe183fcd490d4d3b42f64fbcbc77c1208925a61973e414b5012cad1b"
+      },
+      "active": {
+        "size": 8391,
+        "sha256": "9aa832aa6287548d57aff7e4b3aae7457bea5f29bd17005875117fc538cc4993"
+      }
+    },
+    "doc/channel/upstream.puml": {
+      "target": "doc/architecture/diagrams/upstream.puml",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 843,
+        "sha256": "3a247b12a90de5dabdb479afe8f7af1a9ad192f16f5550048e8c332db50fef71"
+      },
+      "active": {
+        "size": 843,
+        "sha256": "3a247b12a90de5dabdb479afe8f7af1a9ad192f16f5550048e8c332db50fef71"
+      }
+    },
+    "doc/channel/upstream.rst": {
+      "target": "doc/architecture/upstream.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 5880,
+        "sha256": "d4a13b3eb0c83e61f5bc517ea94cd0a68c27196f1dc2219f35fd6a6c0d93732a"
+      },
+      "active": {
+        "size": 6070,
+        "sha256": "b0b0b908cfe616e7114a207870cdb1cc74b8d6976942f271f676c1098a5b8937"
+      }
+    },
+    "doc/channel/upstream.svg": {
+      "target": "doc/architecture/diagrams/upstream.svg",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 21343,
+        "sha256": "1c2a21bec3b71cafba92d5d30f8240b7bfc03da067bbf3b5e81328b9dafbbe43"
+      },
+      "active": {
+        "size": 21343,
+        "sha256": "1c2a21bec3b71cafba92d5d30f8240b7bfc03da067bbf3b5e81328b9dafbbe43"
+      }
+    },
+    "doc/channel/windows_hls.rst": {
+      "target": "doc/quality/experiments/windows-hls.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 5831,
+        "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a"
+      },
+      "active": {
+        "size": 5831,
+        "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a"
+      }
+    },
+    "doc/channel/workspace-evolution.rst": {
+      "target": "doc/standards/workspace-evolution-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3465,
+        "sha256": "4c43c5d65b94e8ed40f33d298bb75c27250494f071a3d803eaf1b60803a2a1d1"
+      },
+      "active": {
+        "size": 3465,
+        "sha256": "4c43c5d65b94e8ed40f33d298bb75c27250494f071a3d803eaf1b60803a2a1d1"
+      }
+    },
+    "doc/project-management/lessons-learned/continuous-integration.rst": {
+      "target": "doc/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1706,
+        "sha256": "286140108b31d297b187a7196e1dd7947d5edb27c91504a786b472c901b1b2e3"
+      },
+      "active": {
+        "size": 1761,
+        "sha256": "3c4e5b96025098d479c019f14b196581bdab577f8b9becaca34f507b89a50d3b"
+      }
+    },
+    "doc/project-management/registers/actions/xpr-act-0001.rst": {
+      "target": "doc/project-management/registers/actions/xpr-act-0001-recover-desktop-delta.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 428,
+        "sha256": "ca332f6c3d68ce7badbfa7ae604752c0d3cd2313422ca2a58c0c9a10f7670f1f"
+      },
+      "active": {
+        "size": 445,
+        "sha256": "fe1c1e928b69bb56fdab57e760558b0e340cbd63e8d8a57b9f0c8039b540fda4"
+      }
+    },
+    "doc/project-management/registers/assumptions/xpr-asm-0001.rst": {
+      "target": "doc/project-management/registers/assumptions/xpr-asm-0001-original-artifact-availability.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 452,
+        "sha256": "1eac1556a2cc5c8ee6e1e31493c1520364770df87501436bd8232d0e3c7d3a46"
+      },
+      "active": {
+        "size": 469,
+        "sha256": "1e655d8e3a6bbbe707be98c1707f219648235de7f3c33ea014e5ca3d259e4f77"
+      }
+    },
+    "doc/project-management/registers/changes/xpr-chg-0001.rst": {
+      "target": "doc/project-management/registers/changes/xpr-chg-0001-modular-knowledge-index.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 425,
+        "sha256": "ba82f88fbf366f5044bd4d4da57b63894ada46e9fd49f2d1bfd040f7621d2482"
+      },
+      "active": {
+        "size": 442,
+        "sha256": "65bc081fac26950b32bd3a8a7ad034a71cfe02f5f35f8966bfca515ee49ec8fa"
+      }
+    },
+    "doc/project-management/registers/decisions/xpr-dec-0001.rst": {
+      "target": "doc/project-management/registers/decisions/xpr-dec-0001-persistent-identity-and-document-root.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 570,
+        "sha256": "6395f664cd00bfe302a7748a5621c83e81d83346a802cfbca8d0165fd649141c"
+      },
+      "active": {
+        "size": 587,
+        "sha256": "4fd0de4f6072ccae23ab78deae2cc183f8a18bc92b7c0f0ad38fd23a91e79e0c"
+      }
+    },
+    "doc/project-management/registers/issues/xpr-iss-0001.rst": {
+      "target": "doc/project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 404,
+        "sha256": "c1c2e04d35f556c50aaa5df3b56e1093b055785737b26326e1ff27d492e0eb82"
+      },
+      "active": {
+        "size": 421,
+        "sha256": "7ffb2751a1fbd24da789d422a57539786261f402e540c012b68f22a2f468e36c"
+      }
+    },
+    "doc/project-management/registers/lesson-applications/xpr-la-0001.rst": {
+      "target": "doc/project-management/registers/lesson-applications/xpr-la-0001-independent-activity-continuity.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 822,
+        "sha256": "9b1bbcb2c865722b6ec45685d44d9efea9297fe81595205d06156107cb5168ce"
+      },
+      "active": {
+        "size": 839,
+        "sha256": "7d7f3008802d8bf9347343622ececc31c7ef09ed7ce4716297dca2539d383f56"
+      }
+    },
+    "doc/project-management/registers/lesson-applications/xpr-la-0002.rst": {
+      "target": "doc/project-management/registers/lesson-applications/xpr-la-0002-candidate-contract-execution.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 729,
+        "sha256": "fa019017caf1d85cd265469868c1de946fb41a0ad12f7847354b05a83c7a04ea"
+      },
+      "active": {
+        "size": 746,
+        "sha256": "5e786a74db99e6f2574bfef4e8b66ea93cba8d35dfee1b5a93715b229c4f04e1"
+      }
+    },
+    "doc/project-management/registers/lesson-applications/xpr-la-0003.rst": {
+      "target": "doc/project-management/registers/lesson-applications/xpr-la-0003-documentation-candidate-recovery.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 912,
+        "sha256": "830f6be407b1bf87b28abb619a8014cb17d753b77e1ed272f71973c0132b2c75"
+      },
+      "active": {
+        "size": 929,
+        "sha256": "3154081a33ea5e1621327d63963384db0e63bc5af0190a917cacf32d676d90b7"
+      }
+    },
+    "doc/project-management/registers/lesson-applications/xpr-la-0004.rst": {
+      "target": "doc/project-management/registers/lesson-applications/xpr-la-0004-documentation-transition-recovery.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1020,
+        "sha256": "bb6665d2e68ead1e8b824af12731f78e71e06df0642628f2164ed242c5473850"
+      },
+      "active": {
+        "size": 1037,
+        "sha256": "b74c670b88d33b194072d643aee2b7bea01bff6c61f2787e30e0019f13246ddc"
+      }
+    },
+    "doc/project-management/registers/lessons-learned/xpr-ll-0002.rst": {
+      "target": "doc/project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 791,
+        "sha256": "4d450f189840e65caea0e4fb4e242ae3113c98562254071256ffac62e6682072"
+      },
+      "active": {
+        "size": 808,
+        "sha256": "70dc85a3a5bd92c1833ebfe7f55b16d219d89e4bf59bbb048001f2876c9b90ea"
+      }
+    },
+    "doc/project-management/registers/lessons-learned/xpr-ll-0003.rst": {
+      "target": "doc/project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 837,
+        "sha256": "db92ae12712b793223fa6518e5616f1f782d34eb87f1ea7c62e08be7466d9cc3"
+      },
+      "active": {
+        "size": 854,
+        "sha256": "07236696897dc75c1523c8a9bc9a7e30544355a6c17042f800ddf914c407777c"
+      }
+    },
+    "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst": {
+      "target": "doc/project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 957,
+        "sha256": "be07c05a2ae773a58ba0df265f6f0b777ff4047c85ccfa9560a35ce176522e5b"
+      },
+      "active": {
+        "size": 974,
+        "sha256": "3a1298e020fb1a305dd6905b83fa5e7ee4cd0f8a3110966156011b343638cdea"
+      }
+    },
+    "doc/project-management/registers/risks/xpr-rsk-0001.rst": {
+      "target": "doc/project-management/registers/risks/xpr-rsk-0001-execution-tree-unavailability.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 427,
+        "sha256": "f90bcfa306a4baaa350758e65317ee11bb85d0158bd3a7bbb624f3f18e262202"
+      },
+      "active": {
+        "size": 444,
+        "sha256": "313acf6e646aa4cf044efd04d30f624d44833df04a460645bb3bde864ca35f71"
+      }
+    },
+    "doc/project_manager/continuity/verify.rst": {
+      "target": "doc/quality/recovery-verification.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 5123,
+        "sha256": "baba36cd61d1c49a303a42c1618f97d247d79e5fddb597fdb00239c59bc9f6bd"
+      },
+      "active": {
+        "size": 5129,
+        "sha256": "91cf2b1850e136a384b2ccea0715909c91de4c3f597f64e401081ebd02d5458b"
+      }
+    },
+    "doc/project_manager/dashboard.rst": {
+      "target": "doc/project-management/dashboard-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 35162,
+        "sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0"
+      },
+      "active": {
+        "size": 35527,
+        "sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f"
+      }
+    },
+    "doc/project_manager/governance.rst": {
+      "target": "doc/standards/governance-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1804,
+        "sha256": "76590993f4fd9a7c0343d8914d8de252d0bde055c951a6b75259af05853d69a2"
+      },
+      "active": {
+        "size": 1831,
+        "sha256": "3206621fb90c381f3a3a908858fce222e355db90bd75c62536696428baac43a8"
+      }
+    },
+    "doc/project_manager/index.rst": {
+      "target": "doc/project-management/historical-management-index.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 219,
+        "sha256": "23e7efec7fced921e0513827ee357153ca6b506de704084fd9d1c239715b5d09"
+      },
+      "active": {
+        "size": 456,
+        "sha256": "d35da0304b800fad4b6f2f5329236efdf5a29b4204cdb397ec710971728b1bde"
+      }
+    },
+    "doc/project_manager/lessons-learned/publication.rst": {
+      "target": "doc/project-management/lessons-learned/publication.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 1437,
+        "sha256": "f468085f55a5b944055f2f50736b3da3b7128526f8d9befcdaa7c1476ad39a6b"
+      },
+      "active": {
+        "size": 1463,
+        "sha256": "c20ecc66e3bb14b1b9140549d264f49f92e6b2a6eebcb73ea5871c6d093226e1"
+      }
+    },
+    "doc/project_manager/lessons-learned/quality.rst": {
+      "target": "doc/quality/quality-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 4026,
+        "sha256": "3a325123dc1365ff801ac8de25200fc4f58168e1cd7caa39d51cbf5704e5a496"
+      },
+      "active": {
+        "size": 4040,
+        "sha256": "1b44408e2700fecf08029621405d0e62169c69ea567152a5d20dbc10dd756cf5"
+      }
+    },
+    "doc/project_manager/objectives.rst": {
+      "target": "doc/business/objectives-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 400,
+        "sha256": "f7dbc93177a77de3d631074aa667ddf4a1e84d93cfcb6798b7cccabb4e564b3c"
+      },
+      "active": {
+        "size": 400,
+        "sha256": "f7dbc93177a77de3d631074aa667ddf4a1e84d93cfcb6798b7cccabb4e564b3c"
+      }
+    },
+    "doc/project_manager/repository-management.rst": {
+      "target": "doc/project-management/repository-management-detail.rst",
+      "source_revision": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+      "source": {
+        "size": 3103,
+        "sha256": "c2f8f68482c984c99e1f412210b91827de1356072a25e79ceb2612c59847943b"
+      },
+      "active": {
+        "size": 3139,
+        "sha256": "fc6e93826c9b0c4e1003afad92a949124023022a0481af11fb3a6b35f53b1980"
+      }
+    }
+  }
 }
