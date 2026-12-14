@@ -1,0 +1,237 @@
+{
+  "entries": [
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "CHARACTERIZED",
+      "evidence": "qualification-results.json#cases/AS01",
+      "id": "AS01",
+      "next": "Adjudicar política de continuidad de pista activa; no cambiarla localmente.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "CHARACTERIZED",
+      "evidence": "qualification-results.json#cases/AS02",
+      "id": "AS02",
+      "next": "Adjudicar intención manual cuando la pista desaparece.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "CHARACTERIZED",
+      "evidence": "qualification-results.json#cases/AS03",
+      "id": "AS03",
+      "next": "Adjudicar continuidad de intención entre productores.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "PASS",
+      "evidence": "qualification-results.json#cases/AS04",
+      "id": "AS04",
+      "next": "Preservar regresión del menú.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "PASS",
+      "evidence": "qualification-results.json#cases/AT01",
+      "id": "AT01",
+      "next": "Preservar guardas de nodo y generación.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "PASS",
+      "evidence": "qualification-results.json#cases/AT02",
+      "id": "AT02",
+      "next": "Preservar doble lectura y separar atomicidad de AT03.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "CHARACTERIZED",
+      "evidence": "qualification-results.json#cases/AT03",
+      "id": "AT03",
+      "next": "Adjudicar evidencia de coherencia/versionado si la entrega nativa confirma el intercalado.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "CHARACTERIZED",
+      "evidence": "qualification-results.json#cases/AT04",
+      "id": "AT04",
+      "next": "Determinar posibilidad de ready repetido y contrato de reproducción idempotente.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "PASS",
+      "evidence": "qualification-results.json#cases/AT05",
+      "id": "AT05",
+      "next": "Preservar diferencia procesamiento/entrega; validar la propagación nativa.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "PASS",
+      "evidence": "qualification-results.json#cases/SK01",
+      "id": "SK01",
+      "next": "Preservar regresión; semántica de intención anterior no generalizada.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "PASS",
+      "evidence": "qualification-results.json#cases/SK02",
+      "id": "SK02",
+      "next": "Correlacionar intento y evento nativo cuando exista esa frontera.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "PASS",
+      "evidence": "qualification-results.json#cases/SK03",
+      "id": "SK03",
+      "next": "Preservar X01 deshabilitada y L01–L07 pendientes.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "PASS_SEEK_SCOPE",
+      "evidence": "qualification-results.json#cases/SK04",
+      "id": "SK04",
+      "next": "Adjudicar procedencia y transición de estado separadamente.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "brs privado + padre inc-0015",
+      "disposition": "CHARACTERIZED",
+      "evidence": "qualification-results.json#cases/SK05",
+      "id": "SK05",
+      "next": "Adjudicar conservación tras error y correlación de evento Video; sin nueva política.",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "None for executed contract; remaining native or policy question in next operation"
+    },
+    {
+      "dependency": "parent, manifests, fixtures and logs",
+      "disposition": "11/11; two RED in evidence gate only",
+      "evidence": "logs/a04-red.log; logs/a04-green.log; logs/a04-refactor.log",
+      "id": "A04",
+      "next": "Independent reconstruction and replay",
+      "owner": "XPR-WORKER-01",
+      "state": "VERIFIED",
+      "unblock_condition": "none"
+    },
+    {
+      "dependency": "authorized native environment and policy",
+      "evidence": "SK04/SK05, AT03/AT04, AS01–AS03",
+      "id": "NATIVE-EVENTS",
+      "next": "adjudicate specific cases; not general suspension",
+      "owner": "XPR-COORD-01 / W01",
+      "state": "BLOCKED",
+      "unblock_condition": "native event provenance, Task publication order and selection policy adjudicated"
+    },
+    {
+      "dependency": "independent authorization",
+      "evidence": "intake.json",
+      "id": "BLD07-INTEGRATION",
+      "next": "conciliate local commit only after activation",
+      "owner": "XPR-COORD-01",
+      "state": "DEFERRED",
+      "unblock_condition": "authorized active revision and evolution policy"
+    },
+    {
+      "dependency": "X01 binding/renewal preconditions",
+      "evidence": "prior contracts preserved",
+      "id": "L01-L07",
+      "next": "do not enable X01",
+      "owner": "XPR-WORKER-01",
+      "state": "BLOCKED",
+      "unblock_condition": "authorized effective path and protected transport"
+    },
+    {
+      "dependency": "native roUrlTransfer/continuity observation",
+      "evidence": "H11 and prior PTS fixture",
+      "id": "HTTP-PTS",
+      "next": "preserve prior H04 and no duration inference",
+      "owner": "XPR-WORKER-01",
+      "state": "BLOCKED",
+      "unblock_condition": "authorized native environment and admissibility policy"
+    }
+  ],
+  "loop": "executed SK, AT, AS then A04; specific boundaries remain; no generalized block",
+  "continuity": {
+    "parent": "worker-01-inc-0016",
+    "new_activities": [
+      {
+        "id": "RKU-01",
+        "owner": "XPR-WORKER-01",
+        "dependency": "Contrato de procedencia y restauración",
+        "state": "VERIFIED",
+        "disposition": "Characterization within doubles; not full closure",
+        "evidence": "qualification-results.json#S1–S4",
+        "unblock_condition": "Contrato de procedencia y restauración",
+        "next": "Adjudicar identidad de intento y conservación tras error"
+      },
+      {
+        "id": "RKU-02",
+        "owner": "XPR-WORKER-01",
+        "dependency": "Contrato de publicación de campos y ready",
+        "state": "VERIFIED",
+        "disposition": "Characterization within doubles; not full closure",
+        "evidence": "qualification-results.json#T1–T4",
+        "unblock_condition": "Contrato de publicación de campos y ready",
+        "next": "Adjudicar idempotencia por resultado y alcanzabilidad de intercalaciones"
+      },
+      {
+        "id": "RKU-03",
+        "owner": "XPR-WORKER-01",
+        "dependency": "Política de identidad de pista",
+        "state": "VERIFIED",
+        "disposition": "Characterization within doubles; not full closure",
+        "evidence": "qualification-results.json#A1",
+        "unblock_condition": "Política de identidad de pista",
+        "next": "Contrastar invalidación por propietario y metadatos indistinguibles"
+      },
+      {
+        "id": "RKU-04",
+        "owner": "XPR-WORKER-01",
+        "dependency": "Entorno nativo no autorizado",
+        "state": "VERIFIED",
+        "disposition": "Characterization within doubles; not full closure",
+        "evidence": "qualification-results.json#P1–P2",
+        "unblock_condition": "Entorno nativo no autorizado",
+        "next": "Caracterizar sustitución de cliente y correlación de error consumidor"
+      }
+    ],
+    "prior_entries_preserved": true
+  }
+}

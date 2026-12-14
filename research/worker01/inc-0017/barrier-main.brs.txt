@@ -1,0 +1,35 @@
+function ReadIndexAtBarrier(src)
+    v = src.selectedAudioIdx
+    if m.interleave = "aba"
+        src.detectedTracksJson = ForwardJson()
+        src.selectedAudioIdx = 0
+        src.detectedTracksJson = ReverseJson()
+    else if m.interleave = "retire"
+        StopTsProxy()
+    else if m.interleave = "index"
+        src.selectedAudioIdx = 0
+    end if
+    return v
+end function
+sub Main()
+    SetupTask()
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = 1
+    m.interleave = "aba"
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("T3-aba-json")
+    print "@" + FormatJson({id:"T3-aba-current",actual:m.tsProxyTask.selectedAudioIdx})
+    SetupTask()
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = 1
+    m.interleave = "index"
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("T3-index-only")
+    print "@" + FormatJson({id:"T3-index-current",actual:m.tsProxyTask.selectedAudioIdx})
+    SetupTask()
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = 1
+    m.interleave = "retire"
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("T4-retire-during-read")
+end sub

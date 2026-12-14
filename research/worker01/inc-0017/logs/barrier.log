@@ -1,0 +1,5 @@
+@{"chosen":"native-b","dirty":true,"duration":70,"generation":8,"id":"T3-aba-json","launches":0,"manual":false,"owner":"current","plays":[],"selected":1,"serial":1,"submode":"audio","target":1,"tracks":[{"idx":0,"lang":"spa","pid":263},{"idx":1,"lang":"spa","pid":257}]}
+@{"actual":0,"id":"T3-aba-current"}
+@{"chosen":"native-b","dirty":false,"duration":70,"generation":8,"id":"T3-index-only","launches":0,"manual":false,"owner":"current","plays":[],"selected":1,"serial":1,"submode":"audio","target":1,"tracks":[{"idx":0,"lang":"spa","pid":263},{"idx":1,"lang":"spa","pid":257}]}
+@{"actual":0,"id":"T3-index-current"}
+@{"chosen":"native-b","dirty":true,"duration":70,"generation":8,"id":"T4-retire-during-read","launches":0,"manual":false,"owner":"none","plays":[],"selected":1,"serial":1,"submode":"audio","target":1,"tracks":[{"idx":0,"lang":"spa","pid":263},{"idx":1,"lang":"spa","pid":257}]}

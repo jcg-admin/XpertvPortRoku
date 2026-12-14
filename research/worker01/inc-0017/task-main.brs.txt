@@ -1,0 +1,51 @@
+sub Main()
+    SetupTask()
+    t = m.tsProxyTask
+    t.proxyUrl = ""
+    OnTsProxyReady(NewEvent(t,true))
+    TraceTask("T1-empty-url")
+    t.proxyUrl = "http://first.invalid"
+    OnTsProxyReady(NewEvent(t,false))
+    TraceTask("T1-false")
+    OnTsProxyReady(NewEvent(t,true))
+    TraceTask("T1-first-url")
+    t.proxyUrl = "http://second.invalid"
+    OnTsProxyReady(NewEvent(t,true))
+    TraceTask("T1-new-url-same-owner")
+    t.proxyUrl = "http://first.invalid"
+    OnTsProxyReady(NewEvent(t,true))
+    TraceTask("T1-return-url")
+    SetupTask()
+    t = m.tsProxyTask
+    t.proxyUrl = "http://same.invalid"
+    OnTsProxyReady(NewEvent(t,true))
+    StartTsAudioProxy("http://same.invalid",{},"spa|spa",1)
+    m.tsProxyTask.proxyUrl = "http://same.invalid"
+    OnTsProxyReady(NewEvent(t,true))
+    TraceTask("T2-old-same-url")
+    OnTsProxyReady(NewEvent(m.tsProxyTask,true))
+    TraceTask("T2-new-same-url")
+    SetupTask()
+    m.manualAudioSet = true
+    t = m.tsProxyTask
+    a = "[{""idx"":0,""lang"":""eng"",""pid"":257},{""idx"":1,""lang"":""spa"",""pid"":263}]"
+    b = "[{""idx"":0,""lang"":""spa"",""pid"":257},{""idx"":1,""lang"":""spa"",""pid"":263}]"
+    t.detectedTracksJson = a
+    t.selectedAudioIdx = 0
+    OnTsProxyTracks(NewEvent(t,a))
+    TraceTask("A1-pid-first")
+    t.detectedTracksJson = b
+    OnTsProxyTracks(NewEvent(t,b))
+    TraceTask("A1-pid-reused")
+    StartTsAudioProxy("http://replacement.invalid",{},"spa|spa",1)
+    TraceTask("A1-new-unknown")
+    t = m.tsProxyTask
+    t.detectedTracksJson = "[]"
+    t.selectedAudioIdx = -1
+    OnTsProxyTracks(NewEvent(t,"[]"))
+    TraceTask("A1-known-empty")
+    t.detectedTracksJson = b
+    t.selectedAudioIdx = 1
+    OnTsProxyTracks(NewEvent(t,b))
+    TraceTask("A1-replacement-pid")
+end sub

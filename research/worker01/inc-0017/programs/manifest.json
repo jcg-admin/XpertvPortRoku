@@ -1,0 +1,62 @@
+{
+  "fixtures": {
+    "forward": {
+      "prefix_sha256": "24af82332f4b3012413d6ee01f971347d07e08fbc0abfcf9cda1c1db83613e44",
+      "sha256": "cfa61ee6e16e023be4cbe7cc91146093911229644f7633a9f1582b1c1bad3bfd"
+    },
+    "remaining": {
+      "prefix_sha256": "6cb8b243a958ae6a9f09a63393bc68678ad5ffbe90a448476688a4836860a7c6",
+      "sha256": "825f701066138a43a2af80ca67fa9e0addcbe053586a6a24695f272bb6c4c4a0"
+    },
+    "reverse": {
+      "prefix_sha256": "542825467ec6d73415ccaa688ac77ebc4a2be96987ecd9c0a01246a1df0a1b0b",
+      "sha256": "84bb0add17777e51eb5f44f005c4b815051ced5a7179d1f278c5b6f18db54ca2"
+    }
+  },
+  "new_fixtures": {
+    "barrier-main.brs.txt": "6cdea740540862e821e6b38d6bc27b63e901e203a28ae1d39f94fe87d35062c5",
+    "seek-main.brs.txt": "450ad178c02c98f586db8b933189d13c15410f2518d85513a5d9f24caed37158",
+    "send.brs.txt": "bd4b311c7a9d510c2942200086d1bdb33967ea12c76b8dd7b9312d609fbaf020",
+    "task-main.brs.txt": "a7e67857c7c4fae4c6347dfeecbe93e5df4752eba872a07e1210c87f43613bc9",
+    "transport-main.brs.txt": "707714f07ec21bdecec4e65e248a0f7f51a718830fdd51bc256d3870b9f9665c"
+  },
+  "new_substitutions": [
+    "Main new scenarios only",
+    "barrier: injected ABA/index change/retirement, no native scheduling claim",
+    "transport: failure on selected send call, no actual network"
+  ],
+  "programs": {
+    "barrier.brs": "786a6487c42684cac087d2dbf5b1dc2553f8904c9eb6fab7120e8494116a0ef6",
+    "seek.brs": "077c26717837f4115292183089abf7876ac4f0805c35845ad7208dbc75d2138a",
+    "task.brs": "3b35a6572396bee2979280f2e843db95d11afb13416e9e116fecdb9d9f59f407",
+    "transport.brs": "2c8d404270fc131a05242d2a0ce9160a1d20642068c7d0e39b9929bd435e06e9"
+  },
+  "revision": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+  "seek_routines": {
+    "ApplyAudioChoice": "b3c090bc80b75d12de5fd1bb693348c68efe8350486121db37b14bd6b97ca965",
+    "CurPos": "d76f403e96e48683057133f1ca547f279cba78b1aeed9c08c27bb1f3c3a96fe2",
+    "OnBridgeSessionResult": "0573d0bd0335d3f13d1d85d7f48c359dcf994bd7a7d1b6d3b12e9da34551cff3",
+    "OnChannelCodeSet": "f8f346876c72b46151c8c3e68763a03ee4a53a44b07462187554399f7297f8ee",
+    "OnControlChanged": "96f010a87eadd0ba2a42bd85080f30632c978a569819c29df9a9f961d362eccd",
+    "OnVideoState": "7f19952d5ebaa43ed61964988b440814205f1105369b87b4153bc3eb0f4f7fbb",
+    "OnVodContentSet": "085accbe6f7ddd03cd2cbf88ccc79cc59a5455674364e7b54ad63b3972836dea",
+    "OnVodFallbackTimer": "a2a85239df01f5eadb4e8ea9b0ef84a0f1cfe7cf6ca3a67bee774f0f8221ee72",
+    "RetireVodSelection": "29c271da15d4c0adebbab870330fc09900181dd098066821d898baeb5776be19",
+    "StopTsProxy": "0a293cccc2b0a002bed1cd1e85f4d4ebfcd01792c8cac224e17cbc161a672bf5",
+    "SwitchVodVariantByIndex": "f38b8fef0ef31912952645d029ffa75a962d0a18452293c6257270d128f4b1df",
+    "TryNextVodVariant": "e4eee11718f25ecd234dca89b525fc39ccab6e0d1bb894106f14d9fb0c12c581",
+    "TryStartVodViaBridge": "bb7654adb3418fb78b56b6eceb8f9a370e5e3c3dce292f4ad1ab50e654b0d829"
+  },
+  "sources": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+    "XuperTV Roku vmanguangua fixed/source/b540f.brs": "8be09681de0ccaa9f11233360246b7d7deaacf5b66e1b426f2ea799a3907ca82",
+    "XuperTV Roku vmanguangua fixed/source/d29a3.brs": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481"
+  },
+  "substitutions": [
+    "CreateObject BridgeTask/Timer/TsAudioProxy -> mocks",
+    "workBuf roByteArray -> array (existing harness)",
+    "barrier.brs only: selectedAudioIdx read -> ReadIndexAtBarrier; simulated interleaving"
+  ],
+  "video_fixture_sha256": "72ae3e25d67e59e808e3469e4cdfdda0ce883277071fea617e2ee8bf21efd1f8"
+}

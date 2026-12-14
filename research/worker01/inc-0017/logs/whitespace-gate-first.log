@@ -1,0 +1,4 @@
+git diff --cached --check exit 2
+programs/seek.brs:692: new blank line at EOF.
+programs/transport.brs:472: new blank line at EOF.
+Previous program SHA-256: {"barrier.brs": "786a6487c42684cac087d2dbf5b1dc2553f8904c9eb6fab7120e8494116a0ef6", "seek.brs": "374c9735fb59addb14eb51462ba90e54b1415069f566a6755e51895423c0c458", "task.brs": "3b35a6572396bee2979280f2e843db95d11afb13416e9e116fecdb9d9f59f407", "transport.brs": "00816faa14b0cb10597ab27e33cfc409662a866120c536ba35f58dca60ae9523"}

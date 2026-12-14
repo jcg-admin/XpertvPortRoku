@@ -1,0 +1,7 @@
+@{"accepted":-1,"amount":188,"id":"P1-before-pmt","observed":false,"selected":-1,"tracks":[]}
+@{"accepted":0,"calls":1,"consumed":188,"failAt":1,"failed":true,"id":"end","remaining":1}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+@{"accepted":564,"amount":564,"id":"P2-first","observed":true,"selected":1,"tracks":[{"idx":0,"lang":"spa","pid":257},{"idx":1,"lang":"spa","pid":263}]}
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+@{"accepted":-1,"amount":564,"id":"P2-after-pmt","observed":true,"selected":1,"tracks":[{"idx":0,"lang":"spa","pid":263},{"idx":1,"lang":"spa","pid":257}]}
+@{"accepted":564,"calls":2,"consumed":1128,"failAt":2,"failed":true,"id":"end","remaining":0}

@@ -1,0 +1,40 @@
+sub Main()
+    InitSeek(11,13)
+    m.playingVod = true
+    m.formatError = true
+    OnVideoState(NewEvent(m.video,"error"))
+    timer = m.vodFallbackTimer
+    SeekTrace("S1-fallback-pending")
+    OnVideoState(NewEvent(m.video,"playing"))
+    SeekTrace("S1-playing-before-timer")
+    OnVodFallbackTimer(NewEvent(timer,true))
+    SeekTrace("S1-timer-after-playing")
+    InitSeek(11,13)
+    m.playingVod = true
+    m.formatError = true
+    OnVideoState(NewEvent(m.video,"error"))
+    timer = m.vodFallbackTimer
+    m.video.position = 27
+    SwitchVodVariantByIndex(2)
+    SeekTrace("S2-replacement")
+    OnVodFallbackTimer(NewEvent(timer,true))
+    SeekTrace("S2-retired-timer")
+    OnVideoState(NewEvent(m.video,"playing"))
+    SeekTrace("S2-playing-after-replacement")
+    InitSeek(11,13)
+    TryStartVodViaBridge(m.vodVariants[0])
+    old = m.bridgeTask
+    m.pendingVodSeek = 31
+    TryStartVodViaBridge(m.vodVariants[1])
+    current = m.bridgeTask
+    SeekTrace("S3-new-bridge")
+    OnBridgeSessionResult(NewEvent(old,{generation:8,ok:false,error:"retired"}))
+    SeekTrace("S3-retired-error")
+    OnBridgeSessionResult(NewEvent(current,{generation:8,ok:false,error:"current"}))
+    SeekTrace("S3-current-error")
+    InitSeek(11,13)
+    m.osdMode = "live"
+    m.acceptLiveVideoEvents = false
+    OnVideoState(NewEvent(m.video,"playing"))
+    SeekTrace("S4-live-guard")
+end sub

@@ -1,0 +1,16 @@
+[XuperVideo] state=error mode= vod  errCode= 0
+@{"contentUrl":"first","generation":8,"id":"S1-fallback-pending","launches":0,"mode":"vod","owner":null,"pending":13,"position":11,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":1,"variant":1}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"first","generation":8,"id":"S1-playing-before-timer","launches":0,"mode":"vod","owner":null,"pending":0,"position":11,"seek":13,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":1,"variant":1}
+@{"contentUrl":"first","generation":8,"id":"S1-timer-after-playing","launches":1,"mode":"vod","owner":null,"pending":0,"position":11,"seek":13,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":1}
+[XuperVideo] state=error mode= vod  errCode= 0
+@{"contentUrl":"first","generation":8,"id":"S2-replacement","launches":1,"mode":"vod","owner":null,"pending":27,"position":27,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":2}
+@{"contentUrl":"first","generation":8,"id":"S2-retired-timer","launches":1,"mode":"vod","owner":null,"pending":27,"position":27,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":2}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"first","generation":8,"id":"S2-playing-after-replacement","launches":1,"mode":"vod","owner":null,"pending":0,"position":27,"seek":27,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":2}
+@{"contentUrl":"first","generation":8,"id":"S3-new-bridge","launches":0,"mode":"vod","owner":2,"pending":0,"position":11,"seek":-777,"startSec":31,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}
+@{"contentUrl":"first","generation":8,"id":"S3-retired-error","launches":0,"mode":"vod","owner":2,"pending":0,"position":11,"seek":-777,"startSec":31,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperBridge] Error:  current
+@{"contentUrl":"first","generation":8,"id":"S3-current-error","launches":0,"mode":"vod","owner":2,"pending":0,"position":11,"seek":-777,"startSec":31,"state":"PLAYBACK_FAILED","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=playing mode= live  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"first","generation":8,"id":"S4-live-guard","launches":0,"mode":"live","owner":null,"pending":13,"position":11,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}

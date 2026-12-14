@@ -1,0 +1,735 @@
+{
+  "cases": [
+    {
+      "activity": "RKU-01",
+      "disposition": "CHARACTERIZED",
+      "id": "S1",
+      "oracle": "Characterization: compare pending seek before timer and an untagged playing before the new launch; not a native ordering claim.",
+      "records": [
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S1-fallback-pending",
+          "launches": 0,
+          "mode": "vod",
+          "owner": null,
+          "pending": 13,
+          "position": 11,
+          "seek": -777,
+          "startSec": null,
+          "state": "PLAYBACK_LOADING",
+          "stopCalls": 0,
+          "timerOwner": 1,
+          "variant": 1
+        },
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S1-playing-before-timer",
+          "launches": 0,
+          "mode": "vod",
+          "owner": null,
+          "pending": 0,
+          "position": 11,
+          "seek": 13,
+          "startSec": null,
+          "state": "PLAYBACK_PLAYING",
+          "stopCalls": 0,
+          "timerOwner": 1,
+          "variant": 1
+        },
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S1-timer-after-playing",
+          "launches": 1,
+          "mode": "vod",
+          "owner": null,
+          "pending": 0,
+          "position": 11,
+          "seek": 13,
+          "startSec": null,
+          "state": "PLAYBACK_PLAYING",
+          "stopCalls": 0,
+          "timerOwner": null,
+          "variant": 1
+        }
+      ]
+    },
+    {
+      "activity": "RKU-01",
+      "disposition": "PASS_SCOPE",
+      "id": "S2",
+      "oracle": "Retired timer must not launch; compare replacement seek with consumed seek.",
+      "records": [
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S2-replacement",
+          "launches": 1,
+          "mode": "vod",
+          "owner": null,
+          "pending": 27,
+          "position": 27,
+          "seek": -777,
+          "startSec": null,
+          "state": "PLAYBACK_LOADING",
+          "stopCalls": 0,
+          "timerOwner": null,
+          "variant": 2
+        },
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S2-retired-timer",
+          "launches": 1,
+          "mode": "vod",
+          "owner": null,
+          "pending": 27,
+          "position": 27,
+          "seek": -777,
+          "startSec": null,
+          "state": "PLAYBACK_LOADING",
+          "stopCalls": 0,
+          "timerOwner": null,
+          "variant": 2
+        },
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S2-playing-after-replacement",
+          "launches": 1,
+          "mode": "vod",
+          "owner": null,
+          "pending": 0,
+          "position": 27,
+          "seek": 27,
+          "startSec": null,
+          "state": "PLAYBACK_PLAYING",
+          "stopCalls": 0,
+          "timerOwner": null,
+          "variant": 2
+        }
+      ]
+    },
+    {
+      "activity": "RKU-01",
+      "disposition": "CHARACTERIZED",
+      "id": "S3",
+      "oracle": "Retired same-generation Bridge error must not change successor; current error fails. Seek restoration remains unadjudicated.",
+      "records": [
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S3-new-bridge",
+          "launches": 0,
+          "mode": "vod",
+          "owner": 2,
+          "pending": 0,
+          "position": 11,
+          "seek": -777,
+          "startSec": 31,
+          "state": "PLAYBACK_LOADING",
+          "stopCalls": 0,
+          "timerOwner": null,
+          "variant": 0
+        },
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S3-retired-error",
+          "launches": 0,
+          "mode": "vod",
+          "owner": 2,
+          "pending": 0,
+          "position": 11,
+          "seek": -777,
+          "startSec": 31,
+          "state": "PLAYBACK_LOADING",
+          "stopCalls": 0,
+          "timerOwner": null,
+          "variant": 0
+        },
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S3-current-error",
+          "launches": 0,
+          "mode": "vod",
+          "owner": 2,
+          "pending": 0,
+          "position": 11,
+          "seek": -777,
+          "startSec": 31,
+          "state": "PLAYBACK_FAILED",
+          "stopCalls": 0,
+          "timerOwner": null,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "activity": "RKU-01",
+      "disposition": "PASS_SCOPE",
+      "id": "S4",
+      "oracle": "Live guard rejects playing when acceptLiveVideoEvents is false.",
+      "records": [
+        {
+          "contentUrl": "first",
+          "generation": 8,
+          "id": "S4-live-guard",
+          "launches": 0,
+          "mode": "live",
+          "owner": null,
+          "pending": 13,
+          "position": 11,
+          "seek": -777,
+          "startSec": null,
+          "state": "PLAYBACK_LOADING",
+          "stopCalls": 0,
+          "timerOwner": null,
+          "variant": 0
+        }
+      ]
+    },
+    {
+      "activity": "RKU-02",
+      "disposition": "CHARACTERIZED",
+      "id": "T1",
+      "oracle": "Empty URL and false ready cannot launch; compare changed URL and return to old URL on same owner. Idempotency candidate only.",
+      "records": [
+        {
+          "chosen": "native-b",
+          "dirty": false,
+          "duration": 70,
+          "generation": 8,
+          "id": "T1-empty-url",
+          "launches": 0,
+          "manual": false,
+          "owner": "current",
+          "plays": [],
+          "selected": 0,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "chosen": "native-b",
+          "dirty": false,
+          "duration": 70,
+          "generation": 8,
+          "id": "T1-false",
+          "launches": 0,
+          "manual": false,
+          "owner": "current",
+          "plays": [],
+          "selected": 0,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "chosen": "native-b",
+          "dirty": false,
+          "duration": 70,
+          "generation": 8,
+          "id": "T1-first-url",
+          "launches": 0,
+          "manual": false,
+          "owner": "current",
+          "plays": [
+            "http://first.invalid"
+          ],
+          "selected": 0,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "chosen": "native-b",
+          "dirty": false,
+          "duration": 70,
+          "generation": 8,
+          "id": "T1-new-url-same-owner",
+          "launches": 0,
+          "manual": false,
+          "owner": "current",
+          "plays": [
+            "http://first.invalid",
+            "http://second.invalid"
+          ],
+          "selected": 0,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "chosen": "native-b",
+          "dirty": false,
+          "duration": 70,
+          "generation": 8,
+          "id": "T1-return-url",
+          "launches": 0,
+          "manual": false,
+          "owner": "current",
+          "plays": [
+            "http://first.invalid",
+            "http://second.invalid",
+            "http://first.invalid"
+          ],
+          "selected": 0,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "RKU-02",
+      "disposition": "PASS_SCOPE",
+      "id": "T2",
+      "oracle": "Old node must not launch even with same URL; new node can launch.",
+      "records": [
+        {
+          "chosen": "native-b",
+          "dirty": false,
+          "duration": 70,
+          "generation": 8,
+          "id": "T2-old-same-url",
+          "launches": 0,
+          "manual": false,
+          "owner": "task- 1",
+          "plays": [
+            "http://same.invalid"
+          ],
+          "selected": 0,
+          "serial": 2,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "chosen": "native-b",
+          "dirty": false,
+          "duration": 70,
+          "generation": 8,
+          "id": "T2-new-same-url",
+          "launches": 0,
+          "manual": false,
+          "owner": "task- 1",
+          "plays": [
+            "http://same.invalid",
+            "http://same.invalid"
+          ],
+          "selected": 0,
+          "serial": 2,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "RKU-02",
+      "disposition": "CHARACTERIZED",
+      "id": "T3",
+      "oracle": "Characterize undetectable ABA JSON and index-only changes at artificial read barrier.",
+      "records": [
+        {
+          "chosen": "native-b",
+          "dirty": true,
+          "duration": 70,
+          "generation": 8,
+          "id": "T3-aba-json",
+          "launches": 0,
+          "manual": false,
+          "owner": "current",
+          "plays": [],
+          "selected": 1,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 263
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 257
+            }
+          ]
+        },
+        {
+          "actual": 0,
+          "id": "T3-aba-current"
+        },
+        {
+          "chosen": "native-b",
+          "dirty": false,
+          "duration": 70,
+          "generation": 8,
+          "id": "T3-index-only",
+          "launches": 0,
+          "manual": false,
+          "owner": "current",
+          "plays": [],
+          "selected": 1,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 263
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 257
+            }
+          ]
+        },
+        {
+          "actual": 0,
+          "id": "T3-index-current"
+        }
+      ]
+    },
+    {
+      "activity": "RKU-02",
+      "disposition": "CHARACTERIZED",
+      "id": "T4",
+      "oracle": "Characterize artificial retirement between guards and publication; native reachability unknown.",
+      "records": [
+        {
+          "chosen": "native-b",
+          "dirty": true,
+          "duration": 70,
+          "generation": 8,
+          "id": "T4-retire-during-read",
+          "launches": 0,
+          "manual": false,
+          "owner": "none",
+          "plays": [],
+          "selected": 1,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 263
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 257
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "RKU-03",
+      "disposition": "CHARACTERIZED",
+      "id": "A1",
+      "oracle": "Compare same PID with changed metadata, unknown/empty and replacement producer; no universal identity policy.",
+      "records": [
+        {
+          "chosen": "native-b",
+          "dirty": true,
+          "duration": 70,
+          "generation": 8,
+          "id": "A1-pid-first",
+          "launches": 0,
+          "manual": true,
+          "owner": "current",
+          "plays": [],
+          "selected": 0,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "eng",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "chosen": "native-b",
+          "dirty": true,
+          "duration": 70,
+          "generation": 8,
+          "id": "A1-pid-reused",
+          "launches": 0,
+          "manual": true,
+          "owner": "current",
+          "plays": [],
+          "selected": 0,
+          "serial": 1,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "chosen": "native-b",
+          "dirty": true,
+          "duration": 70,
+          "generation": 8,
+          "id": "A1-new-unknown",
+          "launches": 0,
+          "manual": true,
+          "owner": "task- 1",
+          "plays": [],
+          "selected": 0,
+          "serial": 2,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "chosen": "native-b",
+          "dirty": true,
+          "duration": 70,
+          "generation": 8,
+          "id": "A1-known-empty",
+          "launches": 0,
+          "manual": true,
+          "owner": "task- 1",
+          "plays": [],
+          "selected": -1,
+          "serial": 2,
+          "submode": "audio",
+          "target": 1,
+          "tracks": []
+        },
+        {
+          "chosen": "native-b",
+          "dirty": true,
+          "duration": 70,
+          "generation": 8,
+          "id": "A1-replacement-pid",
+          "launches": 0,
+          "manual": true,
+          "owner": "task- 1",
+          "plays": [],
+          "selected": 1,
+          "serial": 2,
+          "submode": "audio",
+          "target": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "activity": "RKU-04",
+      "disposition": "PASS_SCOPE",
+      "id": "P1",
+      "oracle": "Failure on first send before PMT: report consumed and accepted bytes separately.",
+      "records": [
+        {
+          "accepted": -1,
+          "amount": 188,
+          "id": "P1-before-pmt",
+          "observed": false,
+          "selected": -1,
+          "tracks": []
+        },
+        {
+          "accepted": 0,
+          "calls": 1,
+          "consumed": 188,
+          "failAt": 1,
+          "failed": true,
+          "id": "P1-end",
+          "remaining": 1
+        }
+      ]
+    },
+    {
+      "activity": "RKU-04",
+      "disposition": "CHARACTERIZED",
+      "id": "P2",
+      "oracle": "Failure on second send after earlier accepted chunk and after PMT processing; no network delivery claim.",
+      "records": [
+        {
+          "accepted": 564,
+          "amount": 564,
+          "id": "P2-first",
+          "observed": true,
+          "selected": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 257
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 263
+            }
+          ]
+        },
+        {
+          "accepted": -1,
+          "amount": 564,
+          "id": "P2-after-pmt",
+          "observed": true,
+          "selected": 1,
+          "tracks": [
+            {
+              "idx": 0,
+              "lang": "spa",
+              "pid": 263
+            },
+            {
+              "idx": 1,
+              "lang": "spa",
+              "pid": 257
+            }
+          ]
+        },
+        {
+          "accepted": 564,
+          "calls": 2,
+          "consumed": 1128,
+          "failAt": 2,
+          "failed": true,
+          "id": "P2-end",
+          "remaining": 0
+        }
+      ]
+    }
+  ],
+  "limits": "Deterministic doubles; no native SceneGraph scheduling, physical Roku or network delivery. Candidate policies not adjudicated.",
+  "parent": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+  "records": 32
+}
