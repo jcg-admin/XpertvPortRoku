@@ -19,18 +19,18 @@ Los recorridos siguientes se recuperan del inventario estático original R01–R
      - Referencia
    * - Inicio y sesión (R01–R04)
      - Abrir canal → condiciones de acceso o error
-     - :doc:`/channel/flows`
+     - :doc:`/architecture/flows-detail`
    * - Navegación y catálogo (R05–R09)
      - Elegir sección → catálogo/ficha o error
-     - :doc:`/channel/catalog`
+     - :doc:`/analysis/catalog`
    * - Preferencias y diagnóstico (R10)
      - Cambiar opciones → estado visible
-     - :doc:`/channel/flows`
+     - :doc:`/architecture/flows-detail`
    * - Reproducción y retiro (R11)
      - Solicitar medio → reproducir o recuperar/cancelar
-     - :doc:`/channel/media`
+     - :doc:`/architecture/media`
    * - Preparación Desktop
      - Elegir paquete y destino → resultado de operación
-     - :doc:`/channel/installer_contracts`
+     - :doc:`/requirements/installer-contracts`
 
 Los flujos de implementación se mantienen en :doc:`/architecture/current-flows-persistence-and-operations`.

@@ -11,4 +11,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
 .. toctree::
    :maxdepth: 1
 
-   xpr-asm-0001
+   /project-management/registers/assumptions/xpr-asm-0001-original-artifact-availability

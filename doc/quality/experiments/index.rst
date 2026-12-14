@@ -17,14 +17,14 @@ Los informes se conservan con su población, revisión y oráculo. Se refieren l
    * - Experimento
      - Autoridad
    * - Duración y PTS
-     - :doc:`/channel/duration`
+     - :doc:`/architecture/duration`
    * - Transporte TS
-     - :doc:`/channel/ts_proxy`
+     - :doc:`/architecture/ts-proxy`
    * - Desktop y recurso
-     - :doc:`/channel/desktop_check`
+     - :doc:`/quality/desktop-check`
    * - Entorno y sondeo
-     - :doc:`/channel/lab`; :doc:`/channel/probe`
+     - :doc:`/quality/experiments/lab`; :doc:`/quality/experiments/probe`
    * - HLS
-     - :doc:`/channel/windows_hls`
+     - :doc:`/quality/experiments/windows-hls`
 
 Los límites actuales se consolidan en :doc:`/quality/qualification-register`.

@@ -1,0 +1,46 @@
+@startuml
+' Version: 1.1.0 (local candidate)
+' Evidence: T06/T07, T10/AT05; candidato Roku inc-0015/0016
+title VOD MPEG-TS con selección de audio
+participant VideoPlayer as Player
+participant TsAudioProxy as Task
+participant Video
+participant "Origen HTTP" as Origin
+Player -> Task : RUN (generation, srcUrl, headers, audioInfo, targetAudioIdx)
+Task -> Task : RunTsProxy / Listen en 127.0.0.1
+alt URL o escucha fallida
+  Task --> Player : error
+  Player -> Video : reproducción directa
+else escucha disponible
+  Task --> Player : ready y proxyUrl
+  Player -> Player : validar nodo y generación
+  Player -> Video : PlayUrl
+  Video -> Task : GET o HEAD con ruta de tarea
+  Task -> Task : validar ruta y alinear Range
+  loop hasta tres conexiones
+    Task -> Origin : solicitud HTTP
+    Origin --> Task : estado, cabeceras y bytes iniciales
+  end
+  Task --> Video : cabeceras ajustadas
+  opt GET
+    loop paquetes completos de 188 bytes
+      Origin --> Task : bytes
+      Task -> Task : PAT, PMT, descriptores y CRC
+      opt primera PMT válida (candidato T06/T07)
+        alt cero pistas observadas
+          Task --> Player : inventario vacío, índice -1
+        else una pista observada
+          Task --> Player : inventario, índice 0
+        else varias pistas observadas
+          Task --> Player : inventario e índice seleccionado
+        end
+      end
+      note over Task,Video : T10/AT05: procesar PMT no acredita entrega efectiva
+      Task --> Video : escritura parcial y remanente
+    end
+  end
+  Task -> Task : cerrar origen y cliente
+end
+Player -> Task : StopTsProxy / stopReq
+Task -> Task : cerrar escucha al salir del bucle
+@enduml

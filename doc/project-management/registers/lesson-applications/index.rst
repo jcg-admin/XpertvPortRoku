@@ -11,7 +11,7 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
 .. toctree::
    :maxdepth: 1
 
-   xpr-la-0001
-   xpr-la-0002
-   xpr-la-0003
-   xpr-la-0004
+   /project-management/registers/lesson-applications/xpr-la-0001-independent-activity-continuity
+   /project-management/registers/lesson-applications/xpr-la-0002-candidate-contract-execution
+   /project-management/registers/lesson-applications/xpr-la-0003-documentation-candidate-recovery
+   /project-management/registers/lesson-applications/xpr-la-0004-documentation-transition-recovery

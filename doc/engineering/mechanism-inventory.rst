@@ -19,19 +19,19 @@ Mecanismos existentes con responsabilidades comprobables, no equivalentes a cobe
      - Autoridad
    * - research/structure.py
      - Relaciones y destinos declarados
-     - :doc:`/channel/structure`
+     - :doc:`/architecture/structure-detail`
    * - research/bridge_roles.py / installer_roles.py
      - Roles por método y localizadores
-     - :doc:`/channel/bridge_flow`; :doc:`/channel/installer_flow`
+     - :doc:`/architecture/bridge-flow`; :doc:`/architecture/installer-flow`
    * - research/provenance.py
      - Correspondencia de originales y árboles
-     - :doc:`/channel/provenance`
+     - :doc:`/engineering/provenance`
    * - build/toolchain/acquire_x02.py
      - Recepción de originales; duplicados candidato
-     - :doc:`/channel/operational-profiles`
+     - :doc:`/engineering/operational-profiles`
    * - research/workspace.py
      - Identidades y preservación BLD07
-     - :doc:`/channel/workspace-evolution`
+     - :doc:`/standards/workspace-evolution-detail`
    * - build_document_baseline.py / check_document_baseline.py
      - Inventario y validación estática
      - :doc:`/engineering/semantic-baseline`

@@ -35,45 +35,45 @@ Inventario semántico por familia
      - Fuentes existentes
      - Disposición y brecha
    * - Negocio y producto
-     - :doc:`/project_manager/objectives` y :doc:`/channel/baseline`
+     - :doc:`/business/objectives-detail` y :doc:`/project-management/succession/baseline`
      - O1--O3 son objetivos documentados del proyecto; no existe aquí una
        validación de usuarios o autoridad de modelo comercial. La visión
        y el alcance futuros requieren Dirección.
    * - Análisis
-     - :doc:`/channel/flows`, :doc:`/channel/catalog`,
-       :doc:`/channel/epochs`, :doc:`/channel/media`
+     - :doc:`/architecture/flows-detail`, :doc:`/analysis/catalog`,
+       :doc:`/analysis/epochs-detail`, :doc:`/architecture/media`
      - Hay componentes, eventos, capacidades e interacciones; faltan
        modelos de contexto, actores, dominio y comportamiento que separen
        la perspectiva del problema de la implementación.
    * - Requisitos
-     - :doc:`/channel/installer_contracts`, :doc:`/channel/languages`,
-       :doc:`/channel/subtitles`, :doc:`/channel/transports`
+     - :doc:`/requirements/installer-contracts`, :doc:`/requirements/audio-selection`,
+       :doc:`/requirements/subtitle-contracts`, :doc:`/architecture/transports`
      - Contratos recuperados y escenarios comprobables; no un catálogo
        aprobado de requisitos. Separar flujos básicos, alternativos y
        excepciones; enlazar los oráculos.
    * - Arquitectura
-     - :doc:`/channel/structure`, :doc:`/channel/desktop`,
-       :doc:`/channel/bridge_flow`, :doc:`/channel/installer_flow`,
-       :doc:`/channel/player_integration`, :doc:`/channel/upstream`
+     - :doc:`/architecture/structure-detail`, :doc:`/architecture/desktop`,
+       :doc:`/architecture/bridge-flow`, :doc:`/architecture/installer-flow`,
+       :doc:`/architecture/player-integration`, :doc:`/architecture/upstream`
      - Reconstrucciones estáticas y experimentales. Clasificar original,
        reconstruida, AS-IS y candidata sin promover el objetivo.
    * - Ingeniería
-     - :doc:`/channel/decompilation`, :doc:`/channel/provenance`,
-       :doc:`/channel/build-engineering`, :doc:`/channel/toolchain`
+     - :doc:`/engineering/decompilation-detail`, :doc:`/engineering/provenance`,
+       :doc:`/engineering/build-engineering`, :doc:`/engineering/toolchain`
      - Métodos, herramientas, procedencia, recetas y dependencias.
        Separar recepción de bytes, admisión y construcción.
    * - Calidad
-     - :doc:`/channel/desktop_check`, :doc:`/channel/lab`,
-       :doc:`/channel/probe`, :doc:`/channel/windows_hls`
+     - :doc:`/quality/desktop-check`, :doc:`/quality/experiments/lab`,
+       :doc:`/quality/experiments/probe`, :doc:`/quality/experiments/windows-hls`
      - Experimentos y pruebas existentes. Construir un modelo de
        verificación con alcance, revisión, oráculo y limitaciones.
    * - Gestión y estándares
-     - :doc:`/project_manager/dashboard`, :doc:`/project_manager/governance`,
-       :doc:`/channel/workspace-evolution`
+     - :doc:`/project-management/dashboard-detail`, :doc:`/standards/governance-detail`,
+       :doc:`/standards/workspace-evolution-detail`
      - Autoridades y registros conservados. Diferenciar estado vigente,
        historia, propuesta y aprobación; no sustituir BLD07.
    * - Base de conocimiento
-     - :doc:`/channel/recovery` y habilidades bajo ``.agents/skills/``
+     - :doc:`/project-management/recovery-detail` y habilidades bajo ``.agents/skills/``
      - Recuperar fundamentos y prácticas; no duplicar obligaciones ni
        convertir resultados de ejecución en metodología sin revisión.
 
@@ -88,30 +88,30 @@ Flujos prioritarios y actualización de evidencia
      - Documento de partida
      - Contratos y estado
    * - PMT, inventario, selección y entrega
-     - :doc:`/channel/ts_proxy`
+     - :doc:`/architecture/ts-proxy`
      - T06/T07, T10, AT05 y AS01--AS03; corrección candidata y
        caracterización con dobles. El diagrama anterior no contiene
        la publicación de la primera PMT válida de cero o una pista.
    * - Seek, generación y campos Task
-     - :doc:`/channel/player_integration`
+     - :doc:`/architecture/player-integration`
      - SK01--SK05, AT01--AT04, AS04; ocho conformes y seis
        caracterizaciones en la población completa SK/AT/AS.
        No se acredita atomicidad nativa ni se cambia interfaz.
    * - Rangos, identidad de entidad y duración
-     - :doc:`/channel/duration`
+     - :doc:`/architecture/duration`
      - H04/H12/H13 corregidos en el candidato; H11 no recupera
        cabeceras colapsadas. Continuidad PTS pendiente.
    * - Sesión y propiedad Bridge
-     - :doc:`/channel/bridge_flow`, :doc:`/channel/session_race`
+     - :doc:`/architecture/bridge-flow`, :doc:`/architecture/session-race`
      - F04 inc-0014 cualificado y candidato. La respuesta legacy tardía
        de inc-0015 se conserva como resultado reportado, no reproducido.
    * - Admisión de actualización
-     - :doc:`/channel/installer_flow`, :doc:`/channel/desktop_delta`
+     - :doc:`/architecture/installer-flow`, :doc:`/architecture/desktop-delta`
      - D04 inc-0014 candidato; inc-0015 reporta invalidez posterior
        a escritura provisional y un byte sobrante DEFLATE. El bundle
        permanece privado. OTA real y autoridad productiva no acreditadas.
    * - Admisión y aprovisionamiento
-     - :doc:`/channel/operational-profiles`, :doc:`/channel/package-admission`
+     - :doc:`/engineering/operational-profiles`, :doc:`/engineering/package-admission`
      - AP01--AP05; caracterizaciones inc-0013 de W03 y parche
        verificado en copia aislada, no aplicado a la revisión candidata.
 

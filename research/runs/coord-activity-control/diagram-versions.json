@@ -1,0 +1,182 @@
+[
+  {
+    "id": "XPR-DGM-0001",
+    "path": "doc/analysis/diagrams/domain-relations.puml",
+    "version": "1.0.0",
+    "sha256": "4bd29abcf193cd6920f2adab0e95310e9510d35daf4469cd1073988aafd64bb5",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0002",
+    "path": "doc/analysis/diagrams/system-context.puml",
+    "version": "1.0.0",
+    "sha256": "cc117cdeeb6ffc245a84845515e91a06324ec6d745314bb445f4c9bbc76e5b89",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0003",
+    "path": "doc/architecture/diagrams/bridge-flow.puml",
+    "version": "1.1.0",
+    "sha256": "cc43014c10559e87fc8aab598f5fcb20d23cb91d4afd269076eea3e7a7d6ff5d",
+    "perspective": "candidate_correction",
+    "render": "pending",
+    "basis": "F04; candidato Desktop inc-0014; no acredita toda respuesta legacy"
+  },
+  {
+    "id": "XPR-DGM-0004",
+    "path": "doc/architecture/diagrams/bridge.puml",
+    "version": "1.0.0",
+    "sha256": "b184481ff59cffc4ce1eeac8a476c4476f45bc70824e8eb86ffdbff77608ef3a",
+    "perspective": "prior_source_as_preserved",
+    "render": "preserved_prior_pair_not_revalidated",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0005",
+    "path": "doc/architecture/diagrams/channel.puml",
+    "version": "1.0.0",
+    "sha256": "5cd58bdbe668ca66a8c590ff6beb207e818c9bc3aafd5883a41e4f2af6a329f2",
+    "perspective": "prior_source_as_preserved",
+    "render": "preserved_prior_pair_not_revalidated",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0006",
+    "path": "doc/architecture/diagrams/duration.puml",
+    "version": "1.1.0",
+    "sha256": "f69b6f969076aca7dc1c4205429100176d91034f1126d78d4ee8c96df37f033f",
+    "perspective": "candidate_correction",
+    "render": "pending",
+    "basis": "H04/H12/H13; candidato Roku inc-0015"
+  },
+  {
+    "id": "XPR-DGM-0007",
+    "path": "doc/architecture/diagrams/etag-candidate.puml",
+    "version": "1.0.0",
+    "sha256": "43652bffc5b468240b258e88e7dbcf64f31a95cfd6a91b22128839ae6cc1c0f0",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0008",
+    "path": "doc/architecture/diagrams/installer-flow.puml",
+    "version": "1.1.0",
+    "sha256": "6ee2311cf507e1b2872445f9a6ff9eb47e125c162b661017bb8f53b1de4523cf",
+    "perspective": "candidate_correction",
+    "render": "pending",
+    "basis": "D04; candidato Desktop inc-0014; inc-0015 no recibido"
+  },
+  {
+    "id": "XPR-DGM-0009",
+    "path": "doc/architecture/diagrams/legacy-admission-candidate.puml",
+    "version": "1.0.0",
+    "sha256": "ea00bc27837a419158ff1c3a4db61709498c710a13f3712cdfedb40452bbda03",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0010",
+    "path": "doc/architecture/diagrams/ownership.puml",
+    "version": "1.0.0",
+    "sha256": "07d56facd190958bc62ca8fdcd5a892e8d9447ebbbd3f0b6d794a5d21439f640",
+    "perspective": "prior_source_as_preserved",
+    "render": "preserved_prior_pair_not_revalidated",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0011",
+    "path": "doc/architecture/diagrams/ts-inventory-candidate.puml",
+    "version": "1.0.0",
+    "sha256": "1f9164a04db2701b7daf5e027d77be8bce583901f916d4ae1cf7f7411a80258d",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0012",
+    "path": "doc/architecture/diagrams/ts-proxy.puml",
+    "version": "1.1.0",
+    "sha256": "21d516d87b2b7cac9bdff994fcea4be7de963c08f51ecb44a915f0d9d1123528",
+    "perspective": "candidate_correction",
+    "render": "pending",
+    "basis": "T06/T07, T10/AT05; candidato Roku inc-0015/0016"
+  },
+  {
+    "id": "XPR-DGM-0013",
+    "path": "doc/architecture/diagrams/update-admission-candidate.puml",
+    "version": "1.0.0",
+    "sha256": "fb19c7d642079ef52dbef4d9fb38f098d840f3e8b58ea6af556c88b45b477f89",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0014",
+    "path": "doc/architecture/diagrams/upstream.puml",
+    "version": "1.0.0",
+    "sha256": "3a247b12a90de5dabdb479afe8f7af1a9ad192f16f5550048e8c332db50fef71",
+    "perspective": "prior_source_as_preserved",
+    "render": "preserved_prior_pair_not_revalidated",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0015",
+    "path": "doc/engineering/diagrams/build.puml",
+    "version": "1.0.0",
+    "sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+    "perspective": "prior_source_as_preserved",
+    "render": "preserved_prior_pair_not_revalidated",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0016",
+    "path": "doc/engineering/diagrams/decompilation.puml",
+    "version": "1.0.0",
+    "sha256": "7f980855a062289f35ade8ed6d4dacb0e2ce29ae8214422b422fa87712b36399",
+    "perspective": "prior_source_as_preserved",
+    "render": "preserved_prior_pair_not_revalidated",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0017",
+    "path": "doc/engineering/diagrams/reverse-engineering-workflow.puml",
+    "version": "1.0.0",
+    "sha256": "8b534e5dbc7805931531dbfa5521b7cce8008efe2df6644f187c83fb8fac1f1e",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0018",
+    "path": "doc/project-management/diagrams/continuous-execution.puml",
+    "version": "1.0.0",
+    "sha256": "a94eb0be1b04820166e9cfd03de6098f2d5f36a464c4a96581302acaaf2c023d",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0019",
+    "path": "doc/quality/diagrams/desktop-check.puml",
+    "version": "1.0.0",
+    "sha256": "486a228931a9bc39ac40e0e570496fb453e914620c0a4589956645d3925793c5",
+    "perspective": "prior_source_as_preserved",
+    "render": "preserved_prior_pair_not_revalidated",
+    "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0020",
+    "path": "doc/requirements/diagrams/recovered-use-cases.puml",
+    "version": "1.0.0",
+    "sha256": "f8ec970a6cee004c11121513d104584db8fbf78168ab71a3db2cb7f2d671249f",
+    "perspective": "prior_source_as_preserved",
+    "render": "pending",
+    "basis": "initial documentary version; no semantic revision claimed"
+  }
+]

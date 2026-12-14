@@ -19,18 +19,18 @@ Las siguientes son restricciones funcionales observadas o candidatas; no constit
      - Evidencia
    * - RR-01
      - Confirmar página solo con respuesta válida de tarea activa
-     - :doc:`/channel/catalog`
+     - :doc:`/analysis/catalog`
    * - RR-02
      - Distinguir inventario desconocido de vacío observado
-     - :doc:`/channel/ts_proxy`
+     - :doc:`/architecture/ts-proxy`
    * - RR-03
      - Rechazar resultado de propietario retirado
-     - :doc:`/channel/epochs`
+     - :doc:`/analysis/epochs-detail`
    * - RR-04
      - Publicar actualización solo con autoridad y validación; fail-closed
-     - :doc:`/channel/desktop_delta`
+     - :doc:`/architecture/desktop-delta`
    * - RR-05
      - No confundir recepción de original con admisión
-     - :doc:`/channel/operational-profiles`
+     - :doc:`/engineering/operational-profiles`
 
 Las reglas de operación de agentes pertenecen a estándares y gestión.

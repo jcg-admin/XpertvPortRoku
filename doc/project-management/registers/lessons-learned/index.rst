@@ -11,7 +11,7 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
 .. toctree::
    :maxdepth: 1
 
-   xpr-ll-0002
-   xpr-ll-0003
-   xpr-ll-0004
-   /project-management/lessons-learned/continuous-integration
+   /project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation
+   /project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination
+   /project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery
+   /project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification

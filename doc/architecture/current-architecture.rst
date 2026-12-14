@@ -19,26 +19,26 @@ La arquitectura original del informe 8656d3b distingue componentes visuales, tar
      - Autoridad de detalle
    * - MainScene / HomeScreen
      - Sesión, foco y catálogo
-     - :doc:`/channel/flows`
+     - :doc:`/architecture/flows-detail`
    * - VideoPlayer
      - Control de reproducción y tareas
-     - :doc:`/channel/player_integration`
+     - :doc:`/architecture/player-integration`
    * - ManifestProxy / TsAudioProxy
      - Adaptación de listas y transporte TS
-     - :doc:`/channel/media`; :doc:`/channel/ts_proxy`
+     - :doc:`/architecture/media`; :doc:`/architecture/ts-proxy`
    * - VodDurTask
      - Estimación por ventanas de rango
-     - :doc:`/channel/duration`
+     - :doc:`/architecture/duration`
    * - BridgeTask / XuperTvBridge
      - Solicitud y relevo multimedia opcional
-     - :doc:`/channel/bridge_flow`
+     - :doc:`/architecture/bridge-flow`
    * - XuperTvInstaller
      - Selección, preparación y tareas de instalación
-     - :doc:`/channel/installer_flow`
+     - :doc:`/architecture/installer-flow`
 
-.. figure:: ../channel/channel.svg
+.. figure:: diagrams/channel.svg
    :alt: Vista histórica de componentes
 
-   Vista histórica; fuente PlantUML conservada en channel/channel.puml.
+   Vista histórica; fuente PlantUML conservada en architecture/diagrams/channel.puml.
 
 Las aristas son relaciones documentadas, no prueba de ejecución simultánea.

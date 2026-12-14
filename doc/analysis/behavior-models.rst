@@ -19,18 +19,18 @@ Se separan estados del dominio, vigencia de una ejecución, observaciones y resu
      - Evidencia y frontera
    * - Sesión de acceso
      - Validación local → renovación o error
-     - :doc:`/channel/catalog`; validez remota no demostrada
+     - :doc:`/analysis/catalog`; validez remota no demostrada
    * - Intento de reproducción
      - Solicitud → reproducción, fallback o cancelación
-     - :doc:`/channel/player_integration`; SK05/AT04 caracterizaciones
+     - :doc:`/architecture/player-integration`; SK05/AT04 caracterizaciones
    * - Inventario
      - Desconocido → observado vacío/una/múltiples pistas
-     - :doc:`/channel/ts_proxy`; T06/T07 candidatos
+     - :doc:`/architecture/ts-proxy`; T06/T07 candidatos
    * - Propiedad del productor
      - Activo → retirado o sustituido
-     - :doc:`/channel/session_race`; F04 candidato
+     - :doc:`/architecture/session-race`; F04 candidato
    * - Actualización
      - Seleccionada → verificada o rechazada → publicación condicionada
-     - :doc:`/channel/desktop_delta`; inc-0015 solo reportado
+     - :doc:`/architecture/desktop-delta`; inc-0015 solo reportado
 
 Los estados exactos de implementación y los escenarios de excepción se describen en arquitectura y requisitos. No se inventan transiciones para completar un modelo.

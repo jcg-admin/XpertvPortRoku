@@ -1,0 +1,58 @@
+Correspondencia entre fuentes y ejecutables Windows
+====================================================
+
+T07 · O2 · B-02. Evidencia incremental sobre :doc:`/project-management/succession/baseline` y
+:doc:`/architecture/desktop`. El repositorio incluye ambos archivos C# en la carpeta
+``installer`` del canal. La revisión 69e04d3 contiene esas fuentes.
+El historial de los EXE registra cambios posteriores, incluido 8656d3b.
+Las diferencias siguientes impiden atribuir los binarios distribuidos
+a una compilación directa de esas fuentes sin cambios.
+
+.. figure:: diagrams/desktop-check.svg
+   :alt: Diferencias de métodos y versiones entre las fuentes y los dos ejecutables
+
+   Comparación estática de los entregables. Las flechas punteadas indican
+   comparaciones, sin establecer una cadena de compilación.
+
+Resultados
+----------
+
+* Puente. Los 28 nombres detectados en BridgeForm también aparecen en la
+  tabla MethodDef del ejecutable. Hay tres definiciones adicionales con
+  dirección relativa distinta de cero, ``SanitizeIsoLang``,
+  ``ClassifyAudioTrack`` y ``ProbeAudioTracks``. Esto fortalece B-02 frente
+  a la búsqueda de texto anterior. D-03 sigue limitado al mapeo de audio
+  de la fuente. La presencia de métodos no prueba su invocación.
+* Instalador. MainForm comparte 32 nombres de método. La tabla Constant
+  almacena 49 para ``EmbeddedBuildVersion``, frente a 47 en la línea 56
+  de XuperTvInstaller.cs. D-01 afecta la reconstrucción desde esa fuente.
+  Falta comprobar la decisión OTA real del ejecutable.
+* El recurso ``XuperTV-v3-fixed.zip`` del instalador contiene exactamente
+  los 1 480 538 bytes del ZIP Manguangua, build 49. El archivo raíz que
+  comparte el nombre del recurso es build 47. Comparar sólo los nombres
+  produciría una identificación errónea.
+
+Reproducción
+------------
+
+Desde la raíz, con Python y pip, instalar los lectores de metadatos PE y
+.NET de PyPI en un directorio temporal. La prueba lee datos sin ejecutar
+los EXE ni guardar el contenido de los recursos en disco.
+
+.. code-block:: bash
+
+   deps=$(mktemp -d)
+   python3 -m pip install --target "$deps" dnfile==0.17.0 pefile==2024.8.26
+   PYTHONPATH="$deps" python3 research/desktop_check.py
+
+Resultado registrado en ``research/runs/desktop.log`` con salida 0.
+La prueba exige reproducir las diferencias conocidas. Ante un cambio se
+deben revisar los resultados y la procedencia antes de actualizar las
+expectativas. El reconocimiento de declaraciones C# usa el formato de
+los dos formularios actuales. Se comparan nombres sin constructores ni
+métodos sintéticos, sin distinguir sobrecargas ni comparar instrucciones.
+
+Para cerrar T07 se requiere localizar las fuentes correspondientes,
+reconstruir con versiones de compilador y recursos documentadas y probar
+en Windows aislado la selección de dos pistas sintéticas, la actualización
+simulada y la liberación de procesos. La causa de la divergencia sigue abierta.

@@ -83,3 +83,15 @@ La disposición efectiva del lote se registra en
 ``research/runs/coord-doc-structure/structure-transition.json`` y en
 :doc:`document-transition`. No se confunde la ejecución de la transición
 local con la aprobación de BLD07.
+
+Segunda transición materializada
+---------------------------------
+
+La disposición anterior describe la etapa anterior, no una prohibición
+vigente de trasladar o actualizar. Las raíces ``doc/channel/`` y
+``doc/project_manager/`` se retiran del árbol local candidato. Las fuentes
+se conservan por responsabilidad y se mantiene una correspondencia exacta
+de rutas para recuperación Git y recepción de deltas de los Workers.
+La matriz congelada de 83 archivos conserva su alcance original. El nuevo
+registro ``research/runs/coord-activity-control/migration-map.json``
+identifica las reubicaciones; la separación semántica por sección continúa.

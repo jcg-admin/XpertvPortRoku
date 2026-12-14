@@ -4,7 +4,7 @@
     {
       "id": "XPR-LL-0001",
       "kind": "lesson",
-      "path": "doc/project-management/lessons-learned/continuous-integration.rst",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification.rst",
       "relations": [],
       "states": {
         "authorization": "authorized",
@@ -13,13 +13,13 @@
         "validity": "historical",
         "availability": "available"
       },
-      "evidence_path": "doc/project-management/lessons-learned/continuous-integration.rst",
+      "evidence_path": "doc/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification.rst",
       "aliases": []
     },
     {
       "id": "XPR-LL-0002",
       "kind": "lesson",
-      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation.rst",
       "relations": [],
       "states": {
         "authorization": "prior_operational",
@@ -36,7 +36,7 @@
     {
       "id": "XPR-LL-0003",
       "kind": "lesson",
-      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination.rst",
       "relations": [],
       "states": {
         "authorization": "prior_operational",
@@ -53,7 +53,7 @@
     {
       "id": "XPR-LL-0004",
       "kind": "lesson",
-      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery.rst",
       "relations": [],
       "states": {
         "authorization": "prior_operational",
@@ -70,7 +70,7 @@
     {
       "id": "XPR-LA-0001",
       "kind": "application",
-      "path": "doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0001-independent-activity-continuity.rst",
       "relations": [
         {
           "type": "APPLIES",
@@ -90,7 +90,7 @@
     {
       "id": "XPR-LA-0002",
       "kind": "application",
-      "path": "doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0002-candidate-contract-execution.rst",
       "relations": [
         {
           "type": "APPLIES",
@@ -110,7 +110,7 @@
     {
       "id": "XPR-LA-0003",
       "kind": "application",
-      "path": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0003-documentation-candidate-recovery.rst",
       "relations": [
         {
           "type": "APPLIES",
@@ -130,7 +130,7 @@
     {
       "id": "XPR-ISS-0001",
       "kind": "issue",
-      "path": "doc/project-management/registers/issues/xpr-iss-0001.rst",
+      "path": "doc/project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable.rst",
       "relations": [],
       "states": {
         "authorization": "not_applicable",
@@ -145,7 +145,7 @@
     {
       "id": "XPR-RSK-0001",
       "kind": "risk",
-      "path": "doc/project-management/registers/risks/xpr-rsk-0001.rst",
+      "path": "doc/project-management/registers/risks/xpr-rsk-0001-execution-tree-unavailability.rst",
       "relations": [],
       "states": {
         "authorization": "not_applicable",
@@ -160,7 +160,7 @@
     {
       "id": "XPR-ASM-0001",
       "kind": "assumption",
-      "path": "doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+      "path": "doc/project-management/registers/assumptions/xpr-asm-0001-original-artifact-availability.rst",
       "relations": [],
       "states": {
         "authorization": "not_applicable",
@@ -175,7 +175,7 @@
     {
       "id": "XPR-DEC-0001",
       "kind": "decision",
-      "path": "doc/project-management/registers/decisions/xpr-dec-0001.rst",
+      "path": "doc/project-management/registers/decisions/xpr-dec-0001-persistent-identity-and-document-root.rst",
       "relations": [],
       "states": {
         "authorization": "proposed",
@@ -190,7 +190,7 @@
     {
       "id": "XPR-CHG-0001",
       "kind": "change",
-      "path": "doc/project-management/registers/changes/xpr-chg-0001.rst",
+      "path": "doc/project-management/registers/changes/xpr-chg-0001-modular-knowledge-index.rst",
       "relations": [],
       "states": {
         "authorization": "proposed",
@@ -205,7 +205,7 @@
     {
       "id": "XPR-ACT-0001",
       "kind": "action",
-      "path": "doc/project-management/registers/actions/xpr-act-0001.rst",
+      "path": "doc/project-management/registers/actions/xpr-act-0001-recover-desktop-delta.rst",
       "relations": [
         {
           "type": "ADDRESSES",
@@ -225,7 +225,7 @@
     {
       "id": "XPR-LA-0004",
       "kind": "application",
-      "path": "doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0004-documentation-transition-recovery.rst",
       "relations": [
         {
           "type": "APPLIES",

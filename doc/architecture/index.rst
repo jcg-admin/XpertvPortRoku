@@ -19,3 +19,25 @@ Separar original, AS-IS y candidato; los diagramas históricos mantienen su proc
    design-vocabulary
    target-architecture-and-evolution
    decisions/index
+   /architecture/audio
+   /architecture/bridge-flow
+   /architecture/deadline
+   /architecture/desktop-delta
+   /architecture/duration
+   /architecture/flows-detail
+   /architecture/groups
+   /architecture/installer-flow
+   /architecture/media
+   /architecture/network
+   /architecture/ota
+   /architecture/pipes
+   /architecture/player-integration
+   /architecture/selector
+   /architecture/session-race
+   /architecture/structure-detail
+   /architecture/transports
+   /architecture/ts-proxy
+   /architecture/upstream
+   bridge
+   desktop
+   installer

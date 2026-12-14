@@ -202,6 +202,8 @@ def build(root, registry):
     documents = []
     for d in docs:
         require(re.fullmatch(r'XPR-DOC-[0-9]{4}', d['id']), 'ID documental inválido')
+        version = d.get('version', '1.0.0')
+        require(re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version), 'Versión documental inválida')
         raw = blob(root, revision, d['path'])
         lines = raw.splitlines(keepends=True)
         units = d['units']
@@ -221,7 +223,7 @@ def build(root, registry):
             part = b''.join(lines[u['first'] - 1:u['last']])
             labels = re.findall(r'^\.\. _([^:]+):\s*$', part.decode(), re.M)
             all_units.append(dict(**u, document_id=d['id'], path=d['path'],
-                                  source_revision=revision,
+                                  source_revision=revision, document_version=version,
                                   document_sha256=sha(raw), sha256=sha(part),
                                   size_bytes=len(part), labels=labels,
                                   states=states, management_id=mid,
@@ -230,6 +232,7 @@ def build(root, registry):
                                   needs_refinement=u['last']-u['first']+1 > 100))
             last = u['last']
         documents.append(dict(id=d['id'], path=d['path'], title=d['title'],
+                              version=version,
                               sha256=sha(raw), size_bytes=len(raw),
                               units=[u['id'] for u in units], management_id=mid,
                               states=states, role=role(d['path'], mid)))

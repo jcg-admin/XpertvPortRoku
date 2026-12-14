@@ -11,4 +11,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
 .. toctree::
    :maxdepth: 1
 
-   xpr-rsk-0001
+   /project-management/registers/risks/xpr-rsk-0001-execution-tree-unavailability

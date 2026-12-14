@@ -16,3 +16,9 @@ Verificación y evidencia diferenciadas por alcance y revisión.
    verification-model
    qualification-register
    experiments/index
+   /quality/desktop-check
+   /quality/experiments/lab
+   /quality/experiments/probe
+   /quality/experiments/windows-hls
+   /quality/quality-detail
+   /quality/recovery-verification

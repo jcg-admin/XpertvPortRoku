@@ -10,4 +10,4 @@ Investigación y conocimiento preservado
 
 Los expedientes originales se preservan en research/runs y research/workerNN. El conocimiento estabilizado vive en análisis, requisitos, arquitectura e ingeniería; los experimentos mantienen su contexto y límites.
 
-El índice histórico de fuentes documentales está en :doc:`/channel/index`. La línea base estructurada se encuentra en :doc:`/engineering/semantic-baseline`. No se crean copias de informes ni de binarios.
+El índice histórico de fuentes documentales está en :doc:`/engineering/source-document-inventory`. La línea base estructurada se encuentra en :doc:`/engineering/semantic-baseline`. No se crean copias de informes ni de binarios.

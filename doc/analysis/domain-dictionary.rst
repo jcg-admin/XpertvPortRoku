@@ -19,22 +19,22 @@ El significado conceptual se separa del identificador de implementación. Las de
      - Fuente
    * - Sesión
      - Contexto de acceso; distinta de una sesión de reproducción del puente
-     - :doc:`/channel/network`
+     - :doc:`/architecture/network`
    * - Contenido
      - Elemento seleccionado para consulta o reproducción
-     - :doc:`/channel/catalog`
+     - :doc:`/analysis/catalog`
    * - Intento de reproducción
      - Realización particular de una solicitud; puede retirarse o sustituirse
-     - :doc:`/channel/epochs`
+     - :doc:`/analysis/epochs-detail`
    * - Inventario observado
      - Conjunto de pistas determinado por una PMT válida; vacío no equivale a desconocido
-     - :doc:`/channel/ts_proxy`
+     - :doc:`/architecture/ts-proxy`
    * - Intención de seek
      - Posición solicitada todavía pendiente de consumo
-     - :doc:`/channel/player_integration`
+     - :doc:`/architecture/player-integration`
    * - Paquete
      - Contenedor de canal seleccionado para operación de instalación o actualización
-     - :doc:`/channel/installer_contracts`
+     - :doc:`/requirements/installer-contracts`
    * - Productor
      - Origen de resultados asociado a una realización; su identidad no se reduce al índice de pista
-     - :doc:`/channel/bridge_flow`
+     - :doc:`/architecture/bridge-flow`

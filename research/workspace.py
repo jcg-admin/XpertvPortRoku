@@ -136,6 +136,45 @@ def identity(data):
     return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
+class EvolutionPolicy(dict):
+    """Registros históricos y correspondencias explícitas de ruta documental."""
+
+    def __init__(self, records, relocations):
+        super().__init__(records)
+        self.relocations = relocations
+
+
+def relocation_path(root, name, policy):
+    return local(root, getattr(policy, "relocations", {}).get(name, {}).get(
+        "target", name))
+
+
+def validate_relocations(root, history, relocations):
+    targets = set()
+    for source, record in relocations.items():
+        target = record["target"]
+        require(source.startswith("doc/") and target.startswith("doc/") and
+                source != target and target not in targets and
+                target not in relocations, "traslado documental ambiguo")
+        for value in (source, target):
+            path = Path(value)
+            require(path.as_posix() == value and ".." not in path.parts and
+                    "\\" not in value and ".git" not in path.parts,
+                    "traslado documental inválido")
+        require(not (root / source).exists() and
+                not (root / source).is_symlink(), "ruta anterior aún presente")
+        revision = record["source_revision"]
+        require(revision in history, "revisión de traslado ausente")
+        require(identity(blob_bytes(root, revision, source)) == record["source"],
+                "preimagen de traslado distinta")
+        path = local(root, target)
+        require(path.is_file(), "destino de traslado no es archivo")
+        active = blob_bytes(root, "HEAD", target)
+        require(identity(active) == record["active"] and
+                path.read_bytes() == active, "postimagen de traslado distinta")
+        targets.add(target)
+
+
 def evolution_policy(root, history, expected_sha256=None):
     # Los fixtures legados no representan un repositorio Git.
     if not (root / ".git").exists():
@@ -155,14 +194,22 @@ def evolution_policy(root, history, expected_sha256=None):
     records = policy["records"]
     require(len({r["id"] for r in records}) == len(records),
             "autorización duplicada")
-    return {r["id"]: r for r in records}
+    relocations = policy.get("document_relocations", {})
+    require(isinstance(relocations, dict), "traslados inválidos")
+    validate_relocations(root, history, relocations)
+    return EvolutionPolicy({r["id"]: r for r in records}, relocations)
 
 
 def verify_artifact_bytes(root, path, item, history, policy=None):
     rel = item["path"]
-    require(local(root, rel) == path, f"{rel}: ruta indirecta")
     if policy is None:
         policy = evolution_policy(root, history)
+    mapped = relocation_path(root, rel, policy)
+    # Los consumidores de registros antiguos pueden entregar la ruta lógica.
+    require(path == mapped or (path == root / rel and
+            rel in getattr(policy, "relocations", {})), f"{rel}: ruta indirecta")
+    path = mapped
+    active_rel = path.relative_to(root).as_posix()
     entry = policy.get(item["id"])
     if entry is None:
         require(path.stat().st_size == item["size"], f"{rel}: size")
@@ -173,7 +220,7 @@ def verify_artifact_bytes(root, path, item, history, policy=None):
             require(identity(blob_bytes(root, item["revision"], rel)) ==
                     {"size": item["size"], "sha256": item["sha256"]},
                     f"{rel}: identidad histórica distinta")
-            require(path.read_bytes() == blob_bytes(root, "HEAD", rel),
+            require(path.read_bytes() == blob_bytes(root, "HEAD", active_rel),
                     f"{rel}: bytes activos difieren de HEAD")
         return
     # Se compara el registro completo con su identidad adjudicada.
@@ -184,7 +231,7 @@ def verify_artifact_bytes(root, path, item, history, policy=None):
     original = blob_bytes(root, effective, rel)
     require(identity(original) == {"size": item["size"], "sha256": item["sha256"]},
             f"{rel}: blob histórico corrupto")
-    current = blob_bytes(root, "HEAD", rel)
+    current = blob_bytes(root, "HEAD", active_rel)
     require(identity(current) == entry["active"],
             f"{rel}: versión activa no autorizada")
     require(path.read_bytes() == current, f"{rel}: bytes activos difieren de HEAD")
@@ -204,9 +251,11 @@ def inspect(root, folder, history, policy=None):
     fields(integration, ("status", "commit"), name)
     require(integration["status"] in STATES, f"{name}: integration.status")
     require(integration["commit"] in history, f"{name}: integration.commit")
+    if policy is None:
+        policy = evolution_policy(root, history)
     for key in LINKS:
         for ref in data[key]:
-            local(root, ref)
+            relocation_path(root, ref, policy)
     readme = folder / "README.md"
     require(readme.is_file() and re.search(r"^#+ Frontera[ \t]*\n\s*[^#\s]", readme.read_text(), re.M),
             f"{name}: falta Frontera")
@@ -214,7 +263,7 @@ def inspect(root, folder, history, policy=None):
     for item in data["artifacts"]:
         fields(item, ARTIFACT, name)
         rel = item["path"]
-        path = local(root, rel)
+        path = relocation_path(root, rel, policy)
         require(path.is_file() and path != manifest, f"{name}: ruta {rel}")
         publishable(rel)
         version = (rel, item["revision"], item["sha256"])

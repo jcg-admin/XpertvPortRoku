@@ -19,21 +19,21 @@ Identificadores REC son candidatos de especificación para trazabilidad, no requ
      - Origen y verificación
    * - REC-01
      - Conservar página pendiente ante error de catálogo
-     - :doc:`/channel/catalog`; F-01
+     - :doc:`/analysis/catalog`; F-01
    * - REC-02
      - Recuperar consulta vigente al renovar sesión
-     - :doc:`/channel/catalog`; F-02
+     - :doc:`/analysis/catalog`; F-02
    * - REC-03
      - Distinguir inventario desconocido, vacío y conocido
-     - :doc:`/channel/ts_proxy`; T06/T07 candidato
+     - :doc:`/architecture/ts-proxy`; T06/T07 candidato
    * - REC-04
      - No publicar resultado de rango contradictorio
-     - :doc:`/channel/duration`; H04/H12/H13 candidato
+     - :doc:`/architecture/duration`; H04/H12/H13 candidato
    * - REC-05
      - Preservar propietario sucesor ante admisión antigua
-     - :doc:`/channel/session_race`; F04 candidato
+     - :doc:`/architecture/session-race`; F04 candidato
    * - REC-06
      - Rechazar actualización sin autoridad vigente
-     - :doc:`/channel/desktop_delta`; D04 candidato
+     - :doc:`/architecture/desktop-delta`; D04 candidato
 
 SK05, AT03, AT04 y AS01–AS03 son caracterizaciones que requieren adjudicar expectativas; no se presentan como nuevos requisitos aprobados.

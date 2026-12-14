@@ -12,4 +12,4 @@ El enfoque es dirección humana y ejecución de agentes con responsabilidades pe
 
 El ciclo operativo conserva Assignment, padre local, evidencia RED/GREEN/REFACTOR o caracterización, commit, manifiesto y recuperación. LE-01 limita el bloqueo a la operación dependiente; LE-02 impide sustituir ejecución por preparación; LE-03 preserva avances interrumpidos.
 
-Las decisiones reservadas no detienen tareas independientes. QG01–QG07 permanecen en :doc:`/project-management/lessons-learned/continuous-integration`. No se establecen hitos RUP cerrados sin evidencia.
+Las decisiones reservadas no detienen tareas independientes. QG01–QG07 permanecen en :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`. No se establecen hitos RUP cerrados sin evidencia.

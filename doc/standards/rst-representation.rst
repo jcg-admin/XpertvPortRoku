@@ -11,3 +11,15 @@ Representación RST
 Propuesta de convención: título y etiqueta estables, metadatos de responsabilidad y vigencia, referencias Sphinx, listas y list-table. PlantUML es fuente; SVG debe proceder de render verificado. No presentar una imagen histórica como versión nueva. :doc:`/engineering/documentation-strategy`.
 
 La presente vista propone consolidación documental; las obligaciones existentes citadas conservan su autoridad.
+
+Nomenclatura y localización
+--------------------------
+
+Los registros individuales emplean ``<id>-<nombre-descriptivo>.rst``, en
+minúsculas, inglés y kebab-case. El identificador interno y la etiqueta
+persistente no dependen de la ruta. Se conserva el título en español de
+México. Los catálogos e índices conservan nombres semánticos. Git y el
+registro de conocimiento permiten recuperar revisiones anteriores.
+Los diagramas PlantUML evolucionan en su ruta canónica; se identifica
+su versión y perspectiva y se regenera SVG únicamente con un render real.
+No se presenta un SVG desactualizado como representación de la fuente nueva.

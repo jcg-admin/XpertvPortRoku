@@ -1,0 +1,836 @@
+{
+  "base": "5d4c3aed452b64e3efe5826a8978371247fd9009",
+  "moves": [
+    {
+      "source": "doc/channel/assembly.rst",
+      "target": "doc/engineering/assembly-detail.rst",
+      "before_sha256": "bf60db2b53121b4ddc38d835fee78a82b7e404b63ce6a322deeb9ed51844eeb9",
+      "before_size": 6245,
+      "after_sha256": "30a63d29bdd933e817804a78de11cdd2c5ebc7f5a25b4f90de6a24f375655f6c",
+      "after_size": 6268,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/audio.rst",
+      "target": "doc/architecture/audio.rst",
+      "before_sha256": "e8ac4f84e55699ba0aa8e815bcd2f4ed4434154f0365e9718e9141943b92d354",
+      "before_size": 4863,
+      "after_sha256": "09f4b24ae168bd65dd88f4b7070abb5675c32d21fe51a8d05324fcb263cd3692",
+      "after_size": 4872,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/baseline.rst",
+      "target": "doc/project-management/succession/baseline.rst",
+      "before_sha256": "cd4a31f1c55a7aa5a92e8ae59d9b6fcd091e29afeafc9e0dc8c5644f21ea9d35",
+      "before_size": 9782,
+      "after_sha256": "5f3add73b25844b1176d9f329f53c766be8b45d4fa0b4a2a39c9ac2a26fc752e",
+      "after_size": 9810,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/bridge.puml",
+      "target": "doc/architecture/diagrams/bridge.puml",
+      "before_sha256": "b184481ff59cffc4ce1eeac8a476c4476f45bc70824e8eb86ffdbff77608ef3a",
+      "before_size": 461,
+      "after_sha256": "b184481ff59cffc4ce1eeac8a476c4476f45bc70824e8eb86ffdbff77608ef3a",
+      "after_size": 461,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/bridge.rst",
+      "target": "doc/architecture/bridge.rst",
+      "before_sha256": "9995e9a1285b0b09576c0a454943732ab462ed10f12b919bf4a84fc56a796b53",
+      "before_size": 1377,
+      "after_sha256": "2fa88e4f5e3f133a2527aab43c38abca278349353f50b9f00c07207202481bdf",
+      "after_size": 1386,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/bridge.svg",
+      "target": "doc/architecture/diagrams/bridge.svg",
+      "before_sha256": "63f4842232c25912dc8b53585a1597c7d5bb1cec202e0228377e5ef2fd1729aa",
+      "before_size": 9684,
+      "after_sha256": "63f4842232c25912dc8b53585a1597c7d5bb1cec202e0228377e5ef2fd1729aa",
+      "after_size": 9684,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/bridge_flow.puml",
+      "target": "doc/architecture/diagrams/bridge-flow.puml",
+      "before_sha256": "b8ab6bdb810dcfa77aa6dee0b1c6f37d4d13da0ab730e47539077c81549cb3c0",
+      "before_size": 1927,
+      "after_sha256": "cc43014c10559e87fc8aab598f5fcb20d23cb91d4afd269076eea3e7a7d6ff5d",
+      "after_size": 2253,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/bridge_flow.rst",
+      "target": "doc/architecture/bridge-flow.rst",
+      "before_sha256": "0a74c59875b347e8d07f51eb90c75f97671c4b0e0044eed33168fab79a6b96b4",
+      "before_size": 6486,
+      "after_sha256": "2a4a99372dba7836a457c267a5a9c09e149d89b893707c5838591882b656bb74",
+      "after_size": 6556,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/build-dependencies.rst",
+      "target": "doc/engineering/build-dependencies-detail.rst",
+      "before_sha256": "1cbd9b6ef8cd011c634d1256227e93e1bc1522f343fb9e82a4379f38f5e0a19e",
+      "before_size": 3572,
+      "after_sha256": "09780c3445b35df8ec008f802ab5636bfa47c32461b3f548dd922f760d081f2a",
+      "after_size": 3598,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/build-engineering.rst",
+      "target": "doc/engineering/build-engineering.rst",
+      "before_sha256": "3c8fb8294ca7787b1f806191c360b07f0ef2ddaad81560c4051e7eefc1cdae5a",
+      "before_size": 20632,
+      "after_sha256": "d390fa1c9aec650001df7b339706964dfe4809634bd95db5571f6cf67a0c16df",
+      "after_size": 20819,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/build.puml",
+      "target": "doc/engineering/diagrams/build.puml",
+      "before_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "before_size": 619,
+      "after_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "after_size": 619,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/build.rst",
+      "target": "doc/engineering/build.rst",
+      "before_sha256": "f3091a23164b2454336b5bdefec793a5334ee31635750e62f53922ca629896d8",
+      "before_size": 10435,
+      "after_sha256": "659b681b7ca575bdc2e4dc7724ac37f5a5f5c3cb1a4077d47406803684601f4b",
+      "after_size": 10590,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/build.svg",
+      "target": "doc/engineering/diagrams/build.svg",
+      "before_sha256": "65077708a173f6abb738b4c1e0bb9f7875f73dce130bca4cf2bfec1a28d278fc",
+      "before_size": 10796,
+      "after_sha256": "65077708a173f6abb738b4c1e0bb9f7875f73dce130bca4cf2bfec1a28d278fc",
+      "after_size": 10796,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/catalog.rst",
+      "target": "doc/analysis/catalog.rst",
+      "before_sha256": "fa6b69708bf151bf27c1be77d359e944ed2c9d114d8950069705870b01597e3b",
+      "before_size": 2897,
+      "after_sha256": "fa6b69708bf151bf27c1be77d359e944ed2c9d114d8950069705870b01597e3b",
+      "after_size": 2897,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/channel.puml",
+      "target": "doc/architecture/diagrams/channel.puml",
+      "before_sha256": "5cd58bdbe668ca66a8c590ff6beb207e818c9bc3aafd5883a41e4f2af6a329f2",
+      "before_size": 745,
+      "after_sha256": "5cd58bdbe668ca66a8c590ff6beb207e818c9bc3aafd5883a41e4f2af6a329f2",
+      "after_size": 745,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/channel.svg",
+      "target": "doc/architecture/diagrams/channel.svg",
+      "before_sha256": "797f3faca5affa1e5c5de2130afa96b077821647520d743138250ec3d59c11ee",
+      "before_size": 18139,
+      "after_sha256": "797f3faca5affa1e5c5de2130afa96b077821647520d743138250ec3d59c11ee",
+      "after_size": 18139,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/deadline.rst",
+      "target": "doc/architecture/deadline.rst",
+      "before_sha256": "ce8f724fdd70e14fb5d0b1c1ea5c228b358559dd67eb9c1eac26d45a6ce76254",
+      "before_size": 3120,
+      "after_sha256": "b5328ee12f03ffbdf5200cc26dfef208d8b5e9a78c888f2c778e3f4ac7fd8977",
+      "after_size": 3138,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/decompilation.puml",
+      "target": "doc/engineering/diagrams/decompilation.puml",
+      "before_sha256": "7f980855a062289f35ade8ed6d4dacb0e2ce29ae8214422b422fa87712b36399",
+      "before_size": 624,
+      "after_sha256": "7f980855a062289f35ade8ed6d4dacb0e2ce29ae8214422b422fa87712b36399",
+      "after_size": 624,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/decompilation.rst",
+      "target": "doc/engineering/decompilation-detail.rst",
+      "before_sha256": "803e800542e7ba7fb5a3cb8a2c55f72c0310ce8800380d35aa9cc2a6a62082f1",
+      "before_size": 7314,
+      "after_sha256": "12ca3e40dc8e46af1a6406a5e04cea7b56161614252a4d2b191b473279c9e773",
+      "after_size": 7446,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/decompilation.svg",
+      "target": "doc/engineering/diagrams/decompilation.svg",
+      "before_sha256": "0c97db027cbe84071cb498d50e6302013ee04f0ff63c8f7c2a5054a3d53680c3",
+      "before_size": 11925,
+      "after_sha256": "0c97db027cbe84071cb498d50e6302013ee04f0ff63c8f7c2a5054a3d53680c3",
+      "after_size": 11925,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/desktop.rst",
+      "target": "doc/architecture/desktop.rst",
+      "before_sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146",
+      "before_size": 19467,
+      "after_sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146",
+      "after_size": 19467,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/desktop_check.puml",
+      "target": "doc/quality/diagrams/desktop-check.puml",
+      "before_sha256": "486a228931a9bc39ac40e0e570496fb453e914620c0a4589956645d3925793c5",
+      "before_size": 473,
+      "after_sha256": "486a228931a9bc39ac40e0e570496fb453e914620c0a4589956645d3925793c5",
+      "after_size": 473,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/desktop_check.rst",
+      "target": "doc/quality/desktop-check.rst",
+      "before_sha256": "37a6845faad5aff79bfa4286534919b049cd96148b7c272c8b6c2290796547f8",
+      "before_size": 2891,
+      "after_sha256": "7ac58fc2f6a894f436e172363e68d8894fb496377211e9702bbe1e5d562cb13b",
+      "after_size": 2945,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/desktop_check.svg",
+      "target": "doc/quality/diagrams/desktop-check.svg",
+      "before_sha256": "45ade6b2ffd5fa86b83b92264040141bfe713106418200bd31ae6f0c35eead0c",
+      "before_size": 8722,
+      "after_sha256": "45ade6b2ffd5fa86b83b92264040141bfe713106418200bd31ae6f0c35eead0c",
+      "after_size": 8722,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/desktop_delta.rst",
+      "target": "doc/architecture/desktop-delta.rst",
+      "before_sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb",
+      "before_size": 25624,
+      "after_sha256": "bf6e735012ee556ce85e4854981a3bb635dfe7f28d9e852edaf525864825633d",
+      "after_size": 25637,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/duration.puml",
+      "target": "doc/architecture/diagrams/duration.puml",
+      "before_sha256": "9b3bb57d22e4233eb5ff6249283d87f822d3a6611818e4c79d53272d1159ce50",
+      "before_size": 832,
+      "after_sha256": "f69b6f969076aca7dc1c4205429100176d91034f1126d78d4ee8c96df37f033f",
+      "after_size": 1137,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/duration.rst",
+      "target": "doc/architecture/duration.rst",
+      "before_sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701",
+      "before_size": 6716,
+      "after_sha256": "0bb3497d000ff13f50558c76aedc7ea1902914d63feb84bd954f67a660f8d756",
+      "after_size": 6734,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/epochs.rst",
+      "target": "doc/analysis/epochs-detail.rst",
+      "before_sha256": "61455c25aeb95333d92d7bd36366036a7e8de1bb103e45064ff7070e045f043b",
+      "before_size": 4748,
+      "after_sha256": "2c5ac87fcb2ee89393a58de0e95ff35e8f8ae7598ba3f37aab100e85aec9c888",
+      "after_size": 4796,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/external.rst",
+      "target": "doc/engineering/external-reconciliation.rst",
+      "before_sha256": "cd0a499ab39fe3aed7157c3d3f14030be08752db7a38a547e1f10da685469410",
+      "before_size": 4334,
+      "after_sha256": "a8ee3b3c20e1119a51b417f1f16ea8bc33df0c8fbf5a40a0ff9a4d3f5b91322e",
+      "after_size": 4347,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/flows.rst",
+      "target": "doc/architecture/flows-detail.rst",
+      "before_sha256": "59d1b29f09ace94093dc9beb0fbfaeb91c3706e4f1ddf50e54cc1a57d58ba530",
+      "before_size": 18064,
+      "after_sha256": "efda675739b571139dfef652c1a14f58e3912c466fcd96f0cd910a74ff576bd5",
+      "after_size": 18073,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/groups.rst",
+      "target": "doc/architecture/groups.rst",
+      "before_sha256": "68d30d2a87608665281a9c8972144cf863f3822254f6bb44a468b921ccbe0cb4",
+      "before_size": 3356,
+      "after_sha256": "73e8753cb13c1014bc31dbc9c3e2cbc935238b08cf111b75bd54dc4fb9bef5e0",
+      "after_size": 3409,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/index.rst",
+      "target": "doc/engineering/source-document-inventory.rst",
+      "before_sha256": "5a6eee72cc68626cee1066f320fc255a370eff7842de0bda7bd71c0999be5dbc",
+      "before_size": 1283,
+      "after_sha256": "801e687415e545c85c6283de52656d668352a4844138ee6d08a6ba13b57e54ac",
+      "after_size": 1906,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/installer.rst",
+      "target": "doc/architecture/installer.rst",
+      "before_sha256": "167a8599105c5fa90360a5522ff6876ba3d4031f6e77661bc67fc8dfecb961ed",
+      "before_size": 4111,
+      "after_sha256": "3dd5581fcfbfe892b108a88857a0954598d7a930691c3b02a2f1b5dcde36a01b",
+      "after_size": 4145,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/installer_contracts.rst",
+      "target": "doc/requirements/installer-contracts.rst",
+      "before_sha256": "1dc81f509d9b8ec85daf6cbc2481e806936989651d000bd4143bbda8ddd5ca19",
+      "before_size": 4452,
+      "after_sha256": "5d41589f96ccdea470540e27cfd1c83595e2b11ab7019de44af79de95f5bd70a",
+      "after_size": 4505,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/installer_flow.puml",
+      "target": "doc/architecture/diagrams/installer-flow.puml",
+      "before_sha256": "fda5c55643ce567b4a73c9a74dac7a22dace94b41bf5061cfb9d3924003b336c",
+      "before_size": 1908,
+      "after_sha256": "6ee2311cf507e1b2872445f9a6ff9eb47e125c162b661017bb8f53b1de4523cf",
+      "after_size": 2225,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/installer_flow.rst",
+      "target": "doc/architecture/installer-flow.rst",
+      "before_sha256": "7a00219c17a4151115ec4e815ddd349a833a9f6e03995d03c077beda702eea54",
+      "before_size": 8363,
+      "after_sha256": "3918678899994100cbec81f08894937e156691f1767fd502be47d34744ed00ae",
+      "after_size": 8390,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/lab.rst",
+      "target": "doc/quality/experiments/lab.rst",
+      "before_sha256": "28a0b613abf7c0c7bf9b9c46170d7ab725bda75d3b37fcaa49ee26e598d9183d",
+      "before_size": 4452,
+      "after_sha256": "28a0b613abf7c0c7bf9b9c46170d7ab725bda75d3b37fcaa49ee26e598d9183d",
+      "after_size": 4452,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/languages.rst",
+      "target": "doc/requirements/audio-selection.rst",
+      "before_sha256": "37efb4f7d519d837fb9b238288d12cd5c273a5d52f1fb470cf7944dab527341a",
+      "before_size": 3773,
+      "after_sha256": "f746dc54dc0246460bb6ae27425bd4ae7f5535a66f199cfcdd2f6cc2d68c60f6",
+      "after_size": 3815,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/managed-build-admission.rst",
+      "target": "doc/engineering/managed-build-admission.rst",
+      "before_sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c",
+      "before_size": 1376,
+      "after_sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c",
+      "after_size": 1376,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/managed.rst",
+      "target": "doc/engineering/managed-inventory.rst",
+      "before_sha256": "8eceeb2d631a50d8637bc5db4148aa9bd678a275f07edd8dd95252824d257f46",
+      "before_size": 4527,
+      "after_sha256": "5fd2ac162297732a41121bcda9766d218800fd75067a4dc5e0fdded3d0903c9f",
+      "after_size": 4598,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/media.rst",
+      "target": "doc/architecture/media.rst",
+      "before_sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "before_size": 5834,
+      "after_sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "after_size": 5834,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/network.rst",
+      "target": "doc/architecture/network.rst",
+      "before_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "before_size": 11908,
+      "after_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "after_size": 11908,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/operational-profiles.rst",
+      "target": "doc/engineering/operational-profiles.rst",
+      "before_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+      "before_size": 3332,
+      "after_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+      "after_size": 3332,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/ota.rst",
+      "target": "doc/architecture/ota.rst",
+      "before_sha256": "9a619b312daf9b933ac452d4d486d8d7a3ba30d70e4b41255662adea56ffda96",
+      "before_size": 6568,
+      "after_sha256": "8b8fc70bffff6811bb87030962b37e8c883569e1ebae80b3256b68dc242dc52b",
+      "after_size": 6576,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/ownership.puml",
+      "target": "doc/architecture/diagrams/ownership.puml",
+      "before_sha256": "07d56facd190958bc62ca8fdcd5a892e8d9447ebbbd3f0b6d794a5d21439f640",
+      "before_size": 474,
+      "after_sha256": "07d56facd190958bc62ca8fdcd5a892e8d9447ebbbd3f0b6d794a5d21439f640",
+      "after_size": 474,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/ownership.svg",
+      "target": "doc/architecture/diagrams/ownership.svg",
+      "before_sha256": "3495e49f3eea0a4a1a2b082a655eee09c1f088dfe8141e5b2ae7f05067c9fc71",
+      "before_size": 9514,
+      "after_sha256": "3495e49f3eea0a4a1a2b082a655eee09c1f088dfe8141e5b2ae7f05067c9fc71",
+      "after_size": 9514,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/package-admission.rst",
+      "target": "doc/engineering/package-admission.rst",
+      "before_sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042",
+      "before_size": 1654,
+      "after_sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042",
+      "after_size": 1654,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/pipes.rst",
+      "target": "doc/architecture/pipes.rst",
+      "before_sha256": "3ff187ba4f33627c65f1576df89a7d9cb9f2ad2d04265784821d121c062ce518",
+      "before_size": 4230,
+      "after_sha256": "86d86cb5827ba75ed4cd3c09cdc9e099297d0693249c6edafe3d5c9b27c50af5",
+      "after_size": 4251,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/player_integration.rst",
+      "target": "doc/architecture/player-integration.rst",
+      "before_sha256": "31d2a91d9bfeab9507613c9de9c31d0098a921d94c5747abd934aae319c01f64",
+      "before_size": 7444,
+      "after_sha256": "911dc61c2752a382b8fbd7311ca61913364f15ce42763eca1c88c6c6f88718bd",
+      "after_size": 7471,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/probe.rst",
+      "target": "doc/quality/experiments/probe.rst",
+      "before_sha256": "c5b86a007e0cbb495ab5973ff5021e5f1fbc2da8cb599b2a357a4c580b7314d0",
+      "before_size": 2448,
+      "after_sha256": "c5b86a007e0cbb495ab5973ff5021e5f1fbc2da8cb599b2a357a4c580b7314d0",
+      "after_size": 2448,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/provenance.rst",
+      "target": "doc/engineering/provenance.rst",
+      "before_sha256": "e381e0d2ccae614f32a972be4012068e850288a133ec36f0ed6542acd91d0dab",
+      "before_size": 5355,
+      "after_sha256": "ec5e5f3e0486b4ad93b933323d4df23c28daaa8cdbbff5c91b0bb475488f9adf",
+      "after_size": 5409,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/reach.rst",
+      "target": "doc/engineering/reach.rst",
+      "before_sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0",
+      "before_size": 17444,
+      "after_sha256": "04afcabb8a8b467412581cdf4bd24b4ef77e113224d04d2503776efbeaf36e4b",
+      "after_size": 17499,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/rebuild.rst",
+      "target": "doc/engineering/rebuild.rst",
+      "before_sha256": "f0c9ace831834eff3682b1d6d3c4e250568faafa043998e01bf8aed4138d03e0",
+      "before_size": 3889,
+      "after_sha256": "971caa949a69f0d71a5efaf9385c0d58aae73d044e1e5a23d0839f65d216d454",
+      "after_size": 3945,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/recovery.rst",
+      "target": "doc/project-management/recovery-detail.rst",
+      "before_sha256": "22f82e51ad46a7cab87d3e95cd9ec41a065d04522b505e6860b6047e2489ba07",
+      "before_size": 3897,
+      "after_sha256": "5e17f5fa6c674fd702919ace778a23b3fc4266f2a7737d947076c7c0ef0569fc",
+      "after_size": 4112,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/selector.rst",
+      "target": "doc/architecture/selector.rst",
+      "before_sha256": "1a7735d50303e0388323fbb68f9fd628a7b291f0f6543bf26e3734a78d6ac748",
+      "before_size": 2911,
+      "after_sha256": "9185bcaae7c92ef1ebb026114c36967afa398302544d6d7cbf87aa39e77c3816",
+      "after_size": 2938,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/session_race.rst",
+      "target": "doc/architecture/session-race.rst",
+      "before_sha256": "5509d06db225cb5a2a7ae92f91791946b3dd5dda47058bbb7bbc766df9ae5e0b",
+      "before_size": 11397,
+      "after_sha256": "04f606edab0e098a18ad9bae8c882d7f48b66a6d76f65719a6d18c505d97e596",
+      "after_size": 11473,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/structure.rst",
+      "target": "doc/architecture/structure-detail.rst",
+      "before_sha256": "5b25390a9aa72567de74802f492d4338c7a1cc84700a27a61584813c05fbf96e",
+      "before_size": 3368,
+      "after_sha256": "8587799a8ad3457473f5d9fb7f170e2c30912a08d4bfa2ff6ac45f7aeb98b44a",
+      "after_size": 3388,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/subtitles.rst",
+      "target": "doc/requirements/subtitle-contracts.rst",
+      "before_sha256": "214b0f3b317e410608bbf466f96114b59065fde3662661f65a5b76577251d25f",
+      "before_size": 2734,
+      "after_sha256": "214b0f3b317e410608bbf466f96114b59065fde3662661f65a5b76577251d25f",
+      "after_size": 2734,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/toolchain.rst",
+      "target": "doc/engineering/toolchain.rst",
+      "before_sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd",
+      "before_size": 20222,
+      "after_sha256": "bdf768d9cf15c6a0135eb7484f9575cf550b74ae91d3c6a3a42b94ff5ee053a8",
+      "after_size": 20262,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/transports.rst",
+      "target": "doc/architecture/transports.rst",
+      "before_sha256": "3ce1e656ebfe6af8a4e9625e5b1f7578769ff7f6ec52c39086c29f2936efe420",
+      "before_size": 6098,
+      "after_sha256": "31cc8c5361d3cc3a5c4a5d977e331731ca07b99b20dcbb95a9561c84a9387f8f",
+      "after_size": 6242,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/ts_proxy.puml",
+      "target": "doc/architecture/diagrams/ts-proxy.puml",
+      "before_sha256": "4825ddcaf3e8fb34c882a8109b1284cb47b785305da7719eba63e7dba3a7a43c",
+      "before_size": 1245,
+      "after_sha256": "21d516d87b2b7cac9bdff994fcea4be7de963c08f51ecb44a915f0d9d1123528",
+      "after_size": 1654,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/ts_proxy.rst",
+      "target": "doc/architecture/ts-proxy.rst",
+      "before_sha256": "14b21b0dbe183fcd490d4d3b42f64fbcbc77c1208925a61973e414b5012cad1b",
+      "before_size": 8372,
+      "after_sha256": "9aa832aa6287548d57aff7e4b3aae7457bea5f29bd17005875117fc538cc4993",
+      "after_size": 8391,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/upstream.puml",
+      "target": "doc/architecture/diagrams/upstream.puml",
+      "before_sha256": "3a247b12a90de5dabdb479afe8f7af1a9ad192f16f5550048e8c332db50fef71",
+      "before_size": 843,
+      "after_sha256": "3a247b12a90de5dabdb479afe8f7af1a9ad192f16f5550048e8c332db50fef71",
+      "after_size": 843,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/upstream.rst",
+      "target": "doc/architecture/upstream.rst",
+      "before_sha256": "d4a13b3eb0c83e61f5bc517ea94cd0a68c27196f1dc2219f35fd6a6c0d93732a",
+      "before_size": 5880,
+      "after_sha256": "b0b0b908cfe616e7114a207870cdb1cc74b8d6976942f271f676c1098a5b8937",
+      "after_size": 6070,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/channel/upstream.svg",
+      "target": "doc/architecture/diagrams/upstream.svg",
+      "before_sha256": "1c2a21bec3b71cafba92d5d30f8240b7bfc03da067bbf3b5e81328b9dafbbe43",
+      "before_size": 21343,
+      "after_sha256": "1c2a21bec3b71cafba92d5d30f8240b7bfc03da067bbf3b5e81328b9dafbbe43",
+      "after_size": 21343,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/windows_hls.rst",
+      "target": "doc/quality/experiments/windows-hls.rst",
+      "before_sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a",
+      "before_size": 5831,
+      "after_sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a",
+      "after_size": 5831,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/channel/workspace-evolution.rst",
+      "target": "doc/standards/workspace-evolution-detail.rst",
+      "before_sha256": "4c43c5d65b94e8ed40f33d298bb75c27250494f071a3d803eaf1b60803a2a1d1",
+      "before_size": 3465,
+      "after_sha256": "4c43c5d65b94e8ed40f33d298bb75c27250494f071a3d803eaf1b60803a2a1d1",
+      "after_size": 3465,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/project-management/lessons-learned/continuous-integration.rst",
+      "target": "doc/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification.rst",
+      "before_sha256": "286140108b31d297b187a7196e1dd7947d5edb27c91504a786b472c901b1b2e3",
+      "before_size": 1706,
+      "after_sha256": "3c4e5b96025098d479c019f14b196581bdab577f8b9becaca34f507b89a50d3b",
+      "after_size": 1761,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/actions/xpr-act-0001.rst",
+      "target": "doc/project-management/registers/actions/xpr-act-0001-recover-desktop-delta.rst",
+      "before_sha256": "ca332f6c3d68ce7badbfa7ae604752c0d3cd2313422ca2a58c0c9a10f7670f1f",
+      "before_size": 428,
+      "after_sha256": "fe1c1e928b69bb56fdab57e760558b0e340cbd63e8d8a57b9f0c8039b540fda4",
+      "after_size": 445,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+      "target": "doc/project-management/registers/assumptions/xpr-asm-0001-original-artifact-availability.rst",
+      "before_sha256": "1eac1556a2cc5c8ee6e1e31493c1520364770df87501436bd8232d0e3c7d3a46",
+      "before_size": 452,
+      "after_sha256": "1e655d8e3a6bbbe707be98c1707f219648235de7f3c33ea014e5ca3d259e4f77",
+      "after_size": 469,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/changes/xpr-chg-0001.rst",
+      "target": "doc/project-management/registers/changes/xpr-chg-0001-modular-knowledge-index.rst",
+      "before_sha256": "ba82f88fbf366f5044bd4d4da57b63894ada46e9fd49f2d1bfd040f7621d2482",
+      "before_size": 425,
+      "after_sha256": "65bc081fac26950b32bd3a8a7ad034a71cfe02f5f35f8966bfca515ee49ec8fa",
+      "after_size": 442,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/decisions/xpr-dec-0001.rst",
+      "target": "doc/project-management/registers/decisions/xpr-dec-0001-persistent-identity-and-document-root.rst",
+      "before_sha256": "6395f664cd00bfe302a7748a5621c83e81d83346a802cfbca8d0165fd649141c",
+      "before_size": 570,
+      "after_sha256": "4fd0de4f6072ccae23ab78deae2cc183f8a18bc92b7c0f0ad38fd23a91e79e0c",
+      "after_size": 587,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/issues/xpr-iss-0001.rst",
+      "target": "doc/project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable.rst",
+      "before_sha256": "c1c2e04d35f556c50aaa5df3b56e1093b055785737b26326e1ff27d492e0eb82",
+      "before_size": 404,
+      "after_sha256": "7ffb2751a1fbd24da789d422a57539786261f402e540c012b68f22a2f468e36c",
+      "after_size": 421,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+      "target": "doc/project-management/registers/lesson-applications/xpr-la-0001-independent-activity-continuity.rst",
+      "before_sha256": "9b1bbcb2c865722b6ec45685d44d9efea9297fe81595205d06156107cb5168ce",
+      "before_size": 822,
+      "after_sha256": "7d7f3008802d8bf9347343622ececc31c7ef09ed7ce4716297dca2539d383f56",
+      "after_size": 839,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+      "target": "doc/project-management/registers/lesson-applications/xpr-la-0002-candidate-contract-execution.rst",
+      "before_sha256": "fa019017caf1d85cd265469868c1de946fb41a0ad12f7847354b05a83c7a04ea",
+      "before_size": 729,
+      "after_sha256": "5e786a74db99e6f2574bfef4e8b66ea93cba8d35dfee1b5a93715b229c4f04e1",
+      "after_size": 746,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+      "target": "doc/project-management/registers/lesson-applications/xpr-la-0003-documentation-candidate-recovery.rst",
+      "before_sha256": "830f6be407b1bf87b28abb619a8014cb17d753b77e1ed272f71973c0132b2c75",
+      "before_size": 912,
+      "after_sha256": "3154081a33ea5e1621327d63963384db0e63bc5af0190a917cacf32d676d90b7",
+      "after_size": 929,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+      "target": "doc/project-management/registers/lesson-applications/xpr-la-0004-documentation-transition-recovery.rst",
+      "before_sha256": "bb6665d2e68ead1e8b824af12731f78e71e06df0642628f2164ed242c5473850",
+      "before_size": 1020,
+      "after_sha256": "b74c670b88d33b194072d643aee2b7bea01bff6c61f2787e30e0019f13246ddc",
+      "after_size": 1037,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+      "target": "doc/project-management/registers/lessons-learned/xpr-ll-0002-partial-blocker-propagation.rst",
+      "before_sha256": "4d450f189840e65caea0e4fb4e242ae3113c98562254071256ffac62e6682072",
+      "before_size": 791,
+      "after_sha256": "70dc85a3a5bd92c1833ebfe7f55b16d219d89e4bf59bbb048001f2876c9b90ea",
+      "after_size": 808,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+      "target": "doc/project-management/registers/lessons-learned/xpr-ll-0003-premature-execution-termination.rst",
+      "before_sha256": "db92ae12712b793223fa6518e5616f1f782d34eb87f1ea7c62e08be7466d9cc3",
+      "before_size": 837,
+      "after_sha256": "07236696897dc75c1523c8a9bc9a7e30544355a6c17042f800ddf914c407777c",
+      "after_size": 854,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+      "target": "doc/project-management/registers/lessons-learned/xpr-ll-0004-incremental-persistence-and-recovery.rst",
+      "before_sha256": "be07c05a2ae773a58ba0df265f6f0b777ff4047c85ccfa9560a35ce176522e5b",
+      "before_size": 957,
+      "after_sha256": "3a1298e020fb1a305dd6905b83fa5e7ee4cd0f8a3110966156011b343638cdea",
+      "after_size": 974,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project-management/registers/risks/xpr-rsk-0001.rst",
+      "target": "doc/project-management/registers/risks/xpr-rsk-0001-execution-tree-unavailability.rst",
+      "before_sha256": "f90bcfa306a4baaa350758e65317ee11bb85d0158bd3a7bbb624f3f18e262202",
+      "before_size": 427,
+      "after_sha256": "313acf6e646aa4cf044efd04d30f624d44833df04a460645bb3bde864ca35f71",
+      "after_size": 444,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project_manager/continuity/verify.rst",
+      "target": "doc/quality/recovery-verification.rst",
+      "before_sha256": "baba36cd61d1c49a303a42c1618f97d247d79e5fddb597fdb00239c59bc9f6bd",
+      "before_size": 5123,
+      "after_sha256": "91cf2b1850e136a384b2ccea0715909c91de4c3f597f64e401081ebd02d5458b",
+      "after_size": 5129,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project_manager/dashboard.rst",
+      "target": "doc/project-management/dashboard-detail.rst",
+      "before_sha256": "7652ed53722ba8bd33419dafbdd3e568ad0ad86d0e1235c41e6a1b118094efb0",
+      "before_size": 35162,
+      "after_sha256": "9b1e6347ca8b1a02e1de9312e255ca2dcc4ba800dbc530d62a97f6f7f925e41f",
+      "after_size": 35527,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project_manager/governance.rst",
+      "target": "doc/standards/governance-detail.rst",
+      "before_sha256": "76590993f4fd9a7c0343d8914d8de252d0bde055c951a6b75259af05853d69a2",
+      "before_size": 1804,
+      "after_sha256": "3206621fb90c381f3a3a908858fce222e355db90bd75c62536696428baac43a8",
+      "after_size": 1831,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project_manager/index.rst",
+      "target": "doc/project-management/historical-management-index.rst",
+      "before_sha256": "23e7efec7fced921e0513827ee357153ca6b506de704084fd9d1c239715b5d09",
+      "before_size": 219,
+      "after_sha256": "d35da0304b800fad4b6f2f5329236efdf5a29b4204cdb397ec710971728b1bde",
+      "after_size": 456,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project_manager/lessons-learned/publication.rst",
+      "target": "doc/project-management/lessons-learned/publication.rst",
+      "before_sha256": "f468085f55a5b944055f2f50736b3da3b7128526f8d9befcdaa7c1476ad39a6b",
+      "before_size": 1437,
+      "after_sha256": "c20ecc66e3bb14b1b9140549d264f49f92e6b2a6eebcb73ea5871c6d093226e1",
+      "after_size": 1463,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project_manager/lessons-learned/quality.rst",
+      "target": "doc/quality/quality-detail.rst",
+      "before_sha256": "3a325123dc1365ff801ac8de25200fc4f58168e1cd7caa39d51cbf5704e5a496",
+      "before_size": 4026,
+      "after_sha256": "1b44408e2700fecf08029621405d0e62169c69ea567152a5d20dbc10dd756cf5",
+      "after_size": 4040,
+      "disposition": "MOVE_UPDATE"
+    },
+    {
+      "source": "doc/project_manager/objectives.rst",
+      "target": "doc/business/objectives-detail.rst",
+      "before_sha256": "f7dbc93177a77de3d631074aa667ddf4a1e84d93cfcb6798b7cccabb4e564b3c",
+      "before_size": 400,
+      "after_sha256": "f7dbc93177a77de3d631074aa667ddf4a1e84d93cfcb6798b7cccabb4e564b3c",
+      "after_size": 400,
+      "disposition": "MOVE_EXACT"
+    },
+    {
+      "source": "doc/project_manager/repository-management.rst",
+      "target": "doc/project-management/repository-management-detail.rst",
+      "before_sha256": "c2f8f68482c984c99e1f412210b91827de1356072a25e79ceb2612c59847943b",
+      "before_size": 3103,
+      "after_sha256": "fc6e93826c9b0c4e1003afad92a949124023022a0481af11fb3a6b35f53b1980",
+      "after_size": 3139,
+      "disposition": "MOVE_UPDATE"
+    }
+  ],
+  "retired": [
+    {
+      "source": "doc/channel/ts_proxy.svg",
+      "target": "doc/architecture/diagrams/ts-proxy.svg",
+      "before_sha256": "a79bf7ffc53ce72b46d1ea73b3a7600adbcde18f3f0aba595e9f6b5a7e0f4fb9",
+      "before_size": 18982,
+      "disposition": "retired_stale_render_preserved_in_git"
+    },
+    {
+      "source": "doc/channel/duration.svg",
+      "target": "doc/architecture/diagrams/duration.svg",
+      "before_sha256": "b5f71df4d1596c1d53721877a657e40d37800613c5d1aaf37a4d5dffc43f8465",
+      "before_size": 14974,
+      "disposition": "retired_stale_render_preserved_in_git"
+    },
+    {
+      "source": "doc/channel/bridge_flow.svg",
+      "target": "doc/architecture/diagrams/bridge-flow.svg",
+      "before_sha256": "926c755f0856bc5fb5fd82f53d73834038d1e72ab79f6ff62d804fa4284e0b60",
+      "before_size": 27126,
+      "disposition": "retired_stale_render_preserved_in_git"
+    },
+    {
+      "source": "doc/channel/installer_flow.svg",
+      "target": "doc/architecture/diagrams/installer-flow.svg",
+      "before_sha256": "3b9d4317d7cafa43ff8d76e052efb9fbfc6b4efec5872549154b925ae56f15f2",
+      "before_size": 27100,
+      "disposition": "retired_stale_render_preserved_in_git"
+    }
+  ]
+}

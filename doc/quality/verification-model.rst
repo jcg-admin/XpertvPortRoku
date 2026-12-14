@@ -36,4 +36,4 @@ Separar controles estáticos, pruebas discriminantes, regresión, recuperación 
      - Construcción/render si se ejecutan
      - Equivalencia semántica por sí sola
 
-QG01–QG07: :doc:`/project-management/lessons-learned/continuous-integration`.
+QG01–QG07: :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`.

@@ -19,19 +19,19 @@ Una condición observada no equivale a una excepción nativa demostrada.
      - Fuente
    * - Respuesta de catálogo inválida
      - No confirmar contador; reintentar página pendiente
-     - :doc:`/channel/catalog`
+     - :doc:`/analysis/catalog`
    * - Evento obsoleto
      - No actuar sobre propietario retirado
-     - :doc:`/channel/epochs`
+     - :doc:`/analysis/epochs-detail`
    * - ETag contradictorio visible
      - Rechazo candidato; no recuperar duplicados colapsados
-     - :doc:`/channel/duration`
+     - :doc:`/architecture/duration`
    * - Falla de envío
      - No inferir bytes entregados a partir de PMT procesada
-     - :doc:`/channel/ts_proxy`
+     - :doc:`/architecture/ts-proxy`
    * - Autoridad de actualización nula
      - Rechazo antes de acceso a red, candidato
-     - :doc:`/channel/desktop_delta`
+     - :doc:`/architecture/desktop-delta`
    * - Permiso de aprovisionamiento pendiente
      - No instalar ni activar; AP candidato en revisión
-     - :doc:`/channel/operational-profiles`
+     - :doc:`/engineering/operational-profiles`

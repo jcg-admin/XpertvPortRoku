@@ -11,4 +11,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
 .. toctree::
    :maxdepth: 1
 
-   xpr-act-0001
+   /project-management/registers/actions/xpr-act-0001-recover-desktop-delta

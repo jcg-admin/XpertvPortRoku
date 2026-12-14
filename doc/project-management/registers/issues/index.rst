@@ -11,4 +11,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
 .. toctree::
    :maxdepth: 1
 
-   xpr-iss-0001
+   /project-management/registers/issues/xpr-iss-0001-desktop-delta-unavailable

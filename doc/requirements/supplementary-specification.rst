@@ -17,11 +17,11 @@ Los presupuestos de tiempo, tamaños y restricciones siguientes son parámetros 
    * - Restricción
      - Fuente y límite
    * - 8 s / 8 KiB cabeceras; 15 s inactividad TS
-     - :doc:`/channel/ts_proxy`; no acredita DNS ni cancelación física
+     - :doc:`/architecture/ts-proxy`; no acredita DNS ni cancelación física
    * - 15.5 s presupuesto compartido Bridge
-     - :doc:`/channel/bridge_flow`; no plazo absoluto de SO
+     - :doc:`/architecture/bridge-flow`; no plazo absoluto de SO
    * - Rango 206 y ventanas PTS
-     - :doc:`/channel/duration`; no continuidad en zona omitida
+     - :doc:`/architecture/duration`; no continuidad en zona omitida
    * - Envelope D04 candidato
      - 8 MiB, 128 entradas, 2 MiB/miembro, 64:1, manifest 64 KiB; no productivo
    * - Compatibilidad nativa

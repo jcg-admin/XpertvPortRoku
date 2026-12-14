@@ -12,4 +12,4 @@ La autoridad G01/G02 se conserva en los documentos históricos. Para esta etapa 
 
 La rama documental parte de fd0c16c; coord-0031 queda intacto. Los bundles se verifican desde clon independiente y se cotejan HEAD, tree y manifiesto. No se configura origin ni se autoriza publicación remota.
 
-Fuentes: :doc:`/project_manager/repository-management`, :doc:`/standards/git-branches-commits-and-hooks`.
+Fuentes: :doc:`/project-management/repository-management-detail`, :doc:`/standards/git-branches-commits-and-hooks`.

@@ -27,6 +27,9 @@ Dirección conserva decisiones reservadas; Coordinación recibe, reproduce y con
      - Q01–Q03 Build and Quality Engineering
      - inc-0013; parche aislado no activado
 
-LE-01, LE-02 y LE-03 exigen continuar tareas independientes y preservar avances. La publicación y promoción conservan sus controles. Véase :doc:`/project-management/lessons-learned/continuous-integration`.
+LE-01, LE-02 y LE-03 exigen continuar tareas independientes y preservar avances. La publicación y promoción conservan sus controles. Véase :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`.
 
 Fuentes PlantUML pendientes de render: ``diagrams/continuous-execution.puml``.
+
+El backlog no despachado, las dependencias y las correspondencias de rutas
+se controlan en :doc:`worker-activity-control`.

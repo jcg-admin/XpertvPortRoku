@@ -19,24 +19,24 @@ Capacidad describe una habilidad del sistema, independiente de la clase que la r
      - Evidencia
    * - CAP-01
      - Sesión y renovación
-     - :doc:`/channel/catalog`
+     - :doc:`/analysis/catalog`
    * - CAP-02
      - Navegación y catálogo
-     - :doc:`/channel/flows`
+     - :doc:`/architecture/flows-detail`
    * - CAP-03
      - Reproducción y recuperación
-     - :doc:`/channel/media`
+     - :doc:`/architecture/media`
    * - CAP-04
      - Selección de audio y subtítulos
-     - :doc:`/channel/audio`; :doc:`/channel/subtitles`
+     - :doc:`/architecture/audio`; :doc:`/requirements/subtitle-contracts`
    * - CAP-05
      - Estimación de duración y seek
-     - :doc:`/channel/duration`
+     - :doc:`/architecture/duration`
    * - CAP-06
      - Preparación de paquete y destino
-     - :doc:`/channel/installer_contracts`
+     - :doc:`/requirements/installer-contracts`
    * - CAP-07
      - Relevo multimedia opcional
-     - :doc:`/channel/bridge_flow`
+     - :doc:`/architecture/bridge-flow`
 
 La madurez de cada capacidad depende de su contrato y plataforma. No se infiere N4 integral ni N5.

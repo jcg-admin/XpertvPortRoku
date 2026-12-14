@@ -43,6 +43,6 @@ Relaciones recuperadas. No se fija cardinalidad exacta cuando la evidencia no la
      - Paquete
      - Autoridad y publicación independientes
 
-Fuentes: :doc:`/analysis/domain-dictionary`, :doc:`/channel/epochs`, :doc:`/channel/bridge_flow`, :doc:`/channel/installer_contracts`. El modelo no representa clases C# ni XML.
+Fuentes: :doc:`/analysis/domain-dictionary`, :doc:`/analysis/epochs-detail`, :doc:`/architecture/bridge-flow`, :doc:`/requirements/installer-contracts`. El modelo no representa clases C# ni XML.
 
 Fuentes PlantUML pendientes de render: ``diagrams/domain-relations.puml``.

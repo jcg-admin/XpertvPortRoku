@@ -4,7 +4,7 @@ XpertvPortRoku
 Sistema documental organizado por responsabilidad, inspirado en ehangor.
 Los modelos recuperados son candidatos salvo disposición expresa;
 la revisión integrada activa permanece en coord-0031.
-Las fuentes de detalle históricas se conservan durante la transición.
+Las fuentes de detalle se reubican por responsabilidad; Git conserva la historia.
 
 .. toctree::
    :maxdepth: 2

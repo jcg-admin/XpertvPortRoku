@@ -19,18 +19,18 @@ Actor significa rol externo que interactúa con el sistema; no es sinónimo de t
      - Fuente
    * - Usuario Roku
      - Acceder a catálogo, seleccionar, reproducir, cambiar opciones
-     - :doc:`/channel/flows`
+     - :doc:`/architecture/flows-detail`
    * - Operador Desktop
      - Seleccionar paquete y destino; consultar estado
-     - :doc:`/channel/installer_contracts`
+     - :doc:`/requirements/installer-contracts`
    * - Servicio de datos
      - Responder a solicitudes de sesión y catálogo
-     - :doc:`/channel/network`
+     - :doc:`/architecture/network`
    * - Origen multimedia
      - Entregar recursos solicitados
-     - :doc:`/channel/upstream`
+     - :doc:`/architecture/upstream`
    * - Servicio de actualización
      - Proporcionar candidatos de actualización; autoridad productiva no demostrada
-     - :doc:`/channel/ota`
+     - :doc:`/architecture/ota`
 
 Los roles de ingeniería pertenecen a gestión del proyecto. No se inventan actores comerciales ni permisos de acceso.

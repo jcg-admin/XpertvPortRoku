@@ -20,3 +20,5 @@ Modelos del problema y del comportamiento, separados de implementación.
    domain-dictionary
    domain-model
    behavior-models
+   /analysis/catalog
+   /analysis/epochs-detail

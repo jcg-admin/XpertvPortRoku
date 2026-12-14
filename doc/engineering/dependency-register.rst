@@ -30,4 +30,4 @@ La recepción de bytes, disponibilidad, licencia, instalación, uso y activació
      - Dos originales sin recibo en la población restante
      - Recepción y cualificación
 
-Total 250/287, no incluye Node anfitrión. Fuentes: :doc:`/channel/build-dependencies`, :doc:`/channel/operational-profiles`; ``research/worker03/inc-0013/A05-remaining-distributions.json``.
+Total 250/287, no incluye Node anfitrión. Fuentes: :doc:`/engineering/build-dependencies-detail`, :doc:`/engineering/operational-profiles`; ``research/worker03/inc-0013/A05-remaining-distributions.json``.

@@ -15,3 +15,4 @@ Objetivos técnicos y necesidades inferidas. No se presume validación de usuari
 
    business-objectives
    stakeholders-and-needs
+   /business/objectives-detail

@@ -21,26 +21,26 @@ Relaciones propuestas siguiendo :doc:`/knowledge-base/traceability/semantic-rela
    * - REC-01
      - MaybeLoadMoreVod / OnVodPageResp
      - F-01, nueve casos de catálogo
-     - :doc:`/channel/catalog`
+     - :doc:`/analysis/catalog`
    * - REC-02
      - OnCategoriesResp / OnRenewActive
      - F-02
-     - :doc:`/channel/catalog`
+     - :doc:`/analysis/catalog`
    * - REC-03
      - ScanAndPatchChunk / campos Task
      - T06/T07; AS01–AS04 caracterizaciones
-     - :doc:`/channel/ts_proxy`
+     - :doc:`/architecture/ts-proxy`
    * - REC-04
      - ReadVodRange
      - H04/H12/H13
-     - :doc:`/channel/duration`
+     - :doc:`/architecture/duration`
    * - REC-05
      - Admisión legacy Bridge
      - F04
-     - :doc:`/channel/session_race`
+     - :doc:`/architecture/session-race`
    * - REC-06
      - CheckGitHubUpdate y validación
      - D04 inc-0014; inc-0015 reportado
-     - :doc:`/channel/desktop_delta`
+     - :doc:`/architecture/desktop-delta`
 
 La evidencia de las últimas entregas está en :doc:`/quality/qualification-register`. La cobertura de esta matriz es seis requisitos candidatos, no cobertura de todas las rutinas.

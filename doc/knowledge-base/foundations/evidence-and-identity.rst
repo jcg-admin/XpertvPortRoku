@@ -10,4 +10,4 @@ Identidad y evidencia
 
 Una identidad SHA-256 vincula bytes; Git vincula objetos y genealogía. Ninguna de ellas acredita por sí sola comportamiento, autorización, origen editorial, firma o custodia externa. Los resultados de dobles son limitados al contrato ensayado.
 
-La diferencia entre identidad activa e histórica se expresa en :doc:`/channel/workspace-evolution`. La procedencia del original y la correspondencia de fuentes se desarrollan en :doc:`/channel/provenance`.
+La diferencia entre identidad activa e histórica se expresa en :doc:`/standards/workspace-evolution-detail`. La procedencia del original y la correspondencia de fuentes se desarrollan en :doc:`/engineering/provenance`.

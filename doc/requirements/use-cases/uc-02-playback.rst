@@ -14,6 +14,6 @@ UC-02 candidato — Reproducir contenido
 :Flujo básico: Seleccionar contenido, iniciar reproducción y consumir resultados vigentes.
 :Alternativas y excepciones: Fallback, seek, error o cancelación. La identidad de evento SK05 sigue abierta.
 :Trazabilidad: REC-03, REC-04.
-:Fuente: :doc:`/channel/player_integration`.
+:Fuente: :doc:`/architecture/player-integration`.
 
 El identificador UC es candidato y no altera identificadores históricos.

@@ -22,3 +22,6 @@ Requisitos recuperados candidatos, sin aprobación implícita.
    supplementary-specification
    use-case-model
    traceability
+   /requirements/audio-selection
+   /requirements/installer-contracts
+   /requirements/subtitle-contracts

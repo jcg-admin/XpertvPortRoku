@@ -41,3 +41,7 @@ Se conservan las fuentes y pruebas originales. Dirección debe adjudicar cualqui
 Fuentes PlantUML candidatas: ``diagrams/ts-inventory-candidate.puml`` y ``diagrams/legacy-admission-candidate.puml``. Render pendiente; no sustituyen las figuras históricas.
 
 Fuentes PlantUML pendientes de render: ``diagrams/etag-candidate.puml``, ``diagrams/update-admission-candidate.puml``.
+
+Las cuatro correcciones implementadas se describen además en los flujos
+versionados de :doc:`current-flows-persistence-and-operations`; no se
+clasifican como objetivos futuros no implementados.

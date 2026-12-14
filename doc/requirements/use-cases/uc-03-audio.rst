@@ -14,6 +14,6 @@ UC-03 candidato — Seleccionar pista
 :Flujo básico: Presentar inventario observado y confirmar opción en contexto vigente.
 :Alternativas y excepciones: Inventario vacío, cambio de productor, reordenación; política AS pendiente.
 :Trazabilidad: REC-03.
-:Fuente: :doc:`/channel/ts_proxy`.
+:Fuente: :doc:`/architecture/ts-proxy`.
 
 El identificador UC es candidato y no altera identificadores históricos.

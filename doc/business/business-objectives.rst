@@ -8,7 +8,7 @@ Objetivos y límites de negocio
 :Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
-Los objetivos O1–O3 de :doc:`/project_manager/objectives` son objetivos técnicos del proyecto, no una estrategia comercial validada. No se infieren ingresos, mercado, acuerdos ni indicadores de negocio.
+Los objetivos O1–O3 de :doc:`/business/objectives-detail` son objetivos técnicos del proyecto, no una estrategia comercial validada. No se infieren ingresos, mercado, acuerdos ni indicadores de negocio.
 
 .. list-table::
    :header-rows: 1
@@ -19,10 +19,10 @@ Los objetivos O1–O3 de :doc:`/project_manager/objectives` son objetivos técni
      - Evidencia y frontera
    * - O1
      - Mantener comportamiento y distinguir analizador, intérprete y Roku OS
-     - :doc:`/channel/flows`; pruebas físicas pendientes
+     - :doc:`/architecture/flows-detail`; pruebas físicas pendientes
    * - O2
      - Procedencia, recursos y vida de procesos
-     - :doc:`/channel/provenance`; no acredita autenticidad productiva
+     - :doc:`/engineering/provenance`; no acredita autenticidad productiva
    * - O3
      - Evidencia reproducible y continuidad
-     - :doc:`/project_manager/dashboard`; BLD07 independiente
+     - :doc:`/project-management/dashboard-detail`; BLD07 independiente

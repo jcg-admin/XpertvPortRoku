@@ -8,7 +8,7 @@ Registro efectivo de ejecución
 :Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
-La autoridad histórica del tablero se conserva en :doc:`/project_manager/dashboard`. Esta vista separa estado activo, candidato y evidencia reportada.
+La autoridad histórica del tablero se conserva en :doc:`/project-management/dashboard-detail`. Esta vista separa estado activo, candidato y evidencia reportada.
 
 .. list-table::
    :header-rows: 1

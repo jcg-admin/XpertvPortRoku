@@ -21,3 +21,5 @@ Vistas de normativa existente y propuestas de representación; no sustituyen dec
    rst-representation
    verification-and-evidence
    templates/index
+   /standards/governance-detail
+   /standards/workspace-evolution-detail

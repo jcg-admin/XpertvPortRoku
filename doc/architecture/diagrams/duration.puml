@@ -1,0 +1,34 @@
+@startuml
+' Version: 1.1.0 (local candidate)
+' Evidence: H04/H12/H13; candidato Roku inc-0015
+title Estimación VOD a partir de dos ventanas TS
+participant "Reproductor" as Player
+participant VodDurTask as T
+participant roUrlTransfer as U
+database "tmp:/" as F
+participant "Origen VOD" as O
+Player -> T: RUN(url, cabeceras, generación)
+loop cabecera (64 KiB) y cola (hasta 128 KiB)
+  T -> U: AsyncGetToFile(ruta por transferencia)
+  U -> O: GET Range
+  alt cancelación o plazo
+    T -> U: AsyncCancel()
+  else respuesta
+    O --> U: HTTP y cuerpo
+    U -> F: guardar cuerpo
+    U --> T: roUrlEvent
+    alt valores ETag visibles contradictorios (candidato H04/H12/H13)
+      T -> T: rechazar rango
+    else ETag compatibles y demás controles conformes
+      T -> F: Stat y lectura si 206 y rango válido
+    end
+    note over T,U : H11 no recupera cabeceras colapsadas
+  end
+  T -> F: DeleteFile al retornar
+  break error, discontinuidad o PTS ausente
+    T -> T: terminar sin publicar
+  end
+end
+T --> Player: duration si total y PID coinciden y delta válido
+Player -> Player: verificar nodo y generación antes de actualizar
+@enduml

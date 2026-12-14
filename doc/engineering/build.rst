@@ -1,0 +1,212 @@
+Construcción y recuperación de candidatos
+==========================================
+
+XPR-EXEC-02 · WS19 a WS24. La versión experimental 2.0.50 combina
+el SHA completo y el perfil. La evidencia se guarda en una revisión
+posterior a la entrada que identifica.
+
+.. image:: diagrams/build.svg
+   :alt: Dos clones, validación del paquete integrado y comparación binaria
+
+Recuperación desde objetos Git locales
+--------------------------------------
+
+Con los prerrequisitos de :doc:`/engineering/toolchain`, desde la raíz en Bash::
+
+   # Adjudicar e instalar los lotes necesarios según toolchain.
+   bash research/bootstrap.sh --discover dotnet_and_net48
+   # XPR_ACTIVATION y XPR_ACTIVATION_SHA256: valores adjudicados.
+   source build/env.sh
+   rev=977f4dad21ab4b706a2e883cf3ead0f6d82cc866
+   bash build/recover.sh "$rev" optimized
+   bash build/recover.sh "$rev" diagnostic
+
+La recuperación usa un clon independiente del repositorio local, sin
+consultar un remoto. Para preparar sólo las fuentes, añadir el argumento
+``prepare`` después del perfil. No equivale a construir ni a validar
+artefactos. Cada ejecución informa dónde conserva el clon y los resultados.
+Verifica las ocho huellas de build/manifests del perfil seleccionado.
+Para crear otro candidato desde una revisión limpia y confirmada::
+
+   python3 -B build/candidates.py
+   dir="dist/experimental/$(git rev-parse HEAD)-optimized"
+   python3 -B build/candidates.py --check "$dir"
+   python3 -B build/contracts.py "$dir"
+   python3 -B build/reconcile.py "$dir" > /tmp/matrix.json
+
+Usar --output con destinos nuevos en clones distintos y comparar con::
+
+   python3 -B build/candidates.py --compare "$uno" "$dos"
+
+Preparar clones independientes es responsabilidad del operador.
+Comparar dos copias del mismo resultado carece de valor probatorio.
+
+Resultados y alcance
+---------------------
+
+CC01–04, E01–04. :doc:`/engineering/provenance` identifica los cuatro originales
+ART-001 a ART-004 en N1 individualmente. :doc:`/engineering/managed-inventory` inventaría
+164 cuerpos y 8215 instrucciones. Se desensambló CIL sin convertir
+métodos completos a C# ni ejecutar originales. Se desconoce el
+compilador histórico exacto.
+
+CC05–09, E05–07. research/runs/exec02/matrix.json compara A (fuentes
+69e04d3 recompiladas con Roslyn actual y ZIP v3 de ese árbol), B
+(binarios distribuidos) y C (optimizado). A añade atributos de versión
+de prueba. Cada par muestra firmas compartidas con cuerpo coincidente
+o normalizado equivalente, seguidas de las compartidas con cambios.
+El JSON separa las altas y bajas.
+
+.. csv-table::
+   :header: Programa, A/B, A/C, B/C
+
+   Puente, 14/25, 35/11, 12/27
+   Instalador, 22/30, 45/12, 22/30
+
+N2 es parcial. :doc:`/requirements/audio-selection` recupera el sondeo y la prioridad de
+idioma conservando pistas adicionales. En B había un límite de cuatro
+y grupos separados. Queda validar esa presentación. El instalador de C
+deriva la versión del ZIP y conserva las correcciones de :doc:`/architecture/installer`.
+Las firmas incluyen métodos generados. No prueban equivalencia funcional.
+
+CC10–16, E08–13. build/profile.json selecciona C# 5, net48 y WinExe
+AnyCPU. Se extraen blobs en privado. Se actualizan manifest y dos
+etiquetas XML. El puente deja de anunciar v47 en el candidato. Ambos
+títulos identifican el experimento. Se verifican las cadenas en PE.
+El ZIP de 72 entradas usa DEFLATE 6, orden estable y fecha de 1980.
+Cambian 16 rutas respecto a v3 y 11 respecto a Manguangua. En C los
+dos nombres son alias de Channel.zip. El instalador integra sus
+1481716 bytes bajo el nombre lógico XuperTV-v3-fixed.zip.
+
+CC17–21, E14–16. Tres clones limpios de GitHub en rutas distintas
+produjeron los mismos nueve archivos optimizados, incluidas evidencias.
+Una segunda instalación del SDK reprodujo esos resultados. Dos
+construcciones diagnostic coincidieron entre sí. Comparten el ZIP con
+optimized y difieren en ambos PE al desactivar la optimización.
+Se usó un mismo anfitrión Linux. El SBOM enumera referencias directas,
+FFmpeg y Roku OS. Quedan dependencias transitivas sin fijar.
+El manifiesto registra N3 al construir. La comparación posterior
+acredita **N4 para Bridge.exe, Installer.exe, Channel.zip y cada
+alias en ambos perfiles**. Véase también research/runs/exec02/diagnostic.json.
+
+.. literalinclude:: ../../research/runs/exec02/reproducibility.json
+   :language: json
+
+CC22–25, E17 y E19. En el clon limpio 31 de 32 comprobaciones pasaron.
+compare devolvió 1 por diferencias históricas del ZIP sin estampar.
+Véanse outcomes.json, compare.log y status.json en research/runs/exec02.
+Los once controles de contracts.log rechazaron nueve archivos alterados,
+una entrada extra y un recurso diferente. :doc:`/architecture/transports`,
+:doc:`/engineering/reach` y :doc:`/quality/experiments/lab` separan el relay de medios, la escucha y
+los clientes. No se observó un túnel genérico en esos recorridos.
+
+CC26, E18. N5 sigue abierto para todos los candidatos. Antes de N6
+ejecutar los formularios en Windows aislado con servicios simulados,
+verificar selección de paquete, cancelación, fallos, reproducción y
+retiro de temporales. Validar el canal en simulación y preparar datos
+sintéticos, registro de recursos y reversión para una prueba física
+autorizada. N6 y N7 requieren decisión posterior. Se excluyen instalación,
+distribución y OTA real. Faltan derechos de redistribución por verificar.
+
+CC27–30, E20–21. Véanse :doc:`/project-management/dashboard-detail` y
+:doc:`/quality/quality-detail`. Las huellas
+identifican contenido. La autenticidad requiere una referencia confiable.
+
+Candidatos tras las correcciones de recursos
+--------------------------------------------
+
+XPR-EXEC-03 conserva 977f4da como referencia experimental y selecciona
+1d46b107e8f56407f8f8ebdc862860963d17285e para la siguiente validación.
+Se mantiene 2.0.50 experimental. El SHA completo y el perfil distinguen
+cada ejecución reproducible. Los dos perfiles de esta revisión alcanzan
+N4 en Linux para el puente, el instalador, el canal y sus alias. Véanse
+research/runs/exec03/optimized.json y diagnostic.json. En dos clones de
+GitHub coincidieron los nueve archivos por perfil, incluida la evidencia.
+No se publicó ninguno de los binarios. Desde un checkout actualizado::
+
+   source build/env.sh
+   rev=1d46b107e8f56407f8f8ebdc862860963d17285e
+   bash build/recover.sh "$rev" optimized
+   bash build/recover.sh "$rev" diagnostic
+   python3 -B build/isolation.py
+
+En cada directorio recuperado comprobar el instalador mediante
+research/installer_contracts.py con --candidate apuntando al directorio
+y --identity al SHA seguido de -optimized o -diagnostic. La comparación
+rechaza mezclar un candidato y la huella anterior. Los dos perfiles
+pasaron 39 casos cada uno con recursos reales en un arnés .NET.
+Los PE completos siguen sin probarse en Windows. Para el puente se
+ensayaron cancelación, diagnósticos voluminosos y retiro de procesos.
+Para el canal siguen pendientes la selección HLS y el reproductor real.
+N5 permanece parcial en los tres.
+
+El ensayo de aislamiento agrega al directorio temporal dos fuentes
+inválidas o más, manifiestos falsos, ZIP inválidos y un EXE señuelo.
+Compila con la lista explícita de fuentes y compara las salidas contra
+las huellas independientes. El ZIP sólo toma las rutas de canal de
+research/packages.py. No se importa el workspace durante la construcción.
+
+.. literalinclude:: ../../research/runs/exec03/isolation.log
+   :language: text
+
+Revalidación con identidad de sesión
+-------------------------------------
+
+XPR-EXEC-04. Para recuperar los dos perfiles y comprobar el resultado
+desde un clon que contenga los nuevos manifiestos::
+
+   source build/env.sh
+   rev=8d59c27ed385af220010ad872e6efe502d9154a1
+   bash build/recover.sh "$rev" optimized
+   bash build/recover.sh "$rev" diagnostic
+
+Usar la carpeta informada para cada perfil. En dist/experimental se
+puede omitir --folder si ya se generó el candidato en la ruta normal::
+
+   python3 -B research/qualification.py --profile optimized --folder "$optimizado"
+   python3 -B research/qualification.py --profile diagnostic --folder "$diagnostico"
+
+Dos clones independientes produjeron nueve archivos idénticos por perfil.
+Las comparaciones de los cinco entregables figuran en optimized.json y
+diagnostic.json bajo research/runs/exec04. N4 se mantiene para canal,
+alias y ambos PE en Linux. N5 sigue parcial. La prueba del canal ejecuta
+el módulo del ZIP en brs. La del instalador usa el recurso de cada PE en
+un arnés. El puente se ensayó por métodos con sesiones concurrentes y
+productores locales. Faltan los formularios en Windows y el reproductor
+de Roku. Las versiones experimentales 2.0.50 se distinguen por SHA y perfil.
+
+.. literalinclude:: ../../research/runs/exec04/qualification.log
+   :language: text
+
+Candidatos con proxy TS y duración
+------------------------------------
+
+XPR-EXEC-05 conserva 2.0.50 experimental. La identidad incluye revisión y
+perfil. La pareja inicial de b747458 precede al ajuste del reloj.
+Desde dos clones independientes se compararon todos los archivos por perfil,
+los 76 miembros del ZIP, XML y scripts de ambas tareas, recurso del instalador
+y alias. Por perfil pasaron 46 ventanas y 39 pruebas del instalador.
+Los rechazos de los registros contracts son alteraciones deliberadas.
+Tras aprovisionar según :doc:`/engineering/toolchain` ejecutar::
+
+   rev=9b99313eb59e4a379f64b201be2e922e60f0bf67
+   bash build/recover.sh "$rev" optimized
+   bash build/recover.sh "$rev" diagnostic
+
+Un tercer clon en 5795734 recuperó ambos perfiles. research/runs/exec05
+conserva recovery.log, optimized.json, diagnostic.json y los resultados
+de los 50 controles sobre la entrada final. Pasaron 49. compare devolvió
+1 por las diferencias históricas. N4 en Linux x86-64. N5 pendiente.
+Sólo se detectaron Microsoft.NETCore.App y Microsoft.AspNetCore.App
+8.0.34, sin Windows nativo ni Windows Forms de .NET Framework 4.8.
+No se hallaron Wine ni Mono. Faltan formularios, procesos en Windows,
+entrega de eventos y reproducción física en Roku.
+
+Ingeniería inversa y build declarativo
+--------------------------------------
+
+coord-0014 amplía explícitamente la investigación a la recuperación
+integral del proceso de construcción de ART-001 a ART-004. Las cadenas,
+perfiles, tareas BLD01--BLD07 y criterios de comparación se documentan
+en :doc:`/engineering/build-engineering`. No se modifica el procedimiento histórico
+ni se declara un nuevo N4; la vía MSBuild es candidata independiente.

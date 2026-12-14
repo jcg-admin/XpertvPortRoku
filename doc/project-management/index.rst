@@ -23,4 +23,10 @@ Dirección, continuidad y registros; autoridades históricas conservadas.
    registers/index
    succession/x01-add0001-confirmation
    succession/x01-roku-confirmation
-   /project_manager/index
+   /project-management/historical-management-index
+   /project-management/dashboard-detail
+   /project-management/lessons-learned/publication
+   /project-management/recovery-detail
+   /project-management/repository-management-detail
+   /project-management/succession/baseline
+   worker-activity-control

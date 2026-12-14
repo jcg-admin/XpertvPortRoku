@@ -11,4 +11,4 @@ Registros con identidad persistente; la autorización y la evidencia se mantiene
 .. toctree::
    :maxdepth: 1
 
-   xpr-chg-0001
+   /project-management/registers/changes/xpr-chg-0001-modular-knowledge-index

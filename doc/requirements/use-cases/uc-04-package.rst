@@ -14,6 +14,6 @@ UC-04 candidato — Preparar paquete
 :Flujo básico: Seleccionar paquete y destino; validar identidad y vigencia antes de publicar.
 :Alternativas y excepciones: Rechazar sin autoridad; resultado inc-0015 no recibido; no OTA real.
 :Trazabilidad: REC-06.
-:Fuente: :doc:`/channel/installer_contracts`.
+:Fuente: :doc:`/requirements/installer-contracts`.
 
 El identificador UC es candidato y no altera identificadores históricos.

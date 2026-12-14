@@ -19,15 +19,15 @@ La fuente permite identificar participantes funcionales y roles de proyecto; no 
      - Fuente
    * - Usuario del canal
      - Navegar y reproducir contenido; inferencia del flujo
-     - :doc:`/channel/flows`
+     - :doc:`/architecture/flows-detail`
    * - Operador del instalador y puente
      - Preparar la instalación y gestionar el servicio; inferencia
-     - :doc:`/channel/desktop`
+     - :doc:`/architecture/desktop`
    * - Dirección
      - Decisiones reservadas y autorización independiente
      - XPR-COORD-01-continuity-1.0.0
    * - Coordinación y Workers
      - Preservar genealogías y cualificar cambios
-     - :doc:`/project-management/lessons-learned/continuous-integration`
+     - :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`
 
 No se asignan requisitos aprobados a estos interesados. Los objetivos vigentes se conservan en su autoridad original.

@@ -19,20 +19,20 @@ Perspectiva del problema: el usuario solicita contenidos y reproducción; los se
      - Fuente
    * - Usuario / canal
      - Selección, navegación, reproducción y cancelación
-     - :doc:`/channel/flows`
+     - :doc:`/architecture/flows-detail`
    * - Canal / portal
      - Sesión y catálogo
-     - :doc:`/channel/network`
+     - :doc:`/architecture/network`
    * - Canal / origen
      - Listas, medios y resultados de transporte
-     - :doc:`/channel/media`
+     - :doc:`/architecture/media`
    * - Canal / puente opcional
      - Solicitud de reproducción y entrega HLS
-     - :doc:`/channel/upstream`
+     - :doc:`/architecture/upstream`
    * - Operador / instalación
      - Selección de paquete y destino
-     - :doc:`/channel/installer_contracts`
+     - :doc:`/requirements/installer-contracts`
 
-No se acredita un túnel genérico ni acceso a servicios reales. La vista de componentes existente se conserva en :doc:`/channel/baseline`.
+No se acredita un túnel genérico ni acceso a servicios reales. La vista de componentes existente se conserva en :doc:`/project-management/succession/baseline`.
 
 Fuente PlantUML candidata: ``diagrams/system-context.puml``. Render pendiente; no se declara SVG generado.

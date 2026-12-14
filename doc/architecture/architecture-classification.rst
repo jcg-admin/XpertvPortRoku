@@ -17,9 +17,9 @@ La perspectiva no es un nivel de cualificación. Un artefacto histórico puede e
    * - Perspectiva
      - Identidad y autoridad
    * - Original
-     - Artefactos ART-001–ART-004 e historia; :doc:`/channel/provenance`
+     - Artefactos ART-001–ART-004 e historia; :doc:`/engineering/provenance`
    * - Reconstruida
-     - Interpretación estática de fuente, CIL y contratos; :doc:`/channel/decompilation`
+     - Interpretación estática de fuente, CIL y contratos; :doc:`/engineering/decompilation-detail`
    * - AS-IS
      - coord-0031, xpr-integrated-0029; 988 registros activos
    * - Candidata

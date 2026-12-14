@@ -17,9 +17,9 @@ El método recupera estructura, firmas, tokens, cuerpos y relaciones sin ejecuta
    * - Actividad
      - Producto y frontera
    * - Recuperar artefactos
-     - Identidad SHA-256, procedencia, modo y revisión; :doc:`/channel/provenance`
+     - Identidad SHA-256, procedencia, modo y revisión; :doc:`/engineering/provenance`
    * - Inspeccionar código y CIL
-     - Localizadores y roles; :doc:`/channel/decompilation`; :doc:`/channel/managed`
+     - Localizadores y roles; :doc:`/engineering/decompilation-detail`; :doc:`/engineering/managed-inventory`
    * - Reconstruir comportamiento
      - Contratos, estados y secuencias; :doc:`/analysis/behavior-models`
    * - Conciliar fuente

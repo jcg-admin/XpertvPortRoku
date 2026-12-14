@@ -14,6 +14,6 @@ UC-01 candidato — Consultar catálogo
 :Flujo básico: Seleccionar sección y solicitar página; confirmar resultados válidos.
 :Alternativas y excepciones: Respuesta inválida o tardía; conservar página y descartar tarea retirada.
 :Trazabilidad: REC-01, REC-02.
-:Fuente: :doc:`/channel/catalog`.
+:Fuente: :doc:`/analysis/catalog`.
 
 El identificador UC es candidato y no altera identificadores históricos.

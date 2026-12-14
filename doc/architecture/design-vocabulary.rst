@@ -19,21 +19,21 @@ Los identificadores técnicos no sustituyen los conceptos del dominio.
      - Fuente
    * - pendingVodSeek
      - Intención de posición pendiente; no acredita identidad de intento
-     - :doc:`/channel/player_integration`
+     - :doc:`/architecture/player-integration`
    * - generation / liveGen
      - Vigencia local de trabajo
-     - :doc:`/channel/epochs`
+     - :doc:`/analysis/epochs-detail`
    * - SID
      - Identidad visible de intento Bridge, distinta de Process y generación
-     - :doc:`/channel/bridge_flow`
+     - :doc:`/architecture/bridge-flow`
    * - procLock
      - Protección de campos compartidos; retiro externo al cerrojo
-     - :doc:`/channel/bridge_flow`
+     - :doc:`/architecture/bridge-flow`
    * - detectedTracksJson / selectedAudioIdx
      - Campos de observación y selección; atomicidad no acreditada
-     - :doc:`/channel/ts_proxy`
+     - :doc:`/architecture/ts-proxy`
    * - ETag
      - Validador de entidad; duplicados colapsados no recuperables
-     - :doc:`/channel/duration`
+     - :doc:`/architecture/duration`
 
 Significado conceptual: :doc:`/analysis/domain-dictionary`.

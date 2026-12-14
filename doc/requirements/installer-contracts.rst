@@ -1,0 +1,81 @@
+Selección de paquetes y cierre de respuestas
+=============================================
+
+XPR-EXEC-03 · Instalador. En la revisión 497e95b se encontraron dos
+rutas en las que una respuesta HTTP de error quedaba sin liberar.
+En QueryDeviceInfo el resultado seguía siendo nulo. En BtnLaunch_Click
+se registraba el fallo. En ambos casos GetResponse podía lanzar una
+WebException con Response antes de entrar al bloque using. La corrección
+libera esa respuesta cuando existe y conserva el resultado anterior.
+
+La prueba compara 39 casos por revisión. Cuatro fallaron en 497e95b,
+dos por cada recurso integrado. El doble de HTTP conservaba una respuesta
+abierta por cada 503 de consulta o lanzamiento aunque el resultado visible
+era correcto. Los 39 pasaron tras la corrección, incluidos fallos sin
+respuesta, XML incompleto y éxito. El contador acredita llamadas a Dispose
+en el doble. Queda por medir la vida del transporte real en Windows.
+
+Reproducción
+-------------
+
+Preparar :doc:`/engineering/toolchain` y usar el candidato optimized de :doc:`/engineering/build`.
+Si falta en dist/experimental, ejecutar el comando de recuperación y
+usar la carpeta de resultados que contiene Installer.exe y Channel.zip
+como argumento de --candidate en ambas pruebas::
+
+   source build/env.sh
+   rev=977f4dad21ab4b706a2e883cf3ead0f6d82cc866
+   bash build/recover.sh "$rev" optimized
+   python3 -B research/installer_contracts.py --candidate "$dir" --baseline
+   python3 -B research/installer_contracts.py --candidate "$dir"
+
+El primer comando de prueba debe terminar con código 1 y exactamente
+cuatro fallos en los dos casos 503. El segundo debe devolver cero.
+research/runs/exec03/installer.log conserva los resultados y las huellas
+SHA-256 de las fuentes. El inventario común se incluye una sola vez.
+
+Conciliación
+------------
+
+* El índice del registro clasifica los 88 cuerpos de B por responsabilidad,
+  nombre y RVA. Los callbacks heredan la categoría del método que los
+  declara. Los constructores de objetos de captura se distinguen como
+  cierre léxico. La última columna remite a la comparación B/C de
+  :doc:`/engineering/build` anterior a esta corrección. Sin par significa que no existe
+  la misma firma. La clasificación de 88 cuerpos es estática.
+* dnfile lee ambos instaladores como datos y valida sus SHA-256.
+  El recurso XuperTV-v3-fixed.zip del histórico coincide con el ZIP
+  Manguangua 49. El del candidato coincide con Channel.zip 50.
+  Ambos se incrustan por separado en un arnés .NET 8. Se compila
+  también sin recurso para comprobar la versión cero y el archivo local.
+* Un ZIP externo seleccionado tiene prioridad. Cuando desaparece,
+  GetPackageBytes vuelve a usar el integrado o, en su ausencia, el local.
+  El método no actualiza la etiqueta de la pantalla. Queda decidir si
+  se debe confirmar esa sustitución antes de instalar.
+* Se comprueban persistencia de dos campos en un perfil temporal,
+  configuración parcial, nombres alternos del dispositivo, indicador
+  de modo de desarrollo, inferencia de video y resumen de respuesta.
+  Los transportes y la cola de trabajo se sustituyen por dobles en memoria.
+  El caso de lanzamiento nunca envía órdenes a un televisor.
+
+N5 sigue parcial. Faltan la interfaz y concurrencia reales de Windows,
+el cierre durante operaciones en curso y la limpieza del ZIP temporal
+de actualización. Se mantienen las pruebas de :doc:`/architecture/installer` para
+comparación de versiones y tratamiento de errores de actualización.
+No se ejecutaron los instaladores, una actualización OTA ni un despliegue.
+
+Reverificación independiente de recurso y pendientes de ciclo de vida
+-------------------------------------------------------------------
+
+El recurso CLR único del instalador histórico coincide byte a byte con
+XuperTV-vManguangua-fixed.zip. El CRC de todas las entradas pasó y el
+manifiesto integrado declara build_version 49. El oráculo Python rechazó
+versiones inválidas, desbordamiento y ZIP corrupto; no sustituye el método
+C# ReadEmbeddedBuildVersion.
+
+Se identificaron dos rutas para pruebas dirigidas: RetireDownload descarta
+la identidad de la ruta aun cuando falla la eliminación; PostPluginInstall
+cierra el StreamReader de la respuesta HTTP excepcional, pero no muestra
+un using explícito para la respuesta como en el camino exitoso. Deben
+reproducirse con inyección de fallas y observación de recursos; no se
+declaran fugas confirmadas. Véase ``research/worker02/windows-native.rst``.
