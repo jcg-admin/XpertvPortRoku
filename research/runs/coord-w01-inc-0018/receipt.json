@@ -1,0 +1,62 @@
+{
+  "control": "XPR-COORD-RECEIPT-W01-0018",
+  "verdict": "RECEIVED_AND_REPRODUCED_CANDIDATE_EVIDENCE",
+  "worker_checkpoint": "9eceb88be161890665d47d53319ee991c1ee71dd",
+  "checkpoint_id": "worker-01-inc-0018",
+  "parent": "cca24c246f7980c19be9d64c715532a2c3b07893",
+  "head": "9eceb88be161890665d47d53319ee991c1ee71dd",
+  "tree": "f13b9847143c561f357a342effe12b52b0a92543",
+  "authentic_commits": [
+    "cb39196cfd412079ae254ce7f6310dc7879bdeca",
+    "d5c8cd5ab2c7a86a16d461466690dcbac5860406",
+    "9eceb88be161890665d47d53319ee991c1ee71dd"
+  ],
+  "originals": [
+    {
+      "name": "worker-01-inc-0018.bundle",
+      "bytes": 33982,
+      "sha256": "cc8a6d68cc21d013f2289b3597a0e1fe79ed398cc4006efee3829430048acd6d"
+    },
+    {
+      "name": "xpr-worker-01-inc-0018-delta.tar.xz",
+      "bytes": 49744,
+      "sha256": "3a6ded783767ccaa76a43f2d8f0991b32f0188d4c02e621a253965df66136521"
+    },
+    {
+      "name": "xpr-worker-01-inc-0018-verification.json",
+      "bytes": 1265,
+      "sha256": "2165006e1322b8d09152e05b6f8ca30cde209e45daa58fc26efb061cb52d352b"
+    }
+  ],
+  "assignment_verified": true,
+  "authority_verified": true,
+  "qualification_authority": {
+    "id": "XPR-COORD-W01-QUALIFICATION-0001",
+    "version": "1.0.0",
+    "control": "XPR-COORD-RECEIPT-W01-0017",
+    "source": "communication in current chat; no separate attachment",
+    "verdict_parent": "RECEIVED_AND_REPRODUCED_CANDIDATE_EVIDENCE"
+  },
+  "legacy_metadata_discrepancy": "instruction_sha256 historical 1.0.1 retained; build_authority identifies continuity 1.0.0",
+  "postimages": 38,
+  "checksums": 6,
+  "workspace_records": 35,
+  "manifest_files": 3,
+  "files": 1172,
+  "reachable_commits": 82,
+  "product_changes": 0,
+  "active_path_filter_pass": 38,
+  "previous_contracts_preserved": 2,
+  "previous_observations_preserved": 5,
+  "new_contracts_reproduced": 3,
+  "new_observations_reproduced": 10,
+  "additional_coordinator_observations": 2,
+  "adjudication": {
+    "F09": "accepted bounded characterization: no explicit successor close in synthetic stop-return path, no native leak claim",
+    "F10": "accepted: explicit current empty error callback differs from ready=false; native causality and STOP completion open",
+    "F11": "accepted: current node and generation guard positive result; not subsequent validity or actual playback",
+    "F12": "new bounded observation: repeated identical positive result calls PlayUrl twice; different positive SID on same node/generation replaces prior SID; no native reachability or policy claim"
+  },
+  "custody": "three originals recovered; ACL exclusivity not auditable",
+  "scope": "Candidate evidence only. Active reference and BLD07 unchanged. No protocol change or native execution."
+}

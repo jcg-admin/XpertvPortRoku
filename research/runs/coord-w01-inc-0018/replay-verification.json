@@ -1,0 +1,41 @@
+{
+  "runtime": "brs 0.45.0 (previously verified private runtime)",
+  "previous_contracts": 2,
+  "previous_scenarios": 5,
+  "prior_commit": "d5c8cd5ab2c7a86a16d461466690dcbac5860406",
+  "prior_paths_verified": 23,
+  "new_contracts": 3,
+  "new_scenarios": 10,
+  "byte_identical": [
+    {
+      "name": "boundary.brs",
+      "sha256": "76d8c4fccc0828d5d886ed6ceb388fe53bfa42408f52aef360a3c399597175f3"
+    },
+    {
+      "name": "source.json",
+      "sha256": "137b9a1255bc438dfb6a7da22119d98ea72bd8f994686d02951a3399c14e62bf"
+    },
+    {
+      "name": "execution.raw.b64",
+      "sha256": "f3fa2adf055f9c712d9038e6506aa2e10f01d62983d77798183374584d681639"
+    },
+    {
+      "name": "execution.log",
+      "sha256": "1e2bee769ac70708546099edf896fc329173d4016ca4d075f88847decac38632"
+    },
+    {
+      "name": "execution.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "execution.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "result.json",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62"
+    }
+  ],
+  "clean_replay": true,
+  "additional_observations": 2
+}

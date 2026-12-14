@@ -1,0 +1,38 @@
+{
+  "scope": "Explicit sequential callback invocation using exact extracted routine and worker doubles; not native scheduling, delivery, or policy.",
+  "source_sha256": "76d8c4fccc0828d5d886ed6ceb388fe53bfa42408f52aef360a3c399597175f3",
+  "generated_sha256": "f5bc3bf7e1cd1abeb7b482d09400f70e7689ddf32145d4cf77b8c6acb0840e63",
+  "exit": 0,
+  "observations": [
+    {
+      "id": "duplicate",
+      "playingBridge": true,
+      "plays": [
+        {
+          "format": "hls",
+          "url": "http://synthetic.invalid/first"
+        },
+        {
+          "format": "hls",
+          "url": "http://synthetic.invalid/first"
+        }
+      ],
+      "sid": "first-sid"
+    },
+    {
+      "id": "different",
+      "playingBridge": true,
+      "plays": [
+        {
+          "format": "hls",
+          "url": "http://synthetic.invalid/first"
+        },
+        {
+          "format": "hls",
+          "url": "http://synthetic.invalid/second"
+        }
+      ],
+      "sid": "second-sid"
+    }
+  ]
+}

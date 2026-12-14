@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "worker_id": "XPR-WORKER-01",
+  "coordinator_id": "XPR-COORD-01",
+  "local_checkpoint": "worker-01-inc-0018",
+  "state": "partial_pending_coordinator_acceptance_private_custody",
+  "assignment_id": "XPR-W01-A0001",
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "instruction_version": "1.0.1",
+  "instruction_sha256": "3fecf376f68b6f3dbffd419ec226a98c2148a7ca8a6cda49448a85a2e530c778",
+  "lesson_sha256": "c73ef0e76d856acb7aa56587c731a63c656a2e253097659b802efe58233e7a04",
+  "historical_baseline": {
+    "id": "xpr-base-0001",
+    "head": "1c03939ffd9e06398843fd80c1218ef7a98b277f"
+  },
+  "adenda_sha256": "6062bd22bf0091d5f1173a38c617451a7a7ad1a2480ab75d0667ff2b6d4e51c4",
+  "direction_review_sha256": "33ea66fa899608d06627b40d87c06dea043e733058d1c14ead0fe47d5f95b1d9",
+  "parent_local_checkpoint": "worker-01-inc-0017",
+  "parent_archive_sha256": "1d5ceba874069603a9433052064add23dc0f410cd0b0da3e4b0388214869a6e5",
+  "parent_git_head": "cca24c246f7980c19be9d64c715532a2c3b07893",
+  "git_head": "9eceb88be161890665d47d53319ee991c1ee71dd",
+  "git_tree": "f13b9847143c561f357a342effe12b52b0a92543",
+  "change_counts": {
+    "add": 38,
+    "modify": 0,
+    "delete": 0
+  },
+  "canonical": false,
+  "integrated_reference": {
+    "id": "xpr-integrated-0029",
+    "head": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "tree": "4e6214b6369f78540a16a0b32988fffae8448617",
+    "checkpoint": "coord-0031",
+    "archive_sha256": "d872bd8a381cba05f0aef32d7a80a76d3ab010a6a53c2b448290513c16ce3cd7",
+    "verification": "prior verified recovery retained; HEAD and policy identity reconfirmed",
+    "verified_paths": 1926,
+    "full_recovery": true
+  },
+  "work_units": [
+    {
+      "id": "R01",
+      "state": "partially_verified",
+      "evidence": "Previous evidence preserved; see research/worker01/inc-0018 results P3/P4 and p5-p7; no new production modification",
+      "remaining": "Native producer identity and delayed delivery",
+      "physical": "not authorized"
+    },
+    {
+      "id": "R02",
+      "state": "partially_verified",
+      "evidence": "Previous evidence preserved; see research/worker01/inc-0018 results P3/P4 and p5-p7; no new production modification",
+      "remaining": "Seek intent provenance/restoration policy reserved; B1 tests positive response fencing.",
+      "physical": "not authorized"
+    },
+    {
+      "id": "R03",
+      "state": "partially_verified",
+      "evidence": "Previous evidence preserved; see research/worker01/inc-0018 results P3/P4 and p5-p7; no new production modification",
+      "remaining": "Result identity and inventory policy reserved; P6 distinguishes ready=false and current error.",
+      "physical": "not authorized"
+    },
+    {
+      "id": "R04",
+      "state": "partially_verified",
+      "evidence": "Previous evidence preserved; see research/worker01/inc-0018 results P3/P4 and p5-p7; no new production modification",
+      "remaining": "Native socket lifetime, actual network delivery and native notification correlation.",
+      "physical": "not authorized"
+    },
+    {
+      "id": "R05",
+      "state": "partially_verified",
+      "evidence": "Previous evidence preserved; see research/worker01/inc-0018 results P3/P4 and p5-p7; no new production modification",
+      "remaining": "Continuity across producers; A02–A05 direct and A09 unchanged",
+      "physical": "not authorized"
+    }
+  ],
+  "products": {
+    "research/worker01/inc-0018/contract.json": "research/worker01/inc-0018/contract.json",
+    "research/worker01/inc-0018/evaluate.py": "research/worker01/inc-0018/evaluate.py",
+    "research/worker01/inc-0018/execution.err": "research/worker01/inc-0018/execution.err",
+    "research/worker01/inc-0018/execution.exit": "research/worker01/inc-0018/execution.exit",
+    "research/worker01/inc-0018/execution.log": "research/worker01/inc-0018/execution.log",
+    "research/worker01/inc-0018/fixture.brs.txt": "research/worker01/inc-0018/fixture.brs.txt",
+    "research/worker01/inc-0018/p4/contract.json": "research/worker01/inc-0018/p4/contract.json",
+    "research/worker01/inc-0018/p4/evaluate.py": "research/worker01/inc-0018/p4/evaluate.py",
+    "research/worker01/inc-0018/p4/execution.err": "research/worker01/inc-0018/p4/execution.err",
+    "research/worker01/inc-0018/p4/execution.exit": "research/worker01/inc-0018/p4/execution.exit",
+    "research/worker01/inc-0018/p4/execution.log": "research/worker01/inc-0018/p4/execution.log",
+    "research/worker01/inc-0018/p4/fixture.brs.txt": "research/worker01/inc-0018/p4/fixture.brs.txt",
+    "research/worker01/inc-0018/p4/manifest.json": "research/worker01/inc-0018/p4/manifest.json",
+    "research/worker01/inc-0018/p4/prepare.py": "research/worker01/inc-0018/p4/prepare.py",
+    "research/worker01/inc-0018/p4/qualification.rst": "research/worker01/inc-0018/p4/qualification.rst",
+    "research/worker01/inc-0018/p4/result.json": "research/worker01/inc-0018/p4/result.json",
+    "research/worker01/inc-0018/p4/serve.brs": "research/worker01/inc-0018/p4/serve.brs",
+    "research/worker01/inc-0018/p4/source.json": "research/worker01/inc-0018/p4/source.json",
+    "research/worker01/inc-0018/p5-p7/backlog.json": "research/worker01/inc-0018/p5-p7/backlog.json",
+    "research/worker01/inc-0018/p5-p7/boundary.brs": "research/worker01/inc-0018/p5-p7/boundary.brs",
+    "research/worker01/inc-0018/p5-p7/contract.json": "research/worker01/inc-0018/p5-p7/contract.json",
+    "research/worker01/inc-0018/p5-p7/evaluate.py": "research/worker01/inc-0018/p5-p7/evaluate.py",
+    "research/worker01/inc-0018/p5-p7/execute.py": "research/worker01/inc-0018/p5-p7/execute.py",
+    "research/worker01/inc-0018/p5-p7/execution.err": "research/worker01/inc-0018/p5-p7/execution.err",
+    "research/worker01/inc-0018/p5-p7/execution.exit": "research/worker01/inc-0018/p5-p7/execution.exit",
+    "research/worker01/inc-0018/p5-p7/execution.log": "research/worker01/inc-0018/p5-p7/execution.log",
+    "research/worker01/inc-0018/p5-p7/execution.raw.b64": "research/worker01/inc-0018/p5-p7/execution.raw.b64",
+    "research/worker01/inc-0018/p5-p7/fixture.brs.txt": "research/worker01/inc-0018/p5-p7/fixture.brs.txt",
+    "research/worker01/inc-0018/p5-p7/manifest.json": "research/worker01/inc-0018/p5-p7/manifest.json",
+    "research/worker01/inc-0018/p5-p7/prepare.py": "research/worker01/inc-0018/p5-p7/prepare.py",
+    "research/worker01/inc-0018/p5-p7/qualification.rst": "research/worker01/inc-0018/p5-p7/qualification.rst",
+    "research/worker01/inc-0018/p5-p7/result.json": "research/worker01/inc-0018/p5-p7/result.json",
+    "research/worker01/inc-0018/p5-p7/source.json": "research/worker01/inc-0018/p5-p7/source.json",
+    "research/worker01/inc-0018/prepare.py": "research/worker01/inc-0018/prepare.py",
+    "research/worker01/inc-0018/qualification.rst": "research/worker01/inc-0018/qualification.rst",
+    "research/worker01/inc-0018/replacement.brs": "research/worker01/inc-0018/replacement.brs",
+    "research/worker01/inc-0018/result.json": "research/worker01/inc-0018/result.json",
+    "research/worker01/inc-0018/workspace-record.json": "research/worker01/inc-0018/workspace-record.json"
+  },
+  "verification": {
+    "contracts_executed": 5,
+    "observation_records": 15,
+    "characterized": 5,
+    "new_product_red": 0,
+    "production_changes": 0,
+    "programs": 3,
+    "previous_candidate_contracts_reproduced_by_coordinator": 2,
+    "new_contracts_executed_and_replayed": 3,
+    "new_observations_replayed": 10,
+    "workspace_candidate_records": 35,
+    "bld07_active_activities": 12,
+    "bld07_active_records": 988,
+    "independent_replay_new_contracts": true,
+    "git_gate_commit_msg": true
+  },
+  "binding_acknowledgment": "Existing adjudication preserved; no new round of agreement; X01 disabled.",
+  "dependencies": [
+    {
+      "id": "X01",
+      "state": "open_disabled"
+    },
+    {
+      "id": "X02",
+      "state": "open_p0_remaining_components",
+      "brs": "0.45.0 privately restored from verified originals; prior installation absent; no acquisitions",
+      "bsc": "not rerun, no production change"
+    },
+    {
+      "id": "X03",
+      "state": "open_reserved"
+    },
+    {
+      "id": "BLD07",
+      "state": "active_identity_verified; 35 records candidate not authorized"
+    },
+    {
+      "id": "G02",
+      "state": "remote_publication_blocked_no_origin_local_commit_permitted"
+    }
+  ],
+  "limitations": [
+    "P3/P4 reproduced by Coordinator, not rerun for receipt.",
+    "P5 uses exact outer loop and double of ServeClient/ProxyWait; not complete RunTsProxy.",
+    "P6 and B1 use injected events and effect doubles; native notification and delivery not demonstrated.",
+    "No new product RED or production change. BLD07 admission pending.",
+    "First invocation used wrong root; corrected. Raw stdout preserved in reversible base64; normalized log removes trailing spaces."
+  ],
+  "native_authorities": {
+    "XPR-W01-NATIVE-0011-01.md": "d156a305c953ccd0933461f0782a2f496049401a52afbdaf4754da9bf392ad03",
+    "XPR-X02-NATIVE-0011-01.md": "d526046fef33c07fa27742897e57637c6a5b8b3e275bd92f81994fc032cb2e9c"
+  },
+  "profile_authorities": {
+    "XPR-W01-PROFILES-0012-01.md": "87af3a93ae0d2b25f79074ae08ff8ce275d5a92e0cc852d6abe67d3cf329d29c",
+    "XPR-X02-PROFILES-0001.json": "dc9135419e8cf3b99cfd54ddf2ccd8efcee0545775e5cd8e014c8a3648f1f814"
+  },
+  "build_authority": {
+    "id": "XPR-WORKER-01-continuity",
+    "version": "1.0.0",
+    "sha256": "c27a712c3580ba857481327f697c0e8d1b94ab027669722abdc057af95b86d73",
+    "previous_effective": {
+      "id": "XPR-W01-BUILD-0031-01",
+      "version": "1.0.1",
+      "sha256": "67bd5a0bdc25379ec5ae22d7f78ed61ea6c504470f2574d1f5ce310381ed9280"
+    }
+  },
+  "build_tasks": [
+    {
+      "id": "BLD01",
+      "state": "historical_preserved_no_repeat"
+    },
+    {
+      "id": "BLD04",
+      "state": "prior_authorization_preserved"
+    },
+    {
+      "id": "BLD07",
+      "state": "prior_verified_coord_0031_identity_reconfirmed_only",
+      "activities": 12,
+      "records": 988
+    }
+  ],
+  "qualification_authority": {
+    "id": "XPR-COORD-W01-QUALIFICATION-0001",
+    "version": "1.0.0",
+    "control": "XPR-COORD-RECEIPT-W01-0017",
+    "source": "communication in current chat; no separate attachment",
+    "verdict_parent": "RECEIVED_AND_REPRODUCED_CANDIDATE_EVIDENCE"
+  }
+}
