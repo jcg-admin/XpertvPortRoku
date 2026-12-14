@@ -448,3 +448,15 @@ admisiones PE32 v2. Los 682 registros CIL coinciden con Roslyn;
 las huellas de los PE completos difieren. No se modifica el SDK
 ni se fabrican assets. No se acredita ejecución Windows nativa.
 Consultar ``research/runs/coord-0030/disposition.json``.
+
+
+Observación documental XPR-TSK-ASIS-D01-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Se conserva el denominador histórico de 164 métodos y 27 prioridades L5. La identidad de la fuente privada no sustituye la huella CIL del original.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D01-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

@@ -43,3 +43,19 @@ cualificación con tareas independientes; las obligaciones residuales
 se refinan con Plan-Execute-RePlan. La adjudicación AS-IS, el render y
 los controles nativos aún no están cerrados; el diseño TO-BE y la
 retirada de componentes se condicionan a esa adjudicación.
+
+
+Recepción de la primera oleada AS-IS
+------------------------------------
+
+Worker-01 inc-0021 y Worker-02 inc-0019 fueron recuperados desde su
+custodia original. La recepción verifica 191 postimágenes, 167 entradas
+de manifiestos por tarea, 117 impactos documentales y 40 aplicaciones
+individuales de propuestas. Se consolidan 30 propuestas RST como notas
+candidatas acotadas a sus fuentes; los diez modelos PlantUML requieren
+conciliación y render. Las 77 propuestas sin cambio se conservan para
+revisión transversal. Las veinte tareas permanecen awaiting_review;
+no se declaran aceptadas por integridad documental ni por validación
+estructural. El registro de recepción conserva los hallazgos, límites,
+propuestas y revisiones. Worker-03 continúa fuera de esta recepción.
+No se autoriza todavía transición ni cambio de Assignment.

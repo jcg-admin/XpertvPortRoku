@@ -31,3 +31,15 @@ La recepción de bytes, disponibilidad, licencia, instalación, uso y activació
      - Recepción y cualificación
 
 Total 250/287, no incluye Node anfitrión. Fuentes: :doc:`/engineering/build-dependencies-detail`, :doc:`/engineering/operational-profiles`; ``.agents/workspace/build-engineering/runs/provisioning-inc-0013/A05-remaining-distributions.json``.
+
+
+Observación documental XPR-TSK-ASIS-D03-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Registrar discrepancia estática de encoder: DetectEncoder puede devolver h264_amf, pero LaunchTranscode cae en rama libx264 salvo qsv o nvenc. Propuesta Spike de identidad efectiva del encoder, no corrección TO-BE.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D03-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

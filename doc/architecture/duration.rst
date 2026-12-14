@@ -123,3 +123,24 @@ observaciones anteriores y [90,0,0] inter-respuesta. Los dobles no
 acreditan representación nativa de cabeceras ni identidad fuerte;
 93 s permanece una estimación de muestras PTS extremas.
 Véase ``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0015/qualification-results.json``.
+
+
+Separación de entidad, PTS y estimación — conciliación AS-IS
+------------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+RunVodDur usa la muestra inicial (0–65535) y la final (hasta 131072 bytes),
+compara total y validadores explícitos no vacíos, y obtiene PTS extremos del
+mismo PID. ReadVodRange y VodRangeTotal comprueban 206, Content-Range y
+tamaño; el mapa de cabeceras puede haber colapsado valores antes de
+observarlos. Inc-0015 es la revisión de las 13 observaciones H01–H13,
+posterior a la corrección inter-respuesta de inc-0013.
+
+ExtractPtsFromTs rechaza discontinuidades visibles en los paquetes
+examinados, no en el tramo intermedio. VodPtsSeconds descarta el retroceso y
+aplica límites existentes al delta de 90 kHz. El fixture unsampled-pts (PID
+256, 3600/8456400) produjo 93 s, una estimación de muestras, no duración de
+presentación. No se impone nueva política para ETag fuerte, débil o ausente.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R04-01``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

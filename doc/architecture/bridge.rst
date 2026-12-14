@@ -25,3 +25,15 @@ D-05 requiere observar el plazo del cliente y el proceso del servidor
 durante cambios rápidos. No se ejercitó HTTP real ni el planificador.
 
 .. literalinclude:: ../../research/runs/bridge.log
+
+
+Observación documental XPR-TSK-ASIS-D02-02
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Separar desvinculación bajo procLock, terminación/Dispose fuera del lock, limpieza diferida y transporte HTTP. La respuesta retenida es resultado de una operación, no prueba de vigencia.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D02-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

@@ -584,6 +584,12 @@
       "purpose": "Preparación de PBI, tareas y contexto de sólo lectura",
       "disposition": "candidate_17_contracts_pass_no_authority",
       "sha256": "8e89580a8224ef8e2a79d3f61d6998a1f744e7e9f24ae754bbe1049986861d92"
+    },
+    {
+      "path": ".agents/tools/execution_state.py",
+      "purpose": "Validar estado y referencias PBI/tarea sin autoridad",
+      "disposition": "candidate_schema_pbi_reconciliation",
+      "sha256": "f88bf58db59724a7a32fd5b8cedb12ca543b7312a9767eb5c8ee17aa72b84072"
     }
   ]
 }

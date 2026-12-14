@@ -149,3 +149,25 @@ ante error vigente y solicita fallback existente. No se acredita entrega
 nativa ni continuidad audible. AT03 no demuestra atomicidad: índice y
 JSON siguen separados. Identidades, secuencias y observaciones en
 ``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json``.
+
+
+Propiedad de recursos y frontera de notificaciones — conciliación AS-IS
+-----------------------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+RunTsProxy posee el listener, cierra el cliente servido y consume el sucesor
+devuelto por ServeClient mientras continúa el ciclo. PendingProxyClient
+cierra candidatos que no satisfacen la ruta vigente. ServeClient cierra su
+conexión de origen al terminar StreamAndPatch y en las ramas observadas de
+error. En P5, una detención inyectada al retornar un sucesor interrumpe su
+servicio sin una llamada explícita de cierre sobre éste. No se acredita fuga
+ni alcanzabilidad nativa.
+
+StopTsProxy solicita stopReq/STOP y retira observadores y referencia; no
+confirma finalización. P6 distingue una invocación explícita de
+OnTsProxyError con error vacío vigente (retiro, invalidación y registro de
+PlayUrl directo) de ready=false (sin esos efectos). No se acredita emisión
+causal de la notificación.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R03-01``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

@@ -34,3 +34,15 @@ Se separan estados del dominio, vigencia de una ejecución, observaciones y resu
      - :doc:`/architecture/desktop-delta`; inc-0015 solo reportado
 
 Los estados exactos de implementación y los escenarios de excepción se describen en arquitectura y requisitos. No se inventan transiciones para completar un modelo.
+
+
+Observación documental XPR-TSK-ASIS-D05-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Modelo AS-IS: evento UI, trabajo en ThreadPool, callback por BeginInvoke, efecto del propietario y cierre físico son estados distintos; no equiparar ejecución CoreCLR a despacho nativo WinForms.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D05-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

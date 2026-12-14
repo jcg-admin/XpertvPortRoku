@@ -56,3 +56,15 @@ Para cerrar T07 se requiere localizar las fuentes correspondientes,
 reconstruir con versiones de compilador y recursos documentadas y probar
 en Windows aislado la selección de dos pistas sintéticas, la actualización
 simulada y la liberación de procesos. La causa de la divergencia sigue abierta.
+
+
+Observación documental XPR-TSK-ASIS-D05-02
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Conservar los cinco arneses históricos y N01–N08 por revisión exacta y perfil. Los ensayos CoreCLR y compilaciones net48 previas sólo cubren sus respectivos medios; ninguna ejecución nativa en esta oleada.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D05-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

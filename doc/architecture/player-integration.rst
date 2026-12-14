@@ -136,3 +136,27 @@ AS03 conserva objetivo manual al reemplazar productor, sin demostrar
 identidad de pista. AS04 exige nuevo OK para distinto serial incluso si
 la lista coincide. No se cambia interfaz ni selección. Véase evidencia
 ``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json``.
+
+
+Frontera de intención de seek y playing — conciliación AS-IS
+------------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+TryStartVodViaBridge consume pendingVodSeek al formar startSec, antes de
+obtener el resultado. El error vigente no restaura por sí mismo esa
+intención. SwitchVodVariantByIndex conserva CurPos bajo su condición actual;
+OnVideoState consume un pendiente positivo al observar playing en modo VOD.
+El estado observado, la escritura de seek y su aplicación efectiva son
+distintos.
+
+F01/F02 y F17 delimitan el consumo anticipado: S1 observa playing antes del
+nuevo lanzamiento; B3 cerca el resultado Bridge retirado pero el playing de
+otro nodo inyectado consume el seek sobre el Video actual. En B3 la
+intención 31 es preparada y LaunchVodStream se invoca explícitamente, sin
+disparar el Timer. No se acredita alcanzabilidad nativa ni se decide
+restauración de seek. OnControlChanged incrementa generaciones y solicita
+STOP, mientras RetireVodSelection puede retirar un propietario sin cambiar
+generation.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R02-02``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

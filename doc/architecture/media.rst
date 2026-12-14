@@ -29,3 +29,15 @@ Hallazgos y regresiones propuestas
 **M-02 · Secuencia HLS, limitación confirmada en código.** R:132–192. Procesar en IngestManifest una lista local con segmentos 10.ts y 11.ts separados por #EXT-X-DISCONTINUITY. Se espera conservar el cambio de línea temporal. Tras el primer segmento, la rama de etiquetas #EXT-X- descarta la marca sin agregarla al bloque pendiente. Puede afectar sincronización al cambiar de fuente. Confianza alta en la omisión, efecto audiovisual pendiente. Conservar etiquetas por segmento y verificar que la salida contenga exactamente una marca antes de 11.ts en ventanas superpuestas.
 
 M-01 sigue pendiente. En M-02, audit.py ejecutó dos ingestas idénticas en brs y comprobó que se conservan dos segmentos sin la marca intermedia. Falta probar ventanas desplazadas y el reproductor. Registrar únicamente generación, estado, conteos y tiempos. Evitar capturar URLs de reproducción impresas por P:697, 1270.
+
+
+Observación documental XPR-TSK-ASIS-D03-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+La fuente Bridge de inc-0018 usa FFmpeg para sondeo stderr y transcodificación H.264/AAC; FFprobe es instrumento de cualificación, no la llamada del sondeo productivo. TsAudioProxy privado modifica selección PMT/PID, no acredita recodificación.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D03-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

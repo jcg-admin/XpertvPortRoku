@@ -126,3 +126,15 @@ reflexión. Las relaciones anteriores son reconstrucciones estáticas.
 Las pruebas de :doc:`/architecture/transports` y :doc:`/architecture/pipes` cubren subconjuntos en el
 laboratorio. Quedan pendientes cierre durante preparación y ejecución
 del bucle gráfico en Windows.
+
+
+Observación documental XPR-TSK-ASIS-D02-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Distinguir generación Roku (BridgeTask y OnBridgeSessionResult), época Bridge y SID. La respuesta 200 puede identificar un resultado retenido; no concede propiedad vigente. STOP sin SID es legacy y no identifica al dueño.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D02-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

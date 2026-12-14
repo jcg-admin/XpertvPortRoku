@@ -1,0 +1,15 @@
+test_as_is (test_execution_state.ExecutionStateTests.test_as_is) ... ok
+test_infrastructure (test_execution_state.ExecutionStateTests.test_infrastructure) ... ok
+test_invalid_namespace (test_execution_state.ExecutionStateTests.test_invalid_namespace) ... ok
+test_mismatched_task (test_execution_state.ExecutionStateTests.test_mismatched_task) ... ok
+test_no_adjudication (test_execution_state.ExecutionStateTests.test_no_adjudication) ... ok
+test_old_workflow_version_unchanged (test_execution_state.ExecutionStateTests.test_old_workflow_version_unchanged) ... ok
+test_relink_to_infrastructure (test_execution_state.ExecutionStateTests.test_relink_to_infrastructure) ... ok
+test_unexpected_field (test_execution_state.ExecutionStateTests.test_unexpected_field) ... ok
+test_unknown_infrastructure (test_execution_state.ExecutionStateTests.test_unknown_infrastructure) ... ok
+test_wrong_agent (test_execution_state.ExecutionStateTests.test_wrong_agent) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.010s
+
+OK

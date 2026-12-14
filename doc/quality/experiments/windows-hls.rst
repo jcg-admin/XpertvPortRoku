@@ -115,3 +115,24 @@ atrasadas, rotación, repetición de URI, ausencia de secuencia y cambio
 al segundo candidato después de tres descargas sin datos.
 
 .. literalinclude:: ../../../research/runs/identity_green.log
+
+
+Frontera de la recuperación documentada — conciliación AS-IS
+------------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+La evidencia preservada de inc-0013 registra 31 ventanas correctas, nueve
+escenarios actuales de restart y 14 ventanas lógicas en epochs. En el
+prefijo atraso/reinicio hasta 20 s las salidas coinciden; sustituir la tarea
+en ese instante también admite secuencias bajas en la historia atrasada. No
+se deduce un umbral de reinicio ni se confunde el plazo de vigilancia de
+Video con identidad del origen.
+
+Queda pendiente separar el oráculo del ensamblador (bloques, secuencia,
+marcas), el de admisión del callback (nodo, generación, estado) y el de
+entrega física (reproducción y cierre). Las muestras existentes no acreditan
+rotación de claves, mapas de inicialización, contadores extremos o
+terminación del listener.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R01-02``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

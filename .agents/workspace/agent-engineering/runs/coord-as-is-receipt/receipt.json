@@ -1,0 +1,3081 @@
+{
+  "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "workers": {
+    "1": {
+      "head": "61fa6c325b11be443ef65905b2a55344b189a554",
+      "tree": "c69234b5f79152b19c91ec836562f94a6b1f4ee5",
+      "parent": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "changes": 87,
+      "preimages": 4,
+      "task_manifest_entries": 73,
+      "tasks": 10,
+      "dependencies": 5,
+      "findings": 30,
+      "documentation_impacts": 62,
+      "dispositions": {
+        "NO_CHANGE_JUSTIFIED": 49,
+        "PATCH_PROPOSED": 13
+      },
+      "source_reference_checks": 85,
+      "historical_evidence_checks": 37,
+      "routine_comparisons": 84,
+      "routine_equal": 83,
+      "scope": "PASS",
+      "git_fsck": "PASS",
+      "append_records_verified": 83,
+      "predecessor_manifest_hashes_verified": 5
+    },
+    "2": {
+      "head": "d5543471f4a00c3492477cdc50159e808310f761",
+      "tree": "71d51d42a9f9bcf1fbaa2d69340b731284a09493",
+      "parent": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "changes": 104,
+      "preimages": 0,
+      "task_manifest_entries": 94,
+      "tasks": 10,
+      "dependencies": 5,
+      "findings": 23,
+      "documentation_impacts": 55,
+      "dispositions": {
+        "PATCH_PROPOSED": 27,
+        "NO_CHANGE_JUSTIFIED": 28
+      },
+      "source_reference_checks": 45,
+      "historical_evidence_checks": 0,
+      "routine_comparisons": 0,
+      "routine_equal": 0,
+      "scope": "PASS",
+      "git_fsck": "PASS",
+      "historical_method_rows_matched": 164,
+      "L5": 130,
+      "L6": 34,
+      "priority_L5": 27,
+      "predecessor_manifest_hashes_verified": 5
+    }
+  },
+  "patches": [
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "target": "doc/architecture/audio.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/patch-02.diff",
+      "sha256": "ee619c3d7dfcd78c7db9a473512933611b338b491c8276b3917755f125cc35f9",
+      "preimage": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+      "postimage": "8f3259afc9e170bf1987a9aeb139e71bd97ae5533a9c9661a592d6ee246ae257",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "target": "doc/requirements/audio-selection.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/patch-03.diff",
+      "sha256": "375159f05a85b2b88bdedacfeb56060b7219471ed3bb60169277b94243da5e38",
+      "preimage": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+      "postimage": "8b67d8bb776d3fe0423256c5758de82e562bbb27c6fb2812e280857aa0761e41",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "target": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/patch-06.diff",
+      "sha256": "e80528c72e935dd229cdf0b260f258a14f4670d0566d82d81214f538e3808f75",
+      "preimage": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "postimage": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "target": "doc/architecture/session-race.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/patch-02.diff",
+      "sha256": "f1878f0da1042e7617aad7f1b7d93e0c0375eb1c71e40f371756020624ac976a",
+      "preimage": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "postimage": "e1732822f213a1037262a9b9ee91d1b100d8b5f143fa0ddeb6600c481d77bbea",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "target": "doc/architecture/player-integration.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/patch-01.diff",
+      "sha256": "5bda628366a959e46585832decb22bfbae45ef218cec1f769cacb285ae8fc802",
+      "preimage": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "postimage": "b45f9fa6660d6a1269c14a06631107d863f58d38909959543b30923edd2a95e6",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "target": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/patch-06.diff",
+      "sha256": "4a9d5405d738a1d5e17dc7ea886142da369afa8f3e5533b0af0308117b402c28",
+      "preimage": "bfcb254368434c1a783a293363393052db2548206f8c0c7fd963eece8a01c370",
+      "postimage": "d391039c34a75892c4ed3ebe70610e9a5b09306ee88d583b3050a0b8704bcb06",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "target": "doc/architecture/transports.rst",
+      "patch": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/patch-02.diff",
+      "sha256": "132308742024ae9ac690690eaf9bb84e2f9f116acca1635d0bbd06d923d768a6",
+      "preimage": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "postimage": "c7288e1bef1a37db5e23b49f570749834f257fe4647d0bc0d272ff9905bbfa60",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "target": "doc/quality/experiments/windows-hls.rst",
+      "patch": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/patch-04.diff",
+      "sha256": "540276f48258cdad46fa7860fe133f0040e24309738480b26fa0bd2091ee6420",
+      "preimage": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd",
+      "postimage": "aec29609266e37fc3e876d0d9d12480f09a48b21abf3ce1c81d48079fa579dd5",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "target": "doc/architecture/ts-proxy.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/patch-01.diff",
+      "sha256": "2a0a3e1a26da90b2475b88f47e1f8faf2a3b1cb472e0b58be28a385ba64815b4",
+      "preimage": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe",
+      "postimage": "c387471ff0b075b9990a4724f8bce13f9501275891a4bf394d6bfafd2ceb0cec",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "target": "doc/engineering/reach.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/patch-03.diff",
+      "sha256": "c4a14285098f9fcb575cd2b679abf86450be05656bbb986ad9a1e77dd667e279",
+      "preimage": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c",
+      "postimage": "876ee59070c4a3e8a5ca3c3084c70363df2e7c57ff2d9e824937dc2fd63e11bf",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "target": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/patch-07.diff",
+      "sha256": "fae802c83e0c7ed17f0bcf3f06a5a47241204d22c75179683960d7a32f081cb1",
+      "preimage": "8c868ad5c66ff23280677b3396be2bc112c7f5f13e3f2e11c2c28344b8f84af7",
+      "postimage": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "target": "doc/architecture/duration.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/patch-01.diff",
+      "sha256": "63e93fd298ed214f97702f5197d6c16afc960830355d95abe6e661061e54551d",
+      "preimage": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666",
+      "postimage": "d6ca0dbd1eebe8353650d60a32c9afed25ffc40754be5e9a807081cbe1b08c14",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "target": "doc/quality/verification-model.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/patch-04.diff",
+      "sha256": "309bb054686ac37ed5a7528aa2150505d284f5aac826152c94508e6aabfdb5ba",
+      "preimage": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "postimage": "4a54191408bb263aaded1065503331c8369170052552b289e79dc3f19e2db64d",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "target": "doc/architecture/desktop-delta.rst",
+      "patch": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/patches/doc__architecture__desktop-delta.rst.patch",
+      "sha256": "b57fbf604732ec607822d801a83a579e2907cf422593c1e4e7fdcc5dba4d4643",
+      "preimage": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc",
+      "postimage": "c4736f4c05625c72cf1f519ce8b86cf58a2fe2852d0cf0dd6fea138b8cd5cff2",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "target": "doc/engineering/managed-inventory.rst",
+      "patch": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/patches/doc__engineering__managed-inventory.rst.patch",
+      "sha256": "614ac1ad8b6f557d564e17e5c30c857fbfa0347cc542ef47d149877020cddaa7",
+      "preimage": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e",
+      "postimage": "93097964ab5a229c45099d31272c65223bc7201f3b5a29fe22fcdfcdb4096f5a",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "target": "doc/engineering/source-reconciliation.rst",
+      "patch": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/patches/doc__engineering__source-reconciliation.rst.patch",
+      "sha256": "c0904f6f08b2af447db5a358f2df545f74cc7fa025f8c4bfa66fe4a4b74658ae",
+      "preimage": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956",
+      "postimage": "e5b80f8bc284a7ce729a498c2d489679c8106261734fbc8f116ec5eb091ccc61",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "target": "doc/quality/verification-model.rst",
+      "patch": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/patches/doc__quality__verification-model.rst.patch",
+      "sha256": "367a6d92f0d635441c52336f450afeadc8af7a42b59fe984c686ed4c3ed44e90",
+      "preimage": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "postimage": "e252a446f65c412544f31fd51e3a3c2bddb3a7dc88e845a550342e231eaa9204",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "target": "doc/architecture/media.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/patches/doc__architecture__media.rst.patch",
+      "sha256": "18f225a330b2e2a1ee0b682d9ed61c05fa2e87ac4c1ad2e107da9eacd5ba7df5",
+      "preimage": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "postimage": "253413d85ce435a406bbe22484bae1f499b3ca2ae69dd7b7e91c9f56051c40d7",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "target": "doc/engineering/dependency-register.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/patches/doc__engineering__dependency-register.rst.patch",
+      "sha256": "2bc132d2860a19c239d7a9160887837f3a02f26f2d0f8df6bc148e83981a1b3d",
+      "preimage": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3",
+      "postimage": "c26e8d201576915b5eaaada9189fc332613003288b7777d14c839580ea03a807",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "target": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "patch": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/patches/doc__architecture__diagrams__as-is-playback-sequence.puml.patch",
+      "sha256": "a1d0a90bb612a2706bece5b6867e06ad5cdd56a625317480eee435eb46b834c0",
+      "preimage": "bfcb254368434c1a783a293363393052db2548206f8c0c7fd963eece8a01c370",
+      "postimage": "c7c3a5f314eadd4da8cd5a7bb18fdec5cfa76e3fad2c466ae7cacb945faf033d",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "target": "doc/architecture/audio.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/patches/doc__architecture__audio.rst.patch",
+      "sha256": "d8a8b3d90efc2fa275720530e8faca00653f30e80b0adb3c5fd0d64cc5fb57d6",
+      "preimage": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+      "postimage": "ce3e62eb6bfe8888c8fdaa823772b745f3fac4d3b1ce92b4f164f4ea2599aa37",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "target": "doc/requirements/audio-selection.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/patches/doc__requirements__audio-selection.rst.patch",
+      "sha256": "48898843685288a2f353357f0fd81c6adf9c659274e29d45eae5d0d0e1163485",
+      "preimage": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+      "postimage": "d34c31f5806193a1da66c60abb7c78823e6bd97089abb51cf2a212102b2b2976",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "target": "doc/architecture/desktop.rst",
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/patches/doc__architecture__desktop.rst.patch",
+      "sha256": "78d26f8205b741e1baef3e30bad1228b2b749c93dc5d5577085c0ce12f35d515",
+      "preimage": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146",
+      "postimage": "6bf2430677fb514e408f99264951dcf34439e2260c81dbf08fbac1e82e49def2",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "target": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/patches/doc__architecture__diagrams__as-is-process-boundaries.puml.patch",
+      "sha256": "37501d56c6c2359cd2dab9ee38921a5ee938b9d29047c9f2e1bc2e9ec51d5a80",
+      "preimage": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "postimage": "02f9334b57c6903afda8ec0102acd83151d6345d0b1c9ab65f4005cf1c071939",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "target": "doc/analysis/behavior-models.rst",
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/patches/doc__analysis__behavior-models.rst.patch",
+      "sha256": "260efb74c7a58884c2262e65de25878d9515f36a2cb907671828a79f410d18da",
+      "preimage": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "postimage": "9a224a500f5759b236a6b0cad8cc0cc4e64a0fa674be387fce1d635738413f21",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "target": "doc/quality/desktop-check.rst",
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/patches/doc__quality__desktop-check.rst.patch",
+      "sha256": "025e434aa9d03e1ac09f4a998d44dfae42b9ad9790731fa669f7d93fd5e9bcff",
+      "preimage": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "postimage": "4eb175e595e55a8fe6a6063bd26211eb18cb8e09abf1f095f386bdc652eaa853",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "target": "doc/engineering/operational-profiles.rst",
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/patches/doc__engineering__operational-profiles.rst.patch",
+      "sha256": "f7391b1dc3eec77f85bec3f28e8454658e7731212d7efa46a55620675c9b0ada",
+      "preimage": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+      "postimage": "cf7abf8ad88e277427d5905658366367ed9895a4704bac537efb231e2f9070a2",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "target": "doc/quality/diagrams/desktop-check.puml",
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/patches/doc__quality__diagrams__desktop-check.puml.patch",
+      "sha256": "749a9acd79ad1b3c71f45d69dd2907d7c6e3ab5bdbaeabf834880270593ee4c2",
+      "preimage": "486a228931a9bc39ac40e0e570496fb453e914620c0a4589956645d3925793c5",
+      "postimage": "7ad1850653e89d761d05e57874b56582d4d450e6fbeabf617058a72d487a9eac",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "target": "doc/architecture/bridge-flow.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__bridge-flow.rst.patch",
+      "sha256": "4217ad0b928d70251978d71a51ece395b7b1810fb3a57ad1c061bc6be771f1d0",
+      "preimage": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757",
+      "postimage": "0895c492e25bea4921e425b999d17fd80818b9fd45c611c2b697a1edc658491d",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "target": "doc/architecture/session-race.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+      "sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+      "preimage": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "postimage": "9056715dd2199032769037ee9d08a31f07a598f7bdf6848eb7fdbd2f9308d8ba",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "target": "doc/architecture/diagrams/bridge-flow.puml",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__diagrams__bridge-flow.puml.patch",
+      "sha256": "18ca81f1df8f4ab0129fa7b15bb704d0ad150b4bfec745daf99c9e49c0f5a27d",
+      "preimage": "cc43014c10559e87fc8aab598f5fcb20d23cb91d4afd269076eea3e7a7d6ff5d",
+      "postimage": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "target": "doc/architecture/bridge.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/patches/doc__architecture__bridge.rst.patch",
+      "sha256": "38a5259b89ea91324f952f121baa7fb76b18185915a0c7276f8de028391aff88",
+      "preimage": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b",
+      "postimage": "7a8e3ae8ff96df772bf5bfac419c8c1ce3519b7005f9b9b52bd5cb4f3805b192",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "target": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/patches/doc__architecture__diagrams__as-is-process-boundaries.puml.patch",
+      "sha256": "22266a969ada9e79949cc6382ba9551163ae452c3702f61a0bf4196b297f320a",
+      "preimage": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "postimage": "6c2f218f469f3aae123d4d7fe9c689a4bff2df7cf1e7ad83e7847e372fdc9a3f",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "target": "doc/requirements/failure-conditions.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/patches/doc__requirements__failure-conditions.rst.patch",
+      "sha256": "05b1fe8a4ce1a72c62278bb0007034a696fad4b7797b915373630a2489b76c71",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "postimage": "61e9b639e30b4636d3c71614c3f8b32c994ed962ab8016c0ab31fbdc238ac07d",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "target": "doc/architecture/installer-flow.rst",
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/patches/doc__architecture__installer-flow.rst.patch",
+      "sha256": "7e82622c4d9ffe55fa929aa693ef4564028536afac6726558676275fed8bc6e4",
+      "preimage": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96",
+      "postimage": "a0583d497b54e9a4f9f3bcca75e71bea23aa29000bc2982c040064ca9eb1025b",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "target": "doc/requirements/installer-contracts.rst",
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/patches/doc__requirements__installer-contracts.rst.patch",
+      "sha256": "b0142497217bb6a9d964d9e47e50fec263f286063c1fea0b2bd85e1f6a5d2a13",
+      "preimage": "25b240c3592033c2b2c42b88a0cdb5bc41638fb22bef9b8f2ae54d328d04be2e",
+      "postimage": "d81f682b8668053e1b2622f00d37d9bc1175987490e09cf49fed9ad6bccab4b0",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "target": "doc/architecture/diagrams/installer-flow.puml",
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/patches/doc__architecture__diagrams__installer-flow.puml.patch",
+      "sha256": "4a5bd18b08732cf67d464a64ae16bc94ed48635677246a01f2967b9bddabdaae",
+      "preimage": "6ee2311cf507e1b2872445f9a6ff9eb47e125c162b661017bb8f53b1de4523cf",
+      "postimage": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "target": "doc/architecture/ota.rst",
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/patches/doc__architecture__ota.rst.patch",
+      "sha256": "13ba6ed4d1060e90097b053ced28d5f28d184fa3f347ae64e0d7e85b0cbb1a47",
+      "preimage": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7",
+      "postimage": "484267574ac00e25bd5cc2d15426179c05a2841b539670183f162be638132306",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "target": "doc/architecture/portal-api/ota-session.rst",
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/patches/doc__architecture__portal-api__ota-session.rst.patch",
+      "sha256": "5d403fb0f7b2c5ced1a51f5bc4e5a6b09c1d378503c81be0516dc38889944128",
+      "preimage": "c5dfcd613181e5ad35c36d3fbd4a6e8e96737787b0657e00ba583a89dbd06664",
+      "postimage": "86fa0e645f50e46e64e367244c6c2efc3f22c1dcd93cb98a30c6876b30b6ebf5",
+      "individual_apply": "PASS",
+      "disposition": "consolidated_candidate_documentary_note"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "target": "doc/architecture/diagrams/as-is-build-install.puml",
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/patches/doc__architecture__diagrams__as-is-build-install.puml.patch",
+      "sha256": "c3b870f1e43df06a5bfda1021304be76554ae9d7f4eb29682e4352d4f0c371a2",
+      "preimage": "56772a8ca15fa65133f433ed0ec90be72a529cf44f5dc86143e2b4b63516e3c3",
+      "postimage": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "individual_apply": "PASS",
+      "disposition": "deferred_joint_model_review_and_render"
+    }
+  ],
+  "findings": [
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "id": "AUD-01",
+      "claim": "GetAudioChoices filtra IDs nativos vacíos/duplicados y puede usar Track, TrackName, Id. La proyección del menú por idioma y ordinal no certifica identidad de pista. Para TS el fallback de metadatos sólo se construye si el inventario es invalid; [] no equivale a desconocido.",
+      "limit": "Un ID nativo o PID puede reutilizarse; menú/auto-selección no prueban audio reproducido.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "id": "AUD-02",
+      "claim": "OnTsProxyTracks cerca nodo y generation, compara JSON con campo actual, lee índice y vuelve a leer JSON, admite -1 o índice dentro del arreglo. T6/A2 registra mismo ordinal con PID diferente; T8/A3 distingue PID reutilizado, etiqueta distinta, inventario retenido, no seleccionado y vacío.",
+      "limit": "No demuestra atomicidad, identidad audible ni deduplicación por igualdad.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "id": "AUD-03",
+      "claim": "PatchPmtPacket publica primera PMT con cero/una pista y cambios de JSON/índice; índice -1 si vacío y 0 con una pista. El valor solicitado targetAudioIdx permanece distinto de selectedAudioIdx; las etiquetas pueden proceder de metadatos de variante cuando idioma vacío/und.",
+      "limit": "La primera publicación y el procesamiento no prueban entrega ni selección audible.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "id": "AUD-04",
+      "claim": "ApplyAudioChoice distingue native (escribe audioTrack), tsidx (preferencia ordinal y relanza), variant (SwitchVodVariantByIndex). SwitchVodVariantByIndex conserva CurPos bajo su condición, retira selección y elige Bridge/directo. OnVideoState consume seek y AutoSelectSpanishAudio respeta selección manual.",
+      "limit": "No se afirma confirmación de posición, audio ni que todas las opciones obsoletas alcancen la UI real.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "id": "AUD-05",
+      "claim": "StartTsAudioProxy reemplaza nodo y conserva inventario anterior; LaunchVodStream fija inventario invalid e índice 0, conserva preferencia si no hay otro retiro. OnTsProxyError vigente retira Task, invalida inventario, fija preferencia -1 y limpia selección manual antes de registrar vuelta directa.",
+      "limit": "No generalizar la conservación observada en T8 a RetireVodSelection que limpia preferencia. PlayUrl y STOP de arnés no demuestran efectos finales.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "id": "AUD-06",
+      "claim": "AS01/AS02 y T8/A3 discriminan desaparición/reaparición de pistas y sustitución de productor; F17 separa playing de resultado Bridge. Los campos internos, elección del menú, Video y audio reproducido tienen oráculos distintos.",
+      "limit": "No hay demostración física ni modificación de criterios de selección.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "id": "BR-01",
+      "claim": "TryStartVodViaBridge retira selección, captura host y asigna nodo, generation, action=session y payload. RunBridgeTask captura generation, normaliza host y publica resultado terminal con SID/URL si se admite respuesta. OnBridgeSessionResult contrasta identidad del nodo vigente y generation del resultado; no compara una identidad individual de operación.",
+      "limit": "Resultado positivo y efecto registrado no son prueba de HTTP ni reproducción efectiva.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "id": "BR-02",
+      "claim": "Un error vigente establece FAILED, pero no retira el Task ni SID. B2 conserva RUN y admite otro positivo; tras RetireVodSelection se rechaza el evento retirado y se admite contenido igual desde propietario nuevo. B1 cerca nodo y generación; F12 de Coordinación distingue positivos iguales/diferentes.",
+      "limit": "Dobles de PlayUrl; F12 se reconoce por la comunicación de adjudicación, no se reclama como nueva ejecución local.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "id": "BR-03",
+      "claim": "StopPcBridge captura bridgeSessionHost y SID antes de limpiar referencias; si el host está vacío lee configuración vigente. RetireVodSelection llama sólo si SID no vacío. La ruta stop de BridgeTask añade cabecera SID si se conoce; una operación sin SID no está dirigida al propietario.",
+      "limit": "No se infiere cancelación de productor remoto, ni se extrapola a C# de otra revisión.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "id": "BR-04",
+      "claim": "TryStartVodViaBridge transfiere pendingVodSeek a startSec y lo pone en cero antes del resultado. El error vigente no restaura ese valor. SwitchVodVariantByIndex guarda CurPos si mayor que 3; OnVideoState consume un pendiente positivo al observar playing en VOD.",
+      "limit": "Consumo de intención no acredita seek efectivamente aplicado por Video.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "id": "BR-05",
+      "claim": "S1 registra consumo antes del disparo del fallback; S2 cerca el Timer retirado. B3 rechaza un positivo del Bridge retirado, pero un playing de nodo ajeno inyectado escribe seek 31 sobre el Video actual.",
+      "limit": "B3 inyecta seek y llama LaunchVodStream explícitamente; no ejecuta Timer ni acredita evento ajeno nativo.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "id": "BR-06",
+      "claim": "OnControlChanged(stop) incrementa vodGen/liveGen, limpia seek, solicita STOP, descarta referencias y detiene Video. RetireVodSelection puede retirar propietario sin cambiar generation.",
+      "limit": "STOP solicitado, retiro y finalización no son equivalentes; no se acredita cierre remoto.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "id": "HLS-01",
+      "claim": "RunProxy crea historial por Task. AccumulateAndBuild prueba hasta tres lecturas por candidato; una lista no vacía activa gotAny aunque no inserte un segmento. Mantiene hasta 24 bloques y sirve los últimos seis. La ausencia de datos puede conservar una ventana existente.",
+      "limit": "Lecturas, retención y ventana son límites del ensamblador; no son duración garantizada ni prueba de origen vivo.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "id": "HLS-02",
+      "claim": "En el mismo origen AddSeg rechaza secuencias que no avanzan (o contador numérico no creciente si no existe secuencia). IngestManifest reinicia los contadores ante cambio de origen y conserva encabezados si no hubo inserción. Cambio de origen, marca, salto o discontinuidad retirada pueden separar bloques; no se reconstruye un segmento omitido.",
+      "limit": "URL, secuencia y encabezado no identifican de modo universal una instancia del origen.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "id": "HLS-03",
+      "claim": "El consumidor VideoPlayer StartLive asigna liveGen a ManifestProxy; OnProxyReady/OnProxyError comprueban nodo y generación. Ready admite PlayUrl local; error permite volver a URL directa.",
+      "limit": "No demuestra inicio de reproducción o término nativo de la tarea.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "id": "HLS-04",
+      "claim": "Las historias atraso y reinicio conservadas tienen las mismas salidas hasta 20 s, incluida lectura vacía a 10 s. A 25 s atraso incorpora 92.ts; reinicio conserva historial. Reemplazar la tarea a 20 s admite 3.ts/4.ts aun en la rama atrasada.",
+      "limit": "Reloj lógico y entradas simuladas; no prueba un umbral físico.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "id": "HLS-05",
+      "claim": "RecoveryWatch y OnRecoveryTransition comprueban propietario y generación. OnPlayerState retira el watch al observar playing; buffering puede solicitar vigilancia de 20 s. La recuperación depende de la visibilidad, estado y elegibilidad; puede reintentar canal antes de buscar otro.",
+      "limit": "Los timers históricos y las 15 filas de callbacks no acreditan ejecución en scheduler ni continuidad física.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "id": "HLS-06",
+      "claim": "Las 31 ventanas actuales y nueve escenarios restart acreditan el ensamblador bajo sus oráculos. No acreditan rotación de claves/mapas de inicialización, wrap de contador, pausa real, cierre de listener ni identidad de instancia.",
+      "limit": "La cobertura no permite declarar recuperación integral ni inventar casos pasados.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "id": "TS-01",
+      "claim": "RunTsProxy sólo admite origen http://, crea listener en loopback y publica ruta con generation/UUID; ValidProxyRequest exige HEAD/GET, versión y ruta exacta. PendingProxyClient entrega sucesor válido o cierra el candidato rechazado. ServeClient posee el socket upstream durante la operación.",
+      "limit": "La ruta limita solicitudes reconocidas, no prueba autenticación, entrega ni disponibilidad.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "id": "TS-02",
+      "claim": "En P5, el ciclo cierra cliente atendido, procesa sucesor si continúa y cierra listener al salir. Si se inyecta stop al retornar sucesor, no se registra cierre explícito de éste en el fragmento. P4 distingue sustitución y fallo parcial pese a sendFailed igual.",
+      "limit": "Dobles de retorno y sockets; F09 no demuestra fuga nativa.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "id": "TS-03",
+      "claim": "StopTsProxy desobserva campos, establece stopReq/STOP y retira referencia sin invalidar por sí solo inventario. P6 error vacío vigente registra retiro, invalida inventario y PlayUrl directo; ready=false no hace lo mismo.",
+      "limit": "No se acredita causalidad de error ni confirmación STOP.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "id": "TS-04",
+      "claim": "ServeClient ajusta inicio de Range a múltiplo de 188, valida la forma de rango y exige inicio compatible en 206. Si no es 206 restablece skipBytes. ReadUpstreamHeaders limita lectura de cabecera y rechaza transfer-encoding. Las redirecciones reconocidas se siguen sólo a http://, hasta tres iteraciones; cabeceras heredadas se agregan si hostHeader coincide con origen, excluyendo host/range/connection.",
+      "limit": "No certifica integridad HTTP general, HTTPS, DNS ni seguridad integral.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "id": "TS-05",
+      "claim": "ScanAndPatchChunk y PatchPmtPacket procesan paquetes completos y validan estructura/CRC de PMT; si sección no cabe en paquete no se publica un inventario parcial. Selección de PMT conserva no-audio y audio elegido; el reporte de lista/índice puede publicarse antes del envío y suprime igualdad consecutiva.",
+      "limit": "No acredita analizador MPEG completo, continuidad de contadores ni audio efectivo.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "id": "TS-06",
+      "claim": "P1/P2 consumen 188/1128 y el doble acepta 0/564; P4 consume 564 en los tres caminos y acepta 188/188/564, con error vacío. El segundo inventario P2 ya es visible al rechazar segundo envío.",
+      "limit": "Aceptación por doble no acredita entrega de red; error vacío no indica éxito general.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "id": "DUR-01",
+      "claim": "RunVodDur solicita bytes 0–65535 y últimos 131072, exige total igual y rechaza ETag no vacíos contradictorios. ReadVodRange sólo admite 206, archivo y Content-Range compatibles; ETag visible contradictorio dentro del mapa se rechaza.",
+      "limit": "Una muestra coincidente o ETag débil/ausente no demuestra identidad fuerte. No se presupone encabezado colapsado recuperable.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "id": "DUR-02",
+      "claim": "ExtractPtsFromTs exige sincronía de tres paquetes, examina muestras válidas del mismo PID y rechaza señales de error, scrambling y discontinuidad visible. VodPtsSeconds descarta last<=first y resultados fuera de los límites actuales; estima delta a 90 kHz.",
+      "limit": "El tramo intermedio no se observa; no acredita continuidad PTS, wrap ni duración exacta.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "id": "DUR-03",
+      "claim": "Histórico inc-0013: [90,90,0] antes y [90,0,0] tras corrección inter-respuesta. Inc-0015: 13/13 controles visibles de encabezado; H02/H03 permiten ausencia/debilidad; H04/H12/H13 rechazan contradicción, H11 ya colapsado no se recupera. Fixture 93 s es estimación.",
+      "limit": "Se distingue versión anterior de ReadVodRange; no atribuir todos los casos al código previo ni identidad fuerte.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "id": "DUR-04",
+      "claim": "FetchVodRange crea transferencia, temporal por identidad y puerto; reemplaza Range heredado, ejecuta ReadVodRange y llama DeleteFile al retorno. ReadVodRange solicita AsyncCancel al agotar espera o detectar cancelled después de wait; salida normal y rechazos tempranos no prueban borrado.",
+      "limit": "DeleteFile sin comprobar éxito; no se demuestra limpieza si STOP interrumpe ejecución ni cota de escritura antes de 206.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "id": "DUR-05",
+      "claim": "StartVodDurTask retira anterior, crea nodo con generation, URL/cabeceras y observa duration. StopVodDurTask desobserva, marca cancelled, solicita STOP y limpia referencia. OnVodDurDone requiere nodo y generation vigentes, y duración >60 para actualizar estado.",
+      "limit": "La exclusión de callback retirado no garantiza terminación física o borrado.",
+      "classification": "static",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "id": "DUR-06",
+      "claim": "H08 cancelación antes de admisión rechaza la muestra con una llamada AsyncCancel en el doble; H06/H10 rechazan 200 y tamaño excesivo después de la respuesta. El tamaño máximo observado del archivo no limita bytes escritos antes de recibir el evento.",
+      "limit": "No se mide disco o socket real ni detención forzada.",
+      "classification": "historical_observation",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "id": "D01-F01",
+      "claim": "164 identidades únicas coinciden con Assignment, matriz EXEC-04, overlay EXEC-05 y observación CIL inc-0001; 130 L5, 34 L6, 27 prioritarias (8/8/11 por unidad histórica).",
+      "limit": "Huella CIL cotejada con registros anteriores, no nueva extracción PE; hashes de ambos EXE comprobados sin ejecución.",
+      "classification": "conciliación documental verificada",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "id": "D01-F02",
+      "claim": "Se clasifican 34 regresiones L6, 27 L5 prioritarias con preparación histórica y 103 L5 residuales. Los registros de preparación no se convierten en equivalencia funcional.",
+      "limit": "No se reejecutó código C#; no se acredita cobertura funcional individual de los 103 restantes.",
+      "classification": "conciliación documental verificada",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "id": "D03-F01",
+      "claim": "FindFfmpeg y DetectEncoder identifican ffmpeg.exe y prueban qsv, nvenc, amf; LaunchTranscode sólo selecciona ramas qsv, nvenc o libx264 (else). El nombre detectado amf no demuestra uso real de h264_amf.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "static_confirmed_no_native_claim"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "id": "D03-F02",
+      "claim": "ProbeAudioTracks ejecuta FFmpeg y lee stderr, no FFprobe; AudioMap ordena y emite mapeo; LaunchTranscode recodifica video H.264 y audio AAC estéreo y genera HLS event con segmentos TS de 2 s. No es remux sin recodificación.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "id": "D03-F03",
+      "claim": "TsAudioProxy trabaja con entradas PMT y PID de audio; selección/señalización no equivale a transcodificación. La fuente privada difiere del baseline AS-IS.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "id": "D03-F04",
+      "claim": "Experimento histórico de seis pistas: salida spa, spa, eng, und, fra, por; frecuencias 600, 800, 500, 700, 900, 400 Hz; seis PID distintos y canales 2. HLS productivo observado no utiliza master groups; el ensayo agrupado de cuatro omitió dos pistas.",
+      "limit": "FFmpeg real con flags extraídos; no ejecución de los tres cuerpos C#, ni reproducción Roku/Windows.",
+      "classification": "resultado histórico registrado",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "id": "D03-F05",
+      "claim": "Fallback -map 0:a? ante reporte ambiguo o sin pistas; límite de 32 pistas; orden por idioma/ordinal. ProbeAudioTracks comparte CanStart y presupuesto 15.5 s, sondeo local 2.5 s y stderr hasta 65,536 caracteres; máximo tres URLs y fallback libx264.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "id": "D05-F01",
+      "claim": "Bridge Main [STAThread] y Application.Run; Load encola BeginSetup, BeginInvoke devuelve preparación al formulario, StartServer inicia hilo de aceptación; FormClosing llama ShutdownAll. Log/SetStreamLabel usan BeginInvoke.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "id": "D05-F02",
+      "claim": "Installer Main [STAThread], Shown llama CheckGitHubUpdate, FormClosed incrementa packageEpoch y retira descarga; PostPackage captura InvalidOperationException y revalida en callback. Otras colas UI no quedan acreditadas por este contrato.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "id": "D05-F03",
+      "claim": "N01–N08 conservadas, sin ejecución nativa; distinguir cierre del formulario, retiro del listener, callbacks, provisionales, respuesta HTTP y proceso FFmpeg.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "id": "D05-F04",
+      "claim": "Se verificaron bytes de cinco arneses STA, cuatro declaraciones de perfil y sus fuentes, y dos recursos históricos; sin recompilar ni ejecutar. NativeLifecycleProbe y NativeOwnerProbe permanecen en su ruta original.",
+      "limit": "Disponibilidad de Windows STA no acreditada; referencias net48 y CoreCLR no son sustituto.",
+      "classification": "conciliación documental verificada",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "id": "D02-F01",
+      "claim": "BridgeTask captura generation y devuelve resultado correlacionado; OnBridgeSessionResult descarta nodos distintos y generaciones antiguas. TryStartVodViaBridge borra SID antes de que llegue el resultado: una admisión puede existir sin SID conocido en Roku.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "id": "D02-F02",
+      "claim": "STOP con SID distinto devuelve 409; sin SID el encabezado es omitido y KillActiveStream puede retirar al propietario vigente. No interpretar ausencia de SID como identificación del dueño.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "id": "D02-F03",
+      "claim": "El resultado histórico 200 puede llegar tras dos sucesores o después de detener al sucesor; no acredita propietario vigente.",
+      "limit": "Fixture FFmpeg reproducido funcionalmente por Coordinación, no igualdad binaria completa; no nueva prueba.",
+      "classification": "resultado previo adjudicado",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "id": "D02-F04",
+      "claim": "KillActiveStream cambia época y desvincula proceso/SID/directorio bajo procLock; Kill/Wait/Dispose ocurren fuera del lock; eliminación de directorio se encola después de 250 ms. Un efecto lógico no acredita fin físico.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "id": "D02-F05",
+      "claim": "HandleHlsFile comprueba SID/directorio antes y después de lectura, evita lock durante escritura de red; el resultado ya admitido puede continuar en transporte sin conceder dueño actual.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "id": "D02-F06",
+      "claim": "ShutdownAll detiene listener y retira sesión; AcceptLoop entrega clientes a ThreadPool. No hay demostración aquí de join de todos los handlers ni retiro de handles nativos.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "id": "D04-F01",
+      "claim": "HasUpdateAuthority requiere identidad, revisión, tamaño y URLs admitidas; updateAuthority se inicializa null y no existe proveedor auténtico. CheckGitHubUpdate retorna antes de descargar si no hay autoridad.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "id": "D04-F02",
+      "claim": "Descarga manifest, verifica versión, descarga bytes, verifica SHA/tamaño, valida ZIP/CRC/manifest, comprueba epochs, escribe provisional CreateNew y revalida antes de RetireDownload. CurrentUpdate no es confirmación atómica con proveedor externo.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "id": "D04-F03",
+      "claim": "Inc-0017: 350 escenarios, RED 232/350 y GREEN 350/350. Inc-0018: 42 ZIP, RED 39/42 y GREEN 42/42; dos presupuestos rechazaron 7 y 1 legítimos. AUT cooperativo 11/11 vs 6/11; no proveedor auténtico, no REFACTOR independiente.",
+      "limit": "Modelo Python con Lock; composición diagnóstica, no productiva ni net48 nativa.",
+      "classification": "resultado previo adjudicado",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "id": "D04-F04",
+      "claim": "GetPackageBytes selecciona ruta externa existente, recurso embebido o ZIP local. BtnInstall_Click captura bytes y configuración, encola consulta del dispositivo, desafío Digest y subida; esta ruta no es CheckGitHubUpdate. No extender validación OTA a toda selección manual por inferencia.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "id": "D04-F05",
+      "claim": "ConfigPath/LoadSavedConfig/SaveConfig persisten IP y usuario, no contraseña en installer.cfg. publicar_ota.py contiene flujo de kit/build separado del actualizador ZIP; no fue ejecutado ni se leyó configuración real.",
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "classification": "hecho estático",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "id": "D04-F06",
+      "claim": "La meta de distribución futura es ZIP por Developer Mode y navegador; no es descripción de la implementación histórica ni autorización de retirar Installer.",
+      "limit": "No se ejecutó instalación, escaneo, OTA ni build.",
+      "classification": "límite de alcance",
+      "disposition": "documentary_evidence_preserved_pending_full_semantic_adjudication"
+    }
+  ],
+  "schema": {
+    "old_id": "urn:xpr:agents:execution-state:0.1.0",
+    "new_id": "urn:xpr:agents:execution-state:0.2.0",
+    "instances": [
+      {
+        "task": "XPR-TSK-ASIS-R05-01",
+        "pbi_id": "XPR-PBI-ASIS-R05",
+        "original_sha256": "c4ef5a36a1712c633b58b4764551b9decb828a2ceb0f1dcd055339c796131966",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R05-02",
+        "pbi_id": "XPR-PBI-ASIS-R05",
+        "original_sha256": "1b18d1dd78cfcd34d8c9b6863ff2cbd9e720b4e1fa68b52253e44764778b3e33",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R02-01",
+        "pbi_id": "XPR-PBI-ASIS-R02",
+        "original_sha256": "2537491cb5e062bdfef2d8f5380fbf9acb542efc5eabaa2253ebe0033f1cecfc",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R02-02",
+        "pbi_id": "XPR-PBI-ASIS-R02",
+        "original_sha256": "9d6eb15044d66385330d86e8ce8404ad68af5816a43f4c4e24f1fd91e9b940ae",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R01-01",
+        "pbi_id": "XPR-PBI-ASIS-R01",
+        "original_sha256": "5a05f369d1359e1f1ca8ddd8dfbb6c590794104d48d2a13946370720387c35ae",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R01-02",
+        "pbi_id": "XPR-PBI-ASIS-R01",
+        "original_sha256": "8fda935abde5b76eb3cf471666247cdbf0e5209f4de2b9900221941b7a5787d0",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R03-01",
+        "pbi_id": "XPR-PBI-ASIS-R03",
+        "original_sha256": "d6f437ed41be225f73e1aa6cb763077149d3425d24aca6663b1cb13242ad8264",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R03-02",
+        "pbi_id": "XPR-PBI-ASIS-R03",
+        "original_sha256": "c79a82fcbf4ebc1c29ef83feae4b25c2199f945cc37afadb0c23d4feffb0b8cc",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R04-01",
+        "pbi_id": "XPR-PBI-ASIS-R04",
+        "original_sha256": "97909c0c5854f1654277b4a6a27d9bd47a2d1b4ee50a62db0758facc87f7b509",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-R04-02",
+        "pbi_id": "XPR-PBI-ASIS-R04",
+        "original_sha256": "03a2ab2c7abb04998e998fb1624643059ab2edb971db257e3e1e2a8b701b8417",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D01-01",
+        "pbi_id": "XPR-PBI-ASIS-D01",
+        "original_sha256": "86fc0145b1350b59eb73bdb3f0d568396fc6235f6cfbccb76faaa4e3d03bfa51",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D01-02",
+        "pbi_id": "XPR-PBI-ASIS-D01",
+        "original_sha256": "d730899b060673b70bdf22fdc301346c2d5fa47243295bb838bf0ed7d802f5b1",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D03-01",
+        "pbi_id": "XPR-PBI-ASIS-D03",
+        "original_sha256": "bd2abe76f04894fd1c031c2a019c02e7e35272526b8e4de8a9ade24e0c31b352",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D03-02",
+        "pbi_id": "XPR-PBI-ASIS-D03",
+        "original_sha256": "1e01e1844155620e74f04b10e017f4492c001434a766cf58dc9d9815e85c0765",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D05-01",
+        "pbi_id": "XPR-PBI-ASIS-D05",
+        "original_sha256": "25b3e44dcf36c00f0472e7349960641c844c1daebc99d0140175074cc8f140a0",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D05-02",
+        "pbi_id": "XPR-PBI-ASIS-D05",
+        "original_sha256": "984a0b7ef5961f72b433611a53cc288485a26de3f8375970b7e0ae7a8e233b84",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D02-01",
+        "pbi_id": "XPR-PBI-ASIS-D02",
+        "original_sha256": "f060444e02ae5d2b81642dd634ffbf7c503a921100b5933d55553c349ef44438",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D02-02",
+        "pbi_id": "XPR-PBI-ASIS-D02",
+        "original_sha256": "5201f5c6966291f2ba839b8a6700961f5a91b90992b1ac2076bfb7d65c63c6d7",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D04-01",
+        "pbi_id": "XPR-PBI-ASIS-D04",
+        "original_sha256": "b06235a79e1676a3f85159d5568c4561de636160eb5e2611c8ae312ba09ab71d",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      },
+      {
+        "task": "XPR-TSK-ASIS-D04-02",
+        "pbi_id": "XPR-PBI-ASIS-D04",
+        "original_sha256": "62ecc7ad1a4a4bf6651894ccfe27dc29b308ca1d76ceab5e0c78069f9bd2ccee",
+        "old": "rejected_pbi_id",
+        "new": "PASS",
+        "backlog_membership": "PASS",
+        "state": "awaiting_review",
+        "reference_validator": {
+          "schema": "urn:xpr:agents:execution-state:0.2.0",
+          "shape_and_reference": "PASS",
+          "state": "awaiting_review",
+          "authority_verified": false,
+          "acceptance_granted": false
+        }
+      }
+    ],
+    "validator_tests": 10,
+    "original_instances_validated": 20
+  },
+  "scope": "Recepción y comprobaciones documentales, sin promoción ni ejecución nativa",
+  "shared_patch_targets": {
+    "doc/architecture/audio.rst": 2,
+    "doc/requirements/audio-selection.rst": 2,
+    "doc/architecture/session-race.rst": 2,
+    "doc/architecture/diagrams/as-is-playback-sequence.puml": 2,
+    "doc/quality/verification-model.rst": 2,
+    "doc/architecture/diagrams/as-is-process-boundaries.puml": 2
+  },
+  "custody_originals": [
+    {
+      "worker": 1,
+      "folder": "/XPR-Private-Custody/worker-01/inc-0021/",
+      "name": "worker-01-inc-0021.bundle",
+      "size": 88796,
+      "sha256": "c7ed0e36740e79871c968f1a72de36ff9ce3c03956b05a6c75cc1e75a997647c"
+    },
+    {
+      "worker": 1,
+      "folder": "/XPR-Private-Custody/worker-01/inc-0021/",
+      "name": "xpr-worker-01-inc-0021-delta.tar.xz",
+      "size": 109992,
+      "sha256": "2d2d2c54caf242253cf208bf58341c23bfaf33588687ea628b1c68d8f9d81146"
+    },
+    {
+      "worker": 1,
+      "folder": "/XPR-Private-Custody/worker-01/inc-0021/",
+      "name": "xpr-worker-01-inc-0021-verification.json",
+      "size": 2472,
+      "sha256": "4f1b8ddfa60ba01b8c3ca6dacaf18153807be25d0eb163c9dacd81bd9421b1f3"
+    },
+    {
+      "worker": 2,
+      "folder": "/XPR-Private-Custody/worker-02/inc-0019/",
+      "name": "XPR-COORD-01-worker-02-inc-0019-handoff.md",
+      "size": 2446,
+      "sha256": "383263d6c86207fb3cfbecb50b251fb153c44a1dfbc79731507af51a1114edb7"
+    },
+    {
+      "worker": 2,
+      "folder": "/XPR-Private-Custody/worker-02/inc-0019/",
+      "name": "xpr-worker-02-inc-0019-delta-manifest.json",
+      "size": 43826,
+      "sha256": "157a62063fd4f0298d672a572aab7775184fe9c7d32cf16a21bf0c93d8b85df1"
+    },
+    {
+      "worker": 2,
+      "folder": "/XPR-Private-Custody/worker-02/inc-0019/",
+      "name": "xpr-worker-02-inc-0019-private-delta.bundle",
+      "size": 69947,
+      "sha256": "f0f259b74dad9a554bb58147e5088d4c9b47164b493bb6e1c12f23c43e01406e"
+    },
+    {
+      "worker": 2,
+      "folder": "/XPR-Private-Custody/worker-02/inc-0019/",
+      "name": "xpr-worker-02-inc-0019-result-contract.json",
+      "size": 9458,
+      "sha256": "b8708bda56fc79e81198c74e472d9a11305dd4259cf702b272945e4616c6b1c8"
+    },
+    {
+      "worker": 2,
+      "folder": "/XPR-Private-Custody/worker-02/inc-0019/",
+      "name": "xpr-worker-02-inc-0019-verification.json",
+      "size": 2475,
+      "sha256": "76d6932c6b8ba6071fe7190d25629f57effb3a7bc789025f06e0130c4b216a42"
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "id": "D03-F01",
+      "classification": "static_branch_discrepancy_confirmed",
+      "revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "source": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "source_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "symbols": [
+        "DetectEncoder",
+        "LaunchTranscode"
+      ],
+      "disposition": "refine_existing_D03; no runtime claim; no product modification"
+    }
+  ],
+  "documentation_impacts": [
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "path": "doc/architecture/selector.rst",
+      "preimage": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia algoritmo de selección. Los estados de inventario y la transición están documentados en las propuestas de audio o audio-selection.",
+      "source_record_sha256": "c1e9b155e6b1e935d8c3b8659e29f61fe1fb8535411704f70af382255ae9e75b",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "path": "doc/architecture/audio.rst",
+      "preimage": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "c1e9b155e6b1e935d8c3b8659e29f61fe1fb8535411704f70af382255ae9e75b",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La política de selección no se redefine; la nota de arquitectura conserva la identidad y límites. El contrato dependiente aborda la transición entre variantes.",
+      "source_record_sha256": "c1e9b155e6b1e935d8c3b8659e29f61fe1fb8535411704f70af382255ae9e75b",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "path": "doc/analysis/capabilities.rst",
+      "preimage": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se acreditó capacidad nueva de plataforma; no elevar nivel de cualificación. Se proponen matices en audio/selector/requisitos.",
+      "source_record_sha256": "c1e9b155e6b1e935d8c3b8659e29f61fe1fb8535411704f70af382255ae9e75b",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "source_record_sha256": "c1e9b155e6b1e935d8c3b8659e29f61fe1fb8535411704f70af382255ae9e75b",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "source_record_sha256": "c1e9b155e6b1e935d8c3b8659e29f61fe1fb8535411704f70af382255ae9e75b",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "path": "doc/architecture/selector.rst",
+      "preimage": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia algoritmo de selección. Los estados de inventario y la transición están documentados en las propuestas de audio o audio-selection.",
+      "source_record_sha256": "07434e8bb8fcbcaa506fd5e5ac60c1c45fe84b3b34bc58ddb007b322259ad095",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "path": "doc/architecture/audio.rst",
+      "preimage": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se cambia el mapeo de audio; la propuesta de inventario de R05-01 y la nota de transición de R05-02 son complementarias.",
+      "source_record_sha256": "07434e8bb8fcbcaa506fd5e5ac60c1c45fe84b3b34bc58ddb007b322259ad095",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "07434e8bb8fcbcaa506fd5e5ac60c1c45fe84b3b34bc58ddb007b322259ad095",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "path": "doc/analysis/capabilities.rst",
+      "preimage": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se acreditó capacidad nueva de plataforma; no elevar nivel de cualificación. Se proponen matices en audio/selector/requisitos.",
+      "source_record_sha256": "07434e8bb8fcbcaa506fd5e5ac60c1c45fe84b3b34bc58ddb007b322259ad095",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "source_record_sha256": "07434e8bb8fcbcaa506fd5e5ac60c1c45fe84b3b34bc58ddb007b322259ad095",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "07434e8bb8fcbcaa506fd5e5ac60c1c45fe84b3b34bc58ddb007b322259ad095",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "path": "doc/architecture/session-race.rst",
+      "preimage": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual.",
+      "source_record_sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "source_record_sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "source_record_sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage": "bfcb254368434c1a783a293363393052db2548206f8c0c7fd963eece8a01c370",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "source_record_sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "source_record_sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "f92a63da7005bad32f16d9cf320c5b88fa3b8c0d5a40b1e5b5e9d6671d9928f6",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "path": "doc/architecture/session-race.rst",
+      "preimage": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "f92a63da7005bad32f16d9cf320c5b88fa3b8c0d5a40b1e5b5e9d6671d9928f6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual.",
+      "source_record_sha256": "f92a63da7005bad32f16d9cf320c5b88fa3b8c0d5a40b1e5b5e9d6671d9928f6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "source_record_sha256": "f92a63da7005bad32f16d9cf320c5b88fa3b8c0d5a40b1e5b5e9d6671d9928f6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "source_record_sha256": "f92a63da7005bad32f16d9cf320c5b88fa3b8c0d5a40b1e5b5e9d6671d9928f6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage": "bfcb254368434c1a783a293363393052db2548206f8c0c7fd963eece8a01c370",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "f92a63da7005bad32f16d9cf320c5b88fa3b8c0d5a40b1e5b5e9d6671d9928f6",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "source_record_sha256": "f92a63da7005bad32f16d9cf320c5b88fa3b8c0d5a40b1e5b5e9d6671d9928f6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "366e775c7d0fc85e986add518b2af9a453e397c7ac4e7dd78e9ae361fd8447c2",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "path": "doc/architecture/transports.rst",
+      "preimage": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "366e775c7d0fc85e986add518b2af9a453e397c7ac4e7dd78e9ae361fd8447c2",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual.",
+      "source_record_sha256": "366e775c7d0fc85e986add518b2af9a453e397c7ac4e7dd78e9ae361fd8447c2",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "366e775c7d0fc85e986add518b2af9a453e397c7ac4e7dd78e9ae361fd8447c2",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "source_record_sha256": "366e775c7d0fc85e986add518b2af9a453e397c7ac4e7dd78e9ae361fd8447c2",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "El diagrama representa selección VOD; las ventanas Live se documentan en transportes y experimentos. No insertar una transición VOD ficticia.",
+      "source_record_sha256": "366e775c7d0fc85e986add518b2af9a453e397c7ac4e7dd78e9ae361fd8447c2",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "ce93c197eef5e5f47c2cab77be81ed9548b9d7ce6ef5867fac4c169266dcc6f4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "path": "doc/architecture/transports.rst",
+      "preimage": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "ce93c197eef5e5f47c2cab77be81ed9548b9d7ce6ef5867fac4c169266dcc6f4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual.",
+      "source_record_sha256": "ce93c197eef5e5f47c2cab77be81ed9548b9d7ce6ef5867fac4c169266dcc6f4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "ce93c197eef5e5f47c2cab77be81ed9548b9d7ce6ef5867fac4c169266dcc6f4",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "source_record_sha256": "ce93c197eef5e5f47c2cab77be81ed9548b9d7ce6ef5867fac4c169266dcc6f4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "El diagrama representa selección VOD; las ventanas Live se documentan en transportes y experimentos. No insertar una transición VOD ficticia.",
+      "source_record_sha256": "ce93c197eef5e5f47c2cab77be81ed9548b9d7ce6ef5867fac4c169266dcc6f4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "432ba1d029acbf9538b9cc0ecab4e668f183f115363087aacdb1444e499f7d6c",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "path": "doc/architecture/transports.rst",
+      "preimage": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "432ba1d029acbf9538b9cc0ecab4e668f183f115363087aacdb1444e499f7d6c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "path": "doc/engineering/reach.rst",
+      "preimage": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "432ba1d029acbf9538b9cc0ecab4e668f183f115363087aacdb1444e499f7d6c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "El contrato de Portal y OTA no se cambia por esta observación multimedia; sólo se propone delimitar transporte TS en reach/trust-boundaries.",
+      "source_record_sha256": "432ba1d029acbf9538b9cc0ecab4e668f183f115363087aacdb1444e499f7d6c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "source_record_sha256": "432ba1d029acbf9538b9cc0ecab4e668f183f115363087aacdb1444e499f7d6c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La secuencia actual proyecta Bridge/FFmpeg; el ciclo listener/cliente/origen se documenta en ts-proxy/reach. Proponer ampliación transversal a Coordinación sin afirmar cierre nativo.",
+      "source_record_sha256": "432ba1d029acbf9538b9cc0ecab4e668f183f115363087aacdb1444e499f7d6c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage": "8c868ad5c66ff23280677b3396be2bc112c7f5f13e3f2e11c2c28344b8f84af7",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada.",
+      "source_record_sha256": "432ba1d029acbf9538b9cc0ecab4e668f183f115363087aacdb1444e499f7d6c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "89b3102df020add4b755260785d61c7f8756242655db8990bc2f2600c4ec0cb6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "path": "doc/architecture/transports.rst",
+      "preimage": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "89b3102df020add4b755260785d61c7f8756242655db8990bc2f2600c4ec0cb6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "path": "doc/engineering/reach.rst",
+      "preimage": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "89b3102df020add4b755260785d61c7f8756242655db8990bc2f2600c4ec0cb6",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "El contrato de Portal y OTA no se cambia por esta observación multimedia; sólo se propone delimitar transporte TS en reach/trust-boundaries.",
+      "source_record_sha256": "89b3102df020add4b755260785d61c7f8756242655db8990bc2f2600c4ec0cb6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar.",
+      "source_record_sha256": "89b3102df020add4b755260785d61c7f8756242655db8990bc2f2600c4ec0cb6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La secuencia actual proyecta Bridge/FFmpeg; el ciclo listener/cliente/origen se documenta en ts-proxy/reach. Proponer ampliación transversal a Coordinación sin afirmar cierre nativo.",
+      "source_record_sha256": "89b3102df020add4b755260785d61c7f8756242655db8990bc2f2600c4ec0cb6",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage": "8c868ad5c66ff23280677b3396be2bc112c7f5f13e3f2e11c2c28344b8f84af7",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "89b3102df020add4b755260785d61c7f8756242655db8990bc2f2600c4ec0cb6",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "path": "doc/architecture/duration.rst",
+      "preimage": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "22a0294f5faa849506ee702d44ad91bd81095eae939bdea510f2365d47d0f142",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "22a0294f5faa849506ee702d44ad91bd81095eae939bdea510f2365d47d0f142",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "source_record_sha256": "22a0294f5faa849506ee702d44ad91bd81095eae939bdea510f2365d47d0f142",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "path": "doc/quality/verification-model.rst",
+      "preimage": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La cualificación de muestras se detalla en duration; el contrato dependiente aborda recursos y cancelación en el modelo de verificación.",
+      "source_record_sha256": "22a0294f5faa849506ee702d44ad91bd81095eae939bdea510f2365d47d0f142",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "preimage": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La vista actual representa configuración/OTA y persistencia, no VodDurTask; no mezclar ambos ciclos. Se propone al coordinador evaluar una vista de duración separada.",
+      "source_record_sha256": "22a0294f5faa849506ee702d44ad91bd81095eae939bdea510f2365d47d0f142",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "path": "doc/architecture/duration.rst",
+      "preimage": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "48c4134dd25d2a7fa65d509d656004c82d9f2646d449a59ba6916fa4856b7cf4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación.",
+      "source_record_sha256": "48c4134dd25d2a7fa65d509d656004c82d9f2646d449a59ba6916fa4856b7cf4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos.",
+      "source_record_sha256": "48c4134dd25d2a7fa65d509d656004c82d9f2646d449a59ba6916fa4856b7cf4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "path": "doc/quality/verification-model.rst",
+      "preimage": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "reported": "PATCH_PROPOSED",
+      "reason": null,
+      "source_record_sha256": "48c4134dd25d2a7fa65d509d656004c82d9f2646d449a59ba6916fa4856b7cf4",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "preimage": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "La vista actual representa configuración/OTA y persistencia, no VodDurTask; no mezclar ambos ciclos. Se propone al coordinador evaluar una vista de duración separada.",
+      "source_record_sha256": "48c4134dd25d2a7fa65d509d656004c82d9f2646d449a59ba6916fa4856b7cf4",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "c0fcff158788568fef75771684b3d4ae5a61b5632c266289928638b122bb3007",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "c0fcff158788568fef75771684b3d4ae5a61b5632c266289928638b122bb3007",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "path": "doc/engineering/managed-inventory.rst",
+      "preimage": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "c0fcff158788568fef75771684b3d4ae5a61b5632c266289928638b122bb3007",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "preimage": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "c0fcff158788568fef75771684b3d4ae5a61b5632c266289928638b122bb3007",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "c0fcff158788568fef75771684b3d4ae5a61b5632c266289928638b122bb3007",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "path": "doc/engineering/source-reconciliation.rst",
+      "preimage": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "90bceb732fa6a20747e4f13c405f7d6890b77dc1e55ad3d3f71a2e46cffa3cb9",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "90bceb732fa6a20747e4f13c405f7d6890b77dc1e55ad3d3f71a2e46cffa3cb9",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "path": "doc/quality/desktop-check.rst",
+      "preimage": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "90bceb732fa6a20747e4f13c405f7d6890b77dc1e55ad3d3f71a2e46cffa3cb9",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "path": "doc/quality/verification-model.rst",
+      "preimage": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "90bceb732fa6a20747e4f13c405f7d6890b77dc1e55ad3d3f71a2e46cffa3cb9",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "path": "doc/requirements/traceability.rst",
+      "preimage": "9a64fa51540a19d18ab0f9a5b4b8af39fa6bbe3ac27869f2d5ea4683225bf391",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "90bceb732fa6a20747e4f13c405f7d6890b77dc1e55ad3d3f71a2e46cffa3cb9",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "path": "doc/architecture/media.rst",
+      "preimage": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "46dcd3a613befab0343d740cbf42a587dd429f3b5d6c256edcf6eb224cf0d0b2",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "path": "doc/architecture/bridge.rst",
+      "preimage": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/media.rst, doc/engineering/dependency-register.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "46dcd3a613befab0343d740cbf42a587dd429f3b5d6c256edcf6eb224cf0d0b2",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/media.rst, doc/engineering/dependency-register.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "46dcd3a613befab0343d740cbf42a587dd429f3b5d6c256edcf6eb224cf0d0b2",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "46dcd3a613befab0343d740cbf42a587dd429f3b5d6c256edcf6eb224cf0d0b2",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage": "bfcb254368434c1a783a293363393052db2548206f8c0c7fd963eece8a01c370",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "source_record_sha256": "46dcd3a613befab0343d740cbf42a587dd429f3b5d6c256edcf6eb224cf0d0b2",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "path": "doc/architecture/audio.rst",
+      "preimage": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "2bf78f067853ea95bfc1c27a8bf900852462b61de7cce346bfba61ef90d1f123",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "path": "doc/architecture/groups.rst",
+      "preimage": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "2bf78f067853ea95bfc1c27a8bf900852462b61de7cce346bfba61ef90d1f123",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "path": "doc/architecture/media.rst",
+      "preimage": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "2bf78f067853ea95bfc1c27a8bf900852462b61de7cce346bfba61ef90d1f123",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "2bf78f067853ea95bfc1c27a8bf900852462b61de7cce346bfba61ef90d1f123",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "2bf78f067853ea95bfc1c27a8bf900852462b61de7cce346bfba61ef90d1f123",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "2bf78f067853ea95bfc1c27a8bf900852462b61de7cce346bfba61ef90d1f123",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "path": "doc/architecture/desktop.rst",
+      "preimage": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "8f5d72262cf1b9160b70671ea997d6efc1ac30f5ab57bf37a349807e7fe1426a",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/desktop.rst, doc/analysis/behavior-models.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "8f5d72262cf1b9160b70671ea997d6efc1ac30f5ab57bf37a349807e7fe1426a",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "source_record_sha256": "8f5d72262cf1b9160b70671ea997d6efc1ac30f5ab57bf37a349807e7fe1426a",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "path": "doc/quality/desktop-check.rst",
+      "preimage": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/desktop.rst, doc/analysis/behavior-models.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "8f5d72262cf1b9160b70671ea997d6efc1ac30f5ab57bf37a349807e7fe1426a",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "8f5d72262cf1b9160b70671ea997d6efc1ac30f5ab57bf37a349807e7fe1426a",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "path": "doc/quality/desktop-check.rst",
+      "preimage": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "a7706fffcaef35549de9e8a56f453a757f1aeaa520fb0220f48667e25fb458c3",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "path": "doc/quality/verification-model.rst",
+      "preimage": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/quality/desktop-check.rst, doc/engineering/operational-profiles.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "a7706fffcaef35549de9e8a56f453a757f1aeaa520fb0220f48667e25fb458c3",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/quality/desktop-check.rst, doc/engineering/operational-profiles.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "a7706fffcaef35549de9e8a56f453a757f1aeaa520fb0220f48667e25fb458c3",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "a7706fffcaef35549de9e8a56f453a757f1aeaa520fb0220f48667e25fb458c3",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "path": "doc/quality/diagrams/desktop-check.puml",
+      "preimage": "486a228931a9bc39ac40e0e570496fb453e914620c0a4589956645d3925793c5",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "source_record_sha256": "a7706fffcaef35549de9e8a56f453a757f1aeaa520fb0220f48667e25fb458c3",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "26cc73a39dec9f2421c68c0178dd272add8987dca244464c585358e27b8b2a0c",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "path": "doc/architecture/session-race.rst",
+      "preimage": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "26cc73a39dec9f2421c68c0178dd272add8987dca244464c585358e27b8b2a0c",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "path": "doc/architecture/network.rst",
+      "preimage": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "26cc73a39dec9f2421c68c0178dd272add8987dca244464c585358e27b8b2a0c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "26cc73a39dec9f2421c68c0178dd272add8987dca244464c585358e27b8b2a0c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage": "cc43014c10559e87fc8aab598f5fcb20d23cb91d4afd269076eea3e7a7d6ff5d",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "source_record_sha256": "26cc73a39dec9f2421c68c0178dd272add8987dca244464c585358e27b8b2a0c",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "26cc73a39dec9f2421c68c0178dd272add8987dca244464c585358e27b8b2a0c",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "path": "doc/architecture/bridge.rst",
+      "preimage": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "0e8c42f1724d12497143291a123e85e7f27b72dea9428b9f047777cfc0bbc89e",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "path": "doc/architecture/pipes.rst",
+      "preimage": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge.rst, doc/requirements/failure-conditions.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "0e8c42f1724d12497143291a123e85e7f27b72dea9428b9f047777cfc0bbc89e",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "path": "doc/architecture/session-race.rst",
+      "preimage": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge.rst, doc/requirements/failure-conditions.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "0e8c42f1724d12497143291a123e85e7f27b72dea9428b9f047777cfc0bbc89e",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "source_record_sha256": "0e8c42f1724d12497143291a123e85e7f27b72dea9428b9f047777cfc0bbc89e",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge.rst, doc/requirements/failure-conditions.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "0e8c42f1724d12497143291a123e85e7f27b72dea9428b9f047777cfc0bbc89e",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "0e8c42f1724d12497143291a123e85e7f27b72dea9428b9f047777cfc0bbc89e",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "path": "doc/architecture/installer.rst",
+      "preimage": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/installer-flow.rst, doc/requirements/installer-contracts.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "e7cc92d6c4be3f622a289d40f5ea7e2dedaad13bce6c59f51a8f7e5319008ebb",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "e7cc92d6c4be3f622a289d40f5ea7e2dedaad13bce6c59f51a8f7e5319008ebb",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "path": "doc/requirements/installer-contracts.rst",
+      "preimage": "25b240c3592033c2b2c42b88a0cdb5bc41638fb22bef9b8f2ae54d328d04be2e",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "e7cc92d6c4be3f622a289d40f5ea7e2dedaad13bce6c59f51a8f7e5319008ebb",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "path": "doc/engineering/package-admission.rst",
+      "preimage": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/installer-flow.rst, doc/requirements/installer-contracts.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "e7cc92d6c4be3f622a289d40f5ea7e2dedaad13bce6c59f51a8f7e5319008ebb",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/installer-flow.rst, doc/requirements/installer-contracts.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "e7cc92d6c4be3f622a289d40f5ea7e2dedaad13bce6c59f51a8f7e5319008ebb",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "preimage": "6ee2311cf507e1b2872445f9a6ff9eb47e125c162b661017bb8f53b1de4523cf",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "source_record_sha256": "e7cc92d6c4be3f622a289d40f5ea7e2dedaad13bce6c59f51a8f7e5319008ebb",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "path": "doc/architecture/ota.rst",
+      "preimage": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "f97ce52534d5538dabb21f53b8c5ef6ba940e0ef4afee50bd38e273382bdf006",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "preimage": "c5dfcd613181e5ad35c36d3fbd4a6e8e96737787b0657e00ba583a89dbd06664",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional.",
+      "source_record_sha256": "f97ce52534d5538dabb21f53b8c5ef6ba940e0ef4afee50bd38e273382bdf006",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "f97ce52534d5538dabb21f53b8c5ef6ba940e0ef4afee50bd38e273382bdf006",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "f97ce52534d5538dabb21f53b8c5ef6ba940e0ef4afee50bd38e273382bdf006",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "path": "doc/engineering/build.rst",
+      "preimage": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019",
+      "reported": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación.",
+      "source_record_sha256": "f97ce52534d5538dabb21f53b8c5ef6ba940e0ef4afee50bd38e273382bdf006",
+      "disposition": "retain_no_change_proposal; cross_area_review_pending"
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage": "56772a8ca15fa65133f433ed0ec90be72a529cf44f5dc86143e2b4b63516e3c3",
+      "reported": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "source_record_sha256": "f97ce52534d5538dabb21f53b8c5ef6ba940e0ef4afee50bd38e273382bdf006",
+      "disposition": "reviewed_individual_apply; see patch disposition"
+    }
+  ],
+  "backlog_proposals": [
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-01",
+      "source_sha256": "c1e9b155e6b1e935d8c3b8659e29f61fe1fb8535411704f70af382255ae9e75b",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Identidad de pista entre productores y coherencia nativa de observaciones.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        },
+        {
+          "kind": "qualification_gap",
+          "description": "Política de selección/invalidación reservada.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R05-02",
+      "source_sha256": "07434e8bb8fcbcaa506fd5e5ac60c1c45fe84b3b34bc58ddb007b322259ad095",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Selección audible, posición confirmada, eventos nativos y continuidad de pista.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        },
+        {
+          "kind": "qualification_gap",
+          "description": "No se cambia política de restauración/selección.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-01",
+      "source_sha256": "0beb703cf0cf2404b6981f08fdaf853bdb2a2e8fc88a714b8b2bd5d5eac100e8",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Identidad causal, duplicación y orden nativos de resultados.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        },
+        {
+          "kind": "qualification_gap",
+          "description": "Host cambiado y confirmación Desktop en la revisión correcta; dos C# divergentes.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R02-02",
+      "source_sha256": "f92a63da7005bad32f16d9cf320c5b88fa3b8c0d5a40b1e5b5e9d6671d9928f6",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Procedencia nativa de playing y confirmación de posición después de seek.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        },
+        {
+          "kind": "qualification_gap",
+          "description": "Adjudicación de restauración y finalización de STOP.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-01",
+      "source_sha256": "366e775c7d0fc85e986add518b2af9a453e397c7ac4e7dd78e9ae361fd8447c2",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Origen y atraso con prefijo idéntico: identidad de instancia no disponible.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        },
+        {
+          "kind": "qualification_gap",
+          "description": "No se repiten 31 ventanas acreditadas; falta transporte/decodificación nativos.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R01-02",
+      "source_sha256": "ce93c197eef5e5f47c2cab77be81ed9548b9d7ce6ef5867fac4c169266dcc6f4",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Escenario nativo de Video y Timer, continuidad de medios y cierre de listener.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        },
+        {
+          "kind": "qualification_gap",
+          "description": "Identidad de instancia y cobertura de límites no ensayados.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-01",
+      "source_sha256": "432ba1d029acbf9538b9cc0ecab4e668f183f115363087aacdb1444e499f7d6c",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Vida efectiva de listener, cliente sucesor y upstream.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        },
+        {
+          "kind": "qualification_gap",
+          "description": "Causalidad de notificación y finalización Task.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R03-02",
+      "source_sha256": "89b3102df020add4b755260785d61c7f8756242655db8990bc2f2600c4ec0cb6",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Continuidad integral, recepción real, comportamiento HTTP fuera del subconjunto.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        },
+        {
+          "kind": "qualification_gap",
+          "description": "No se ejecutan sockets ni destinos reales.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-01",
+      "source_sha256": "22a0294f5faa849506ee702d44ad91bd81095eae939bdea510f2365d47d0f142",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Cabeceras reales y entidad fuerte; PTS intermedio y duración de presentación.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 1,
+      "task": "XPR-TSK-ASIS-R04-02",
+      "source_sha256": "48c4134dd25d2a7fa65d509d656004c82d9f2646d449a59ba6916fa4856b7cf4",
+      "proposal": [
+        {
+          "kind": "qualification_gap",
+          "description": "Confirmación de AsyncCancel y STOP; tamaño temporal real y borrado.",
+          "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+          "status": "proposed"
+        }
+      ]
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-01",
+      "source_sha256": "7412a16fe4d7787dc23357d049d9b0b2843314e7daee8ac72926b7595dc380a7",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D01-01",
+        "pbi_id": "XPR-PBI-ASIS-D01",
+        "type": "qualification",
+        "title": "Comprobar evidencia CIL independiente por revisión sin ejecución de binarios históricos.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D01-02",
+      "source_sha256": "ba8323b6ecae359af74ce635f57f6ff28922a736a4e3b27fe28d8655864c4020",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D01-02",
+        "pbi_id": "XPR-PBI-ASIS-D01",
+        "type": "qualification",
+        "title": "Definir contrato discriminante por cada uno de los 103 L5 residuales y adjudicar cobertura de los 27 prioritarios.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [
+          "XPR-TSK-ASIS-D01-01"
+        ],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-01",
+      "source_sha256": "d5459e635c2d2ba62ad10512adc3fd601df060d915d11f1cd1ab87449e360cb2",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D03-01",
+        "pbi_id": "XPR-PBI-ASIS-D03",
+        "type": "Spike",
+        "title": "Verificar con fixture sintético si identidad reportada h264_amf corresponde a encoder efectivo libx264 y delimitar impacto; no cambiar código.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D03-02",
+      "source_sha256": "c61d231ce8eb2984cb6aaf7528b171c3c3a12dd1a605333fb6b699aed54bef2a",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D03-02",
+        "pbi_id": "XPR-PBI-ASIS-D03",
+        "type": "qualification",
+        "title": "Contrastar seis pistas, fallback, selección VideoPlayer y cancelación por revisión y medio.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [
+          "XPR-TSK-ASIS-D03-01"
+        ],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-01",
+      "source_sha256": "0027a00a63929ed9000122376d259ec68b142aa2c5c6fa734ca2ebda46ff80a9",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D05-01",
+        "pbi_id": "XPR-PBI-ASIS-D05",
+        "type": "qualification",
+        "title": "Preparar N01–N08 por perfil y revisión, incluidos cierre y callbacks pendientes.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D05-02",
+      "source_sha256": "dad5ee3a62e426d0a769b9aa2e7508bd457cd0774e013be1457fefc77222688c",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D05-02",
+        "pbi_id": "XPR-PBI-ASIS-D05",
+        "type": "impediment",
+        "title": "Identificar medio Windows STA autorizado; conservar arneses y preparar ejecución nativa.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [
+          "XPR-TSK-ASIS-D05-01"
+        ],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-01",
+      "source_sha256": "77042a6dfbd847bcaa6bd19444585df45013de1bd93eafb5a186300ac67899dd",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D02-01",
+        "pbi_id": "XPR-PBI-ASIS-D02",
+        "type": "qualification",
+        "title": "Conciliar SEM-01/04/05 con Worker-01: solicitudes admitidas sin SID y resultado retenido.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D02-02",
+      "source_sha256": "34ca2b7e9403314abb95ca023885bb89e41c45a54aa812e4a71a99309689c4b6",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D02-02",
+        "pbi_id": "XPR-PBI-ASIS-D02",
+        "type": "qualification",
+        "title": "Verificar retiro lógico/físico y STOP obsoleto en campaña de transporte nativa.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [
+          "XPR-TSK-ASIS-D02-01"
+        ],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-01",
+      "source_sha256": "081d644ce127030056fecda8968540097e708adc6ef4b63056f85f08d1df928d",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D04-01",
+        "pbi_id": "XPR-PBI-ASIS-D04",
+        "type": "qualification",
+        "title": "Conservar AUT-01–07 y cualificar composición DEFLATE y costos; no sustituir lector.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    },
+    {
+      "worker": 2,
+      "task": "XPR-TSK-ASIS-D04-02",
+      "source_sha256": "ea8ecf35b6a309b11c0917a2a8c44a3445d1c0edb2f13d3bdfe28a1d458b5e14",
+      "proposal": {
+        "task": "XPR-TSK-ASIS-D04-02",
+        "pbi_id": "XPR-PBI-ASIS-D04",
+        "type": "qualification",
+        "title": "Conciliar frontera de selección manual, validación OTA ZIP y configuración kit sin operación real.",
+        "status": "proposed_to_coordination",
+        "owner_for_adjudication": "XPR-COORD-01",
+        "dependencies": [
+          "XPR-TSK-ASIS-D04-01"
+        ],
+        "evidence": "findings.json",
+        "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+      }
+    }
+  ],
+  "refinements": [
+    {
+      "id": "SCHEMA-PBI-01",
+      "pbi_ref": "XPR-PLN-PBI-0003",
+      "disposition": "candidate_schema_and_reference_validator_materialized",
+      "source": "20 original instances",
+      "authority": "coordination_candidate_only"
+    },
+    {
+      "id": "D03-F01",
+      "pbi_ref": "XPR-PBI-ASIS-D03",
+      "disposition": "static_confirmed; refine existing qualification; compare reported encoder with actual argv and synthetic result only if separately authorized"
+    },
+    {
+      "id": "SEM-01/04/05",
+      "pbi_ref": "XPR-PBI-ASIS-C02",
+      "disposition": "candidate_documentary_conciliation; behavioral adjudication pending"
+    },
+    {
+      "id": "DOC-CROSS",
+      "pbi_ref": "XPR-PBI-ASIS-C03",
+      "disposition": "77 no-change proposals and 10 UML patches pending joint adjudication; X02 remains P0"
+    }
+  ],
+  "task_receipt_states": [
+    {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-01",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-02",
+      "execution_state": "awaiting_review",
+      "custody": "recovered_verified",
+      "documentary_review": "partial",
+      "acceptance": "not_granted"
+    }
+  ],
+  "limitations": [
+    "No native test, Sphinx build or PlantUML render.",
+    "No private original or private manifest copied into common candidate.",
+    "No comprehensive semantic acceptance; historical evidence verified by identity, not new replay.",
+    "No new dispatch; W03 still pending.",
+    "Refinement registries are not an operational execution ledger; receipt state preserved separately."
+  ]
+}

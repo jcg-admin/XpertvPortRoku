@@ -98,3 +98,15 @@ No resuelve reflexión ni despacho virtual en ejecución. La coincidencia
 de huellas no demuestra equivalencia funcional. Se recorrieron 164 cuerpos,
 sin redistribuir código decompilado ni atribuir a todos ellos una
 verificación de comportamiento.
+
+
+Observación documental XPR-TSK-ASIS-D01-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+El cotejo individual de los 164 tokens conserva artefacto, firma y CIL de EXEC-04 y nivel del overlay EXEC-05. Resultado: 130 L5 y 34 L6, sin promoción; los dos EXE fueron verificados como bytes, no ejecutados.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D01-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

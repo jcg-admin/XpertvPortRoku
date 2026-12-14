@@ -79,3 +79,15 @@ cierra el StreamReader de la respuesta HTTP excepcional, pero no muestra
 un using explícito para la respuesta como en el camino exitoso. Deben
 reproducirse con inyección de fallas y observación de recursos; no se
 declaran fugas confirmadas. Véase ``research/worker02/windows-native.rst``.
+
+
+Observación documental XPR-TSK-ASIS-D04-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+CST05/SEM05: distinguir admisión estructural ZIP, identidad y autorización, efecto lógico y limpieza. Composición diagnóstica 42/42 frente a 39/42; analizador 350/350. No adoptar presupuestos que rechazan entradas legítimas; no sustituir lector.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D04-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

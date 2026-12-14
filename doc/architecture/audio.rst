@@ -104,3 +104,38 @@ una pista y video sin audio. En cada ejecución se produjeron tres segmentos.
 Las dos frecuencias y ambos idiomas sobrevivieron en las dos entradas
 bilingües. El mapeo de todas las pistas aumenta el costo por pista.
 Queda medir el consumo y la selección real en Roku y el puente Windows.
+
+
+Inventario, procedencia y preferencia Roku — conciliación AS-IS
+---------------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+GetAudioChoices distingue inventario TS desconocido (invalid, puede recurrir
+a metadatos provisionales) de inventario observado vacío. OnTsProxyTracks
+exige nodo y generación vigentes, concordancia JSON y rango del índice, pero
+las lecturas separadas no son una transacción. F15–F18 muestran que el
+ordinal, PID, idioma, etiqueta y propietario pueden variar
+independientemente. Un índice -1 puede significar inventario vacío o no
+vacío sin selección; la preferencia solicitada no equivale al índice
+observado.
+
+PatchPmtPacket publica la primera PMT válida incluso con cero o una pista;
+suprime la repetición consecutiva de JSON e índice. T7 registra cuatro
+publicaciones de cinco observaciones; T8/A3 permite PID 257 reutilizado con
+etiqueta distinta por otro productor. No se acredita continuidad audible ni
+una identidad universal por PID, idioma u ordinal.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R05-01``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Observación documental XPR-TSK-ASIS-D03-02
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Mantener seis pistas del ensayo inc-0001: spa, spa, eng, und, fra, por; frecuencia y PID prueban identidad del fixture, no reproducción Roku. El mapeo de cuatro grupos omitió dos pistas.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D03-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

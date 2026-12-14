@@ -319,3 +319,24 @@ No se modificó producción. La matriz, los oráculos y el backlog están en
 ``backlog.json``. A04 verifica identidad de fuentes, programas, fixtures,
 CRC y registros completos: 11 contratos de evidencia satisfactorios.
 Se preservan las fronteras nativas y las adjudicaciones anteriores.
+
+
+Frontera AS-IS de transporte TS — conciliación AS-IS
+----------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+ServeClient (TsAudioProxy.brs) alinea Range al paquete de 188 bytes y valida
+inicio de 206; ReadUpstreamHeaders rechaza transfer-encoding. La ruta se
+limita a HTTP y las redirecciones reconocidas deben permanecer en http://;
+el reenvío de cabeceras de origen está condicionado a hostHeader coincidente
+y excluye Host, Range y Connection. No se generaliza a HTTPS, negociación
+TLS ni integridad HTTP completa.
+
+El procesamiento de PMT valida estructura y CRC en su alcance de paquetes
+completos. P1/P2 registran 188/1128 bytes consumidos y 0/564 aceptados por
+el doble; P4, 564 consumidos y 188/188/564 aceptados. El inventario puede
+ser visible antes de la aceptación. La entrega física, continuidad y
+causalidad del error no se acreditan.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R03-02``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

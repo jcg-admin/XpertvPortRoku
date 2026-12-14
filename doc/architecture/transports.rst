@@ -100,3 +100,24 @@ liberación de procesos se estudia por separado en :doc:`/architecture/deadline`
 No se contactó a dispositivos ni servidores de terceros.
 
 .. literalinclude:: ../../research/runs/loopback.log
+
+
+Señales y límites del ensamblador HLS — conciliación AS-IS
+----------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+En el baseline AS-IS, RunProxy, AccumulateAndBuild e IngestManifest
+(components/Tasks/68d2f.brs) separan lectura, admisión y servicio. Hasta
+tres lecturas por candidato, 24 bloques retenidos y una ventana de seis son
+límites de acumulación, no un plazo de recuperación. Una lectura vacía o una
+lista que no admite segmentos no identifica por sí sola un reinicio.
+
+AddSeg rechaza retrocesos del contador en el mismo origen. Un cambio de
+origen permite reinicializar los contadores; salto, marca o transición
+retirada pueden producir una discontinuidad local. No se acredita
+reconstrucción de segmentos ausentes. StartLive y OnProxyReady/OnProxyError
+(5ac93.brs) verifican propietario local y generación, no la instancia del
+origen. La evidencia histórica es sintética, no reproducción física.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R01-01``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

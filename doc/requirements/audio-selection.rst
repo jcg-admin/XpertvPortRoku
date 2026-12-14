@@ -66,3 +66,38 @@ fuentes de un solo uso. Falta comprobar en Windows la cancelación real
 durante la lectura, los costos de transcodificar muchos audios y los
 formatos de diagnóstico de otras versiones de FFmpeg. La compatibilidad
 con la lista maestra histórica queda pendiente. No hay prueba en Roku.
+
+
+Alcance AS-IS del consumidor Roku — conciliación AS-IS
+------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+En el canal, ApplyAudioChoice distingue native (ID escrito en Video), tsidx
+(preferencia ordinal y relanzamiento) y variant (cambio de variante).
+SwitchVodVariantByIndex conserva la posición bajo la condición actual,
+retira selección y vuelve a elegir la ruta. StartTsAudioProxy puede retener
+inventario; LaunchVodStream lo invalida. OnTsProxyError vigente solicita
+retiro, limpia preferencia y manualAudioSet y registra regreso directo. No
+se presupone que estos caminos preserven la misma identidad de pista.
+
+AS01/AS02, F15–F18 y P6 separan estado interno, elección visible, posición,
+evento retirado y audio efectivamente reproducido. No se acredita
+continuidad audible ni aplicación física de seek o STOP. Esta nota describe
+únicamente fuentes Roku con identidad coincidente con el baseline AS-IS; las
+dos fuentes Desktop privadas difieren de las del candidato y requieren
+conciliación de su responsable.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R05-02``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Observación documental XPR-TSK-ASIS-D03-02
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Separar clasificación de idiomas, orden de mapeo, emisión de pistas y selección de VideoPlayer. Fallback conserva mapeo opcional de todas las pistas ante ambigüedad; verificar nativamente cancelación y señalización antes de adjudicar equivalencia.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D03-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

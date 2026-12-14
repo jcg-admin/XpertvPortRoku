@@ -66,3 +66,29 @@ Cada reproducción es un recorrido estático de las líneas citadas. Las regresi
 +----------------------------------------------------+-----------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 | D-05 · desajuste temporal potencial · media        | Iniciar con dos intentos lentos. Comparar R72–76 y B387–419,503–526.                          | Se espera terminar dentro del plazo del cliente. Dos esperas de 14 s pueden superar 18 s. AsyncCancel cancela la transferencia local, sin señal explícita de cancelación en ese bloque del servidor. | Podría continuar trabajo sin consumidor. Compartir plazo total y cancelar por sesión. Con reloj simulado retrasar el segundo éxito hasta 20 s y verificar procesos y temporales. No se comprobó fuga. |
 +----------------------------------------------------+-----------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+Observación documental XPR-TSK-ASIS-D05-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Fuente privada inc-0018: Bridge Load/BeginSetup/BeginInvoke/StartServer y FormClosing/ShutdownAll; Installer Shown y FormClosed con packageEpoch y RetireDownload. Los callbacks y recursos requieren cualificación STA N01–N08.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D05-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Identidad detectada y encoder efectivo
+--------------------------------------
+
+D03-F01: en el baseline AS-IS ``561b6bd691d7fafb275bccfa312793b8e2d51726``,
+``DetectEncoder`` incluye QSV, NVENC y AMF en sus candidatos.
+``LaunchTranscode`` dispone de ramas explícitas QSV y NVENC; el resto
+utiliza ``libx264``. Por tanto, identificar AMF no acredita utilizar AMF
+para la transcodificación. Coordinación confirmó la divergencia por
+inspección estática del código común; no acredita ejecución de un
+encoder ni propone su corrección en esta etapa. La obligación de
+cualificación se refina dentro de D03, sin duplicar la investigación
+anterior ni asignar nuevas tareas.

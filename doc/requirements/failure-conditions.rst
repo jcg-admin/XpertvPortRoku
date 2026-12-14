@@ -35,3 +35,15 @@ Una condición observada no equivale a una excepción nativa demostrada.
    * - Permiso de aprovisionamiento pendiente
      - No instalar ni activar; AP candidato en revisión
      - :doc:`/engineering/operational-profiles`
+
+
+Observación documental XPR-TSK-ASIS-D02-02
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Propuesta de cualificación SEM-04/05: comprobar que STOP obsoleto preserva SID, PID, directorio y época del sucesor; distinguir cierre lógico de cierre de handlers y handles físicos.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D02-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

@@ -91,3 +91,17 @@ pertenecen a workspaces por finalidad; la migración restante no se
 da por terminada. La herramienta ``.agents/tools/work_intake.py``
 verifica la preparación y genera paquetes de contexto de sólo lectura;
 no verifica una autorización externa ni modifica estado operativo.
+
+
+Recepción de estados AS-IS y resolución SCHEMA-PBI-01
+-----------------------------------------------------
+
+El esquema de ejecución 0.1.0 sólo admitía identificadores PLN, aunque
+la planificación AS-IS ya había definido sus propios PBI. El esquema
+candidato 0.2.0 acepta ambos espacios de identidad. La herramienta
+``.agents/tools/execution_state.py`` comprueba además la pertenencia a
+los registros y la relación tarea/PBI/agente del refinamiento. La
+validación no confiere autoridad ni aceptación, no altera el Workflow
+0.1.0 declarado por los estados originales y no reescribe los estados
+históricos. El impedimento se corrige en el contrato de Coordinación;
+la adjudicación de las tareas sigue siendo independiente.

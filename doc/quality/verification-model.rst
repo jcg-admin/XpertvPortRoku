@@ -37,3 +37,36 @@ Separar controles estáticos, pruebas discriminantes, regresión, recuperación 
      - Equivalencia semántica por sí sola
 
 QG01–QG07: :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`.
+
+
+Duración TS: resultado y finalización de recursos — conciliación AS-IS
+----------------------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+El control de VodDurTask separa FetchVodRange/ReadVodRange (transferencia,
+temporal, AsyncCancel y retorno) de
+StartVodDurTask/StopVodDurTask/OnVodDurDone (nodo, generación y admisión del
+resultado). DeleteFile se solicita tras retornar el lector; no se verifica
+su éxito ni la limpieza tras interrupción por STOP. El rechazo de tamaño o
+de respuesta 200 no prueba una cota de escritura previa al evento.
+
+H08 de inc-0015 acredita cancelación antes de admisión en un doble; H06/H10
+acreditan rechazo de respuesta/tamaño. Para cualificación nativa se requiere
+correlación del temporal y transferencia, observación de finalización,
+ausencia posterior del archivo y rechazo de un callback retirado. No se
+afirma duración exacta ni cierre físico.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R04-02``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Observación documental XPR-TSK-ASIS-D01-02
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+Mantener por separado evidencia de preparación de contrato, ejecución portable y cualificación nativa; la preparación histórica de 27 prioridades no constituye cierre L5.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D01-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.

@@ -219,3 +219,52 @@ HTTP 409 y la parada global heredada para consumidores autorizados. No se
 modificó la interfaz compartida. La propuesta y prueba de modelo están en
 ``research/worker02/pending_sid.puml`` y
 ``research/runs/worker02/inc-0001/bridge_session.json``.
+
+
+Identidad del resultado y retiro en Roku — conciliación AS-IS
+-------------------------------------------------------------
+
+Conciliación documental candidata. Fuente Roku de la rama privada cotejada por identidad con el baseline AS-IS. Las observaciones históricas se recuperaron por revisión y hash; no se reejecutaron.
+
+TryStartVodViaBridge captura el host y crea el Task con generation, action y
+payload. RunBridgeTask devuelve generation y, cuando procede, SID y playUrl.
+OnBridgeSessionResult cerca el nodo y la generación; no identifica cada
+operación ni cada resultado. Un error vigente establece FAILED sin retirar
+necesariamente el nodo o SID (F13). F11–F13 y F17 distinguen la aceptación
+de una respuesta positiva de su vigencia posterior.
+
+RetireVodSelection retira el propietario y solicita StopPcBridge si conoce
+el SID. StopPcBridge conserva el host de sesión antes de limpiar el estado;
+recurre a la configuración vigente si aquél falta. La cabecera SID de
+BridgeTask sólo se agrega cuando existe. La ausencia de SID, el retiro local
+y la terminación remota son condiciones diferentes. No se modifica el
+protocolo ni se extrapolan los dos C# privados al baseline candidato.
+
+Referencia de recepción: ``XPR-TSK-ASIS-R02-01``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Observación documental XPR-TSK-ASIS-D02-01
+------------------------------------------
+
+Conciliación documental candidata. Descripción acotada a la revisión privada de Desktop; no se atribuye automáticamente al baseline común ni se promueve la implementación.
+
+SEM-01/04/05: correlacionar identidad del resultado, vigencia del dueño y admisión de efecto. La ausencia de SID durante admisión no se resuelve por inferencia; mantener la conciliación con Worker-01.
+
+Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+
+Referencia de recepción: ``XPR-TSK-ASIS-D02-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Conciliación transversal SEM-01, SEM-04 y SEM-05
+------------------------------------------------
+
+Las entregas R02 y D02 distinguen la identidad del intento Roku, la
+admisión Bridge, el propietario, el SID, la época y el transporte. Una
+respuesta positiva retenida no acredita vigencia; la ausencia de SID
+no identifica inequívocamente al productor remoto. El retiro lógico,
+la escritura del resultado y la terminación física de recursos son
+observaciones distintas. La prueba B3 de Roku incluye una inyección
+explícita; no acredita causalidad nativa. Los dos lados se describen
+contra sus revisiones respectivas. Esta conciliación es documental;
+la decisión sobre protocolo, restauración de seek, admisión de efectos
+y finalización queda pendiente de adjudicación transversal C02.
