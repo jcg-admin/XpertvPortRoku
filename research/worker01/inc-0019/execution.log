@@ -1,0 +1,27 @@
+[XuperBridge] Playing HLS enc= H264
+[XuperBridge] Error:  synthetic
+@{"id":"positive-then-error","oldControl":"RUN","owner":true,"playback":"PLAYBACK_FAILED","playing":false,"plays":1,"sid":"sid-a","stops":0,"topState":"nocodec"}
+[XuperBridge] Playing HLS enc= H264
+@{"id":"positive-after-error","oldControl":"RUN","owner":true,"playback":"PLAYBACK_FAILED","playing":true,"plays":2,"sid":"sid-a","stops":0,"topState":"nocodec"}
+@{"id":"positive-after-retire","oldControl":"STOP","owner":false,"playback":"PLAYBACK_FAILED","playing":false,"plays":2,"sid":"","stops":1,"topState":"nocodec"}
+[XuperBridge] Playing HLS enc= H264
+@{"id":"equal-positive-new-owner","oldControl":"STOP","owner":true,"playback":"PLAYBACK_FAILED","playing":true,"plays":3,"sid":"sid-a","stops":1,"topState":"nocodec"}
+@{"currentReady":false,"id":"retained-ready","plays":1,"url":"http://synthetic.invalid/b"}
+@{"id":"false-after-retained-ready","plays":1}
+@{"id":"true-with-cleared-url","plays":1}
+@{"count":2,"id":"equal-observations","index":1,"pid":258,"renders":2,"target":1}
+@{"count":2,"id":"retained-inventory","index":1,"pid":258,"renders":2,"target":1}
+@{"count":2,"id":"reordered-equal-labels","index":1,"pid":257,"renders":3,"target":1}
+@{"count":2,"id":"retired-inventory","index":1,"pid":257,"renders":3,"target":1}
+@{"count":0,"id":"new-owner-observed-empty","index":-1,"pid":-1,"renders":4,"target":1}
+#first
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 0
+#equal
+#index-only
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+#empty
+[XuperTsProxy] PMT tracks= 0  pickedIdx= -1
+#return
+[XuperTsProxy] PMT tracks= 2  pickedIdx= 1
+#end
+@{"count":2,"id":"publication-final","index":1}

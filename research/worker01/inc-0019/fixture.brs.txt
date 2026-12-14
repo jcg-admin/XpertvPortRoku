@@ -1,0 +1,148 @@
+' Eventos y nodos controlados; efectos registrados, no nativos.
+sub Main()
+    BridgeSequence()
+    ReadySequence()
+    TracksSequence()
+    PublicationSequence()
+end sub
+function SameNode(other as Object) as Boolean
+    return m.nodeId = other.nodeId
+end function
+function EventNode() as Object
+    return m.node
+end function
+function EventData() as Dynamic
+    return m.payload
+end function
+function Event(node as Object, payload as Dynamic) as Object
+    return {node:node,payload:payload,GetRoSGNode:EventNode,GetData:EventData}
+end function
+sub UnobserveMock(field as String)
+    m.trace.Push(field)
+end sub
+function TaskNode(id as String) as Object
+    return {nodeId:id,generation:8,trace:[],IsSameNode:SameNode,UnobserveField:UnobserveMock,bridgeHost:"synthetic.invalid",control:"RUN",ready:true,proxyUrl:"http://synthetic.invalid/a",detectedTracksJson:"",selectedAudioIdx:-1,stopReq:false}
+end function
+function SafeStr(v as Dynamic) as String
+    if v = invalid then return ""
+    return v.ToStr()
+end function
+sub PlayUrl(url as String, headers as Dynamic, live as Boolean, fmt as String)
+    m.plays.Push({url:url,format:fmt})
+end sub
+sub FlashAV(message as String)
+end sub
+sub SetVodPlaybackState(state as String)
+    m.playback = state
+end sub
+sub StopVodDurTask()
+end sub
+sub StopPcBridge()
+    m.stops.Push(m.bridgeSid)
+    m.bridgeSid = ""
+end sub
+sub RenderPlayerMenu()
+    m.renders = m.renders + 1
+end sub
+sub BridgeRow(id as String, old as Object)
+    print "@" + FormatJson({id:id,plays:m.plays.Count(),sid:m.bridgeSid,playing:m.playingBridge,playback:m.playback,owner:m.bridgeTask<>invalid,oldControl:old.control,stops:m.stops.Count(),topState:SafeStr(m.top.state)})
+end sub
+sub BridgeSequence()
+    m.vodGen = 8
+    m.plays = []
+    m.stops = []
+    m.bridgeTask = TaskNode("bridge-a")
+    old = m.bridgeTask
+    m.bridgeSid = ""
+    m.spinner = {visible:true}
+    m.playingBridge = false
+    m.top = {state:"loading"}
+    m.playback = "PLAYBACK_LOADING"
+    m.tsProxyTask = invalid
+    m.vodFallbackTimer = invalid
+    m.probeTask = invalid
+    yes = {ok:true,generation:8,sid:"sid-a",playUrl:"http://synthetic.invalid/hls",encoder:"H264"}
+    no = {ok:false,generation:8,error:"synthetic"}
+    OnBridgeSessionResult(Event(old,yes))
+    OnBridgeSessionResult(Event(old,no))
+    BridgeRow("positive-then-error",old)
+    OnBridgeSessionResult(Event(old,yes))
+    BridgeRow("positive-after-error",old)
+    RetireVodSelection()
+    OnBridgeSessionResult(Event(old,yes))
+    BridgeRow("positive-after-retire",old)
+    m.bridgeTask = TaskNode("bridge-b")
+    OnBridgeSessionResult(Event(m.bridgeTask,yes))
+    BridgeRow("equal-positive-new-owner",old)
+end sub
+sub ReadySequence()
+    m.vodGen = 8
+    m.plays = []
+    node = TaskNode("proxy-a")
+    m.tsProxyTask = node
+    node.ready = false
+    node.proxyUrl = "http://synthetic.invalid/b"
+    OnTsProxyReady(Event(node,true))
+    print "@" + FormatJson({id:"retained-ready",plays:m.plays.Count(),url:m.plays[0].url,currentReady:node.ready})
+    OnTsProxyReady(Event(node,false))
+    print "@" + FormatJson({id:"false-after-retained-ready",plays:m.plays.Count()})
+    node.proxyUrl = ""
+    OnTsProxyReady(Event(node,true))
+    print "@" + FormatJson({id:"true-with-cleared-url",plays:m.plays.Count()})
+end sub
+sub TracksRow(id as String)
+    count = -1
+    pid = -1
+    if m.tsAudioTracks <> invalid
+        count = m.tsAudioTracks.Count()
+        if count > 0 and m.tsActiveAudioIdx >= 0 then pid = m.tsAudioTracks[m.tsActiveAudioIdx].pid
+    end if
+    print "@" + FormatJson({id:id,count:count,pid:pid,index:m.tsActiveAudioIdx,renders:m.renders,target:m.vodTargetAudioIdx})
+end sub
+sub TracksSequence()
+    m.vodGen = 8
+    m.renders = 0
+    m.menuOpen = true
+    m.tsAudioTracks = invalid
+    m.tsActiveAudioIdx = 0
+    m.vodTargetAudioIdx = 1
+    node = TaskNode("proxy-a")
+    m.tsProxyTask = node
+    raw = FormatJson([{idx:0,pid:257,lang:"spa"},{idx:1,pid:258,lang:"spa"}])
+    node.detectedTracksJson = raw
+    node.selectedAudioIdx = 1
+    OnTsProxyTracks(Event(node,raw))
+    OnTsProxyTracks(Event(node,raw))
+    TracksRow("equal-observations")
+    reordered = FormatJson([{idx:0,pid:258,lang:"spa"},{idx:1,pid:257,lang:"spa"}])
+    node.detectedTracksJson = reordered
+    OnTsProxyTracks(Event(node,raw))
+    TracksRow("retained-inventory")
+    OnTsProxyTracks(Event(node,reordered))
+    TracksRow("reordered-equal-labels")
+    StopTsProxy()
+    m.tsProxyTask = TaskNode("proxy-b")
+    OnTsProxyTracks(Event(node,reordered))
+    TracksRow("retired-inventory")
+    m.tsProxyTask.detectedTracksJson = "[]"
+    OnTsProxyTracks(Event(m.tsProxyTask,"[]"))
+    TracksRow("new-owner-observed-empty")
+end sub
+sub PublicationSequence()
+    m.top = {detectedTracksJson:"",selectedAudioIdx:-1}
+    m.varTokens = []
+    m.reportedPmt = false
+    a = [{pid:257,lang:"spa"},{pid:258,lang:"spa"}]
+    print "#first"
+    PublishBoundary(a,0)
+    print "#equal"
+    PublishBoundary(a,0)
+    print "#index-only"
+    PublishBoundary(a,1)
+    print "#empty"
+    PublishBoundary([],-1)
+    print "#return"
+    PublishBoundary(a,1)
+    print "#end"
+    print "@" + FormatJson({id:"publication-final",count:ParseJson(m.top.detectedTracksJson).Count(),index:m.top.selectedAudioIdx})
+end sub

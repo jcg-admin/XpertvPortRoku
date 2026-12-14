@@ -1,0 +1,11 @@
+{
+  "authority": "XPR-COORD-W01-QUALIFICATION-0002 v1.0.0",
+  "parent": "9eceb88be161890665d47d53319ee991c1ee71dd",
+  "contracts": [
+    {"id":"RKU-01-B2","hypothesis":"Un error vigente no retira necesariamente al productor; el retiro explícito cerca efectos incluso con generación constante.","oracle":"Conteos, SID, estado, control y efectos antes y después de error y retiro; resultado idéntico de propietario nuevo."},
+    {"id":"RKU-02-T5","hypothesis":"El payload ready y los campos actuales pueden representar observaciones distintas.","oracle":"Efecto registrado ante true retenido, false y URL vacía."},
+    {"id":"RKU-02-T6/RKU-03-A2","hypothesis":"El consumidor distingue contenido vigente pero no identidad de observaciones iguales; el reordenamiento conserva el ordinal y puede cambiar PID.","oracle":"Conteo de render, PID, índice, objetivo y transición a inventario vacío tras retiro."},
+    {"id":"RKU-02-T7","hypothesis":"La publicación PMT suprime repeticiones consecutivas pero publica cambio de índice o retorno al contenido anterior.","oracle":"Trazas PMT entre marcadores; publicación exacta aislada."}
+  ],
+  "classification":"characterization_only"
+}

@@ -1,0 +1,9 @@
+{
+  "authority":"XPR-COORD-W01-QUALIFICATION-0002",
+  "activities":[
+    {"id":"RKU-01-B2","owner":"XPR-WORKER-01","status":"VERIFIED","dependency":"brs privado y rutinas del padre","evidence":"result.json","next":"Correlacionar intento y estado playing; política seek reservada"},
+    {"id":"RKU-02-T5/T6/T7","owner":"XPR-WORKER-01","status":"VERIFIED","dependency":"brs privado y publicación aislada","evidence":"result.json","next":"Distinguir causalidad y resultado sin modificar interfaces"},
+    {"id":"RKU-03-A2","owner":"XPR-WORKER-01","status":"VERIFIED","dependency":"inventarios sintéticos","evidence":"result.json","next":"Hipótesis de PID reutilizado en nuevo productor; política reservada"},
+    {"id":"RKU-04-native","owner":"XPR-WORKER-01","status":"BLOCKED","dependency":"SceneGraph y sockets nativos para vida efectiva y notificación","evidence":"inc-0018 P5/P6","unblock":"Disponibilidad de mecanismo nativo legítimo y alcance autorizado","next":"Continuar obligaciones independientes"}
+  ]
+}
