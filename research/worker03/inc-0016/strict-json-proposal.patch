@@ -1,0 +1,62 @@
+--- a/build/toolchain/acquire_x02.py
++++ b/build/toolchain/acquire_x02.py
+@@ -20,14 +20,50 @@
+         return hashlib.file_digest(stream, algorithm).hexdigest()
+ 
+ 
++def parse_inventory(raw):
++    """Interpreta una sola vez; rechaza ambigüedad en cualquier objeto."""
++    def unique(pairs):
++        result = {}
++        for key, value in pairs:
++            if key in result:
++                raise ValueError('Clave JSON duplicada: ' + key)
++            result[key] = value
++        return result
++
++    def invalid_constant(value):
++        raise ValueError('Constante JSON inválida: ' + value)
++
++    return json.loads(raw, object_pairs_hook=unique,
++                      parse_constant=invalid_constant)
++
++
+ def selected(plan, lots):
++    if (not isinstance(plan, dict)
++            or type(plan.get('required_unique')) is not int
++            or not isinstance(plan.get('entries'), list)
++            or not isinstance(plan.get('lots'), dict)):
++        raise ValueError('Estructura de inventario inválida')
++    for row in plan['entries']:
++        if (not isinstance(row, dict)
++                or not isinstance(row.get('file'), str) or not row['file']
++                or not isinstance(row.get('hashes'), dict)
++                or not row['hashes']
++                or any(not isinstance(value, str) or not value
++                       for value in row['hashes'].values())
++                or ('size' in row and (type(row['size']) is not int
++                                       or row['size'] < 0))):
++            raise ValueError('Entrada de inventario inválida')
+     entries = {r['file']: r for r in plan['entries']}
+     if (len(entries) != plan['required_unique'] or
+             len(entries) != len(plan['entries'])):
+         raise ValueError('Inventario inconsistente')
+     memberships = {name: set() for name in entries}
+     for lot_name, lot in plan['lots'].items():
++        if not isinstance(lot, dict) or not isinstance(lot.get('files'), list):
++            raise ValueError('Estructura de lote inválida')
+         files = lot['files']
++        if any(not isinstance(name, str) for name in files):
++            raise ValueError('Miembro de lote inválido')
+         if (len(files) != len(set(files)) or not set(files) <= entries.keys()
+                 or type(lot.get('count')) is not int or lot['count'] != len(files)):
+             raise ValueError('Pertenencia de lote inconsistente')
+@@ -152,7 +188,7 @@
+     p.add_argument('--report', required=True, type=pathlib.Path)
+     args = p.parse_args()
+     plan_bytes = args.plan.read_bytes()
+-    plan = json.loads(plan_bytes)
++    plan = parse_inventory(plan_bytes)
+     plan_digest = hashlib.sha256(plan_bytes).hexdigest()
+     root = args.payload.absolute()
+     rows = selected(plan, args.lots)

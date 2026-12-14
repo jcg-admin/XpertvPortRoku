@@ -1,0 +1,20 @@
+test_count_boolean (__main__.JsonContract.test_count_boolean) ... ok
+test_count_inconsistent (__main__.JsonContract.test_count_inconsistent) ... ok
+test_duplicate_file_entries (__main__.JsonContract.test_duplicate_file_entries) ... ok
+test_duplicate_nested (__main__.JsonContract.test_duplicate_nested) ... ok
+test_duplicate_root (__main__.JsonContract.test_duplicate_root) ... ok
+test_entries_not_list (__main__.JsonContract.test_entries_not_list) ... ok
+test_file_not_string (__main__.JsonContract.test_file_not_string) ... ok
+test_hashes_not_object (__main__.JsonContract.test_hashes_not_object) ... ok
+test_inconsistent_membership (__main__.JsonContract.test_inconsistent_membership) ... ok
+test_lot_files_not_list (__main__.JsonContract.test_lot_files_not_list) ... ok
+test_lots_not_object (__main__.JsonContract.test_lots_not_object) ... ok
+test_nominal (__main__.JsonContract.test_nominal) ... ok
+test_nonfinite_json (__main__.JsonContract.test_nonfinite_json) ... ok
+test_required_boolean (__main__.JsonContract.test_required_boolean) ... ok
+test_root_types (__main__.JsonContract.test_root_types) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.011s
+
+OK

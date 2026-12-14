@@ -1,0 +1,179 @@
+{
+  "entries": [
+    {
+      "path": "acquisition-qualification-disposition.json",
+      "size_bytes": 35519,
+      "sha256": "d0e42083f022e77fdbb254d4a71f554e344ade5d581c2d9b9430147ee6719815"
+    },
+    {
+      "path": "activities.json",
+      "size_bytes": 1419,
+      "sha256": "887154226021bc7a2704284a13cf7dbeeb5cf157ef5218a6585e55fc6cce11bc"
+    },
+    {
+      "path": "chain-identity.log",
+      "size_bytes": 394,
+      "sha256": "924f24fcd190c75973c83ee9170203be14efabc73debb2e70d17d8c3ee976819"
+    },
+    {
+      "path": "chain-membership.log",
+      "size_bytes": 733,
+      "sha256": "9d3c2da66ea5da95b10181a1b7ffe4f418297ace7159e254483b4b9dced0a203"
+    },
+    {
+      "path": "chain-migration-after.log",
+      "size_bytes": 626,
+      "sha256": "19d70e7118bc1b759687f7b05a0b159f9b99b8c33316a86109b7417f939a9667"
+    },
+    {
+      "path": "chain-migration-before.exit",
+      "size_bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "chain-migration-before.log",
+      "size_bytes": 1357,
+      "sha256": "f3be94050886192802dc78408c60c035a4d28848a2471061bc09481e216ca69a"
+    },
+    {
+      "path": "consumer-reconciliation.json",
+      "size_bytes": 1321,
+      "sha256": "8a77908bb7febf435bfec582b3af9e9f9e22d8ee250eb192f68c0cfe9d54a0d5"
+    },
+    {
+      "path": "historical-after-migration.exit",
+      "size_bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "historical-after-migration.log",
+      "size_bytes": 10013,
+      "sha256": "98fce7a9c34b2bc0f7e2dd6d976cf1444d65a9daea452ff14286460c2888c1d5"
+    },
+    {
+      "path": "historical-fixtures-proposal.patch",
+      "size_bytes": 2516,
+      "sha256": "c9a65772a27c990a9f2f67fda9b912994309b368f0fb9ba06cd2e4d745987201"
+    },
+    {
+      "path": "historical-requalified.log",
+      "size_bytes": 6023,
+      "sha256": "4bf22ad1f622d386b160a63808075db37360593b8184cfcfe7a0473d8a3c8cef"
+    },
+    {
+      "path": "historical-strict-before-migration.exit",
+      "size_bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "historical-strict-before-migration.log",
+      "size_bytes": 19134,
+      "sha256": "fffc5c9e55f5428ffa7e5e5e73733f9265b45de2464831797a04ad95d1e0401d"
+    },
+    {
+      "path": "inspect_originals.py",
+      "size_bytes": 2747,
+      "sha256": "cc75408bfba6be7979e70dc54916fa70e4b0330d70c6ea6f4afdafab6593fe38"
+    },
+    {
+      "path": "json-green.log",
+      "size_bytes": 1212,
+      "sha256": "98e6423e2e7f183ced422b5e35260d9acc2da4dbb53fbcb5eb60ac2d01f388c2"
+    },
+    {
+      "path": "json-red.exit",
+      "size_bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "json-red.log",
+      "size_bytes": 14897,
+      "sha256": "1fd4c5e61bc49bd8e538731667cb9bab4ff665f10c6ef382abcbd77d61599904"
+    },
+    {
+      "path": "legacy-fixture-proposal.patch",
+      "size_bytes": 511,
+      "sha256": "b867a27ea7b9659264be8e136e49abf90cb7f62c6c4347b0352c672fa547d5e1"
+    },
+    {
+      "path": "library-originals-search.json",
+      "size_bytes": 1316,
+      "sha256": "6d348fb3c8aa296239a04a4371563a072474ce86b73b3a48361dfad568c0113d"
+    },
+    {
+      "path": "local-originals-search.json",
+      "size_bytes": 1035,
+      "sha256": "607d46e0e20718295aa2130bdcfd3c08dee0aa16e1c00baadeb5566e26c277b7"
+    },
+    {
+      "path": "migration-derived.json",
+      "size_bytes": 198,
+      "sha256": "b43d57cde65cd1ddb5efe9d167745aeb121b77c11609a8b07a2b3c24a8f3ea4d"
+    },
+    {
+      "path": "migration-lineage.json",
+      "size_bytes": 573,
+      "sha256": "bf0d28e5cf42525e8fd9668329f6972ae277d7a40085a76100436102007ddbb0"
+    },
+    {
+      "path": "migration-original.json",
+      "size_bytes": 168,
+      "sha256": "9fcdee62ce8dc84cc630acbdfdaf1c20c7184778a5ac82ffea7d39688ceddb16"
+    },
+    {
+      "path": "migration-provenance.log",
+      "size_bytes": 504,
+      "sha256": "bd485522eb25b5f3a1ee17b975afa213260a530fd0037251c9fead4271fad292"
+    },
+    {
+      "path": "migration-source.json",
+      "size_bytes": 163,
+      "sha256": "ed1219400706ead95f861fa518fd7337d678cd1f63fa191555c2f18f9ada605d"
+    },
+    {
+      "path": "migration_provenance.py",
+      "size_bytes": 2053,
+      "sha256": "d411d80ba60e9c03cbf4c5ef7d8cdc22862c72d930a62e03cb4196a2fd55716b"
+    },
+    {
+      "path": "operation-scope.log",
+      "size_bytes": 468,
+      "sha256": "80b5670123adc086ad92e96edd09773670c341f601fc3017f1971b4fb009cf8f"
+    },
+    {
+      "path": "oracle-preservation.json",
+      "size_bytes": 1045,
+      "sha256": "0af3824c1ec19d4f6f0b39c59f6f4ac4d995456b8a590d27658d7ac039ed6ca0"
+    },
+    {
+      "path": "proposal-chain.json",
+      "size_bytes": 968,
+      "sha256": "ae3fef79e5ff7680b088c15fbe5d0fa8dd08bde1d8fd8148a3320c9e6c4a7dd6"
+    },
+    {
+      "path": "report.rst",
+      "size_bytes": 2997,
+      "sha256": "b8251862de2170256a4a1b7d65d72b45a6bdff1d1ad9999b96d5e4bc4dfed175"
+    },
+    {
+      "path": "strict-json-proposal.patch",
+      "size_bytes": 2789,
+      "sha256": "c96f2d3ffdfcbb1e044c1155c574281b77739d4b66c073a060fbb6e25e678ca5"
+    },
+    {
+      "path": "test_json_contract.py",
+      "size_bytes": 4027,
+      "sha256": "35f8405ce92ae8bbc09cd0103285b400a1fa7284568c61169a49ed03a5c7e00e"
+    },
+    {
+      "path": "test_migration_provenance.py",
+      "size_bytes": 2250,
+      "sha256": "30f7730c355e56e1f1f3d1446e21187e68c31bee29a709c13cbd35e9082d53be"
+    },
+    {
+      "path": "test_operation_scope.py",
+      "size_bytes": 1919,
+      "sha256": "17f38a27f4145530a889c08900ad42f375a9b9e8dbb4fbe3443b3dd231e28f92"
+    }
+  ]
+}

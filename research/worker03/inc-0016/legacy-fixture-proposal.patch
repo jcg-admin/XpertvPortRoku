@@ -1,0 +1,12 @@
+--- a/research/worker03/inc-0015/test_legacy_adapter.py
++++ b/research/worker03/inc-0015/test_legacy_adapter.py
+@@ -9,7 +9,8 @@
+ 
+ class MigrationContract(unittest.TestCase):
+     def setUp(self):
+-        self.plan = {'required_unique': 1, 'entries': [{'file': 'a'}],
++        self.plan = {'required_unique': 1, 'entries': [{'file': 'a', 'hashes': {
++                         'sha256': hashlib.sha256(b'a').hexdigest()}}],
+                      'lots': {'fixture': {'files': ['a']}}}
+ 
+     def migrate(self):

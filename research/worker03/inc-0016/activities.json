@@ -1,0 +1,52 @@
+{
+  "assignment": "XPR-W03-A0001",
+  "parent": "worker-03-inc-0015",
+  "instruction": "XPR-COORD-W03-QUALIFICATION-0001 1.0.0",
+  "activities": {
+    "BLD-01": {
+      "state": "partial_candidate",
+      "scope_tests_pass": 4,
+      "new_hypothesis": "operation field not checked in prior gate; proposal binds operation",
+      "no_authority_granted": true
+    },
+    "BLD-02": {
+      "state": "partial_candidate",
+      "historical_pass": 54,
+      "eleven_regressions_resolved_in_candidate": 11,
+      "json_green": 15,
+      "json_red_failures": 6,
+      "json_red_errors": 8,
+      "chain_membership_pass": 6,
+      "chain_identity_pass": 3,
+      "chain_migration_pass": 7,
+      "migration_provenance_pass": 4,
+      "consumer_limit": "offline_provision raw JSON loads and separate hashes remain to qualify"
+    },
+    "BLD-03": {
+      "state": "partial",
+      "historical_verified": 250,
+      "remaining": 37,
+      "exact_notices_pending": 6,
+      "new_originals": 0
+    },
+    "BLD-04": {
+      "state": "P0_partial",
+      "priority_originals": 30,
+      "new_renders": 0,
+      "new_sphinx_builds": 0,
+      "new_tools_installed": 0
+    }
+  },
+  "limits": {
+    "Q01": "partial",
+    "Q02": "partial",
+    "Q03": "partial",
+    "X01": "disabled",
+    "X02": "open_P0",
+    "X03": "open",
+    "W03_C5_04": "open",
+    "canonical": false,
+    "shared_activation": false,
+    "policy_changed": false
+  }
+}

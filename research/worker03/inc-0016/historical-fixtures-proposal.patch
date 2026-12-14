@@ -1,0 +1,41 @@
+--- a/build/toolchain/test_offline_custody.py
++++ b/build/toolchain/test_offline_custody.py
+@@ -21,8 +21,8 @@
+         self.original = self.payload / self.row['file']
+         self.original.parent.mkdir()
+         self.original.write_bytes(self.data)
+-        self.plan = {'required_unique': 1, 'entries': [self.row],
+-                     'lots': {'fixture': {'files': [self.row['file']]}}}
++        self.plan = {'required_unique': 1, 'entries': [{**self.row, 'lots': ['fixture']}],
++                     'lots': {'fixture': {'files': [self.row['file']], 'count': 1}}}
+         self.approval = {'plan_sha256': 'plan', 'entries': {self.row['file']: {
+             'sha256': self.digest, 'license': 'synthetic',
+             'notice_reference': 'synthetic',
+--- a/build/toolchain/test_x02_ancestry.py
++++ b/build/toolchain/test_x02_ancestry.py
+@@ -20,8 +20,8 @@
+         self.original.write_bytes(self.data)
+         digest = hashlib.sha256(self.data).hexdigest()
+         self.row = {'file': 'fixture', 'hashes': {'sha256': digest}}
+-        self.plan = {'required_unique': 1, 'entries': [self.row],
+-                     'lots': {'fixture': {'files': ['fixture']}}}
++        self.plan = {'required_unique': 1, 'entries': [{**self.row, 'lots': ['fixture']}],
++                     'lots': {'fixture': {'files': ['fixture'], 'count': 1}}}
+         self.approval = {'plan_sha256': 'plan', 'entries': {'fixture': {
+             'sha256': digest, 'disposition': 'approved_for_internal_use',
+             'license': 'synthetic', 'notice_reference': 'synthetic'}}}
+--- a/build/toolchain/test_x02_lots.py
++++ b/build/toolchain/test_x02_lots.py
+@@ -17,9 +17,9 @@
+         self.b = b'fixture-b'
+         self.h = hashlib.sha256(self.a).hexdigest()
+         self.plan = {'required_unique': 2, 'entries': [
+-            {'file': 'a', 'hashes': {'sha256': self.h}},
+-            {'file': 'b', 'hashes': {'sha256': hashlib.sha256(self.b).hexdigest()}}],
+-            'lots': {'first': {'files': ['a']}, 'second': {'files': ['b']}}}
++            {'file': 'a', 'lots': ['first'], 'hashes': {'sha256': self.h}},
++            {'file': 'b', 'lots': ['second'], 'hashes': {'sha256': hashlib.sha256(self.b).hexdigest()}}],
++            'lots': {'first': {'files': ['a'], 'count': 1}, 'second': {'files': ['b'], 'count': 1}}}
+         self.approval = {'plan_sha256': 'plan', 'entries': {'a': {
+             'sha256': self.h, 'disposition': 'approved_for_internal_use',
+             'license': 'fixture', 'notice_reference': 'fixture'}}}

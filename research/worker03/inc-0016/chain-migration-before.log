@@ -1,0 +1,23 @@
+test_duplicate_keys (__main__.MigrationContract.test_duplicate_keys) ... ok
+test_duplicate_membership (__main__.MigrationContract.test_duplicate_membership) ... ok
+test_historical_fixture (__main__.MigrationContract.test_historical_fixture) ... ERROR
+test_mixed_schema (__main__.MigrationContract.test_mixed_schema) ... ok
+test_orphan (__main__.MigrationContract.test_orphan) ... ok
+test_unknown_member (__main__.MigrationContract.test_unknown_member) ... ok
+test_wrong_digest (__main__.MigrationContract.test_wrong_digest) ... ok
+
+======================================================================
+ERROR: test_historical_fixture (__main__.MigrationContract.test_historical_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-continuity-local/research/worker03/inc-0015/test_legacy_adapter.py", line 21, in test_historical_fixture
+    self.assertEqual(ac.selected(result, ['fixture']), result['entries'])
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-w03-inc0016-lab/build/toolchain/acquire_x02.py", line 55, in selected
+    raise ValueError('Entrada de inventario inválida')
+ValueError: Entrada de inventario inválida
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (errors=1)

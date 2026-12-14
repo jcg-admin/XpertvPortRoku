@@ -1,0 +1,26 @@
+{
+  "state": "proposal_only",
+  "reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "active_receiver_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+  "active_policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+  "patches": [
+    {
+      "id": "inc0013",
+      "sha256": "2b9438f845721f841a6e4ddd28236152cfd04d62f097db855b98578f21b12327"
+    },
+    {
+      "id": "inc0014",
+      "sha256": "84212da4e8f9956286e216a489c3995f2afe452a9069879b5d56ac15132afc37"
+    },
+    {
+      "id": "inc0015",
+      "sha256": "4530640dd09f9b8b607f144cf6d1d41d48f340073838730c2f372ab163f25f1b"
+    },
+    {
+      "id": "inc0016",
+      "sha256": "c96f2d3ffdfcbb1e044c1155c574281b77739d4b66c073a060fbb6e25e678ca5"
+    }
+  ],
+  "candidate_before_sha256": "f3cc6b9815e2cbee9a27f263eadf02a1ac29e9f1d0ccdb0430298014010b0b8d",
+  "candidate_after_sha256": "83905c2e93761ccb0402796bac0b97688beb04f78fd8fca51183a2b3e84ce25b"
+}
