@@ -6,10 +6,10 @@ d0209804e317fe05762c0e704623d83b21ffddd8 para conservar el denominador
 de :doc:`/architecture/structure-detail`. Desde la raíz, con el SDK 8.0.428 en PATH y brs
 0.45.0 en la ubicación de :doc:`/quality/experiments/windows-hls`, ejecutar::
 
-   python3 research/reach.py > /tmp/reach.tsv
+   python3 .agents/tools/reach.py > /tmp/reach.tsv
    diff -u research/runs/reach.tsv /tmp/reach.tsv
-   python3 -B research/restart.py
-   python3 research/windows_hls.py
+   python3 -B .agents/tools/restart.py
+   python3 .agents/tools/windows_hls.py
 
 Rutinas sin llamador estático
 -----------------------------
@@ -71,9 +71,9 @@ Revalidación en el canal construido
 Desde la raíz con build/env.sh activo y los candidatos de 1d46b10 en
 dist/experimental ejecutar::
 
-   python3 -B research/dispatch_history.py
-   python3 -B research/channel_contracts.py optimized
-   python3 -B research/channel_contracts.py diagnostic
+   python3 -B .agents/tools/dispatch_history.py
+   python3 -B .agents/tools/channel_contracts.py optimized
+   python3 -B .agents/tools/channel_contracts.py diagnostic
 
 Para una copia regenerada usar --candidate con la carpeta del perfil.
 El arnés coteja la huella del ZIP y del módulo de origen. Ejecuta en

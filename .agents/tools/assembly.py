@@ -10,7 +10,7 @@ from zipfile import ZipFile
 import dnfile
 from dncil.cil.body.reader import read_method_body_from_bytes
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
 AUDIO = {"ProbeAudioTracks", "SanitizeIsoLang", "ClassifyAudioTrack"}
 METHODS = AUDIO | {"HandleSession", "LaunchTranscode", "CheckGitHubUpdate", "GetPackageBytes"}

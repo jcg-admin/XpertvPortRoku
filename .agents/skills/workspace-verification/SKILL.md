@@ -14,7 +14,7 @@ Clon independiente, SHA anterior aceptado y candidato.
 ## Procedimiento
 
 1. Consulta .agents/workspace/README.md para ejecutar el verificador de actividades contra la base anterior.
-2. Ejecuta sha256sum -c research/checksums.sha256 y la batería research/verify.py en un destino nuevo.
+2. Ejecuta sha256sum -c research/checksums.sha256 y la batería .agents/tools/verify.py en un destino nuevo.
 3. Prueba en una copia la eliminación de una actividad y la alteración de un byte. Verifica el motivo de rechazo en ambos casos.
 
 ## Evidencia y resultado

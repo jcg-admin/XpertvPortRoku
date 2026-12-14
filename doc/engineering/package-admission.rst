@@ -8,7 +8,7 @@ admisión históricos pertenecen a Worker-01; no se repiten sus políticas.
 No se ejecutaron nuevas construcciones históricas.
 
 Para Channel.zip experimental, el target Python reutiliza
-``research/packages.py``. Requiere un manifiesto de entradas y salida
+``.agents/tools/packages.py``. Requiere un manifiesto de entradas y salida
 adjudicado externamente: revisión ancestral, perfil, entradas con tamaño
 y SHA-256, tamaño y SHA-256 final. La identidad del manifiesto se comunica
 por separado. Copia y verifica las entradas en staging privado; valida

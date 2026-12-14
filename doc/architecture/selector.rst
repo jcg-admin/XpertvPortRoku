@@ -5,7 +5,7 @@ XPR-EXEC-04 · A-04. Ejecutar desde la raíz con las herramientas de
 :doc:`/engineering/toolchain`, brs 0.45.0 y Linux::
 
    source build/env.sh
-   python3 -B research/selector.py
+   python3 -B .agents/tools/selector.py
 
 Límite entre productor y reproductor
 -------------------------------------

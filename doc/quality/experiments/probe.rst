@@ -19,7 +19,7 @@ eventos ajenos e intentos que nunca iniciaron.
 Prueba reproducible
 -------------------
 
-Desde la raíz ejecutar ``python3 research/probe.py`` con brs 0.45.0.
+Desde la raíz ejecutar ``python3 .agents/tools/probe.py`` con brs 0.45.0.
 El programa exige reproducir exactamente la falla histórica y cumplir los
 13 casos en el árbol actual. Antes de corregirlo falló el caso de espera
 vencida en ambos árboles. Después, dos ejecuciones produjeron el mismo

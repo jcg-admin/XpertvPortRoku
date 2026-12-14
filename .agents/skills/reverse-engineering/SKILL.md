@@ -13,7 +13,7 @@ Binario identificado, herramientas verificadas, alcance de custodia y configurac
 
 ## Procedimiento
 
-1. Analiza estáticamente con research/managed.py. Registra firma, token, módulo y huella del cuerpo.
+1. Analiza estáticamente con .agents/tools/managed.py. Registra firma, token, módulo y huella del cuerpo.
 2. Genera C# en un destino privado nuevo por ejecución. Conserva bytes originales, diagnósticos, versiones y configuración.
 3. Contrasta cada cuerpo con los símbolos recuperados. Distingue métodos generados, agrupados, ausentes y ambiguos.
 

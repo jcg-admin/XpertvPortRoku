@@ -10,7 +10,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "XuperTV Roku vmanguangua fixed"
 TOOLS = ROOT.parent / ".roku-tools"
 
@@ -43,7 +43,7 @@ def inspect(mode):
         raise ValueError(mode)
 
 
-def verify(dest):
+def verify(dest, evolution_sha256=None):
     dest.mkdir(parents=True, exist_ok=False)
     codes = {}
 
@@ -86,44 +86,55 @@ def verify(dest):
         for mode in ("xml", "structure", "resources"):
             run(mode, [py, __file__, "--check", mode], tools=("ffmpeg",) if mode == "resources" else ())
         for mode in ("build", "compare", "auxiliary"):
-            run(mode, [py, "research/packages.py", mode] + ([] if mode == "auxiliary" else [archive]),
+            run(mode, [py, ".agents/tools/packages.py", mode] + ([] if mode == "auxiliary" else [archive]),
                 files=(archive,) if mode == "compare" else ())
         brs = ROOT.parent / ".xpr/node_modules/.bin/brs"
         for script in ("quality", "bridge", "windows_hls", "catalog", "ota", "subtitles", "probe", "audio"):
             interpreter = (shutil.which("brs") or brs) if script in ("quality", "catalog", "ota") else brs
             extra = ("ffmpeg", "ffprobe") if script == "audio" else ()
-            run("regression" if script == "quality" else script, [py, f"research/{script}.py"],
+            run("regression" if script == "quality" else script, [py, f".agents/tools/{script}.py"],
                 tools=("git", "node", interpreter, *extra))
 
         runtime = shutil.which("dotnet")
         compiler = (Path(runtime).resolve().parent / "sdk/8.0.428/Roslyn/bincore/csc.dll"
                     if runtime else None)
         for mode, flags in [("installer", []), ("installer_versions", ["--versions"])]:
-            run(mode, [py, "research/installer.py", *flags], tools=("dotnet",),
+            run(mode, [py, ".agents/tools/installer.py", *flags], tools=("dotnet",),
                 files=(compiler,) if compiler else ())
-        run("loopback", [py, "research/loopback.py"], tools=("dotnet", "ffmpeg"),
+        run("loopback", [py, ".agents/tools/loopback.py"], tools=("dotnet", "ffmpeg"),
             files=(compiler,) if compiler else ())
-        run("deadline", [py, "research/deadline.py"], tools=("dotnet",),
+        run("deadline", [py, ".agents/tools/deadline.py"], tools=("dotnet",),
             files=(compiler,) if compiler else ())
         package = Path(os.environ.get("XPR_NET48", "/tmp/xpr-net48.nupkg"))
-        run("crossbuild", [py, "-B", "research/crossbuild.py"], tools=("dotnet",),
+        run("crossbuild", [py, "-B", ".agents/tools/crossbuild.py"], tools=("dotnet",),
             modules=("dnfile",), files=(package, compiler) if compiler else (package,))
         for script in ("languages", "lab", "restart", "reach", "managed", "provenance",
                        "partial_read", "selection_order", "device_order", "epochs", "selector",
                        "session_race", "session_stop", "player_integration", "duration", "ts_proxy", "home_contracts"):
-            run(script, [py, "-B", f"research/{script}.py"])
-        run("workspace", [py, "-B", "research/workspace.py", "--baseline", "HEAD"], tools=("git",))
-        run("workspace_tests", [py, "-B", "-m", "unittest", "research/test_workspace.py"])
-        run("recovery", [py, "-B", "research/recovery.py", "--check"], tools=("git",))
-        run("context", [py, "-B", "research/check_context.py"], modules=("dnfile", "dncil"))
-        run("groups", [py, "-B", "research/groups.py"], tools=("dotnet", "ffmpeg", "ffprobe"))
-        run("encoder", [py, "-B", "research/pipes_encoder.py"], tools=("dotnet",))
+            run(script, [py, "-B", f".agents/tools/{script}.py"])
+        if evolution_sha256:
+            run("workspace", [py, "-B", ".agents/tools/workspace.py",
+                "--baseline", "HEAD", "--evolution-sha256", evolution_sha256],
+                tools=("git",))
+        else:
+            (dest / "workspace.log").write_text("Falta SHA-256 adjudicado independientemente\n")
+            codes["workspace"] = None
+            outcomes["workspace"] = "blocked"
+        run("workspace_tests", [py, "-B", "-m", "unittest", "discover", "-s",
+            ".agents/tools/tests", "-p", "test_workspace.py"])
+        run("recovery", [py, "-B", ".agents/tools/recovery.py", "--check"], tools=("git",))
+        run("context", [py, "-B", ".agents/tools/check_context.py"], modules=("dnfile", "dncil"))
+        run("groups", [py, "-B", ".agents/tools/groups.py"], tools=("dotnet", "ffmpeg", "ffprobe"))
+        run("encoder", [py, "-B", ".agents/tools/pipes_encoder.py"], tools=("dotnet",))
         run("isolation", [py, "-B", "build/isolation.py"], tools=("git", "dotnet"), modules=("dnfile",))
-        run("inventory", [py, "research/structure.py", "--check", "--metrics"])
-        run("transports", [py, "research/transports.py", "--check"])
-        run("desktop_check", [py, "research/desktop_check.py"], tools=("git",), modules=("dnfile", "pefile"))
-        run("assembly", [py, "research/assembly.py"], tools=("git",), modules=("dnfile", "pefile", "dncil"))
-        run("git_gate", [py, "-B", "-m", "unittest", "research/test_git_gate.py", "research/test_publication.py"])
+        run("inventory", [py, ".agents/tools/structure.py", "--check", "--metrics"])
+        run("transports", [py, ".agents/tools/transports.py", "--check"])
+        run("desktop_check", [py, ".agents/tools/desktop_check.py"], tools=("git",), modules=("dnfile", "pefile"))
+        run("assembly", [py, ".agents/tools/assembly.py"], tools=("git",), modules=("dnfile", "pefile", "dncil"))
+        run("git_gate", [py, "-B", "-m", "unittest", "discover", "-s",
+            ".agents/tools/tests", "-p", "test_git_gate.py"])
+        run("publication", [py, "-B", "-m", "unittest", "discover", "-s",
+            ".agents/tools/tests", "-p", "test_publication.py"])
         run("docs", [TOOLS / "venv/bin/sphinx-build", "-W", "-n", "-E", "-b", "html",
                      "doc", Path(tmp, "html")])
     (dest / "status.json").write_text(json.dumps(codes, indent=2) + "\n")
@@ -132,7 +143,15 @@ def verify(dest):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "--check":
-        inspect(sys.argv[2])
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dest", nargs="?", type=Path)
+    parser.add_argument("--check", choices=("xml", "structure", "resources"))
+    parser.add_argument("--evolution-sha256")
+    args = parser.parse_args()
+    if args.check:
+        inspect(args.check)
+    elif args.dest is not None:
+        sys.exit(verify(args.dest, args.evolution_sha256))
     else:
-        sys.exit(verify(Path(sys.argv[1])))
+        parser.error("Indica el destino o un control estático")

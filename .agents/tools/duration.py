@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 import json
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 COMPONENTS = next(ROOT.glob("Xuper*/components"))
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 task = (COMPONENTS / "Tasks/VodDurTask.brs").read_text()

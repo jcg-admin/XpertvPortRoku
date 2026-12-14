@@ -14,7 +14,7 @@
 - BLD-F03 (hecho): el build actual invoca csc.dll directamente con net48;
   empaqueta con Python y valida con bsc. No hay proyectos .csproj/.sln
   versionados. Véanse build/profile.json, build/candidates.py y
-  research/packages.py. Los cuatro originales coinciden con la base.
+  .agents/tools/packages.py. Los cuatro originales coinciden con la base.
 - BLD-F04 (propuesta): build MSBuild declarativo paralelo, separado por
   perfil y sin modificar entradas históricas; Source Link y GitVersioning
   sólo si se verifica la trazabilidad y se adjudican diferencias. Pendiente

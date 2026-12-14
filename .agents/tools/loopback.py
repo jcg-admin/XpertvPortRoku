@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs"
 FIXTURE = r"""
 using System;

@@ -125,7 +125,7 @@ ensamblados en el CLR.
 
    deps=$(mktemp -d)
    python3 -m pip install --target "$deps" dnfile==0.17.0 pefile==2024.8.26 dncil==1.0.2
-   PYTHONPATH="$deps" python3 research/assembly.py
+   PYTHONPATH="$deps" python3 .agents/tools/assembly.py
 
 La ejecución terminó con código 0. Véase ``research/runs/assembly.log``.
 La firma hexadecimal es el descriptor de metadatos. El tamaño CIL

@@ -15,7 +15,7 @@ los que sólo modificaron documentación. Al recuperar la base, el servidor
 anunció main y work en esa misma punta, sin etiquetas. Para reproducir con
 historial completo y dnfile 0.17.0 instalado como en :doc:`/engineering/assembly-detail`::
 
-   python3 research/provenance.py > /tmp/provenance.json
+   python3 .agents/tools/provenance.py > /tmp/provenance.json
    diff -u research/runs/provenance.json /tmp/provenance.json
 
 Dos ejecuciones dieron el mismo JSON. Se comprueba además la identidad

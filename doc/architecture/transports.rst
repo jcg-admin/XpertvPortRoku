@@ -2,7 +2,7 @@ Transporte y vida útil de recursos
 ==================================
 
 WS03, WS04, WS14 y WS15. Reproducir desde la raíz con
-``python3 research/transports.py > /tmp/transports.tsv`` y comparar con
+``python3 .agents/tools/transports.py > /tmp/transports.tsv`` y comparar con
 ``research/runs/transports.tsv``. El índice registra una operación por
 renglón con su archivo, función y línea de origen. Las esperas son
 milisegundos, las duraciones de Timer son segundos. SetMinimumTransferRate
@@ -79,13 +79,13 @@ Seguimiento de las correcciones
 
 R-01 pasó las trece pruebas de :doc:`/quality/experiments/probe`. R-02 y D-02 pasaron los doce
 controles de :doc:`/architecture/installer`. C05 se amplió con D-05 en :doc:`/architecture/deadline`.
-La orden python3 research/transports.py --check compara el índice versionado
+La orden python3 .agents/tools/transports.py --check compara el índice versionado
 con la fuente actual y reporta la cantidad de sitios y funciones.
 
 C05 · Prueba de conexiones TCP locales
 --------------------------------------
 
-Ejecutar **python3 research/loopback.py** con FFmpeg y el SDK 8.0.428.
+Ejecutar **python3 .agents/tools/loopback.py** con FFmpeg y el SDK 8.0.428.
 Roslyn compila HandleClient, ReadHttpRequest, HandleHlsFile, las lecturas
 compartidas y la escritura de respuestas originales. Se enlaza un puerto
 efímero de la interfaz local. Los clientes verifican estado, tipo, longitud,

@@ -15,10 +15,10 @@ conjuntamente otros consumidores::
    bash build/provision.sh --discover brs
    # Tras recepción, instalación y cualificación adjudicadas:
    source build/env.sh
-   "$XPR_PYTHON_ANALYSIS" -B research/crossbuild.py
+   "$XPR_PYTHON_ANALYSIS" -B .agents/tools/crossbuild.py
    "$XPR_PYTHON_ANALYSIS" -I -B build/toolchain/inventory.py > /tmp/tools.tsv
 
-research/bootstrap.sh propaga los argumentos. Las invocaciones sin
+.agents/tools/bootstrap.sh propaga los argumentos. Las invocaciones sin
 argumentos o con un destino Node único se rechazan con código 2 antes
 de instalar. XPR_TOOLS, XPR_CACHE y TMPDIR permiten seleccionar áreas
 privadas. El ambiente sólo activa XPR_ACTIVATION con su digest
@@ -67,7 +67,7 @@ una ruta vacía. No cambiar una huella para aceptar una discrepancia.
 
 global.json desactiva la selección de otro SDK. El paquete NuGet
 ilspycmd 9.1.0.7988 (MIT) contiene también ICSharpCode.Decompiler de la
-misma versión. Se valida contra la huella de research/decompile.py
+misma versión. Se valida contra la huella de .agents/tools/decompile.py
 antes de extraerlo temporalmente. Se conservan la invocación de Roslyn
 y las referencias explícitas. Crear proyectos, manifiestos de herramientas
 o restauraciones NuGet paralelas duplicaría la selección de entradas.

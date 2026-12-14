@@ -16,7 +16,7 @@ class Legacy(unittest.TestCase):
                               env={**os.environ, **env}, capture_output=True, text=True)
 
     def test_legacy_provision_guidance(self):
-        for command in ('build/provision.sh', 'research/bootstrap.sh'):
+        for command in ('build/provision.sh', '.agents/tools/bootstrap.sh'):
             result = self.run_shell(command)
             self.assertEqual(result.returncode, 2)
             self.assertIn('sin argumentos no instala', result.stderr)

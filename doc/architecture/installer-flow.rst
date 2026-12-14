@@ -4,7 +4,7 @@ Instalador · tareas, cierres y estado
 CC16, CC18 y CC19. R seguido de un número decimal identifica la fila
 MethodDef del instalador histórico. Por ejemplo, R65 es 06000041 en
 hexadecimal. Consultar la identidad de :doc:`/engineering/decompilation-detail` antes de
-resolverla. research/installer_roles.py distingue B de C en 5650277.
+resolverla. .agents/tools/installer_roles.py distingue B de C en 5650277.
 El diagrama incorpora además el control de vigencia de XPR-EXEC-04.
 Representa los servicios mediante dobles. No registra tráfico de un
 dispositivo físico.
@@ -61,9 +61,9 @@ constructor produciría un orden de inicialización incorrecto.
 
 Para contrastar, ejecutar desde la raíz con build/env.sh activo::
 
-   python3 -B research/method_context.py Installer 06000041
-   python3 -B research/method_context.py Installer 06000049
-   python3 -B research/method_context.py Installer 0600004f
+   python3 -B .agents/tools/method_context.py Installer 06000041
+   python3 -B .agents/tools/method_context.py Installer 06000049
+   python3 -B .agents/tools/method_context.py Installer 0600004f
 
 La relación se apoya en los destinos de carga de función del CIL, los
 campos de los tipos anidados de research/runs/managed.json y las ramas
@@ -140,8 +140,8 @@ Entrega fuera de orden
 
 Desde la raíz con build/env.sh activo ejecutar::
 
-   python3 -B research/selection_order.py
-   python3 -B research/device_order.py
+   python3 -B .agents/tools/selection_order.py
+   python3 -B .agents/tools/device_order.py
 
 En el primer arnés las respuestas HTTP son sintéticas y el despachador
 acumula acciones. Se ejecuta el método de actualización y se simulan las

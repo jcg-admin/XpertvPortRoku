@@ -64,9 +64,9 @@ Reproducción y comparación
 
 Con dnfile 0.17.0, dncil 1.0.2 y pefile 2024.8.26, desde la raíz::
 
-   python3 research/managed.py > /tmp/historical.json
+   python3 .agents/tools/managed.py > /tmp/historical.json
    cmp /tmp/historical.json research/runs/managed.json
-   python3 research/managed.py --candidates "$candidates" > /tmp/comparison.json
+   python3 .agents/tools/managed.py --candidates "$candidates" > /tmp/comparison.json
 
 La carpeta debe contener Bridge.exe e Installer.exe. El modo de
 comparación conserva los dos índices y añade una matriz por ejecutable.

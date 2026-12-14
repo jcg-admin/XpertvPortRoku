@@ -17,13 +17,13 @@ Mecanismos existentes con responsabilidades comprobables, no equivalentes a cobe
    * - Mecanismo
      - Responsabilidad
      - Autoridad
-   * - research/structure.py
+   * - .agents/tools/structure.py
      - Relaciones y destinos declarados
      - :doc:`/architecture/structure-detail`
-   * - research/bridge_roles.py / installer_roles.py
+   * - .agents/tools/bridge_roles.py / installer_roles.py
      - Roles por método y localizadores
      - :doc:`/architecture/bridge-flow`; :doc:`/architecture/installer-flow`
-   * - research/provenance.py
+   * - .agents/tools/provenance.py
      - Correspondencia de originales y árboles
      - :doc:`/engineering/provenance`
    * - build/toolchain/acquire_x02.py

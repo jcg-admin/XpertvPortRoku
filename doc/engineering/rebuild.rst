@@ -10,8 +10,8 @@ Desde la raíz, con las referencias de :doc:`/engineering/toolchain` y las dos
 extracciones comprobables de :doc:`/engineering/decompilation-detail`::
 
    source build/env.sh
-   python3 -B research/check_context.py --private
-   python3 -B research/rebuild.py | cmp - research/runs/exec04/rebuild.json
+   python3 -B .agents/tools/check_context.py --private
+   python3 -B .agents/tools/rebuild.py | cmp - research/runs/exec04/rebuild.json
 
 Si faltan extracciones, seguir la regeneración privada ya documentada.
 Cada llamada crea un directorio rebuild- de uso privado junto a las

@@ -52,7 +52,7 @@ Reproducción y evidencia
 Desde la raíz, con el historial disponible y brs 0.45.0 instalado según
 :doc:`/quality/recovery-verification`, ejecutar::
 
-   python3 -B research/ota.py
+   python3 -B .agents/tools/ota.py
 
 ``research/runs/ota.log`` registra tres discrepancias en 69f16db y cero en
 el árbol corregido. El programa exige reproducir únicamente esas tres

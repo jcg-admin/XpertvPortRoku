@@ -18,7 +18,7 @@ servidor recibió la petición. Repetirla podría cerrar una sesión posterior
 porque el puente usa una sesión activa global. No reintentar automáticamente.
 El acuse tampoco acredita que haya terminado FFmpeg ni cierra el servidor.
 
-Ejecutar python3 research/bridge.py desde la raíz. El ensayo usa brs con
+Ejecutar python3 .agents/tools/bridge.py desde la raíz. El ensayo usa brs con
 reloj y transporte sustituidos. Conserva generación, JSON, cancelación y
 plazos. Incluye ping (2 s), session (18 s) y acción desconocida.
 D-05 requiere observar el plazo del cliente y el proceso del servidor

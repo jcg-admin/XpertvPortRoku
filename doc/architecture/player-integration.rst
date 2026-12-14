@@ -42,7 +42,7 @@ Reproducción de los controles
 Desde la raíz del proyecto, con :doc:`/engineering/toolchain` disponible::
 
    source build/env.sh
-   python3 -B research/player_integration.py
+   python3 -B .agents/tools/player_integration.py
    for control in audio selector epochs session_stop quality subtitles
    do
        python3 -B research/"$control".py || exit 1

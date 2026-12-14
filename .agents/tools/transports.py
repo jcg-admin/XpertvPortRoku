@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-APP = Path(__file__).resolve().parents[1] / "XuperTV Roku vmanguangua fixed"
+APP = Path(__file__).resolve().parents[2] / "XuperTV Roku vmanguangua fixed"
 BRS = re.compile(r"^\s*(?:sub|function)\s+(\w+)\s*\(", re.I)
 CS = re.compile(r"^\s*(?:public|private|protected|internal)\s+(?:(?:static|override|async)\s+)*(?:[\w<>\[\],]+\s+)?(\w+)\s*\(")
 CREATE = re.compile(r'CreateObject\("((?:roUrlTransfer|roStreamSocket|roSocketAddress|roMessagePort))"\s*\)|'
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     table = "archivo\tfunción\tlínea\tclase\toperación\n" + "".join(
         "\t".join(map(str, row)) + "\n" for row in rows)
     if args.check:
-        if table != Path(__file__).with_name("runs").joinpath("transports.tsv").read_text():
+        if table != (Path(__file__).resolve().parents[2] / "research/runs/transports.tsv").read_text():
             raise ValueError("Catálogo de transportes desactualizado")
         print(len(rows), "operaciones en", len({r[:2] for r in rows}), "funciones de",
               len({r[0] for r in rows}), "archivos")

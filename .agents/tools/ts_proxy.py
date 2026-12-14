@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs"
 BRS = os.getenv("BRS", ROOT.parent / ".xpr/node_modules/.bin/brs")
 

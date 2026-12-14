@@ -4,7 +4,7 @@ Catálogo y renovación de sesión
 WS02, WS08 y WS13 reproducen F-01 y F-02 del informe histórico de flujos.
 La comparación usa la revisión 69f16dbf8b92c69e951904a8552827864980c98d
 y el árbol local. Desde la raíz, con brs 0.45.0 instalado, ejecutar
-``python3 research/catalog.py``. La salida conservada está en
+``python3 .agents/tools/catalog.py``. La salida conservada está en
 ``research/runs/catalog.log``. Se verifican nueve casos por versión.
 
 F-01 · Página omitida

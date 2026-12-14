@@ -4,15 +4,15 @@ Inventario de relaciones del canal y auxiliares
 WS01, WS02, WS13 y WS16. Obtener las métricas y validar la captura desde
 la raíz del repositorio::
 
-   python3 research/structure.py --metrics
-   python3 research/structure.py --check
+   python3 .agents/tools/structure.py --metrics
+   python3 .agents/tools/structure.py --check
 
 El primer comando calcula los totales por relación y el desglose de
 rutinas por lenguaje. El segundo falla si cambió una fila o si falta
 un script importado o destino de evento, tarea o interfaz. Para revisar
 las diferencias antes de actualizar la captura::
 
-   python3 research/structure.py > /tmp/current.tsv
+   python3 .agents/tools/structure.py > /tmp/current.tsv
    diff -u research/runs/structure.tsv /tmp/current.tsv
 
 Alcance y lectura del TSV

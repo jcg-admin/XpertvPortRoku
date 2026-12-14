@@ -18,13 +18,13 @@ Desde la raíz con :doc:`/engineering/toolchain`, dotnet 8.0.428 y curl::
    source build/env.sh
    bash .agents/workspace/bridge-decompilation/scripts/regenerate.sh
    bash .agents/workspace/installer-decompilation/scripts/regenerate.sh
-   python3 -B research/check_context.py --private
-   python3 -B research/method_context.py Bridge 0600000e
-   python3 -B research/method_context.py Installer 06000025
+   python3 -B .agents/tools/check_context.py --private
+   python3 -B .agents/tools/method_context.py Bridge 0600000e
+   python3 -B .agents/tools/method_context.py Installer 06000025
 
 ILSpyCmd 9.1.0.7988 de NuGet, licencia MIT, procede de ICSharpCode/ILSpy
 03b7444943e720b3134d296c0c8dd3876f8ea4ce. Se fija el paquete completo
-por SHA-256 en research/decompile.py. Incluye las dependencias del motor.
+por SHA-256 en .agents/tools/decompile.py. Incluye las dependencias del motor.
 Se desactiva la consulta de actualizaciones y se proporcionan referencias
 net48 para ambas vistas. Se ejecutan ILSpyCmd y una herramienta propia
 sobre ICSharpCode.Decompiler. Los EXE históricos se leen como datos.
@@ -90,9 +90,9 @@ Reconstrucción semántica de XPR-EXEC-04
 
 Con build/env.sh activo, desde la raíz::
 
-   python3 -B research/semantics.py --method Bridge 06000010
-   python3 -B research/semantics.py --method Installer 0600004d
-   python3 -B research/semantics.py | cmp - research/runs/exec04/semantics.json
+   python3 -B .agents/tools/semantics.py --method Bridge 06000010
+   python3 -B .agents/tools/semantics.py --method Installer 0600004d
+   python3 -B .agents/tools/semantics.py | cmp - research/runs/exec04/semantics.json
 
 Cada fila se vincula con ensamblado, huella y token. La firma indica
 entradas y retorno. Se cruzan consumidores, llamadas y cargas de delegado
@@ -132,7 +132,7 @@ del PE. Varias filas pueden compartir una prueba.
   63–64, 66, 68–74, 76, 78–79, 82, 84–87. Priorizar resultados
   de trabajos concurrentes y cierre de la ventana.
 
-Con las extracciones privadas ejecutar python3 -B research/differential.py.
+Con las extracciones privadas ejecutar python3 -B .agents/tools/differential.py.
 El arnés acepta tres cuerpos revisados de B mediante huellas y sólo
 compila las transformaciones aisladas en custodia con datos sintéticos.
 A carece del normalizador. Los nueve casos XML y de resumen coinciden

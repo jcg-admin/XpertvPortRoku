@@ -96,7 +96,7 @@ Con el SDK y las bibliotecas del entorno y los tres commits de
 .. code-block:: bash
 
    source build/env.sh
-   python3 -B research/desktop_delta.py > /tmp/desktop-check.json
+   python3 -B .agents/tools/desktop_delta.py > /tmp/desktop-check.json
    cmp /tmp/desktop-check.json research/runs/exec05/desktop.json
 
 Incremento Worker-02 inc-0001

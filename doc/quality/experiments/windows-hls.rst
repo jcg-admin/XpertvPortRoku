@@ -17,8 +17,8 @@ variaciones. Se conserva ``--expect-fixed`` como alias del modo actual.
 
 .. code-block:: console
 
-   $ python3 research/windows_hls.py --historical
-   $ python3 research/windows_hls.py
+   $ python3 .agents/tools/windows_hls.py --historical
+   $ python3 .agents/tools/windows_hls.py
 
 Antes del cambio también se ejecutó el contrato original sobre 69f16db.
 Fallaron cinco de cinco ventanas. El registro histórico de la caracterización
@@ -108,7 +108,7 @@ Si falta la etiqueta aún se requiere la convención numérica anterior.
 Falta probar la renovación de URLs de un mismo origen, números grandes
 y reinicio de secuencia en una misma dirección.
 
-Ejecutar python3 research/windows_hls.py --before-identity para obtener
+Ejecutar python3 .agents/tools/windows_hls.py --before-identity para obtener
 cinco fallos en 31 casos en 9bdfecd. El registro identity_red.log conserva
 las diferencias. El ensayo actual verifica nombres opacos, respuestas
 atrasadas, rotación, repetición de URI, ausencia de secuencia y cambio

@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "XuperTV Roku vmanguangua fixed"
 SDK = shutil.which("dotnet") or "/tmp/xpr-csharp/dotnet"
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"

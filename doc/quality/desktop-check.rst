@@ -43,7 +43,7 @@ los EXE ni guardar el contenido de los recursos en disco.
 
    deps=$(mktemp -d)
    python3 -m pip install --target "$deps" dnfile==0.17.0 pefile==2024.8.26
-   PYTHONPATH="$deps" python3 research/desktop_check.py
+   PYTHONPATH="$deps" python3 .agents/tools/desktop_check.py
 
 Resultado registrado en ``research/runs/desktop.log`` con salida 0.
 La prueba exige reproducir las diferencias conocidas. Ante un cambio se

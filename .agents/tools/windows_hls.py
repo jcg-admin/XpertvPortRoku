@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 PROXY = ROOT / "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"

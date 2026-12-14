@@ -6,7 +6,7 @@ estado de presentación con las pistas nativas. La prueba usa el código de
 ``components/5ac93.brs`` y ``components/Tasks/8f036.brs`` de la base
 69f16db y del checkout actual. Ejecutar desde la raíz con brs 0.45.0::
 
-   python3 research/subtitles.py
+   python3 .agents/tools/subtitles.py
 
 M-01 · Respuestas obsoletas
 ----------------------------

@@ -15,7 +15,7 @@ Recuperación desde un clon con historial completo
 
 Desde la raíz ejecutar::
 
-   python3 -B research/recovery.py --check
+   python3 -B .agents/tools/recovery.py --check
    git cat-file blob "$blob" > "$destino"
    sha256sum "$destino"
 
@@ -62,7 +62,7 @@ Material generado y temporal
 
 En el entorno de origen se ejecutó también la comprobación opcional::
 
-   python3 -B research/recovery.py --check --candidates
+   python3 -B .agents/tools/recovery.py --check --candidates
 
 Se verificaron las listas de huellas de ambos perfiles 977f4da en
 dist/experimental contra los blobs publicados y las ocho entradas

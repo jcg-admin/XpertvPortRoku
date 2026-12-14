@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = Path("XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs")
 BASE = "69f16dbf8b92c69e951904a8552827864980c98d"
 

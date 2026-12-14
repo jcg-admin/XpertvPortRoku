@@ -5,7 +5,7 @@ import re
 import subprocess
 import tempfile
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[2]
 app = next(root.glob("Xuper*/source")).parent
 intro = (app / "components/29bd4.brs").read_text().split("sub PlayStartupIntro()")[1].split("end sub")[0]
 assert "duration = 0.5" in intro and "OnIntroTimeout" in intro and "introAudio" not in intro

@@ -2,7 +2,7 @@
 
 Actividad audio-equivalence · XPR-EXEC-03 desde 497e95b4f834b026110015219031afe35a325976. Estado parcial con evidencia preservada.
 
-Objetivo y alcance del ensayo local · Comparar grupos de audio HLS. Autoridad en doc/architecture/groups.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `python3 -B research/groups.py`.
+Objetivo y alcance del ensayo local · Comparar grupos de audio HLS. Autoridad en doc/architecture/groups.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `python3 -B .agents/tools/groups.py`.
 
 ## Frontera
 

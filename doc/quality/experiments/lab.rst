@@ -21,8 +21,8 @@ Ensayo con recursos reales
 En Linux con procfs, Roslyn del SDK 8.0.428, Python y FFmpeg con lavfi y AAC,
 ejecutar desde la raíz, por separado::
 
-   python3 research/lab.py --baseline
-   python3 research/lab.py
+   python3 .agents/tools/lab.py --baseline
+   python3 .agents/tools/lab.py
 
 La primera orden debe registrar tres incumplimientos y salida 1. La segunda
 debe registrar cero y salida 0. El umbral local de 2500 ms distingue la
@@ -69,7 +69,7 @@ Repetición y descriptores
 
 Desde la raíz con build/env.sh activo ejecutar::
 
-   python3 -B research/lab.py --cycles 100
+   python3 -B .agents/tools/lab.py --cycles 100
 
 En research/runs/exec02/endurance.log se registraron 481 cierres de
 481 intercambios en 60 ciclos, con esperas finales entre 30 y 46 ms.

@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BASE = "497e95b4f834b026110015219031afe35a325976"
 OUTPUT = ROOT / "research/runs/exec03/recovery.tsv"
 GROUPS = {

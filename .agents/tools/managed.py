@@ -10,7 +10,7 @@ import dnfile
 from dncil.cil.body.reader import read_method_body_from_bytes
 from dncil.clr.token import Token
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FILES = {"Installer": "XuperTV-Instalador.exe", "Bridge": "XuperTV-Puente-PC.exe"}
 PRIMITIVES = dict(enumerate("void bool char i1 u1 i2 u2 i4 u4 i8 u8 r4 r8 string".split(), 1))
 PRIMITIVES.update({24: "native-int", 25: "native-uint", 28: "object"})

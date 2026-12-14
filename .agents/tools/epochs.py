@@ -23,9 +23,10 @@ def provenance(capture):
     if sha256(raw).hexdigest() != "9f1e31bb0f0bc5e06123313815b5e921f8acd666d225d20cdac6c9d4167fffe8":
         raise ValueError("Arnés no reconocido")
     print("Arnés", HARNESS, sha256(raw).hexdigest())
-    script = ROOT / "research/windows_hls.py"
+    script = ROOT / ".agents/tools/windows_hls.py"
+    historical_path = ROOT / "research/windows_hls.py"
     # Ejecutar el blob fijado sin modificar el árbol ni su resolución de rutas.
-    historical = [sys.executable, "-B", "-c", f"__file__={str(script)!r}\n" + raw.decode()]
+    historical = [sys.executable, "-B", "-c", f"__file__={str(historical_path)!r}\n" + raw.decode()]
     output = None
     for command in [historical, [sys.executable, "-B", script]]:
         result = subprocess.run(command + ["--historical"], cwd=ROOT, capture_output=True,

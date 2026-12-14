@@ -7,7 +7,7 @@ en :doc:`/engineering/decompilation-detail`. Los localizadores son líneas de as
 privado con SHA-256
 1b02caca4267176b8bb85418ae7ddb2ed6bb909f29cb42d35ae083367bfc3b9e.
 La comparación funcional toma como C el árbol 5650277. El registro por
-método de research/bridge_roles.py separa los efectos identificados y
+método de .agents/tools/bridge_roles.py separa los efectos identificados y
 la correspondencia en fuente. No se ejecutó el puente histórico.
 
 Fuente PlantUML ``doc/architecture/diagrams/bridge-flow.puml``, versión 1.1.0 candidata; SVG pendiente de render.

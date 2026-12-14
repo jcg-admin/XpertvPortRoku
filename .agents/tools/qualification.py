@@ -16,7 +16,7 @@ def check(folder, profile):
         raise ValueError(identity)
     subprocess.run(["sha256sum", "--quiet", "-c", str(expected)], cwd=folder, check=True)
     run(folder, identity)
-    out = subprocess.check_output([sys.executable, "-B", "research/installer_contracts.py",
+    out = subprocess.check_output([sys.executable, "-B", ".agents/tools/installer_contracts.py",
                                    "--identity", identity, "--candidate", folder.resolve()],
                                   cwd=ROOT, text=True, timeout=90)
     if out.count("ok=True") != 39 or not out.strip().endswith("Fallos 0"):

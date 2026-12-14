@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 BASE = "d0209804e317fe05762c0e704623d83b21ffddd8"
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 APP = "XuperTV Roku vmanguangua fixed/"
 
 

@@ -32,7 +32,7 @@ transmisión.
 Prueba y lección
 ----------------
 
-Ejecutar ``python3 -B research/duration.py`` con brs 0.45.0 en
+Ejecutar ``python3 -B .agents/tools/duration.py`` con brs 0.45.0 en
 ``../.xpr/node_modules/.bin``. La salida esperada se conserva en
 ``research/runs/exec05/duration.txt``. El arnés sustituye las lecturas
 en RunVodDur, la espera del puerto en ReadVodRange y los nodos de
@@ -67,7 +67,7 @@ lectura y extractor sustituidos. RED [90,90,0] ante etiquetas de entidad
 iguales, distintas y cancelación. El candidato acotado conserva el ETag
 de la respuesta 206 y rechaza dos valores no vacíos contradictorios antes
 de extraer el PTS final. GREEN y REFACTOR [90,0,0]; las 28 observaciones
-de research/duration.py se conservan. Bsc valida el canal modificado.
+de .agents/tools/duration.py se conservan. Bsc valida el canal modificado.
 No se establece una política nueva para ausencia o debilidad del
 validador, ni se acredita la recepción real de ETag vía roUrlTransfer,
 If-Range o la limpieza física del temporal.

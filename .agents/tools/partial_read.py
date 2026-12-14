@@ -59,7 +59,7 @@ def test(code):
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     print(BASE)
     old = test(subprocess.check_output(["git", "show", BASE+":"+str(SOURCE.relative_to(root))], cwd=root, text=True))
     print("Actual")

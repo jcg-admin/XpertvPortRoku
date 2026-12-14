@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 APP = "XuperTV Roku vmanguangua fixed/"
 BASE = "60dde2aeaad7579c85d13ed84d5016ab170926f2"
 BRS = shutil.which("brs") or ROOT.parent / ".xpr/node_modules/.bin/brs"

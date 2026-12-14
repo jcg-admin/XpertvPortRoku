@@ -76,7 +76,7 @@ de :doc:`/engineering/rebuild` disponibles, ejecutar desde la raíz::
 
    source build/env.sh
    git fetch https://github.com/hgarpersonal-ops/XpertvPortRoku.git 3c40d67900dc63969b6144611c33dfb6d30b9a0f
-   python3 -B research/external.py | cmp - research/runs/exec05/external.json
+   python3 -B .agents/tools/external.py | cmp - research/runs/exec05/external.json
 
 Cada ejecución de ILSpyCmd 9.1.0.7988 crea una corrida privada nueva
 en ``../.xpr-private/sha256-<input>/run-*``. El campo ``report`` del

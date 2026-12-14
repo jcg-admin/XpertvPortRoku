@@ -44,9 +44,9 @@ Pruebas y pendientes
 Ejecutar desde la raíz con el SDK .NET 8.0.428, Python, FFmpeg y FFprobe
 de :doc:`/quality/recovery-verification`::
 
-   python3 -B research/languages.py
-   python3 research/audio.py
-   python3 research/deadline.py
+   python3 -B .agents/tools/languages.py
+   python3 .agents/tools/audio.py
+   python3 .agents/tools/deadline.py
 
 El primer ensayo compila los métodos C# extraídos con Roslyn en un programa
 temporal, ejecuta siete casos de clasificación y mapeo, y verifica que el

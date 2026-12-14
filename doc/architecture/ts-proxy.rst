@@ -69,7 +69,7 @@ conserva los paquetes PES y no transcodifica ni cambia el PID del PCR.
 
 .. code-block:: bash
 
-   python3 research/ts_proxy.py
+   python3 .agents/tools/ts_proxy.py
 
 Se necesitan FFmpeg, FFprobe y brs (variable BRS opcional).
 La evidencia research/runs/exec05/ts_proxy.json registra 113 paquetes de dos

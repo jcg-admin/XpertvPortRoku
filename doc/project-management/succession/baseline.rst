@@ -73,7 +73,7 @@ Linux, Git 2.56.1, Python 3.12.14, Node 24.22.3, npm, file, strings, FFprobe 7.1
    npm install --prefix /workspace/.roku-tools --cache /tmp/roku-npm --no-audit --no-fund --ignore-scripts --save-exact brighterscript@0.73.9
    npm install --prefix /workspace/.xpr --cache /tmp/xpr-cache --no-audit --no-fund --ignore-scripts brs@0.45.0
    out=$(mktemp -d)
-   python3 research/audit.py "$out" > "$out/results.txt"
+   python3 .agents/tools/audit.py "$out" > "$out/results.txt"
    diff -u research/evidence/results.txt "$out/results.txt"
    diff -u research/evidence/baseline.sha256 "$out/baseline.sha256"
    sha256sum -c research/evidence/baseline.sha256

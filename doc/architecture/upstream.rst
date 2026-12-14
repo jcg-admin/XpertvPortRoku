@@ -10,8 +10,8 @@ exclusivos respectivamente. Se conservaron los objetos externos fuera
 de la historia de main. Para repetir el contraste en un clon completo::
 
    git fetch https://github.com/hgarpersonal-ops/XpertvPortRoku.git 3c40d67900dc63969b6144611c33dfb6d30b9a0f
-   python3 -B research/upstream_review.py | cmp - research/runs/exec05/upstream.json
-   python3 -B research/legacy_stop.py | cmp - research/runs/exec05/legacy.log
+   python3 -B .agents/tools/upstream_review.py | cmp - research/runs/exec05/upstream.json
+   python3 -B .agents/tools/legacy_stop.py | cmp - research/runs/exec05/legacy.log
 
 El JSON contiene las tres identidades de blob por ruta, ausencias, conflictos
 y estadísticas de las 19 rutas (+2307, −255). Los conflictos textuales se

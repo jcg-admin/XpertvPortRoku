@@ -26,8 +26,8 @@ como argumento de --candidate en ambas pruebas::
    source build/env.sh
    rev=977f4dad21ab4b706a2e883cf3ead0f6d82cc866
    bash build/recover.sh "$rev" optimized
-   python3 -B research/installer_contracts.py --candidate "$dir" --baseline
-   python3 -B research/installer_contracts.py --candidate "$dir"
+   python3 -B .agents/tools/installer_contracts.py --candidate "$dir" --baseline
+   python3 -B .agents/tools/installer_contracts.py --candidate "$dir"
 
 El primer comando de prueba debe terminar con código 1 y exactamente
 cuatro fallos en los dos casos 503. El segundo debe devolver cero.

@@ -6,7 +6,7 @@ y el tablero antes de iniciar una actividad. Para ejecutar las comprobaciones
 en un destino nuevo desde la raíz::
 
    out=$(mktemp -d)
-   python3 research/verify.py "$out/checks"
+   python3 .agents/tools/verify.py "$out/checks"
    cat "$out/checks/status.json"
 
 Cada comando tiene su propia bitácora. Un código distinto de cero produce
@@ -41,7 +41,7 @@ Herramientas
   de los dispositivos. Para reproducir la instalación usar el script
   de entorno o ejecutar desde la raíz::
 
-     bash research/bootstrap.sh --discover python_docs
+     bash .agents/tools/bootstrap.sh --discover python_docs
      # Cualificar y activar los lotes de documentación antes de continuar.
      XDG_CACHE_HOME=/tmp/xpr-cache java -jar /workspace/.roku-tools/plantuml.jar -tsvg -nometadata doc/architecture/diagrams/channel.puml
      /workspace/.roku-tools/venv/bin/sphinx-build -W -n -E -b html doc /tmp/xpr-html
@@ -68,7 +68,7 @@ con el SDK disponible, una ejecución aislada se prepara así::
    deps=$(mktemp -d)
    python3 -m pip install --target "$deps" dnfile==0.17.0 pefile==2024.8.26 dncil==1.0.2
    out=$(mktemp -d)
-   PYTHONPATH="$deps" python3 research/verify.py "$out/checks"
+   PYTHONPATH="$deps" python3 .agents/tools/verify.py "$out/checks"
    cat "$out/checks/status.json" "$out/checks/outcomes.json"
 
 El archivo status.json conserva los códigos de salida. En outcomes.json,

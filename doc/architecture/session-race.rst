@@ -37,7 +37,7 @@ Prueba discriminante
 Con :doc:`/engineering/toolchain`, Linux con /proc y FFmpeg en PATH, ejecutar::
 
    source build/env.sh
-   python3 -B research/session_race.py
+   python3 -B .agents/tools/session_race.py
 
 El arnés extrae HandleClient, HandleHlsFile, KillActiveStream y las
 rutinas de lectura y respuesta de cada revisión. Compila en .NET 8 y
@@ -153,7 +153,7 @@ el orden de eventos de un televisor ni la interacción con un intermediario.
 
 Desde la raíz, con las mismas dependencias y brs 0.45.0, ejecutar::
 
-   python3 -B research/session_stop.py
+   python3 -B .agents/tools/session_stop.py
 
 El control BrightScript simula nodos, eventos, preferencias y transporte.
 Se entrega primero el resultado nuevo y después el anterior con el mismo
@@ -169,7 +169,7 @@ su directorio tras una orden aplicable. Se comprueba la recepción de EOF.
 Lectura parcial de solicitudes
 -------------------------------
 
-En la raíz con build/env.sh activo ejecutar python3 -B research/partial_read.py.
+En la raíz con build/env.sh activo ejecutar python3 -B .agents/tools/partial_read.py.
 El método de recepción se prueba sobre un flujo en memoria de un byte por
 lectura. Dos controles positivos verifican fragmentación y cuerpo vacío.
 En 5650277 se aceptaba el fin de flujo prematuro y se devolvía un arreglo
@@ -184,7 +184,7 @@ libera en el ámbito del cliente. No se implementa un servidor HTTP general.
 Retención durante sustituciones repetidas
 ------------------------------------------
 
-Con build/env.sh activo ejecutar python3 -B research/turnover.py.
+Con build/env.sh activo ejecutar python3 -B .agents/tools/turnover.py.
 El ensayo prolonga R-06 a 72 cambios, alternando la publicación antes
 y después de soltar seis lectores. Cada ocho cambios toma una muestra
 con un productor vigente. Cuenta descriptores del arnés en /proc,

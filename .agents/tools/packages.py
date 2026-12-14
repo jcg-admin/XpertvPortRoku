@@ -9,7 +9,7 @@ import shutil
 import tempfile
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CHANNEL = ROOT / "XuperTV Roku vmanguangua fixed"
 REFERENCES = ("XuperTV-v3-fixed.zip", "XuperTV-vManguangua-fixed.zip")
 PUBLISHER_HASH = "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c"

@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 import dnfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "XuperTV Roku vmanguangua fixed"
 
 

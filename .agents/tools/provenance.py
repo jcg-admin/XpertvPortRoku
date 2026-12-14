@@ -11,7 +11,7 @@ from zipfile import ZipFile
 import dnfile
 
 BASE = "d0209804e317fe05762c0e704623d83b21ffddd8"
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 NAMES = {
     "ART-001": "XuperTV-Instalador.exe",
     "ART-002": "XuperTV-Puente-PC.exe",

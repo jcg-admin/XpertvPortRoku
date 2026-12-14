@@ -28,8 +28,8 @@ históricos ni cambia la forma en que el sistema operativo muestra argumentos.
 Evidencia y límites
 -------------------
 
-Con el SDK 8.0.428 en PATH, ejecutar python3 research/deadline.py --baseline
-y luego python3 research/deadline.py. Roslyn compila los ciclos extraídos.
+Con el SDK 8.0.428 en PATH, ejecutar python3 .agents/tools/deadline.py --baseline
+y luego python3 .agents/tools/deadline.py. Roslyn compila los ciclos extraídos.
 En la base se simula el lanzamiento y se conserva el ciclo de espera.
 En la corrección se compila LaunchTranscode con un proceso falso. Se
 sustituyen reloj, transporte y archivos. Cero en HTTP indica retorno sin
@@ -50,7 +50,7 @@ Usar dnfile 0.17.0 y pefile 2024.8.26 como en :doc:`/quality/desktop-check`::
 
    export XPR_NET48=/tmp/xpr-net48.nupkg
    curl -fsSL https://api.nuget.org/v3-flatcontainer/microsoft.netframework.referenceassemblies.net48/1.0.3/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg -o "$XPR_NET48"
-   python3 -B research/crossbuild.py
+   python3 -B .agents/tools/crossbuild.py
 
 El verificador exige la huella de la referencia, compila ambos formularios
 en un directorio temporal y comprueba puntos de entrada CLR y contenido

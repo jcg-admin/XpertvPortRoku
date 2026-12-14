@@ -4,8 +4,8 @@ Vigencia de tareas y reinicios HLS
 XPR-EXEC-04 · CC08, CC18 y CC19. Desde la raíz con Git, Python 3 y brs
 0.45.0 ejecutar una de estas variantes según la disponibilidad local::
 
-   python3 -B research/epochs.py
-   python3 -B research/epochs.py --capture /tmp/xpr-hls-red.log
+   python3 -B .agents/tools/epochs.py
+   python3 -B .agents/tools/epochs.py --capture /tmp/xpr-hls-red.log
 
 Procedencia de la captura
 --------------------------

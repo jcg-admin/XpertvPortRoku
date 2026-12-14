@@ -10,7 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 BASE = "8656d3bb872afe61fb414027eef11d229d849767"
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 APP = "XuperTV Roku vmanguangua fixed/"
 
 

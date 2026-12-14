@@ -5,9 +5,9 @@ XPR-EXEC-03 · CC22–24. En Linux, desde la raíz y con strace 6.13
 con soporte de pilas, ejecutar en Bash::
 
    source build/env.sh
-   python3 -B research/pipes.py
-   python3 -B research/pipes_encoder.py --baseline
-   python3 -B research/pipes_encoder.py
+   python3 -B .agents/tools/pipes.py
+   python3 -B .agents/tools/pipes_encoder.py --baseline
+   python3 -B .agents/tools/pipes_encoder.py
 
 El tercer comando devuelve 1 al reproducir las dos fallas de 497e95b.
 El cuarto devuelve 0 con la corrección. Los ensayos compilan métodos

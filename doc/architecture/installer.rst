@@ -65,8 +65,8 @@ PATH, ejecutar desde la raíz cada caso por separado.
 .. code-block:: bash
 
    dotnet --version
-   python3 research/installer.py --baseline
-   python3 research/installer.py
+   python3 .agents/tools/installer.py --baseline
+   python3 .agents/tools/installer.py
 
 La prueba inicial debe devolver 1 **por los nueve casos reproducidos**.
 Una excepción de compilación o la ausencia del SDK no satisface ese
@@ -82,7 +82,7 @@ ese valor. Si falta la versión o no es un entero positivo, se omite la
 comparación y se informa al usuario en modo manual. La referencia continúa
 siendo el ZIP integrado incluso cuando se selecciona otro archivo.
 
-Con el mismo SDK, ejecutar **python3 research/installer.py --versions**
+Con el mismo SDK, ejecutar **python3 .agents/tools/installer.py --versions**
 y repetir con **--baseline** para contrastar los casos. Los recursos
 sintéticos 47, 49 y con versión ilegible se incrustan al compilar.
 Cinco de diez controles fallaban con la constante 47. La fuente nueva

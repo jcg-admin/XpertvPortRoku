@@ -5,7 +5,7 @@ B-02 · WS06, WS09, WS19 y WS23. Ejecutar desde la raíz en Linux con
 /proc, Bash y las dependencias de :doc:`/engineering/toolchain`::
 
    source build/env.sh
-   python3 -B research/groups.py
+   python3 -B .agents/tools/groups.py
 
 El ensayo compila el sondeo, la clasificación y el mapeo de la fuente
 mantenible con Roslyn. El motor de expresiones regulares es .NET.

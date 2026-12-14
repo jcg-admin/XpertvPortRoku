@@ -2,7 +2,7 @@
 
 Modelo adaptado de ehangor. Las conclusiones formales permanecen en doc/. Cada manifiesto registra el SHA de entrada y el último punto de integración previo al registro. Las huellas corresponden a los archivos actuales. Para identificar el commit que añadió un registro usa git log --diff-filter=A sobre su ruta.
 
-Desde la raíz usa `source build/env.sh` y `python3 -B .agents/tools/workspace.py --baseline HEAD --evolution-sha256 SHA256_ADJUDICADO_INDEPENDIENTEMENTE`. Para cambios ya publicados indica el ancestro que deseas comparar. La custodia local se comprueba por separado con `python3 -B research/check_context.py --private`.
+Desde la raíz usa `source build/env.sh` y `python3 -B .agents/tools/workspace.py --baseline HEAD --evolution-sha256 SHA256_ADJUDICADO_INDEPENDIENTEMENTE`. Para cambios ya publicados indica el ancestro que deseas comparar. La custodia local se comprueba por separado con `python3 -B .agents/tools/check_context.py --private`.
 
 ## Actividades
 

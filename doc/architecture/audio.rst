@@ -8,7 +8,7 @@ con libx264, FFprobe, brs y el historial de Git.
 
 .. code-block:: bash
 
-   python3 research/audio.py
+   python3 .agents/tools/audio.py
 
 D-03 · Pérdida durante la transcodificación
 --------------------------------------------

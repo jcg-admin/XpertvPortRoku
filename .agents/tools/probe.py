@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 APP = Path("XuperTV Roku vmanguangua fixed")
 TASK = APP / "components/Tasks/CodecProbeTask.brs"
 BRS = ROOT.parent / ".xpr/node_modules/.bin/brs"

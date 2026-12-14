@@ -14,7 +14,7 @@ Datos sintéticos, caso nominal, variante adversa y umbral observable.
 ## Procedimiento
 
 1. Fija versión, entorno y condición de salida. Ejecuta primero el control y cambia una variable por ensayo.
-2. Para sesiones locales usa python3 -B research/lab.py --cycles 3. Separa inicio, carga, cancelación y reposo.
+2. Para sesiones locales usa python3 -B .agents/tools/lab.py --cycles 3. Separa inicio, carga, cancelación y reposo.
 3. Repite con más ciclos y mide cierres, procesos, temporales y clases de descriptores.
 
 ## Evidencia y resultado

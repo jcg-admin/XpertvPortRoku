@@ -14,7 +14,7 @@ Recuperación desde objetos Git locales
 Con los prerrequisitos de :doc:`/engineering/toolchain`, desde la raíz en Bash::
 
    # Adjudicar e instalar los lotes necesarios según toolchain.
-   bash research/bootstrap.sh --discover dotnet_and_net48
+   bash .agents/tools/bootstrap.sh --discover dotnet_and_net48
    # XPR_ACTIVATION y XPR_ACTIVATION_SHA256: valores adjudicados.
    source build/env.sh
    rev=977f4dad21ab4b706a2e883cf3ead0f6d82cc866
@@ -131,7 +131,7 @@ No se publicó ninguno de los binarios. Desde un checkout actualizado::
    python3 -B build/isolation.py
 
 En cada directorio recuperado comprobar el instalador mediante
-research/installer_contracts.py con --candidate apuntando al directorio
+.agents/tools/installer_contracts.py con --candidate apuntando al directorio
 y --identity al SHA seguido de -optimized o -diagnostic. La comparación
 rechaza mezclar un candidato y la huella anterior. Los dos perfiles
 pasaron 39 casos cada uno con recursos reales en un arnés .NET.
@@ -144,7 +144,7 @@ El ensayo de aislamiento agrega al directorio temporal dos fuentes
 inválidas o más, manifiestos falsos, ZIP inválidos y un EXE señuelo.
 Compila con la lista explícita de fuentes y compara las salidas contra
 las huellas independientes. El ZIP sólo toma las rutas de canal de
-research/packages.py. No se importa el workspace durante la construcción.
+.agents/tools/packages.py. No se importa el workspace durante la construcción.
 
 .. literalinclude:: ../../research/runs/exec03/isolation.log
    :language: text
@@ -163,8 +163,8 @@ desde un clon que contenga los nuevos manifiestos::
 Usar la carpeta informada para cada perfil. En dist/experimental se
 puede omitir --folder si ya se generó el candidato en la ruta normal::
 
-   python3 -B research/qualification.py --profile optimized --folder "$optimizado"
-   python3 -B research/qualification.py --profile diagnostic --folder "$diagnostico"
+   python3 -B .agents/tools/qualification.py --profile optimized --folder "$optimizado"
+   python3 -B .agents/tools/qualification.py --profile diagnostic --folder "$diagnostico"
 
 Dos clones independientes produjeron nueve archivos idénticos por perfil.
 Las comparaciones de los cinco entregables figuran en optimized.json y
