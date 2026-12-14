@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "e95a13ec6ce66b597e9c82be4b28819b4a814ed1",
-  "next_document_id": 174,
-  "next_unit_id": 327,
+  "source_revision": "b38c18997570f25b7477b49cb5954f1943f346e8",
+  "next_document_id": 176,
+  "next_unit_id": 336,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -132,12 +132,12 @@
         {
           "id": "XPR-KU-00009",
           "first": 1,
-          "last": 32,
+          "last": 35,
           "heading": "Clasificación arquitectónica"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0010",
@@ -147,12 +147,12 @@
         {
           "id": "XPR-KU-00010",
           "first": 1,
-          "last": 44,
+          "last": 30,
           "heading": "Arquitectura vigente"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0011",
@@ -162,12 +162,12 @@
         {
           "id": "XPR-KU-00011",
           "first": 1,
-          "last": 65,
+          "last": 39,
           "heading": "Flujos, persistencia y operación vigentes"
         }
       ],
       "management_id": null,
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "id": "XPR-DOC-0012",
@@ -207,12 +207,12 @@
         {
           "id": "XPR-KU-00014",
           "first": 1,
-          "last": 44,
+          "last": 47,
           "heading": "Arquitectura"
         }
       ],
       "management_id": null,
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "id": "XPR-DOC-0015",
@@ -222,12 +222,12 @@
         {
           "id": "XPR-KU-00015",
           "first": 1,
-          "last": 47,
+          "last": 49,
           "heading": "Evolución arquitectónica candidata"
         }
       ],
       "management_id": null,
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "id": "XPR-DOC-0016",
@@ -938,7 +938,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0043",
@@ -1163,7 +1163,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0054",
@@ -1652,7 +1652,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0067",
@@ -3495,12 +3495,12 @@
         {
           "id": "XPR-KU-00325",
           "first": 1,
-          "last": 27,
+          "last": 28,
           "heading": "Planificación Agile"
         }
       ],
       "management_id": null,
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "id": "XPR-DOC-0173",
@@ -3516,6 +3516,78 @@
       ],
       "management_id": null,
       "version": "0.1.1"
+    },
+    {
+      "id": "XPR-DOC-0174",
+      "path": "doc/architecture/as-is-code-baseline.rst",
+      "title": "AS-IS: baseline del código",
+      "units": [
+        {
+          "id": "XPR-KU-00327",
+          "first": 1,
+          "last": 9,
+          "heading": "AS-IS: baseline del código"
+        },
+        {
+          "id": "XPR-KU-00328",
+          "first": 10,
+          "last": 18,
+          "heading": "Alcance"
+        },
+        {
+          "id": "XPR-KU-00329",
+          "first": 19,
+          "last": 33,
+          "heading": "Subsistemas y fronteras"
+        },
+        {
+          "id": "XPR-KU-00330",
+          "first": 34,
+          "last": 107,
+          "heading": "Componentes SceneGraph declarados"
+        },
+        {
+          "id": "XPR-KU-00331",
+          "first": 108,
+          "last": 124,
+          "heading": "Hallazgos de código, no propuestas"
+        },
+        {
+          "id": "XPR-KU-00332",
+          "first": 125,
+          "last": 153,
+          "heading": "Trazabilidad de modelos"
+        },
+        {
+          "id": "XPR-KU-00333",
+          "first": 154,
+          "last": 253,
+          "heading": "Localizadores de código"
+        },
+        {
+          "id": "XPR-KU-00334",
+          "first": 254,
+          "last": 264,
+          "heading": "Brechas y condiciones de cierre"
+        }
+      ],
+      "management_id": null,
+      "version": "1.0.0"
+    },
+    {
+      "id": "XPR-DOC-0175",
+      "path": "doc/project-management/planning/as-is-documentation.rst",
+      "title": "Control de documentación AS-IS",
+      "units": [
+        {
+          "id": "XPR-KU-00335",
+          "first": 1,
+          "last": 31,
+          "heading": "Control de documentación AS-IS"
+        }
+      ],
+      "management_id": null,
+      "version": "1.0.0"
     }
   ]
 }
