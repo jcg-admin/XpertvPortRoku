@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "bcec718e3d60341ed9c1678707e9747b8b1c45be",
+  "source_revision": "128df7c15f1fba4f104fec44909e7e54e0c32a17",
   "next_document_id": 174,
   "next_unit_id": 327,
   "documents": [
@@ -618,18 +618,18 @@
         {
           "id": "XPR-KU-00060",
           "first": 58,
-          "last": 86,
+          "last": 87,
           "heading": "Hallazgos y continuidad"
         },
         {
           "id": "XPR-KU-00061",
-          "first": 87,
-          "last": 142,
+          "first": 88,
+          "last": 143,
           "heading": "Reconstrucción semántica de XPR-EXEC-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0030",
@@ -1667,7 +1667,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "XPR-DOC-0068",
@@ -1772,7 +1772,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0075",
@@ -1895,7 +1895,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "XPR-DOC-0082",
@@ -2723,7 +2723,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0124",
@@ -2738,7 +2738,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0125",
@@ -2813,7 +2813,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0130",
@@ -3440,7 +3440,7 @@
         }
       ],
       "management_id": null,
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "XPR-DOC-0169",
@@ -3470,7 +3470,7 @@
         }
       ],
       "management_id": null,
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "id": "XPR-DOC-0171",
@@ -3510,12 +3510,12 @@
         {
           "id": "XPR-KU-00326",
           "first": 1,
-          "last": 47,
+          "last": 46,
           "heading": "Ingeniería de agentes y planificación"
         }
       ],
       "management_id": null,
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }
