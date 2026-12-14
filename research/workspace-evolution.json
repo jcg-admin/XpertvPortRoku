@@ -6238,9 +6238,9 @@
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
         "size": 416059,
-        "sha256": "82da9098909fc7791467f9423ee836e96521461fa80a6ceeeafe4d544519f8ab"
+        "sha256": "35c01bf9862f190d14a5a0ff805321b0d0a2b5e7f7ea9e9926b8fee2eb3896ae"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision; candidate NET documentary evolution"
+      "basis": "NET 0.2.0 candidate evolution; preserve original record and revision"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/research/knowledge/registry.json",
@@ -6262,9 +6262,9 @@
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
         "size": 89904,
-        "sha256": "fe0f4c1d09dff91f82cd9d764bca1e820df999fb63a26f6827f57dbfc5ea785c"
+        "sha256": "497a3babf3211be1bdb16a5fa27817a6a3ca4d413505c413165364034bcfd99c"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision; candidate NET documentary evolution"
+      "basis": "NET 0.2.0 candidate evolution; preserve original record and revision"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/research/knowledge_index.py",
@@ -6430,9 +6430,9 @@
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
         "size": 416059,
-        "sha256": "82da9098909fc7791467f9423ee836e96521461fa80a6ceeeafe4d544519f8ab"
+        "sha256": "35c01bf9862f190d14a5a0ff805321b0d0a2b5e7f7ea9e9926b8fee2eb3896ae"
       },
-      "basis": "NET candidate documentary evolution; prior exact object preserved"
+      "basis": "NET 0.2.0 candidate evolution; preserve original record and revision"
     },
     {
       "id": "build-engineering/coord-activity-control/research/knowledge/registry.json",
@@ -6454,9 +6454,9 @@
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
         "size": 89904,
-        "sha256": "fe0f4c1d09dff91f82cd9d764bca1e820df999fb63a26f6827f57dbfc5ea785c"
+        "sha256": "497a3babf3211be1bdb16a5fa27817a6a3ca4d413505c413165364034bcfd99c"
       },
-      "basis": "NET candidate documentary evolution; prior exact object preserved"
+      "basis": "NET 0.2.0 candidate evolution; preserve original record and revision"
     },
     {
       "id": "build-engineering/coord-activity-control/research/runs/coord-activity-control/diagram-versions.json",
@@ -6477,10 +6477,370 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 8285,
-        "sha256": "45cba08b5e58754954449346129d33c160a9410e9000d5c186da3c375e4a02ce"
+        "size": 8255,
+        "sha256": "d4b070a9932cd00507cb803dbf6bd32db2668e33d1ec941dd2c2cea8015eb66b"
       },
-      "basis": "NET candidate documentary evolution; prior exact object preserved"
+      "basis": "NET 0.2.0 candidate evolution; preserve original record and revision"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/analysis/portal-session.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/analysis/portal-session.rst",
+        "path": "doc/analysis/portal-session.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1866,
+        "sha256": "c31efb1a4fcb17cd5010bd38d30ccfbec335474687a53e75a7dfc6885cde099a",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/portal-session.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/analysis/portal-session.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 3054,
+        "sha256": "b62a81661776140c0cb9b9b4af700dca1937d8b429022082e57fb6c900665f86"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/diagrams/portal-components.puml",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/diagrams/portal-components.puml",
+        "path": "doc/architecture/diagrams/portal-components.puml",
+        "type": "puml",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1009,
+        "sha256": "59bd46dfe632e1b22a5afe1f66131ee77ce2a172501afde9e710e8fe178418e6",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/diagrams/portal-components.puml",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/diagrams/portal-components.puml",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 1257,
+        "sha256": "054e953ec24880c2ba3a0e6b5fd6580bfb97e5bb0866a51ad3967d2204d9d3dd"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/diagrams/portal-sequence.puml",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/diagrams/portal-sequence.puml",
+        "path": "doc/architecture/diagrams/portal-sequence.puml",
+        "type": "puml",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1128,
+        "sha256": "eb0502db8a73723facd368a78c9a7a43b786261caa586dd68601479458e487fd",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/diagrams/portal-sequence.puml",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/diagrams/portal-sequence.puml",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 1406,
+        "sha256": "1332b525c7e13f3740db33f30ca885077821fb3b4aa9c7dec5a9678a30d4eda0"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/diagrams/portal-session-state.puml",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/diagrams/portal-session-state.puml",
+        "path": "doc/architecture/diagrams/portal-session-state.puml",
+        "type": "puml",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 800,
+        "sha256": "cfa05e35dfb894eb0bfb2918b587e344798e874a972a2e6c79611318a043f985",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/diagrams/portal-session-state.puml",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/diagrams/portal-session-state.puml",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 1156,
+        "sha256": "d799db5435a2b34f863222a0ca200472e7e214d22a49519dcbaee3246159708d"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/configuration.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/configuration.rst",
+        "path": "doc/architecture/portal-api/configuration.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1552,
+        "sha256": "7eca37c0109ab0daefd1951c560ce17ce08117c336ca79ad2b7d2593caa9335c",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/portal-api/configuration.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/portal-api/configuration.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 2478,
+        "sha256": "2cee1632eb871dc8830c0bb6f78800cd2a95c76564cdaddce1b99099a4105e15"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/diagrams.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/diagrams.rst",
+        "path": "doc/architecture/portal-api/diagrams.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1273,
+        "sha256": "7c17ff00d9f951d665aac3a005b42c7c804f3180b21572acc00661e3914aaafb",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/portal-api/diagrams.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/portal-api/diagrams.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 2014,
+        "sha256": "cce791b8458635535ddf88bf312dfa964e5cc0a2f3ea2adb1c5592bdde800103"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/external-destinations.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/external-destinations.rst",
+        "path": "doc/architecture/portal-api/external-destinations.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 2085,
+        "sha256": "da045cdc40dc4b83b57f18b2689871f1f4b2bd9197a5a6182f9a8be428847cc7",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/portal-api/external-destinations.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/portal-api/external-destinations.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 2784,
+        "sha256": "96295612ea5b4f538a4604861463a1ed18277ea5543a6e92d47cfbf615573d41"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/host-selection.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/host-selection.rst",
+        "path": "doc/architecture/portal-api/host-selection.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1911,
+        "sha256": "4ff89dd3b54fb3844ed967262daaadbc781e21a9cfa6eaf3d0b9c2372660a086",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/portal-api/host-selection.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/portal-api/host-selection.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 3049,
+        "sha256": "4f5cc1787c01efb0a68e3cab80e87c7a59a75a5bd9b4d3de7a9c872c30ac89e9"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/index.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/index.rst",
+        "path": "doc/architecture/portal-api/index.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1197,
+        "sha256": "1c8f67c4e6ec78157a0c60516de62788ba27a6eb310b07280f29967b77c4438c",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/portal-api/index.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/portal-api/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 1656,
+        "sha256": "fc9f2ff9587cb004fff4417ee93029f7befac8fd1f78439826c662a793d8fec3"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/ota-session.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/architecture/portal-api/ota-session.rst",
+        "path": "doc/architecture/portal-api/ota-session.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1510,
+        "sha256": "d84f081eee6e57ddbe422e8c61fb27d646e912118c0edbe807391584d68c5549",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/portal-api/ota-session.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/architecture/portal-api/ota-session.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 2898,
+        "sha256": "c5dfcd613181e5ad35c36d3fbd4a6e8e96737787b0657e00ba583a89dbd06664"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/quality/portal-contracts.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/quality/portal-contracts.rst",
+        "path": "doc/quality/portal-contracts.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 1878,
+        "sha256": "587e5f8a0adb0b859812ecbd79e8aead72cb1942b2d85bf0c560a58dabbfcc6c",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/portal-contracts.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/quality/portal-contracts.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 2640,
+        "sha256": "a071c706b62b4d30b31145fa7ce2e540599bc0ef00454d612347300e12cf8765"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/doc/requirements/portal-trust.rst",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/doc/requirements/portal-trust.rst",
+        "path": "doc/requirements/portal-trust.rst",
+        "type": "rst",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 2051,
+        "sha256": "9de7fda768aabd2878dca715e532ed0bd051d8a66f01d533979bd4f9a575f105",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/portal-trust.rst",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:doc/requirements/portal-trust.rst",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 2788,
+        "sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/research/knowledge/index.json",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/research/knowledge/index.json",
+        "path": "research/knowledge/index.json",
+        "type": "json",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 416059,
+        "sha256": "82da9098909fc7791467f9423ee836e96521461fa80a6ceeeafe4d544519f8ab",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge/index.json",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:research/knowledge/index.json",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 416059,
+        "sha256": "35c01bf9862f190d14a5a0ff805321b0d0a2b5e7f7ea9e9926b8fee2eb3896ae"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/research/knowledge/registry.json",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/research/knowledge/registry.json",
+        "path": "research/knowledge/registry.json",
+        "type": "json",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 89904,
+        "sha256": "fe0f4c1d09dff91f82cd9d764bca1e820df999fb63a26f6827f57dbfc5ea785c",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge/registry.json",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:research/knowledge/registry.json",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 89904,
+        "sha256": "497a3babf3211be1bdb16a5fa27817a6a3ca4d413505c413165364034bcfd99c"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-portal-consolidation/research/runs/coord-activity-control/diagram-versions.json",
+      "record": {
+        "id": "build-engineering/coord-portal-consolidation/research/runs/coord-activity-control/diagram-versions.json",
+        "path": "research/runs/coord-activity-control/diagram-versions.json",
+        "type": "json",
+        "role": "control documental o evidencia candidata NET y recepción",
+        "size": 8285,
+        "sha256": "45cba08b5e58754954449346129d33c160a9410e9000d5c186da3c375e4a02ce",
+        "provenance": "XPR-COORD-PORTAL-0001; control local candidato",
+        "revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/coord-activity-control/diagram-versions.json",
+        "recovery": "git show d9e492800745a9d7b761bfbd240cd20438401dc5:research/runs/coord-activity-control/diagram-versions.json",
+        "access": "public"
+      },
+      "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
+      "active": {
+        "size": 8255,
+        "sha256": "d4b070a9932cd00507cb803dbf6bd32db2668e33d1ec941dd2c2cea8015eb66b"
+      },
+      "basis": "NET 0.2.0 candidate evolution; original exact historical identity preserved"
     }
   ],
   "document_relocations": {
