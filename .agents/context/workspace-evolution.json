@@ -237,10 +237,10 @@
       },
       "effective_revision": "5d3133de0c81590ba58e306d4b9c68a1066ace20",
       "active": {
-        "size": 1377,
-        "sha256": "187c422ef995105fdee5e5587c2582f4a3073548c867c67aeadbd87b39fe5e8c"
+        "size": 1382,
+        "sha256": "45ee703586a81bd1396c4276b381d5cf973b6b04adf01638471e17967358942f"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "artifact-qualification/research/runs/exec04/qualification.log",
@@ -549,10 +549,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 709,
-        "sha256": "ad43f4fb3b733b2ebc151a6a589162f4570c7d391e62d1537cf77298d49efe65"
+        "size": 714,
+        "sha256": "a6a0ecbdc5b8ca3337e45df3eb011383a5f65ad228302c9f8b8a7a69cc6a4175"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "audio-equivalence/.agents/workspace/audio-equivalence/assignment.md",
@@ -573,10 +573,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 540,
-        "sha256": "6ec0198f2affe0d1bf65e5b4b37690b0745b60c648ba1bea457169df7a6daccd"
+        "size": 545,
+        "sha256": "6915e1469bf0fc5eccf700cd13d0c8d790c5b1ac09a625a74e246cd74b9c4257"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "audio-equivalence/.agents/workspace/audio-equivalence/findings/result.md",
@@ -789,10 +789,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 229,
-        "sha256": "ae72ef41f29b98e9a7d41e034247cee845144c48aab51c900578c4dc2ac15235"
+        "size": 239,
+        "sha256": "438da7b8a7130106acf1a075e9c2b1074c3be6fc88d4831810646a1877f663c5"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "bridge-decompilation/.agents/workspace/bridge-decompilation/verification/check.md",
@@ -813,10 +813,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 344,
-        "sha256": "ae590e683b86847ee28f1c2bb0025d51b7acc26d91f453d78afb577357ae821f"
+        "size": 349,
+        "sha256": "8ba9e8c000d821cb084172ef3ee04979f7672f704492516e2ba4160c1c0e6d58"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "bridge-decompilation/research/decompile.py",
@@ -840,7 +840,7 @@
         "size": 6910,
         "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "bridge-decompilation/research/check_context.py",
@@ -864,7 +864,7 @@
         "size": 2640,
         "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "bridge-decompilation/research/method_context.py",
@@ -888,7 +888,7 @@
         "size": 1702,
         "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "bridge-decompilation/research/ilspy/Fixture.cs",
@@ -960,7 +960,7 @@
         "size": 5812,
         "sha256": "9aed9ae8af462d477ec0341df7cd9468467059945d9cff99f83fb27f07a87f5f"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "bridge-decompilation/research/runs/exec04/semantics.json",
@@ -1101,8 +1101,8 @@
       },
       "effective_revision": "b8c500aa9cbfd67f9d6aa0f7b74be32f93cd9341",
       "active": {
-        "size": 5551,
-        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969"
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -1173,10 +1173,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 791,
-        "sha256": "981ce51120f350ff403431795e2f34558b00987b6a018e8f4106d281fe9d2b4b"
+        "size": 796,
+        "sha256": "093a23304f19e70819fc5b249d3375f7a69a32a0b4a986122038b63d4762af44"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/assignment.md",
@@ -1197,10 +1197,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 565,
-        "sha256": "6723fbbe9939d77edf8c326dd5de4f715c6a4de1341c2cec2984030b21efb12d"
+        "size": 570,
+        "sha256": "2ea72d1a37fb5dc8e15a8853c36c46577c51d1747cc003fe30cc2f960738d73c"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "connection-lifecycle/.agents/workspace/connection-lifecycle/findings/result.md",
@@ -1365,10 +1365,10 @@
       },
       "effective_revision": "a3981faaf5d2f7868a47d081df048f70688ef306",
       "active": {
-        "size": 25725,
-        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a"
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "desktop-build-resource/coord-0019/doc/channel/build-engineering.rst",
@@ -1437,10 +1437,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 782,
-        "sha256": "74f8edd5ce4565b5654b3fdf34ff977bd3f8ca30884dbd2aa1d8b76535faf15e"
+        "size": 787,
+        "sha256": "88322b74cc8db720d99c9da37903c5f9ef3243ffa9c9698ee2ac56a672055a55"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "hls-characterization/.agents/workspace/hls-characterization/assignment.md",
@@ -1461,10 +1461,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 552,
-        "sha256": "f1f5b3523815d7449f8c070b0c3458f3b072aef949b2a76422ddeff48f563ab6"
+        "size": 557,
+        "sha256": "901448497552745028bcd3acbe72b9c3e4165ed4f01ffbf61403f242bfbd5ef7"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "hls-characterization/.agents/workspace/hls-characterization/findings/result.md",
@@ -1512,7 +1512,7 @@
         "size": 2727,
         "sha256": "35ab2b60e4a43c91a8b74ceee7f8a54938e5f0e48ff26f04167b5cb6a20c9f0f"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "hls-characterization/research/dispatch_history.py",
@@ -1536,7 +1536,7 @@
         "size": 2594,
         "sha256": "c6260d46396d70636a1f51b282bf99ec739c54c0288e9f2954b099a8e555a884"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "hls-characterization/research/runs/exec03/channel.log",
@@ -1845,10 +1845,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 235,
-        "sha256": "7ce38e762cf918ad098129ae6304bd54604a1c01cca132d55a3fcfdee11f41a4"
+        "size": 245,
+        "sha256": "9c7bbf6a4e99706092c260ff6a349d01ecc4c972376f8ab73d8c1a5641a52866"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "installer-decompilation/.agents/workspace/installer-decompilation/verification/check.md",
@@ -1869,10 +1869,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 350,
-        "sha256": "9305a8df7f2b56b90cb43ed3a87b8844afc3e80bdd894caa64cb9ecb9bc290fd"
+        "size": 355,
+        "sha256": "82a8a3417201201bc89aa6e64274fb9f2f55b342685359c348aff140e4655a85"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "installer-decompilation/research/decompile.py",
@@ -1896,7 +1896,7 @@
         "size": 6910,
         "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "installer-decompilation/research/check_context.py",
@@ -1920,7 +1920,7 @@
         "size": 2640,
         "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "installer-decompilation/research/method_context.py",
@@ -1944,7 +1944,7 @@
         "size": 1702,
         "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "installer-decompilation/research/ilspy/Fixture.cs",
@@ -2016,7 +2016,7 @@
         "size": 4533,
         "sha256": "788112b5cb3a2de61c10b4bf8aa9387ee8c5d69f66c44d1b01bbc6d5b0d46806"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "installer-decompilation/research/runs/exec04/differential.log",
@@ -2109,10 +2109,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 755,
-        "sha256": "39e8e3ddf01c8f983add8027f734d20587e6193b4db4f8c14d02da7950ed3346"
+        "size": 760,
+        "sha256": "9957235beeb37054baad69c4295002dd0417365d0baff68a6d2f9c62cc418e2a"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "recovery-inventory/.agents/workspace/recovery-inventory/assignment.md",
@@ -2133,10 +2133,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 562,
-        "sha256": "38ad77c92aba2caab3355a8ffb8439d46875dab2f4ab87e01b9023f23bde5332"
+        "size": 567,
+        "sha256": "10ebdc48ce6e70d4d5005068661ef6e12691bfba6e293ab2a2c1c8a33bf4e1d7"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "recovery-inventory/.agents/workspace/recovery-inventory/findings/result.md",
@@ -2229,10 +2229,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 776,
-        "sha256": "6dd38cf1481fb838bd004cc8a903d037dc7a847bcdf6b6660d3bbdeaede6b581"
+        "size": 781,
+        "sha256": "e208a5ec5a1e164e298527bf679dbdbcde8f9642ad3aed736f45d13e34adf896"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/assignment.md",
@@ -2253,10 +2253,10 @@
       },
       "effective_revision": "627d4b1ae6959b101a465d50e24489566412de6d",
       "active": {
-        "size": 575,
-        "sha256": "2d7768f1036b7953dbc7ff1c4285a86bfeed93ea87e74af1ba3b002c952d4f6a"
+        "size": 580,
+        "sha256": "1c581be158dddd616414b3cecfc6571832773fe8b30419a76b33e539c27f793d"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "resource-lifecycle/.agents/workspace/resource-lifecycle/findings/result.md",
@@ -2328,7 +2328,7 @@
         "size": 1437,
         "sha256": "af5f172b73d07e1a7130faa89aa6e2e32b73df93b124c93cb801fc4b88c33cb5"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "resource-lifecycle/research/runs/exec04/turnover.log",
@@ -2400,7 +2400,7 @@
         "size": 818,
         "sha256": "5dd3e4a9ee0dfb59e8313ae5842fc65212c3269cf639a2b025b38ae553811762"
       },
-      "basis": "exact ancestral storage object; declared provenance preserved, not original generation"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "resource-lifecycle/research/runs/exec05/session_stop.log",
@@ -2517,8 +2517,8 @@
       },
       "effective_revision": "869f014faf07262af246721ca0f3edc0387af4b2",
       "active": {
-        "size": 17779,
-        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea"
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -2877,10 +2877,10 @@
       },
       "effective_revision": "e6c09ea6ca05dc1f070b94dcf9655c1d0b7f17d4",
       "active": {
-        "size": 25725,
-        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a"
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "roku-build-reconstruction/coord-0020/.agents/workspace/roku-build-reconstruction/findings/result.md",
@@ -2925,8 +2925,8 @@
       },
       "effective_revision": "f5b9f3a8a2a2c78f312a8e0d9a5860eaaccf39cf",
       "active": {
-        "size": 17779,
-        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea"
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -2973,8 +2973,8 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 20384,
-        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581"
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3021,8 +3021,8 @@
       },
       "effective_revision": "e833fabe3f3d5ad6e85a203c825ec8f9399aa891",
       "active": {
-        "size": 5551,
-        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969"
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3093,8 +3093,8 @@
       },
       "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
       "active": {
-        "size": 5551,
-        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969"
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3117,8 +3117,8 @@
       },
       "effective_revision": "314efcbb973484bd108fe5e7160d33353a4c3590",
       "active": {
-        "size": 20384,
-        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581"
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3165,8 +3165,8 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 17779,
-        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea"
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3213,8 +3213,8 @@
       },
       "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
       "active": {
-        "size": 6846,
-        "sha256": "24caff86bbbf047a8a218928ff8cf3cf0c4e9828e0900bde9d777a2c2dc65309"
+        "size": 6856,
+        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3237,8 +3237,8 @@
       },
       "effective_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
       "active": {
-        "size": 17779,
-        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea"
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3285,8 +3285,8 @@
       },
       "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
       "active": {
-        "size": 5551,
-        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969"
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3309,8 +3309,8 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 20384,
-        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581"
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3357,8 +3357,8 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 20384,
-        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581"
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3429,8 +3429,8 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 5551,
-        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969"
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3477,8 +3477,8 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 17779,
-        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea"
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3501,8 +3501,8 @@
       },
       "effective_revision": "758cf71d293da2bb86f8be0f95611df01f01ae0a",
       "active": {
-        "size": 6846,
-        "sha256": "24caff86bbbf047a8a218928ff8cf3cf0c4e9828e0900bde9d777a2c2dc65309"
+        "size": 6856,
+        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3549,8 +3549,8 @@
       },
       "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
       "active": {
-        "size": 5551,
-        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969"
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3597,8 +3597,8 @@
       },
       "effective_revision": "915dbd9c5d1871a7d6c479117b0f6d66b76ce575",
       "active": {
-        "size": 20384,
-        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581"
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3621,10 +3621,10 @@
       },
       "effective_revision": "6969a1a3035d50051f5882a5d71bb133a2b902c6",
       "active": {
-        "size": 25725,
-        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a"
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "desktop-build-resource/coord-0022/.agents/workspace/desktop-build-resource/findings/result.md",
@@ -3669,10 +3669,10 @@
       },
       "effective_revision": "e32b756f287a3418198478d5692a74daa140474e",
       "active": {
-        "size": 25725,
-        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a"
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "roku-build-reconstruction/coord-0029/doc/project_manager/dashboard.rst",
@@ -3765,8 +3765,8 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 17779,
-        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea"
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3789,8 +3789,8 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 8505,
-        "sha256": "722165be46292f4d2ee2599f8a48847338504c87a4836cc20e3b3622ddb74a95"
+        "size": 8510,
+        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3813,8 +3813,8 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 7542,
-        "sha256": "91fabba9bb9c4c771c76592b78d7547f87325c479f4d518ff4d548d19bba4df6"
+        "size": 7547,
+        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3837,8 +3837,8 @@
       },
       "effective_revision": "815e65918559698a84901db20c04047a0710822d",
       "active": {
-        "size": 6846,
-        "sha256": "24caff86bbbf047a8a218928ff8cf3cf0c4e9828e0900bde9d777a2c2dc65309"
+        "size": 6856,
+        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -3885,10 +3885,10 @@
       },
       "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
       "active": {
-        "size": 25725,
-        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a"
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-0027/doc/index.rst",
@@ -4101,10 +4101,10 @@
       },
       "effective_revision": "5f1f1c7484e843aba43a6fbc905c70fa29542296",
       "active": {
-        "size": 1654,
-        "sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042"
+        "size": 1659,
+        "sha256": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-0025/doc/channel/managed-build-admission.rst",
@@ -4149,10 +4149,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 10590,
-        "sha256": "659b681b7ca575bdc2e4dc7724ac37f5a5f5c3cb1a4077d47406803684601f4b"
+        "size": 10615,
+        "sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-0027/doc/channel/operational-profiles.rst",
@@ -4197,10 +4197,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 5831,
-        "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a"
+        "size": 5846,
+        "sha256": "40c3e1d7aa6c416701563316d6411c8cce569fd6122fe41009907f6def5da2a3"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-0027/doc/project_manager/continuity/verify.rst",
@@ -4221,10 +4221,10 @@
       },
       "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
       "active": {
-        "size": 5143,
-        "sha256": "a47a3ab20280fef606b21240ffa78165f24c5c91d70c82abd0209ced8eac55ba"
+        "size": 5158,
+        "sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-0030/doc/channel/toolchain.rst",
@@ -4245,8 +4245,8 @@
       },
       "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
       "active": {
-        "size": 20384,
-        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581"
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -4293,10 +4293,10 @@
       },
       "effective_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
       "active": {
-        "size": 25725,
-        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a"
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "desktop-build-resource/w02-inc-0014-candidate/research/workspace.py",
@@ -4893,10 +4893,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 1413,
-        "sha256": "c354aaa76293355479feac9b67f1cc9978fa920909a9419155ee8b65697f7ba2"
+        "size": 1428,
+        "sha256": "3c327896f25cba89b892451535af0cf67527228d8739f8d5d426dec72c06af09"
       },
-      "basis": "Candidate workspace relocation; preserved original record and exact revision"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/engineering/reverse-engineering.rst",
@@ -6238,7 +6238,7 @@
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
         "size": 419162,
-        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e"
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -6262,7 +6262,7 @@
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
         "size": 90672,
-        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02"
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -6430,7 +6430,7 @@
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
         "size": 419162,
-        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e"
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -6454,7 +6454,7 @@
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
         "size": 90672,
-        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02"
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -6790,7 +6790,7 @@
       "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
       "active": {
         "size": 419162,
-        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e"
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -6814,7 +6814,7 @@
       "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
       "active": {
         "size": 90672,
-        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02"
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -6909,8 +6909,8 @@
       },
       "effective_revision": "86cde62f3a7a3d9eea0bae1fcb62b8e236febc89",
       "active": {
-        "size": 5551,
-        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969"
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -6933,10 +6933,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 25725,
-        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a"
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
       },
-      "basis": "Current documentation path candidate evolution; original exact historical identity preserved"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/engineering/documentation-strategy.rst",
@@ -7005,10 +7005,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 5143,
-        "sha256": "a47a3ab20280fef606b21240ffa78165f24c5c91d70c82abd0209ced8eac55ba"
+        "size": 5158,
+        "sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5"
       },
-      "basis": "Current documentation path candidate evolution; original exact historical identity preserved"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-portal-evolution/research/knowledge/index.json",
@@ -7030,7 +7030,7 @@
       "effective_revision": "216682c6ab7d50d97b6d0347517b84aeec0b31e0",
       "active": {
         "size": 419162,
-        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e"
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -7054,7 +7054,7 @@
       "effective_revision": "216682c6ab7d50d97b6d0347517b84aeec0b31e0",
       "active": {
         "size": 90672,
-        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02"
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -7294,7 +7294,7 @@
       "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
       "active": {
         "size": 419162,
-        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e"
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -7318,7 +7318,7 @@
       "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
       "active": {
         "size": 90672,
-        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02"
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -7365,10 +7365,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 7542,
-        "sha256": "32d0e91c6871302c8a9d139bb37facdc51478d851113c9ad5cbc109663129f41"
+        "size": 7582,
+        "sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85"
       },
-      "basis": "Candidate workspace relocation; original exact historical identity preserved"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/engineering/mechanism-inventory.rst",
@@ -7389,10 +7389,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 1413,
-        "sha256": "c354aaa76293355479feac9b67f1cc9978fa920909a9419155ee8b65697f7ba2"
+        "size": 1428,
+        "sha256": "3c327896f25cba89b892451535af0cf67527228d8739f8d5d426dec72c06af09"
       },
-      "basis": "Candidate workspace relocation; original exact historical identity preserved"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-activity-control/doc/project-management/dashboard-detail.rst",
@@ -7536,7 +7536,7 @@
         "size": 5991,
         "sha256": "41257926d727396d571a26a838a95e835d4a6ad76b8c7a3686e82262217f9dc0"
       },
-      "basis": "Candidate workspace relocation; original exact historical identity preserved"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-activity-control/research/workspace.py",
@@ -7701,10 +7701,10 @@
       },
       "effective_revision": "d2df58c9f19914261053626b0e4da41068f155a8",
       "active": {
-        "size": 26591,
-        "sha256": "6f346473c98ded1541c377b99362f15ae6bd98835e767e3f8f888c33c2b61ec2"
+        "size": 26599,
+        "sha256": "b159c02cdc9426f722d748777f0448e4db8cb45cb7fa214252ce20704ce048a0"
       },
-      "basis": "Candidate workspace relocation; original exact historical identity preserved"
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
     {
       "id": "build-engineering/coord-agent-planning/AGENTS.md",
@@ -7798,7 +7798,7 @@
       "effective_revision": "d2df58c9f19914261053626b0e4da41068f155a8",
       "active": {
         "size": 419162,
-        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e"
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -7822,7 +7822,7 @@
       "effective_revision": "d2df58c9f19914261053626b0e4da41068f155a8",
       "active": {
         "size": 90672,
-        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02"
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -7917,8 +7917,8 @@
       },
       "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
       "active": {
-        "size": 2367,
-        "sha256": "43ccaf6094adeb405c9eea3ac53c59039fc81f02135608c3dffd6e764d50918d"
+        "size": 2372,
+        "sha256": "a5e1b76499701c67f267f8d6c3eff5a6b92bd65555ec26334d7338422ba2eabd"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -7942,7 +7942,7 @@
       "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
       "active": {
         "size": 419162,
-        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e"
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -7966,7 +7966,7 @@
       "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
       "active": {
         "size": 90672,
-        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02"
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -8037,8 +8037,8 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 6846,
-        "sha256": "24caff86bbbf047a8a218928ff8cf3cf0c4e9828e0900bde9d777a2c2dc65309"
+        "size": 6856,
+        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -8061,8 +8061,8 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 7542,
-        "sha256": "91fabba9bb9c4c771c76592b78d7547f87325c479f4d518ff4d548d19bba4df6"
+        "size": 7547,
+        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -8085,8 +8085,8 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 8505,
-        "sha256": "722165be46292f4d2ee2599f8a48847338504c87a4836cc20e3b3622ddb74a95"
+        "size": 8510,
+        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -8181,8 +8181,8 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 17779,
-        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea"
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -8229,8 +8229,8 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 20384,
-        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581"
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -8301,8 +8301,8 @@
       },
       "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
       "active": {
-        "size": 5551,
-        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969"
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
     },
@@ -8353,6 +8353,1542 @@
         "sha256": "df7252a8251f09b4023d00997f5d9685510c318cf5d08b19cadd62376a581053"
       },
       "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "hls-characterization/research/reach.py",
+      "record": {
+        "id": "hls-characterization/research/reach.py",
+        "path": "research/reach.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 3879,
+        "sha256": "09e9c0c4feff3f4f02c5513426519871bc39468144a261e86f4fed3ba0ff0bc3",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/reach.py",
+        "recovery": "git show HEAD:research/reach.py",
+        "access": "public"
+      },
+      "effective_revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "active": {
+        "size": 3879,
+        "sha256": "936bcaef673b3840afa1cbd2423a8110c13fe50c93ed9a7e575f2b9c4e2d9cf8"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "hls-characterization/research/epochs.py",
+      "record": {
+        "id": "hls-characterization/research/epochs.py",
+        "path": "research/epochs.py",
+        "location": "research/epochs.py",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 7943,
+        "sha256": "e90a8811d501ad80d18e41efeedfbfbd97d02f89a5e407b263c3c9682c5a7e34",
+        "type": "py",
+        "recovery": "git show HEAD:research/epochs.py",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "active": {
+        "size": 8012,
+        "sha256": "b124e645bb6ab026eda4001d3386f4f2a5334b7559f88632834e6950d6bed5af"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "connection-lifecycle/research/partial_read.py",
+      "record": {
+        "id": "connection-lifecycle/research/partial_read.py",
+        "path": "research/partial_read.py",
+        "location": "research/partial_read.py",
+        "role": "contraste funcional",
+        "revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+        "size": 3148,
+        "sha256": "6901b6cd24f2fa0645b13aaef06453f2288d16dcf2b1df42cc7c32ac0bcbfd7f",
+        "type": "py",
+        "recovery": "git show HEAD:research/partial_read.py",
+        "provenance": "XPR-EXEC-04",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "8d59c27ed385af220010ad872e6efe502d9154a1",
+      "active": {
+        "size": 3148,
+        "sha256": "30ae2696e74f954cf74ca53619ebf948197a2c49c3d8e49caef2fd888f77c9c9"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "connection-lifecycle/research/ts_proxy.py",
+      "record": {
+        "id": "connection-lifecycle/research/ts_proxy.py",
+        "path": "research/ts_proxy.py",
+        "location": "research/ts_proxy.py",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 6449,
+        "sha256": "065349f69bd5d140c60c7c84417c6e09824bca2205e940e42f53ca9291e36d9e",
+        "type": "py",
+        "recovery": "git show HEAD:research/ts_proxy.py",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "active": {
+        "size": 6449,
+        "sha256": "12e82a1796b615915374bb8469bbac7d3f226629a6f04eb0b344aad223012c16"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "recovery-inventory/research/recovery.py",
+      "record": {
+        "id": "recovery-inventory/research/recovery.py",
+        "path": "research/recovery.py",
+        "type": "py",
+        "role": "evidencia o reproducción",
+        "size": 5844,
+        "sha256": "ecf7e0b633b52ba149881eea246befe817d44103e8c17744ad4a97fe6b30ab1e",
+        "provenance": "XPR-EXEC-03",
+        "revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+        "status": "verified",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/recovery.py",
+        "recovery": "git show HEAD:research/recovery.py",
+        "access": "public"
+      },
+      "effective_revision": "1381215d9770598a2e87be53678bca88f1f03f60",
+      "active": {
+        "size": 5844,
+        "sha256": "c92f8501165bff8e998b3adce17802f3b18cecc0e6ef7a9adf74bfdfeae2113e"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-migration/.agents/tools/catalog.json",
+      "record": {
+        "id": "agent-engineering/coord-workspace-migration/.agents/tools/catalog.json",
+        "path": ".agents/tools/catalog.json",
+        "type": "json",
+        "role": "Candidate relocation or control postimage",
+        "size": 26591,
+        "sha256": "6f346473c98ded1541c377b99362f15ae6bd98835e767e3f8f888c33c2b61ec2",
+        "provenance": "XPR-COORD-01 workspace migration",
+        "revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/tools/catalog.json",
+        "recovery": "git show 556523152bb7546f5424173f8c3c01dad8438b14:.agents/tools/catalog.json",
+        "access": "public"
+      },
+      "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+      "active": {
+        "size": 26599,
+        "sha256": "b159c02cdc9426f722d748777f0448e4db8cb45cb7fa214252ce20704ce048a0"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-migration/doc/engineering/decompilation-detail.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-migration/doc/engineering/decompilation-detail.rst",
+        "path": "doc/engineering/decompilation-detail.rst",
+        "type": "rst",
+        "role": "Candidate relocation or control postimage",
+        "size": 7542,
+        "sha256": "32d0e91c6871302c8a9d139bb37facdc51478d851113c9ad5cbc109663129f41",
+        "provenance": "XPR-COORD-01 workspace migration",
+        "revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/decompilation-detail.rst",
+        "recovery": "git show 556523152bb7546f5424173f8c3c01dad8438b14:doc/engineering/decompilation-detail.rst",
+        "access": "public"
+      },
+      "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+      "active": {
+        "size": 7582,
+        "sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-migration/doc/engineering/mechanism-inventory.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-migration/doc/engineering/mechanism-inventory.rst",
+        "path": "doc/engineering/mechanism-inventory.rst",
+        "type": "rst",
+        "role": "Candidate relocation or control postimage",
+        "size": 1413,
+        "sha256": "c354aaa76293355479feac9b67f1cc9978fa920909a9419155ee8b65697f7ba2",
+        "provenance": "XPR-COORD-01 workspace migration",
+        "revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/mechanism-inventory.rst",
+        "recovery": "git show 556523152bb7546f5424173f8c3c01dad8438b14:doc/engineering/mechanism-inventory.rst",
+        "access": "public"
+      },
+      "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+      "active": {
+        "size": 1428,
+        "sha256": "3c327896f25cba89b892451535af0cf67527228d8739f8d5d426dec72c06af09"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-migration/doc/project-management/planning/backlog/workspace-refinement.json",
+      "record": {
+        "id": "agent-engineering/coord-workspace-migration/doc/project-management/planning/backlog/workspace-refinement.json",
+        "path": "doc/project-management/planning/backlog/workspace-refinement.json",
+        "type": "json",
+        "role": "Candidate relocation or control postimage",
+        "size": 5594,
+        "sha256": "649a3f84a6f00299e6b7bf84e85eef22914a8210d677e76ca8335887464e0746",
+        "provenance": "XPR-COORD-01 workspace migration",
+        "revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/planning/backlog/workspace-refinement.json",
+        "recovery": "git show 556523152bb7546f5424173f8c3c01dad8438b14:doc/project-management/planning/backlog/workspace-refinement.json",
+        "access": "public"
+      },
+      "effective_revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+      "active": {
+        "size": 6192,
+        "sha256": "b9f211c2a6667f2ec63eb55841dd8bf691ffc3905df0a96f418c3cdb77fcac68"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/.agents/workspace/README.md",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/.agents/workspace/README.md",
+        "path": ".agents/workspace/README.md",
+        "type": "md",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 2367,
+        "sha256": "43ccaf6094adeb405c9eea3ac53c59039fc81f02135608c3dffd6e764d50918d",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/README.md",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:.agents/workspace/README.md",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 2372,
+        "sha256": "a5e1b76499701c67f267f8d6c3eff5a6b92bd65555ec26334d7338422ba2eabd"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/doc/architecture/duration.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/doc/architecture/duration.rst",
+        "path": "doc/architecture/duration.rst",
+        "type": "rst",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 6846,
+        "sha256": "24caff86bbbf047a8a218928ff8cf3cf0c4e9828e0900bde9d777a2c2dc65309",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/duration.rst",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:doc/architecture/duration.rst",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 6856,
+        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/doc/architecture/player-integration.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/doc/architecture/player-integration.rst",
+        "path": "doc/architecture/player-integration.rst",
+        "type": "rst",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 7542,
+        "sha256": "91fabba9bb9c4c771c76592b78d7547f87325c479f4d518ff4d548d19bba4df6",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/player-integration.rst",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:doc/architecture/player-integration.rst",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 7547,
+        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/doc/architecture/ts-proxy.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/doc/architecture/ts-proxy.rst",
+        "path": "doc/architecture/ts-proxy.rst",
+        "type": "rst",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 8505,
+        "sha256": "722165be46292f4d2ee2599f8a48847338504c87a4836cc20e3b3622ddb74a95",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/ts-proxy.rst",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:doc/architecture/ts-proxy.rst",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 8510,
+        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/doc/engineering/reach.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/doc/engineering/reach.rst",
+        "path": "doc/engineering/reach.rst",
+        "type": "rst",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 17779,
+        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/reach.rst",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:doc/engineering/reach.rst",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/doc/engineering/toolchain.rst",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/doc/engineering/toolchain.rst",
+        "path": "doc/engineering/toolchain.rst",
+        "type": "rst",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 20384,
+        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/toolchain.rst",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:doc/engineering/toolchain.rst",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/doc/knowledge-base/index.json",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/doc/knowledge-base/index.json",
+        "path": "doc/knowledge-base/index.json",
+        "type": "json",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 419162,
+        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/knowledge-base/index.json",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:doc/knowledge-base/index.json",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 419162,
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "agent-engineering/coord-workspace-archives/doc/knowledge-base/registry.json",
+      "record": {
+        "id": "agent-engineering/coord-workspace-archives/doc/knowledge-base/registry.json",
+        "path": "doc/knowledge-base/registry.json",
+        "type": "json",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 90672,
+        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/knowledge-base/registry.json",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:doc/knowledge-base/registry.json",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 90672,
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "resource-lifecycle/research/duration.py",
+      "record": {
+        "id": "resource-lifecycle/research/duration.py",
+        "path": "research/duration.py",
+        "location": "research/duration.py",
+        "role": "contraste funcional",
+        "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+        "size": 5354,
+        "sha256": "7402c84adae27efa30085559f86bcd915fb7aeb9be603fc6a900e8f682e24340",
+        "type": "py",
+        "recovery": "git show HEAD:research/duration.py",
+        "provenance": "XPR-EXEC-05",
+        "status": "verified",
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE"
+      },
+      "effective_revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "active": {
+        "size": 5354,
+        "sha256": "de3b8bf00bcb482bbc7e5670b2adcccc0e638b55e00e45c1c1083a2962a44ae3"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-0027/build/toolchain/test_legacy_interfaces.py",
+      "record": {
+        "id": "build-engineering/coord-0027/build/toolchain/test_legacy_interfaces.py",
+        "path": "build/toolchain/test_legacy_interfaces.py",
+        "type": "py",
+        "role": "integrated control",
+        "size": 5905,
+        "sha256": "de484085de8843389e581872c43147e1beb880066772d8520ef964c7a4cfaf80",
+        "provenance": "coord-0027",
+        "revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "build/toolchain/test_legacy_interfaces.py",
+        "recovery": "git show c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62:build/toolchain/test_legacy_interfaces.py",
+        "access": "public"
+      },
+      "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+      "active": {
+        "size": 5910,
+        "sha256": "c5e12aa4a5e23832c02e00e2a8b5e93f635200c32318c5affba8eca1fcd76a24"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-0027/research/bootstrap.sh",
+      "record": {
+        "id": "build-engineering/coord-0027/research/bootstrap.sh",
+        "path": "research/bootstrap.sh",
+        "type": "sh",
+        "role": "integrated control",
+        "size": 83,
+        "sha256": "2965ed4b655fb6b6e5b092986b8de7f484ea8e4f11ae98fbb1dc40235560d843",
+        "provenance": "coord-0027",
+        "revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/bootstrap.sh",
+        "recovery": "git show c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62:research/bootstrap.sh",
+        "access": "public"
+      },
+      "effective_revision": "c1cf7c88b4daf8452d4793fcff4556ba3c4bdc62",
+      "active": {
+        "size": 86,
+        "sha256": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/analysis/catalog.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/analysis/catalog.rst",
+        "path": "doc/analysis/catalog.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 2897,
+        "sha256": "fa6b69708bf151bf27c1be77d359e944ed2c9d114d8950069705870b01597e3b",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/catalog.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/analysis/catalog.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 2902,
+        "sha256": "79c759a4f5e7961de684a4f4d22ab349f8bb86859c34959244eb626bc359cd1a"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/analysis/epochs-detail.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/analysis/epochs-detail.rst",
+        "path": "doc/analysis/epochs-detail.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4796,
+        "sha256": "2c5ac87fcb2ee89393a58de0e95ff35e8f8ae7598ba3f37aab100e85aec9c888",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/epochs-detail.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/analysis/epochs-detail.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4806,
+        "sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/audio.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/audio.rst",
+        "path": "doc/architecture/audio.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4872,
+        "sha256": "09f4b24ae168bd65dd88f4b7070abb5675c32d21fe51a8d05324fcb263cd3692",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/audio.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/audio.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4877,
+        "sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/bridge-flow.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/bridge-flow.rst",
+        "path": "doc/architecture/bridge-flow.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 6556,
+        "sha256": "2a4a99372dba7836a457c267a5a9c09e149d89b893707c5838591882b656bb74",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/bridge-flow.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/bridge-flow.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 6561,
+        "sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/bridge.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/bridge.rst",
+        "path": "doc/architecture/bridge.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 1386,
+        "sha256": "2fa88e4f5e3f133a2527aab43c38abca278349353f50b9f00c07207202481bdf",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/bridge.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/bridge.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 1391,
+        "sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/deadline.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/deadline.rst",
+        "path": "doc/architecture/deadline.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 3138,
+        "sha256": "b5328ee12f03ffbdf5200cc26dfef208d8b5e9a78c888f2c778e3f4ac7fd8977",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/deadline.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/deadline.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 3153,
+        "sha256": "f27aa2cb8e56fb1d40bfd3c8fa07f70c35fe2711a8d6e0eadb502206c6405007"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/groups.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/groups.rst",
+        "path": "doc/architecture/groups.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 3409,
+        "sha256": "73e8753cb13c1014bc31dbc9c3e2cbc935238b08cf111b75bd54dc4fb9bef5e0",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/groups.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/groups.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 3414,
+        "sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/installer-flow.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/installer-flow.rst",
+        "path": "doc/architecture/installer-flow.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 8390,
+        "sha256": "3918678899994100cbec81f08894937e156691f1767fd502be47d34744ed00ae",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/installer-flow.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/installer-flow.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 8420,
+        "sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/installer.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/installer.rst",
+        "path": "doc/architecture/installer.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4145,
+        "sha256": "3dd5581fcfbfe892b108a88857a0954598d7a930691c3b02a2f1b5dcde36a01b",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/installer.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/installer.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4160,
+        "sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/ota.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/ota.rst",
+        "path": "doc/architecture/ota.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 6576,
+        "sha256": "8b8fc70bffff6811bb87030962b37e8c883569e1ebae80b3256b68dc242dc52b",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/ota.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/ota.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 6581,
+        "sha256": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/pipes.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/pipes.rst",
+        "path": "doc/architecture/pipes.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4251,
+        "sha256": "86d86cb5827ba75ed4cd3c09cdc9e099297d0693249c6edafe3d5c9b27c50af5",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/pipes.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/pipes.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4266,
+        "sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/selector.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/selector.rst",
+        "path": "doc/architecture/selector.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 2938,
+        "sha256": "9185bcaae7c92ef1ebb026114c36967afa398302544d6d7cbf87aa39e77c3816",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/selector.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/selector.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 2943,
+        "sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/session-race.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/session-race.rst",
+        "path": "doc/architecture/session-race.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 11473,
+        "sha256": "04f606edab0e098a18ad9bae8c882d7f48b66a6d76f65719a6d18c505d97e596",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/session-race.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/session-race.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 11493,
+        "sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/structure-detail.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/structure-detail.rst",
+        "path": "doc/architecture/structure-detail.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 3388,
+        "sha256": "8587799a8ad3457473f5d9fb7f170e2c30912a08d4bfa2ff6ac45f7aeb98b44a",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/structure-detail.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/structure-detail.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 3403,
+        "sha256": "1eb099e357de7c55f534ff9b09cb09b08499a2eeab6a5fe887335ca1bc8df603"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/transports.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/transports.rst",
+        "path": "doc/architecture/transports.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 6242,
+        "sha256": "31cc8c5361d3cc3a5c4a5d977e331731ca07b99b20dcbb95a9561c84a9387f8f",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/transports.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/transports.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 6257,
+        "sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/upstream.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/upstream.rst",
+        "path": "doc/architecture/upstream.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 6070,
+        "sha256": "b0b0b908cfe616e7114a207870cdb1cc74b8d6976942f271f676c1098a5b8937",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/upstream.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/upstream.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 6080,
+        "sha256": "c1c80c9ef4e3d899c9af5eeb8f22f04212ce06add305f8633e13032a65656bb8"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/assembly-detail.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/assembly-detail.rst",
+        "path": "doc/engineering/assembly-detail.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 6268,
+        "sha256": "30a63d29bdd933e817804a78de11cdd2c5ebc7f5a25b4f90de6a24f375655f6c",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/assembly-detail.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/assembly-detail.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 6273,
+        "sha256": "d3af9c4c9c3b28e2273210f3dfd88442c80a166530cca955b7344db175734700"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/build.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/build.rst",
+        "path": "doc/engineering/build.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 10590,
+        "sha256": "659b681b7ca575bdc2e4dc7724ac37f5a5f5c3cb1a4077d47406803684601f4b",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/build.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/build.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 10615,
+        "sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/external-reconciliation.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/external-reconciliation.rst",
+        "path": "doc/engineering/external-reconciliation.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4347,
+        "sha256": "a8ee3b3c20e1119a51b417f1f16ea8bc33df0c8fbf5a40a0ff9a4d3f5b91322e",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/external-reconciliation.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/external-reconciliation.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4352,
+        "sha256": "739bc28ada240b8c1c71a17aab0ed2da7b062e8cde459841fa5988a37f462781"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/managed-inventory.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/managed-inventory.rst",
+        "path": "doc/engineering/managed-inventory.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4598,
+        "sha256": "5fd2ac162297732a41121bcda9766d218800fd75067a4dc5e0fdded3d0903c9f",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/managed-inventory.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/managed-inventory.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4608,
+        "sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/package-admission.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/package-admission.rst",
+        "path": "doc/engineering/package-admission.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 1654,
+        "sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/package-admission.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/package-admission.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 1659,
+        "sha256": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/provenance.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/provenance.rst",
+        "path": "doc/engineering/provenance.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 5409,
+        "sha256": "ec5e5f3e0486b4ad93b933323d4df23c28daaa8cdbbff5c91b0bb475488f9adf",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/provenance.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/provenance.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 5414,
+        "sha256": "4dc2b04394bf4d0abb141c770c0b52b213ac106fcbd9bf7fa67234c09e123f9a"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/engineering/rebuild.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/engineering/rebuild.rst",
+        "path": "doc/engineering/rebuild.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 3945,
+        "sha256": "971caa949a69f0d71a5efaf9385c0d58aae73d044e1e5a23d0839f65d216d454",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/engineering/rebuild.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/engineering/rebuild.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 3955,
+        "sha256": "b92741ba90ee7dc0d6419bbcf6d7429ed2e04833ccf9772bd85c3196497b35bc"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/project-management/recovery-detail.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/project-management/recovery-detail.rst",
+        "path": "doc/project-management/recovery-detail.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4112,
+        "sha256": "5e17f5fa6c674fd702919ace778a23b3fc4266f2a7737d947076c7c0ef0569fc",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/recovery-detail.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/project-management/recovery-detail.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4122,
+        "sha256": "05af42ab3d63381f3b03271fe5ea38a39276b59949d09050411c503295cf00ba"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/project-management/succession/baseline.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/project-management/succession/baseline.rst",
+        "path": "doc/project-management/succession/baseline.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 9810,
+        "sha256": "5f3add73b25844b1176d9f329f53c766be8b45d4fa0b4a2a39c9ac2a26fc752e",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/succession/baseline.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/project-management/succession/baseline.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 9815,
+        "sha256": "d1b0a2b85df5f909a1bf9647d6c7b06022d2fa7e417f5c59a8572bf18a8ccedc"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/quality/desktop-check.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/quality/desktop-check.rst",
+        "path": "doc/quality/desktop-check.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 2945,
+        "sha256": "7ac58fc2f6a894f436e172363e68d8894fb496377211e9702bbe1e5d562cb13b",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/desktop-check.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/quality/desktop-check.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 2950,
+        "sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/quality/experiments/lab.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/quality/experiments/lab.rst",
+        "path": "doc/quality/experiments/lab.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4452,
+        "sha256": "28a0b613abf7c0c7bf9b9c46170d7ab725bda75d3b37fcaa49ee26e598d9183d",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/experiments/lab.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/quality/experiments/lab.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4467,
+        "sha256": "80ebf9cd2a3f9235c2fbdd8105328993d5822d00bb46662bca1269c355f51525"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/quality/experiments/probe.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/quality/experiments/probe.rst",
+        "path": "doc/quality/experiments/probe.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 2448,
+        "sha256": "c5b86a007e0cbb495ab5973ff5021e5f1fbc2da8cb599b2a357a4c580b7314d0",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/experiments/probe.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/quality/experiments/probe.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 2453,
+        "sha256": "258780db3365b6c245d4e5cda91e48bc2f309bb51a9d1fae6b73cfacf6090671"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/quality/experiments/windows-hls.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/quality/experiments/windows-hls.rst",
+        "path": "doc/quality/experiments/windows-hls.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 5831,
+        "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/experiments/windows-hls.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/quality/experiments/windows-hls.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 5846,
+        "sha256": "40c3e1d7aa6c416701563316d6411c8cce569fd6122fe41009907f6def5da2a3"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/requirements/audio-selection.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/requirements/audio-selection.rst",
+        "path": "doc/requirements/audio-selection.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 3815,
+        "sha256": "f746dc54dc0246460bb6ae27425bd4ae7f5535a66f199cfcdd2f6cc2d68c60f6",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/audio-selection.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/requirements/audio-selection.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 3830,
+        "sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/requirements/installer-contracts.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/requirements/installer-contracts.rst",
+        "path": "doc/requirements/installer-contracts.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 4505,
+        "sha256": "5d41589f96ccdea470540e27cfd1c83595e2b11ab7019de44af79de95f5bd70a",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/installer-contracts.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/requirements/installer-contracts.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 4515,
+        "sha256": "25b240c3592033c2b2c42b88a0cdb5bc41638fb22bef9b8f2ae54d328d04be2e"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/requirements/subtitle-contracts.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/requirements/subtitle-contracts.rst",
+        "path": "doc/requirements/subtitle-contracts.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 2734,
+        "sha256": "214b0f3b317e410608bbf466f96114b59065fde3662661f65a5b76577251d25f",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/subtitle-contracts.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/requirements/subtitle-contracts.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 2739,
+        "sha256": "7258e9db37f962179abf068fe8d76508415a0017bc0ad205f643f0eb7d7ad461"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/skills/artifact-provenance/SKILL.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/skills/artifact-provenance/SKILL.md",
+        "path": ".agents/skills/artifact-provenance/SKILL.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 823,
+        "sha256": "73bcfec930864e59c9b18ac20d4f0a9fc196278c5a18ecb5a8440d7d62478870",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/skills/artifact-provenance/SKILL.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/skills/artifact-provenance/SKILL.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 828,
+        "sha256": "bd66977be9e3bc3e50689819a68a0d8fdc44632d46c9b4fe2a42080cb6837fd8"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/skills/behavioral-characterization/SKILL.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/skills/behavioral-characterization/SKILL.md",
+        "path": ".agents/skills/behavioral-characterization/SKILL.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 874,
+        "sha256": "572f91520e3b84b660c9b6eecf720002f8c7f870d6b2c3db765411bc647bd2d3",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/skills/behavioral-characterization/SKILL.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/skills/behavioral-characterization/SKILL.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 879,
+        "sha256": "11c48c51933a775bde7d272e49161906fa7ee54cdb83343c08e72c49014809dc"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/skills/reverse-engineering/SKILL.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/skills/reverse-engineering/SKILL.md",
+        "path": ".agents/skills/reverse-engineering/SKILL.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 953,
+        "sha256": "03321b86308f2f0fad5f254751a53285dcf0ca980bf26939c2b070fd14725395",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/skills/reverse-engineering/SKILL.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/skills/reverse-engineering/SKILL.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 958,
+        "sha256": "ef6b81a0d9823436f72258e3d58bdf00bad934aa5b5326f44446e3a89510b060"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/skills/workspace-verification/SKILL.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/skills/workspace-verification/SKILL.md",
+        "path": ".agents/skills/workspace-verification/SKILL.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 899,
+        "sha256": "ae50e80e448a96da4d7c1fe23e555f1092609d24566064b38306b5cd6032552e",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/skills/workspace-verification/SKILL.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/skills/workspace-verification/SKILL.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 904,
+        "sha256": "51bae6b0f284d8d5dd22c952816a6737f1d59ef339833c3da949a96df77082f4"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/workspace/audio-equivalence/README.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/workspace/audio-equivalence/README.md",
+        "path": ".agents/workspace/audio-equivalence/README.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 709,
+        "sha256": "ad43f4fb3b733b2ebc151a6a589162f4570c7d391e62d1537cf77298d49efe65",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/audio-equivalence/README.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/workspace/audio-equivalence/README.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 714,
+        "sha256": "a6a0ecbdc5b8ca3337e45df3eb011383a5f65ad228302c9f8b8a7a69cc6a4175"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/workspace/connection-lifecycle/README.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/workspace/connection-lifecycle/README.md",
+        "path": ".agents/workspace/connection-lifecycle/README.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 791,
+        "sha256": "981ce51120f350ff403431795e2f34558b00987b6a018e8f4106d281fe9d2b4b",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/connection-lifecycle/README.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/workspace/connection-lifecycle/README.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 796,
+        "sha256": "093a23304f19e70819fc5b249d3375f7a69a32a0b4a986122038b63d4762af44"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/workspace/hls-characterization/README.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/workspace/hls-characterization/README.md",
+        "path": ".agents/workspace/hls-characterization/README.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 782,
+        "sha256": "74f8edd5ce4565b5654b3fdf34ff977bd3f8ca30884dbd2aa1d8b76535faf15e",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/hls-characterization/README.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/workspace/hls-characterization/README.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 787,
+        "sha256": "88322b74cc8db720d99c9da37903c5f9ef3243ffa9c9698ee2ac56a672055a55"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/workspace/recovery-inventory/README.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/workspace/recovery-inventory/README.md",
+        "path": ".agents/workspace/recovery-inventory/README.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 755,
+        "sha256": "39e8e3ddf01c8f983add8027f734d20587e6193b4db4f8c14d02da7950ed3346",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/recovery-inventory/README.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/workspace/recovery-inventory/README.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 760,
+        "sha256": "9957235beeb37054baad69c4295002dd0417365d0baff68a6d2f9c62cc418e2a"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/workspace/resource-lifecycle/README.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/workspace/resource-lifecycle/README.md",
+        "path": ".agents/workspace/resource-lifecycle/README.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 776,
+        "sha256": "6dd38cf1481fb838bd004cc8a903d037dc7a847bcdf6b6660d3bbdeaede6b581",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/resource-lifecycle/README.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/workspace/resource-lifecycle/README.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 781,
+        "sha256": "e208a5ec5a1e164e298527bf679dbdbcde8f9642ad3aed736f45d13e34adf896"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/doc/architecture/desktop-delta.rst",
+      "record": {
+        "id": "build-engineering/coord-document-paths/doc/architecture/desktop-delta.rst",
+        "path": "doc/architecture/desktop-delta.rst",
+        "type": "rst",
+        "role": "Current documentation path and planning control",
+        "size": 25725,
+        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/desktop-delta.rst",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:doc/architecture/desktop-delta.rst",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/doc/quality/recovery-verification.rst",
+      "record": {
+        "id": "build-engineering/coord-document-paths/doc/quality/recovery-verification.rst",
+        "path": "doc/quality/recovery-verification.rst",
+        "type": "rst",
+        "role": "Current documentation path and planning control",
+        "size": 5143,
+        "sha256": "a47a3ab20280fef606b21240ffa78165f24c5c91d70c82abd0209ced8eac55ba",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/recovery-verification.rst",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:doc/quality/recovery-verification.rst",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 5158,
+        "sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
+    },
+    {
+      "id": "build-engineering/coord-workspace-archives/.agents/workspace/build-engineering/findings/result.md",
+      "record": {
+        "id": "build-engineering/coord-workspace-archives/.agents/workspace/build-engineering/findings/result.md",
+        "path": ".agents/workspace/build-engineering/findings/result.md",
+        "type": "md",
+        "role": "Frozen domain archive or candidate control postimage",
+        "size": 5551,
+        "sha256": "72e0fb6c33199906f070e416a8afb17af3ce86dd396407b7c996d90a6ad2d969",
+        "provenance": "XPR-COORD-01 domain workspace migration",
+        "revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/workspace/build-engineering/findings/result.md",
+        "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:.agents/workspace/build-engineering/findings/result.md",
+        "access": "public"
+      },
+      "effective_revision": "9908f87084b4962a6c20f2bfa4251c7cc0d303b9",
+      "active": {
+        "size": 5556,
+        "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d"
+      },
+      "basis": "Domain workspace candidate relocation; exact historical record preserved"
     }
   ],
   "document_relocations": {
@@ -8364,8 +9900,8 @@
         "sha256": "bf60db2b53121b4ddc38d835fee78a82b7e404b63ce6a322deeb9ed51844eeb9"
       },
       "active": {
-        "size": 6268,
-        "sha256": "30a63d29bdd933e817804a78de11cdd2c5ebc7f5a25b4f90de6a24f375655f6c"
+        "size": 6273,
+        "sha256": "d3af9c4c9c3b28e2273210f3dfd88442c80a166530cca955b7344db175734700"
       }
     },
     "doc/channel/audio.rst": {
@@ -8376,8 +9912,8 @@
         "sha256": "e8ac4f84e55699ba0aa8e815bcd2f4ed4434154f0365e9718e9141943b92d354"
       },
       "active": {
-        "size": 4872,
-        "sha256": "09f4b24ae168bd65dd88f4b7070abb5675c32d21fe51a8d05324fcb263cd3692"
+        "size": 4877,
+        "sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97"
       }
     },
     "doc/channel/baseline.rst": {
@@ -8388,8 +9924,8 @@
         "sha256": "cd4a31f1c55a7aa5a92e8ae59d9b6fcd091e29afeafc9e0dc8c5644f21ea9d35"
       },
       "active": {
-        "size": 9810,
-        "sha256": "5f3add73b25844b1176d9f329f53c766be8b45d4fa0b4a2a39c9ac2a26fc752e"
+        "size": 9815,
+        "sha256": "d1b0a2b85df5f909a1bf9647d6c7b06022d2fa7e417f5c59a8572bf18a8ccedc"
       }
     },
     "doc/channel/bridge.puml": {
@@ -8412,8 +9948,8 @@
         "sha256": "9995e9a1285b0b09576c0a454943732ab462ed10f12b919bf4a84fc56a796b53"
       },
       "active": {
-        "size": 1386,
-        "sha256": "2fa88e4f5e3f133a2527aab43c38abca278349353f50b9f00c07207202481bdf"
+        "size": 1391,
+        "sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b"
       }
     },
     "doc/channel/bridge.svg": {
@@ -8448,8 +9984,8 @@
         "sha256": "0a74c59875b347e8d07f51eb90c75f97671c4b0e0044eed33168fab79a6b96b4"
       },
       "active": {
-        "size": 6556,
-        "sha256": "2a4a99372dba7836a457c267a5a9c09e149d89b893707c5838591882b656bb74"
+        "size": 6561,
+        "sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757"
       }
     },
     "doc/channel/build-dependencies.rst": {
@@ -8496,8 +10032,8 @@
         "sha256": "f3091a23164b2454336b5bdefec793a5334ee31635750e62f53922ca629896d8"
       },
       "active": {
-        "size": 10590,
-        "sha256": "659b681b7ca575bdc2e4dc7724ac37f5a5f5c3cb1a4077d47406803684601f4b"
+        "size": 10615,
+        "sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019"
       }
     },
     "doc/channel/build.svg": {
@@ -8520,8 +10056,8 @@
         "sha256": "fa6b69708bf151bf27c1be77d359e944ed2c9d114d8950069705870b01597e3b"
       },
       "active": {
-        "size": 2897,
-        "sha256": "fa6b69708bf151bf27c1be77d359e944ed2c9d114d8950069705870b01597e3b"
+        "size": 2902,
+        "sha256": "79c759a4f5e7961de684a4f4d22ab349f8bb86859c34959244eb626bc359cd1a"
       }
     },
     "doc/channel/channel.puml": {
@@ -8556,8 +10092,8 @@
         "sha256": "ce8f724fdd70e14fb5d0b1c1ea5c228b358559dd67eb9c1eac26d45a6ce76254"
       },
       "active": {
-        "size": 3138,
-        "sha256": "b5328ee12f03ffbdf5200cc26dfef208d8b5e9a78c888f2c778e3f4ac7fd8977"
+        "size": 3153,
+        "sha256": "f27aa2cb8e56fb1d40bfd3c8fa07f70c35fe2711a8d6e0eadb502206c6405007"
       }
     },
     "doc/channel/decompilation.puml": {
@@ -8580,8 +10116,8 @@
         "sha256": "803e800542e7ba7fb5a3cb8a2c55f72c0310ce8800380d35aa9cc2a6a62082f1"
       },
       "active": {
-        "size": 7542,
-        "sha256": "32d0e91c6871302c8a9d139bb37facdc51478d851113c9ad5cbc109663129f41"
+        "size": 7582,
+        "sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85"
       }
     },
     "doc/channel/decompilation.svg": {
@@ -8628,8 +10164,8 @@
         "sha256": "37a6845faad5aff79bfa4286534919b049cd96148b7c272c8b6c2290796547f8"
       },
       "active": {
-        "size": 2945,
-        "sha256": "7ac58fc2f6a894f436e172363e68d8894fb496377211e9702bbe1e5d562cb13b"
+        "size": 2950,
+        "sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974"
       }
     },
     "doc/channel/desktop_check.svg": {
@@ -8652,8 +10188,8 @@
         "sha256": "32345c51764a9734965e61904007311782e4af0999584aba9700d14470e48ffb"
       },
       "active": {
-        "size": 25725,
-        "sha256": "ee54faf9423dccf7950ea8e8d27853fccc41e46301d2c5bb4899b12f473af49a"
+        "size": 25730,
+        "sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
       }
     },
     "doc/channel/duration.puml": {
@@ -8676,8 +10212,8 @@
         "sha256": "21eb1b8d5acc32021881264c2323f2c1ce9f2b748b878dca5b5d30d7d4ca2701"
       },
       "active": {
-        "size": 6846,
-        "sha256": "24caff86bbbf047a8a218928ff8cf3cf0c4e9828e0900bde9d777a2c2dc65309"
+        "size": 6856,
+        "sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666"
       }
     },
     "doc/channel/epochs.rst": {
@@ -8688,8 +10224,8 @@
         "sha256": "61455c25aeb95333d92d7bd36366036a7e8de1bb103e45064ff7070e045f043b"
       },
       "active": {
-        "size": 4796,
-        "sha256": "2c5ac87fcb2ee89393a58de0e95ff35e8f8ae7598ba3f37aab100e85aec9c888"
+        "size": 4806,
+        "sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d"
       }
     },
     "doc/channel/external.rst": {
@@ -8700,8 +10236,8 @@
         "sha256": "cd0a499ab39fe3aed7157c3d3f14030be08752db7a38a547e1f10da685469410"
       },
       "active": {
-        "size": 4347,
-        "sha256": "a8ee3b3c20e1119a51b417f1f16ea8bc33df0c8fbf5a40a0ff9a4d3f5b91322e"
+        "size": 4352,
+        "sha256": "739bc28ada240b8c1c71a17aab0ed2da7b062e8cde459841fa5988a37f462781"
       }
     },
     "doc/channel/flows.rst": {
@@ -8724,8 +10260,8 @@
         "sha256": "68d30d2a87608665281a9c8972144cf863f3822254f6bb44a468b921ccbe0cb4"
       },
       "active": {
-        "size": 3409,
-        "sha256": "73e8753cb13c1014bc31dbc9c3e2cbc935238b08cf111b75bd54dc4fb9bef5e0"
+        "size": 3414,
+        "sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d"
       }
     },
     "doc/channel/index.rst": {
@@ -8748,8 +10284,8 @@
         "sha256": "167a8599105c5fa90360a5522ff6876ba3d4031f6e77661bc67fc8dfecb961ed"
       },
       "active": {
-        "size": 4145,
-        "sha256": "3dd5581fcfbfe892b108a88857a0954598d7a930691c3b02a2f1b5dcde36a01b"
+        "size": 4160,
+        "sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d"
       }
     },
     "doc/channel/installer_contracts.rst": {
@@ -8760,8 +10296,8 @@
         "sha256": "1dc81f509d9b8ec85daf6cbc2481e806936989651d000bd4143bbda8ddd5ca19"
       },
       "active": {
-        "size": 4505,
-        "sha256": "5d41589f96ccdea470540e27cfd1c83595e2b11ab7019de44af79de95f5bd70a"
+        "size": 4515,
+        "sha256": "25b240c3592033c2b2c42b88a0cdb5bc41638fb22bef9b8f2ae54d328d04be2e"
       }
     },
     "doc/channel/installer_flow.puml": {
@@ -8784,8 +10320,8 @@
         "sha256": "7a00219c17a4151115ec4e815ddd349a833a9f6e03995d03c077beda702eea54"
       },
       "active": {
-        "size": 8390,
-        "sha256": "3918678899994100cbec81f08894937e156691f1767fd502be47d34744ed00ae"
+        "size": 8420,
+        "sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96"
       }
     },
     "doc/channel/lab.rst": {
@@ -8796,8 +10332,8 @@
         "sha256": "28a0b613abf7c0c7bf9b9c46170d7ab725bda75d3b37fcaa49ee26e598d9183d"
       },
       "active": {
-        "size": 4452,
-        "sha256": "28a0b613abf7c0c7bf9b9c46170d7ab725bda75d3b37fcaa49ee26e598d9183d"
+        "size": 4467,
+        "sha256": "80ebf9cd2a3f9235c2fbdd8105328993d5822d00bb46662bca1269c355f51525"
       }
     },
     "doc/channel/languages.rst": {
@@ -8808,8 +10344,8 @@
         "sha256": "37efb4f7d519d837fb9b238288d12cd5c273a5d52f1fb470cf7944dab527341a"
       },
       "active": {
-        "size": 3815,
-        "sha256": "f746dc54dc0246460bb6ae27425bd4ae7f5535a66f199cfcdd2f6cc2d68c60f6"
+        "size": 3830,
+        "sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6"
       }
     },
     "doc/channel/managed-build-admission.rst": {
@@ -8832,8 +10368,8 @@
         "sha256": "8eceeb2d631a50d8637bc5db4148aa9bd678a275f07edd8dd95252824d257f46"
       },
       "active": {
-        "size": 4598,
-        "sha256": "5fd2ac162297732a41121bcda9766d218800fd75067a4dc5e0fdded3d0903c9f"
+        "size": 4608,
+        "sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e"
       }
     },
     "doc/channel/media.rst": {
@@ -8880,8 +10416,8 @@
         "sha256": "9a619b312daf9b933ac452d4d486d8d7a3ba30d70e4b41255662adea56ffda96"
       },
       "active": {
-        "size": 6576,
-        "sha256": "8b8fc70bffff6811bb87030962b37e8c883569e1ebae80b3256b68dc242dc52b"
+        "size": 6581,
+        "sha256": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7"
       }
     },
     "doc/channel/ownership.puml": {
@@ -8916,8 +10452,8 @@
         "sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042"
       },
       "active": {
-        "size": 1654,
-        "sha256": "7511cc3198e39f1884717f981b45d8b76b704d0fc150b19ec6e62fee6eaac042"
+        "size": 1659,
+        "sha256": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265"
       }
     },
     "doc/channel/pipes.rst": {
@@ -8928,8 +10464,8 @@
         "sha256": "3ff187ba4f33627c65f1576df89a7d9cb9f2ad2d04265784821d121c062ce518"
       },
       "active": {
-        "size": 4251,
-        "sha256": "86d86cb5827ba75ed4cd3c09cdc9e099297d0693249c6edafe3d5c9b27c50af5"
+        "size": 4266,
+        "sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444"
       }
     },
     "doc/channel/player_integration.rst": {
@@ -8940,8 +10476,8 @@
         "sha256": "31d2a91d9bfeab9507613c9de9c31d0098a921d94c5747abd934aae319c01f64"
       },
       "active": {
-        "size": 7542,
-        "sha256": "91fabba9bb9c4c771c76592b78d7547f87325c479f4d518ff4d548d19bba4df6"
+        "size": 7547,
+        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832"
       }
     },
     "doc/channel/probe.rst": {
@@ -8952,8 +10488,8 @@
         "sha256": "c5b86a007e0cbb495ab5973ff5021e5f1fbc2da8cb599b2a357a4c580b7314d0"
       },
       "active": {
-        "size": 2448,
-        "sha256": "c5b86a007e0cbb495ab5973ff5021e5f1fbc2da8cb599b2a357a4c580b7314d0"
+        "size": 2453,
+        "sha256": "258780db3365b6c245d4e5cda91e48bc2f309bb51a9d1fae6b73cfacf6090671"
       }
     },
     "doc/channel/provenance.rst": {
@@ -8964,8 +10500,8 @@
         "sha256": "e381e0d2ccae614f32a972be4012068e850288a133ec36f0ed6542acd91d0dab"
       },
       "active": {
-        "size": 5409,
-        "sha256": "ec5e5f3e0486b4ad93b933323d4df23c28daaa8cdbbff5c91b0bb475488f9adf"
+        "size": 5414,
+        "sha256": "4dc2b04394bf4d0abb141c770c0b52b213ac106fcbd9bf7fa67234c09e123f9a"
       }
     },
     "doc/channel/reach.rst": {
@@ -8976,8 +10512,8 @@
         "sha256": "041f248702521de5c292fe7ca22ef12a21dbbaa3b1e41172ef00a3e5b29178e0"
       },
       "active": {
-        "size": 17779,
-        "sha256": "775633a7fb15be2a0c8923fbc5b5cd1871b2241784048863fa0196a1f0df7bea"
+        "size": 17809,
+        "sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c"
       }
     },
     "doc/channel/rebuild.rst": {
@@ -8988,8 +10524,8 @@
         "sha256": "f0c9ace831834eff3682b1d6d3c4e250568faafa043998e01bf8aed4138d03e0"
       },
       "active": {
-        "size": 3945,
-        "sha256": "971caa949a69f0d71a5efaf9385c0d58aae73d044e1e5a23d0839f65d216d454"
+        "size": 3955,
+        "sha256": "b92741ba90ee7dc0d6419bbcf6d7429ed2e04833ccf9772bd85c3196497b35bc"
       }
     },
     "doc/channel/recovery.rst": {
@@ -9000,8 +10536,8 @@
         "sha256": "22f82e51ad46a7cab87d3e95cd9ec41a065d04522b505e6860b6047e2489ba07"
       },
       "active": {
-        "size": 4112,
-        "sha256": "5e17f5fa6c674fd702919ace778a23b3fc4266f2a7737d947076c7c0ef0569fc"
+        "size": 4122,
+        "sha256": "05af42ab3d63381f3b03271fe5ea38a39276b59949d09050411c503295cf00ba"
       }
     },
     "doc/channel/selector.rst": {
@@ -9012,8 +10548,8 @@
         "sha256": "1a7735d50303e0388323fbb68f9fd628a7b291f0f6543bf26e3734a78d6ac748"
       },
       "active": {
-        "size": 2938,
-        "sha256": "9185bcaae7c92ef1ebb026114c36967afa398302544d6d7cbf87aa39e77c3816"
+        "size": 2943,
+        "sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79"
       }
     },
     "doc/channel/session_race.rst": {
@@ -9024,8 +10560,8 @@
         "sha256": "5509d06db225cb5a2a7ae92f91791946b3dd5dda47058bbb7bbc766df9ae5e0b"
       },
       "active": {
-        "size": 11473,
-        "sha256": "04f606edab0e098a18ad9bae8c882d7f48b66a6d76f65719a6d18c505d97e596"
+        "size": 11493,
+        "sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2"
       }
     },
     "doc/channel/structure.rst": {
@@ -9036,8 +10572,8 @@
         "sha256": "5b25390a9aa72567de74802f492d4338c7a1cc84700a27a61584813c05fbf96e"
       },
       "active": {
-        "size": 3388,
-        "sha256": "8587799a8ad3457473f5d9fb7f170e2c30912a08d4bfa2ff6ac45f7aeb98b44a"
+        "size": 3403,
+        "sha256": "1eb099e357de7c55f534ff9b09cb09b08499a2eeab6a5fe887335ca1bc8df603"
       }
     },
     "doc/channel/subtitles.rst": {
@@ -9048,8 +10584,8 @@
         "sha256": "214b0f3b317e410608bbf466f96114b59065fde3662661f65a5b76577251d25f"
       },
       "active": {
-        "size": 2734,
-        "sha256": "214b0f3b317e410608bbf466f96114b59065fde3662661f65a5b76577251d25f"
+        "size": 2739,
+        "sha256": "7258e9db37f962179abf068fe8d76508415a0017bc0ad205f643f0eb7d7ad461"
       }
     },
     "doc/channel/toolchain.rst": {
@@ -9060,8 +10596,8 @@
         "sha256": "5667b1093512d09284903ffb27130fce4d21179c4499e466dcb15d27d10b28cd"
       },
       "active": {
-        "size": 20384,
-        "sha256": "cd27e92912fbbbb1c1ecc2000020c72d6769e19e1dd461e4bd02ece4538ee581"
+        "size": 20399,
+        "sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
       }
     },
     "doc/channel/transports.rst": {
@@ -9072,8 +10608,8 @@
         "sha256": "3ce1e656ebfe6af8a4e9625e5b1f7578769ff7f6ec52c39086c29f2936efe420"
       },
       "active": {
-        "size": 6242,
-        "sha256": "31cc8c5361d3cc3a5c4a5d977e331731ca07b99b20dcbb95a9561c84a9387f8f"
+        "size": 6257,
+        "sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8"
       }
     },
     "doc/channel/ts_proxy.puml": {
@@ -9096,8 +10632,8 @@
         "sha256": "14b21b0dbe183fcd490d4d3b42f64fbcbc77c1208925a61973e414b5012cad1b"
       },
       "active": {
-        "size": 8505,
-        "sha256": "722165be46292f4d2ee2599f8a48847338504c87a4836cc20e3b3622ddb74a95"
+        "size": 8510,
+        "sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe"
       }
     },
     "doc/channel/upstream.puml": {
@@ -9120,8 +10656,8 @@
         "sha256": "d4a13b3eb0c83e61f5bc517ea94cd0a68c27196f1dc2219f35fd6a6c0d93732a"
       },
       "active": {
-        "size": 6070,
-        "sha256": "b0b0b908cfe616e7114a207870cdb1cc74b8d6976942f271f676c1098a5b8937"
+        "size": 6080,
+        "sha256": "c1c80c9ef4e3d899c9af5eeb8f22f04212ce06add305f8633e13032a65656bb8"
       }
     },
     "doc/channel/upstream.svg": {
@@ -9144,8 +10680,8 @@
         "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a"
       },
       "active": {
-        "size": 5831,
-        "sha256": "92212024789925664fab403d2aa1fa9f2602da39b3fe2610bf2dde6550aa574a"
+        "size": 5846,
+        "sha256": "40c3e1d7aa6c416701563316d6411c8cce569fd6122fe41009907f6def5da2a3"
       }
     },
     "doc/channel/workspace-evolution.rst": {
@@ -9336,8 +10872,8 @@
         "sha256": "baba36cd61d1c49a303a42c1618f97d247d79e5fddb597fdb00239c59bc9f6bd"
       },
       "active": {
-        "size": 5143,
-        "sha256": "a47a3ab20280fef606b21240ffa78165f24c5c91d70c82abd0209ced8eac55ba"
+        "size": 5158,
+        "sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5"
       }
     },
     "doc/project_manager/dashboard.rst": {
@@ -9447,7 +10983,7 @@
       },
       "active": {
         "size": 419162,
-        "sha256": "6fa6ed4e3e5e4b546c0c571dd550ea9f8dad3f671d2638703d91a3e7dd72c58e"
+        "sha256": "80712190ff79b99fc65eaf2d7880968b966746f3f6de0d02100b288ffd3fcfed"
       }
     },
     "research/knowledge/registry.json": {
@@ -9459,7 +10995,7 @@
       },
       "active": {
         "size": 90672,
-        "sha256": "bf8c612533601d29ac41e80547f1343279ea6b303727cfe68f19165b44f20c02"
+        "sha256": "2cf3a284ffbf2bb4a976b0c5861f119719ebafca02d5de8ed2d405bb608fd4e9"
       }
     },
     "research/knowledge_index.py": {
@@ -28696,6 +30232,714 @@
       "active": {
         "size": 4680,
         "sha256": "c4a9087d4016824a0962f1b1976be1438adc36ae5dd784f7a3fdd41afdc82491"
+      }
+    },
+    "research/assembly.py": {
+      "target": ".agents/tools/assembly.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 6030,
+        "sha256": "3cdbccdedcbe1c35998fe396e6356ed9020b024d403a6a93b9d6c561221cedcc"
+      },
+      "active": {
+        "size": 6030,
+        "sha256": "55145ad7cc6cce14e7660583992aec6a8d4f2bbb8cf9d9cb5854493a8681bf7c"
+      }
+    },
+    "research/audio.py": {
+      "target": ".agents/tools/audio.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 7910,
+        "sha256": "82ef6123b85fa787c211506f46bdfeaa558607134ad1af213c3dc69100f8d8c4"
+      },
+      "active": {
+        "size": 7910,
+        "sha256": "fce8457cdfb53e14b09817f6fcfb5c6e8c251ebab7bd033895d27b95757e95de"
+      }
+    },
+    "research/audit.py": {
+      "target": ".agents/tools/audit.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4984,
+        "sha256": "a553ae0591e96a9c435a89fd938465116485f6864a0e77e2e9e1ec8ae1daa383"
+      },
+      "active": {
+        "size": 4984,
+        "sha256": "ed0e136d63f0ad78620ab34a27e902c699bfd3eb606e54bf2630aef6f1545fb2"
+      }
+    },
+    "research/bootstrap.sh": {
+      "target": ".agents/tools/bootstrap.sh",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 83,
+        "sha256": "2965ed4b655fb6b6e5b092986b8de7f484ea8e4f11ae98fbb1dc40235560d843"
+      },
+      "active": {
+        "size": 86,
+        "sha256": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508"
+      }
+    },
+    "research/bridge.py": {
+      "target": ".agents/tools/bridge.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 3869,
+        "sha256": "57112a1542de2832a607a71688e490b5f200cd12d42ac0acdf6caa2905ac8b2c"
+      },
+      "active": {
+        "size": 3869,
+        "sha256": "b2ac4438c85d778623ed08f4085360182df0033b0b23daf777a4229143fcd61b"
+      }
+    },
+    "research/bridge_roles.py": {
+      "target": ".agents/tools/bridge_roles.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 12874,
+        "sha256": "a8d093bf93ed9e980492f772265fcbbb6437f608d9acbf3af2cc4cc471cee99f"
+      },
+      "active": {
+        "size": 12874,
+        "sha256": "a8d093bf93ed9e980492f772265fcbbb6437f608d9acbf3af2cc4cc471cee99f"
+      }
+    },
+    "research/catalog.py": {
+      "target": ".agents/tools/catalog.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5279,
+        "sha256": "77584e675243941e1c96ce4b02555bd089c03d7c47f395ccd4552effba72d7db"
+      },
+      "active": {
+        "size": 5279,
+        "sha256": "3c98e408519791ba609d53c954278cd6ee6f54178881fbbb873b05b24b9427f1"
+      }
+    },
+    "research/channel_contracts.py": {
+      "target": ".agents/tools/channel_contracts.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 2727,
+        "sha256": "35ab2b60e4a43c91a8b74ceee7f8a54938e5f0e48ff26f04167b5cb6a20c9f0f"
+      },
+      "active": {
+        "size": 2727,
+        "sha256": "35ab2b60e4a43c91a8b74ceee7f8a54938e5f0e48ff26f04167b5cb6a20c9f0f"
+      }
+    },
+    "research/check_context.py": {
+      "target": ".agents/tools/check_context.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 2640,
+        "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e"
+      },
+      "active": {
+        "size": 2640,
+        "sha256": "0e81f661b9737a30969c0717aec54ee66fdea53c53f3073cadb36cdf6d638c3e"
+      }
+    },
+    "research/crossbuild.py": {
+      "target": ".agents/tools/crossbuild.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 2416,
+        "sha256": "67bced0356114901c7b7eb8aed93a2780bf435a4ffb267f3249eb7196980299d"
+      },
+      "active": {
+        "size": 2416,
+        "sha256": "67bced0356114901c7b7eb8aed93a2780bf435a4ffb267f3249eb7196980299d"
+      }
+    },
+    "research/deadline.py": {
+      "target": ".agents/tools/deadline.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 7667,
+        "sha256": "62b3b410bdea147edcedf9605639bef9e6f28c8768c477a5a755a49467007ae0"
+      },
+      "active": {
+        "size": 7667,
+        "sha256": "1f7e9d1ddf79c95566089f701ba13e5ff18975ce95edb69bcf0b6af6bf9ef632"
+      }
+    },
+    "research/decompile.py": {
+      "target": ".agents/tools/decompile.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 6910,
+        "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd"
+      },
+      "active": {
+        "size": 6910,
+        "sha256": "6449f69240a92e90c384a8d97a94839d13e4feb7c223dbd3d5178eed1fa6dacd"
+      }
+    },
+    "research/desktop_check.py": {
+      "target": ".agents/tools/desktop_check.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 3750,
+        "sha256": "3bff2997587429832afe02b351bbd531f48c7cabf5a73ed10464f584f1576c17"
+      },
+      "active": {
+        "size": 3750,
+        "sha256": "8606b05c16897695d156c1e87c31c0218cba25ad0b0c071a43ed25203a1fd5ae"
+      }
+    },
+    "research/desktop_delta.py": {
+      "target": ".agents/tools/desktop_delta.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 11900,
+        "sha256": "4339c09d16db751b6decb92ac191301c01e35465e66853870d851c57d78c71af"
+      },
+      "active": {
+        "size": 11900,
+        "sha256": "4339c09d16db751b6decb92ac191301c01e35465e66853870d851c57d78c71af"
+      }
+    },
+    "research/device_order.py": {
+      "target": ".agents/tools/device_order.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 2982,
+        "sha256": "1fb742e7c922f5dfc0441445dd67a395ee6281a73ccd487ad907d231401293c2"
+      },
+      "active": {
+        "size": 2982,
+        "sha256": "1fb742e7c922f5dfc0441445dd67a395ee6281a73ccd487ad907d231401293c2"
+      }
+    },
+    "research/differential.py": {
+      "target": ".agents/tools/differential.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4533,
+        "sha256": "788112b5cb3a2de61c10b4bf8aa9387ee8c5d69f66c44d1b01bbc6d5b0d46806"
+      },
+      "active": {
+        "size": 4533,
+        "sha256": "788112b5cb3a2de61c10b4bf8aa9387ee8c5d69f66c44d1b01bbc6d5b0d46806"
+      }
+    },
+    "research/dispatch_history.py": {
+      "target": ".agents/tools/dispatch_history.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 2594,
+        "sha256": "c6260d46396d70636a1f51b282bf99ec739c54c0288e9f2954b099a8e555a884"
+      },
+      "active": {
+        "size": 2594,
+        "sha256": "c6260d46396d70636a1f51b282bf99ec739c54c0288e9f2954b099a8e555a884"
+      }
+    },
+    "research/duration.py": {
+      "target": ".agents/tools/duration.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5354,
+        "sha256": "7402c84adae27efa30085559f86bcd915fb7aeb9be603fc6a900e8f682e24340"
+      },
+      "active": {
+        "size": 5354,
+        "sha256": "de3b8bf00bcb482bbc7e5670b2adcccc0e638b55e00e45c1c1083a2962a44ae3"
+      }
+    },
+    "research/epochs.py": {
+      "target": ".agents/tools/epochs.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 7943,
+        "sha256": "e90a8811d501ad80d18e41efeedfbfbd97d02f89a5e407b263c3c9682c5a7e34"
+      },
+      "active": {
+        "size": 8012,
+        "sha256": "b124e645bb6ab026eda4001d3386f4f2a5334b7559f88632834e6950d6bed5af"
+      }
+    },
+    "research/external.py": {
+      "target": ".agents/tools/external.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 8782,
+        "sha256": "6dd6aa04346fc7b3c19c7ffef6bdb9bd4eb0a80134c2ca2bc0c3f724cdeea343"
+      },
+      "active": {
+        "size": 8782,
+        "sha256": "6dd6aa04346fc7b3c19c7ffef6bdb9bd4eb0a80134c2ca2bc0c3f724cdeea343"
+      }
+    },
+    "research/groups.py": {
+      "target": ".agents/tools/groups.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 6048,
+        "sha256": "ae713fe53cc86736cf26d60cfe00c03592f71b13d394aeb767b95cd162acfb50"
+      },
+      "active": {
+        "size": 6048,
+        "sha256": "ae713fe53cc86736cf26d60cfe00c03592f71b13d394aeb767b95cd162acfb50"
+      }
+    },
+    "research/home_contracts.py": {
+      "target": ".agents/tools/home_contracts.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 2102,
+        "sha256": "d955df4abfed265b0aeb2a7e05ec53706659675a8a45957d4729424cd053ccc6"
+      },
+      "active": {
+        "size": 2102,
+        "sha256": "c535b27df19228682fad4cabac46df4176bc60ad50023a7115ace0d124786aba"
+      }
+    },
+    "research/installer.py": {
+      "target": ".agents/tools/installer.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 8966,
+        "sha256": "2d15ae0cbf8e1e56847b88107d2767a7d6e6942a04b66cb060e8cc7e01a47b16"
+      },
+      "active": {
+        "size": 8966,
+        "sha256": "33e853f038cda8071f28533743ba4aa303d5ff0e7338e0a2df53060c2becc6f2"
+      }
+    },
+    "research/installer_contracts.py": {
+      "target": ".agents/tools/installer_contracts.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 9738,
+        "sha256": "5a35c908392f340b3c4d1f48c33189c783e6d492e563aa0c0db4f890b9905012"
+      },
+      "active": {
+        "size": 9738,
+        "sha256": "5a35c908392f340b3c4d1f48c33189c783e6d492e563aa0c0db4f890b9905012"
+      }
+    },
+    "research/installer_roles.py": {
+      "target": ".agents/tools/installer_roles.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 12443,
+        "sha256": "55bc8062cee0a48b6ba204053bc167029a985fba68a543f4316cc410a065d0d9"
+      },
+      "active": {
+        "size": 12443,
+        "sha256": "55bc8062cee0a48b6ba204053bc167029a985fba68a543f4316cc410a065d0d9"
+      }
+    },
+    "research/lab.py": {
+      "target": ".agents/tools/lab.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 8971,
+        "sha256": "5a104197b2845522575db4839b25965d4f549349956f71000362a2200cbc8d1d"
+      },
+      "active": {
+        "size": 8971,
+        "sha256": "5a104197b2845522575db4839b25965d4f549349956f71000362a2200cbc8d1d"
+      }
+    },
+    "research/languages.py": {
+      "target": ".agents/tools/languages.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4954,
+        "sha256": "31c46dbf3267f5be05382a39706af3f42ae6bcb4d1956a54fe210e9102816bd2"
+      },
+      "active": {
+        "size": 4954,
+        "sha256": "31c46dbf3267f5be05382a39706af3f42ae6bcb4d1956a54fe210e9102816bd2"
+      }
+    },
+    "research/legacy_stop.py": {
+      "target": ".agents/tools/legacy_stop.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 818,
+        "sha256": "5dd3e4a9ee0dfb59e8313ae5842fc65212c3269cf639a2b025b38ae553811762"
+      },
+      "active": {
+        "size": 818,
+        "sha256": "5dd3e4a9ee0dfb59e8313ae5842fc65212c3269cf639a2b025b38ae553811762"
+      }
+    },
+    "research/loopback.py": {
+      "target": ".agents/tools/loopback.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5771,
+        "sha256": "c60aef28f81d7a22fcb0f33fd5a755f66b2fbad77fa1a685b42c38eb9d9c578b"
+      },
+      "active": {
+        "size": 5771,
+        "sha256": "2847461e0cdae289b248a42fe65fb90534c01c0ee0972ab3d6df818c3bfe9662"
+      }
+    },
+    "research/managed.py": {
+      "target": ".agents/tools/managed.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 11293,
+        "sha256": "9d90e7b8ded173e15fa19aef2256da2bfe6041ae69500d034f4606e7be5bd582"
+      },
+      "active": {
+        "size": 11293,
+        "sha256": "3f85276e27c073ca87e2c471c248bae835c28881e2f5ea154fb779f0ee871aba"
+      }
+    },
+    "research/method_context.py": {
+      "target": ".agents/tools/method_context.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 1702,
+        "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9"
+      },
+      "active": {
+        "size": 1702,
+        "sha256": "fce9904c9a6ae0770d3c64e8d5b57fc24e9a643a310ae004753bb1f5b595d8c9"
+      }
+    },
+    "research/ota.py": {
+      "target": ".agents/tools/ota.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5076,
+        "sha256": "f2637b7fc22beb706838a9edf0601488d8c8940b8104198df0ec6fe09a78d2c6"
+      },
+      "active": {
+        "size": 5076,
+        "sha256": "b665491ab95da4e7228b7d7512bf6c318b17e2318e1903187c9b162b192ac6c4"
+      }
+    },
+    "research/packages.py": {
+      "target": ".agents/tools/packages.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5442,
+        "sha256": "fc578313633f0033fde853c4bd7338d28695759a0a3bb7e167e0b2a675e32399"
+      },
+      "active": {
+        "size": 5442,
+        "sha256": "19db7320741ac99fa0749b8e3bb2637fbdedc96f13bd9600bd8527b04fe07d59"
+      }
+    },
+    "research/partial_read.py": {
+      "target": ".agents/tools/partial_read.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 3148,
+        "sha256": "6901b6cd24f2fa0645b13aaef06453f2288d16dcf2b1df42cc7c32ac0bcbfd7f"
+      },
+      "active": {
+        "size": 3148,
+        "sha256": "30ae2696e74f954cf74ca53619ebf948197a2c49c3d8e49caef2fd888f77c9c9"
+      }
+    },
+    "research/pipes.py": {
+      "target": ".agents/tools/pipes.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4988,
+        "sha256": "c2a15416435c17a1efd2add4674379de9f83a3e5c8ae0f0886a9d124077c0137"
+      },
+      "active": {
+        "size": 4988,
+        "sha256": "c2a15416435c17a1efd2add4674379de9f83a3e5c8ae0f0886a9d124077c0137"
+      }
+    },
+    "research/pipes_encoder.py": {
+      "target": ".agents/tools/pipes_encoder.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 3338,
+        "sha256": "36be75ccfe6614ae36b93d7bfabc220ccda4b41053e57ecc95d784d5b299245d"
+      },
+      "active": {
+        "size": 3338,
+        "sha256": "36be75ccfe6614ae36b93d7bfabc220ccda4b41053e57ecc95d784d5b299245d"
+      }
+    },
+    "research/player_integration.py": {
+      "target": ".agents/tools/player_integration.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4463,
+        "sha256": "086a6b3f5c928332c1ac560125daf6dc00fc6925bfe84bbc79560f80fc38a388"
+      },
+      "active": {
+        "size": 4463,
+        "sha256": "086a6b3f5c928332c1ac560125daf6dc00fc6925bfe84bbc79560f80fc38a388"
+      }
+    },
+    "research/probe.py": {
+      "target": ".agents/tools/probe.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4905,
+        "sha256": "0928ac3d72129c068fbe444c250b3ce29e24a6cd3eef872fea7be248e4374ef4"
+      },
+      "active": {
+        "size": 4905,
+        "sha256": "0400d48904dfaffe8e8df3f6ec45fcb01194d1404ba245ea0e39c37c9c0ea4a4"
+      }
+    },
+    "research/provenance.py": {
+      "target": ".agents/tools/provenance.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 9576,
+        "sha256": "e4e420ad7606204c1b5504ad7d51ff4b3b3832e6355aa76f9a8d68e75cf88338"
+      },
+      "active": {
+        "size": 9576,
+        "sha256": "ca532de4d2c1189c3bec1b367746a8ac938f987b6e0a53548c48eb0fb41f8998"
+      }
+    },
+    "research/qualification.py": {
+      "target": ".agents/tools/qualification.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 1377,
+        "sha256": "187c422ef995105fdee5e5587c2582f4a3073548c867c67aeadbd87b39fe5e8c"
+      },
+      "active": {
+        "size": 1382,
+        "sha256": "45ee703586a81bd1396c4276b381d5cf973b6b04adf01638471e17967358942f"
+      }
+    },
+    "research/quality.py": {
+      "target": ".agents/tools/quality.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 2585,
+        "sha256": "232eb645dc85a50163557bd8eb640d373d3375c80042ce25e7f5581144902747"
+      },
+      "active": {
+        "size": 2585,
+        "sha256": "bacb4833cc2f957d499d90001c25faf018ff8c835c9c5c1b01d401584463acda"
+      }
+    },
+    "research/reach.py": {
+      "target": ".agents/tools/reach.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 3879,
+        "sha256": "09e9c0c4feff3f4f02c5513426519871bc39468144a261e86f4fed3ba0ff0bc3"
+      },
+      "active": {
+        "size": 3879,
+        "sha256": "936bcaef673b3840afa1cbd2423a8110c13fe50c93ed9a7e575f2b9c4e2d9cf8"
+      }
+    },
+    "research/rebuild.py": {
+      "target": ".agents/tools/rebuild.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 6018,
+        "sha256": "ff5e7130cc5bc933001e2fa8062bd634ca53c76d36128c72a02eb0e9fcdea7fa"
+      },
+      "active": {
+        "size": 6018,
+        "sha256": "ff5e7130cc5bc933001e2fa8062bd634ca53c76d36128c72a02eb0e9fcdea7fa"
+      }
+    },
+    "research/recovery.py": {
+      "target": ".agents/tools/recovery.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5844,
+        "sha256": "ecf7e0b633b52ba149881eea246befe817d44103e8c17744ad4a97fe6b30ab1e"
+      },
+      "active": {
+        "size": 5844,
+        "sha256": "c92f8501165bff8e998b3adce17802f3b18cecc0e6ef7a9adf74bfdfeae2113e"
+      }
+    },
+    "research/restart.py": {
+      "target": ".agents/tools/restart.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 2462,
+        "sha256": "bea67ebc3d817e628acc65f8569227d12c7431f567dfbc1bd4d84f3aae0981b9"
+      },
+      "active": {
+        "size": 2462,
+        "sha256": "bea67ebc3d817e628acc65f8569227d12c7431f567dfbc1bd4d84f3aae0981b9"
+      }
+    },
+    "research/selection_order.py": {
+      "target": ".agents/tools/selection_order.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4093,
+        "sha256": "c99ccadcf3a0fd22c6fc49de951db8a838b55a7dc23ead26913d4aacddec493c"
+      },
+      "active": {
+        "size": 4093,
+        "sha256": "c99ccadcf3a0fd22c6fc49de951db8a838b55a7dc23ead26913d4aacddec493c"
+      }
+    },
+    "research/selector.py": {
+      "target": ".agents/tools/selector.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5036,
+        "sha256": "07bee650785e7f20d476e10bcbd1209138192208166d6f12c6cfe92d1a8a180e"
+      },
+      "active": {
+        "size": 5036,
+        "sha256": "07bee650785e7f20d476e10bcbd1209138192208166d6f12c6cfe92d1a8a180e"
+      }
+    },
+    "research/semantics.py": {
+      "target": ".agents/tools/semantics.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5812,
+        "sha256": "9aed9ae8af462d477ec0341df7cd9468467059945d9cff99f83fb27f07a87f5f"
+      },
+      "active": {
+        "size": 5812,
+        "sha256": "9aed9ae8af462d477ec0341df7cd9468467059945d9cff99f83fb27f07a87f5f"
+      }
+    },
+    "research/session_race.py": {
+      "target": ".agents/tools/session_race.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 7184,
+        "sha256": "56410e7ea26e8a429b06ae044e33a875cdbc61fdddef148c125945d5d7d6539e"
+      },
+      "active": {
+        "size": 7184,
+        "sha256": "56410e7ea26e8a429b06ae044e33a875cdbc61fdddef148c125945d5d7d6539e"
+      }
+    },
+    "research/session_stop.py": {
+      "target": ".agents/tools/session_stop.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4891,
+        "sha256": "261d00ae52bc9970ab01267a7ef078d19ff83838be84b6d63b9c4952c57027b9"
+      },
+      "active": {
+        "size": 4891,
+        "sha256": "261d00ae52bc9970ab01267a7ef078d19ff83838be84b6d63b9c4952c57027b9"
+      }
+    },
+    "research/structure.py": {
+      "target": ".agents/tools/structure.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 9514,
+        "sha256": "b969cc1473c909064f029e63d13d72e17f8593f1b61fe209b2c316cdd0675bdf"
+      },
+      "active": {
+        "size": 9514,
+        "sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07"
+      }
+    },
+    "research/subtitles.py": {
+      "target": ".agents/tools/subtitles.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 6665,
+        "sha256": "9f7043c571576ee8a4bfc3c61dc57824a20605016e80887dc53c14e0c3ad4a51"
+      },
+      "active": {
+        "size": 6665,
+        "sha256": "ebf2eecd1291a78f74839c6aee9642c9a82b3767d3ef6e453e540e62d4eba358"
+      }
+    },
+    "research/test_activity_control.py": {
+      "target": ".agents/workspace/agent-engineering/experiments/test_activity_control.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 5991,
+        "sha256": "41257926d727396d571a26a838a95e835d4a6ad76b8c7a3686e82262217f9dc0"
+      },
+      "active": {
+        "size": 5991,
+        "sha256": "41257926d727396d571a26a838a95e835d4a6ad76b8c7a3686e82262217f9dc0"
+      }
+    },
+    "research/transports.py": {
+      "target": ".agents/tools/transports.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 4062,
+        "sha256": "e5b2f5f072bd08b6dbb4808f534ec777622bab2c631641e67ee70cabe52a977b"
+      },
+      "active": {
+        "size": 4073,
+        "sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849"
+      }
+    },
+    "research/ts_proxy.py": {
+      "target": ".agents/tools/ts_proxy.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 6449,
+        "sha256": "065349f69bd5d140c60c7c84417c6e09824bca2205e940e42f53ca9291e36d9e"
+      },
+      "active": {
+        "size": 6449,
+        "sha256": "12e82a1796b615915374bb8469bbac7d3f226629a6f04eb0b344aad223012c16"
+      }
+    },
+    "research/turnover.py": {
+      "target": ".agents/tools/turnover.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 1437,
+        "sha256": "af5f172b73d07e1a7130faa89aa6e2e32b73df93b124c93cb801fc4b88c33cb5"
+      },
+      "active": {
+        "size": 1437,
+        "sha256": "af5f172b73d07e1a7130faa89aa6e2e32b73df93b124c93cb801fc4b88c33cb5"
+      }
+    },
+    "research/upstream_review.py": {
+      "target": ".agents/tools/upstream_review.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 3260,
+        "sha256": "8908a483c180444c937be9a37e8c36f6fece73ae6348e368c778b583b86cef9b"
+      },
+      "active": {
+        "size": 3260,
+        "sha256": "8908a483c180444c937be9a37e8c36f6fece73ae6348e368c778b583b86cef9b"
+      }
+    },
+    "research/verify.py": {
+      "target": ".agents/tools/verify.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 7453,
+        "sha256": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24"
+      },
+      "active": {
+        "size": 8447,
+        "sha256": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668"
+      }
+    },
+    "research/windows_hls.py": {
+      "target": ".agents/tools/windows_hls.py",
+      "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
+      "source": {
+        "size": 6747,
+        "sha256": "d7653f51329b7f8ead6ce2a0ebe4c7c8355e36a19611e3d03ca8d958cff94917"
+      },
+      "active": {
+        "size": 6747,
+        "sha256": "efc87297f7f0a96cbdbc7b94f3216aef06e793fe6e1c7c76888054539cdf3303"
       }
     }
   }

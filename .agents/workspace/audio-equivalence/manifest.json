@@ -3149,6 +3149,36 @@
       "location": ".agents/workspace/audio-equivalence/runs/coord-0022/w02-worker-verification.json",
       "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:.agents/workspace/audio-equivalence/runs/coord-0022/w02-worker-verification.json",
       "access": "public"
+    },
+    {
+      "id": "audio-equivalence/coord-workspace-tools/.agents/workspace/audio-equivalence/README.md",
+      "path": ".agents/workspace/audio-equivalence/README.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 714,
+      "sha256": "a6a0ecbdc5b8ca3337e45df3eb011383a5f65ad228302c9f8b8a7a69cc6a4175",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/audio-equivalence/README.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/audio-equivalence/README.md",
+      "access": "public"
+    },
+    {
+      "id": "audio-equivalence/coord-workspace-tools/.agents/workspace/audio-equivalence/assignment.md",
+      "path": ".agents/workspace/audio-equivalence/assignment.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 545,
+      "sha256": "6915e1469bf0fc5eccf700cd13d0c8d790c5b1ac09a625a74e246cd74b9c4257",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/audio-equivalence/assignment.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/audio-equivalence/assignment.md",
+      "access": "public"
     }
   ],
   "evidence": [

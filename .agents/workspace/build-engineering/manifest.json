@@ -18877,6 +18877,21 @@
       "location": ".agents/workspace/build-engineering/runs/provisioning-inc-0011/w03-inc0010-receipt.json",
       "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:.agents/workspace/build-engineering/runs/provisioning-inc-0011/w03-inc0010-receipt.json",
       "access": "public"
+    },
+    {
+      "id": "build-engineering/coord-workspace-tools/.agents/workspace/build-engineering/findings/result.md",
+      "path": ".agents/workspace/build-engineering/findings/result.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 5556,
+      "sha256": "581d31c191532a16e91b10ad17d71863bec910c6bd28a10761de20282fb5e54d",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/build-engineering/findings/result.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/build-engineering/findings/result.md",
+      "access": "public"
     }
   ],
   "integration": {

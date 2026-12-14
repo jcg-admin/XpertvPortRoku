@@ -179,6 +179,36 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "recovery-inventory/coord-workspace-tools/.agents/workspace/recovery-inventory/README.md",
+      "path": ".agents/workspace/recovery-inventory/README.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 760,
+      "sha256": "9957235beeb37054baad69c4295002dd0417365d0baff68a6d2f9c62cc418e2a",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/recovery-inventory/README.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/recovery-inventory/README.md",
+      "access": "public"
+    },
+    {
+      "id": "recovery-inventory/coord-workspace-tools/.agents/workspace/recovery-inventory/assignment.md",
+      "path": ".agents/workspace/recovery-inventory/assignment.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 567,
+      "sha256": "10ebdc48ce6e70d4d5005068661ef6e12691bfba6e293ab2a2c1c8a33bf4e1d7",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/recovery-inventory/assignment.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/recovery-inventory/assignment.md",
+      "access": "public"
     }
   ],
   "evidence": [

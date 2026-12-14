@@ -539,6 +539,36 @@
       "location": ".agents/workspace/hls-characterization/runs/hls-media-inc-0008/qualification.rst",
       "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:.agents/workspace/hls-characterization/runs/hls-media-inc-0008/qualification.rst",
       "access": "public"
+    },
+    {
+      "id": "hls-characterization/coord-workspace-tools/.agents/workspace/hls-characterization/README.md",
+      "path": ".agents/workspace/hls-characterization/README.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 787,
+      "sha256": "88322b74cc8db720d99c9da37903c5f9ef3243ffa9c9698ee2ac56a672055a55",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/hls-characterization/README.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/hls-characterization/README.md",
+      "access": "public"
+    },
+    {
+      "id": "hls-characterization/coord-workspace-tools/.agents/workspace/hls-characterization/assignment.md",
+      "path": ".agents/workspace/hls-characterization/assignment.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 557,
+      "sha256": "901448497552745028bcd3acbe72b9c3e4165ed4f01ffbf61403f242bfbd5ef7",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/hls-characterization/assignment.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/hls-characterization/assignment.md",
+      "access": "public"
     }
   ],
   "evidence": [

@@ -344,6 +344,36 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "installer-decompilation/coord-workspace-tools/.agents/workspace/installer-decompilation/scripts/regenerate.sh",
+      "path": ".agents/workspace/installer-decompilation/scripts/regenerate.sh",
+      "type": "sh",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 245,
+      "sha256": "9c7bbf6a4e99706092c260ff6a349d01ecc4c972376f8ab73d8c1a5641a52866",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/installer-decompilation/scripts/regenerate.sh",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/installer-decompilation/scripts/regenerate.sh",
+      "access": "public"
+    },
+    {
+      "id": "installer-decompilation/coord-workspace-tools/.agents/workspace/installer-decompilation/verification/check.md",
+      "path": ".agents/workspace/installer-decompilation/verification/check.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 355,
+      "sha256": "82a8a3417201201bc89aa6e64274fb9f2f55b342685359c348aff140e4655a85",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/installer-decompilation/verification/check.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/installer-decompilation/verification/check.md",
+      "access": "public"
     }
   ],
   "evidence": [

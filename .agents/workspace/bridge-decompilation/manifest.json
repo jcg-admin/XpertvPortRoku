@@ -344,6 +344,36 @@
       "status": "verified",
       "access": "public",
       "disposition": "PRESERVED_AS_EVIDENCE"
+    },
+    {
+      "id": "bridge-decompilation/coord-workspace-tools/.agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+      "path": ".agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+      "type": "sh",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 239,
+      "sha256": "438da7b8a7130106acf1a075e9c2b1074c3be6fc88d4831810646a1877f663c5",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/bridge-decompilation/scripts/regenerate.sh",
+      "access": "public"
+    },
+    {
+      "id": "bridge-decompilation/coord-workspace-tools/.agents/workspace/bridge-decompilation/verification/check.md",
+      "path": ".agents/workspace/bridge-decompilation/verification/check.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 349,
+      "sha256": "8ba9e8c000d821cb084172ef3ee04979f7672f704492516e2ba4160c1c0e6d58",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/bridge-decompilation/verification/check.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/bridge-decompilation/verification/check.md",
+      "access": "public"
     }
   ],
   "evidence": [

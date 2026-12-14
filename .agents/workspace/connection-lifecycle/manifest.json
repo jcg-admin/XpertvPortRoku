@@ -1754,6 +1754,36 @@
       "location": ".agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0006/renewal-qualification.json",
       "recovery": "git show 9908f87084b4962a6c20f2bfa4251c7cc0d303b9:.agents/workspace/connection-lifecycle/runs/roku-session-contracts-inc-0006/renewal-qualification.json",
       "access": "public"
+    },
+    {
+      "id": "connection-lifecycle/coord-workspace-tools/.agents/workspace/connection-lifecycle/README.md",
+      "path": ".agents/workspace/connection-lifecycle/README.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 796,
+      "sha256": "093a23304f19e70819fc5b249d3375f7a69a32a0b4a986122038b63d4762af44",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/connection-lifecycle/README.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/connection-lifecycle/README.md",
+      "access": "public"
+    },
+    {
+      "id": "connection-lifecycle/coord-workspace-tools/.agents/workspace/connection-lifecycle/assignment.md",
+      "path": ".agents/workspace/connection-lifecycle/assignment.md",
+      "type": "md",
+      "role": "Relocated tool or candidate control postimage",
+      "size": 570,
+      "sha256": "2ea72d1a37fb5dc8e15a8853c36c46577c51d1747cc003fe30cc2f960738d73c",
+      "provenance": "XPR-COORD-01 domain workspace migration",
+      "revision": "8ae6146c418428bf7b784a1b63cdd36782b4f4f3",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/connection-lifecycle/assignment.md",
+      "recovery": "git show 8ae6146c418428bf7b784a1b63cdd36782b4f4f3:.agents/workspace/connection-lifecycle/assignment.md",
+      "access": "public"
     }
   ],
   "evidence": [
