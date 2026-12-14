@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "assignment_id": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "checkpoint": "worker-02-inc-0016",
+  "parent": "worker-02-inc-0014",
+  "parent_git": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+  "parent_archive_sha256": "2af838d96d22c11888a193a688d342d1f44911d3435fa1f756bbd943248946d1",
+  "historical_unavailable_checkpoint": "worker-02-inc-0015",
+  "continuity_kind": "exceptional_reexecution",
+  "git_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+  "git_tree": "777a1cc42e026a2b3c11baee72b0bd6e30cc088e",
+  "branch": "worker-02-reexecution-from-inc-0014",
+  "integrated_reference": {
+    "id": "xpr-integrated-0029",
+    "checkpoint": "coord-0031",
+    "head": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "tree": "4e6214b6369f78540a16a0b32988fffae8448617",
+    "reference_only": true
+  },
+  "canonical_promotion": false,
+  "coordinator_acceptance": "pending",
+  "independent_clone": {
+    "head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+    "tree": "777a1cc42e026a2b3c11baee72b0bd6e30cc088e",
+    "commits": 77,
+    "tracked_files": 830,
+    "clean": true,
+    "strict_fsck": "pass",
+    "new_postimages": 51,
+    "preimages": 1,
+    "checksums": 49
+  },
+  "active_workspace": {
+    "activities": 12,
+    "records": 988,
+    "exit": 0
+  },
+  "publication_gate": {
+    "held": 22,
+    "path_pass": 29,
+    "full_delta": "HELD_LOCAL_ONLY"
+  },
+  "private_recovery_bundle": {
+    "name": "xpr-worker-02-inc-0016-private-recovery.bundle",
+    "bytes": 6347575,
+    "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+    "scope": "full authentic local genealogy, not institutional publication"
+  },
+  "custody": "persistent bytes recovered and independently verified; effective full ACL not independently auditable",
+  "persistent_custody": {
+    "storage": "native personal Library, separate from /Roku institutional delivery tree",
+    "library_path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+    "library_file_id": "libfile_5e06e5599a0881919f4738e4162d9c6d",
+    "folder_id": "6b1f714954708191a1a45f82d77e952d",
+    "bytes": 6347575,
+    "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+    "enumeration_pass": true,
+    "rematerialization_pass": true,
+    "binary_equality_pass": true,
+    "independent_clone_fsck_pass": true,
+    "head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+    "tree": "777a1cc42e026a2b3c11baee72b0bd6e30cc088e",
+    "postimages_verified": 51,
+    "preimages_verified": 1,
+    "checksums_verified": 49,
+    "sharing_actions_performed": false,
+    "access_metadata": "native; role editor; no explicit shared indication returned",
+    "acl_limit": "No tool enumerates the entire effective ACL; no claim of independently certified exclusivity. No sharing was requested or performed.",
+    "scope": "persistent private-purpose custody, not institutional publication, integration or promotion"
+  }
+}

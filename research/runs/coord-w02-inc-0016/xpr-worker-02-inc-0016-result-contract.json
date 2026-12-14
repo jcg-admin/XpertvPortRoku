@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "assignment_id": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "checkpoint": "worker-02-inc-0016",
+  "parent": "worker-02-inc-0014",
+  "parent_git": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+  "parent_archive_sha256": "2af838d96d22c11888a193a688d342d1f44911d3435fa1f756bbd943248946d1",
+  "historical_unavailable_checkpoint": "worker-02-inc-0015",
+  "continuity_kind": "exceptional_reexecution",
+  "git_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+  "git_tree": "777a1cc42e026a2b3c11baee72b0bd6e30cc088e",
+  "branch": "worker-02-reexecution-from-inc-0014",
+  "integrated_reference": {
+    "id": "xpr-integrated-0029",
+    "checkpoint": "coord-0031",
+    "head": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "tree": "4e6214b6369f78540a16a0b32988fffae8448617",
+    "reference_only": true
+  },
+  "canonical_promotion": false,
+  "coordinator_acceptance": "pending",
+  "status": "partially_verified",
+  "change_counts": {
+    "add": 50,
+    "modify": 1,
+    "delete": 0
+  },
+  "methods": {
+    "historical_total": 164,
+    "L5": 130,
+    "priority_L5": 27,
+    "preserved_L6": 34,
+    "new_L6_promotions": 0
+  },
+  "tests": {
+    "DSK01": {
+      "red_pass": 4,
+      "red_failure": 4,
+      "green_pass": 8,
+      "refactor_pass": 8,
+      "targeted_regression_pass": 15,
+      "scope": "instrumented extracted CoreCLR, test-only authority and loopback"
+    },
+    "DSK02": {
+      "fixtures": 12,
+      "original_matches": 7,
+      "original_discrepancies": 5,
+      "alternative_matches": {
+        "1": 11,
+        "7": 8,
+        "8192": 7
+      },
+      "net48_diagnostic_compile_pass": 2,
+      "net48_executed": 0,
+      "status": "open; no product change"
+    },
+    "DSK03": {
+      "new_contract_pass": 1,
+      "scope": "two successors, retained response and stale stops; CoreCLR adapted/FFmpeg/loopback"
+    },
+    "DSK04": {
+      "project_declarations_pass": 4,
+      "negative_controls_pass": 12,
+      "STA_entry_source_controls_pass": 5,
+      "native_executed": 0,
+      "N01_N08": "partial preparation, no native credit"
+    }
+  },
+  "responsibilities": [
+    {
+      "id": "D01",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D02",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D03",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D04",
+      "state": "partially_verified"
+    },
+    {
+      "id": "D05",
+      "state": "partially_verified"
+    }
+  ],
+  "build_tasks": {
+    "distribution": "not authorized for new revision",
+    "native_STA": "blocked; no authorized Windows environment",
+    "SDK": "8.0.428 original",
+    "net48": "1.0.3 original"
+  },
+  "quality_gates": {
+    "BLD07": {
+      "active_policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+      "active_verifier_sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771",
+      "active_workspace_pass": true,
+      "activities": 12,
+      "records": 988,
+      "new_paths_checked": 51,
+      "held_paths": 22,
+      "full_delta_publication": "held"
+    },
+    "git_fsck": "pass",
+    "local_independent_recovery": "pass",
+    "checksums": "49/49"
+  },
+  "products": {
+    "private_recovery": {
+      "name": "xpr-worker-02-inc-0016-private-recovery.bundle",
+      "bytes": 6347575,
+      "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+      "scope": "full authentic local genealogy, not institutional publication"
+    },
+    "distribution": null
+  },
+  "document_changes": [
+    {
+      "path": "research/worker02/inc-0016/README.rst",
+      "scope": "worker evidence, no common index change"
+    }
+  ],
+  "dependencies": {
+    "DSK02": "exact logical end-of-stream oracle compatible with net48",
+    "DSK03": "legacy response semantics for coordinator",
+    "DSK04": "Windows/STA and build authorization",
+    "custody": "persistent private storage verification separately"
+  },
+  "production_changes": [
+    {
+      "status": "M",
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "before": {
+        "bytes": 67442,
+        "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+        "git_blob": "b3ac751d457b820af116c81a367dc70c68801860"
+      },
+      "after": {
+        "bytes": 67960,
+        "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+        "git_blob": "658ad71b96007d8f7a8d21d34ce455b474d63c94"
+      },
+      "path_admission": "pass"
+    }
+  ],
+  "limits": [
+    "X01 disabled",
+    "X02 open P0",
+    "X03 open",
+    "D04 fail-closed",
+    "no new trust root",
+    "no N4 integral/N5",
+    "no canonical promotion"
+  ],
+  "limitations": [
+    "DSK01 concurrent-provider atomicity and Windows open handles not proven",
+    "DSK02 alternative still accepts truncated flow",
+    "DSK03 old SID response retained; no protocol adjudication",
+    "DSK04 static controls only",
+    "no rerun of 49 historical cases indiscriminately",
+    "diagnostic DLLs not committed; reproducible source and logs preserved"
+  ],
+  "schema_note": "Explicit continuity extension for nonconsecutive parent; pending coordination adjudication",
+  "persistent_custody": {
+    "storage": "native personal Library, separate from /Roku institutional delivery tree",
+    "library_path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+    "library_file_id": "libfile_5e06e5599a0881919f4738e4162d9c6d",
+    "folder_id": "6b1f714954708191a1a45f82d77e952d",
+    "bytes": 6347575,
+    "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e",
+    "enumeration_pass": true,
+    "rematerialization_pass": true,
+    "binary_equality_pass": true,
+    "independent_clone_fsck_pass": true,
+    "head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+    "tree": "777a1cc42e026a2b3c11baee72b0bd6e30cc088e",
+    "postimages_verified": 51,
+    "preimages_verified": 1,
+    "checksums_verified": 49,
+    "sharing_actions_performed": false,
+    "access_metadata": "native; role editor; no explicit shared indication returned",
+    "acl_limit": "No tool enumerates the entire effective ACL; no claim of independently certified exclusivity. No sharing was requested or performed.",
+    "scope": "persistent private-purpose custody, not institutional publication, integration or promotion"
+  }
+}

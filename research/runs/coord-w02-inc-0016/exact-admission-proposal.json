@@ -1,0 +1,633 @@
+{
+  "control": "XPR-COORD-RECEIPT-W02-0016",
+  "assignment": "XPR-W02-A0001",
+  "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+  "active_verifier_sha256": "f3e738193079bdd3a78a36ea36e961602119a4f8f6c72d86044e833245458771",
+  "scope": "Exact identity review; no policy activation, no authorization of ZIP distribution, no broad extension exception. Private custody remains separate.",
+  "records": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "after": {
+        "bytes": 67960,
+        "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+        "git_blob": "658ad71b96007d8f7a8d21d34ce455b474d63c94"
+      },
+      "gate": "pass",
+      "classification": "product_candidate",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/README.rst",
+      "after": {
+        "bytes": 2766,
+        "sha256": "01a70c0627f6282d29439e8f459a0a1741f5ffcd3aaa4f7745189d9a13cdbf40",
+        "git_blob": "125e54ecf04b7710702cd13adf72260f13aeb074"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/bridge-directed/BridgeDirected-compile.log",
+      "after": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/bridge-directed/BridgeDirected.cs",
+      "after": {
+        "bytes": 46921,
+        "sha256": "7bbf13f49094877239194be68ecbecae51da92856159e1df505376d53b8173f2",
+        "git_blob": "33111a42e3d3bf25e73dcc66428fd669d0061050"
+      },
+      "gate": "held",
+      "classification": "restricted_test_source",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION"
+    },
+    {
+      "path": "research/worker02/inc-0016/bridge-directed/BridgeDirected.runtimeconfig.json",
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/bridge-directed/bridge-results.json",
+      "after": {
+        "bytes": 21738,
+        "sha256": "0d4157f45c1314b4f84ad8b6e207a467343695330e479bd22de8684e28eb40bd",
+        "git_blob": "5aa3c3dcd408e59105afc35a6a0d229c1ef88274"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/checksums.sha256",
+      "after": {
+        "bytes": 4924,
+        "sha256": "d02dc4af8bdde56a952f563bc8062c4d21caa40a5fa0e672f28bc5b2bd3e2f48",
+        "git_blob": "8637d10aff21fe8f586edaccf4906f749eaddb39"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-boundary/DeflateBoundaryProbe-compile.log",
+      "after": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-boundary/DeflateBoundaryProbe.cs",
+      "after": {
+        "bytes": 2097,
+        "sha256": "1b3b0ae60a29c7fadecb06d8799c3c547a7a0120636a7cf5add4cef345b72fbe",
+        "git_blob": "963f618b7ad36425276a2ec065edcf2c7ef9a2a3"
+      },
+      "gate": "held",
+      "classification": "restricted_test_source",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION"
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-boundary/DeflateBoundaryProbe.runtimeconfig.json",
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-boundary/boundary-results.json",
+      "after": {
+        "bytes": 33124,
+        "sha256": "05b76776b0627ddecf920d84a6877556e6426179df839230549ce6b946a907ea",
+        "git_blob": "32a7c0e217595cc5d43d35ab53894a7f70139a7c"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/concatenated.zip",
+      "after": {
+        "bytes": 152,
+        "sha256": "8773de525b1a47e4657fe11d1529855254af925fc9795462e0d1a0703a7bc05b",
+        "git_blob": "6ddb14048e686c08c8f34c3b210fd5d1f6f7f5a9"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 152
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/crc-mismatch.zip",
+      "after": {
+        "bytes": 133,
+        "sha256": "dc1a0647ac454bf5118b0c191ffaf2913e9704953b89d5557bb3a56489e7fb07",
+        "git_blob": "310c84f0e2db7337fe31cf59d5ed1d205916fa49"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 133
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/dynamic-trailing.zip",
+      "after": {
+        "bytes": 2002,
+        "sha256": "ae3bcf55615157dae79b0d40a1f5e58445a510ecf72e64562ffd62e6bde23858",
+        "git_blob": "f7a42ebf418b237d878cd49448026c806ebb9079"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 2002
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/dynamic.zip",
+      "after": {
+        "bytes": 2001,
+        "sha256": "3508bcf44c259ba816dbda59b662b6c310f98d2e156c9e88bcc80a116008534e",
+        "git_blob": "27182cb96a9af902d3595249077ae9c264561468"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 2001
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/fixed.zip",
+      "after": {
+        "bytes": 133,
+        "sha256": "73e848081b15de4730e6b378120bc36f7a565e1ac5a3226b50451d8269f865d0",
+        "git_blob": "a98673e9e3cdce7e234f3eeadbef70a8c29997b2"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 133
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/length-long.zip",
+      "after": {
+        "bytes": 133,
+        "sha256": "935826d2d94a908e0469f6cf24d8ddd0c76476188924d669c99b47c0add522b6",
+        "git_blob": "968e892f371b90ae776c2c7f14fa868148ad225f"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 133
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/length-short.zip",
+      "after": {
+        "bytes": 133,
+        "sha256": "04109f7e72fbb72b579261769fb1bbab17710389ba3c519e08ef7de227182d07",
+        "git_blob": "2a7540fb770bcbcdd1728e806f925d802c7cfc10"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 133
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/stored-block.zip",
+      "after": {
+        "bytes": 136,
+        "sha256": "8251fb29c8acf3734a2a108fc00b2df1ca90a083e05f84887e06a0ae5b1d76de",
+        "git_blob": "7ccad1404f79e1acde8649719a1bafec77894735"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 136
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/trailing-nonzero.zip",
+      "after": {
+        "bytes": 134,
+        "sha256": "57d60f460a2005d2ecf34da1b1d0149064e7b51987396dc18f94b7808cf6c70e",
+        "git_blob": "9f901f4d52de72c12934b51d8d5d8c2994f9e310"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 134
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/trailing-zero.zip",
+      "after": {
+        "bytes": 134,
+        "sha256": "5a1c342bd9495d43f0e4a22318e59fb8b0808bec35206d192b786385a73b14dc",
+        "git_blob": "1202f63688a1a71ce189c1b229853880104cbcfe"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 134
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/truncated-one.zip",
+      "after": {
+        "bytes": 132,
+        "sha256": "55491b555c870e92de7baa90ae2ca9661b4edf2bd92ca4fba4cf3469e8535945",
+        "git_blob": "56a3ab64d694ad4518864f506691d334a875c1e6"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 132
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-fixtures/truncated-two.zip",
+      "after": {
+        "bytes": 131,
+        "sha256": "4f58b975605f7e8ae8d8178a615b106a79c955b6bddecd364500005b002c3527",
+        "git_blob": "f865bde36aa63a3701256d31b676045ac9c1a5be"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest"
+      ],
+      "zip_size": 131
+    },
+    {
+      "path": "research/worker02/inc-0016/deflate-results.json",
+      "after": {
+        "bytes": 4150,
+        "sha256": "b20f21f1d342b21af3195768a6d8030cc6ce936d43afd0f30b915fc461a26de4",
+        "git_blob": "e8af2af4d564e63952410f5a826c71afd4475cae"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/green/InstallerGreenPreimage.cs",
+      "after": {
+        "bytes": 67946,
+        "sha256": "dbe4a642589c49438bdb77efa361d8e78841ace4880767ebedbcc5376e7fd7ce",
+        "git_blob": "66cd1ab419ec616d5925d717732fb29dbea03cb8"
+      },
+      "gate": "held",
+      "classification": "restricted_test_source",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION"
+    },
+    {
+      "path": "research/worker02/inc-0016/green/InstallerUpdateDirected-compile.log",
+      "after": {
+        "bytes": 269,
+        "sha256": "c4a9f72b71802f1d633a304a26009d26aecf79bfafc73afd4de9c633aa780a12",
+        "git_blob": "43360a38a33ffbd1ba5b2a152cd6b0fbda772976"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/green/InstallerUpdateDirected.cs",
+      "after": {
+        "bytes": 29383,
+        "sha256": "674f4ff64d126b1cfb02cbf1710268bf65cd8ff45668d1f0e0ee99492cc4fda9",
+        "git_blob": "6d1f9972ecfbc58a425010b78eb1f19b0ab31272"
+      },
+      "gate": "held",
+      "classification": "restricted_test_source",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION"
+    },
+    {
+      "path": "research/worker02/inc-0016/green/InstallerUpdateDirected.runtimeconfig.json",
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/green/publication-fixture.zip",
+      "after": {
+        "bytes": 222,
+        "sha256": "ec0bcfe0c8819e53dfd0e62ec1216222145c55674438d56a365031f7d568dad8",
+        "git_blob": "7e11f8724b18ff286416fdc49e0a09a95c1e35e6"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest",
+        "data"
+      ],
+      "zip_size": 222
+    },
+    {
+      "path": "research/worker02/inc-0016/green/publication-results.json",
+      "after": {
+        "bytes": 24742,
+        "sha256": "6f25525c5d41789862746fbab206348885d915d882b353cd3b27541c3cc09393",
+        "git_blob": "1f3d2813c2e62c69ee7c6c74578d5d3c375c4d34"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/input-qualification.json",
+      "after": {
+        "bytes": 5907,
+        "sha256": "0d210223162b10c50183f062e2f210900fa42617b74808b8eee459f8c658705d",
+        "git_blob": "b059e58cc37587859edd383e9e5c5f1b7c24a284"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/parent-recovery.json",
+      "after": {
+        "bytes": 406,
+        "sha256": "818ebfd18a2a9b642c2c8e1010309ba58871e3ccaf11177d5b35aaaebcb12bc2",
+        "git_blob": "4bbf4fa04c9cc64f16185afb26b43e8103f9168c"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/qualify_inputs.py",
+      "after": {
+        "bytes": 4259,
+        "sha256": "de681c35f67e662913377cc383d4051898d4c18c6e0df359bf68da8f0e5f2d3e",
+        "git_blob": "336d3e1b723cedb066a88f56224664c2785ac7a9"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/red/InstallerUpdateDirected-compile.log",
+      "after": {
+        "bytes": 301,
+        "sha256": "097fb485d1bfbfb4316aacc4a4f04afcf0157d0264987683270bca33f53f6fd2",
+        "git_blob": "6f414d269a76a5ea4f4c3a4d548c0108adf44f25"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/red/InstallerUpdateDirected.cs",
+      "after": {
+        "bytes": 28879,
+        "sha256": "d1fa16ea5881e3aca1f0305ab42dc6964c913020722e85e6fac613c3f9e15d7b",
+        "git_blob": "802f4ffa58fa22fc7d5b7860720cfd98cf21341e"
+      },
+      "gate": "held",
+      "classification": "restricted_test_source",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION"
+    },
+    {
+      "path": "research/worker02/inc-0016/red/InstallerUpdateDirected.runtimeconfig.json",
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/red/publication-fixture.zip",
+      "after": {
+        "bytes": 222,
+        "sha256": "ec0bcfe0c8819e53dfd0e62ec1216222145c55674438d56a365031f7d568dad8",
+        "git_blob": "7e11f8724b18ff286416fdc49e0a09a95c1e35e6"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest",
+        "data"
+      ],
+      "zip_size": 222
+    },
+    {
+      "path": "research/worker02/inc-0016/red/publication-results.json",
+      "after": {
+        "bytes": 25647,
+        "sha256": "4287d1b259bccd25f94f26ddc1cf078b5a49d65977699bafac2ae80b1c0687b4",
+        "git_blob": "74e210658940bfef4be97dae3ee560a964ec6144"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/refactor/InstallerUpdateDirected-compile.log",
+      "after": {
+        "bytes": 272,
+        "sha256": "3f4e14417ff4e0e4545b4455e19d7f80991501d47580aef62e49297fdb04fa7d",
+        "git_blob": "58c9f419342ee0d2f15a0a2e9fc2ca4fc208a300"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/refactor/InstallerUpdateDirected.cs",
+      "after": {
+        "bytes": 29397,
+        "sha256": "4c071695a0d42116f9e6b821cf77963db0d3b64d642f52702d7bd82a7028bc6f",
+        "git_blob": "f8400a67547c0bb147ee47f6862ca45d96e3de2c"
+      },
+      "gate": "held",
+      "classification": "restricted_test_source",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION"
+    },
+    {
+      "path": "research/worker02/inc-0016/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/refactor/publication-fixture.zip",
+      "after": {
+        "bytes": 222,
+        "sha256": "ec0bcfe0c8819e53dfd0e62ec1216222145c55674438d56a365031f7d568dad8",
+        "git_blob": "7e11f8724b18ff286416fdc49e0a09a95c1e35e6"
+      },
+      "gate": "held",
+      "classification": "synthetic_zip_fixture",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION",
+      "zip_members": [
+        "manifest",
+        "data"
+      ],
+      "zip_size": 222
+    },
+    {
+      "path": "research/worker02/inc-0016/refactor/publication-results.json",
+      "after": {
+        "bytes": 24748,
+        "sha256": "d92a7f1485bdfdbee2181e499d3c822cae4916206d59df43b695e6b891de3914",
+        "git_blob": "54ace69270090837b42957f4b7c0656c653ad907"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/regressions/InstallerUpdateDirected-compile.log",
+      "after": {
+        "bytes": 275,
+        "sha256": "0348823d5161e2ea89ff33cc7f086a244a4ec41478f9cd2c71da024a3cc9d682",
+        "git_blob": "755c620e92b5a518c8bdb56e62df262d6d37a930"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/regressions/InstallerUpdateDirected.cs",
+      "after": {
+        "bytes": 29397,
+        "sha256": "4c071695a0d42116f9e6b821cf77963db0d3b64d642f52702d7bd82a7028bc6f",
+        "git_blob": "f8400a67547c0bb147ee47f6862ca45d96e3de2c"
+      },
+      "gate": "held",
+      "classification": "restricted_test_source",
+      "disposition": "PRESERVE_PRIVATE_PENDING_EXACT_AUTHORIZATION"
+    },
+    {
+      "path": "research/worker02/inc-0016/regressions/InstallerUpdateDirected.runtimeconfig.json",
+      "after": {
+        "bytes": 105,
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/regressions/regression-results.json",
+      "after": {
+        "bytes": 28772,
+        "sha256": "a82fe0e2ba568347fe0d53789bf0d7a2fbfbcadd9a340c5f0be105776892aa37",
+        "git_blob": "8d2acd34bd35f80e37e60a5736bdda96c78ade65"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/run_boundary.py",
+      "after": {
+        "bytes": 2341,
+        "sha256": "989d1d0fa0e5975325e9593b1be24d9b26fac58efa56c0e49d4ef14950cb836a",
+        "git_blob": "bb6187a3a272c9c36e4ae6654efc211dcbfecaf6"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/run_bridge.py",
+      "after": {
+        "bytes": 3977,
+        "sha256": "80ab04d70bbb42f5e3601a5c765737252511c9422f5dd7b6461d72856e1e8faf",
+        "git_blob": "83abafb87d797a204af4733fb968dd5d8e524985"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/run_reexecution.py",
+      "after": {
+        "bytes": 9052,
+        "sha256": "1ac1c3aee64ae1ee500cbce4a97c92526209ca4ca12d99ea7340c2c4857dca3e",
+        "git_blob": "4efc17fda3e770bb3c033186b1c34ff50b11afec"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    },
+    {
+      "path": "research/worker02/inc-0016/run_regressions.py",
+      "after": {
+        "bytes": 1240,
+        "sha256": "f637b2d9c3bfd8291a0a9b2bc868feb98bc0cf958b44dc07cfdeb519a2ef5ad5",
+        "git_blob": "9541bdc6d840cac59de304f1faf2d776d847fe16"
+      },
+      "gate": "pass",
+      "classification": "ordinary_evidence",
+      "disposition": "CANDIDATE_FOR_ADMISSION_NOT_ACTIVE"
+    }
+  ]
+}

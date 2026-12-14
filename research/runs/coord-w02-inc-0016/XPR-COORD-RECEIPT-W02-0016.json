@@ -1,0 +1,157 @@
+{
+  "control": "XPR-COORD-RECEIPT-W02-0016",
+  "assignment": "XPR-W02-A0001",
+  "verdict": "RECEIVED_AND_REPRODUCED_PRIVATE_CUSTODY",
+  "genealogy": {
+    "parent": "33648adc33f5792723d5ea441dcd17d1c825e78a",
+    "unavailable_checkpoint": "worker-02-inc-0015",
+    "head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+    "tree": "777a1cc42e026a2b3c11baee72b0bd6e30cc088e",
+    "commits": 77,
+    "files": 830,
+    "postimages": 51,
+    "preimages": 1,
+    "checksums": 49,
+    "fsck": "PASS"
+  },
+  "documents": {
+    "XPR-COORD-01-worker-02-inc-0016-handoff.md": {
+      "bytes": 4058,
+      "sha256": "64f4265e888975db22ef1f48397e2c0b8d7a81f53a5860b0430371fd97315d65"
+    },
+    "xpr-worker-02-inc-0016-result-contract.json": {
+      "bytes": 6522,
+      "sha256": "3fd95edd30573a4a6458bf8aab0c5287c1fe0c45a4fb380390d8da541a228517"
+    },
+    "xpr-worker-02-inc-0016-delta-manifest.json": {
+      "bytes": 23611,
+      "sha256": "5125637a476da13ed9ef2152986eab5d6b0e5277e019e91f73e6470904babc73"
+    },
+    "xpr-worker-02-inc-0016-verification.json": {
+      "bytes": 3128,
+      "sha256": "528eb3cfac33ea2d730712721d1c9da8d964641d98c03c84a4d4c56ad363c6b5"
+    },
+    "xpr-worker-02-inc-0016-private-recovery.bundle": {
+      "bytes": 6347575,
+      "sha256": "9c146bce478900375f0c57070e8a80cfdbf06b2ebced271614339bfc70dc214e"
+    }
+  },
+  "custody": {
+    "path": "/XPR-Private-Custody/worker-02/inc-0016/xpr-worker-02-inc-0016-private-recovery.bundle",
+    "library_file_id": "libfile_5e06e5599a0881919f4738e4162d9c6d",
+    "retrieval": "PASS",
+    "acl_full_audit": "UNAVAILABLE",
+    "no_share_action_performed_by_coordinator": true
+  },
+  "replays": {
+    "red/publication-results.json": {
+      "sha256_replay": "5956566abc7756a930137084358a1e9083bf5c0eae8d7166bb63a9e33c7d5541",
+      "sha256_producer": "4287d1b259bccd25f94f26ddc1cf078b5a49d65977699bafac2ae80b1c0687b4",
+      "full_file_equal": false,
+      "oracles_equal": true,
+      "pass": 4,
+      "other": 4
+    },
+    "green/publication-results.json": {
+      "sha256_replay": "51d2c8914139018ca9613df8475bda306a47a5f331a40e0a47c194f28ba5206e",
+      "sha256_producer": "6f25525c5d41789862746fbab206348885d915d882b353cd3b27541c3cc09393",
+      "full_file_equal": false,
+      "oracles_equal": true,
+      "pass": 8,
+      "other": 0
+    },
+    "refactor/publication-results.json": {
+      "sha256_replay": "21bab2bd41dda5dc1a000b856646e1ac8c3d3cb1b71bac6bcb74a0fc33209574",
+      "sha256_producer": "d92a7f1485bdfdbee2181e499d3c822cae4916206d59df43b695e6b891de3914",
+      "full_file_equal": false,
+      "oracles_equal": true,
+      "pass": 8,
+      "other": 0
+    },
+    "regressions/regression-results.json": {
+      "sha256_replay": "424b09529da913847b1905aa6300a30ff825db848de16747b2b4e20431c5f483",
+      "sha256_producer": "a82fe0e2ba568347fe0d53789bf0d7a2fbfbcadd9a340c5f0be105776892aa37",
+      "full_file_equal": false,
+      "oracles_equal": true,
+      "pass": 15,
+      "other": 0
+    },
+    "deflate-results.json": {
+      "sha256_replay": "b20f21f1d342b21af3195768a6d8030cc6ce936d43afd0f30b915fc461a26de4",
+      "sha256_producer": "b20f21f1d342b21af3195768a6d8030cc6ce936d43afd0f30b915fc461a26de4",
+      "full_file_equal": true,
+      "oracles_equal": true,
+      "matches": 7
+    },
+    "deflate-boundary/boundary-results.json": {
+      "sha256_replay": "51349b7da4624ef62e2b1071c5dd29c179ea60b700d5d3dbbf32e18006d28702",
+      "sha256_producer": "05b76776b0627ddecf920d84a6877556e6426179df839230549ce6b946a907ea",
+      "full_file_equal": false,
+      "oracles_equal": true,
+      "matches": 7,
+      "alternatives_equal": true,
+      "alternative_matches": {
+        "1": 11,
+        "7": 8,
+        "8192": 7
+      },
+      "net48_compile_exits": [
+        0,
+        0
+      ]
+    },
+    "bridge-directed/bridge-results.json": {
+      "sha256_replay": "ba5ca33823b7c4ca4990a1fda6293bf32b6ae39e730e1091d8011a5e1fd6afcd",
+      "sha256_producer": "0d4157f45c1314b4f84ad8b6e207a467343695330e479bd22de8684e28eb40bd",
+      "full_file_equal": false,
+      "result_equal": true
+    }
+  },
+  "byte_equal_harnesses": [
+    "red/InstallerUpdateDirected.cs",
+    "green/InstallerUpdateDirected.cs",
+    "refactor/InstallerUpdateDirected.cs",
+    "regressions/InstallerUpdateDirected.cs",
+    "bridge-directed/BridgeDirected.cs",
+    "deflate-boundary/DeflateBoundaryProbe.cs"
+  ],
+  "byte_equal_generated_zip_paths": 15,
+  "static_controls": {
+    "project_checks": 16,
+    "STA_source_checks": 5,
+    "native_executed": false
+  },
+  "path_admission": {
+    "pass": 29,
+    "held": 22,
+    "sources": 7,
+    "zip": 15,
+    "admission": "proposal only; no active change",
+    "proposal_sha256": "41b39200353521410892e127844a80c88d162d4681b419cb208762ab99a1fabd"
+  },
+  "private_merge": {
+    "parent_candidate": "445648140baddea1e25939863b147f5ee5f6e7dc",
+    "head": "877e5d3f0425d7d7818df2b45433a41a22782391",
+    "tree": "beb63a63eb056099aad96783a2c90854e4462445",
+    "gate": "PASS syntax and identity; semantic review separate",
+    "existing_workspace_records": 1641,
+    "new_records_admitted": 0,
+    "no_publication": true
+  },
+  "dispositions": {
+    "DSK01": "accepted for private candidate, bounded CoreCLR; no provider atomicity, native handles, or trust root established",
+    "DSK02": "open; alternatives rejected for production; logical end and bounds need proof",
+    "DSK03": "retained 200 identifies prior operation not current ownership; preserve wire pending cross-component contract; stale stop 409 and current owner preservation verified",
+    "DSK04": "partial static qualification; no distribution build or native STA"
+  },
+  "active_reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "active_policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+  "lesson": "XPR-LL-0004: custody retrievable independent of publication; not certified ACL exclusivity",
+  "limits": [
+    "no new active policy",
+    "no public distribution of restricted content",
+    "no original binaries executed",
+    "no native equivalence",
+    "no byte equality claimed for full run reports with runtime-dependent paths"
+  ]
+}
