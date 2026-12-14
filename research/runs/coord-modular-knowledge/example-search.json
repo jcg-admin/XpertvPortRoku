@@ -1,0 +1,92 @@
+[
+  {
+    "score": 12,
+    "id": "XPR-KU-00228",
+    "heading": "Persistencia y recuperación incremental",
+    "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+    "first": 1,
+    "last": 19,
+    "states": {
+      "authorization": "prior_operational",
+      "implementation": "materialized",
+      "qualification": "partial",
+      "validity": "candidate",
+      "availability": "available"
+    },
+    "source_revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+    "sha256": "be07c05a2ae773a58ba0df265f6f0b777ff4047c85ccfa9560a35ce176522e5b",
+    "role": "management_record"
+  },
+  {
+    "score": 8,
+    "id": "XPR-KU-00275",
+    "heading": "Persistencia incremental",
+    "path": "doc/project_manager/repository-management.rst",
+    "first": 1,
+    "last": 66,
+    "states": {
+      "authorization": "unknown",
+      "implementation": "materialized",
+      "qualification": "unknown",
+      "validity": "mixed_unreviewed",
+      "availability": "available"
+    },
+    "source_revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+    "sha256": "c2f8f68482c984c99e1f412210b91827de1356072a25e79ceb2612c59847943b",
+    "role": "narrative"
+  },
+  {
+    "score": 4,
+    "id": "XPR-KU-00011",
+    "heading": "Flujos, persistencia y operación vigentes",
+    "path": "doc/architecture/current-flows-persistence-and-operations.rst",
+    "first": 1,
+    "last": 77,
+    "states": {
+      "authorization": "unknown",
+      "implementation": "materialized",
+      "qualification": "unknown",
+      "validity": "mixed_unreviewed",
+      "availability": "available"
+    },
+    "source_revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+    "sha256": "54ed3e241fe227fd3031f7be2e35cfc0b0b955e3e78b28a024461fc159e5bb57",
+    "role": "narrative"
+  },
+  {
+    "score": 4,
+    "id": "XPR-KU-00049",
+    "heading": "Construcción y recuperación de candidatos",
+    "path": "doc/channel/build.rst",
+    "first": 1,
+    "last": 10,
+    "states": {
+      "authorization": "unknown",
+      "implementation": "materialized",
+      "qualification": "unknown",
+      "validity": "mixed_unreviewed",
+      "availability": "available"
+    },
+    "source_revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+    "sha256": "321bd9a83c4bc9f7601a1ade8f23b746e2b84cce5c858bd01e64cbf420fa7940",
+    "role": "narrative"
+  },
+  {
+    "score": 4,
+    "id": "XPR-KU-00050",
+    "heading": "Recuperación desde objetos Git locales",
+    "path": "doc/channel/build.rst",
+    "first": 11,
+    "last": 43,
+    "states": {
+      "authorization": "unknown",
+      "implementation": "materialized",
+      "qualification": "unknown",
+      "validity": "mixed_unreviewed",
+      "availability": "available"
+    },
+    "source_revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+    "sha256": "430c7a9c2650040381dbe58357955cfcedec804c2cb276d06dcb31947a3dddb7",
+    "role": "narrative"
+  }
+]

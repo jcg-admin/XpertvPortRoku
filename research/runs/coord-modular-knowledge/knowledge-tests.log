@@ -1,0 +1,20 @@
+test_application_context (test_knowledge_index.KnowledgeIndexTests.test_application_context) ... ok
+test_digest_tampering (test_knowledge_index.KnowledgeIndexTests.test_digest_tampering) ... ok
+test_duplicate_document (test_knowledge_index.KnowledgeIndexTests.test_duplicate_document) ... ok
+test_duplicate_unit (test_knowledge_index.KnowledgeIndexTests.test_duplicate_unit) ... ok
+test_evidence_integrity (test_knowledge_index.KnowledgeIndexTests.test_evidence_integrity) ... ok
+test_exact_coverage (test_knowledge_index.KnowledgeIndexTests.test_exact_coverage) ... ok
+test_gap (test_knowledge_index.KnowledgeIndexTests.test_gap) ... ok
+test_missing_document (test_knowledge_index.KnowledgeIndexTests.test_missing_document) ... ok
+test_path_traversal (test_knowledge_index.KnowledgeIndexTests.test_path_traversal) ... ok
+test_persistent_identity_after_move (test_knowledge_index.KnowledgeIndexTests.test_persistent_identity_after_move) ... ok
+test_query (test_knowledge_index.KnowledgeIndexTests.test_query) ... ok
+test_regeneration (test_knowledge_index.KnowledgeIndexTests.test_regeneration) ... ok
+test_relation_invalid (test_knowledge_index.KnowledgeIndexTests.test_relation_invalid) ... ok
+test_state_invalid (test_knowledge_index.KnowledgeIndexTests.test_state_invalid) ... ok
+test_unknown_identity (test_knowledge_index.KnowledgeIndexTests.test_unknown_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.495s
+
+OK

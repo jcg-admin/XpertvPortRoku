@@ -1,0 +1,109 @@
+{
+  "document": {
+    "id": "XPR-DOC-0115",
+    "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+    "title": "Persistencia y recuperación incremental",
+    "sha256": "be07c05a2ae773a58ba0df265f6f0b777ff4047c85ccfa9560a35ce176522e5b",
+    "size_bytes": 957,
+    "units": [
+      "XPR-KU-00228"
+    ],
+    "management_id": "XPR-LL-0004",
+    "states": {
+      "authorization": "prior_operational",
+      "implementation": "materialized",
+      "qualification": "partial",
+      "validity": "candidate",
+      "availability": "available"
+    },
+    "role": "management_record"
+  },
+  "units": [
+    {
+      "id": "XPR-KU-00228",
+      "heading": "Persistencia y recuperación incremental",
+      "first": 1,
+      "last": 19
+    }
+  ],
+  "management": {
+    "id": "XPR-LL-0004",
+    "kind": "lesson",
+    "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+    "relations": [],
+    "states": {
+      "authorization": "prior_operational",
+      "implementation": "materialized",
+      "qualification": "partial",
+      "validity": "candidate",
+      "availability": "available"
+    },
+    "evidence_path": "doc/project-management/continuity-plan.rst",
+    "aliases": [
+      "LE-03"
+    ],
+    "document_id": "XPR-DOC-0115",
+    "evidence": {
+      "revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+      "path": "doc/project-management/continuity-plan.rst",
+      "sha256": "3217daa8ad905e086ba5e4a3276868884dad9cf55f85095261286fb3685dec03",
+      "size_bytes": 902
+    }
+  },
+  "related_records": [
+    {
+      "id": "XPR-LA-0003",
+      "kind": "application",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+      "relations": [
+        {
+          "type": "APPLIES",
+          "target": "XPR-LL-0004"
+        }
+      ],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "verified_local",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json",
+      "aliases": [],
+      "document_id": "XPR-DOC-0111",
+      "evidence": {
+        "revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+        "path": "research/runs/coord-modular-knowledge/recovery-observation.json",
+        "sha256": "964532ea7535054230bc103afd1fd968a08b7888a38d471c5d5d119c83d1c8d8",
+        "size_bytes": 543
+      }
+    },
+    {
+      "id": "XPR-LA-0004",
+      "kind": "application",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+      "relations": [
+        {
+          "type": "APPLIES",
+          "target": "XPR-LL-0004"
+        }
+      ],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "reported",
+        "validity": "historical",
+        "availability": "available"
+      },
+      "aliases": [],
+      "evidence_path": "research/runs/coord-modular-knowledge/prior-structure-verification.json",
+      "document_id": "XPR-DOC-0159",
+      "evidence": {
+        "revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+        "path": "research/runs/coord-modular-knowledge/prior-structure-verification.json",
+        "sha256": "92d15b841d89bac8d6cb2b18f4c448adb12d62fcdcd4a1022580a09fc5d96afb",
+        "size_bytes": 1045
+      }
+    }
+  ]
+}

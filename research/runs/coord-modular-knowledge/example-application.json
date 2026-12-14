@@ -1,0 +1,82 @@
+{
+  "document": {
+    "id": "XPR-DOC-0111",
+    "path": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+    "title": "Recuperación del candidato documental",
+    "sha256": "830f6be407b1bf87b28abb619a8014cb17d753b77e1ed272f71973c0132b2c75",
+    "size_bytes": 912,
+    "units": [
+      "XPR-KU-00224"
+    ],
+    "management_id": "XPR-LA-0003",
+    "states": {
+      "authorization": "prior_operational",
+      "implementation": "materialized",
+      "qualification": "verified_local",
+      "validity": "candidate",
+      "availability": "available"
+    },
+    "role": "management_record"
+  },
+  "units": [
+    {
+      "id": "XPR-KU-00224",
+      "heading": "Recuperación del candidato documental",
+      "first": 1,
+      "last": 17
+    }
+  ],
+  "management": {
+    "id": "XPR-LA-0003",
+    "kind": "application",
+    "path": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+    "relations": [
+      {
+        "type": "APPLIES",
+        "target": "XPR-LL-0004"
+      }
+    ],
+    "states": {
+      "authorization": "prior_operational",
+      "implementation": "materialized",
+      "qualification": "verified_local",
+      "validity": "candidate",
+      "availability": "available"
+    },
+    "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json",
+    "aliases": [],
+    "document_id": "XPR-DOC-0111",
+    "evidence": {
+      "revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+      "path": "research/runs/coord-modular-knowledge/recovery-observation.json",
+      "sha256": "964532ea7535054230bc103afd1fd968a08b7888a38d471c5d5d119c83d1c8d8",
+      "size_bytes": 543
+    }
+  },
+  "related_records": [
+    {
+      "id": "XPR-LL-0004",
+      "kind": "lesson",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+      "relations": [],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "partial",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "doc/project-management/continuity-plan.rst",
+      "aliases": [
+        "LE-03"
+      ],
+      "document_id": "XPR-DOC-0115",
+      "evidence": {
+        "revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+        "path": "doc/project-management/continuity-plan.rst",
+        "sha256": "3217daa8ad905e086ba5e4a3276868884dad9cf55f85095261286fb3685dec03",
+        "size_bytes": 902
+      }
+    }
+  ]
+}

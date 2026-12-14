@@ -1,0 +1,3142 @@
+{
+  "schema_version": "1.0.0",
+  "source_revision": "a07fbffe7655875de36241369a03bcae757cfc45",
+  "next_document_id": 161,
+  "next_unit_id": 310,
+  "documents": [
+    {
+      "id": "XPR-DOC-0001",
+      "path": "doc/analysis/actors.rst",
+      "title": "Modelo de actores",
+      "units": [
+        {
+          "id": "XPR-KU-00001",
+          "first": 1,
+          "last": 36,
+          "heading": "Modelo de actores"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0002",
+      "path": "doc/analysis/behavior-models.rst",
+      "title": "Modelos de comportamiento",
+      "units": [
+        {
+          "id": "XPR-KU-00002",
+          "first": 1,
+          "last": 36,
+          "heading": "Modelos de comportamiento"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0003",
+      "path": "doc/analysis/capabilities.rst",
+      "title": "Modelo de capacidades",
+      "units": [
+        {
+          "id": "XPR-KU-00003",
+          "first": 1,
+          "last": 42,
+          "heading": "Modelo de capacidades"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0004",
+      "path": "doc/analysis/domain-dictionary.rst",
+      "title": "Diccionario del dominio",
+      "units": [
+        {
+          "id": "XPR-KU-00004",
+          "first": 1,
+          "last": 40,
+          "heading": "Diccionario del dominio"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0005",
+      "path": "doc/analysis/domain-model.rst",
+      "title": "Modelo conceptual del dominio",
+      "units": [
+        {
+          "id": "XPR-KU-00005",
+          "first": 1,
+          "last": 48,
+          "heading": "Modelo conceptual del dominio"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0006",
+      "path": "doc/analysis/index.rst",
+      "title": "Análisis",
+      "units": [
+        {
+          "id": "XPR-KU-00006",
+          "first": 1,
+          "last": 22,
+          "heading": "Análisis"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0007",
+      "path": "doc/analysis/processes.rst",
+      "title": "Modelo de procesos recuperados",
+      "units": [
+        {
+          "id": "XPR-KU-00007",
+          "first": 1,
+          "last": 36,
+          "heading": "Modelo de procesos recuperados"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0008",
+      "path": "doc/analysis/system-context.rst",
+      "title": "Contexto del sistema",
+      "units": [
+        {
+          "id": "XPR-KU-00008",
+          "first": 1,
+          "last": 38,
+          "heading": "Contexto del sistema"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0009",
+      "path": "doc/architecture/architecture-classification.rst",
+      "title": "Clasificación arquitectónica",
+      "units": [
+        {
+          "id": "XPR-KU-00009",
+          "first": 1,
+          "last": 32,
+          "heading": "Clasificación arquitectónica"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0010",
+      "path": "doc/architecture/current-architecture.rst",
+      "title": "Arquitectura vigente",
+      "units": [
+        {
+          "id": "XPR-KU-00010",
+          "first": 1,
+          "last": 44,
+          "heading": "Arquitectura vigente"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0011",
+      "path": "doc/architecture/current-flows-persistence-and-operations.rst",
+      "title": "Flujos, persistencia y operación vigentes",
+      "units": [
+        {
+          "id": "XPR-KU-00011",
+          "first": 1,
+          "last": 77,
+          "heading": "Flujos, persistencia y operación vigentes"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0012",
+      "path": "doc/architecture/decisions/index.rst",
+      "title": "Registro de decisiones",
+      "units": [
+        {
+          "id": "XPR-KU-00012",
+          "first": 1,
+          "last": 28,
+          "heading": "Registro de decisiones"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0013",
+      "path": "doc/architecture/design-vocabulary.rst",
+      "title": "Vocabulario de diseño",
+      "units": [
+        {
+          "id": "XPR-KU-00013",
+          "first": 1,
+          "last": 39,
+          "heading": "Vocabulario de diseño"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0014",
+      "path": "doc/architecture/index.rst",
+      "title": "Arquitectura",
+      "units": [
+        {
+          "id": "XPR-KU-00014",
+          "first": 1,
+          "last": 21,
+          "heading": "Arquitectura"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0015",
+      "path": "doc/architecture/target-architecture-and-evolution.rst",
+      "title": "Evolución arquitectónica candidata",
+      "units": [
+        {
+          "id": "XPR-KU-00015",
+          "first": 1,
+          "last": 43,
+          "heading": "Evolución arquitectónica candidata"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0016",
+      "path": "doc/business/business-objectives.rst",
+      "title": "Objetivos y límites de negocio",
+      "units": [
+        {
+          "id": "XPR-KU-00016",
+          "first": 1,
+          "last": 28,
+          "heading": "Objetivos y límites de negocio"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0017",
+      "path": "doc/business/index.rst",
+      "title": "Negocio",
+      "units": [
+        {
+          "id": "XPR-KU-00017",
+          "first": 1,
+          "last": 17,
+          "heading": "Negocio"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0018",
+      "path": "doc/business/stakeholders-and-needs.rst",
+      "title": "Interesados y necesidades recuperadas",
+      "units": [
+        {
+          "id": "XPR-KU-00018",
+          "first": 1,
+          "last": 33,
+          "heading": "Interesados y necesidades recuperadas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0019",
+      "path": "doc/channel/assembly.rst",
+      "title": "B-02 · Procedencia y audio del puente",
+      "units": [
+        {
+          "id": "XPR-KU-00019",
+          "first": 1,
+          "last": 10,
+          "heading": "B-02 · Procedencia y audio del puente"
+        },
+        {
+          "id": "XPR-KU-00020",
+          "first": 11,
+          "last": 62,
+          "heading": "Matriz de distribución"
+        },
+        {
+          "id": "XPR-KU-00021",
+          "first": 63,
+          "last": 100,
+          "heading": "WS09 · Flujo reconstruido en 8656d3b"
+        },
+        {
+          "id": "XPR-KU-00022",
+          "first": 101,
+          "last": 116,
+          "heading": "WS10 · Instalador y dependencias"
+        },
+        {
+          "id": "XPR-KU-00023",
+          "first": 117,
+          "last": 146,
+          "heading": "WS11 · Reproducción y límites"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0020",
+      "path": "doc/channel/audio.rst",
+      "title": "Audio bilingüe y selección de variantes",
+      "units": [
+        {
+          "id": "XPR-KU-00024",
+          "first": 1,
+          "last": 12,
+          "heading": "Audio bilingüe y selección de variantes"
+        },
+        {
+          "id": "XPR-KU-00025",
+          "first": 13,
+          "last": 40,
+          "heading": "D-03 · Pérdida durante la transcodificación"
+        },
+        {
+          "id": "XPR-KU-00026",
+          "first": 41,
+          "last": 67,
+          "heading": "Selección del canal"
+        },
+        {
+          "id": "XPR-KU-00027",
+          "first": 68,
+          "last": 95,
+          "heading": "Correcciones y regresión"
+        },
+        {
+          "id": "XPR-KU-00028",
+          "first": 96,
+          "last": 106,
+          "heading": "D-03 · Corrección en la fuente"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0021",
+      "path": "doc/channel/baseline.rst",
+      "title": "XPR-INIT-01 · Informe inicial de XpertvPortRoku",
+      "units": [
+        {
+          "id": "XPR-KU-00029",
+          "first": 1,
+          "last": 94,
+          "heading": "XPR-INIT-01 · Informe inicial de XpertvPortRoku"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0022",
+      "path": "doc/channel/bridge.rst",
+      "title": "Acuse del puente",
+      "units": [
+        {
+          "id": "XPR-KU-00030",
+          "first": 1,
+          "last": 27,
+          "heading": "Acuse del puente"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0023",
+      "path": "doc/channel/bridge_flow.rst",
+      "title": "Del formulario al reproductor",
+      "units": [
+        {
+          "id": "XPR-KU-00031",
+          "first": 1,
+          "last": 15,
+          "heading": "Del formulario al reproductor"
+        },
+        {
+          "id": "XPR-KU-00032",
+          "first": 16,
+          "last": 64,
+          "heading": "Propiedad y decisiones"
+        },
+        {
+          "id": "XPR-KU-00033",
+          "first": 65,
+          "last": 129,
+          "heading": "Transformaciones y puntos de enlace"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0024",
+      "path": "doc/channel/build-dependencies.rst",
+      "title": "Componentes candidatos para el build declarativo",
+      "units": [
+        {
+          "id": "XPR-KU-00034",
+          "first": 1,
+          "last": 69,
+          "heading": "Componentes candidatos para el build declarativo"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0025",
+      "path": "doc/channel/build-engineering.rst",
+      "title": "Ingeniería inversa del proceso de construcción",
+      "units": [
+        {
+          "id": "XPR-KU-00035",
+          "first": 1,
+          "last": 9,
+          "heading": "Ingeniería inversa del proceso de construcción"
+        },
+        {
+          "id": "XPR-KU-00036",
+          "first": 10,
+          "last": 29,
+          "heading": "Autoridades y fronteras"
+        },
+        {
+          "id": "XPR-KU-00037",
+          "first": 30,
+          "last": 73,
+          "heading": "Cadena recuperada y dependencias"
+        },
+        {
+          "id": "XPR-KU-00038",
+          "first": 74,
+          "last": 107,
+          "heading": "Arquitectura declarativa candidata"
+        },
+        {
+          "id": "XPR-KU-00039",
+          "first": 108,
+          "last": 126,
+          "heading": "Condiciones de aceptación del candidato"
+        },
+        {
+          "id": "XPR-KU-00040",
+          "first": 127,
+          "last": 207,
+          "heading": "Tareas de continuidad"
+        },
+        {
+          "id": "XPR-KU-00041",
+          "first": 208,
+          "last": 254,
+          "heading": "Reconstrucción autónoma W01 (coord-0017)"
+        },
+        {
+          "id": "XPR-KU-00042",
+          "first": 255,
+          "last": 267,
+          "heading": "Admisión histórica W01 (inc-0011)"
+        },
+        {
+          "id": "XPR-KU-00043",
+          "first": 268,
+          "last": 300,
+          "heading": "Adjudicación de admisión histórica (coord-0020)"
+        },
+        {
+          "id": "XPR-KU-00044",
+          "first": 301,
+          "last": 325,
+          "heading": "R05 y continuidad del empaquetado (W01 inc-0012)"
+        },
+        {
+          "id": "XPR-KU-00045",
+          "first": 326,
+          "last": 343,
+          "heading": "Integración modular coord-0025"
+        },
+        {
+          "id": "XPR-KU-00046",
+          "first": 344,
+          "last": 353,
+          "heading": "Recepción AP01--AP05 (coord-0027)"
+        },
+        {
+          "id": "XPR-KU-00047",
+          "first": 354,
+          "last": 366,
+          "heading": "coord-0028: recepción y prueba privada .NET"
+        },
+        {
+          "id": "XPR-KU-00048",
+          "first": 367,
+          "last": 382,
+          "heading": "Adjudicación de Coordinación 0030"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0026",
+      "path": "doc/channel/build.rst",
+      "title": "Construcción y recuperación de candidatos",
+      "units": [
+        {
+          "id": "XPR-KU-00049",
+          "first": 1,
+          "last": 10,
+          "heading": "Construcción y recuperación de candidatos"
+        },
+        {
+          "id": "XPR-KU-00050",
+          "first": 11,
+          "last": 43,
+          "heading": "Recuperación desde objetos Git locales"
+        },
+        {
+          "id": "XPR-KU-00051",
+          "first": 44,
+          "last": 114,
+          "heading": "Resultados y alcance"
+        },
+        {
+          "id": "XPR-KU-00052",
+          "first": 115,
+          "last": 151,
+          "heading": "Candidatos tras las correcciones de recursos"
+        },
+        {
+          "id": "XPR-KU-00053",
+          "first": 152,
+          "last": 180,
+          "heading": "Revalidación con identidad de sesión"
+        },
+        {
+          "id": "XPR-KU-00054",
+          "first": 181,
+          "last": 204,
+          "heading": "Candidatos con proxy TS y duración"
+        },
+        {
+          "id": "XPR-KU-00055",
+          "first": 205,
+          "last": 212,
+          "heading": "Ingeniería inversa y build declarativo"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0027",
+      "path": "doc/channel/catalog.rst",
+      "title": "Catálogo y renovación de sesión",
+      "units": [
+        {
+          "id": "XPR-KU-00056",
+          "first": 1,
+          "last": 55,
+          "heading": "Catálogo y renovación de sesión"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0028",
+      "path": "doc/channel/deadline.rst",
+      "title": "Presupuesto y propiedad de la sesión del puente",
+      "units": [
+        {
+          "id": "XPR-KU-00057",
+          "first": 1,
+          "last": 60,
+          "heading": "Presupuesto y propiedad de la sesión del puente"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0029",
+      "path": "doc/channel/decompilation.rst",
+      "title": "Recuperación de C# y cobertura por método",
+      "units": [
+        {
+          "id": "XPR-KU-00058",
+          "first": 1,
+          "last": 12,
+          "heading": "Recuperación de C# y cobertura por método"
+        },
+        {
+          "id": "XPR-KU-00059",
+          "first": 13,
+          "last": 57,
+          "heading": "Reproducción"
+        },
+        {
+          "id": "XPR-KU-00060",
+          "first": 58,
+          "last": 86,
+          "heading": "Hallazgos y continuidad"
+        },
+        {
+          "id": "XPR-KU-00061",
+          "first": 87,
+          "last": 142,
+          "heading": "Reconstrucción semántica de XPR-EXEC-04"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0030",
+      "path": "doc/channel/desktop.rst",
+      "title": "Windows, actualización OTA y puente de medios",
+      "units": [
+        {
+          "id": "XPR-KU-00062",
+          "first": 1,
+          "last": 68,
+          "heading": "Windows, actualización OTA y puente de medios"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0031",
+      "path": "doc/channel/desktop_check.rst",
+      "title": "Correspondencia entre fuentes y ejecutables Windows",
+      "units": [
+        {
+          "id": "XPR-KU-00063",
+          "first": 1,
+          "last": 58,
+          "heading": "Correspondencia entre fuentes y ejecutables Windows"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0032",
+      "path": "doc/channel/desktop_delta.rst",
+      "title": "Contratos de escritorio y audio externo",
+      "units": [
+        {
+          "id": "XPR-KU-00064",
+          "first": 1,
+          "last": 53,
+          "heading": "Contratos de escritorio y audio externo"
+        },
+        {
+          "id": "XPR-KU-00065",
+          "first": 54,
+          "last": 89,
+          "heading": "De la etiqueta a la pista"
+        },
+        {
+          "id": "XPR-KU-00066",
+          "first": 90,
+          "last": 101,
+          "heading": "Repetición local"
+        },
+        {
+          "id": "XPR-KU-00067",
+          "first": 102,
+          "last": 119,
+          "heading": "Incremento Worker-02 inc-0001"
+        },
+        {
+          "id": "XPR-KU-00068",
+          "first": 120,
+          "last": 229,
+          "heading": "Reconstrucción de la receta de escritorio (W02 inc-0009)"
+        },
+        {
+          "id": "XPR-KU-00069",
+          "first": 230,
+          "last": 262,
+          "heading": "Control discriminante del recurso emitido"
+        },
+        {
+          "id": "XPR-KU-00070",
+          "first": 263,
+          "last": 291,
+          "heading": "Límites estructurales de metadatos PE32"
+        },
+        {
+          "id": "XPR-KU-00071",
+          "first": 292,
+          "last": 312,
+          "heading": "Preparación dirigida de las tres identidades restantes"
+        },
+        {
+          "id": "XPR-KU-00072",
+          "first": 313,
+          "last": 432,
+          "heading": "Cualificación MSBuild y correcciones Desktop (inc-0014)"
+        },
+        {
+          "id": "XPR-KU-00073",
+          "first": 433,
+          "last": 448,
+          "heading": "Adjudicación de Coordinación 0030"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0033",
+      "path": "doc/channel/duration.rst",
+      "title": "Duración estimada de video TS",
+      "units": [
+        {
+          "id": "XPR-KU-00074",
+          "first": 1,
+          "last": 32,
+          "heading": "Duración estimada de video TS"
+        },
+        {
+          "id": "XPR-KU-00075",
+          "first": 33,
+          "last": 62,
+          "heading": "Prueba y lección"
+        },
+        {
+          "id": "XPR-KU-00076",
+          "first": 63,
+          "last": 81,
+          "heading": "Incremento Worker-01: validadores contradictorios"
+        },
+        {
+          "id": "XPR-KU-00077",
+          "first": 82,
+          "last": 89,
+          "heading": "Recepción de Coordinación 0026"
+        },
+        {
+          "id": "XPR-KU-00078",
+          "first": 90,
+          "last": 99,
+          "heading": "Frontera de cabeceras (inc-0014)"
+        },
+        {
+          "id": "XPR-KU-00079",
+          "first": 100,
+          "last": 115,
+          "heading": "Adjudicación de Coordinación 0029"
+        },
+        {
+          "id": "XPR-KU-00080",
+          "first": 116,
+          "last": 126,
+          "heading": "Contradicciones dentro de una respuesta (inc-0015)"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0034",
+      "path": "doc/channel/epochs.rst",
+      "title": "Vigencia de tareas y reinicios HLS",
+      "units": [
+        {
+          "id": "XPR-KU-00081",
+          "first": 1,
+          "last": 89,
+          "heading": "Vigencia de tareas y reinicios HLS"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0035",
+      "path": "doc/channel/external.rst",
+      "title": "Conciliación de la distribución externa D",
+      "units": [
+        {
+          "id": "XPR-KU-00082",
+          "first": 1,
+          "last": 86,
+          "heading": "Conciliación de la distribución externa D"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0036",
+      "path": "doc/channel/flows.rst",
+      "title": "E03 y E05 · Componentes y flujos de Roku",
+      "units": [
+        {
+          "id": "XPR-KU-00083",
+          "first": 1,
+          "last": 92,
+          "heading": "E03 y E05 · Componentes y flujos de Roku"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0037",
+      "path": "doc/channel/groups.rst",
+      "title": "Grupos HLS y cancelación del sondeo",
+      "units": [
+        {
+          "id": "XPR-KU-00084",
+          "first": 1,
+          "last": 63,
+          "heading": "Grupos HLS y cancelación del sondeo"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0038",
+      "path": "doc/channel/index.rst",
+      "title": "Fuentes documentales de transición",
+      "units": [
+        {
+          "id": "XPR-KU-00085",
+          "first": 1,
+          "last": 63,
+          "heading": "Fuentes documentales de transición"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0039",
+      "path": "doc/channel/installer.rst",
+      "title": "Instalador · Descargas y liberación de respuestas",
+      "units": [
+        {
+          "id": "XPR-KU-00086",
+          "first": 1,
+          "last": 92,
+          "heading": "Instalador · Descargas y liberación de respuestas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0040",
+      "path": "doc/channel/installer_contracts.rst",
+      "title": "Selección de paquetes y cierre de respuestas",
+      "units": [
+        {
+          "id": "XPR-KU-00087",
+          "first": 1,
+          "last": 81,
+          "heading": "Selección de paquetes y cierre de respuestas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0041",
+      "path": "doc/channel/installer_flow.rst",
+      "title": "Instalador · tareas, cierres y estado",
+      "units": [
+        {
+          "id": "XPR-KU-00088",
+          "first": 1,
+          "last": 14,
+          "heading": "Instalador · tareas, cierres y estado"
+        },
+        {
+          "id": "XPR-KU-00089",
+          "first": 15,
+          "last": 74,
+          "heading": "Correspondencia con la unidad completa de ILSpy"
+        },
+        {
+          "id": "XPR-KU-00090",
+          "first": 75,
+          "last": 115,
+          "heading": "Contratos y límites de propiedad"
+        },
+        {
+          "id": "XPR-KU-00091",
+          "first": 116,
+          "last": 138,
+          "heading": "Procedimiento pendiente en Windows"
+        },
+        {
+          "id": "XPR-KU-00092",
+          "first": 139,
+          "last": 168,
+          "heading": "Entrega fuera de orden"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0042",
+      "path": "doc/channel/lab.rst",
+      "title": "R-03 · Cancelación de segmentos pendientes",
+      "units": [
+        {
+          "id": "XPR-KU-00093",
+          "first": 1,
+          "last": 83,
+          "heading": "R-03 · Cancelación de segmentos pendientes"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0043",
+      "path": "doc/channel/languages.rst",
+      "title": "Selección de audio en la fuente conciliada",
+      "units": [
+        {
+          "id": "XPR-KU-00094",
+          "first": 1,
+          "last": 68,
+          "heading": "Selección de audio en la fuente conciliada"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0044",
+      "path": "doc/channel/managed-build-admission.rst",
+      "title": "Documento sin encabezado reconocido",
+      "units": [
+        {
+          "id": "XPR-KU-00095",
+          "first": 1,
+          "last": 25,
+          "heading": "Documento sin encabezado reconocido"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0045",
+      "path": "doc/channel/managed.rst",
+      "title": "Inventario de ensamblados y grafo de llamadas",
+      "units": [
+        {
+          "id": "XPR-KU-00096",
+          "first": 1,
+          "last": 100,
+          "heading": "Inventario de ensamblados y grafo de llamadas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0046",
+      "path": "doc/channel/media.rst",
+      "title": "Multimedia, concurrencia y recursos del canal",
+      "units": [
+        {
+          "id": "XPR-KU-00097",
+          "first": 1,
+          "last": 31,
+          "heading": "Multimedia, concurrencia y recursos del canal"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0047",
+      "path": "doc/channel/network.rst",
+      "title": "E06–E08 · Datos de Roku y servicios externos",
+      "units": [
+        {
+          "id": "XPR-KU-00098",
+          "first": 1,
+          "last": 55,
+          "heading": "E06–E08 · Datos de Roku y servicios externos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0048",
+      "path": "doc/channel/operational-profiles.rst",
+      "title": "Restauración privada y activación",
+      "units": [
+        {
+          "id": "XPR-KU-00099",
+          "first": 1,
+          "last": 63,
+          "heading": "Restauración privada y activación"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0049",
+      "path": "doc/channel/ota.rst",
+      "title": "Actualización OTA y vigencia de la sesión",
+      "units": [
+        {
+          "id": "XPR-KU-00100",
+          "first": 1,
+          "last": 8,
+          "heading": "Actualización OTA y vigencia de la sesión"
+        },
+        {
+          "id": "XPR-KU-00101",
+          "first": 9,
+          "last": 48,
+          "heading": "Contrato de la tarea y la escena"
+        },
+        {
+          "id": "XPR-KU-00102",
+          "first": 49,
+          "last": 73,
+          "heading": "Reproducción y evidencia"
+        },
+        {
+          "id": "XPR-KU-00103",
+          "first": 74,
+          "last": 113,
+          "heading": "Procedencia y recuperación tras interrupciones"
+        },
+        {
+          "id": "XPR-KU-00104",
+          "first": 114,
+          "last": 136,
+          "heading": "Sesión, expiración y concurrencia"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0050",
+      "path": "doc/channel/package-admission.rst",
+      "title": "Adjudicación coord-0025",
+      "units": [
+        {
+          "id": "XPR-KU-00105",
+          "first": 1,
+          "last": 31,
+          "heading": "Adjudicación coord-0025"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0051",
+      "path": "doc/channel/pipes.rst",
+      "title": "Tuberías del proceso y sondeo de codificadores",
+      "units": [
+        {
+          "id": "XPR-KU-00106",
+          "first": 1,
+          "last": 82,
+          "heading": "Tuberías del proceso y sondeo de codificadores"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0052",
+      "path": "doc/channel/player_integration.rst",
+      "title": "Integración de VideoPlayer con las tareas VOD",
+      "units": [
+        {
+          "id": "XPR-KU-00107",
+          "first": 1,
+          "last": 18,
+          "heading": "Integración de VideoPlayer con las tareas VOD"
+        },
+        {
+          "id": "XPR-KU-00108",
+          "first": 19,
+          "last": 38,
+          "heading": "Ciclo de reproducción"
+        },
+        {
+          "id": "XPR-KU-00109",
+          "first": 39,
+          "last": 63,
+          "heading": "Reproducción de los controles"
+        },
+        {
+          "id": "XPR-KU-00110",
+          "first": 64,
+          "last": 93,
+          "heading": "Incremento Worker-01: parada sin SID"
+        },
+        {
+          "id": "XPR-KU-00111",
+          "first": 94,
+          "last": 109,
+          "heading": "Adjudicación de Coordinación 0029"
+        },
+        {
+          "id": "XPR-KU-00112",
+          "first": 110,
+          "last": 120,
+          "heading": "Inventario inicial observado (inc-0015)"
+        },
+        {
+          "id": "XPR-KU-00113",
+          "first": 121,
+          "last": 138,
+          "heading": "Vigencia de seek y notificaciones (inc-0016)"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0053",
+      "path": "doc/channel/probe.rst",
+      "title": "R-01 · Cancelación del sondeo de códecs",
+      "units": [
+        {
+          "id": "XPR-KU-00114",
+          "first": 1,
+          "last": 48,
+          "heading": "R-01 · Cancelación del sondeo de códecs"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0054",
+      "path": "doc/channel/provenance.rst",
+      "title": "Procedencia de los cuatro originales",
+      "units": [
+        {
+          "id": "XPR-KU-00115",
+          "first": 1,
+          "last": 3,
+          "heading": "Procedencia de los cuatro originales"
+        },
+        {
+          "id": "XPR-KU-00116",
+          "first": 4,
+          "last": 58,
+          "heading": "WS17 y WS19 · ART-001 a ART-004"
+        },
+        {
+          "id": "XPR-KU-00117",
+          "first": 59,
+          "last": 85,
+          "heading": "Conciliación A, B y C"
+        },
+        {
+          "id": "XPR-KU-00118",
+          "first": 86,
+          "last": 108,
+          "heading": "Delta verificable"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0055",
+      "path": "doc/channel/reach.rst",
+      "title": "Despacho implícito y continuidad HLS",
+      "units": [
+        {
+          "id": "XPR-KU-00119",
+          "first": 1,
+          "last": 13,
+          "heading": "Despacho implícito y continuidad HLS"
+        },
+        {
+          "id": "XPR-KU-00120",
+          "first": 14,
+          "last": 37,
+          "heading": "Rutinas sin llamador estático"
+        },
+        {
+          "id": "XPR-KU-00121",
+          "first": 38,
+          "last": 67,
+          "heading": "M-05 · Encabezado alterado por respuestas descartadas"
+        },
+        {
+          "id": "XPR-KU-00122",
+          "first": 68,
+          "last": 130,
+          "heading": "Revalidación en el canal construido"
+        },
+        {
+          "id": "XPR-KU-00123",
+          "first": 131,
+          "last": 181,
+          "heading": "BLD01/BLD04 · Reconstrucción autónoma (inc-0010)"
+        },
+        {
+          "id": "XPR-KU-00124",
+          "first": 182,
+          "last": 254,
+          "heading": "R05 · Identidad de pista y cambio de inventario (inc-0012)"
+        },
+        {
+          "id": "XPR-KU-00125",
+          "first": 255,
+          "last": 264,
+          "heading": "Adjudicación de Coordinación 0026"
+        },
+        {
+          "id": "XPR-KU-00126",
+          "first": 265,
+          "last": 282,
+          "heading": "Cualificación funcional BUILD-0026-01 (inc-0014)"
+        },
+        {
+          "id": "XPR-KU-00127",
+          "first": 283,
+          "last": 310,
+          "heading": "Adjudicación de Coordinación 0029"
+        },
+        {
+          "id": "XPR-KU-00128",
+          "first": 311,
+          "last": 321,
+          "heading": "Continuidad local no bloqueante (inc-0016)"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0056",
+      "path": "doc/channel/rebuild.rst",
+      "title": "Recompilación de los documentos históricos",
+      "units": [
+        {
+          "id": "XPR-KU-00129",
+          "first": 1,
+          "last": 77,
+          "heading": "Recompilación de los documentos históricos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0057",
+      "path": "doc/channel/recovery.rst",
+      "title": "Recuperación de las investigaciones anteriores",
+      "units": [
+        {
+          "id": "XPR-KU-00130",
+          "first": 1,
+          "last": 82,
+          "heading": "Recuperación de las investigaciones anteriores"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0058",
+      "path": "doc/channel/selector.rst",
+      "title": "Descubrimiento y cambio de audio en el cliente",
+      "units": [
+        {
+          "id": "XPR-KU-00131",
+          "first": 1,
+          "last": 54,
+          "heading": "Descubrimiento y cambio de audio en el cliente"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0059",
+      "path": "doc/channel/session_race.rst",
+      "title": "Vigencia de las lecturas concurrentes",
+      "units": [
+        {
+          "id": "XPR-KU-00132",
+          "first": 1,
+          "last": 10,
+          "heading": "Vigencia de las lecturas concurrentes"
+        },
+        {
+          "id": "XPR-KU-00133",
+          "first": 11,
+          "last": 33,
+          "heading": "Contrato de propiedad"
+        },
+        {
+          "id": "XPR-KU-00134",
+          "first": 34,
+          "last": 68,
+          "heading": "Prueba discriminante"
+        },
+        {
+          "id": "XPR-KU-00135",
+          "first": 69,
+          "last": 127,
+          "heading": "Matriz de comunicación y retiro"
+        },
+        {
+          "id": "XPR-KU-00136",
+          "first": 128,
+          "last": 168,
+          "heading": "R-07 · Parada tardía entre conexiones"
+        },
+        {
+          "id": "XPR-KU-00137",
+          "first": 169,
+          "last": 183,
+          "heading": "Lectura parcial de solicitudes"
+        },
+        {
+          "id": "XPR-KU-00138",
+          "first": 184,
+          "last": 221,
+          "heading": "Retención durante sustituciones repetidas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0060",
+      "path": "doc/channel/structure.rst",
+      "title": "Inventario de relaciones del canal y auxiliares",
+      "units": [
+        {
+          "id": "XPR-KU-00139",
+          "first": 1,
+          "last": 69,
+          "heading": "Inventario de relaciones del canal y auxiliares"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0061",
+      "path": "doc/channel/subtitles.rst",
+      "title": "Selección y liberación de subtítulos externos",
+      "units": [
+        {
+          "id": "XPR-KU-00140",
+          "first": 1,
+          "last": 53,
+          "heading": "Selección y liberación de subtítulos externos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0062",
+      "path": "doc/channel/toolchain.rst",
+      "title": "Herramientas para construcción y análisis",
+      "units": [
+        {
+          "id": "XPR-KU-00141",
+          "first": 1,
+          "last": 35,
+          "heading": "Herramientas para construcción y análisis"
+        },
+        {
+          "id": "XPR-KU-00142",
+          "first": 36,
+          "last": 74,
+          "heading": "Entradas controladas"
+        },
+        {
+          "id": "XPR-KU-00143",
+          "first": 75,
+          "last": 99,
+          "heading": "Entorno Python y controles funcionales"
+        },
+        {
+          "id": "XPR-KU-00144",
+          "first": 100,
+          "last": 132,
+          "heading": "Inventario de la plataforma"
+        },
+        {
+          "id": "XPR-KU-00145",
+          "first": 133,
+          "last": 146,
+          "heading": "Árboles Node"
+        },
+        {
+          "id": "XPR-KU-00146",
+          "first": 147,
+          "last": 159,
+          "heading": "Recepción independiente en Chat (X02)"
+        },
+        {
+          "id": "XPR-KU-00147",
+          "first": 160,
+          "last": 176,
+          "heading": "Aprovisionamiento independiente X02 (coord-0005)"
+        },
+        {
+          "id": "XPR-KU-00148",
+          "first": 177,
+          "last": 195,
+          "heading": "Conciliación de recepción y custodia (coord-0007)"
+        },
+        {
+          "id": "XPR-KU-00149",
+          "first": 196,
+          "last": 228,
+          "heading": "Conciliación dirigida de custodia (coord-0009)"
+        },
+        {
+          "id": "XPR-KU-00150",
+          "first": 229,
+          "last": 243,
+          "heading": "Perfiles operativos y dependencias de construcción (coord-0014)"
+        },
+        {
+          "id": "XPR-KU-00151",
+          "first": 244,
+          "last": 270,
+          "heading": "Recepción de fuentes y originales npm (coord-0023)"
+        },
+        {
+          "id": "XPR-KU-00152",
+          "first": 271,
+          "last": 287,
+          "heading": "Aprovisionamiento npm efectivo (coord-0024)"
+        },
+        {
+          "id": "XPR-KU-00153",
+          "first": 288,
+          "last": 304,
+          "heading": "Conciliación candidata AP01--AP05 (coord-0025)"
+        },
+        {
+          "id": "XPR-KU-00154",
+          "first": 305,
+          "last": 315,
+          "heading": "Worker-01 · BUILD-0024-01"
+        },
+        {
+          "id": "XPR-KU-00155",
+          "first": 316,
+          "last": 338,
+          "heading": "Integración de interfaces AP (coord-0027)"
+        },
+        {
+          "id": "XPR-KU-00156",
+          "first": 339,
+          "last": 351,
+          "heading": "coord-0028: recepción y prueba privada .NET"
+        },
+        {
+          "id": "XPR-KU-00157",
+          "first": 352,
+          "last": 367,
+          "heading": "Adjudicación de Coordinación 0030"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0063",
+      "path": "doc/channel/transports.rst",
+      "title": "Transporte y vida útil de recursos",
+      "units": [
+        {
+          "id": "XPR-KU-00158",
+          "first": 1,
+          "last": 13,
+          "heading": "Transporte y vida útil de recursos"
+        },
+        {
+          "id": "XPR-KU-00159",
+          "first": 14,
+          "last": 53,
+          "heading": "Contratos observados en el código"
+        },
+        {
+          "id": "XPR-KU-00160",
+          "first": 54,
+          "last": 76,
+          "heading": "Hallazgos y comprobación pendiente"
+        },
+        {
+          "id": "XPR-KU-00161",
+          "first": 77,
+          "last": 84,
+          "heading": "Seguimiento de las correcciones"
+        },
+        {
+          "id": "XPR-KU-00162",
+          "first": 85,
+          "last": 102,
+          "heading": "C05 · Prueba de conexiones TCP locales"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0064",
+      "path": "doc/channel/ts_proxy.rst",
+      "title": "Selección de audio en el proxy MPEG-TS",
+      "units": [
+        {
+          "id": "XPR-KU-00163",
+          "first": 1,
+          "last": 11,
+          "heading": "Selección de audio en el proxy MPEG-TS"
+        },
+        {
+          "id": "XPR-KU-00164",
+          "first": 12,
+          "last": 51,
+          "heading": "Propiedad de conexiones"
+        },
+        {
+          "id": "XPR-KU-00165",
+          "first": 52,
+          "last": 108,
+          "heading": "Integridad y prueba local"
+        },
+        {
+          "id": "XPR-KU-00166",
+          "first": 109,
+          "last": 124,
+          "heading": "Adjudicación de Coordinación 0029"
+        },
+        {
+          "id": "XPR-KU-00167",
+          "first": 125,
+          "last": 139,
+          "heading": "Primera PMT observada (inc-0015)"
+        },
+        {
+          "id": "XPR-KU-00168",
+          "first": 140,
+          "last": 152,
+          "heading": "Continuidad de selección y frontera de entrega (inc-0016)"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0065",
+      "path": "doc/channel/upstream.rst",
+      "title": "Integración y propiedad de flujos",
+      "units": [
+        {
+          "id": "XPR-KU-00169",
+          "first": 1,
+          "last": 97,
+          "heading": "Integración y propiedad de flujos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0066",
+      "path": "doc/channel/windows_hls.rst",
+      "title": "T05 · WS05 · Discontinuidades en ventanas HLS",
+      "units": [
+        {
+          "id": "XPR-KU-00170",
+          "first": 1,
+          "last": 8,
+          "heading": "T05 · WS05 · Discontinuidades en ventanas HLS"
+        },
+        {
+          "id": "XPR-KU-00171",
+          "first": 9,
+          "last": 26,
+          "heading": "Reproducción"
+        },
+        {
+          "id": "XPR-KU-00172",
+          "first": 27,
+          "last": 54,
+          "heading": "Causa y criterio de corrección"
+        },
+        {
+          "id": "XPR-KU-00173",
+          "first": 55,
+          "last": 81,
+          "heading": "Cobertura y límites"
+        },
+        {
+          "id": "XPR-KU-00174",
+          "first": 82,
+          "last": 87,
+          "heading": "Evidencia inicial de M-02"
+        },
+        {
+          "id": "XPR-KU-00175",
+          "first": 88,
+          "last": 93,
+          "heading": "Caracterización histórica"
+        },
+        {
+          "id": "XPR-KU-00176",
+          "first": 94,
+          "last": 117,
+          "heading": "M-04 · Identidad del segmento"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0067",
+      "path": "doc/channel/workspace-evolution.rst",
+      "title": "Integridad de evidencia y evolución de autoridades",
+      "units": [
+        {
+          "id": "XPR-KU-00177",
+          "first": 1,
+          "last": 62,
+          "heading": "Integridad de evidencia y evolución de autoridades"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0068",
+      "path": "doc/engineering/dependency-register.rst",
+      "title": "Registro de dependencias",
+      "units": [
+        {
+          "id": "XPR-KU-00178",
+          "first": 1,
+          "last": 33,
+          "heading": "Registro de dependencias"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0069",
+      "path": "doc/engineering/development-case.rst",
+      "title": "Caso de desarrollo",
+      "units": [
+        {
+          "id": "XPR-KU-00179",
+          "first": 1,
+          "last": 15,
+          "heading": "Caso de desarrollo"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0070",
+      "path": "doc/engineering/document-disposition.rst",
+      "title": "Matriz de disposición documental",
+      "units": [
+        {
+          "id": "XPR-KU-00180",
+          "first": 1,
+          "last": 434,
+          "heading": "Matriz de disposición documental"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0071",
+      "path": "doc/engineering/document-transition.rst",
+      "title": "Documento sin encabezado reconocido",
+      "units": [
+        {
+          "id": "XPR-KU-00181",
+          "first": 1,
+          "last": 32,
+          "heading": "Documento sin encabezado reconocido"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0072",
+      "path": "doc/engineering/documentation-strategy.rst",
+      "title": "Estrategia documental",
+      "units": [
+        {
+          "id": "XPR-KU-00182",
+          "first": 1,
+          "last": 85,
+          "heading": "Estrategia documental"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0073",
+      "path": "doc/engineering/index.rst",
+      "title": "Ingeniería",
+      "units": [
+        {
+          "id": "XPR-KU-00183",
+          "first": 1,
+          "last": 24,
+          "heading": "Ingeniería"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0074",
+      "path": "doc/engineering/mechanism-inventory.rst",
+      "title": "Inventario de mecanismos",
+      "units": [
+        {
+          "id": "XPR-KU-00184",
+          "first": 1,
+          "last": 39,
+          "heading": "Inventario de mecanismos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0075",
+      "path": "doc/engineering/reverse-engineering.rst",
+      "title": "Ingeniería inversa",
+      "units": [
+        {
+          "id": "XPR-KU-00185",
+          "first": 1,
+          "last": 32,
+          "heading": "Ingeniería inversa"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0076",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "title": "Línea base semántica",
+      "units": [
+        {
+          "id": "XPR-KU-00186",
+          "first": 1,
+          "last": 12,
+          "heading": "Línea base semántica"
+        },
+        {
+          "id": "XPR-KU-00187",
+          "first": 13,
+          "last": 26,
+          "heading": "Población y fronteras"
+        },
+        {
+          "id": "XPR-KU-00188",
+          "first": 27,
+          "last": 79,
+          "heading": "Inventario semántico por familia"
+        },
+        {
+          "id": "XPR-KU-00189",
+          "first": 80,
+          "last": 131,
+          "heading": "Flujos prioritarios y actualización de evidencia"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0077",
+      "path": "doc/engineering/source-reconciliation.rst",
+      "title": "Conciliación de fuentes y artefactos",
+      "units": [
+        {
+          "id": "XPR-KU-00190",
+          "first": 1,
+          "last": 15,
+          "heading": "Conciliación de fuentes y artefactos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0078",
+      "path": "doc/index.rst",
+      "title": "XpertvPortRoku",
+      "units": [
+        {
+          "id": "XPR-KU-00191",
+          "first": 1,
+          "last": 21,
+          "heading": "XpertvPortRoku"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0079",
+      "path": "doc/knowledge-base/foundations/evidence-and-identity.rst",
+      "title": "Identidad y evidencia",
+      "units": [
+        {
+          "id": "XPR-KU-00192",
+          "first": 1,
+          "last": 13,
+          "heading": "Identidad y evidencia"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0080",
+      "path": "doc/knowledge-base/index.rst",
+      "title": "Base de conocimiento",
+      "units": [
+        {
+          "id": "XPR-KU-00193",
+          "first": 1,
+          "last": 22,
+          "heading": "Base de conocimiento"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0081",
+      "path": "doc/knowledge-base/methodology/modular-knowledge.rst",
+      "title": "Modelo de conocimiento modular",
+      "units": [
+        {
+          "id": "XPR-KU-00194",
+          "first": 1,
+          "last": 57,
+          "heading": "Modelo de conocimiento modular"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0082",
+      "path": "doc/knowledge-base/methodology/state-model.rst",
+      "title": "Modelo multidimensional de estados",
+      "units": [
+        {
+          "id": "XPR-KU-00195",
+          "first": 1,
+          "last": 30,
+          "heading": "Modelo multidimensional de estados"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0083",
+      "path": "doc/knowledge-base/methodology/work-product-model.rst",
+      "title": "Modelo de productos de trabajo",
+      "units": [
+        {
+          "id": "XPR-KU-00196",
+          "first": 1,
+          "last": 50,
+          "heading": "Modelo de productos de trabajo"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0084",
+      "path": "doc/knowledge-base/references/index.rst",
+      "title": "Referencias metodológicas",
+      "units": [
+        {
+          "id": "XPR-KU-00197",
+          "first": 1,
+          "last": 18,
+          "heading": "Referencias metodológicas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0085",
+      "path": "doc/knowledge-base/research/index.rst",
+      "title": "Investigación y conocimiento preservado",
+      "units": [
+        {
+          "id": "XPR-KU-00198",
+          "first": 1,
+          "last": 13,
+          "heading": "Investigación y conocimiento preservado"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0086",
+      "path": "doc/knowledge-base/traceability/semantic-relations.rst",
+      "title": "Relaciones semánticas",
+      "units": [
+        {
+          "id": "XPR-KU-00199",
+          "first": 1,
+          "last": 39,
+          "heading": "Relaciones semánticas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0087",
+      "path": "doc/product/index.rst",
+      "title": "Producto",
+      "units": [
+        {
+          "id": "XPR-KU-00200",
+          "first": 1,
+          "last": 17,
+          "heading": "Producto"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0088",
+      "path": "doc/product/product-roadmap.rst",
+      "title": "Hoja de ruta técnica",
+      "units": [
+        {
+          "id": "XPR-KU-00201",
+          "first": 1,
+          "last": 30,
+          "heading": "Hoja de ruta técnica"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0089",
+      "path": "doc/product/vision.rst",
+      "title": "Identidad y alcance del producto",
+      "units": [
+        {
+          "id": "XPR-KU-00202",
+          "first": 1,
+          "last": 13,
+          "heading": "Identidad y alcance del producto"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0090",
+      "path": "doc/project-management/agent-coordination.rst",
+      "title": "Coordinación de agentes",
+      "units": [
+        {
+          "id": "XPR-KU-00203",
+          "first": 1,
+          "last": 32,
+          "heading": "Coordinación de agentes"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0091",
+      "path": "doc/project-management/compliance-matrix.rst",
+      "title": "Matriz de cumplimiento operativo",
+      "units": [
+        {
+          "id": "XPR-KU-00204",
+          "first": 1,
+          "last": 30,
+          "heading": "Matriz de cumplimiento operativo"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0092",
+      "path": "doc/project-management/continuity-plan.rst",
+      "title": "Plan de continuidad",
+      "units": [
+        {
+          "id": "XPR-KU-00205",
+          "first": 1,
+          "last": 15,
+          "heading": "Plan de continuidad"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0093",
+      "path": "doc/project-management/execution-register.rst",
+      "title": "Registro efectivo de ejecución",
+      "units": [
+        {
+          "id": "XPR-KU-00206",
+          "first": 1,
+          "last": 32,
+          "heading": "Registro efectivo de ejecución"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0094",
+      "path": "doc/project-management/governance.rst",
+      "title": "Gobernanza y autoridades",
+      "units": [
+        {
+          "id": "XPR-KU-00207",
+          "first": 1,
+          "last": 13,
+          "heading": "Gobernanza y autoridades"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0095",
+      "path": "doc/project-management/index.rst",
+      "title": "Gestión del proyecto",
+      "units": [
+        {
+          "id": "XPR-KU-00208",
+          "first": 1,
+          "last": 26,
+          "heading": "Gestión del proyecto"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0096",
+      "path": "doc/project-management/lessons-learned/continuous-integration.rst",
+      "title": "Integración continua y cualificación entre Workers",
+      "units": [
+        {
+          "id": "XPR-KU-00209",
+          "first": 1,
+          "last": 31,
+          "heading": "Integración continua y cualificación entre Workers"
+        }
+      ],
+      "management_id": "XPR-LL-0001"
+    },
+    {
+      "id": "XPR-DOC-0097",
+      "path": "doc/project-management/registers/actions/index.rst",
+      "title": "Acciones",
+      "units": [
+        {
+          "id": "XPR-KU-00210",
+          "first": 1,
+          "last": 14,
+          "heading": "Acciones"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0098",
+      "path": "doc/project-management/registers/actions/xpr-act-0001.rst",
+      "title": "Recuperar delta Desktop auténtico",
+      "units": [
+        {
+          "id": "XPR-KU-00211",
+          "first": 1,
+          "last": 13,
+          "heading": "Recuperar delta Desktop auténtico"
+        }
+      ],
+      "management_id": "XPR-ACT-0001"
+    },
+    {
+      "id": "XPR-DOC-0099",
+      "path": "doc/project-management/registers/assumptions/index.rst",
+      "title": "Supuestos",
+      "units": [
+        {
+          "id": "XPR-KU-00212",
+          "first": 1,
+          "last": 14,
+          "heading": "Supuestos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0100",
+      "path": "doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+      "title": "Disponibilidad de los originales",
+      "units": [
+        {
+          "id": "XPR-KU-00213",
+          "first": 1,
+          "last": 13,
+          "heading": "Disponibilidad de los originales"
+        }
+      ],
+      "management_id": "XPR-ASM-0001"
+    },
+    {
+      "id": "XPR-DOC-0101",
+      "path": "doc/project-management/registers/changes/index.rst",
+      "title": "Cambios",
+      "units": [
+        {
+          "id": "XPR-KU-00214",
+          "first": 1,
+          "last": 14,
+          "heading": "Cambios"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0102",
+      "path": "doc/project-management/registers/changes/xpr-chg-0001.rst",
+      "title": "Índice de conocimiento modular",
+      "units": [
+        {
+          "id": "XPR-KU-00215",
+          "first": 1,
+          "last": 13,
+          "heading": "Índice de conocimiento modular"
+        }
+      ],
+      "management_id": "XPR-CHG-0001"
+    },
+    {
+      "id": "XPR-DOC-0103",
+      "path": "doc/project-management/registers/decisions/index.rst",
+      "title": "Decisiones",
+      "units": [
+        {
+          "id": "XPR-KU-00216",
+          "first": 1,
+          "last": 14,
+          "heading": "Decisiones"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0104",
+      "path": "doc/project-management/registers/decisions/xpr-dec-0001.rst",
+      "title": "Identidad persistente y raíz documental",
+      "units": [
+        {
+          "id": "XPR-KU-00217",
+          "first": 1,
+          "last": 13,
+          "heading": "Identidad persistente y raíz documental"
+        }
+      ],
+      "management_id": "XPR-DEC-0001"
+    },
+    {
+      "id": "XPR-DOC-0105",
+      "path": "doc/project-management/registers/index.rst",
+      "title": "Registros de gestión",
+      "units": [
+        {
+          "id": "XPR-KU-00218",
+          "first": 1,
+          "last": 22,
+          "heading": "Registros de gestión"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0106",
+      "path": "doc/project-management/registers/issues/index.rst",
+      "title": "Impedimentos",
+      "units": [
+        {
+          "id": "XPR-KU-00219",
+          "first": 1,
+          "last": 14,
+          "heading": "Impedimentos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0107",
+      "path": "doc/project-management/registers/issues/xpr-iss-0001.rst",
+      "title": "Delta Desktop no recuperado",
+      "units": [
+        {
+          "id": "XPR-KU-00220",
+          "first": 1,
+          "last": 13,
+          "heading": "Delta Desktop no recuperado"
+        }
+      ],
+      "management_id": "XPR-ISS-0001"
+    },
+    {
+      "id": "XPR-DOC-0108",
+      "path": "doc/project-management/registers/lesson-applications/index.rst",
+      "title": "Aplicaciones de lecciones",
+      "units": [
+        {
+          "id": "XPR-KU-00221",
+          "first": 1,
+          "last": 17,
+          "heading": "Aplicaciones de lecciones"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0109",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+      "title": "Continuidad de actividades independientes",
+      "units": [
+        {
+          "id": "XPR-KU-00222",
+          "first": 1,
+          "last": 17,
+          "heading": "Continuidad de actividades independientes"
+        }
+      ],
+      "management_id": "XPR-LA-0001"
+    },
+    {
+      "id": "XPR-DOC-0110",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+      "title": "De candidatos a contratos ejecutados",
+      "units": [
+        {
+          "id": "XPR-KU-00223",
+          "first": 1,
+          "last": 17,
+          "heading": "De candidatos a contratos ejecutados"
+        }
+      ],
+      "management_id": "XPR-LA-0002"
+    },
+    {
+      "id": "XPR-DOC-0111",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+      "title": "Recuperación del candidato documental",
+      "units": [
+        {
+          "id": "XPR-KU-00224",
+          "first": 1,
+          "last": 17,
+          "heading": "Recuperación del candidato documental"
+        }
+      ],
+      "management_id": "XPR-LA-0003"
+    },
+    {
+      "id": "XPR-DOC-0112",
+      "path": "doc/project-management/registers/lessons-learned/index.rst",
+      "title": "Lecciones aprendidas",
+      "units": [
+        {
+          "id": "XPR-KU-00225",
+          "first": 1,
+          "last": 17,
+          "heading": "Lecciones aprendidas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0113",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+      "title": "Impedimentos parciales",
+      "units": [
+        {
+          "id": "XPR-KU-00226",
+          "first": 1,
+          "last": 19,
+          "heading": "Impedimentos parciales"
+        }
+      ],
+      "management_id": "XPR-LL-0002"
+    },
+    {
+      "id": "XPR-DOC-0114",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+      "title": "Preparación y ejecución efectiva",
+      "units": [
+        {
+          "id": "XPR-KU-00227",
+          "first": 1,
+          "last": 19,
+          "heading": "Preparación y ejecución efectiva"
+        }
+      ],
+      "management_id": "XPR-LL-0003"
+    },
+    {
+      "id": "XPR-DOC-0115",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+      "title": "Persistencia y recuperación incremental",
+      "units": [
+        {
+          "id": "XPR-KU-00228",
+          "first": 1,
+          "last": 19,
+          "heading": "Persistencia y recuperación incremental"
+        }
+      ],
+      "management_id": "XPR-LL-0004"
+    },
+    {
+      "id": "XPR-DOC-0116",
+      "path": "doc/project-management/registers/risks/index.rst",
+      "title": "Riesgos",
+      "units": [
+        {
+          "id": "XPR-KU-00229",
+          "first": 1,
+          "last": 14,
+          "heading": "Riesgos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0117",
+      "path": "doc/project-management/registers/risks/xpr-rsk-0001.rst",
+      "title": "Ausencia de árboles de ejecución",
+      "units": [
+        {
+          "id": "XPR-KU-00230",
+          "first": 1,
+          "last": 13,
+          "heading": "Ausencia de árboles de ejecución"
+        }
+      ],
+      "management_id": "XPR-RSK-0001"
+    },
+    {
+      "id": "XPR-DOC-0118",
+      "path": "doc/project-management/repository-branches.rst",
+      "title": "Ramas y continuidad Git",
+      "units": [
+        {
+          "id": "XPR-KU-00231",
+          "first": 1,
+          "last": 15,
+          "heading": "Ramas y continuidad Git"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0119",
+      "path": "doc/project-management/risk-list.rst",
+      "title": "Registro de riesgos técnicos",
+      "units": [
+        {
+          "id": "XPR-KU-00232",
+          "first": 1,
+          "last": 36,
+          "heading": "Registro de riesgos técnicos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0120",
+      "path": "doc/project-management/succession/x01-add0001-confirmation.rst",
+      "title": "Confirmación dirigida ADD-0001",
+      "units": [
+        {
+          "id": "XPR-KU-00233",
+          "first": 1,
+          "last": 19,
+          "heading": "Confirmación dirigida ADD-0001"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0121",
+      "path": "doc/project-management/succession/x01-roku-confirmation.rst",
+      "title": "Confirmación bilateral X01 — coord-0011",
+      "units": [
+        {
+          "id": "XPR-KU-00234",
+          "first": 1,
+          "last": 19,
+          "heading": "Confirmación bilateral X01 — coord-0011"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0122",
+      "path": "doc/project_manager/continuity/verify.rst",
+      "title": "Verificación independiente",
+      "units": [
+        {
+          "id": "XPR-KU-00235",
+          "first": 1,
+          "last": 99,
+          "heading": "Verificación independiente"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0123",
+      "path": "doc/project_manager/dashboard.rst",
+      "title": "Actividades al 12 de diciembre de 2026",
+      "units": [
+        {
+          "id": "XPR-KU-00236",
+          "first": 1,
+          "last": 3,
+          "heading": "Actividades al 12 de diciembre de 2026"
+        },
+        {
+          "id": "XPR-KU-00237",
+          "first": 4,
+          "last": 11,
+          "heading": "Base de trabajo"
+        },
+        {
+          "id": "XPR-KU-00238",
+          "first": 12,
+          "last": 30,
+          "heading": "Entregas verificables"
+        },
+        {
+          "id": "XPR-KU-00239",
+          "first": 31,
+          "last": 48,
+          "heading": "Pendientes por responsable"
+        },
+        {
+          "id": "XPR-KU-00240",
+          "first": 49,
+          "last": 65,
+          "heading": "XPR-INIT-02 · Persistencia y continuidad"
+        },
+        {
+          "id": "XPR-KU-00241",
+          "first": 66,
+          "last": 101,
+          "heading": "XPR-EXEC-01 · Investigación transversal"
+        },
+        {
+          "id": "XPR-KU-00242",
+          "first": 102,
+          "last": 129,
+          "heading": "Cobertura por flujo"
+        },
+        {
+          "id": "XPR-KU-00243",
+          "first": 130,
+          "last": 150,
+          "heading": "XPR-EXEC-02 · Reconstrucción y cualificación"
+        },
+        {
+          "id": "XPR-KU-00244",
+          "first": 151,
+          "last": 175,
+          "heading": "XPR-EXEC-03 · Recuperación y comportamiento"
+        },
+        {
+          "id": "XPR-KU-00245",
+          "first": 176,
+          "last": 227,
+          "heading": "Criterios de XPR-EXEC-03"
+        },
+        {
+          "id": "XPR-KU-00246",
+          "first": 228,
+          "last": 259,
+          "heading": "XPR-EXEC-04 · Reconstrucción semántica"
+        },
+        {
+          "id": "XPR-KU-00247",
+          "first": 260,
+          "last": 277,
+          "heading": "Integración XPR-EXEC-05"
+        },
+        {
+          "id": "XPR-KU-00248",
+          "first": 278,
+          "last": 290,
+          "heading": "XPR-COORD-01 · Integración provisional coord-0003"
+        },
+        {
+          "id": "XPR-KU-00249",
+          "first": 291,
+          "last": 306,
+          "heading": "XPR-COORD-01 · Integración provisional coord-0004"
+        },
+        {
+          "id": "XPR-KU-00250",
+          "first": 307,
+          "last": 320,
+          "heading": "XPR-COORD-01 · Integración provisional coord-0005"
+        },
+        {
+          "id": "XPR-KU-00251",
+          "first": 321,
+          "last": 338,
+          "heading": "XPR-COORD-01 · Integración provisional coord-0006"
+        },
+        {
+          "id": "XPR-KU-00252",
+          "first": 339,
+          "last": 379,
+          "heading": "XPR-COORD-01 · Conciliación documental coord-0007 a coord-0014"
+        },
+        {
+          "id": "XPR-KU-00253",
+          "first": 380,
+          "last": 394,
+          "heading": "Recepción formal coord-0015"
+        },
+        {
+          "id": "XPR-KU-00254",
+          "first": 395,
+          "last": 408,
+          "heading": "Recepción formal coord-0016"
+        },
+        {
+          "id": "XPR-KU-00255",
+          "first": 409,
+          "last": 420,
+          "heading": "Recepción formal coord-0017"
+        },
+        {
+          "id": "XPR-KU-00256",
+          "first": 421,
+          "last": 431,
+          "heading": "Recepción formal coord-0018"
+        },
+        {
+          "id": "XPR-KU-00257",
+          "first": 432,
+          "last": 452,
+          "heading": "Recepción formal coord-0019"
+        },
+        {
+          "id": "XPR-KU-00258",
+          "first": 453,
+          "last": 463,
+          "heading": "Recepción formal coord-0020"
+        },
+        {
+          "id": "XPR-KU-00259",
+          "first": 464,
+          "last": 474,
+          "heading": "Recepción formal coord-0021"
+        },
+        {
+          "id": "XPR-KU-00260",
+          "first": 475,
+          "last": 484,
+          "heading": "Continuidad funcional candidata W01 inc-0012"
+        },
+        {
+          "id": "XPR-KU-00261",
+          "first": 485,
+          "last": 498,
+          "heading": "Recepción formal coord-0022"
+        },
+        {
+          "id": "XPR-KU-00262",
+          "first": 499,
+          "last": 508,
+          "heading": "Recepción de insumos npm coord-0023"
+        },
+        {
+          "id": "XPR-KU-00263",
+          "first": 509,
+          "last": 519,
+          "heading": "Aprovisionamiento npm coord-0024"
+        },
+        {
+          "id": "XPR-KU-00264",
+          "first": 520,
+          "last": 544,
+          "heading": "Recepción formal coord-0025"
+        },
+        {
+          "id": "XPR-KU-00265",
+          "first": 545,
+          "last": 556,
+          "heading": "Recepción formal coord-0027"
+        },
+        {
+          "id": "XPR-KU-00266",
+          "first": 557,
+          "last": 569,
+          "heading": "coord-0028: recepción y prueba privada .NET"
+        },
+        {
+          "id": "XPR-KU-00267",
+          "first": 570,
+          "last": 587,
+          "heading": "Cualificación funcional BUILD-0026-01 (inc-0014)"
+        },
+        {
+          "id": "XPR-KU-00268",
+          "first": 588,
+          "last": 603,
+          "heading": "Adjudicación de Coordinación 0029"
+        },
+        {
+          "id": "XPR-KU-00269",
+          "first": 604,
+          "last": 619,
+          "heading": "Adjudicación de Coordinación 0030"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0124",
+      "path": "doc/project_manager/governance.rst",
+      "title": "Autoridad de Git",
+      "units": [
+        {
+          "id": "XPR-KU-00270",
+          "first": 1,
+          "last": 42,
+          "heading": "Autoridad de Git"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0125",
+      "path": "doc/project_manager/index.rst",
+      "title": "Gestión del proyecto",
+      "units": [
+        {
+          "id": "XPR-KU-00271",
+          "first": 1,
+          "last": 13,
+          "heading": "Gestión del proyecto"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0126",
+      "path": "doc/project_manager/lessons-learned/publication.rst",
+      "title": "L02 · Recuperación entre sesiones",
+      "units": [
+        {
+          "id": "XPR-KU-00272",
+          "first": 1,
+          "last": 29,
+          "heading": "L02 · Recuperación entre sesiones"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0127",
+      "path": "doc/project_manager/lessons-learned/quality.rst",
+      "title": "B-01 y la resolución de nombres",
+      "units": [
+        {
+          "id": "XPR-KU-00273",
+          "first": 1,
+          "last": 80,
+          "heading": "B-01 y la resolución de nombres"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0128",
+      "path": "doc/project_manager/objectives.rst",
+      "title": "Objetivos",
+      "units": [
+        {
+          "id": "XPR-KU-00274",
+          "first": 1,
+          "last": 11,
+          "heading": "Objetivos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0129",
+      "path": "doc/project_manager/repository-management.rst",
+      "title": "Persistencia incremental",
+      "units": [
+        {
+          "id": "XPR-KU-00275",
+          "first": 1,
+          "last": 66,
+          "heading": "Persistencia incremental"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0130",
+      "path": "doc/quality/experiments/index.rst",
+      "title": "Experimentos preservados",
+      "units": [
+        {
+          "id": "XPR-KU-00276",
+          "first": 1,
+          "last": 30,
+          "heading": "Experimentos preservados"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0131",
+      "path": "doc/quality/index.rst",
+      "title": "Calidad",
+      "units": [
+        {
+          "id": "XPR-KU-00277",
+          "first": 1,
+          "last": 18,
+          "heading": "Calidad"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0132",
+      "path": "doc/quality/qualification-register.rst",
+      "title": "Registro de cualificación",
+      "units": [
+        {
+          "id": "XPR-KU-00278",
+          "first": 1,
+          "last": 12,
+          "heading": "Registro de cualificación"
+        },
+        {
+          "id": "XPR-KU-00279",
+          "first": 13,
+          "last": 80,
+          "heading": "Roku: 14 contratos"
+        },
+        {
+          "id": "XPR-KU-00280",
+          "first": 81,
+          "last": 112,
+          "heading": "Build: actividades"
+        },
+        {
+          "id": "XPR-KU-00281",
+          "first": 113,
+          "last": 142,
+          "heading": "Desktop: resultados reportados"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0133",
+      "path": "doc/quality/verification-model.rst",
+      "title": "Modelo de verificación",
+      "units": [
+        {
+          "id": "XPR-KU-00282",
+          "first": 1,
+          "last": 39,
+          "heading": "Modelo de verificación"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0134",
+      "path": "doc/requirements/business-requirements.rst",
+      "title": "Requisitos de negocio recuperables",
+      "units": [
+        {
+          "id": "XPR-KU-00283",
+          "first": 1,
+          "last": 13,
+          "heading": "Requisitos de negocio recuperables"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0135",
+      "path": "doc/requirements/business-rules.rst",
+      "title": "Reglas y restricciones recuperadas",
+      "units": [
+        {
+          "id": "XPR-KU-00284",
+          "first": 1,
+          "last": 36,
+          "heading": "Reglas y restricciones recuperadas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0136",
+      "path": "doc/requirements/failure-conditions.rst",
+      "title": "Condiciones de falla",
+      "units": [
+        {
+          "id": "XPR-KU-00285",
+          "first": 1,
+          "last": 37,
+          "heading": "Condiciones de falla"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0137",
+      "path": "doc/requirements/functional-requirements.rst",
+      "title": "Requisitos funcionales recuperados",
+      "units": [
+        {
+          "id": "XPR-KU-00286",
+          "first": 1,
+          "last": 39,
+          "heading": "Requisitos funcionales recuperados"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0138",
+      "path": "doc/requirements/index.rst",
+      "title": "Requisitos",
+      "units": [
+        {
+          "id": "XPR-KU-00287",
+          "first": 1,
+          "last": 24,
+          "heading": "Requisitos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0139",
+      "path": "doc/requirements/requirements-analysis.rst",
+      "title": "Análisis de requisitos",
+      "units": [
+        {
+          "id": "XPR-KU-00288",
+          "first": 1,
+          "last": 15,
+          "heading": "Análisis de requisitos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0140",
+      "path": "doc/requirements/requirements-classification.rst",
+      "title": "Clasificación de requisitos",
+      "units": [
+        {
+          "id": "XPR-KU-00289",
+          "first": 1,
+          "last": 30,
+          "heading": "Clasificación de requisitos"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0141",
+      "path": "doc/requirements/supplementary-specification.rst",
+      "title": "Especificación complementaria recuperada",
+      "units": [
+        {
+          "id": "XPR-KU-00290",
+          "first": 1,
+          "last": 28,
+          "heading": "Especificación complementaria recuperada"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0142",
+      "path": "doc/requirements/traceability.rst",
+      "title": "Trazabilidad inicial",
+      "units": [
+        {
+          "id": "XPR-KU-00291",
+          "first": 1,
+          "last": 46,
+          "heading": "Trazabilidad inicial"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0143",
+      "path": "doc/requirements/use-case-model.rst",
+      "title": "Modelo de casos de uso recuperados",
+      "units": [
+        {
+          "id": "XPR-KU-00292",
+          "first": 1,
+          "last": 41,
+          "heading": "Modelo de casos de uso recuperados"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0144",
+      "path": "doc/requirements/use-cases/uc-01-catalog.rst",
+      "title": "UC-01 candidato — Consultar catálogo",
+      "units": [
+        {
+          "id": "XPR-KU-00293",
+          "first": 1,
+          "last": 19,
+          "heading": "UC-01 candidato — Consultar catálogo"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0145",
+      "path": "doc/requirements/use-cases/uc-02-playback.rst",
+      "title": "UC-02 candidato — Reproducir contenido",
+      "units": [
+        {
+          "id": "XPR-KU-00294",
+          "first": 1,
+          "last": 19,
+          "heading": "UC-02 candidato — Reproducir contenido"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0146",
+      "path": "doc/requirements/use-cases/uc-03-audio.rst",
+      "title": "UC-03 candidato — Seleccionar pista",
+      "units": [
+        {
+          "id": "XPR-KU-00295",
+          "first": 1,
+          "last": 19,
+          "heading": "UC-03 candidato — Seleccionar pista"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0147",
+      "path": "doc/requirements/use-cases/uc-04-package.rst",
+      "title": "UC-04 candidato — Preparar paquete",
+      "units": [
+        {
+          "id": "XPR-KU-00296",
+          "first": 1,
+          "last": 19,
+          "heading": "UC-04 candidato — Preparar paquete"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0148",
+      "path": "doc/standards/configuration-management.rst",
+      "title": "Gestión de configuración",
+      "units": [
+        {
+          "id": "XPR-KU-00297",
+          "first": 1,
+          "last": 13,
+          "heading": "Gestión de configuración"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0149",
+      "path": "doc/standards/engineering-mechanisms.rst",
+      "title": "Mecanismos de ingeniería",
+      "units": [
+        {
+          "id": "XPR-KU-00298",
+          "first": 1,
+          "last": 13,
+          "heading": "Mecanismos de ingeniería"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0150",
+      "path": "doc/standards/git-branches-commits-and-hooks.rst",
+      "title": "Ramas, commits y hooks",
+      "units": [
+        {
+          "id": "XPR-KU-00299",
+          "first": 1,
+          "last": 13,
+          "heading": "Ramas, commits y hooks"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0151",
+      "path": "doc/standards/index.rst",
+      "title": "Estándares",
+      "units": [
+        {
+          "id": "XPR-KU-00300",
+          "first": 1,
+          "last": 23,
+          "heading": "Estándares"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0152",
+      "path": "doc/standards/references-and-external-research.rst",
+      "title": "Referencias e investigación externa",
+      "units": [
+        {
+          "id": "XPR-KU-00301",
+          "first": 1,
+          "last": 13,
+          "heading": "Referencias e investigación externa"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0153",
+      "path": "doc/standards/requirements-and-modeling.rst",
+      "title": "Requisitos y modelado",
+      "units": [
+        {
+          "id": "XPR-KU-00302",
+          "first": 1,
+          "last": 13,
+          "heading": "Requisitos y modelado"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0154",
+      "path": "doc/standards/rst-representation.rst",
+      "title": "Representación RST",
+      "units": [
+        {
+          "id": "XPR-KU-00303",
+          "first": 1,
+          "last": 13,
+          "heading": "Representación RST"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0155",
+      "path": "doc/standards/templates/flow-evidence.rst",
+      "title": "Plantilla de flujo y evidencia",
+      "units": [
+        {
+          "id": "XPR-KU-00304",
+          "first": 1,
+          "last": 18,
+          "heading": "Plantilla de flujo y evidencia"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0156",
+      "path": "doc/standards/templates/index.rst",
+      "title": "Plantillas metodológicas",
+      "units": [
+        {
+          "id": "XPR-KU-00305",
+          "first": 1,
+          "last": 15,
+          "heading": "Plantillas metodológicas"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0157",
+      "path": "doc/standards/templates/recovered-requirement.rst",
+      "title": "Plantilla de requisito recuperado",
+      "units": [
+        {
+          "id": "XPR-KU-00306",
+          "first": 1,
+          "last": 19,
+          "heading": "Plantilla de requisito recuperado"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0158",
+      "path": "doc/standards/verification-and-evidence.rst",
+      "title": "Verificación y evidencia",
+      "units": [
+        {
+          "id": "XPR-KU-00307",
+          "first": 1,
+          "last": 13,
+          "heading": "Verificación y evidencia"
+        }
+      ],
+      "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0159",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+      "title": "Recuperación de la primera transición",
+      "units": [
+        {
+          "id": "XPR-KU-00308",
+          "first": 1,
+          "last": 22,
+          "heading": "Recuperación de la primera transición"
+        }
+      ],
+      "management_id": "XPR-LA-0004"
+    },
+    {
+      "id": "XPR-DOC-0160",
+      "path": "doc/project-management/registers/status-view.rst",
+      "title": "Vista de estados de gestión",
+      "units": [
+        {
+          "id": "XPR-KU-00309",
+          "first": 1,
+          "last": 105,
+          "heading": "Vista de estados de gestión"
+        }
+      ],
+      "management_id": null
+    }
+  ]
+}
