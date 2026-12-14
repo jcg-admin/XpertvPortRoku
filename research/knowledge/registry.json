@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "704c6d4f8323593088029e18c88fa77bb26c9195",
-  "next_document_id": 162,
-  "next_unit_id": 315,
+  "source_revision": "f6bbebc9c33db9e30f0c74693ce0fc9725eea5c5",
+  "next_document_id": 172,
+  "next_unit_id": 325,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -87,12 +87,12 @@
         {
           "id": "XPR-KU-00006",
           "first": 1,
-          "last": 24,
+          "last": 26,
           "heading": "Análisis"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0007",
@@ -207,12 +207,12 @@
         {
           "id": "XPR-KU-00014",
           "first": 1,
-          "last": 43,
+          "last": 44,
           "heading": "Arquitectura"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0015",
@@ -2838,12 +2838,12 @@
         {
           "id": "XPR-KU-00277",
           "first": 1,
-          "last": 24,
+          "last": 25,
           "heading": "Calidad"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0132",
@@ -2961,12 +2961,12 @@
         {
           "id": "XPR-KU-00287",
           "first": 1,
-          "last": 27,
+          "last": 28,
           "heading": "Requisitos"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "id": "XPR-DOC-0139",
@@ -3336,6 +3336,156 @@
         }
       ],
       "management_id": null
+    },
+    {
+      "id": "XPR-DOC-0162",
+      "path": "doc/analysis/portal-operations.rst",
+      "title": "NET-03 — Operaciones y consumidores",
+      "units": [
+        {
+          "id": "XPR-KU-00315",
+          "first": 1,
+          "last": 28,
+          "heading": "NET-03 — Operaciones y consumidores"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0163",
+      "path": "doc/analysis/portal-session.rst",
+      "title": "NET-05 — Ciclo de vida de sesión",
+      "units": [
+        {
+          "id": "XPR-KU-00316",
+          "first": 1,
+          "last": 31,
+          "heading": "NET-05 — Ciclo de vida de sesión"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0164",
+      "path": "doc/architecture/portal-api/configuration.rst",
+      "title": "NET-02 — Configuración del Portal",
+      "units": [
+        {
+          "id": "XPR-KU-00317",
+          "first": 1,
+          "last": 26,
+          "heading": "NET-02 — Configuración del Portal"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0165",
+      "path": "doc/architecture/portal-api/diagrams.rst",
+      "title": "NET-09 — Vistas UML del Portal",
+      "units": [
+        {
+          "id": "XPR-KU-00318",
+          "first": 1,
+          "last": 24,
+          "heading": "NET-09 — Vistas UML del Portal"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0166",
+      "path": "doc/architecture/portal-api/external-destinations.rst",
+      "title": "NET-01 — Destinos externos y procedencia",
+      "units": [
+        {
+          "id": "XPR-KU-00319",
+          "first": 1,
+          "last": 46,
+          "heading": "NET-01 — Destinos externos y procedencia"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0167",
+      "path": "doc/architecture/portal-api/host-selection.rst",
+      "title": "NET-04 — Selección y recuperación de servidores",
+      "units": [
+        {
+          "id": "XPR-KU-00320",
+          "first": 1,
+          "last": 33,
+          "heading": "NET-04 — Selección y recuperación de servidores"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0168",
+      "path": "doc/architecture/portal-api/index.rst",
+      "title": "Portal API, External Services and Session Lifecycle",
+      "units": [
+        {
+          "id": "XPR-KU-00321",
+          "first": 1,
+          "last": 28,
+          "heading": "Portal API, External Services and Session Lifecycle"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0169",
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "title": "NET-06 — OTA, configuración y sesión",
+      "units": [
+        {
+          "id": "XPR-KU-00322",
+          "first": 1,
+          "last": 26,
+          "heading": "NET-06 — OTA, configuración y sesión"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0170",
+      "path": "doc/quality/portal-contracts.rst",
+      "title": "NET-08 — Contratos de comunicación simulada",
+      "units": [
+        {
+          "id": "XPR-KU-00323",
+          "first": 1,
+          "last": 39,
+          "heading": "NET-08 — Contratos de comunicación simulada"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
+    },
+    {
+      "id": "XPR-DOC-0171",
+      "path": "doc/requirements/portal-trust.rst",
+      "title": "NET-07 — Fronteras de confianza y datos",
+      "units": [
+        {
+          "id": "XPR-KU-00324",
+          "first": 1,
+          "last": 34,
+          "heading": "NET-07 — Fronteras de confianza y datos"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
     }
   ]
 }
