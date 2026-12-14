@@ -1,0 +1,10 @@
+test_approval_bound_to_exact_lot_bytes (__main__.OperationBoundaries.test_approval_bound_to_exact_lot_bytes) ... ok
+test_check_only_does_not_grant_host_installation (__main__.OperationBoundaries.test_check_only_does_not_grant_host_installation) ... ok
+test_internal_license_not_activation (__main__.OperationBoundaries.test_internal_license_not_activation) ... ok
+test_mutation_during_profile_probe_no_destination (__main__.OperationBoundaries.test_mutation_during_profile_probe_no_destination) ... ok
+test_stage_mutation_before_private_copy (__main__.OperationBoundaries.test_stage_mutation_before_private_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

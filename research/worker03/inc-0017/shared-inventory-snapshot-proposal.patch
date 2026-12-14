@@ -1,0 +1,184 @@
+--- a/build/toolchain/acquire_x02.py
++++ b/build/toolchain/acquire_x02.py
+@@ -5,6 +5,7 @@
+ import os
+ import stat
+ from contextlib import contextmanager
++from dataclasses import dataclass
+ import pathlib
+ import subprocess
+ import tempfile
+@@ -127,6 +128,40 @@
+             yield stream
+ 
+ 
++@dataclass(frozen=True)
++class InventorySnapshot:
++    """Identidad e interpretación de una única secuencia de bytes."""
++    path: pathlib.Path
++    raw: bytes
++
++    @property
++    def digest(self):
++        return hashlib.sha256(self.raw).hexdigest()
++
++    def document(self):
++        # Devuelve una nueva estructura: un consumidor no altera al siguiente.
++        plan = parse_inventory(self.raw)
++        selected(plan, ['all'])
++        return plan
++
++    def assert_current(self):
++        try:
++            with open_original(self.path.parent, self.path.name) as stream:
++                current = stream.read()
++        except OSError as error:
++            raise ValueError('Inventario modificado o no disponible') from error
++        if current != self.raw:
++            raise ValueError('Inventario modificado durante operación')
++
++
++def read_inventory(path):
++    path = pathlib.Path(path).absolute()
++    with open_original(path.parent, path.name) as stream:
++        snapshot = InventorySnapshot(path, stream.read())
++    snapshot.document()
++    return snapshot
++
++
+ def verify(row, root):
+     try:
+         with open_original(root, row['file']) as stream:
+@@ -187,9 +222,9 @@
+     p.add_argument('lots', nargs='+')
+     p.add_argument('--report', required=True, type=pathlib.Path)
+     args = p.parse_args()
+-    plan_bytes = args.plan.read_bytes()
+-    plan = parse_inventory(plan_bytes)
+-    plan_digest = hashlib.sha256(plan_bytes).hexdigest()
++    snapshot = read_inventory(args.plan)
++    plan = snapshot.document()
++    plan_digest = snapshot.digest
+     root = args.payload.absolute()
+     rows = selected(plan, args.lots)
+     results = []
+@@ -203,12 +238,7 @@
+             results.append({'file': row['file'], 'status': 'failed',
+                             'error': str(error)})
+     # Vincula el recibo a los mismos bytes que se interpretaron.
+-    try:
+-        unchanged = args.plan.read_bytes() == plan_bytes
+-    except FileNotFoundError:
+-        unchanged = False
+-    if not unchanged:
+-        raise ValueError('Inventario modificado durante recepción')
++    snapshot.assert_current()
+     report = {'plan_sha256': plan_digest, 'lots': args.lots,
+               'required': len(rows), 'verified': sum(
+                   r['status'] == 'verified_bytes_only' for r in results),
+--- a/build/toolchain/offline_provision.py
++++ b/build/toolchain/offline_provision.py
+@@ -13,7 +13,8 @@
+ import tempfile
+ import zipfile
+ 
+-from acquire_x02 import open_original, safe_path, selected, sha, verify
++from acquire_x02 import (open_original, read_inventory, safe_path, selected,
++                         sha, verify)
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ PLAN = ROOT / 'build/toolchain/x02-lots.json'
+@@ -102,9 +103,11 @@
+ 
+ 
+ @contextmanager
+-def verified_stage(plan, lot, payload, approval, plan_hash):
++def verified_stage(plan, lot, payload, approval, plan_hash, *, snapshot=None):
+     """Copia a un área privada y reverifica los bytes antes de consumirlos."""
+     rows = check_lot(plan, lot, payload, approval, plan_hash, auxiliary=True)
++    if snapshot is not None:
++        snapshot.assert_current()
+     with tempfile.TemporaryDirectory(prefix='xpr-verified-') as directory:
+         stage = Path(directory)
+         for row in rows:
+@@ -114,6 +117,8 @@
+                 with dest.open('xb') as copied:
+                     shutil.copyfileobj(original, copied)
+         check_lot(plan, lot, stage, approval, plan_hash, auxiliary=True)
++        if snapshot is not None:
++            snapshot.assert_current()
+         yield stage
+ 
+ 
+@@ -394,15 +399,22 @@
+     return result
+ 
+ 
+-def provision(lot, payload, approval, dest, profile='historical'):
++def provision(lot, payload, approval, dest, profile='historical', *,
++              snapshot=None):
+     host = check_host_approval(lot, approval)
++    snapshot = snapshot if snapshot is not None else read_inventory(PLAN)
++    if snapshot.path != PLAN.absolute():
++        raise ValueError('Ruta de inventario incorrecta')
++    snapshot.assert_current()
++    plan = snapshot.document()
++    rows = check_lot(plan, lot, payload, approval, snapshot.digest)
++    snapshot.assert_current()
+     admit_profile(lot, approval, profile)
+     if os.uname().sysname != 'Linux' or os.uname().machine != 'x86_64':
+         raise ValueError('Plataforma no autorizada')
+     if platform.libc_ver()[0] != 'glibc':
+         raise ValueError('ABI glibc requerida')
+-    plan = json.loads(PLAN.read_bytes())
+-    rows = check_lot(plan, lot, payload, approval, sha(PLAN))
++    snapshot.assert_current()
+     # No reutilizar instalaciones ni permitir su modificación parcial.
+     if dest.exists() or dest.is_symlink():
+         raise ValueError('El destino debe ser nuevo')
+@@ -415,8 +427,10 @@
+         require_version(['python3.12', '--version'], 'Python 3.12.14')
+         require_version(['uv', '--version'], 'uv 0.13.9')
+         auxiliary = auxiliary_wheel(plan, lot)
+-        check_lot(plan, lot, payload, approval, sha(PLAN), auxiliary=True)
++        check_lot(plan, lot, payload, approval, snapshot.digest, auxiliary=True)
++        snapshot.assert_current()
+         verify_wheel_tags(rows, auxiliary, payload, host['tools']['python3.12']['path'])
++        snapshot.assert_current()
+         dest.mkdir(parents=True)
+         req = dest / 'requirements.txt'
+         req.write_text(''.join(f"{r['package']}=={r['version']} "
+@@ -458,6 +472,7 @@
+         print('XPR_NET48=' + str(dest / 'net48.nupkg'))
+     elif lot == 'ilspy':
+         require_version(['dotnet', '--version'], '8.0.428')
++        snapshot.assert_current()
+         if dest.is_relative_to(ROOT):
+             raise ValueError('ILSpy requiere custodia fuera del repositorio')
+         dest.mkdir(mode=0o700, parents=True)
+@@ -506,15 +521,20 @@
+     p.add_argument('--profile', choices=['historical', OP_NODE], default='historical')
+     args = p.parse_args()
+     approval = load_approval(args.approval, args.approval_sha256)
++    snapshot = read_inventory(PLAN)
++    plan = snapshot.document()
+     if args.check_only:
+-        rows = check_lot(json.loads(PLAN.read_bytes()), args.lot,
+-                         args.payload.absolute(), approval, sha(PLAN))
++        rows = check_lot(plan, args.lot, args.payload.absolute(),
++                         approval, snapshot.digest)
++        snapshot.assert_current()
+         print(f'{len(rows)} distribuciones verificadas y autorizadas; sin instalar')
+     else:
+-        plan = json.loads(PLAN.read_bytes())
++        snapshot.assert_current()
+         with verified_stage(plan, args.lot, args.payload.absolute(),
+-                            approval, sha(PLAN)) as stage:
+-            provision(args.lot, stage, approval, args.dest.absolute(), args.profile)
++                            approval, snapshot.digest, snapshot=snapshot) as stage:
++            snapshot.assert_current()
++            provision(args.lot, stage, approval, args.dest.absolute(), args.profile,
++                      snapshot=snapshot)
+ 
+ 
+ if __name__ == '__main__':

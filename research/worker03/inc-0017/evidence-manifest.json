@@ -1,0 +1,94 @@
+{
+  "entries": [
+    {
+      "path": "acquisition-attempts.json",
+      "size_bytes": 33185,
+      "sha256": "e9a51b249345aae17be098f6459415287d3260574c8b5c2dd9282c92f3b2b5b6"
+    },
+    {
+      "path": "activities.json",
+      "size_bytes": 1134,
+      "sha256": "9b48ca65b2108150368e0a8eed4d3f736f293b8cc524d6e7f2867193807c81bb"
+    },
+    {
+      "path": "consumer-boundaries.json",
+      "size_bytes": 1710,
+      "sha256": "8e6cceaf2ff705f4678c1e3a7bd38e3fc2c5a7608c8937f1a078012ef2a87db6"
+    },
+    {
+      "path": "consumer-green-final.log",
+      "size_bytes": 896,
+      "sha256": "e8cd092e666762f9cb4f74ebc6a807354ae9a4082013ccbaddc65d2451ddb2d9"
+    },
+    {
+      "path": "consumer-green.log",
+      "size_bytes": 896,
+      "sha256": "2a03c875b07d0f67e56ce5dc6034156eede8a141616a2627e6993eae09c59750"
+    },
+    {
+      "path": "consumer-red.exit",
+      "size_bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "consumer-red.log",
+      "size_bytes": 5515,
+      "sha256": "5fe79f9a57c48374f89f5fb0082d1e2e58214f9706c99235a79a9851ee4130a7"
+    },
+    {
+      "path": "historical-final.log",
+      "size_bytes": 6023,
+      "sha256": "7dae2b8f143f883f85b7aeabfebbb80d47e615f502ce292319beedcafa6b9ee5"
+    },
+    {
+      "path": "historical-regression.log",
+      "size_bytes": 6023,
+      "sha256": "84a19cb2ece46e55e4025eb2e860121e20eae0f809ea59d95cb93f5e486438a1"
+    },
+    {
+      "path": "json-regression.log",
+      "size_bytes": 1212,
+      "sha256": "706a4e4fdfe88c4fbb09cc25ea2157945bd342268d5bdc25bcc3a251fbe785a7"
+    },
+    {
+      "path": "membership-regression.log",
+      "size_bytes": 733,
+      "sha256": "82edb6e0b04566ffaa50a23c050a283c1db40fc0924561ab7d21d82512ba81d6"
+    },
+    {
+      "path": "operation-boundaries.log",
+      "size_bytes": 718,
+      "sha256": "34d4acfb2cbc67a19d37638266019c4555ace618e5e4c32510e9a99656d5a8d2"
+    },
+    {
+      "path": "proposal-chain.json",
+      "size_bytes": 2175,
+      "sha256": "be500b3cffda851c15f93bb475c496717d4c10a677487919297464731a954f13"
+    },
+    {
+      "path": "receipt-regression.log",
+      "size_bytes": 394,
+      "sha256": "2f8bcf645aa15605003a6d8083963900b56aa6d913803d40b2758a7498bc56ca"
+    },
+    {
+      "path": "report.rst",
+      "size_bytes": 2051,
+      "sha256": "aa9944a494ed147cc97dae672cc234bf8bcd6909ae24bd23059d004b718ff577"
+    },
+    {
+      "path": "shared-inventory-snapshot-proposal.patch",
+      "size_bytes": 7342,
+      "sha256": "119a02e4af916e6c1ecf2ff22f108de73c52a41eb35b96694a152221c783a2c4"
+    },
+    {
+      "path": "test_consumer_snapshot.py",
+      "size_bytes": 5362,
+      "sha256": "c9ab354c190d27f95339e0036b7dffdf98ac58c0157977459466d2b7d0e54f14"
+    },
+    {
+      "path": "test_operation_boundaries.py",
+      "size_bytes": 3297,
+      "sha256": "7750b5c611b13d89f0f482a53f4e202437c08d60f1c74fd695ee04b5123fe3f5"
+    }
+  ]
+}

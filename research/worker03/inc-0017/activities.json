@@ -1,0 +1,49 @@
+{
+  "assignment": "XPR-W03-A0001",
+  "instruction": "XPR-COORD-W03-QUALIFICATION-0002 1.0.0",
+  "parent": "worker-03-inc-0016",
+  "activities": {
+    "BLD-01": {
+      "state": "partial_candidate",
+      "operation_boundary_pass": 5
+    },
+    "BLD-02": {
+      "state": "partial_candidate",
+      "red_failures": 6,
+      "red_pass": 2,
+      "green": 8,
+      "historical_pass": 54,
+      "json_pass": 15,
+      "membership_pass": 6,
+      "receipt_pass": 3,
+      "total_final_pass": 91
+    },
+    "BLD-03": {
+      "historical_verified": 250,
+      "remaining": 37,
+      "exact_notices_pending": 6,
+      "new_originals": 0
+    },
+    "BLD-04": {
+      "state": "P0_blocked_acquisition",
+      "priority": 30,
+      "download_attempts": 2,
+      "not_individually_attempted": 28,
+      "new_originals": 0,
+      "new_renders": 0,
+      "new_sphinx_builds": 0
+    }
+  },
+  "limits": {
+    "Q01": "partial",
+    "Q02": "partial",
+    "Q03": "partial",
+    "X01": "disabled",
+    "X02": "open_P0",
+    "X03": "open",
+    "W03_C5_04": "open",
+    "canonical": false,
+    "shared_activation": false,
+    "policy_changed": false
+  }
+}

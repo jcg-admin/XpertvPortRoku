@@ -1,0 +1,13 @@
+test_change_after_stage (__main__.ConsumerSnapshotTests.test_change_after_stage) ... ok
+test_change_before_check (__main__.ConsumerSnapshotTests.test_change_before_check) ... ok
+test_direct_provision_checks_before_profile_probe (__main__.ConsumerSnapshotTests.test_direct_provision_checks_before_profile_probe) ... ok
+test_duplicate_nested_stage (__main__.ConsumerSnapshotTests.test_duplicate_nested_stage) ... ok
+test_duplicate_root_check (__main__.ConsumerSnapshotTests.test_duplicate_root_check) ... ok
+test_same_rejection_as_receiver (__main__.ConsumerSnapshotTests.test_same_rejection_as_receiver) ... ok
+test_stable_check (__main__.ConsumerSnapshotTests.test_stable_check) ... ok
+test_stable_stage_uses_private_copy (__main__.ConsumerSnapshotTests.test_stable_stage_uses_private_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK

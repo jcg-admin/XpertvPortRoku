@@ -1,0 +1,24 @@
+{
+  "state": "candidate_only",
+  "responsibilities": {
+    "acquire_x02.main": "read_inventory -> document -> selected -> verify/acquire -> assert_current -> report",
+    "offline_provision.main.check_only": "load_approval -> read_inventory -> check_lot -> assert_current -> print",
+    "offline_provision.main.staging": "read_inventory -> check_lot -> assert_current -> temporary stage -> verify stage -> assert_current -> provision with same snapshot",
+    "offline_provision.provision": "check_host_approval -> snapshot identity -> check_lot -> assert_current -> admit_profile -> assert_current -> consumer branch; additional checks for python and ilspy",
+    "native_activation.exports": "independent activation records, qualified evidence, profile, executable and tree; no direct inventory parsing"
+  },
+  "permissions": {
+    "internal_use": "check_lot disposition + notice and exact hash",
+    "redistribution": "not tested or granted; separate authority",
+    "host": "check_host_approval compares host identity",
+    "installation": "host disposition approved_for_installation and consumer prerequisites",
+    "activation": "native_activation qualified_for_activation; independent authority"
+  },
+  "limits": [
+    "Synthetic fixtures and test doubles; no actual tool execution.",
+    "Snapshot observations do not prevent all TOCTOU, including changes after final check or ABA.",
+    "Low-level check_lot and verified_stage direct APIs accept caller-provided plan/hash; not standalone authority.",
+    "Direct provision can consume caller-provided payload without CLI staging; future qualification required.",
+    "Explicit operation field remains candidate, no common authority modification."
+  ]
+}
