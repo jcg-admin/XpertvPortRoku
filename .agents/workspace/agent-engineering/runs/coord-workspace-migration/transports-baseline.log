@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/coord-workspace-migration/portal-replay/research/transports.py", line 73, in <module>
+    raise ValueError("Catálogo de transportes desactualizado")
+ValueError: Catálogo de transportes desactualizado

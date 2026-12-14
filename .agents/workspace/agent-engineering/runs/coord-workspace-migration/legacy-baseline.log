@@ -1,0 +1,36 @@
+....FF..
+======================================================================
+FAIL: test_node_path_substitution (test_legacy_interfaces.Legacy.test_node_path_substitution)
+----------------------------------------------------------------------
+ValueError: Entorno Node heredado no autorizado
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/coord-workspace-migration/portal-replay/build/toolchain/test_legacy_interfaces.py", line 55, in test_node_path_substitution
+    with self.assertRaisesRegex(ValueError,'resolución PATH'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "resolución PATH" does not match "Entorno Node heredado no autorizado"
+
+======================================================================
+FAIL: test_real_path_activation_and_stale_variables (test_legacy_interfaces.Legacy.test_real_path_activation_and_stale_variables)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/coord-workspace-migration/portal-replay/build/toolchain/test_legacy_interfaces.py", line 76, in test_real_path_activation_and_stale_variables
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/coord-workspace-migration/portal-replay/build/toolchain/native_activation.py", line 148, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/xpr-recovery/coord-workspace-migration/portal-replay/build/toolchain/native_activation.py", line 141, in main
+    output = exports(approval)
+  File "/mnt/data/xpr-recovery/coord-workspace-migration/portal-replay/build/toolchain/native_activation.py", line 25, in exports
+    raise ValueError('Entorno Node heredado no autorizado')
+ValueError: Entorno Node heredado no autorizado
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.517s
+
+FAILED (failures=2)

@@ -7,7 +7,7 @@
       "id": "WSP-01",
       "pbi_id": "XPR-PLN-PBI-0002",
       "title": "Inventario integral",
-      "status": "partial_candidate",
+      "status": "inventory_complete",
       "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
     },
     {
@@ -28,7 +28,7 @@
       "id": "WSP-04",
       "pbi_id": "XPR-PLN-PBI-0003",
       "title": "Esquema común",
-      "status": "partial_candidate",
+      "status": "refinement",
       "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
     },
     {
@@ -143,5 +143,17 @@
       "status": "partial_candidate",
       "acceptance": "Verificar el producto correspondiente sin modificar autoridades, perder identidades o omitir dependencias."
     }
-  ]
+  ],
+  "migration_control": {
+    "original_files": 2309,
+    "relocated_files": 1666,
+    "remaining_files": 643,
+    "disposition": "partial_candidate; no new worker dispatch",
+    "evidence_refs": [
+      ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-regression-disposition.json"
+    ]
+  }
 }
