@@ -1,0 +1,262 @@
+{
+  "task": "XPR-TSK-ASIS-R04-02",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "worker_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "semantic_obligations_candidate": [
+    "SEM-05"
+  ],
+  "findings": [
+    {
+      "id": "DUR-04",
+      "claim": "FetchVodRange crea transferencia, temporal por identidad y puerto; reemplaza Range heredado, ejecuta ReadVodRange y llama DeleteFile al retorno. ReadVodRange solicita AsyncCancel al agotar espera o detectar cancelled después de wait; salida normal y rechazos tempranos no prueban borrado.",
+      "kind": "static",
+      "evidence_refs": [
+        "DUR-H13"
+      ],
+      "limit": "DeleteFile sin comprobar éxito; no se demuestra limpieza si STOP interrumpe ejecución ni cota de escritura antes de 206.",
+      "next": "Medir temporales, cancelación de transferencia y cleanup en plataforma autorizada.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange"
+      ]
+    },
+    {
+      "id": "DUR-05",
+      "claim": "StartVodDurTask retira anterior, crea nodo con generation, URL/cabeceras y observa duration. StopVodDurTask desobserva, marca cancelled, solicita STOP y limpia referencia. OnVodDurDone requiere nodo y generation vigentes, y duración >60 para actualizar estado.",
+      "kind": "static",
+      "evidence_refs": [
+        "DUR-OLD",
+        "DUR-H13"
+      ],
+      "limit": "La exclusión de callback retirado no garantiza terminación física o borrado.",
+      "next": "Separar finalización de transferencia, recurso temporal y efecto de UI.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartVodDurTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopVodDurTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVodDurDone"
+      ]
+    },
+    {
+      "id": "DUR-06",
+      "claim": "H08 cancelación antes de admisión rechaza la muestra con una llamada AsyncCancel en el doble; H06/H10 rechazan 200 y tamaño excesivo después de la respuesta. El tamaño máximo observado del archivo no limita bytes escritos antes de recibir el evento.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "DUR-H13"
+      ],
+      "limit": "No se mide disco o socket real ni detención forzada.",
+      "next": "Proponer control con recurso inicial, solicitud de cancelación y comprobación independiente de ausencia de temporal.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange"
+      ]
+    }
+  ],
+  "source_localizers": {
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "FetchVodRange",
+      "lines": [
+        31,
+        52
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "fe45d1fca7c042c823fd64371a133adee2fa0d7d0e6071b1f20bffa96db53ab0",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "ReadVodRange",
+      "lines": [
+        54,
+        93
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "ac0352a8c1cd22e72016acf4a0d7228d54b759d754485700eff033225f1f5e23",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartVodDurTask": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StartVodDurTask",
+      "lines": [
+        973,
+        983
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "e664fa948cbf0eab15e902cc2570f6772ac6656bdc481cfe718cc07851eb4042",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopVodDurTask": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopVodDurTask",
+      "lines": [
+        984,
+        991
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "afcfdd5b78ed616e1e6bafdfdc4dc92fc9b9fb8eb6c440eab8e38fd7e8533df1",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVodDurDone": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnVodDurDone",
+      "lines": [
+        992,
+        1005
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "773c18529b666bf187061eb7be1c81103733f085286ea771dcdaf4022087aef1",
+      "baseline_match_declared": true
+    }
+  },
+  "historical_evidence": [
+    {
+      "id": "DUR-H13",
+      "path": "research/worker01/inc-0015/green/header-results.json",
+      "selector": "H06, H08, H10",
+      "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "sha256": "21e07f7c8d279d5fd75f95deac1cf3b9e2132b7cb869414f6ae196add4442a75",
+      "bytes": 4051,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-OLD",
+      "path": "research/worker01/inc-0013/qualification.rst",
+      "selector": "R04: no cancelación física",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "d78c58b7635dc471fd387e90826f6f293a8962af1ec38341c2eca676b40edf0e",
+      "bytes": 6667,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "historical_routine_comparisons": [
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "historical_revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "FetchVodRange",
+          "historical_lines": [
+            31,
+            52
+          ],
+          "current_lines": [
+            31,
+            52
+          ],
+          "historical_sha256": "fe45d1fca7c042c823fd64371a133adee2fa0d7d0e6071b1f20bffa96db53ab0",
+          "current_sha256": "fe45d1fca7c042c823fd64371a133adee2fa0d7d0e6071b1f20bffa96db53ab0",
+          "equal": true
+        },
+        {
+          "symbol": "ReadVodRange",
+          "historical_lines": [
+            54,
+            93
+          ],
+          "current_lines": [
+            54,
+            93
+          ],
+          "historical_sha256": "ac0352a8c1cd22e72016acf4a0d7228d54b759d754485700eff033225f1f5e23",
+          "current_sha256": "ac0352a8c1cd22e72016acf4a0d7228d54b759d754485700eff033225f1f5e23",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    },
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "historical_revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "StartVodDurTask",
+          "historical_lines": [
+            973,
+            983
+          ],
+          "current_lines": [
+            973,
+            983
+          ],
+          "historical_sha256": "e664fa948cbf0eab15e902cc2570f6772ac6656bdc481cfe718cc07851eb4042",
+          "current_sha256": "e664fa948cbf0eab15e902cc2570f6772ac6656bdc481cfe718cc07851eb4042",
+          "equal": true
+        },
+        {
+          "symbol": "StopVodDurTask",
+          "historical_lines": [
+            984,
+            991
+          ],
+          "current_lines": [
+            984,
+            991
+          ],
+          "historical_sha256": "afcfdd5b78ed616e1e6bafdfdc4dc92fc9b9fb8eb6c440eab8e38fd7e8533df1",
+          "current_sha256": "afcfdd5b78ed616e1e6bafdfdc4dc92fc9b9fb8eb6c440eab8e38fd7e8533df1",
+          "equal": true
+        },
+        {
+          "symbol": "OnVodDurDone",
+          "historical_lines": [
+            992,
+            1005
+          ],
+          "current_lines": [
+            992,
+            1005
+          ],
+          "historical_sha256": "773c18529b666bf187061eb7be1c81103733f085286ea771dcdaf4022087aef1",
+          "current_sha256": "773c18529b666bf187061eb7be1c81103733f085286ea771dcdaf4022087aef1",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    }
+  ],
+  "matrix": [
+    [
+      "Task",
+      "StartVodDurTask",
+      "generation y nodo"
+    ],
+    [
+      "transferencia y temporal",
+      "FetchVodRange",
+      "adquisición local y DeleteFile al retorno"
+    ],
+    [
+      "cancelación",
+      "ReadVodRange/StopVodDurTask",
+      "AsyncCancel/STOP solicitado"
+    ],
+    [
+      "resultado",
+      "OnVodDurDone",
+      "admisión nodo/generación; dur>60"
+    ],
+    [
+      "cierre",
+      "plataforma nativa",
+      "pendiente, no inferido"
+    ]
+  ],
+  "pending": [
+    "Confirmación de AsyncCancel y STOP; tamaño temporal real y borrado."
+  ]
+}

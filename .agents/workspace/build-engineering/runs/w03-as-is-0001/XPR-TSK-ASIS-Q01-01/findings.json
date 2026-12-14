@@ -1,0 +1,32 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-01",
+  "criteria": "CC34",
+  "findings": [
+    {
+      "id": "XPR-TSK-ASIS-Q01-01-F01",
+      "perspective": "AS_IS",
+      "statement": "Se conciliaron 287 entradas únicas, sus pertenencias inversas en ocho lotes y las 35 ruedas con el lock. Son identidades declaradas, no nuevas recepciones.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-01-F02",
+      "perspective": "AS_IS",
+      "statement": "La revisión activa implementa selección, lectura sin enlaces, comprobación de hashes y recepción verified_bytes_only. La CLI valida el SHA-256 comunicado de la aprobación; check_lot exige aprobación de uso interno, licencia y referencia al aviso. La API directa recibe un dict y no acredita procedencia de autoridad.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-01-F03",
+      "perspective": "AS_IS",
+      "statement": "Las cinco decisiones siguen independientes. No se ejecutó adquisición, instalación, activación o redistribución. X02 queda abierta P0; 250/287 históricas, 37 pendientes y seis avisos.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    }
+  ],
+  "blockers": [
+    "workspace_registration_requires_coordination",
+    "exact_baseline_commit_not_recovered"
+  ],
+  "proposals_only": true
+}

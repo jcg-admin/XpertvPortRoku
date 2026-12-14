@@ -1,0 +1,107 @@
+{
+  "task": "XPR-TSK-ASIS-D01-02",
+  "assignment": "XPR-W02-A0001",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "dependencies": [
+    "XPR-TSK-ASIS-D01-01"
+  ],
+  "dependency_products": [
+    {
+      "task": "XPR-TSK-ASIS-D01-01",
+      "manifest_sha256": "ed659f76f2ec73a2d0ca3836b5b24364c16fdab4678c873fbf9b7cff94e4b7ac"
+    }
+  ],
+  "preflight": {
+    "context_entries_verified": 86,
+    "source_identities_verified": 13,
+    "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+    "ownership": "scope exacto del Task Contract; sin cambios fuera de prefijo",
+    "capacity": "Python 3.13.5, Git local, inspección estática",
+    "schema_issue": "SCHEMA-PBI-01: pbi_id contractual no satisface patrón genérico ^XPR-PLN-PBI-[0-9]{4}$; no se sustituye ni modifica schema"
+  },
+  "tools": [
+    "Git cat-file/rev-parse/status",
+    "Python json/hashlib/difflib"
+  ],
+  "inputs": [
+    {
+      "path": "research/worker02/inc-0006/method-coverage.json",
+      "sha256": "6d073aae7d3a9c38a80cbee10e57c168d9cdf641361c0b6b9cfae44b5f5e92a5",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0008/method-coverage-addendum.json",
+      "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0011/method-gap-addendum.json",
+      "sha256": "23f0d27aa9832a23ee61c44129404e378377a2f774891dd5cc39b68b6304a107",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0012/method-gap-resolution.json",
+      "sha256": "8c14c3c6ebc003b443ca2359118623f53310ffab085dff28169e7537d96f1ef3",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0017/native-obligations.json",
+      "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    }
+  ],
+  "files": [
+    {
+      "path": "backlog-proposal.json",
+      "size_bytes": 517,
+      "sha256": "ba8323b6ecae359af74ce635f57f6ff28922a736a4e3b27fe28d8655864c4020"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 3993,
+      "sha256": "90bceb732fa6a20747e4f13c405f7d6890b77dc1e55ad3d3f71a2e46cffa3cb9"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 882,
+      "sha256": "d730899b060673b70bdf22fdc301346c2d5fa47243295bb838bf0ed7d802f5b1"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 2233,
+      "sha256": "ca294ed751a04292c759597725bfeb32e1078616c0046d02a0114919b2d6e9f6"
+    },
+    {
+      "path": "patches/doc__engineering__source-reconciliation.rst.patch",
+      "size_bytes": 914,
+      "sha256": "c0904f6f08b2af447db5a358f2df545f74cc7fa025f8c4bfa66fe4a4b74658ae"
+    },
+    {
+      "path": "patches/doc__quality__verification-model.rst.patch",
+      "size_bytes": 643,
+      "sha256": "367a6d92f0d635441c52336f450afeadc8af7a42b59fe984c686ed4c3ed44e90"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1315,
+      "sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb"
+    },
+    {
+      "path": "residual-methods.json",
+      "size_bytes": 64539,
+      "sha256": "fa8eecaa10c05fecb576c7b5d9806f8088023e60d31034e3cba384344e2f0a2d"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 397,
+      "sha256": "4ede0b146595bbef114b6b574ba6b9cdab90fd48e94c491d671e4ccc05be5f8a"
+    }
+  ],
+  "completion": "material documental generado; awaiting_review; sin adjudicación de PBI"
+}

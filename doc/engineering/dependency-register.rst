@@ -43,3 +43,11 @@ Registrar discrepancia estática de encoder: DetectEncoder puede devolver h264_a
 Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
 
 Referencia de recepción: ``XPR-TSK-ASIS-D03-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-01
+-----------------------------------------
+
+El inventario observado declara 287 originales únicos y ocho lotes; las 35 ruedas se vinculan por URL, versión, tamaño y SHA-256 al lock. Los 250 recibidos son un estado histórico, no una nueva recepción.
+
+Referencia: ``XPR-TSK-ASIS-Q01-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

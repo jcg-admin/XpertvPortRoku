@@ -75,3 +75,11 @@ y optimización para la misma fuente. La diferencia entre original y
 documento recuperado puede combinar decisiones de ILSpy y del
 compilador histórico. Queda abierta la equivalencia de comportamiento
 de los formularios y la distribución específica de cierres.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-01
+-----------------------------------------
+
+La revisión 9b99313eb59e4a379f64b201be2e922e60f0bf67 conserva 79 fuentes verificadas por perfil. La recuperación de blobs y manifiestos no equivale a reconstruir ejecutables.
+
+Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

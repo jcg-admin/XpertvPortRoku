@@ -1,0 +1,98 @@
+{
+  "task": "XPR-TSK-ASIS-D02-01",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D02-F01",
+      "classification": "hecho estático",
+      "statement": "BridgeTask captura generation y devuelve resultado correlacionado; OnBridgeSessionResult descarta nodos distintos y generaciones antiguas. TryStartVodViaBridge borra SID antes de que llegue el resultado: una admisión puede existir sin SID conocido en Roku.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "6, 88–124"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "787–844"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "481–580"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D02-F02",
+      "classification": "hecho estático",
+      "statement": "STOP con SID distinto devuelve 409; sin SID el encabezado es omitido y KillActiveStream puede retirar al propietario vigente. No interpretar ausencia de SID como identificación del dueño.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "848–860"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "53–84"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "440–455, 790–827"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D02-F03",
+      "classification": "resultado previo adjudicado",
+      "statement": "El resultado histórico 200 puede llegar tras dos sucesores o después de detener al sucesor; no acredita propietario vigente.",
+      "evidence": [
+        {
+          "path": "research/worker02/inc-0017/bridge-boundaries.json",
+          "sha256": "29b99308b11e998638bbcc089aac16f5c07063fcc1c09f304646f0bb9990582a",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0016/README.rst",
+          "sha256": "01a70c0627f6282d29439e8f459a0a1741f5ffcd3aaa4f7745189d9a13cdbf40",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        }
+      ],
+      "limit": "Fixture FFmpeg reproducido funcionalmente por Coordinación, no igualdad binaria completa; no nueva prueba."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D02-F01",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D02-F02",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "Fixture FFmpeg reproducido funcionalmente por Coordinación, no igualdad binaria completa; no nueva prueba.",
+      "finding": "D02-F03",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

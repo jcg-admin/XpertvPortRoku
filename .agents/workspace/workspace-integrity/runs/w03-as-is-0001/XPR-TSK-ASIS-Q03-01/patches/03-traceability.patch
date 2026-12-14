@@ -1,0 +1,10 @@
+--- a/doc/requirements/traceability.rst
++++ b/doc/requirements/traceability.rst
+@@ -46 +46,7 @@
+ La evidencia de las últimas entregas está en :doc:`/quality/qualification-register`. La cobertura de esta matriz es seis requisitos candidatos, no cobertura de todas las rutinas.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-01
++-----------------------------------------
++
++CC08, CC19 y CC34 permanecen parciales: XML y referencias literales se verifican por revisión; aislamiento de compilación y activación legacy conservan sus límites.

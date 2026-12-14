@@ -1,0 +1,13 @@
+--- a/doc/architecture/bridge.rst
++++ b/doc/architecture/bridge.rst
+@@ -25,3 +25,10 @@
+ durante cambios rápidos. No se ejercitó HTTP real ni el planificador.
+ 
+ .. literalinclude:: ../../research/runs/bridge.log
++
++Cualificación privada XPR-TSK-ASIS-D02-02
++-----------------------------------------
++
++Separar desvinculación bajo procLock, terminación/Dispose fuera del lock, limpieza diferida y transporte HTTP. La respuesta retenida es resultado de una operación, no prueba de vigencia.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

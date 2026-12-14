@@ -1,0 +1,75 @@
+{
+  "task": "XPR-TSK-ASIS-D01-02",
+  "destinations": [
+    {
+      "path": "doc/engineering/source-reconciliation.rst",
+      "preimage_sha256": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F02"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__engineering__source-reconciliation.rst.patch",
+      "patch_sha256": "c0904f6f08b2af447db5a358f2df545f74cc7fa025f8c4bfa66fe4a4b74658ae",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F02"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F02"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F02"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__quality__verification-model.rst.patch",
+      "patch_sha256": "367a6d92f0d635441c52336f450afeadc8af7a42b59fe984c686ed4c3ed44e90",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "9a64fa51540a19d18ab0f9a5b4b8af39fa6bbe3ac27869f2d5ea4683225bf391",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F02"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/source-reconciliation.rst, doc/quality/verification-model.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    }
+  ],
+  "cross_area": {
+    "Product": "NO_CHANGE_JUSTIFIED: sin cambio de objetivo o alcance",
+    "Business": "NO_CHANGE_JUSTIFIED: sin cambio de negocio",
+    "Standards": "BLOCKED_WITH_REASON: esquema genérico PBI no admite identificador contractual ASIS; solicitar conciliación",
+    "Knowledge Base": "PATCH_PROPOSED: remitir findings y localizadores a Coordinación; no editar índice común"
+  }
+}

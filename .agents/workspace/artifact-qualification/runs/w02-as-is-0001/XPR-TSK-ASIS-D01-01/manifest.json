@@ -1,0 +1,99 @@
+{
+  "task": "XPR-TSK-ASIS-D01-01",
+  "assignment": "XPR-W02-A0001",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "dependencies": [],
+  "dependency_products": [],
+  "preflight": {
+    "context_entries_verified": 86,
+    "source_identities_verified": 13,
+    "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+    "ownership": "scope exacto del Task Contract; sin cambios fuera de prefijo",
+    "capacity": "Python 3.13.5, Git local, inspección estática",
+    "schema_issue": "SCHEMA-PBI-01: pbi_id contractual no satisface patrón genérico ^XPR-PLN-PBI-[0-9]{4}$; no se sustituye ni modifica schema"
+  },
+  "tools": [
+    "Git cat-file/rev-parse/status",
+    "Python json/hashlib/difflib"
+  ],
+  "inputs": [
+    {
+      "path": "research/runs/exec04/semantics.json",
+      "sha256": "999cd438da680d60a1fa2130f0a8a39be233b5257d442464301e54f88daf5c80",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/runs/exec05/desktop.json",
+      "sha256": "c7529c9d45c5cc6f710d95e413770906da42a7b773e133d4807c690b0475f88a",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/runs/worker02/inc-0001/method_contracts.json",
+      "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0006/method-coverage.json",
+      "sha256": "6d073aae7d3a9c38a80cbee10e57c168d9cdf641361c0b6b9cfae44b5f5e92a5",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    }
+  ],
+  "files": [
+    {
+      "path": "backlog-proposal.json",
+      "size_bytes": 465,
+      "sha256": "7412a16fe4d7787dc23357d049d9b0b2843314e7daee8ac72926b7595dc380a7"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 3989,
+      "sha256": "c0fcff158788568fef75771684b3d4ae5a61b5632c266289928638b122bb3007"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 882,
+      "sha256": "86fc0145b1350b59eb73bdb3f0d568396fc6235f6cfbccb76faaa4e3d03bfa51"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1950,
+      "sha256": "486f76d1a12bd366442cfd2a38026f38d1a39280d80d073bcfc6fe5c8cf6af86"
+    },
+    {
+      "path": "method-reconciliation.json",
+      "size_bytes": 133813,
+      "sha256": "30b78d61a2175fd0a38722c430cf8c7d567a4e75f324547b0fc0bf8d9636ead7"
+    },
+    {
+      "path": "patches/doc__architecture__desktop-delta.rst.patch",
+      "size_bytes": 640,
+      "sha256": "b57fbf604732ec607822d801a83a579e2907cf422593c1e4e7fdcc5dba4d4643"
+    },
+    {
+      "path": "patches/doc__engineering__managed-inventory.rst.patch",
+      "size_bytes": 696,
+      "sha256": "614ac1ad8b6f557d564e17e5c30c857fbfa0347cc542ef47d149877020cddaa7"
+    },
+    {
+      "path": "preflight.json",
+      "size_bytes": 7462,
+      "sha256": "c9c917d62afdc3bee09ff23bdf9aaee106f8a3578adcd66f5b4c7f207489fdb7"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1228,
+      "sha256": "f18aaea41a0122a5dc79be821f15ab08508ecb5ed4ca2ba3e3c32c8357172087"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 393,
+      "sha256": "0ff7f1876e4b9712989ae1031c6f754496e9617823e104acfd5b9b5e34b4ee62"
+    }
+  ],
+  "completion": "material documental generado; awaiting_review; sin adjudicación de PBI"
+}

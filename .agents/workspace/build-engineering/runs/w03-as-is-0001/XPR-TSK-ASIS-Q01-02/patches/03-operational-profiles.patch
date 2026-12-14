@@ -1,0 +1,10 @@
+--- a/doc/engineering/operational-profiles.rst
++++ b/doc/engineering/operational-profiles.rst
+@@ -63 +63,7 @@
+ No evaluar exportaciones de fixtures como autorizaciones reales.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-02
++-----------------------------------------
++
++En los dos fixtures sintéticos de inc-0019 la CLI pasa de dos copias a una, la API mantiene una y check-only cero. Son bytes lógicos observados, no benchmark ni RSS.

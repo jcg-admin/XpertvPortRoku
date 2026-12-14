@@ -1,0 +1,65 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-02",
+  "scope": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/",
+  "parent": "3b138c220b43179595245573ac555e5371de03c1",
+  "control": "XPR-COORD-W03-ASIS-0001",
+  "state": "awaiting_review",
+  "files": [
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 6480,
+      "sha256": "378ac9d194108697740417eff1d5a9e0bd3b525510322d32de58d8c27cb76de2"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 9772,
+      "sha256": "6fef8ec7a6710b3237ae68bf726891dbcce0bdf1f414b29ca5fce72640ffb5d9"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 5305,
+      "sha256": "d1d718099c6a32c0a7ecac0117f2df6253350c0f8850db2f904469bb6e223fd6"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1902,
+      "sha256": "2fe2d7408fd295b58d04aef454e2bb51b2d02411329535fd4f41fe9df98e2a3d"
+    },
+    {
+      "path": "patches/01-toolchain.patch",
+      "size_bytes": 413,
+      "sha256": "134e9681b86de1b590b67023ae83e185cea9bd2b8bd20f1d918b1ac48245a7b2"
+    },
+    {
+      "path": "patches/02-build.patch",
+      "size_bytes": 416,
+      "sha256": "943b9e7a0e7899931dc6813feda34661e85b37f9ea46810db47f2d92394d1184"
+    },
+    {
+      "path": "patches/03-operational-profiles.patch",
+      "size_bytes": 438,
+      "sha256": "2d76b40b2f6c19686996a3f50dee37633870147ee3a7e1c1e8ed8088079a67b7"
+    },
+    {
+      "path": "patches/04-package-admission.patch",
+      "size_bytes": 440,
+      "sha256": "7ffffcb62b7ab45f716dd33a7bb106248c5b3f089201cecea1526afd39363e83"
+    },
+    {
+      "path": "patches/06-recovery-verification.patch",
+      "size_bytes": 424,
+      "sha256": "f96c3b8768adb53d829de59f0fad3fc9f44d197fc7bea5e0992c1807f9bc2675"
+    },
+    {
+      "path": "patches/07-workspace-evolution-detail.patch",
+      "size_bytes": 453,
+      "sha256": "15657f3d4bc6a58e2ceb0773bbbedc0ae7a9afa1ebb8d50294cb7b3ca459bcd6"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1583,
+      "sha256": "a70ced64f24ef9280492bd764e788641c079f0d1f3672d98b95b2d4d49ccbb48"
+    }
+  ],
+  "manifest_self_excluded": true
+}

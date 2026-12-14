@@ -1,0 +1,10 @@
+--- a/doc/engineering/toolchain.rst
++++ b/doc/engineering/toolchain.rst
+@@ -367 +367,7 @@
+ Consultar ``research/runs/coord-0030/disposition.json``.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-02
++-----------------------------------------
++
++Los perfiles históricos son Sphinx 8.2.3, Furo 2025.9.25, Docutils 0.21.2 y PlantUML 1.2025.4. El cierre de lote y las autoridades siguen independientes de X02 global.

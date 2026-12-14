@@ -1,0 +1,10 @@
+--- a/doc/architecture/as-is-views.rst
++++ b/doc/architecture/as-is-views.rst
+@@ -173 +173,7 @@
+ de Desktop. Véase :doc:`/project-management/planning/as-is-documentation`.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-02
++-----------------------------------------
++
++Mantener la distinción entre código candidato AS-IS, revisión histórica y objetivo futuro. La vista no prueba construcción ni instalación.

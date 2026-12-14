@@ -365,3 +365,27 @@ admisiones PE32 v2. Los 682 registros CIL coinciden con Roslyn;
 las huellas de los PE completos difieren. No se modifica el SDK
 ni se fabrican assets. No se acredita ejecución Windows nativa.
 Consultar ``research/runs/coord-0030/disposition.json``.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-01
+-----------------------------------------
+
+El aprovisionamiento por lote mantiene separados recepción, uso interno, host, instalación y activación. La comprobación de bytes no concede una operación; la API directa no acredita identidad externa de su dict.
+
+Referencia: ``XPR-TSK-ASIS-Q01-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-02
+-----------------------------------------
+
+La CLI activa prepara verified_stage; provision directa consume su ruta de entrada. El propietario único de staging es una propuesta inc-0019 pendiente de adjudicación.
+
+Referencia: ``XPR-TSK-ASIS-Q01-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-02
+-----------------------------------------
+
+Los perfiles históricos son Sphinx 8.2.3, Furo 2025.9.25, Docutils 0.21.2 y PlantUML 1.2025.4. El cierre de lote y las autoridades siguen independientes de X02 global.
+
+Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

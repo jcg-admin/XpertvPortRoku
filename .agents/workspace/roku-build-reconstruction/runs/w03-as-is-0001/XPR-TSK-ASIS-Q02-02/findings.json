@@ -1,0 +1,33 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-02",
+  "criteria": "CC34",
+  "findings": [
+    {
+      "id": "XPR-TSK-ASIS-Q02-02-F01",
+      "perspective": "AS_IS",
+      "statement": "Se contrastaron las 79 fuentes históricas con la rama privada y coord-0031. Las diferencias se registran individualmente por hash. Se distingue la revisión AS-IS declarada, cuyo objeto Git completo no está disponible, de los archivos recuperados por identidad desde coord-0031.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-02-F02",
+      "perspective": "AS_IS",
+      "statement": "El constructor de ingeniería build/candidates.py recupera blobs de Git, modifica etiquetas únicamente en una copia de trabajo y genera ZIP y PE experimentales. publicar_ota.py/build_all conserva el empaquetado, los alias y los auxiliares Desktop. No se ejecutó ninguna ruta de construcción ni OTA.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-02-F03",
+      "perspective": "AS_IS",
+      "statement": "El futuro producto ZIP-only es un objetivo fuera del AS-IS de esta oleada. Bridge, Installer y FFmpeg no se retiran ni rediseñan. Los perfiles y sus dependencias requieren disponibilidad y admisión; no se declara reproducibilidad actual.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    }
+  ],
+  "blockers": [
+    "workspace_registration_requires_coordination",
+    "exact_baseline_commit_not_recovered",
+    "current_build_not_authorized_or_executed"
+  ],
+  "proposals_only": true
+}

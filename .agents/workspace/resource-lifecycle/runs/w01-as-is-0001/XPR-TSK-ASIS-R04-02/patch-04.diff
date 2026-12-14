@@ -1,0 +1,23 @@
+--- a/doc/quality/verification-model.rst
++++ b/doc/quality/verification-model.rst
+@@ -37,3 +37,20 @@
+      - Equivalencia semántica por sí sola
+ 
+ QG01–QG07: :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`.
++
++Duración TS: resultado y finalización de recursos
++-------------------------------------------------
++
++El control de VodDurTask separa FetchVodRange/ReadVodRange (transferencia,
++temporal, AsyncCancel y retorno) de
++StartVodDurTask/StopVodDurTask/OnVodDurDone (nodo, generación y admisión del
++resultado). DeleteFile se solicita tras retornar el lector; no se verifica
++su éxito ni la limpieza tras interrupción por STOP. El rechazo de tamaño o
++de respuesta 200 no prueba una cota de escritura previa al evento.
++
++H08 de inc-0015 acredita cancelación antes de admisión en un doble; H06/H10
++acreditan rechazo de respuesta/tamaño. Para cualificación nativa se requiere
++correlación del temporal y transferencia, observación de finalización,
++ausencia posterior del archivo y rechazo de un callback retirado. No se
++afirma duración exacta ni cierre físico. Véase
++research/worker01/inc-0015/green/header-results.json.

@@ -1,0 +1,118 @@
+{
+  "task": "XPR-TSK-ASIS-D05-02",
+  "assignment": "XPR-W02-A0001",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "dependencies": [
+    "XPR-TSK-ASIS-D05-01"
+  ],
+  "dependency_products": [
+    {
+      "task": "XPR-TSK-ASIS-D05-01",
+      "manifest_sha256": "e9bc7a6ed7b258940b2244d7fb5468003c76f256f8d7129618d092e9f1609ecb"
+    }
+  ],
+  "preflight": {
+    "context_entries_verified": 86,
+    "source_identities_verified": 13,
+    "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+    "ownership": "scope exacto del Task Contract; sin cambios fuera de prefijo",
+    "capacity": "Python 3.13.5, Git local, inspección estática",
+    "schema_issue": "SCHEMA-PBI-01: pbi_id contractual no satisface patrón genérico ^XPR-PLN-PBI-[0-9]{4}$; no se sustituye ni modifica schema"
+  },
+  "tools": [
+    "Git cat-file/rev-parse/status",
+    "Python json/hashlib/difflib"
+  ],
+  "inputs": [
+    {
+      "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+      "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+      "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+      "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0012/NativeEntryProbe.cs",
+      "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0017/native-obligations.json",
+      "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    }
+  ],
+  "files": [
+    {
+      "path": "backlog-proposal.json",
+      "size_bytes": 489,
+      "sha256": "dad5ee3a62e426d0a769b9aa2e7508bd457cd0774e013be1457fefc77222688c"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 3994,
+      "sha256": "a7706fffcaef35549de9e8a56f453a757f1aeaa520fb0220f48667e25fb458c3"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 882,
+      "sha256": "984a0b7ef5961f72b433611a53cc288485a26de3f8375970b7e0ae7a8e233b84"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 2533,
+      "sha256": "3e071d06806173feb208dfcbbb84a44e193f9a62644711f46928322e0ab31915"
+    },
+    {
+      "path": "native-profile-identities.json",
+      "size_bytes": 7920,
+      "sha256": "206a76ab3e731828e02ccd081390d8ff01bdb1950d37aec80a806dfd9581b037"
+    },
+    {
+      "path": "patches/doc__engineering__operational-profiles.rst.patch",
+      "size_bytes": 696,
+      "sha256": "f7391b1dc3eec77f85bec3f28e8454658e7731212d7efa46a55620675c9b0ada"
+    },
+    {
+      "path": "patches/doc__quality__desktop-check.rst.patch",
+      "size_bytes": 736,
+      "sha256": "025e434aa9d03e1ac09f4a998d44dfae42b9ad9790731fa669f7d93fd5e9bcff"
+    },
+    {
+      "path": "patches/doc__quality__diagrams__desktop-check.puml.patch",
+      "size_bytes": 363,
+      "sha256": "749a9acd79ad1b3c71f45d69dd2907d7c6e3ab5bdbaeabf834880270593ee4c2"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1404,
+      "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 438,
+      "sha256": "7eb5b8ceddd0802980ce96d3ae53783f811f80edd9e2098ec905ce7043e6fa0a"
+    }
+  ],
+  "completion": "material documental generado; awaiting_review; sin adjudicación de PBI"
+}

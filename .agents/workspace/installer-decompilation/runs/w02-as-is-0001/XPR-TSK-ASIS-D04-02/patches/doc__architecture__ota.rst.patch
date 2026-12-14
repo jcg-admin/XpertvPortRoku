@@ -1,0 +1,13 @@
+--- a/doc/architecture/ota.rst
++++ b/doc/architecture/ota.rst
+@@ -134,3 +134,10 @@
+   invertir el orden de las respuestas de alta y OTA en equipo autorizado,
+   comprobar una sola sesión coherente y verificar la recarga de inicio.
+   Repetir con cancelación y reinicio antes de la respuesta.
++
++Cualificación privada XPR-TSK-ASIS-D04-02
++-----------------------------------------
++
++Separar actualización ZIP con autoridad, selección local/embebida, instalación mediante Digest y OTA de kit/publicador. La ruta manual no acredita las mismas comprobaciones de HasUpdateAuthority.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

@@ -1,0 +1,13 @@
+--- a/doc/requirements/installer-contracts.rst
++++ b/doc/requirements/installer-contracts.rst
+@@ -79,3 +79,10 @@
+ un using explícito para la respuesta como en el camino exitoso. Deben
+ reproducirse con inyección de fallas y observación de recursos; no se
+ declaran fugas confirmadas. Véase ``research/worker02/windows-native.rst``.
++
++Cualificación privada XPR-TSK-ASIS-D04-01
++-----------------------------------------
++
++CST05/SEM05: distinguir admisión estructural ZIP, identidad y autorización, efecto lógico y limpieza. Composición diagnóstica 42/42 frente a 39/42; analizador 350/350. No adoptar presupuestos que rechazan entradas legítimas; no sustituir lector.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

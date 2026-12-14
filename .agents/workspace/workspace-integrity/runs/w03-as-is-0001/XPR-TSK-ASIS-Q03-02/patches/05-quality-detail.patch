@@ -1,0 +1,10 @@
+--- a/doc/quality/quality-detail.rst
++++ b/doc/quality/quality-detail.rst
+@@ -80 +80,7 @@
+ síntoma al equipo. Véase :doc:`/architecture/upstream`.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-02
++-----------------------------------------
++
++Los controles documentales pendientes incluyen navegación, referencias, advertencias y reproducibilidad. Se registran cero renders y cero construcciones Sphinx.

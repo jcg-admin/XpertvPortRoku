@@ -1,0 +1,125 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-02",
+  "destinations": [
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99",
+      "actual_preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Propiedad de staging",
+      "patch": "patches/01-toolchain.patch",
+      "patch_sha256": "134e9681b86de1b590b67023ae83e185cea9bd2b8bd20f1d918b1ac48245a7b2",
+      "postimage_sha256": "f173ca0f6d056c8fe4ee3f3d5c257ab9707251c78c00a6242de4ad9c51bbca95"
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019",
+      "actual_preimage_sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Secuencia de admisión",
+      "patch": "patches/02-build.patch",
+      "patch_sha256": "943b9e7a0e7899931dc6813feda34661e85b37f9ea46810db47f2d92394d1184",
+      "postimage_sha256": "c9daea92d75ceb1642e36f947d3e20760de6ce2c843ece8a62a8d3302738a4ed"
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+      "actual_preimage_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Perfiles y costo",
+      "patch": "patches/03-operational-profiles.patch",
+      "patch_sha256": "2d76b40b2f6c19686996a3f50dee37633870147ee3a7e1c1e8ed8088079a67b7",
+      "postimage_sha256": "28ebab8de08e7bd6304ddec9e2c27fb89a1f84fdfd57485cc50d7b1b86c0e419"
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265",
+      "actual_preimage_sha256": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Evidencia de paquete",
+      "patch": "patches/04-package-admission.patch",
+      "patch_sha256": "7ffffcb62b7ab45f716dd33a7bb106248c5b3f089201cecea1526afd39363e83",
+      "postimage_sha256": "253cb5b50e62b3ba5956efa49e018558749414535bc3b7ca45a51e734be8ebf4"
+    },
+    {
+      "path": "doc/engineering/diagrams/build.puml",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "actual_preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "rationale": "El diagrama existente muestra la cualificación por revisión y perfil, no pretende representar el aprovisionamiento; conservar sin cambio hasta que Coordinación adjudique una vista propia."
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5",
+      "actual_preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Destino parcial",
+      "patch": "patches/06-recovery-verification.patch",
+      "patch_sha256": "f96c3b8768adb53d829de59f0fad3fc9f44d197fc7bea5e0992c1807f9bc2675",
+      "postimage_sha256": "8503dd0ca7681d053cc45bc7f9ced2afffeb7b40094e2922a6a8940df32841e4"
+    },
+    {
+      "path": "doc/standards/workspace-evolution-detail.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "0b1c87277478247abdab7256019539789b91429d8aab06fa036979834b8eb1d4",
+      "actual_preimage_sha256": "0b1c87277478247abdab7256019539789b91429d8aab06fa036979834b8eb1d4",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Custodia y registros",
+      "patch": "patches/07-workspace-evolution-detail.patch",
+      "patch_sha256": "15657f3d4bc6a58e2ceb0773bbbedc0ae7a9afa1ebb8d50294cb7b3ca459bcd6",
+      "postimage_sha256": "3fa7a2dd8ab0fc2657cab759fdd9d8b237ac97dddffbcd8e2cad17d4a5c10b3c"
+    }
+  ],
+  "additional_impacts": [
+    {
+      "area": "Requirements",
+      "disposition": "proposal_only",
+      "reason": "preserve criteria CC34 and distinguish evidence from acceptance"
+    },
+    {
+      "area": "Product/Business",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "no new authorized product/business requirements in AS-IS"
+    },
+    {
+      "area": "Planning/Standards",
+      "disposition": "proposal_only",
+      "reason": "record blocked controls, source identities and independent review"
+    }
+  ],
+  "common_records_not_modified": true
+}

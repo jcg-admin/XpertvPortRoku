@@ -1,0 +1,60 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-01",
+  "scope": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/",
+  "parent": "3b138c220b43179595245573ac555e5371de03c1",
+  "control": "XPR-COORD-W03-ASIS-0001",
+  "state": "awaiting_review",
+  "files": [
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 5590,
+      "sha256": "1d02a0010536c011dcea51222173f76da568c21e2cabd70178de3c0aca02f839"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 49637,
+      "sha256": "378245445589e05243da9e2dff9964ad16aaf1717724692da4f0760c57f41016"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 4678,
+      "sha256": "ca1c1570dac8f9a249557b425d72e6c36b57c4f0cc6dccf37ed74d2f0b46f971"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1673,
+      "sha256": "931eb724b3d283b5704d2cf78b3623ebe0e9e49d17acd586efb0787c6db8f6ac"
+    },
+    {
+      "path": "patches/01-rebuild.patch",
+      "size_bytes": 418,
+      "sha256": "4a18d0b21d7f41cd82e75ef4f8a95857c2302cf4e105e387e55455a6f9b23b63"
+    },
+    {
+      "path": "patches/02-build.patch",
+      "size_bytes": 394,
+      "sha256": "6c5e490c7bb4b2874566bdc5a2dcae27774b812086abc27c6162ad48834a04b9"
+    },
+    {
+      "path": "patches/03-operational-profiles.patch",
+      "size_bytes": 436,
+      "sha256": "0960194e17fd4b6bd010fd9e5514a81fff878b0ac85d67d7236de4c96160d5ee"
+    },
+    {
+      "path": "patches/04-provenance.patch",
+      "size_bytes": 426,
+      "sha256": "de3f30323a5ec99b916a0b82429f81529cc4ebf754135bb0a258a69635a741cf"
+    },
+    {
+      "path": "patches/05-qualification-register.patch",
+      "size_bytes": 467,
+      "sha256": "babf45e9453e2157608f4f44c7cb55fd0ef85d03556e00d2c598a7f9c0fe70fd"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1481,
+      "sha256": "20954153ac96671fe76f8594be996f913a5fc4030de4a6530311fee8645893e9"
+    }
+  ],
+  "manifest_self_excluded": true
+}

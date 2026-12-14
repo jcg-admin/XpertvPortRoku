@@ -1,0 +1,10 @@
+--- a/doc/engineering/build.rst
++++ b/doc/engineering/build.rst
+@@ -212 +212,7 @@
+ ni se declara un nuevo N4; la vía MSBuild es candidata independiente.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-01
++-----------------------------------------
++
++Los dos perfiles registran cinco artefactos cada uno: Channel.zip, dos aliases, Bridge.exe e Installer.exe. No se regeneró ninguno en ASIS-0001.

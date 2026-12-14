@@ -1,0 +1,58 @@
+{
+  "task": "XPR-TSK-ASIS-D05-02",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D05-F04",
+      "classification": "conciliación documental verificada",
+      "statement": "Se verificaron bytes de cinco arneses STA, cuatro declaraciones de perfil y sus fuentes, y dos recursos históricos; sin recompilar ni ejecutar. NativeLifecycleProbe y NativeOwnerProbe permanecen en su ruta original.",
+      "evidence": [
+        {
+          "path": "research/worker02/inc-0017/native-obligations.json",
+          "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+          "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+          "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+          "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0012/NativeEntryProbe.cs",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        }
+      ],
+      "limit": "Disponibilidad de Windows STA no acreditada; referencias net48 y CoreCLR no son sustituto."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "Disponibilidad de Windows STA no acreditada; referencias net48 y CoreCLR no son sustituto.",
+      "finding": "D05-F04",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

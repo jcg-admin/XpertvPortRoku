@@ -1,0 +1,10 @@
+--- a/doc/quality/verification-model.rst
++++ b/doc/quality/verification-model.rst
+@@ -39 +39,7 @@
+ QG01–QG07: :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-02
++-----------------------------------------
++
++Los controles de build históricos no permiten declarar reproducibilidad actual sin fuentes, herramientas, admisión y ejecuciones independientes correspondientes.

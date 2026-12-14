@@ -1,0 +1,11 @@
+{
+  "task": "XPR-TSK-ASIS-D02-01",
+  "pbi_id": "XPR-PBI-ASIS-D02",
+  "type": "qualification",
+  "title": "Conciliar SEM-01/04/05 con Worker-01: solicitudes admitidas sin SID y resultado retenido.",
+  "status": "proposed_to_coordination",
+  "owner_for_adjudication": "XPR-COORD-01",
+  "dependencies": [],
+  "evidence": "findings.json",
+  "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+}

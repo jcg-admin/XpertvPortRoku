@@ -1,0 +1,113 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-01",
+  "destinations": [
+    {
+      "path": "doc/architecture/structure-detail.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "1eb099e357de7c55f534ff9b09cb09b08499a2eeab6a5fe887335ca1bc8df603",
+      "actual_preimage_sha256": "1eb099e357de7c55f534ff9b09cb09b08499a2eeab6a5fe887335ca1bc8df603",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Inventario estructural",
+      "patch": "patches/01-structure-detail.patch",
+      "patch_sha256": "798601216f4013061ce5a556ce724e67ae864ad793a0096aff3985c99d3bcd10",
+      "postimage_sha256": "678fb3bcde7f56455adde97c789892d10249d765d95d44acd55c64d83803bdcb"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "actual_preimage_sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Catálogo de transportes",
+      "patch": "patches/02-transports.patch",
+      "patch_sha256": "c2e03eadaba21cca92639520466d84d097dffedd6be656e9aa396717092175c2",
+      "postimage_sha256": "cf87476a6770dc6b8296ef381f6d796d16ec8ffdf60b908604b64ec2f64736bf"
+    },
+    {
+      "path": "doc/requirements/traceability.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "9a64fa51540a19d18ab0f9a5b4b8af39fa6bbe3ac27869f2d5ea4683225bf391",
+      "actual_preimage_sha256": "9a64fa51540a19d18ab0f9a5b4b8af39fa6bbe3ac27869f2d5ea4683225bf391",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Trazabilidad de criterios",
+      "patch": "patches/03-traceability.patch",
+      "patch_sha256": "0b9ae289f836068bf6f405c334586b9d854853e68de0c22a1f67da817303049a",
+      "postimage_sha256": "09059bd72cf2be98d1e1d566188dab8d9740e89a40bcda6c41acafa2d890439f"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "actual_preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Registro de discrepancias",
+      "patch": "patches/04-qualification-register.patch",
+      "patch_sha256": "41f10abf23732fc9030872399bb629f31b0b7fbd855d5149f6a52578891762ed",
+      "postimage_sha256": "92f026c9784437fb5f2bcb75b488c5cec526448bd57c8b2dea5e340f5032b23b"
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "actual_preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Límite de validación",
+      "patch": "patches/05-verification-model.patch",
+      "patch_sha256": "cdd8832c484737f13a4b5fe71fb5d321cd2cb3399aeb62bc85f3b663088e8a84",
+      "postimage_sha256": "6a1992d785047c19dc622912e3f62b180b77ff0e70d43e6c9953a5956caba5c0"
+    },
+    {
+      "path": "doc/standards/verification-and-evidence.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "42c245d079a13484cc8e2ca1e2e189358813894319289cfc351dae0022f31f3b",
+      "actual_preimage_sha256": "42c245d079a13484cc8e2ca1e2e189358813894319289cfc351dae0022f31f3b",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Evidencia por revisión",
+      "patch": "patches/06-verification-and-evidence.patch",
+      "patch_sha256": "f1a7285b6c581b96f09b61850fb693d6f884db8e4121880a5e0f3e014a65cdc8",
+      "postimage_sha256": "fa4c4655384f0b2ffac9fbcead909184332c062543038fcfdc0427f30f6a6155"
+    }
+  ],
+  "additional_impacts": [
+    {
+      "area": "Requirements",
+      "disposition": "proposal_only",
+      "reason": "preserve criteria CC08, CC19, CC34 and distinguish evidence from acceptance"
+    },
+    {
+      "area": "Product/Business",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "no new authorized product/business requirements in AS-IS"
+    },
+    {
+      "area": "Planning/Standards",
+      "disposition": "proposal_only",
+      "reason": "record blocked controls, source identities and independent review"
+    }
+  ],
+  "common_records_not_modified": true
+}

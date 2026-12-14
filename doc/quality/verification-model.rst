@@ -70,3 +70,19 @@ Mantener por separado evidencia de preparación de contrato, ejecución portable
 Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
 
 Referencia de recepción: ``XPR-TSK-ASIS-D01-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-02
+-----------------------------------------
+
+Los controles de build históricos no permiten declarar reproducibilidad actual sin fuentes, herramientas, admisión y ejecuciones independientes correspondientes.
+
+Referencia: ``XPR-TSK-ASIS-Q02-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-01
+-----------------------------------------
+
+La inspección de XML y recursos no equivale a prueba nativa; aislamiento histórico no se recompiló. Las revisiones exactas y las ausencias se registran separadamente.
+
+Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

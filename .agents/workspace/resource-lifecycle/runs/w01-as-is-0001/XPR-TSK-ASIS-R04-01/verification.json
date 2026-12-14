@@ -1,0 +1,28 @@
+{
+  "task": "XPR-TSK-ASIS-R04-01",
+  "source_localizers_checked": 7,
+  "historical_artifacts_checked": 5,
+  "source_comparisons_checked": 12,
+  "destination_preimages_checked": 5,
+  "patches_checked": 1,
+  "patch_apply_check": "PASS",
+  "historical_record_controls": "PASS; reconciliation only, not execution",
+  "candidate_execution_state_schema": {
+    "status": "INCOMPATIBLE_PBI_NAMESPACE",
+    "errors": [
+      {
+        "path": [
+          "pbi_id"
+        ],
+        "message": "'XPR-PBI-ASIS-R04' does not match '^XPR-PLN-PBI-[0-9]{4}$'"
+      }
+    ],
+    "schema_sha256": "05fe36d9785c1a08ef68a1e94e0c24500b15ca1f3115e909ec407ba9f6c9abbf"
+  },
+  "render": "NOT_EXECUTED; Sphinx and PlantUML unavailable",
+  "independent_acceptance": false,
+  "runtime_execution": false,
+  "limitations": [
+    "Cabeceras reales y entidad fuerte; PTS intermedio y duración de presentación."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "task": "XPR-TSK-ASIS-D01-02",
+  "pbi_id": "XPR-PBI-ASIS-D01",
+  "type": "qualification",
+  "title": "Definir contrato discriminante por cada uno de los 103 L5 residuales y adjudicar cobertura de los 27 prioritarios.",
+  "status": "proposed_to_coordination",
+  "owner_for_adjudication": "XPR-COORD-01",
+  "dependencies": [
+    "XPR-TSK-ASIS-D01-01"
+  ],
+  "evidence": "findings.json",
+  "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+}

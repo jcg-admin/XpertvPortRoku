@@ -1,0 +1,411 @@
+{
+  "task": "XPR-TSK-ASIS-R04-01",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "worker_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "semantic_obligations_candidate": [],
+  "findings": [
+    {
+      "id": "DUR-01",
+      "claim": "RunVodDur solicita bytes 0–65535 y últimos 131072, exige total igual y rechaza ETag no vacíos contradictorios. ReadVodRange sólo admite 206, archivo y Content-Range compatibles; ETag visible contradictorio dentro del mapa se rechaza.",
+      "kind": "static",
+      "evidence_refs": [
+        "DUR-OLD",
+        "DUR-H13"
+      ],
+      "limit": "Una muestra coincidente o ETag débil/ausente no demuestra identidad fuerte. No se presupone encabezado colapsado recuperable.",
+      "next": "Cualificar representación de cabeceras nativa y política de entidad.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::RunVodDur",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodRangeTotal"
+      ]
+    },
+    {
+      "id": "DUR-02",
+      "claim": "ExtractPtsFromTs exige sincronía de tres paquetes, examina muestras válidas del mismo PID y rechaza señales de error, scrambling y discontinuidad visible. VodPtsSeconds descarta last<=first y resultados fuera de los límites actuales; estima delta a 90 kHz.",
+      "kind": "static",
+      "evidence_refs": [
+        "DUR-GAP",
+        "DUR-OLD"
+      ],
+      "limit": "El tramo intermedio no se observa; no acredita continuidad PTS, wrap ni duración exacta.",
+      "next": "Contrastar contra referencia de presentación con tramo intermedio, sin modificar umbrales.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ExtractPtsFromTs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodVideoPts",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodPtsSeconds"
+      ]
+    },
+    {
+      "id": "DUR-03",
+      "claim": "Histórico inc-0013: [90,90,0] antes y [90,0,0] tras corrección inter-respuesta. Inc-0015: 13/13 controles visibles de encabezado; H02/H03 permiten ausencia/debilidad; H04/H12/H13 rechazan contradicción, H11 ya colapsado no se recupera. Fixture 93 s es estimación.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "DUR-H13",
+        "DUR-OLD",
+        "DUR-GAP"
+      ],
+      "limit": "Se distingue versión anterior de ReadVodRange; no atribuir todos los casos al código previo ni identidad fuerte.",
+      "next": "Mantener casos discriminantes, medición nativa y decisión sobre validadores reservada.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::RunVodDur"
+      ]
+    }
+  ],
+  "source_localizers": {
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::RunVodDur": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "RunVodDur",
+      "lines": [
+        5,
+        29
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "e00279b543450bc68be638e9e4b755a4f8263f881ac1a2589cf4084c85e2e604",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "FetchVodRange",
+      "lines": [
+        31,
+        52
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "fe45d1fca7c042c823fd64371a133adee2fa0d7d0e6071b1f20bffa96db53ab0",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "ReadVodRange",
+      "lines": [
+        54,
+        93
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "ac0352a8c1cd22e72016acf4a0d7228d54b759d754485700eff033225f1f5e23",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodRangeTotal": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "VodRangeTotal",
+      "lines": [
+        95,
+        112
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "bb954690db783f35001216adddaeb4ad1b2165a00dd4b170fddfc198ddaa13a5",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ExtractPtsFromTs": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "ExtractPtsFromTs",
+      "lines": [
+        122,
+        152
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "a0bbbbd148107478681d7037f41d12a2795309d78822e5ed72439eabb8b14f23",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodVideoPts": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "VodVideoPts",
+      "lines": [
+        154,
+        169
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "16ffca2107b0230f75e0f7f6c447c3ed3fb172caaea5f768e67fad859c5e6846",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodPtsSeconds": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "symbol": "VodPtsSeconds",
+      "lines": [
+        114,
+        120
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "f4e0723db563be9c6c2f1d3d125c3c99aac6d5da",
+      "source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "routine_sha256": "7b54e723064a75227e32ba71fa848afe5e48a4d3454a0204c16bc1e03ce1ad30",
+      "baseline_match_declared": true
+    }
+  },
+  "historical_evidence": [
+    {
+      "id": "DUR-OLD",
+      "path": "research/worker01/inc-0013/qualification.rst",
+      "selector": "R04 y 28 regresiones",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "d78c58b7635dc471fd387e90826f6f293a8962af1ec38341c2eca676b40edf0e",
+      "bytes": 6667,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-LOG",
+      "path": "research/worker01/inc-0013/logs/duration-after.log",
+      "selector": "regresión de duración",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "618d54deba7edadd4e53db8c1f420b42fdaebe1be12fb4f05c5aa843bfdace6d",
+      "bytes": 420,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-GAP",
+      "path": "research/worker01/inc-0013/logs/unsampled-pts.log",
+      "selector": "PID 256, 3600/8456400, 93 s",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "624d1f01afb72e5c1229b93caf72e90e58898e4248a7199b10d1d75be4c24b15",
+      "bytes": 63,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-H13",
+      "path": "research/worker01/inc-0015/green/header-results.json",
+      "selector": "13/13 cabeceras",
+      "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "sha256": "21e07f7c8d279d5fd75f95deac1cf3b9e2132b7cb869414f6ae196add4442a75",
+      "bytes": 4051,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "DUR-LATEST",
+      "path": "research/worker01/inc-0015/qualification.rst",
+      "selector": "contradicciones, continuidad no demostrada",
+      "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "sha256": "7892b12b52eb1a8c2fe384638343815a7506103a2c1d6f1d1cb9ac0d72706ca0",
+      "bytes": 4281,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "historical_routine_comparisons": [
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "historical_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": false,
+      "routines": [
+        {
+          "symbol": "RunVodDur",
+          "historical_lines": [
+            5,
+            29
+          ],
+          "current_lines": [
+            5,
+            29
+          ],
+          "historical_sha256": "e00279b543450bc68be638e9e4b755a4f8263f881ac1a2589cf4084c85e2e604",
+          "current_sha256": "e00279b543450bc68be638e9e4b755a4f8263f881ac1a2589cf4084c85e2e604",
+          "equal": true
+        },
+        {
+          "symbol": "ReadVodRange",
+          "historical_lines": [
+            54,
+            85
+          ],
+          "current_lines": [
+            54,
+            93
+          ],
+          "historical_sha256": "813e9aa313bac236de0273f811a69dd5a3d7a7495038b6d1c9700d3c777a3e31",
+          "current_sha256": "ac0352a8c1cd22e72016acf4a0d7228d54b759d754485700eff033225f1f5e23",
+          "equal": false
+        },
+        {
+          "symbol": "VodRangeTotal",
+          "historical_lines": [
+            87,
+            104
+          ],
+          "current_lines": [
+            95,
+            112
+          ],
+          "historical_sha256": "bb954690db783f35001216adddaeb4ad1b2165a00dd4b170fddfc198ddaa13a5",
+          "current_sha256": "bb954690db783f35001216adddaeb4ad1b2165a00dd4b170fddfc198ddaa13a5",
+          "equal": true
+        },
+        {
+          "symbol": "ExtractPtsFromTs",
+          "historical_lines": [
+            114,
+            144
+          ],
+          "current_lines": [
+            122,
+            152
+          ],
+          "historical_sha256": "a0bbbbd148107478681d7037f41d12a2795309d78822e5ed72439eabb8b14f23",
+          "current_sha256": "a0bbbbd148107478681d7037f41d12a2795309d78822e5ed72439eabb8b14f23",
+          "equal": true
+        },
+        {
+          "symbol": "VodVideoPts",
+          "historical_lines": [
+            146,
+            161
+          ],
+          "current_lines": [
+            154,
+            169
+          ],
+          "historical_sha256": "16ffca2107b0230f75e0f7f6c447c3ed3fb172caaea5f768e67fad859c5e6846",
+          "current_sha256": "16ffca2107b0230f75e0f7f6c447c3ed3fb172caaea5f768e67fad859c5e6846",
+          "equal": true
+        },
+        {
+          "symbol": "VodPtsSeconds",
+          "historical_lines": [
+            106,
+            112
+          ],
+          "current_lines": [
+            114,
+            120
+          ],
+          "historical_sha256": "7b54e723064a75227e32ba71fa848afe5e48a4d3454a0204c16bc1e03ce1ad30",
+          "current_sha256": "7b54e723064a75227e32ba71fa848afe5e48a4d3454a0204c16bc1e03ce1ad30",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    },
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "historical_revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "RunVodDur",
+          "historical_lines": [
+            5,
+            29
+          ],
+          "current_lines": [
+            5,
+            29
+          ],
+          "historical_sha256": "e00279b543450bc68be638e9e4b755a4f8263f881ac1a2589cf4084c85e2e604",
+          "current_sha256": "e00279b543450bc68be638e9e4b755a4f8263f881ac1a2589cf4084c85e2e604",
+          "equal": true
+        },
+        {
+          "symbol": "ReadVodRange",
+          "historical_lines": [
+            54,
+            93
+          ],
+          "current_lines": [
+            54,
+            93
+          ],
+          "historical_sha256": "ac0352a8c1cd22e72016acf4a0d7228d54b759d754485700eff033225f1f5e23",
+          "current_sha256": "ac0352a8c1cd22e72016acf4a0d7228d54b759d754485700eff033225f1f5e23",
+          "equal": true
+        },
+        {
+          "symbol": "VodRangeTotal",
+          "historical_lines": [
+            95,
+            112
+          ],
+          "current_lines": [
+            95,
+            112
+          ],
+          "historical_sha256": "bb954690db783f35001216adddaeb4ad1b2165a00dd4b170fddfc198ddaa13a5",
+          "current_sha256": "bb954690db783f35001216adddaeb4ad1b2165a00dd4b170fddfc198ddaa13a5",
+          "equal": true
+        },
+        {
+          "symbol": "ExtractPtsFromTs",
+          "historical_lines": [
+            122,
+            152
+          ],
+          "current_lines": [
+            122,
+            152
+          ],
+          "historical_sha256": "a0bbbbd148107478681d7037f41d12a2795309d78822e5ed72439eabb8b14f23",
+          "current_sha256": "a0bbbbd148107478681d7037f41d12a2795309d78822e5ed72439eabb8b14f23",
+          "equal": true
+        },
+        {
+          "symbol": "VodVideoPts",
+          "historical_lines": [
+            154,
+            169
+          ],
+          "current_lines": [
+            154,
+            169
+          ],
+          "historical_sha256": "16ffca2107b0230f75e0f7f6c447c3ed3fb172caaea5f768e67fad859c5e6846",
+          "current_sha256": "16ffca2107b0230f75e0f7f6c447c3ed3fb172caaea5f768e67fad859c5e6846",
+          "equal": true
+        },
+        {
+          "symbol": "VodPtsSeconds",
+          "historical_lines": [
+            114,
+            120
+          ],
+          "current_lines": [
+            114,
+            120
+          ],
+          "historical_sha256": "7b54e723064a75227e32ba71fa848afe5e48a4d3454a0204c16bc1e03ce1ad30",
+          "current_sha256": "7b54e723064a75227e32ba71fa848afe5e48a4d3454a0204c16bc1e03ce1ad30",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    }
+  ],
+  "matrix": [
+    [
+      "tamaño y Range",
+      "206, inicio/fin/total, tamaño observado",
+      "no identidad de entidad"
+    ],
+    [
+      "ETag",
+      "contradicciones visibles",
+      "ausente/débil/colapsado: límite"
+    ],
+    [
+      "PTS",
+      "dos extremos mismo PID, validaciones locales",
+      "no continuidad intermedia"
+    ],
+    [
+      "duración",
+      "delta 90 kHz, límites existentes",
+      "estimación no duración exacta"
+    ]
+  ],
+  "pending": [
+    "Cabeceras reales y entidad fuerte; PTS intermedio y duración de presentación."
+  ]
+}

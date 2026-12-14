@@ -1,0 +1,13 @@
+--- a/doc/architecture/desktop.rst
++++ b/doc/architecture/desktop.rst
+@@ -66,3 +66,10 @@
+ +----------------------------------------------------+-----------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+ | D-05 · desajuste temporal potencial · media        | Iniciar con dos intentos lentos. Comparar R72–76 y B387–419,503–526.                          | Se espera terminar dentro del plazo del cliente. Dos esperas de 14 s pueden superar 18 s. AsyncCancel cancela la transferencia local, sin señal explícita de cancelación en ese bloque del servidor. | Podría continuar trabajo sin consumidor. Compartir plazo total y cancelar por sesión. Con reloj simulado retrasar el segundo éxito hasta 20 s y verificar procesos y temporales. No se comprobó fuga. |
+ +----------------------------------------------------+-----------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++
++Cualificación privada XPR-TSK-ASIS-D05-01
++-----------------------------------------
++
++Fuente privada inc-0018: Bridge Load/BeginSetup/BeginInvoke/StartServer y FormClosing/ShutdownAll; Installer Shown y FormClosed con packageEpoch y RetireDownload. Los callbacks y recursos requieren cualificación STA N01–N08.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

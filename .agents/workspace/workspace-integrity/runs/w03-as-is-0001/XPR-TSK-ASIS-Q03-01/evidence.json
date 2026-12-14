@@ -1,0 +1,1693 @@
+{
+  "prior_coordinator_result": {
+    "status": "partial_qualification",
+    "baseline": "f71be82487c2f94196685b704809264af5a4c791",
+    "baseline_and_candidate": {
+      "structure_check": {
+        "baseline_exit": 1,
+        "candidate_exit": 1,
+        "reason": "inventory differs from application"
+      },
+      "transports_check": {
+        "baseline_exit": 1,
+        "candidate_exit": 1,
+        "reason": "outdated transport catalog"
+      },
+      "legacy_interfaces": {
+        "baseline_passed": 6,
+        "candidate_passed": 6,
+        "baseline_failed": 2,
+        "candidate_failed": 2,
+        "same_failures": [
+          "test_node_path_substitution",
+          "test_real_path_activation_and_stale_variables"
+        ],
+        "reason": "legacy Node environment not authorized"
+      }
+    },
+    "candidate_static": {
+      "xml_components": 15,
+      "existing_paths": 43,
+      "syntax_checked_python": 57,
+      "historical_recovery_reproduced": true
+    },
+    "limitations": [
+      "No full verify run; native and distribution conditions remain independent",
+      "No change to historical oracles or product code",
+      "No new BLD07 exception"
+    ],
+    "logs": {
+      "structure-baseline.log": "886ac639ef71bb187a5830bd46fe7c134a928a06c31380c5097a61fe4d55b336",
+      "structure-candidate.log": "886ac639ef71bb187a5830bd46fe7c134a928a06c31380c5097a61fe4d55b336",
+      "transports-baseline.log": "504ffeab22439011e64163771c7553bdbb74ce2870d06a5c63a9434198601b2b",
+      "transports-candidate.log": "5dd64dae24ab75d4f3fab3dbd79c05de6703219a957c8d07fe4836160b9c39c7",
+      "legacy-baseline.log": "56c0c79f55f88eba174f1411d175212fcc392547737691965ce16175ebf43f27",
+      "legacy-candidate.log": "764e192406eebf4f185ed7f9fe45b10d508139459f2cc9b872051417cad6765e"
+    }
+  },
+  "prior_log_identities_verified": 6,
+  "prior_discrepancies": [
+    "structure inventory",
+    "transport catalogue",
+    "test_node_path_substitution",
+    "test_real_path_activation_and_stale_variables"
+  ],
+  "new_static_checks": [
+    {
+      "revision": "3b138c220b43179595245573ac555e5371de03c1",
+      "path": "research/structure.py",
+      "tool_sha256": "b969cc1473c909064f029e63d13d72e17f8593f1b61fe209b2c316cdd0675bdf",
+      "exit_code": 0,
+      "log": "repo-structure.log",
+      "log_sha256": "d58db952ed3e00a452878f02e01920b49df7258817032d04ed6751475130ba85",
+      "conclusion": "pass_this_revision"
+    },
+    {
+      "revision": "3b138c220b43179595245573ac555e5371de03c1",
+      "path": "research/transports.py",
+      "tool_sha256": "e5b2f5f072bd08b6dbb4808f534ec777622bab2c631641e67ee70cabe52a977b",
+      "exit_code": 0,
+      "log": "repo-transports.log",
+      "log_sha256": "2ca4d7b33b2d905111dee8e1965b4da7695c4d9df502253dc109d73a86308230",
+      "conclusion": "pass_this_revision"
+    },
+    {
+      "revision": "21c9c8415432e9fa060618cd4348eec351a61644",
+      "path": "research/structure.py",
+      "tool_sha256": "b969cc1473c909064f029e63d13d72e17f8593f1b61fe209b2c316cdd0675bdf",
+      "exit_code": 1,
+      "log": "active-verified_repo-structure.log",
+      "log_sha256": "886ac639ef71bb187a5830bd46fe7c134a928a06c31380c5097a61fe4d55b336",
+      "conclusion": "preexisting_discrepancy_observed"
+    },
+    {
+      "revision": "21c9c8415432e9fa060618cd4348eec351a61644",
+      "path": "research/transports.py",
+      "tool_sha256": "e5b2f5f072bd08b6dbb4808f534ec777622bab2c631641e67ee70cabe52a977b",
+      "exit_code": 1,
+      "log": "active-verified_repo-transports.log",
+      "log_sha256": "d39d0222fa9a76a17700ec75b38a8b0249641a58f6a4882f697a54e41e03a237",
+      "conclusion": "preexisting_discrepancy_observed"
+    }
+  ],
+  "xml": [
+    {
+      "revision": "3b138c220b43179595245573ac555e5371de03c1",
+      "xml_documents": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+          "size_bytes": 2667,
+          "sha256": "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+          "size_bytes": 14592,
+          "sha256": "70d58445225f8f64786858dfa14bb507076da275b30016a84d33f5df4eb54ece"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+          "size_bytes": 1222,
+          "sha256": "9032302ae20e96e5c2496c42abb65e9cdb74c79d562b82f79cb29f07c09e297e"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+          "size_bytes": 4601,
+          "sha256": "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/SetupScreen.xml",
+          "size_bytes": 1060,
+          "sha256": "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+          "size_bytes": 523,
+          "sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+          "size_bytes": 823,
+          "sha256": "6fdd220a3d916ab5cb18c1bf99b06ccfd3e5926bc48857c4cd3689324b938021"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+          "size_bytes": 571,
+          "sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+          "size_bytes": 1045,
+          "sha256": "0b31ec188744b81f6285dc1fed1648a2b8d5e9356ba2115394a1bfb33dcff0ee"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml",
+          "size_bytes": 437,
+          "sha256": "6866b10f5141a6eb5825208dda93a98ea424ace66eb43ddfbb50e59c01daca91"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
+          "size_bytes": 254,
+          "sha256": "1794b2171b5fd27b124d5f6ddcd3b13fdb4f5e456de1d5eff1628f998288091c"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+          "size_bytes": 862,
+          "sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+          "size_bytes": 532,
+          "sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml",
+          "size_bytes": 490,
+          "sha256": "91dfc5edd522373ba27ea19cd1995abb6e7aaebbe840093e6d59cc1a8d4f0b9a"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+          "size_bytes": 12680,
+          "sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014"
+        }
+      ],
+      "literal_references": [
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/03fa1.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/f08ac.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/17c82.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/brand_rail.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/home.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/live.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/favs.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/movies.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/series.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/kids.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/anime.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/search.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/history.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/settings.png",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/64be0.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/29bd4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/41e70.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/star_gold.png",
+          "exists": true
+        },
+        {
+          "file": "components/SetupScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/splash_hd.jpg",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/BridgeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/BridgeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/BridgeTask.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/CodecProbeTask.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/ManifestProxy.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/ManifestProxy.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/68d2f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/OtaKitTask.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/ProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/7be14.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/SrtTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/8f036.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/TsAudioProxy.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/TsAudioProxy.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/TsAudioProxy.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/VodDurTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/VodDurTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/VodDurTask.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/XuperTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/9c751.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/5ac93.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/star_gold.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "loadingBitmapUri",
+          "path": "pkg:/images/ui/poster_placeholder.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "failedBitmapUri",
+          "path": "pkg:/images/ui/poster_placeholder.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/play.png",
+          "exists": true
+        }
+      ],
+      "manifest_resource_references": [
+        {
+          "attribute": "mm_icon_focus_hd",
+          "path": "pkg:/images/icon_focus_hd.png",
+          "exists": true
+        },
+        {
+          "attribute": "mm_icon_side_hd",
+          "path": "pkg:/images/icon_side_hd.png",
+          "exists": true
+        },
+        {
+          "attribute": "splash_screen_hd",
+          "path": "pkg:/images/splash_hd.jpg",
+          "exists": true
+        },
+        {
+          "attribute": "splash_screen_fhd",
+          "path": "pkg:/images/splash_fhd.jpg",
+          "exists": true
+        }
+      ],
+      "parse_errors": [],
+      "scope": "static literal URI and XML parsing only; dynamic references and runtime not proven"
+    },
+    {
+      "revision": "21c9c8415432e9fa060618cd4348eec351a61644",
+      "xml_documents": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+          "size_bytes": 2667,
+          "sha256": "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+          "size_bytes": 14592,
+          "sha256": "70d58445225f8f64786858dfa14bb507076da275b30016a84d33f5df4eb54ece"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+          "size_bytes": 1222,
+          "sha256": "9032302ae20e96e5c2496c42abb65e9cdb74c79d562b82f79cb29f07c09e297e"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+          "size_bytes": 4601,
+          "sha256": "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/SetupScreen.xml",
+          "size_bytes": 1060,
+          "sha256": "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+          "size_bytes": 523,
+          "sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+          "size_bytes": 823,
+          "sha256": "6fdd220a3d916ab5cb18c1bf99b06ccfd3e5926bc48857c4cd3689324b938021"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+          "size_bytes": 571,
+          "sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+          "size_bytes": 1045,
+          "sha256": "0b31ec188744b81f6285dc1fed1648a2b8d5e9356ba2115394a1bfb33dcff0ee"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml",
+          "size_bytes": 437,
+          "sha256": "6866b10f5141a6eb5825208dda93a98ea424ace66eb43ddfbb50e59c01daca91"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
+          "size_bytes": 254,
+          "sha256": "1794b2171b5fd27b124d5f6ddcd3b13fdb4f5e456de1d5eff1628f998288091c"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+          "size_bytes": 862,
+          "sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+          "size_bytes": 532,
+          "sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml",
+          "size_bytes": 490,
+          "sha256": "91dfc5edd522373ba27ea19cd1995abb6e7aaebbe840093e6d59cc1a8d4f0b9a"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+          "size_bytes": 12680,
+          "sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014"
+        }
+      ],
+      "literal_references": [
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/DebugScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/03fa1.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/f08ac.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/17c82.brs",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/brand_rail.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/home.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/live.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/favs.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/movies.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/series.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/kids.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/anime.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/search.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/history.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/HomeScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/nav/settings.png",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/64be0.brs",
+          "exists": true
+        },
+        {
+          "file": "components/MainScene.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/29bd4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/41e70.brs",
+          "exists": true
+        },
+        {
+          "file": "components/SettingsScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/star_gold.png",
+          "exists": true
+        },
+        {
+          "file": "components/SetupScreen.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/splash_hd.jpg",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/BridgeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/BridgeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/BridgeTask.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/CodecProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/CodecProbeTask.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/ManifestProxy.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/ManifestProxy.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/68d2f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/OtaKitTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/OtaKitTask.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/ProbeTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/7be14.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/SrtTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/8f036.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/TsAudioProxy.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/TsAudioProxy.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/TsAudioProxy.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/VodDurTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/VodDurTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/VodDurTask.brs",
+          "exists": true
+        },
+        {
+          "file": "components/Tasks/XuperTask.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/Tasks/9c751.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/d29a3.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/b540f.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/19d6e.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/e4b72.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/a7f19.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/72ab4.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/source/8ce21.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/components/5ac93.brs",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/star_gold.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "loadingBitmapUri",
+          "path": "pkg:/images/ui/poster_placeholder.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "failedBitmapUri",
+          "path": "pkg:/images/ui/poster_placeholder.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/badge_pill.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/card_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/pill_white.9.png",
+          "exists": true
+        },
+        {
+          "file": "components/VideoPlayer.xml",
+          "attribute": "uri",
+          "path": "pkg:/images/ui/play.png",
+          "exists": true
+        }
+      ],
+      "manifest_resource_references": [
+        {
+          "attribute": "mm_icon_focus_hd",
+          "path": "pkg:/images/icon_focus_hd.png",
+          "exists": true
+        },
+        {
+          "attribute": "mm_icon_side_hd",
+          "path": "pkg:/images/icon_side_hd.png",
+          "exists": true
+        },
+        {
+          "attribute": "splash_screen_hd",
+          "path": "pkg:/images/splash_hd.jpg",
+          "exists": true
+        },
+        {
+          "attribute": "splash_screen_fhd",
+          "path": "pkg:/images/splash_fhd.jpg",
+          "exists": true
+        }
+      ],
+      "parse_errors": [],
+      "scope": "static literal URI and XML parsing only; dynamic references and runtime not proven"
+    }
+  ],
+  "isolation": {
+    "source": {
+      "path": "build/isolation.py",
+      "revision": "3b138c220b43179595245573ac555e5371de03c1",
+      "size_bytes": 1633,
+      "sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e"
+    },
+    "historical_outcomes": {
+      "path": "research/runs/exec05/outcomes.json",
+      "revision": "3b138c220b43179595245573ac555e5371de03c1",
+      "size_bytes": 1242,
+      "sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22"
+    },
+    "prior_outcome": "passed",
+    "not_reexecuted": "invokes build/compile_forms; excluded by current dispatch"
+  },
+  "legacy": "not rerun; preserve 6 PASS + 2 FAIL in each coordinator population; no modified oracle",
+  "as_is_baseline_limit": "Exact migrated tool paths not available; new checks are on private and active revisions only. Preserve original baseline/candidate log conclusions."
+}

@@ -1,0 +1,10 @@
+--- a/doc/quality/verification-model.rst
++++ b/doc/quality/verification-model.rst
+@@ -39 +39,7 @@
+ QG01–QG07: :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-01
++-----------------------------------------
++
++La inspección de XML y recursos no equivale a prueba nativa; aislamiento histórico no se recompiló. Las revisiones exactas y las ausencias se registran separadamente.

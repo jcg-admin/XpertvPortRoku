@@ -1,0 +1,93 @@
+{
+  "task": "XPR-TSK-ASIS-D03-02",
+  "destinations": [
+    {
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D03-F04",
+        "D03-F05"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__architecture__audio.rst.patch",
+      "patch_sha256": "d8a8b3d90efc2fa275720530e8faca00653f30e80b0adb3c5fd0d64cc5fb57d6",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/architecture/groups.rst",
+      "preimage_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D03-F04",
+        "D03-F05"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/architecture/media.rst",
+      "preimage_sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D03-F04",
+        "D03-F05"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D03-F04",
+        "D03-F05"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__requirements__audio-selection.rst.patch",
+      "patch_sha256": "48898843685288a2f353357f0fd81c6adf9c659274e29d45eae5d0d0e1163485",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D03-F04",
+        "D03-F05"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D03-F04",
+        "D03-F05"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/audio.rst, doc/requirements/audio-selection.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    }
+  ],
+  "cross_area": {
+    "Product": "NO_CHANGE_JUSTIFIED: sin cambio de objetivo o alcance",
+    "Business": "NO_CHANGE_JUSTIFIED: sin cambio de negocio",
+    "Standards": "BLOCKED_WITH_REASON: esquema genérico PBI no admite identificador contractual ASIS; solicitar conciliación",
+    "Knowledge Base": "PATCH_PROPOSED: remitir findings y localizadores a Coordinación; no editar índice común"
+  }
+}

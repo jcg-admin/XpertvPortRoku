@@ -1,0 +1,40 @@
+{
+  "execution_id": "XPR-TSK-ASIS-D03-01",
+  "pbi_id": "XPR-PBI-ASIS-D03",
+  "plan_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "base_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "agent_id": "XPR-WORKER-02",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "step_id": "preflight",
+      "status": "completed",
+      "evidence_refs": [
+        "manifest.json"
+      ]
+    },
+    {
+      "step_id": "static-reconciliation",
+      "status": "completed",
+      "evidence_refs": [
+        "findings.json"
+      ]
+    },
+    {
+      "step_id": "documentation-impact",
+      "status": "completed",
+      "evidence_refs": [
+        "documentation-impact.json"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    "findings.json",
+    "documentation-impact.json",
+    "qualification.rst"
+  ],
+  "blocker_refs": [
+    "SCHEMA-PBI-01"
+  ]
+}

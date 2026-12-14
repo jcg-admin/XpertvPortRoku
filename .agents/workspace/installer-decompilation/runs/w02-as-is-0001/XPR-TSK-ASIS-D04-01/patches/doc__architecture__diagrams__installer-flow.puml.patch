@@ -1,0 +1,11 @@
+--- a/doc/architecture/diagrams/installer-flow.puml
++++ b/doc/architecture/diagrams/installer-flow.puml
+@@ -61,4 +61,8 @@
+ end
+ Operador -> UI : cerrar
+ UI -> Disk : intentar retirar temporal propio
++note over UI,Disk
++Propuesta privada inc-0018: revalidación tras escritura;
++AUT-01–07 pendientes, proveedor auténtico ausente.
++end note
+ @enduml

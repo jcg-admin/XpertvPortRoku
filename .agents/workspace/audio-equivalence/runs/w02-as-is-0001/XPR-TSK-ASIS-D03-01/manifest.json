@@ -1,0 +1,82 @@
+{
+  "task": "XPR-TSK-ASIS-D03-01",
+  "assignment": "XPR-W02-A0001",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "dependencies": [],
+  "dependency_products": [],
+  "preflight": {
+    "context_entries_verified": 86,
+    "source_identities_verified": 13,
+    "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+    "ownership": "scope exacto del Task Contract; sin cambios fuera de prefijo",
+    "capacity": "Python 3.13.5, Git local, inspección estática",
+    "schema_issue": "SCHEMA-PBI-01: pbi_id contractual no satisface patrón genérico ^XPR-PLN-PBI-[0-9]{4}$; no se sustituye ni modifica schema"
+  },
+  "tools": [
+    "Git cat-file/rev-parse/status",
+    "Python json/hashlib/difflib"
+  ],
+  "inputs": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    }
+  ],
+  "files": [
+    {
+      "path": "backlog-proposal.json",
+      "size_bytes": 510,
+      "sha256": "d5459e635c2d2ba62ad10512adc3fd601df060d915d11f1cd1ab87449e360cb2"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 4185,
+      "sha256": "46dcd3a613befab0343d740cbf42a587dd429f3b5d6c256edcf6eb224cf0d0b2"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 882,
+      "sha256": "bd2abe76f04894fd1c031c2a019c02e7e35272526b8e4de8a9ade24e0c31b352"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 2801,
+      "sha256": "d99b6ec6eb27845ef2be10697e7fa2a741eba4158612e3a794aa13da2bf8f3ee"
+    },
+    {
+      "path": "patches/doc__architecture__diagrams__as-is-playback-sequence.puml.patch",
+      "size_bytes": 373,
+      "sha256": "a1d0a90bb612a2706bece5b6867e06ad5cdd56a625317480eee435eb46b834c0"
+    },
+    {
+      "path": "patches/doc__architecture__media.rst.patch",
+      "size_bytes": 1445,
+      "sha256": "18f225a330b2e2a1ee0b682d9ed61c05fa2e87ac4c1ad2e107da9eacd5ba7df5"
+    },
+    {
+      "path": "patches/doc__engineering__dependency-register.rst.patch",
+      "size_bytes": 807,
+      "sha256": "2bc132d2860a19c239d7a9160887837f3a02f26f2d0f8df6bc148e83981a1b3d"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1775,
+      "sha256": "a1da68e9109107a90fd45ba459c824f623190f3da7e7ef352381ff18ca12d534"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 449,
+      "sha256": "235bbfe91d654bc1096c2d1da8750fb8e75a21cb6eb5311b9f15329fe0577b1b"
+    }
+  ],
+  "completion": "material documental generado; awaiting_review; sin adjudicación de PBI"
+}

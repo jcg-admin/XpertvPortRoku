@@ -27,3 +27,11 @@ El registro de versiones de diagramas identifica fuentes, perspectivas,
 revisiones y estado de render en ``research/runs/coord-activity-control/diagram-versions.json``.
 Las versiones asignadas a fuentes previamente sin versión son una línea
 base local, no una reconstrucción de un versionado histórico inexistente.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-01
+-----------------------------------------
+
+La identidad del documento de aprobación es una precondición de la CLI, no una autoridad conferida por un hash. La API directa conserva una diferencia de procedencia pendiente.
+
+Referencia: ``XPR-TSK-ASIS-Q01-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

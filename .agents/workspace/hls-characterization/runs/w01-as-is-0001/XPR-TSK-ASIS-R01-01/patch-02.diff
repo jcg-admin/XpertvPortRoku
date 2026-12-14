@@ -1,0 +1,23 @@
+--- a/doc/architecture/transports.rst
++++ b/doc/architecture/transports.rst
+@@ -100,3 +100,20 @@
+ No se contactó a dispositivos ni servidores de terceros.
+ 
+ .. literalinclude:: ../../research/runs/loopback.log
++
++Señales y límites del ensamblador HLS
++-------------------------------------
++
++En el baseline AS-IS, RunProxy, AccumulateAndBuild e IngestManifest
++(components/Tasks/68d2f.brs) separan lectura, admisión y servicio. Hasta
++tres lecturas por candidato, 24 bloques retenidos y una ventana de seis son
++límites de acumulación, no un plazo de recuperación. Una lectura vacía o una
++lista que no admite segmentos no identifica por sí sola un reinicio.
++
++AddSeg rechaza retrocesos del contador en el mismo origen. Un cambio de
++origen permite reinicializar los contadores; salto, marca o transición
++retirada pueden producir una discontinuidad local. No se acredita
++reconstrucción de segmentos ausentes. StartLive y OnProxyReady/OnProxyError
++(5ac93.brs) verifican propietario local y generación, no la instancia del
++origen. Véase research/worker01/inc-0013/logs/windows-hls.log y epochs.log;
++evidencia sintética, no reproducción física.

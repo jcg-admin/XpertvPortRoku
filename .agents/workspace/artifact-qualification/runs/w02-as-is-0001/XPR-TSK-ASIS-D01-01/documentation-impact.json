@@ -1,0 +1,75 @@
+{
+  "task": "XPR-TSK-ASIS-D01-01",
+  "destinations": [
+    {
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F01"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__architecture__desktop-delta.rst.patch",
+      "patch_sha256": "b57fbf604732ec607822d801a83a579e2907cf422593c1e4e7fdcc5dba4d4643",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F01"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/engineering/managed-inventory.rst",
+      "preimage_sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F01"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__engineering__managed-inventory.rst.patch",
+      "patch_sha256": "614ac1ad8b6f557d564e17e5c30c857fbfa0347cc542ef47d149877020cddaa7",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/engineering/decompilation-detail.rst",
+      "preimage_sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F01"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D01-F01"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/engineering/managed-inventory.rst, doc/architecture/desktop-delta.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    }
+  ],
+  "cross_area": {
+    "Product": "NO_CHANGE_JUSTIFIED: sin cambio de objetivo o alcance",
+    "Business": "NO_CHANGE_JUSTIFIED: sin cambio de negocio",
+    "Standards": "BLOCKED_WITH_REASON: esquema genérico PBI no admite identificador contractual ASIS; solicitar conciliación",
+    "Knowledge Base": "PATCH_PROPOSED: remitir findings y localizadores a Coordinación; no editar índice común"
+  }
+}

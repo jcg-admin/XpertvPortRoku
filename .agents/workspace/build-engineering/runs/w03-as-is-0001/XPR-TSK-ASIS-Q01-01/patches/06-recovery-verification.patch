@@ -1,0 +1,10 @@
+--- a/doc/quality/recovery-verification.rst
++++ b/doc/quality/recovery-verification.rst
+@@ -99 +99,7 @@
+ y Roslyn. El registro de referencia es research/runs/loopback.log.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-01
++-----------------------------------------
++
++La recepción por bytes y la comprobación de lote no autorizan instalación ni implican reproducibilidad. Mantener X02 abierta P0, con 37 originales y seis avisos pendientes.

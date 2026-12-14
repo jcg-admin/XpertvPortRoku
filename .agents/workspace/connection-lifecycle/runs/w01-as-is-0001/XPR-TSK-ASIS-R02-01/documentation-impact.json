@@ -1,0 +1,189 @@
+{
+  "task": "XPR-TSK-ASIS-R02-01",
+  "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "destinations": [
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+      ],
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2",
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación."
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+      ],
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2",
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "disposition": "PATCH_PROPOSED",
+      "patch": "patch-02.diff",
+      "patch_sha256": "f1878f0da1042e7617aad7f1b7d93e0c0375eb1c71e40f371756020624ac976a",
+      "proposed_postimage_sha256": "e1732822f213a1037262a9b9ee91d1b100d8b5f143fa0ddeb6600c481d77bbea",
+      "apply_check": "PASS_against_exact_preimage"
+    },
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+      ],
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2",
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual."
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+      ],
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2",
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+      ],
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2",
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bfcb254368434c1a783a293363393052db2548206f8c0c7fd963eece8a01c370",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+      ],
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2",
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+      ],
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2",
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada."
+    }
+  ],
+  "shared_records_proposals": {
+    "requirements": "Conservar obligaciones candidatas y alcance, no aprobar política nueva.",
+    "backlog": [
+      {
+        "kind": "qualification_gap",
+        "description": "Identidad causal, duplicación y orden nativos de resultados.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      },
+      {
+        "kind": "qualification_gap",
+        "description": "Host cambiado y confirmación Desktop en la revisión correcta; dos C# divergentes.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      }
+    ],
+    "risks": "No inferir ejecución nativa ni cierre por una proyección o doble.",
+    "decisions": "No cambio de protocolo ni de fuentes; solicitar conciliación Desktop si aplica.",
+    "knowledge_index": {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "findings": [
+        "BR-01",
+        "BR-02",
+        "BR-03"
+      ],
+      "source": "findings.json"
+    },
+    "product": "Sin impacto en objetivo de distribución; no se construye ZIP ni se elimina Desktop.",
+    "business": "Sin evidencia nueva sobre mercado, costos o alcance comercial.",
+    "standards": "Sin nueva política o norma; preservar definición de DoD y restricciones.",
+    "knowledge_base": "Registrar referencias exactas y límites de observación, sin duplicar original.",
+    "uml": "Parches sólo de las vistas pertinentes; revisión/render institucional pendiente."
+  }
+}

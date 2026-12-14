@@ -1,0 +1,70 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-02",
+  "scope": ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/",
+  "parent": "3b138c220b43179595245573ac555e5371de03c1",
+  "control": "XPR-COORD-W03-ASIS-0001",
+  "state": "awaiting_review",
+  "files": [
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 6588,
+      "sha256": "4dc39f1b798970d9caacbddb0918c32cd5cd1fde1c94af1fc519803833aa0360"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 62302,
+      "sha256": "0869839964c1f845671b28defb1fba521bf11c8a805261d47eb4d52076793d57"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 5412,
+      "sha256": "bd0c2edfa237c7f6219dab94971db1ac7dfe919e34d7609a84afd043d667dab8"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1810,
+      "sha256": "b8c676cda6ac09c526d7ae31afb2667e5e5b80a9adb6c9fc6d4ce75faa641597"
+    },
+    {
+      "path": "patches/01-documentation-strategy.patch",
+      "size_bytes": 455,
+      "sha256": "bed44c3652a901fc5419c6d73373124c766705124d46d0c0ce4c5d4f43f15e19"
+    },
+    {
+      "path": "patches/02-toolchain.patch",
+      "size_bytes": 411,
+      "sha256": "5006a67f52877e9d87dd1c95f13c28500b2a2e32cf15a4e2aea090f6725a3d9d"
+    },
+    {
+      "path": "patches/03-rst-representation.patch",
+      "size_bytes": 451,
+      "sha256": "bbe89a3d807f89d05b67eb039640924194b3cb3daf5eb1e98152c1a8572f6f36"
+    },
+    {
+      "path": "patches/04-recovery-verification.patch",
+      "size_bytes": 431,
+      "sha256": "258c3f456f9a909dd310e149b7cc08d8bf9237d26fdf4468cdb9886dd61e5b81"
+    },
+    {
+      "path": "patches/05-quality-detail.patch",
+      "size_bytes": 405,
+      "sha256": "31d582d867a3a48c9c3625e2c32f65e3d1d6a623524b9e56ddb2eed5146b1b64"
+    },
+    {
+      "path": "patches/06-as-is-views.patch",
+      "size_bytes": 403,
+      "sha256": "5d83369f8f8e27805b05aaeb71d076a548fde575e6ee0402667159cd4230c7a9"
+    },
+    {
+      "path": "patches/07-as-is-documentation.patch",
+      "size_bytes": 452,
+      "sha256": "9ebee0aa7d1bc38205481a3897a0ec0a25b860c1a8dc77f9da7982ac15313a4b"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1578,
+      "sha256": "2378556861b751c0156eff4561830b991b52762c193d95310b9a2b2ad3edfa7e"
+    }
+  ],
+  "manifest_self_excluded": true
+}

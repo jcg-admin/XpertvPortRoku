@@ -1,0 +1,70 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-01",
+  "scope": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/",
+  "parent": "3b138c220b43179595245573ac555e5371de03c1",
+  "control": "XPR-COORD-W03-ASIS-0001",
+  "state": "awaiting_review",
+  "files": [
+    {
+      "path": "continuity-and-source-reconciliation.json",
+      "size_bytes": 36008,
+      "sha256": "6028a82e8564c3db392e1a34bd709242f7df567c989b1b9b4c40909dbf864222"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 5772,
+      "sha256": "b46fb9fc1d9204ecb7d2a99b66815ae581bf06497580a3345e0c14d908c78022"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 27862,
+      "sha256": "b3a43e1d3f6e2874da22d786be91acfb5fe7b29cb6d265e68066fb879dfd3fee"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 4494,
+      "sha256": "3d99af38ca409c8b94a1b2fcde7d5e491d2cdc3d44b85fce18ad9a5222783121"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1477,
+      "sha256": "29851925eb218be400c66760dcc38e58342da753c8223afd37128b0ca9e1d5b1"
+    },
+    {
+      "path": "patches/01-toolchain.patch",
+      "size_bytes": 460,
+      "sha256": "5416cdbe64cd81fd5965bf115189e2037b52f77f622191a9d4a15ab0eb86ab54"
+    },
+    {
+      "path": "patches/02-dependency-register.patch",
+      "size_bytes": 655,
+      "sha256": "17384c0cf149cc5d5421e8973032d3daec0feb475156a36dfa21b66516c90a8e"
+    },
+    {
+      "path": "patches/03-build-dependencies-detail.patch",
+      "size_bytes": 408,
+      "sha256": "2a5c0516d69f439901d5646e4acc18e1c30c4ee5a2aec8b834a5562b7e58fc89"
+    },
+    {
+      "path": "patches/04-build-engineering.patch",
+      "size_bytes": 459,
+      "sha256": "a2fa869cf5f2859590641df39587d3fc217db94163655755cebdd7be2e34919f"
+    },
+    {
+      "path": "patches/05-configuration-management.patch",
+      "size_bytes": 464,
+      "sha256": "8ad59bd89337de0d2afe3bf34ff8b5bf3b686545a9193cce4fdb3002bbfab935"
+    },
+    {
+      "path": "patches/06-recovery-verification.patch",
+      "size_bytes": 442,
+      "sha256": "2b0f9ba16f15cc3cbf672d28ce7cb976bd7bf1ad0e52e7d0254586acd1f1d047"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1274,
+      "sha256": "d5ae8e56fa6fa3a75e474a0621682d27d55ee43f532ff47f8d1f477fb7d735f0"
+    }
+  ],
+  "manifest_self_excluded": true
+}

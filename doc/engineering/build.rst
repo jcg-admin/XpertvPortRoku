@@ -210,3 +210,19 @@ integral del proceso de construcción de ART-001 a ART-004. Las cadenas,
 perfiles, tareas BLD01--BLD07 y criterios de comparación se documentan
 en :doc:`/engineering/build-engineering`. No se modifica el procedimiento histórico
 ni se declara un nuevo N4; la vía MSBuild es candidata independiente.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-02
+-----------------------------------------
+
+Distinguir check-only (sin copia), CLI (staging previo) y API directa (ruta mutable en la referencia activa). La secuencia experimental no reemplaza el flujo efectivo.
+
+Referencia: ``XPR-TSK-ASIS-Q01-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-01
+-----------------------------------------
+
+Los dos perfiles registran cinco artefactos cada uno: Channel.zip, dos aliases, Bridge.exe e Installer.exe. No se regeneró ninguno en ASIS-0001.
+
+Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

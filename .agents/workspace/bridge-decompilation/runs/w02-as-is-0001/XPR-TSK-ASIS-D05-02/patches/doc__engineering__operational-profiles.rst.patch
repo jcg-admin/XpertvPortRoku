@@ -1,0 +1,13 @@
+--- a/doc/engineering/operational-profiles.rst
++++ b/doc/engineering/operational-profiles.rst
+@@ -61,3 +61,10 @@
+ Antes de una activación Node, retirar explícitamente NODE_OPTIONS y
+ NODE_PATH de la sesión; el verificador rechaza ambos valores no vacíos.
+ No evaluar exportaciones de fixtures como autorizaciones reales.
++
++Cualificación privada XPR-TSK-ASIS-D05-02
++-----------------------------------------
++
++Cuatro declaraciones Desktop y cinco fuentes de arnés cotejadas con native-obligations.json de inc-0017; no se construyó distribución ni se alteró clasificación N4/N5.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

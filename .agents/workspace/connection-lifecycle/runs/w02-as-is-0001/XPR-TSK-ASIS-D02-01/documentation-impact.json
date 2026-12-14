@@ -1,0 +1,101 @@
+{
+  "task": "XPR-TSK-ASIS-D02-01",
+  "destinations": [
+    {
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D02-F01",
+        "D02-F02",
+        "D02-F03"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__architecture__bridge-flow.rst.patch",
+      "patch_sha256": "4217ad0b928d70251978d71a51ece395b7b1810fb3a57ad1c061bc6be771f1d0",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D02-F01",
+        "D02-F02",
+        "D02-F03"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__architecture__session-race.rst.patch",
+      "patch_sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/architecture/network.rst",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D02-F01",
+        "D02-F02",
+        "D02-F03"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D02-F01",
+        "D02-F02",
+        "D02-F03"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage_sha256": "cc43014c10559e87fc8aab598f5fcb20d23cb91d4afd269076eea3e7a7d6ff5d",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D02-F01",
+        "D02-F02",
+        "D02-F03"
+      ],
+      "status": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "patch": "patches/doc__architecture__diagrams__bridge-flow.puml.patch",
+      "patch_sha256": "18ca81f1df8f4ab0129fa7b15bb704d0ad150b4bfec745daf99c9e49c0f5a27d"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D02-F01",
+        "D02-F02",
+        "D02-F03"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/bridge-flow.rst, doc/architecture/session-race.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    }
+  ],
+  "cross_area": {
+    "Product": "NO_CHANGE_JUSTIFIED: sin cambio de objetivo o alcance",
+    "Business": "NO_CHANGE_JUSTIFIED: sin cambio de negocio",
+    "Standards": "BLOCKED_WITH_REASON: esquema genérico PBI no admite identificador contractual ASIS; solicitar conciliación",
+    "Knowledge Base": "PATCH_PROPOSED: remitir findings y localizadores a Coordinación; no editar índice común"
+  }
+}

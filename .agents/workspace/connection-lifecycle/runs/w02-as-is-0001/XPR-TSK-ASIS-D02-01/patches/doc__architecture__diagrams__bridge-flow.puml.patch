@@ -1,0 +1,11 @@
+--- a/doc/architecture/diagrams/bridge-flow.puml
++++ b/doc/architecture/diagrams/bridge-flow.puml
+@@ -65,4 +65,8 @@
+  F --> Owner : Exited (70)
+  note over Owner : C ignora salidas de procesos sustituidos.\nB publica el resultado sin esa comprobación.
+ end
++note over Task,Owner
++Propuesta privada inc-0018: resultado 200 histórico no acredita dueño vigente.
++STOP sin SID sigue siendo legacy.
++end note
+ @enduml

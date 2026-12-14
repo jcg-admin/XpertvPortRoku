@@ -15,4 +15,12 @@ No acredita procedencia del evento playing
  T -> B : operación stop
  B -> F : KillActiveStream (según propietario)
  note over B,F : Cierre y entrega física no demostrados
+note over B,F
+Propuesta privada inc-0018: desvinculación bajo lock;
+Kill/Wait/Dispose fuera; directorio diferido.
+end note
+note over B,F
+Propuesta privada inc-0018: Load/BeginSetup,
+ThreadPool y BeginInvoke; FormClosing no acredita join de handlers.
+end note
 @enduml

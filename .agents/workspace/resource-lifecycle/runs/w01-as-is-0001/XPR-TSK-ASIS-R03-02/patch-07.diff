@@ -1,0 +1,12 @@
+--- a/doc/architecture/diagrams/as-is-trust-boundaries.puml
++++ b/doc/architecture/diagrams/as-is-trust-boundaries.puml
+@@ -20,4 +20,9 @@
+  note right of I : Validaciones de identidad y admisión
+ No equivalen a autoridad comprobada
+  note bottom of X : No se exponen destinos, claves ni credenciales
++note right of P
++  Ruta de solicitud vigente y origen HTTP.
++  Cabeceras heredadas condicionadas al hostHeader.
++  Sin prueba de TLS ni entrega física.
++end note
+ @enduml

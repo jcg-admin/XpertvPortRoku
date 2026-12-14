@@ -1,0 +1,10 @@
+--- a/doc/standards/workspace-evolution-detail.rst
++++ b/doc/standards/workspace-evolution-detail.rst
+@@ -62 +62,7 @@
+ anterior. La verificación local no acredita custodia externa.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-02
++-----------------------------------------
++
++La custodia privada no equivale a publicación institucional. Los dos puntos de instrumentación y seis métodos AST intactos deben permanecer trazables, sin alterar oráculos.

@@ -29,3 +29,11 @@ con la autorización coord-0020. No se repitieron ZIP históricos.
 Identidad del manifiesto de entradas autorizado: SHA-256
 70dcb1cc434808303f231d342efd3335291716bcd54dae1746085708687708e9.
 Sólo optimized de esa revisión; no autoriza otro perfil ni revisión.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-02
+-----------------------------------------
+
+La identidad de una copia y la selección de lote no confieren autoridad ni garantizan una operación atómica. La verificación posterior a sonda sigue siendo parcial.
+
+Referencia: ``XPR-TSK-ASIS-Q01-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

@@ -1,0 +1,11 @@
+{
+  "patches_apply_check": [
+    "doc/architecture/desktop-delta.rst",
+    "doc/engineering/managed-inventory.rst"
+  ],
+  "schema_validation": "FAIL: pbi_id pattern incompatible with contract; all other fields pass",
+  "native_executed": false,
+  "experiments_repeated": false,
+  "candidate_preimages_verified": 5,
+  "doD": "partial: independent adjudication and schema disposition pending"
+}

@@ -1,0 +1,23 @@
+--- a/doc/quality/experiments/windows-hls.rst
++++ b/doc/quality/experiments/windows-hls.rst
+@@ -115,3 +115,20 @@
+ al segundo candidato después de tres descargas sin datos.
+ 
+ .. literalinclude:: ../../../research/runs/identity_green.log
++
++Frontera de la recuperación documentada
++---------------------------------------
++
++La evidencia preservada de inc-0013 registra 31 ventanas correctas, nueve
++escenarios actuales de restart y 14 ventanas lógicas en epochs. En el
++prefijo atraso/reinicio hasta 20 s las salidas coinciden; sustituir la tarea
++en ese instante también admite secuencias bajas en la historia atrasada. No
++se deduce un umbral de reinicio ni se confunde el plazo de vigilancia de
++Video con identidad del origen.
++
++Queda pendiente separar el oráculo del ensamblador (bloques, secuencia,
++marcas), el de admisión del callback (nodo, generación, estado) y el de
++entrega física (reproducción y cierre). Las muestras existentes no acreditan
++rotación de claves, mapas de inicialización, contadores extremos o
++terminación del listener. Referencias recuperables:
++research/worker01/inc-0013/logs/windows-hls.log, restart.log y epochs.log.

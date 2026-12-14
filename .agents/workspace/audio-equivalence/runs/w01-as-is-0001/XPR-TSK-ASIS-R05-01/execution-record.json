@@ -1,0 +1,121 @@
+{
+  "task": "XPR-TSK-ASIS-R05-01",
+  "assignment": "XPR-W01-A0001",
+  "priority": "P1",
+  "authorization": {
+    "id": "XPR-COORD-W01-ASIS-0001",
+    "version": "1.0.0",
+    "condition": "preflight y alcance satisfechos localmente; autorización condicional del despacho, no adjudicación institucional"
+  },
+  "context": {
+    "seven_layers": [
+      "autoridad",
+      "proyecto",
+      "rol",
+      "tarea",
+      "Skill",
+      "evidencia",
+      "ejecución"
+    ],
+    "loading": {
+      "L0": "identidad y restricciones del despacho",
+      "L1": "catálogo de tareas y destinos",
+      "L2": "contexto común, Skills y vistas pertinentes",
+      "L3": "contrato, documentos de destino y rutinas completas pertinentes",
+      "L4": "originales ZIP, blobs Git y registros históricos seleccionados"
+    },
+    "skill_refs": [
+      "artifact-provenance",
+      "source-reconciliation",
+      "findings-preservation",
+      "artifact-qualification",
+      "git-workflow",
+      "workspace-verification"
+    ],
+    "candidate_read_only": true
+  },
+  "preflight": {
+    "parent": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+    "context_manifest_verified": 68,
+    "source_identities_verified": 19,
+    "preflight_ref": ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/execution-record.json",
+    "destination_preimages_verified": 6
+  },
+  "kanban": {
+    "wip_observed": 1,
+    "dependencies": [],
+    "predecessor_products_verified": [],
+    "transitions": [
+      "planned",
+      "executing",
+      "observed",
+      "verifying",
+      "awaiting_review"
+    ],
+    "definition_of_ready": {
+      "authority": "matched",
+      "ownership": "literal task prefix",
+      "dependencies": "independent",
+      "evidence": "available",
+      "capacity": "static inspection and Git verification",
+      "ready": "conditional dispatch satisfied for documentation; no independent acceptance"
+    }
+  },
+  "plan": [
+    "Verificar entrada, fuente y preimagen",
+    "Conciliar evidencia anterior sin repetir pruebas",
+    "Separar hechos, observaciones y límites",
+    "Proponer diff en documentos existentes",
+    "Verificar productos, registrar brechas y handoff"
+  ],
+  "observations": [
+    {
+      "step": "source_reconciliation",
+      "result": "routine hashes and historical evidence verified",
+      "evidence": "findings.json"
+    },
+    {
+      "step": "documentation_impact",
+      "result": "patch apply check against exact preimage",
+      "evidence": "documentation-impact.json"
+    },
+    {
+      "step": "schema_check",
+      "result": "candidate schema PBI pattern differs from Task Contract; preserve literal ID",
+      "evidence": "verification.json"
+    }
+  ],
+  "replanning": [
+    {
+      "trigger": "No Git objects for AS-IS baseline/candidate; 17 Roku hashes verified and two Desktop differences declared",
+      "action": "Use matching exact source bytes; leave Desktop cross-revision conclusions pending."
+    },
+    {
+      "trigger": "No concrete new runtime hypothesis needed for documentation and no brs CLI visible",
+      "action": "Preserve verified historical evidence; no fabricated RED or repeat. New native tests deferred."
+    },
+    {
+      "trigger": "Candidate execution-state schema expects XPR-PLN-PBI-#### while task uses XPR-PBI-ASIS-Rxx",
+      "action": "Do not invent alias or change schema; record discrepancy and propose coordination correction."
+    }
+  ],
+  "completion": {
+    "criteria": [
+      "Cruzar F15–F18 con identidad, PID, ordinal, productor, idioma y preferencia.",
+      "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+    ],
+    "disposition": "local_documentation_products_verified_pending_independent_review",
+    "dod_pending": [
+      "Independent coordinator review",
+      "Sphinx/PlantUML render when applicable",
+      "Native tests where explicitly required",
+      "Shared registry adjudication"
+    ],
+    "task_specific_gaps": [
+      "Identidad de pista entre productores y coherencia nativa de observaciones.",
+      "Política de selección/invalidación reservada."
+    ],
+    "learning": "Un control de identidad no acredita por sí mismo causalidad, admisión o finalización; conservar localizadores y límite de cada oráculo.",
+    "tdd": "Not applicable: no new harness or production fix; historical tests retained."
+  }
+}

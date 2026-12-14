@@ -1,0 +1,25 @@
+--- a/doc/architecture/session-race.rst
++++ b/doc/architecture/session-race.rst
+@@ -219,3 +219,22 @@
+ modificó la interfaz compartida. La propuesta y prueba de modelo están en
+ ``research/worker02/pending_sid.puml`` y
+ ``research/runs/worker02/inc-0001/bridge_session.json``.
++
++Identidad del resultado y retiro en Roku
++----------------------------------------
++
++TryStartVodViaBridge captura el host y crea el Task con generation, action y
++payload. RunBridgeTask devuelve generation y, cuando procede, SID y playUrl.
++OnBridgeSessionResult cerca el nodo y la generación; no identifica cada
++operación ni cada resultado. Un error vigente establece FAILED sin retirar
++necesariamente el nodo o SID (F13). F11–F13 y F17 distinguen la aceptación
++de una respuesta positiva de su vigencia posterior.
++
++RetireVodSelection retira el propietario y solicita StopPcBridge si conoce
++el SID. StopPcBridge conserva el host de sesión antes de limpiar el estado;
++recurre a la configuración vigente si aquél falta. La cabecera SID de
++BridgeTask sólo se agrega cuando existe. La ausencia de SID, el retiro local
++y la terminación remota son condiciones diferentes. No se modifica el
++protocolo ni se extrapolan los dos C# privados al baseline candidato. Véanse
++inc-0018/p5-p7/result.json, inc-0019/result.json e inc-0020/result.json bajo
++research/worker01/.

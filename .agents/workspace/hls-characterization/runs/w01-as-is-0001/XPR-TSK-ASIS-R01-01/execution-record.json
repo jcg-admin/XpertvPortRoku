@@ -1,0 +1,295 @@
+{
+  "task": "XPR-TSK-ASIS-R01-01",
+  "assignment": "XPR-W01-A0001",
+  "priority": "P0",
+  "authorization": {
+    "id": "XPR-COORD-W01-ASIS-0001",
+    "version": "1.0.0",
+    "condition": "preflight y alcance satisfechos localmente; autorización condicional del despacho, no adjudicación institucional"
+  },
+  "context": {
+    "seven_layers": [
+      "autoridad",
+      "proyecto",
+      "rol",
+      "tarea",
+      "Skill",
+      "evidencia",
+      "ejecución"
+    ],
+    "loading": {
+      "L0": "identidad y restricciones del despacho",
+      "L1": "catálogo de tareas y destinos",
+      "L2": "contexto común, Skills y vistas pertinentes",
+      "L3": "contrato, documentos de destino y rutinas completas pertinentes",
+      "L4": "originales ZIP, blobs Git y registros históricos seleccionados"
+    },
+    "skill_refs": [
+      "artifact-provenance",
+      "source-reconciliation",
+      "findings-preservation",
+      "artifact-qualification",
+      "git-workflow",
+      "workspace-verification"
+    ],
+    "candidate_read_only": true
+  },
+  "preflight": {
+    "head": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+    "tree": "38d71e984da565022598d29847012d816bea0f0f",
+    "commits": 84,
+    "files": 1204,
+    "git_clean": true,
+    "remote_count": 0,
+    "input_checksums": {
+      "XPR-COORD-W01-ASIS-0001-task-contract.json": "cb565022a850986066c04cb876b69f17fd14ce25c72f3198361928849616f007",
+      "checksums.sha256": "9026a16715498a056e92e55780133f2ebe0b7391ac4502a5fba77099dfb5ca70",
+      "XPR-COORD-W01-ASIS-0001-v1.0.0.md": "be2c7d81bdd9726c2521f54685b1ea380bf38751a38657cc6761df903d497c02",
+      "XPR-COORD-W01-ASIS-0001-context.zip": "25fc27dad0f6b622851662cec083015f977bd3b95e3b81b9532ac04ddcf69dee"
+    },
+    "context_entries": 68,
+    "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+    "source_identities": [
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+        "actual_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+        "baseline_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+        "actual_sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+        "baseline_sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "actual_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+        "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "actual_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+        "baseline_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "actual_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+        "baseline_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "actual_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+        "baseline_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+        "actual_sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+        "baseline_sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+        "actual_sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87",
+        "baseline_sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "actual_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+        "baseline_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+        "actual_sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+        "baseline_sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+        "actual_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+        "baseline_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+        "actual_sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+        "baseline_sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+        "actual_sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+        "baseline_sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "actual_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+        "baseline_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+        "equals_baseline": false
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "actual_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+        "baseline_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+        "equals_baseline": false
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "actual_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+        "baseline_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "actual_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+        "baseline_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "actual_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+        "baseline_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+        "equals_baseline": true
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "actual_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+        "baseline_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+        "equals_baseline": true
+      }
+    ],
+    "baseline_object_local": false,
+    "baseline_basis": "Huellas del Task Contract auténtico; no se dispone del objeto Git baseline/candidato; 17 fuentes Roku coinciden, 2 Desktop difieren.",
+    "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+    "active_reference": "coord-0031 / 21c9c8415432e9fa060618cd4348eec351a61644",
+    "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+    "private_workspace_preflight": {
+      "activities": 9,
+      "records": 159
+    },
+    "tools": {
+      "git": "git version 2.47.3",
+      "python": "3.13.5",
+      "brs": "no CLI visible en PATH, no requerido para conciliación documental",
+      "sphinx": "no disponible",
+      "plantuml": "no disponible"
+    },
+    "runtime": "No se aprovisiona ni ejecuta runtime de reproducción: esta oleada concilia evidencia ya acreditada.",
+    "skills": {
+      "artifact-provenance": "bd66977be9e3bc3e50689819a68a0d8fdc44632d46c9b4fe2a42080cb6837fd8",
+      "findings-preservation": "4afb2e27d2b7cd7265566f7593706c58b424881655e2cfe54ad01eda231bc44b",
+      "reverse-engineering": "ef6b81a0d9823436f72258e3d58bdf00bad934aa5b5326f44446e3a89510b060",
+      "workspace-recovery": "86fd0809c378e1413071ff7ea527db968c8b4dc6c420d66b710cc80219fdb1ad",
+      "git-workflow": "892dcc28dbf20d85b9420c4724bd343bac9fb5c032dddf7109f1b5821eba342d",
+      "workspace-verification": "51bae6b0f284d8d5dd22c952816a6737f1d59ef339833c3da949a96df77082f4",
+      "behavioral-characterization": "11c48c51933a775bde7d272e49161906fa7ee54cdb83343c08e72c49014809dc",
+      "source-reconciliation": "4d6e812dc98b0ee4b2a0ffdbf5e8d6f91421683d2db5e45ab7a802e9029449f7",
+      "artifact-qualification": "1eec6b4ca008bdbda3966a708f28a7f37c0dac297e9dd12f08c2271328b6d75c"
+    },
+    "context_layers": [
+      "autoridad",
+      "proyecto",
+      "rol",
+      "tarea",
+      "Skill",
+      "evidencia",
+      "ejecución"
+    ],
+    "progressive_loading": {
+      "L0": "identidad y restricciones del despacho",
+      "L1": "catálogo de tareas y destinos",
+      "L2": "contexto común, Skills y vistas pertinentes",
+      "L3": "contrato, documentos de destino y rutinas completas pertinentes",
+      "L4": "originales ZIP, blobs Git y registros históricos seleccionados"
+    }
+  },
+  "kanban": {
+    "wip_observed": 1,
+    "dependencies": [],
+    "predecessor_products_verified": [],
+    "transitions": [
+      "planned",
+      "executing",
+      "observed",
+      "verifying",
+      "awaiting_review"
+    ],
+    "definition_of_ready": {
+      "authority": "matched",
+      "ownership": "literal task prefix",
+      "dependencies": "independent",
+      "evidence": "available",
+      "capacity": "static inspection and Git verification",
+      "ready": "conditional dispatch satisfied for documentation; no independent acceptance"
+    }
+  },
+  "plan": [
+    "Verificar entrada, fuente y preimagen",
+    "Conciliar evidencia anterior sin repetir pruebas",
+    "Separar hechos, observaciones y límites",
+    "Proponer diff en documentos existentes",
+    "Verificar productos, registrar brechas y handoff"
+  ],
+  "observations": [
+    {
+      "step": "source_reconciliation",
+      "result": "routine hashes and historical evidence verified",
+      "evidence": "findings.json"
+    },
+    {
+      "step": "documentation_impact",
+      "result": "patch apply check against exact preimage",
+      "evidence": "documentation-impact.json"
+    },
+    {
+      "step": "schema_check",
+      "result": "candidate schema PBI pattern differs from Task Contract; preserve literal ID",
+      "evidence": "verification.json"
+    }
+  ],
+  "replanning": [
+    {
+      "trigger": "No Git objects for AS-IS baseline/candidate; 17 Roku hashes verified and two Desktop differences declared",
+      "action": "Use matching exact source bytes; leave Desktop cross-revision conclusions pending."
+    },
+    {
+      "trigger": "No concrete new runtime hypothesis needed for documentation and no brs CLI visible",
+      "action": "Preserve verified historical evidence; no fabricated RED or repeat. New native tests deferred."
+    },
+    {
+      "trigger": "Candidate execution-state schema expects XPR-PLN-PBI-#### while task uses XPR-PBI-ASIS-Rxx",
+      "action": "Do not invent alias or change schema; record discrepancy and propose coordination correction."
+    },
+    {
+      "trigger": "Primer borrador: matriz con cuatro columnas frente a plantilla de tres; aserción detuvo la generación.",
+      "action": "Preservar borrador fuera del repositorio, adaptar encabezado al ancho real y repetir únicamente generación documental."
+    }
+  ],
+  "completion": {
+    "criteria": [
+      "Matriz señal, ventana, consumidor y casos acreditados; conservar indistinguibilidad cuando proceda.",
+      "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+    ],
+    "disposition": "local_documentation_products_verified_pending_independent_review",
+    "dod_pending": [
+      "Independent coordinator review",
+      "Sphinx/PlantUML render when applicable",
+      "Native tests where explicitly required",
+      "Shared registry adjudication"
+    ],
+    "task_specific_gaps": [
+      "Origen y atraso con prefijo idéntico: identidad de instancia no disponible.",
+      "No se repiten 31 ventanas acreditadas; falta transporte/decodificación nativos."
+    ],
+    "learning": "Un control de identidad no acredita por sí mismo causalidad, admisión o finalización; conservar localizadores y límite de cada oráculo.",
+    "tdd": "Not applicable: no new harness or production fix; historical tests retained."
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "execution_id": "XPR-TSK-ASIS-Q01-02",
+  "pbi_id": "XPR-PBI-ASIS-Q01",
+  "control": "XPR-COORD-W03-ASIS-0001",
+  "version": "1.0.0",
+  "base_revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "private_parent": "3b138c220b43179595245573ac555e5371de03c1",
+  "active_reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "plan_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "agent_id": "XPR-WORKER-03",
+  "state": "awaiting_review",
+  "qualification_state": "partial_candidate",
+  "priority": "P0",
+  "dependencies": [
+    "XPR-TSK-ASIS-Q01-01"
+  ],
+  "predecessor_manifest": {
+    "task": "XPR-TSK-ASIS-Q01-01",
+    "manifest_path": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/manifest.json",
+    "manifest_sha256": "037cc615a5273fb479606204881823b85fdb4f7b884b5bd805e9e6dcdaeb20c2",
+    "files": 13,
+    "impacts": 6,
+    "patches": 6,
+    "no_change": 0,
+    "state": "awaiting_review",
+    "blockers": [
+      "workspace_registration_requires_coordination",
+      "exact_baseline_commit_not_recovered"
+    ]
+  },
+  "DoR": {
+    "authority": "verified",
+    "ownership": "task prefix verified; no common writes",
+    "dependency": "manifest verified",
+    "source_identity": "matching private identities; exact full baseline unavailable",
+    "resources": "sufficient for documented static scope; no tool execution",
+    "ready_adjudication": "conditional dispatch; no PBI self-acceptance"
+  },
+  "execution_plan": [
+    {
+      "step_id": "P01",
+      "action": "Verify dispatch, authority, scope, exact parent and source identities",
+      "status": "completed",
+      "evidence": "predecessor/global intake evidence"
+    },
+    {
+      "step_id": "P02",
+      "action": "Inspect task-specific evidence and relevant source objects",
+      "status": "completed",
+      "evidence": "evidence.json"
+    },
+    {
+      "step_id": "P03",
+      "action": "Reconcile findings and propose changes against candidate preimages",
+      "status": "completed",
+      "evidence": "documentation-impact.json"
+    },
+    {
+      "step_id": "P04",
+      "action": "Preserve manifest and submit independent review",
+      "status": "awaiting_review",
+      "evidence": "manifest.json"
+    }
+  ],
+  "past_steps": [
+    {
+      "step_id": "P01",
+      "action": "Verify dispatch, authority, scope, exact parent and source identities",
+      "status": "completed",
+      "evidence": "predecessor/global intake evidence"
+    },
+    {
+      "step_id": "P02",
+      "action": "Inspect task-specific evidence and relevant source objects",
+      "status": "completed",
+      "evidence": "evidence.json"
+    },
+    {
+      "step_id": "P03",
+      "action": "Reconcile findings and propose changes against candidate preimages",
+      "status": "completed",
+      "evidence": "documentation-impact.json"
+    }
+  ],
+  "observations": [
+    "En la referencia activa, main de offline_provision crea verified_stage para la CLI; provision directa consume la ruta que recibe. check-only sólo comprueba la aprobación y el lote. Esta distinción no atribuye al código activo el propietario único experimental.",
+    "La propuesta inc-0019, con adjudicación semántica pendiente, reporta 127 ejecuciones y dos ciclos RED/GREEN. Se verificaron los registros finales, las identidades de los parches y seis métodos AST intactos; dos métodos cambiaron su instrumentación. No se reejecutaron pruebas acreditadas sin nueva hipótesis.",
+    "Las mediciones sintéticas de CLI pasan de dos copias a una para 64 KiB y 1 MiB; directa mantiene una y check-only cero. No son benchmark, RSS ni espacio físico. La limpieza de staging no revierte efectos ni elimina el destino parcial sin profile.json. No se localizó la definición original de CST01–07; se registra pendiente y no se inventa su correspondencia."
+  ],
+  "replanning_record": {
+    "action": "Use read-only active files only where declared hashes match; preserve absent/divergent routes; no full baseline inference; block material execution and institutional registration",
+    "blockers": [
+      "workspace_registration_requires_coordination",
+      "exact_baseline_commit_not_recovered",
+      "CST01-CST07_definition_not_located"
+    ]
+  },
+  "completion_record": {
+    "investigated": true,
+    "documented": true,
+    "new_native_execution": false,
+    "verified_task_products": true,
+    "external_adjudication": "pending",
+    "DoD": "partial; independent acceptance and gate adjudication pending"
+  },
+  "criteria": "CC34",
+  "methods": [
+    "PMBOK 8 / Kanban",
+    "Plan-Execute-RePlan",
+    "Progressive Loading L0-L4",
+    "Context Engineering",
+    "Skills and Tools",
+    "ReAct action/observation",
+    "Evaluator-Optimizer",
+    "Documentation Impact",
+    "Learning by Doing",
+    "Git/Handoff"
+  ],
+  "context_layers": [
+    "assignment/authority",
+    "dispatch/task",
+    "source identities",
+    "technical evidence",
+    "tools/skills",
+    "task state",
+    "handoff"
+  ],
+  "learning": [
+    "LE-01",
+    "LE-02",
+    "LE-03",
+    "XPR-LL-0004"
+  ],
+  "model_limits": "No framework installed, no autonomous planning/model training. Schema of supplied generic ExecutionState expects numeric XPR-PLN-PBI; retain task contract PBI identifier without falsely declaring generic schema compliance."
+}

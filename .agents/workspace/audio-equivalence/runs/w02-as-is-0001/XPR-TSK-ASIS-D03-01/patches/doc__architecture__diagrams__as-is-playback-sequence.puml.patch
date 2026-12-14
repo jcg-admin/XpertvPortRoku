@@ -1,0 +1,11 @@
+--- a/doc/architecture/diagrams/as-is-playback-sequence.puml
++++ b/doc/architecture/diagrams/as-is-playback-sequence.puml
+@@ -27,4 +27,8 @@
+ V --> P : estado observado
+ P -> P : OnVideoState / recuperación / seek
+ 
++note over B,F
++Propuesta privada inc-0018: sondeo por stderr FFmpeg;
++H264/AAC y HLS event, no remux. AMF detectado cae en rama libx264.
++end note
+ @enduml

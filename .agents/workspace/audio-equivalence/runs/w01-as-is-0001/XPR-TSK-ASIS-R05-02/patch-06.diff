@@ -1,0 +1,11 @@
+--- a/doc/architecture/diagrams/as-is-vod-state.puml
++++ b/doc/architecture/diagrams/as-is-vod-state.puml
+@@ -22,4 +22,8 @@
+   Video.state y vodPlaybackState son distintos.
+ end note
+ 
++note bottom of P
++  playing no acredita pista audible ni seek aplicado.
++  Inventario, preferencia y selección son proyecciones distintas.
++end note
+ @enduml

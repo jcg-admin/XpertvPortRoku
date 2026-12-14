@@ -67,3 +67,11 @@ estimado, no una ejecución. La cobertura dinámica se registra por contrato.
 
 .. literalinclude:: ../../research/runs/metrics.json
    :language: json
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-01
+-----------------------------------------
+
+El inventario estructural pasó en la rama privada y falló en coord-0031 durante una comprobación estática dirigida. Conservar la discrepancia de Coordinación y no modificar el oráculo.
+
+Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

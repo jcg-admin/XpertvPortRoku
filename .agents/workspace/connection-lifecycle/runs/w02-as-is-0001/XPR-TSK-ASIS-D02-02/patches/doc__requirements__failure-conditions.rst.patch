@@ -1,0 +1,13 @@
+--- a/doc/requirements/failure-conditions.rst
++++ b/doc/requirements/failure-conditions.rst
+@@ -35,3 +35,10 @@
+    * - Permiso de aprovisionamiento pendiente
+      - No instalar ni activar; AP candidato en revisión
+      - :doc:`/engineering/operational-profiles`
++
++Cualificación privada XPR-TSK-ASIS-D02-02
++-----------------------------------------
++
++Propuesta de cualificación SEM-04/05: comprobar que STOP obsoleto preserva SID, PID, directorio y época del sucesor; distinguir cierre lógico de cierre de handlers y handles físicos.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

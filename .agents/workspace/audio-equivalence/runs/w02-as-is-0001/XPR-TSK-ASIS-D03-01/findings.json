@@ -1,0 +1,68 @@
+{
+  "task": "XPR-TSK-ASIS-D03-01",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D03-F01",
+      "classification": "hecho estático",
+      "statement": "FindFfmpeg y DetectEncoder identifican ffmpeg.exe y prueban qsv, nvenc, amf; LaunchTranscode sólo selecciona ramas qsv, nvenc o libx264 (else). El nombre detectado amf no demuestra uso real de h264_amf.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "1027–1095, 593–645"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D03-F02",
+      "classification": "hecho estático",
+      "statement": "ProbeAudioTracks ejecuta FFmpeg y lee stderr, no FFprobe; AudioMap ordena y emite mapeo; LaunchTranscode recodifica video H.264 y audio AAC estéreo y genera HLS event con segmentos TS de 2 s. No es remux sin recodificación.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "318–414, 593–705"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D03-F03",
+      "classification": "hecho estático",
+      "statement": "TsAudioProxy trabaja con entradas PMT y PID de audio; selección/señalización no equivale a transcodificación. La fuente privada difiere del baseline AS-IS.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+          "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "667–762, 795–806"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D03-F01",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D03-F02",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D03-F03",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

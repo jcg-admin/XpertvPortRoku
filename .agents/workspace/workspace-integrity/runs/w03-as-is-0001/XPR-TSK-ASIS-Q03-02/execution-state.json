@@ -1,0 +1,138 @@
+{
+  "execution_id": "XPR-TSK-ASIS-Q03-02",
+  "pbi_id": "XPR-PBI-ASIS-Q03",
+  "control": "XPR-COORD-W03-ASIS-0001",
+  "version": "1.0.0",
+  "base_revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "private_parent": "3b138c220b43179595245573ac555e5371de03c1",
+  "active_reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "plan_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "agent_id": "XPR-WORKER-03",
+  "state": "awaiting_review",
+  "qualification_state": "blocked_material",
+  "priority": "P1",
+  "dependencies": [
+    "XPR-TSK-ASIS-Q03-01"
+  ],
+  "predecessor_manifest": {
+    "task": "XPR-TSK-ASIS-Q03-01",
+    "manifest_path": ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-01/manifest.json",
+    "manifest_sha256": "2667214bf389f1b1aad2554867458526469d4089a82289dec334acf83f7a9c77",
+    "files": 19,
+    "impacts": 6,
+    "patches": 6,
+    "no_change": 0,
+    "state": "awaiting_review",
+    "blockers": [
+      "workspace_registration_requires_coordination",
+      "exact_baseline_commit_not_recovered",
+      "preexisting_four_discrepancies",
+      "legacy_and_build_isolation_not_reexecuted"
+    ]
+  },
+  "DoR": {
+    "authority": "verified",
+    "ownership": "task prefix verified; no common writes",
+    "dependency": "manifest verified",
+    "source_identity": "matching private identities; exact full baseline unavailable",
+    "resources": "sufficient for documented static scope; no tool execution",
+    "ready_adjudication": "conditional dispatch; no PBI self-acceptance"
+  },
+  "execution_plan": [
+    {
+      "step_id": "P01",
+      "action": "Verify dispatch, authority, scope, exact parent and source identities",
+      "status": "completed",
+      "evidence": "predecessor/global intake evidence"
+    },
+    {
+      "step_id": "P02",
+      "action": "Inspect task-specific evidence and relevant source objects",
+      "status": "completed",
+      "evidence": "evidence.json"
+    },
+    {
+      "step_id": "P03",
+      "action": "Reconcile findings and propose changes against candidate preimages",
+      "status": "completed",
+      "evidence": "documentation-impact.json"
+    },
+    {
+      "step_id": "P04",
+      "action": "Preserve manifest and submit independent review",
+      "status": "awaiting_review",
+      "evidence": "manifest.json"
+    }
+  ],
+  "past_steps": [
+    {
+      "step_id": "P01",
+      "action": "Verify dispatch, authority, scope, exact parent and source identities",
+      "status": "completed",
+      "evidence": "predecessor/global intake evidence"
+    },
+    {
+      "step_id": "P02",
+      "action": "Inspect task-specific evidence and relevant source objects",
+      "status": "completed",
+      "evidence": "evidence.json"
+    },
+    {
+      "step_id": "P03",
+      "action": "Reconcile findings and propose changes against candidate preimages",
+      "status": "completed",
+      "evidence": "documentation-impact.json"
+    }
+  ],
+  "observations": [
+    "Se conciliaron las 30 entradas prioritarias (29 wheels y un JAR) con el inventario y lock; el kit contiene procedimientos y no originales. No existe recepción material nueva en este despacho. Se preservan 250/287 recepciones históricas, 37 pendientes y seis avisos exactos.",
+    "Se verificaron las 13 fuentes históricas y las 33 candidatas (10 AS-IS) como poblaciones independientes. La presencia de marcadores de PlantUML y la identidad de fuente no son un render. Sphinx 8.2.3, Furo 2025.9.25, Docutils 0.21.2, PlantUML 1.2025.4 y Python 3.12.14 conservan su alcance histórico.",
+    "La transferencia es responsabilidad de Coordinación. El plan exige originales exactos, licencias efectivas, perfil anfitrión y autorización privada antes de ejecutar; posteriormente dos renders independientes por fuente, SVG/XML válido, diagnósticos, legibilidad, navegación y advertencias. Cero builds Sphinx y cero renders."
+  ],
+  "replanning_record": {
+    "action": "Use read-only active files only where declared hashes match; preserve absent/divergent routes; no full baseline inference; block material execution and institutional registration",
+    "blockers": [
+      "workspace_registration_requires_coordination",
+      "exact_baseline_commit_not_recovered",
+      "30_exact_originals_not_received",
+      "no_private_execution_adjudication"
+    ]
+  },
+  "completion_record": {
+    "investigated": true,
+    "documented": true,
+    "new_native_execution": false,
+    "verified_task_products": true,
+    "external_adjudication": "pending",
+    "DoD": "partial; independent acceptance and gate adjudication pending"
+  },
+  "criteria": "CC08, CC19, CC34",
+  "methods": [
+    "PMBOK 8 / Kanban",
+    "Plan-Execute-RePlan",
+    "Progressive Loading L0-L4",
+    "Context Engineering",
+    "Skills and Tools",
+    "ReAct action/observation",
+    "Evaluator-Optimizer",
+    "Documentation Impact",
+    "Learning by Doing",
+    "Git/Handoff"
+  ],
+  "context_layers": [
+    "assignment/authority",
+    "dispatch/task",
+    "source identities",
+    "technical evidence",
+    "tools/skills",
+    "task state",
+    "handoff"
+  ],
+  "learning": [
+    "LE-01",
+    "LE-02",
+    "LE-03",
+    "XPR-LL-0004"
+  ],
+  "model_limits": "No framework installed, no autonomous planning/model training. Schema of supplied generic ExecutionState expects numeric XPR-PLN-PBI; retain task contract PBI identifier without falsely declaring generic schema compliance."
+}

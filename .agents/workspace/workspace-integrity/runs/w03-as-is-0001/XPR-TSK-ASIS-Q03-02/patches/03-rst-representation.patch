@@ -1,0 +1,10 @@
+--- a/doc/standards/rst-representation.rst
++++ b/doc/standards/rst-representation.rst
+@@ -25 +25,7 @@
+ No se presenta un SVG desactualizado como representación de la fuente nueva.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-02
++-----------------------------------------
++
++El archivo .puml y sus marcadores no prueban render. Se requieren herramienta exacta, dos ejecuciones independientes, SVG/XML válido, diagnóstico y revisión de legibilidad.

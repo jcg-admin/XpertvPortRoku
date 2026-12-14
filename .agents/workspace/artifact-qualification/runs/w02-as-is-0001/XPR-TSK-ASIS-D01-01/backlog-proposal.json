@@ -1,0 +1,11 @@
+{
+  "task": "XPR-TSK-ASIS-D01-01",
+  "pbi_id": "XPR-PBI-ASIS-D01",
+  "type": "qualification",
+  "title": "Comprobar evidencia CIL independiente por revisión sin ejecución de binarios históricos.",
+  "status": "proposed_to_coordination",
+  "owner_for_adjudication": "XPR-COORD-01",
+  "dependencies": [],
+  "evidence": "findings.json",
+  "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+}

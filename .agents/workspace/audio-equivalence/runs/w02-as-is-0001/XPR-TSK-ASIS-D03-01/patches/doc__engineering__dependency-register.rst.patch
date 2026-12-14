@@ -1,0 +1,13 @@
+--- a/doc/engineering/dependency-register.rst
++++ b/doc/engineering/dependency-register.rst
+@@ -31,3 +31,10 @@
+      - Recepción y cualificación
+ 
+ Total 250/287, no incluye Node anfitrión. Fuentes: :doc:`/engineering/build-dependencies-detail`, :doc:`/engineering/operational-profiles`; ``.agents/workspace/build-engineering/runs/provisioning-inc-0013/A05-remaining-distributions.json``.
++
++Cualificación privada XPR-TSK-ASIS-D03-01
++-----------------------------------------
++
++Registrar discrepancia estática de encoder: DetectEncoder puede devolver h264_amf, pero LaunchTranscode cae en rama libx264 salvo qsv o nvenc. Propuesta Spike de identidad efectiva del encoder, no corrección TO-BE.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

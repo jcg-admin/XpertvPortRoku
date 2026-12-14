@@ -380,3 +380,19 @@ admisiones PE32 v2. Los 682 registros CIL coinciden con Roslyn;
 las huellas de los PE completos difieren. No se modifica el SDK
 ni se fabrican assets. No se acredita ejecución Windows nativa.
 Consultar ``research/runs/coord-0030/disposition.json``.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-01
+-----------------------------------------
+
+La ruta acquire_x02 registra sólo verified_bytes_only; offline_provision/check_lot separa licencia y custodia; native_activation requiere adjudicación independiente. No se activó ninguna propuesta.
+
+Referencia: ``XPR-TSK-ASIS-Q01-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-02
+-----------------------------------------
+
+La comparación histórica, rama privada y referencia activa registra diferencias de fuentes por SHA-256. Las rutas de construcción existentes permanecen; la futura distribución ZIP-only no es AS-IS.
+
+Referencia: ``XPR-TSK-ASIS-Q02-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

@@ -1,0 +1,398 @@
+{
+  "task": "XPR-TSK-ASIS-R05-01",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "worker_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "semantic_obligations_candidate": [
+    "SEM-02",
+    "SEM-03",
+    "SEM-04"
+  ],
+  "findings": [
+    {
+      "id": "AUD-01",
+      "claim": "GetAudioChoices filtra IDs nativos vacíos/duplicados y puede usar Track, TrackName, Id. La proyección del menú por idioma y ordinal no certifica identidad de pista. Para TS el fallback de metadatos sólo se construye si el inventario es invalid; [] no equivale a desconocido.",
+      "kind": "static",
+      "evidence_refs": [
+        "AUD-AS",
+        "AUD-T6",
+        "AUD-A3"
+      ],
+      "limit": "Un ID nativo o PID puede reutilizarse; menú/auto-selección no prueban audio reproducido.",
+      "next": "Adjudicar identidad y preferencia entre productores.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetAudioChoices",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::AutoSelectSpanishAudio",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetActiveAudioTrackId"
+      ]
+    },
+    {
+      "id": "AUD-02",
+      "claim": "OnTsProxyTracks cerca nodo y generation, compara JSON con campo actual, lee índice y vuelve a leer JSON, admite -1 o índice dentro del arreglo. T6/A2 registra mismo ordinal con PID diferente; T8/A3 distingue PID reutilizado, etiqueta distinta, inventario retenido, no seleccionado y vacío.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "AUD-T6",
+        "AUD-A3",
+        "AUD-T7"
+      ],
+      "limit": "No demuestra atomicidad, identidad audible ni deduplicación por igualdad.",
+      "next": "Proponer estado explícito de procedencia del inventario y criterio de coherencia para Coordinación.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyTracks",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartTsAudioProxy",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy"
+      ]
+    },
+    {
+      "id": "AUD-03",
+      "claim": "PatchPmtPacket publica primera PMT con cero/una pista y cambios de JSON/índice; índice -1 si vacío y 0 con una pista. El valor solicitado targetAudioIdx permanece distinto de selectedAudioIdx; las etiquetas pueden proceder de metadatos de variante cuando idioma vacío/und.",
+      "kind": "static",
+      "evidence_refs": [
+        "AUD-AS",
+        "AUD-PMT",
+        "AUD-T7"
+      ],
+      "limit": "La primera publicación y el procesamiento no prueban entrega ni selección audible.",
+      "next": "Conciliar continuidad de pista y supresión de publicación sin identidad universal.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ProxyAudioPenalty",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseAudioInfoTokens"
+      ]
+    }
+  ],
+  "source_localizers": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetAudioChoices": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "GetAudioChoices",
+      "lines": [
+        2248,
+        2347
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "25b491e8b378f9c477fb13bab3a2d592fbbdf7af62b16e66ca2d57251575c2e3",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::AutoSelectSpanishAudio": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "AutoSelectSpanishAudio",
+      "lines": [
+        1954,
+        1995
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "ab4c72713575f734bb454a4baee28331478923ea029098dbca8ca2012959aaae",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetActiveAudioTrackId": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "GetActiveAudioTrackId",
+      "lines": [
+        2176,
+        2194
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "80f98d509d85ad539762105ca072db1cada65b64a9e5e6393220d6f7dfca2cbb",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyTracks": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnTsProxyTracks",
+      "lines": [
+        1058,
+        1078
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "b7fdb0eac7ba02409a9494de253cf3b0ce18f6d9a4209e937fa3caea1ca93223",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartTsAudioProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StartTsAudioProxy",
+      "lines": [
+        1006,
+        1024
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "2551c413a3eac67551a80231a2f9bd5b82009b9494b412864eb6cb0f1c6f52f4",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopTsProxy",
+      "lines": [
+        1025,
+        1034
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "134d94b29dc3fafb91c5ffa8ecdbdc8d772d4aafea337c6ca651ee6fb230bf5a",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "PatchPmtPacket",
+      "lines": [
+        639,
+        760
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "1beba4de02a105bd420bda0226506bf357da0310b4e279024af2ac1ab0388109",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ProxyAudioPenalty": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ProxyAudioPenalty",
+      "lines": [
+        804,
+        813
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "4e71624e8a763152af711956001deea277e6355cceacc1ac82f3576fd86010fa",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseAudioInfoTokens": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ParseAudioInfoTokens",
+      "lines": [
+        815,
+        825
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "7c4de45c9d1c2e68d6c2ca1046e3b6b09bfa7617ae5d03969957a2d111ffc660",
+      "baseline_match_declared": true
+    }
+  },
+  "historical_evidence": [
+    {
+      "id": "AUD-AS",
+      "path": "research/worker01/inc-0016/qualification-results.json",
+      "selector": "AS01–AS04, AT05",
+      "revision": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+      "sha256": "088ae79a55171284a49348b27954846fbfd4ae12df038b29cdd9e64f73e08dd9",
+      "bytes": 61100,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "AUD-PMT",
+      "path": "research/worker01/inc-0015/qualification.rst",
+      "selector": "primera PMT cero/una pista y CRC",
+      "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "sha256": "7892b12b52eb1a8c2fe384638343815a7506103a2c1d6f1d1cb9ac0d72706ca0",
+      "bytes": 4281,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "AUD-T6",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T6/A2; F15",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "AUD-T7",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T7; F16",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "AUD-A3",
+      "path": "research/worker01/inc-0020/result.json",
+      "selector": "T8/A3; F18",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+      "bytes": 4885,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "historical_routine_comparisons": [
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "historical_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "GetAudioChoices",
+          "historical_lines": [
+            2248,
+            2347
+          ],
+          "current_lines": [
+            2248,
+            2347
+          ],
+          "historical_sha256": "25b491e8b378f9c477fb13bab3a2d592fbbdf7af62b16e66ca2d57251575c2e3",
+          "current_sha256": "25b491e8b378f9c477fb13bab3a2d592fbbdf7af62b16e66ca2d57251575c2e3",
+          "equal": true
+        },
+        {
+          "symbol": "OnTsProxyTracks",
+          "historical_lines": [
+            1058,
+            1078
+          ],
+          "current_lines": [
+            1058,
+            1078
+          ],
+          "historical_sha256": "b7fdb0eac7ba02409a9494de253cf3b0ce18f6d9a4209e937fa3caea1ca93223",
+          "current_sha256": "b7fdb0eac7ba02409a9494de253cf3b0ce18f6d9a4209e937fa3caea1ca93223",
+          "equal": true
+        },
+        {
+          "symbol": "StartTsAudioProxy",
+          "historical_lines": [
+            1006,
+            1024
+          ],
+          "current_lines": [
+            1006,
+            1024
+          ],
+          "historical_sha256": "2551c413a3eac67551a80231a2f9bd5b82009b9494b412864eb6cb0f1c6f52f4",
+          "current_sha256": "2551c413a3eac67551a80231a2f9bd5b82009b9494b412864eb6cb0f1c6f52f4",
+          "equal": true
+        },
+        {
+          "symbol": "StopTsProxy",
+          "historical_lines": [
+            1025,
+            1034
+          ],
+          "current_lines": [
+            1025,
+            1034
+          ],
+          "historical_sha256": "134d94b29dc3fafb91c5ffa8ecdbdc8d772d4aafea337c6ca651ee6fb230bf5a",
+          "current_sha256": "134d94b29dc3fafb91c5ffa8ecdbdc8d772d4aafea337c6ca651ee6fb230bf5a",
+          "equal": true
+        },
+        {
+          "symbol": "AutoSelectSpanishAudio",
+          "historical_lines": [
+            1954,
+            1995
+          ],
+          "current_lines": [
+            1954,
+            1995
+          ],
+          "historical_sha256": "ab4c72713575f734bb454a4baee28331478923ea029098dbca8ca2012959aaae",
+          "current_sha256": "ab4c72713575f734bb454a4baee28331478923ea029098dbca8ca2012959aaae",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    },
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "historical_revision": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "PatchPmtPacket",
+          "historical_lines": [
+            639,
+            760
+          ],
+          "current_lines": [
+            639,
+            760
+          ],
+          "historical_sha256": "1beba4de02a105bd420bda0226506bf357da0310b4e279024af2ac1ab0388109",
+          "current_sha256": "1beba4de02a105bd420bda0226506bf357da0310b4e279024af2ac1ab0388109",
+          "equal": true
+        },
+        {
+          "symbol": "ProxyAudioPenalty",
+          "historical_lines": [
+            804,
+            813
+          ],
+          "current_lines": [
+            804,
+            813
+          ],
+          "historical_sha256": "4e71624e8a763152af711956001deea277e6355cceacc1ac82f3576fd86010fa",
+          "current_sha256": "4e71624e8a763152af711956001deea277e6355cceacc1ac82f3576fd86010fa",
+          "equal": true
+        },
+        {
+          "symbol": "ParseAudioInfoTokens",
+          "historical_lines": [
+            815,
+            825
+          ],
+          "current_lines": [
+            815,
+            825
+          ],
+          "historical_sha256": "7c4de45c9d1c2e68d6c2ca1046e3b6b09bfa7617ae5d03969957a2d111ffc660",
+          "current_sha256": "7c4de45c9d1c2e68d6c2ca1046e3b6b09bfa7617ae5d03969957a2d111ffc660",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    }
+  ],
+  "matrix": [
+    [
+      "UNKNOWN",
+      "invalid",
+      "pueden aparecer metadatos provisionales"
+    ],
+    [
+      "RETAINED",
+      "arreglo anterior",
+      "nuevo propietario aún sin publicación"
+    ],
+    [
+      "EMPTY",
+      "[] e índice -1",
+      "observación válida sin pista"
+    ],
+    [
+      "NONEMPTY_UNSELECTED",
+      "arreglo no vacío e índice -1",
+      "sin selección observada"
+    ],
+    [
+      "SELECTED",
+      "arreglo e índice válido",
+      "PID/idioma/ordinal relativos al productor"
+    ],
+    [
+      "preferencia",
+      "vodTargetAudioIdx",
+      "independiente del índice observado"
+    ]
+  ],
+  "pending": [
+    "Identidad de pista entre productores y coherencia nativa de observaciones.",
+    "Política de selección/invalidación reservada."
+  ]
+}

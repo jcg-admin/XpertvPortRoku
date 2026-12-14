@@ -1,0 +1,86 @@
+{
+  "task": "XPR-TSK-ASIS-D04-01",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D04-F01",
+      "classification": "hecho estático",
+      "statement": "HasUpdateAuthority requiere identidad, revisión, tamaño y URLs admitidas; updateAuthority se inicializa null y no existe proveedor auténtico. CheckGitHubUpdate retorna antes de descargar si no hay autoridad.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "521–550, 877–892"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D04-F02",
+      "classification": "hecho estático",
+      "statement": "Descarga manifest, verifica versión, descarga bytes, verifica SHA/tamaño, valida ZIP/CRC/manifest, comprueba epochs, escribe provisional CreateNew y revalida antes de RetireDownload. CurrentUpdate no es confirmación atómica con proveedor externo.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "589–615, 660–829, 839–945"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D04-F03",
+      "classification": "resultado previo adjudicado",
+      "statement": "Inc-0017: 350 escenarios, RED 232/350 y GREEN 350/350. Inc-0018: 42 ZIP, RED 39/42 y GREEN 42/42; dos presupuestos rechazaron 7 y 1 legítimos. AUT cooperativo 11/11 vs 6/11; no proveedor auténtico, no REFACTOR independiente.",
+      "evidence": [
+        {
+          "path": "research/worker02/inc-0017/results.json",
+          "sha256": "d6540a86adea245478f9fb21c09c219e02614911080644ef39ee9fdb6cf48467",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0018/zip-results.json",
+          "sha256": "4408824a81de5b837658f2f166b035093b129cee0a8ef3c0894ccdc6ee8061c1",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0018/authority-results.json",
+          "sha256": "f56140f39ca88e9d2c7d1e668597e7b383492ac4a256c1bf0d0066f5c367f03e",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0017/installer-boundaries.json",
+          "sha256": "eb541cd70546a23a29cdaa4fa00f64f8f1065bbc7f50448d40ba0ef8645c2d7c",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        }
+      ],
+      "limit": "Modelo Python con Lock; composición diagnóstica, no productiva ni net48 nativa."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D04-F01",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D04-F02",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "Modelo Python con Lock; composición diagnóstica, no productiva ni net48 nativa.",
+      "finding": "D04-F03",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

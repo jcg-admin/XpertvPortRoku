@@ -23,3 +23,11 @@ Pendientes: SDK y net48 autorizados; evaluación MSBuild y Csc, PE/CIL,
 atributos, referencias, recursos y dos ejecuciones independientes por
 perfil. No se ejecutan originales ni se exige que nuevos PE repliquen
 offsets históricos. X02 sigue abierta; no se reabre F02.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-02
+-----------------------------------------
+
+La admisión de compilación debe preceder a la ejecución de herramientas. La presencia de SDK, referencias o hashes no autoriza una nueva construcción.
+
+Referencia: ``XPR-TSK-ASIS-Q02-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

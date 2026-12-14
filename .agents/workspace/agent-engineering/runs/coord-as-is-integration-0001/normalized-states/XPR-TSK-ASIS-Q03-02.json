@@ -1,0 +1,49 @@
+{
+  "execution_id": "XPR-TSK-ASIS-Q03-02",
+  "pbi_id": "XPR-PBI-ASIS-Q03",
+  "plan_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "base_revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "agent_id": "XPR-WORKER-03",
+  "state": "awaiting_review",
+  "workflow_version": "0.1.0",
+  "steps": [
+    {
+      "step_id": "P01",
+      "status": "completed",
+      "evidence_refs": []
+    },
+    {
+      "step_id": "P02",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/evidence.json"
+      ]
+    },
+    {
+      "step_id": "P03",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/documentation-impact.json"
+      ]
+    },
+    {
+      "step_id": "P04",
+      "status": "pending",
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/manifest.json"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/execution-state.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/evidence.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/documentation-impact.json",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/manifest.json"
+  ],
+  "blocker_refs": [
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/execution-state.json#replanning_record/blockers/0",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/execution-state.json#replanning_record/blockers/1",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/execution-state.json#replanning_record/blockers/2",
+    ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/execution-state.json#replanning_record/blockers/3"
+  ]
+}

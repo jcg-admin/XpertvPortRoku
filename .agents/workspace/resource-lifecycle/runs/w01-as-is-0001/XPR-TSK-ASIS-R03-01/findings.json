@@ -1,0 +1,406 @@
+{
+  "task": "XPR-TSK-ASIS-R03-01",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "worker_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "semantic_obligations_candidate": [
+    "SEM-02",
+    "SEM-04",
+    "SEM-05"
+  ],
+  "findings": [
+    {
+      "id": "TS-01",
+      "claim": "RunTsProxy sólo admite origen http://, crea listener en loopback y publica ruta con generation/UUID; ValidProxyRequest exige HEAD/GET, versión y ruta exacta. PendingProxyClient entrega sucesor válido o cierra el candidato rechazado. ServeClient posee el socket upstream durante la operación.",
+      "kind": "static",
+      "evidence_refs": [
+        "TS-P4",
+        "TS-P5"
+      ],
+      "limit": "La ruta limita solicitudes reconocidas, no prueba autenticación, entrega ni disponibilidad.",
+      "next": "Cualificar vida real del socket y transferencia de responsabilidad.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::RunTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ValidProxyRequest",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PendingProxyClient",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient"
+      ]
+    },
+    {
+      "id": "TS-02",
+      "claim": "En P5, el ciclo cierra cliente atendido, procesa sucesor si continúa y cierra listener al salir. Si se inyecta stop al retornar sucesor, no se registra cierre explícito de éste en el fragmento. P4 distingue sustitución y fallo parcial pese a sendFailed igual.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "TS-P4",
+        "TS-P5"
+      ],
+      "limit": "Dobles de retorno y sockets; F09 no demuestra fuga nativa.",
+      "next": "Registrar propietario y estado de cada recurso en ensayo nativo autorizado.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::RunTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking"
+      ]
+    },
+    {
+      "id": "TS-03",
+      "claim": "StopTsProxy desobserva campos, establece stopReq/STOP y retira referencia sin invalidar por sí solo inventario. P6 error vacío vigente registra retiro, invalida inventario y PlayUrl directo; ready=false no hace lo mismo.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "TS-P6",
+        "TS-OLD",
+        "TS-F15"
+      ],
+      "limit": "No se acredita causalidad de error ni confirmación STOP.",
+      "next": "Separar notificación, retiro y finalización en SEM-05.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyError",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyReady"
+      ]
+    }
+  ],
+  "source_localizers": {
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::RunTsProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "RunTsProxy",
+      "lines": [
+        5,
+        87
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "6c59a16195e18cd8c2d9d48c5ddd083141248b2f978a88f4e972f289932bcb80",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ValidProxyRequest": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ValidProxyRequest",
+      "lines": [
+        99,
+        106
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "ec8a85593c1365b08cead82aa56944bf55c45502630c5e767108f68c82652f8f",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PendingProxyClient": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "PendingProxyClient",
+      "lines": [
+        109,
+        122
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "dd3fc048b6bb83aa76514bfa5093c7a259b2886abee3dd447b43841349f73874",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ServeClient",
+      "lines": [
+        124,
+        258
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "11907a9edb5ace292419db3e77a7dcdc6dd836c7c669dcce7db17d066d533eab",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "StreamAndPatch",
+      "lines": [
+        454,
+        531
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "c20bf4603a371de84e5bff80b567fd463bf8ec4be50572fb03b4a3eecae02d38",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "SendBytesNonBlocking",
+      "lines": [
+        533,
+        562
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "471354e2e9629223b120c7e93f5d3e9224ca92e65f825157f3dcb6238254e864",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopTsProxy",
+      "lines": [
+        1025,
+        1034
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "134d94b29dc3fafb91c5ffa8ecdbdc8d772d4aafea337c6ca651ee6fb230bf5a",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyError": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnTsProxyError",
+      "lines": [
+        1045,
+        1057
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7d83e050ad1832749bbb1f299f42f3892471697feb3dd1e74fb2a74a6cba14f0",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyReady": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnTsProxyReady",
+      "lines": [
+        1035,
+        1044
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7cc41520ddc797f4ba7798ed3ee782b44f3b9409640706f5992a76055bc0a97c",
+      "baseline_match_declared": true
+    }
+  },
+  "historical_evidence": [
+    {
+      "id": "TS-P4",
+      "path": "research/worker01/inc-0018/p4/result.json",
+      "selector": "RKU-04-P4",
+      "revision": "d5c8cd5ab2c7a86a16d461466690dcbac5860406",
+      "sha256": "25b9d161682e17e6c035829274850298c6a0ccbab07321f12e029cce8e61a22a",
+      "bytes": 983,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "TS-P5",
+      "path": "research/worker01/inc-0018/p5-p7/result.json",
+      "selector": "P5; F09",
+      "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+      "bytes": 3757,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "TS-P6",
+      "path": "research/worker01/inc-0018/p5-p7/result.json",
+      "selector": "P6; F10",
+      "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+      "bytes": 3757,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "TS-OLD",
+      "path": "research/worker01/inc-0017/qualification-results.json",
+      "selector": "A1, P1/P2; F05/F06",
+      "revision": "cca24c246f7980c19be9d64c715532a2c3b07893",
+      "sha256": "2ac7d4a4023c05cb1690b8cf5d91bccda405e903949c27855038cd3f38d5a319",
+      "bytes": 17924,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "TS-F15",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T6/A2; inventario retenido",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "historical_routine_comparisons": [
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "historical_revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "RunTsProxy",
+          "historical_lines": [
+            5,
+            87
+          ],
+          "current_lines": [
+            5,
+            87
+          ],
+          "historical_sha256": "6c59a16195e18cd8c2d9d48c5ddd083141248b2f978a88f4e972f289932bcb80",
+          "current_sha256": "6c59a16195e18cd8c2d9d48c5ddd083141248b2f978a88f4e972f289932bcb80",
+          "equal": true
+        },
+        {
+          "symbol": "ValidProxyRequest",
+          "historical_lines": [
+            99,
+            106
+          ],
+          "current_lines": [
+            99,
+            106
+          ],
+          "historical_sha256": "ec8a85593c1365b08cead82aa56944bf55c45502630c5e767108f68c82652f8f",
+          "current_sha256": "ec8a85593c1365b08cead82aa56944bf55c45502630c5e767108f68c82652f8f",
+          "equal": true
+        },
+        {
+          "symbol": "PendingProxyClient",
+          "historical_lines": [
+            109,
+            122
+          ],
+          "current_lines": [
+            109,
+            122
+          ],
+          "historical_sha256": "dd3fc048b6bb83aa76514bfa5093c7a259b2886abee3dd447b43841349f73874",
+          "current_sha256": "dd3fc048b6bb83aa76514bfa5093c7a259b2886abee3dd447b43841349f73874",
+          "equal": true
+        },
+        {
+          "symbol": "ServeClient",
+          "historical_lines": [
+            124,
+            258
+          ],
+          "current_lines": [
+            124,
+            258
+          ],
+          "historical_sha256": "11907a9edb5ace292419db3e77a7dcdc6dd836c7c669dcce7db17d066d533eab",
+          "current_sha256": "11907a9edb5ace292419db3e77a7dcdc6dd836c7c669dcce7db17d066d533eab",
+          "equal": true
+        },
+        {
+          "symbol": "StreamAndPatch",
+          "historical_lines": [
+            454,
+            531
+          ],
+          "current_lines": [
+            454,
+            531
+          ],
+          "historical_sha256": "c20bf4603a371de84e5bff80b567fd463bf8ec4be50572fb03b4a3eecae02d38",
+          "current_sha256": "c20bf4603a371de84e5bff80b567fd463bf8ec4be50572fb03b4a3eecae02d38",
+          "equal": true
+        },
+        {
+          "symbol": "SendBytesNonBlocking",
+          "historical_lines": [
+            533,
+            562
+          ],
+          "current_lines": [
+            533,
+            562
+          ],
+          "historical_sha256": "471354e2e9629223b120c7e93f5d3e9224ca92e65f825157f3dcb6238254e864",
+          "current_sha256": "471354e2e9629223b120c7e93f5d3e9224ca92e65f825157f3dcb6238254e864",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    },
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "historical_revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "StopTsProxy",
+          "historical_lines": [
+            1025,
+            1034
+          ],
+          "current_lines": [
+            1025,
+            1034
+          ],
+          "historical_sha256": "134d94b29dc3fafb91c5ffa8ecdbdc8d772d4aafea337c6ca651ee6fb230bf5a",
+          "current_sha256": "134d94b29dc3fafb91c5ffa8ecdbdc8d772d4aafea337c6ca651ee6fb230bf5a",
+          "equal": true
+        },
+        {
+          "symbol": "OnTsProxyError",
+          "historical_lines": [
+            1045,
+            1057
+          ],
+          "current_lines": [
+            1045,
+            1057
+          ],
+          "historical_sha256": "7d83e050ad1832749bbb1f299f42f3892471697feb3dd1e74fb2a74a6cba14f0",
+          "current_sha256": "7d83e050ad1832749bbb1f299f42f3892471697feb3dd1e74fb2a74a6cba14f0",
+          "equal": true
+        },
+        {
+          "symbol": "OnTsProxyReady",
+          "historical_lines": [
+            1035,
+            1044
+          ],
+          "current_lines": [
+            1035,
+            1044
+          ],
+          "historical_sha256": "7cc41520ddc797f4ba7798ed3ee782b44f3b9409640706f5992a76055bc0a97c",
+          "current_sha256": "7cc41520ddc797f4ba7798ed3ee782b44f3b9409640706f5992a76055bc0a97c",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    }
+  ],
+  "matrix": [
+    [
+      "listener",
+      "RunTsProxy",
+      "cierre explícito en salida del ciclo; native pendiente"
+    ],
+    [
+      "cliente actual",
+      "RunTsProxy / ServeClient",
+      "cerrado tras retorno"
+    ],
+    [
+      "cliente sucesor",
+      "PendingProxyClient -> ServeClient -> ciclo",
+      "rechazado se cierra; válido puede quedar no atendido en P5"
+    ],
+    [
+      "origen",
+      "ServeClient",
+      "cierra en ramas visibles y tras StreamAndPatch"
+    ],
+    [
+      "Task",
+      "StopTsProxy",
+      "solicita stopReq/STOP; referencia retirada"
+    ]
+  ],
+  "pending": [
+    "Vida efectiva de listener, cliente sucesor y upstream.",
+    "Causalidad de notificación y finalización Task."
+  ]
+}

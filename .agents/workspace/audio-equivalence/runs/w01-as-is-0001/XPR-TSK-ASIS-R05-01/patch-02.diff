@@ -1,0 +1,25 @@
+--- a/doc/architecture/audio.rst
++++ b/doc/architecture/audio.rst
+@@ -104,3 +104,22 @@
+ Las dos frecuencias y ambos idiomas sobrevivieron en las dos entradas
+ bilingües. El mapeo de todas las pistas aumenta el costo por pista.
+ Queda medir el consumo y la selección real en Roku y el puente Windows.
++
++Inventario, procedencia y preferencia Roku
++------------------------------------------
++
++GetAudioChoices distingue inventario TS desconocido (invalid, puede recurrir
++a metadatos provisionales) de inventario observado vacío. OnTsProxyTracks
++exige nodo y generación vigentes, concordancia JSON y rango del índice, pero
++las lecturas separadas no son una transacción. F15–F18 muestran que el
++ordinal, PID, idioma, etiqueta y propietario pueden variar
++independientemente. Un índice -1 puede significar inventario vacío o no
++vacío sin selección; la preferencia solicitada no equivale al índice
++observado.
++
++PatchPmtPacket publica la primera PMT válida incluso con cero o una pista;
++suprime la repetición consecutiva de JSON e índice. T7 registra cuatro
++publicaciones de cinco observaciones; T8/A3 permite PID 257 reutilizado con
++etiqueta distinta por otro productor. No se acredita continuidad audible ni
++una identidad universal por PID, idioma u ordinal. Véanse
++research/worker01/inc-0019/result.json y inc-0020/result.json.

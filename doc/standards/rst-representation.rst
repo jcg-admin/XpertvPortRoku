@@ -23,3 +23,11 @@ registro de conocimiento permiten recuperar revisiones anteriores.
 Los diagramas PlantUML evolucionan en su ruta canónica; se identifica
 su versión y perspectiva y se regenera SVG únicamente con un render real.
 No se presenta un SVG desactualizado como representación de la fuente nueva.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-02
+-----------------------------------------
+
+El archivo .puml y sus marcadores no prueban render. Se requieren herramienta exacta, dos ejecuciones independientes, SVG/XML válido, diagnóstico y revisión de legibilidad.
+
+Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

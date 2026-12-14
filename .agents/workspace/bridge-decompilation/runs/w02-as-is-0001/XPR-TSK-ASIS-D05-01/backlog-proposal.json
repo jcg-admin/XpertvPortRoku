@@ -1,0 +1,11 @@
+{
+  "task": "XPR-TSK-ASIS-D05-01",
+  "pbi_id": "XPR-PBI-ASIS-D05",
+  "type": "qualification",
+  "title": "Preparar N01–N08 por perfil y revisión, incluidos cierre y callbacks pendientes.",
+  "status": "proposed_to_coordination",
+  "owner_for_adjudication": "XPR-COORD-01",
+  "dependencies": [],
+  "evidence": "findings.json",
+  "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+}

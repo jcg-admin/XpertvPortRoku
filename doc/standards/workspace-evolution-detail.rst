@@ -60,3 +60,11 @@ los registros históricos y sus revisiones efectivas de almacenamiento.
 El digest externo actualizado se entrega en policy-authority.json;
 la base de preservación no se modifica. No se aplica la transición AP
 anterior. La verificación local no acredita custodia externa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-02
+-----------------------------------------
+
+La custodia privada no equivale a publicación institucional. Los dos puntos de instrumentación y seis métodos AST intactos deben permanecer trazables, sin alterar oráculos.
+
+Referencia: ``XPR-TSK-ASIS-Q01-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

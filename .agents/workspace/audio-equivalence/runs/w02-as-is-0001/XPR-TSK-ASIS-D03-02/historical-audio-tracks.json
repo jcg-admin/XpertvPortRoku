@@ -1,0 +1,50 @@
+[
+  {
+    "output_ordinal": 0,
+    "input_ordinal": 2,
+    "language": "spa",
+    "frequency_hz": 600,
+    "pid": "0x101",
+    "channels": 2
+  },
+  {
+    "output_ordinal": 1,
+    "input_ordinal": 4,
+    "language": "spa",
+    "frequency_hz": 800,
+    "pid": "0x102",
+    "channels": 2
+  },
+  {
+    "output_ordinal": 2,
+    "input_ordinal": 1,
+    "language": "eng",
+    "frequency_hz": 500,
+    "pid": "0x103",
+    "channels": 2
+  },
+  {
+    "output_ordinal": 3,
+    "input_ordinal": 3,
+    "language": "und",
+    "frequency_hz": 700,
+    "pid": "0x104",
+    "channels": 2
+  },
+  {
+    "output_ordinal": 4,
+    "input_ordinal": 5,
+    "language": "fra",
+    "frequency_hz": 900,
+    "pid": "0x105",
+    "channels": 2
+  },
+  {
+    "output_ordinal": 5,
+    "input_ordinal": 0,
+    "language": "por",
+    "frequency_hz": 400,
+    "pid": "0x106",
+    "channels": 2
+  }
+]

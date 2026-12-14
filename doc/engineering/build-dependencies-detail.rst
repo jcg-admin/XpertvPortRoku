@@ -67,3 +67,19 @@ Installer sin requerir SDK para crear el ZIP. No se justifica un
 bootstrap de fuentes ni MicroBuild para esta tarea. Las cinco
 referencias de Dirección se verificaron por identidad; no se
 instalaron ni ejecutaron. Véase :doc:`/engineering/reach`.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-01
+-----------------------------------------
+
+Los perfiles fijados y sus licencias deben conciliarse por lote; los artefactos de otra procedencia no sustituyen hashes bloqueados.
+
+Referencia: ``XPR-TSK-ASIS-Q01-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-02
+-----------------------------------------
+
+Se mantiene la separación entre perfiles de herramientas históricos y disponibilidad real. No sustituir herramientas, dependencias o versiones fijadas.
+
+Referencia: ``XPR-TSK-ASIS-Q02-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

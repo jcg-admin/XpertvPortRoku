@@ -1,0 +1,10 @@
+--- a/doc/engineering/toolchain.rst
++++ b/doc/engineering/toolchain.rst
+@@ -367 +367,7 @@
+ Consultar ``research/runs/coord-0030/disposition.json``.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-01
++-----------------------------------------
++
++El aprovisionamiento por lote mantiene separados recepción, uso interno, host, instalación y activación. La comprobación de bytes no concede una operación; la API directa no acredita identidad externa de su dict.

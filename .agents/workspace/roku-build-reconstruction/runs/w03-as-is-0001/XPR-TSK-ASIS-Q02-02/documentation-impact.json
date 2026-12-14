@@ -1,0 +1,110 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-02",
+  "destinations": [
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "8e63f224401e7665deb4bceb22c522419a1120fa4a60463806081992c7db4c3a",
+      "actual_preimage_sha256": "8e63f224401e7665deb4bceb22c522419a1120fa4a60463806081992c7db4c3a",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Construcción existente",
+      "patch": "patches/01-build-engineering.patch",
+      "patch_sha256": "79902ea12b575e08b40cff6d76bf21871a4546b9f7573833ac17f5c5b2f461e7",
+      "postimage_sha256": "6f011f87c5edd564212baf333a6af5b2b7df106d12d3b457cbea64a20b2770bd"
+    },
+    {
+      "path": "doc/engineering/managed-build-admission.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c",
+      "actual_preimage_sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Admisión de compilación",
+      "patch": "patches/02-managed-build-admission.patch",
+      "patch_sha256": "be74a79fbbcc98eda79d2cffd3c25306bc452a64c48e4fb284ad9c9b0b39ee13",
+      "postimage_sha256": "2b5db8e48b9645bfb0b2df235b21ffbb13a2c0ea174843097ed3e571b188bfb3"
+    },
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "ad686e61ae97ee682b7d4a1b7081778bd878f7c9fc3fe4463c683d072d5e847b",
+      "actual_preimage_sha256": "ad686e61ae97ee682b7d4a1b7081778bd878f7c9fc3fe4463c683d072d5e847b",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Brechas de dependencias",
+      "patch": "patches/03-build-dependencies-detail.patch",
+      "patch_sha256": "8802135c4eca6d7db0396d969b2b9ec40752ef470d9fb15588e3bb46a145cb43",
+      "postimage_sha256": "c6cfd7d2b985937df759bab9c94040599ead494515cc97251a5d26c6a7ef2bb4"
+    },
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "bf9f87346749d857921cc7ace7d3d7b5266cfc61eac0bea27add1351aa461c2b",
+      "actual_preimage_sha256": "bf9f87346749d857921cc7ace7d3d7b5266cfc61eac0bea27add1351aa461c2b",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Perspectivas separadas",
+      "patch": "patches/04-as-is-views.patch",
+      "patch_sha256": "fb9b3e3943123fb9814cd69112c7c30f9662c39be4d060af652837853e0a37be",
+      "postimage_sha256": "5ed4dddad5cbbc9ac32547a92b615bf8f1eae032a13765bc6148f0333dff57e8"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-packages.puml",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+      "actual_preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "rationale": "La vista de paquetes ya incluye installer, Bridge y scripts; no retirarlos ni diseñar su sustitución en esta oleada."
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "actual_preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Límite de evidencia",
+      "patch": "patches/06-verification-model.patch",
+      "patch_sha256": "732bd9ed959faea78a5a69799d6248825f6e610a007da4d6aa2c68d3a9545c59",
+      "postimage_sha256": "54d5bfcd7d9a0fcbee7b80fa86b2e9adc8939c3f69d261834867a55566e47b5d"
+    }
+  ],
+  "additional_impacts": [
+    {
+      "area": "Requirements",
+      "disposition": "proposal_only",
+      "reason": "preserve criteria CC34 and distinguish evidence from acceptance"
+    },
+    {
+      "area": "Product/Business",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "no new authorized product/business requirements in AS-IS"
+    },
+    {
+      "area": "Planning/Standards",
+      "disposition": "proposal_only",
+      "reason": "record blocked controls, source identities and independent review"
+    }
+  ],
+  "common_records_not_modified": true
+}

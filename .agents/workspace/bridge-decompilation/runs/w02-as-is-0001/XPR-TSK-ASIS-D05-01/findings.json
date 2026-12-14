@@ -1,0 +1,68 @@
+{
+  "task": "XPR-TSK-ASIS-D05-01",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D05-F01",
+      "classification": "hecho estático",
+      "statement": "Bridge Main [STAThread] y Application.Run; Load encola BeginSetup, BeginInvoke devuelve preparación al formulario, StartServer inicia hilo de aceptación; FormClosing llama ShutdownAll. Log/SetStreamLabel usan BeginInvoke.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "19–26, 68–75, 186–274, 1096–1120"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D05-F02",
+      "classification": "hecho estático",
+      "statement": "Installer Main [STAThread], Shown llama CheckGitHubUpdate, FormClosed incrementa packageEpoch y retira descarga; PostPackage captura InvalidOperationException y revalida en callback. Otras colas UI no quedan acreditadas por este contrato.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "79–88, 348–373, 865–875, 1512–1520"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D05-F03",
+      "classification": "hecho estático",
+      "statement": "N01–N08 conservadas, sin ejecución nativa; distinguir cierre del formulario, retiro del listener, callbacks, provisionales, respuesta HTTP y proceso FFmpeg.",
+      "evidence": [
+        {
+          "path": "research/worker02/inc-0017/native-obligations.json",
+          "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D05-F01",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D05-F02",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D05-F03",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

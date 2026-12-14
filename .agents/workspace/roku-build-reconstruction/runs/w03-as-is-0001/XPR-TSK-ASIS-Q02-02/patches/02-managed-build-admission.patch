@@ -1,0 +1,10 @@
+--- a/doc/engineering/managed-build-admission.rst
++++ b/doc/engineering/managed-build-admission.rst
+@@ -25 +25,7 @@
+ offsets históricos. X02 sigue abierta; no se reabre F02.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-02
++-----------------------------------------
++
++La admisión de compilación debe preceder a la ejecución de herramientas. La presencia de SDK, referencias o hashes no autoriza una nueva construcción.

@@ -1,0 +1,10 @@
+--- a/doc/architecture/transports.rst
++++ b/doc/architecture/transports.rst
+@@ -102 +102,7 @@
+ .. literalinclude:: ../../research/runs/loopback.log
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-01
++-----------------------------------------
++
++El catálogo de transportes pasó en inc-0019 (428 operaciones) y falló en coord-0031. Se mantiene la discrepancia histórica; el resultado no prueba transporte nativo.

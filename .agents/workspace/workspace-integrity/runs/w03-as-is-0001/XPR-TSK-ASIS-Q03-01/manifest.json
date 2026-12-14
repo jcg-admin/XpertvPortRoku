@@ -1,0 +1,100 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-01",
+  "scope": ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-01/",
+  "parent": "3b138c220b43179595245573ac555e5371de03c1",
+  "control": "XPR-COORD-W03-ASIS-0001",
+  "state": "awaiting_review",
+  "files": [
+    {
+      "path": "active-verified_repo-structure.log",
+      "size_bytes": 51,
+      "sha256": "886ac639ef71bb187a5830bd46fe7c134a928a06c31380c5097a61fe4d55b336"
+    },
+    {
+      "path": "active-verified_repo-transports.log",
+      "size_bytes": 246,
+      "sha256": "d39d0222fa9a76a17700ec75b38a8b0249641a58f6a4882f697a54e41e03a237"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 5745,
+      "sha256": "3087a30e04ab63e1d210aed0fc06995171a4be4297d8efba58c611188cd56327"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 52480,
+      "sha256": "9bfac0328dd933e82e65a989fef45dd5e1485aa4864508dee6f4c8fc9244052c"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 4766,
+      "sha256": "c9debddf4980bf700801baa009220e866ebae58631db508c911f9c006aed2280"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1759,
+      "sha256": "a9d4084eb2c3e4fa45c23cd07c6366e826eeb451052d847c6ab33199acb2df07"
+    },
+    {
+      "path": "patches/01-structure-detail.patch",
+      "size_bytes": 409,
+      "sha256": "798601216f4013061ce5a556ce724e67ae864ad793a0096aff3985c99d3bcd10"
+    },
+    {
+      "path": "patches/02-transports.patch",
+      "size_bytes": 412,
+      "sha256": "c2e03eadaba21cca92639520466d84d097dffedd6be656e9aa396717092175c2"
+    },
+    {
+      "path": "patches/03-traceability.patch",
+      "size_bytes": 541,
+      "sha256": "0b9ae289f836068bf6f405c334586b9d854853e68de0c22a1f67da817303049a"
+    },
+    {
+      "path": "patches/04-qualification-register.patch",
+      "size_bytes": 483,
+      "sha256": "41f10abf23732fc9030872399bb629f31b0b7fbd855d5149f6a52578891762ed"
+    },
+    {
+      "path": "patches/05-verification-model.patch",
+      "size_bytes": 483,
+      "sha256": "cdd8832c484737f13a4b5fe71fb5d321cd2cb3399aeb62bc85f3b663088e8a84"
+    },
+    {
+      "path": "patches/06-verification-and-evidence.patch",
+      "size_bytes": 474,
+      "sha256": "f1a7285b6c581b96f09b61850fb693d6f884db8e4121880a5e0f3e014a65cdc8"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1541,
+      "sha256": "ac218a4ae015973eadf5e084f75934b4914660422a84974e25fa964877dc05fa"
+    },
+    {
+      "path": "repo-structure.log",
+      "size_bytes": 418,
+      "sha256": "d58db952ed3e00a452878f02e01920b49df7258817032d04ed6751475130ba85"
+    },
+    {
+      "path": "repo-transports.log",
+      "size_bytes": 48,
+      "sha256": "2ca4d7b33b2d905111dee8e1965b4da7695c4d9df502253dc109d73a86308230"
+    },
+    {
+      "path": "workspace-active-before.log",
+      "size_bytes": 126,
+      "sha256": "d2bb4faff87e5a95bb5ab0053bd332f8a0e246a6d991736b89d8b3eeb274659e"
+    },
+    {
+      "path": "workspace-active-overlay.log",
+      "size_bytes": 192,
+      "sha256": "f5b7aff3419250f506e41652fff56beedb034cc0c86d9d2a1a144926d11b36d3"
+    },
+    {
+      "path": "workspace-private-overlay.log",
+      "size_bytes": 94,
+      "sha256": "cd0228e540fe7841e6e8135d480a0c138feb7608c4f6faf855aa1dfec5cd5232"
+    }
+  ],
+  "manifest_self_excluded": true
+}

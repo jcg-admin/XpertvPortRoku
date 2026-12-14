@@ -1,0 +1,10 @@
+--- a/doc/engineering/build-engineering.rst
++++ b/doc/engineering/build-engineering.rst
+@@ -382 +382,7 @@
+ Consultar ``research/runs/coord-0030/disposition.json``.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-02
++-----------------------------------------
++
++La comparación histórica, rama privada y referencia activa registra diferencias de fuentes por SHA-256. Las rutas de construcción existentes permanecen; la futura distribución ZIP-only no es AS-IS.

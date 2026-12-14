@@ -1,0 +1,13 @@
+--- a/doc/quality/desktop-check.rst
++++ b/doc/quality/desktop-check.rst
+@@ -56,3 +56,10 @@
+ reconstruir con versiones de compilador y recursos documentadas y probar
+ en Windows aislado la selección de dos pistas sintéticas, la actualización
+ simulada y la liberación de procesos. La causa de la divergencia sigue abierta.
++
++Cualificación privada XPR-TSK-ASIS-D05-02
++-----------------------------------------
++
++Conservar los cinco arneses históricos y N01–N08 por revisión exacta y perfil. Los ensayos CoreCLR y compilaciones net48 previas sólo cubren sus respectivos medios; ninguna ejecución nativa en esta oleada.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

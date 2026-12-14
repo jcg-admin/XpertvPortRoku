@@ -1,0 +1,10 @@
+--- a/doc/standards/verification-and-evidence.rst
++++ b/doc/standards/verification-and-evidence.rst
+@@ -13 +13,7 @@
+ La presente vista propone consolidación documental; las obligaciones existentes citadas conservan su autoridad.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-01
++-----------------------------------------
++
++No considerar PASS un control no ejecutado. Conservar logs, SHA-256, revisión y alcance; no cambiar los oráculos para ocultar fallas preexistentes.

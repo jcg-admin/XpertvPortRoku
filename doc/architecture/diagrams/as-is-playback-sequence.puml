@@ -27,4 +27,13 @@ end
 V --> P : estado observado
 P -> P : OnVideoState / recuperación / seek
 
+note over P,V
+  Resultado Bridge cercado por nodo y generación.
+  Playing y consumo de seek no identifican el intento.
+  F17: evento inyectado, sin causalidad nativa.
+end note
+note over B,F
+Propuesta privada inc-0018: sondeo por stderr FFmpeg;
+H264/AAC y HLS event, no remux. AMF detectado cae en rama libx264.
+end note
 @enduml

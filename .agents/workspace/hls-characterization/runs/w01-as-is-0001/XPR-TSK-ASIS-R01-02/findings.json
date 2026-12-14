@@ -1,0 +1,382 @@
+{
+  "task": "XPR-TSK-ASIS-R01-02",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "worker_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "semantic_obligations_candidate": [],
+  "findings": [
+    {
+      "id": "HLS-04",
+      "claim": "Las historias atraso y reinicio conservadas tienen las mismas salidas hasta 20 s, incluida lectura vacía a 10 s. A 25 s atraso incorpora 92.ts; reinicio conserva historial. Reemplazar la tarea a 20 s admite 3.ts/4.ts aun en la rama atrasada.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "HLS-EPOCH"
+      ],
+      "limit": "Reloj lógico y entradas simuladas; no prueba un umbral físico.",
+      "next": "Usar un control con historias causalmente distintas y prefijo idéntico; no fijar otro umbral.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild"
+      ]
+    },
+    {
+      "id": "HLS-05",
+      "claim": "RecoveryWatch y OnRecoveryTransition comprueban propietario y generación. OnPlayerState retira el watch al observar playing; buffering puede solicitar vigilancia de 20 s. La recuperación depende de la visibilidad, estado y elegibilidad; puede reintentar canal antes de buscar otro.",
+      "kind": "static",
+      "evidence_refs": [
+        "HLS-EPOCH",
+        "HLS-RESTART"
+      ],
+      "limit": "Los timers históricos y las 15 filas de callbacks no acreditan ejecución en scheduler ni continuidad física.",
+      "next": "Diseñar caso nativo con orden de entrega, identidad del Timer y estado Video; registrar resultado del consumidor.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryQueue",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryTransition",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnPlayerState"
+      ]
+    },
+    {
+      "id": "HLS-06",
+      "claim": "Las 31 ventanas actuales y nueve escenarios restart acreditan el ensamblador bajo sus oráculos. No acreditan rotación de claves/mapas de inicialización, wrap de contador, pausa real, cierre de listener ni identidad de instancia.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "HLS-W31",
+        "HLS-RESTART"
+      ],
+      "limit": "La cobertura no permite declarar recuperación integral ni inventar casos pasados.",
+      "next": "Proponer pruebas de cada brecha con oráculo de ventana y continuidad real separados.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg"
+      ]
+    }
+  ],
+  "source_localizers": {
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "AddSeg",
+      "lines": [
+        210,
+        238
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "a84462d9b6f67e1f60fc421e85d65e0e4adc90ddc761da064fe215a93de22b39",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "AccumulateAndBuild",
+      "lines": [
+        90,
+        141
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "d3d1213d3dbdbfed36f857ad1984c525f98d2ad830144c0acd5ee97a52ee8e8f",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryWatch": {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "RecoveryWatch",
+      "lines": [
+        3645,
+        3657
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "2528e291b94d432c464bea2dc297697fd413f5b5545d6f3a0d8184ed859853f4",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryWatch": {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "OnRecoveryWatch",
+      "lines": [
+        3658,
+        3666
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "90d5b78f7428989f10450d31e3f545445ed92b36e24258f897431a576c5343b5",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryQueue": {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "RecoveryQueue",
+      "lines": [
+        3682,
+        3701
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "7b3297fa61c4cdd5dd112a3105ef9db0ac7ca7151aff55b08bda040b54d7f657",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryTransition": {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "OnRecoveryTransition",
+      "lines": [
+        3702,
+        3730
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "b7a20107146b74d817c7e1079a526169a5aa5368daaf35f3b8bbe51da82738fe",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnPlayerState": {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "OnPlayerState",
+      "lines": [
+        3731,
+        3781
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "f15bda277c1c8c82d70fd982eb4ca374d03c18c33c95656e75c2eda8171bf63c",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "RunProxy",
+      "lines": [
+        4,
+        68
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "3718527500c0eed700d80e8afad58ad0b1897b2cc84faeebd0b07bee5d3a1c6c",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "IngestManifest",
+      "lines": [
+        142,
+        197
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "ec705d067d54d9c53891bcbe34dd019d8a0377f424d0e1e1db3eff77117a2dae",
+      "baseline_match_declared": true
+    }
+  },
+  "historical_evidence": [
+    {
+      "id": "HLS-W31",
+      "path": "research/worker01/inc-0013/logs/windows-hls.log",
+      "selector": "31 ventanas correctas",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "92479402e0a0b7668d4a34037f019cc4dfe25d1c77ebbfdb03fa7c7c879a457a",
+      "bytes": 1741,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "HLS-RESTART",
+      "path": "research/worker01/inc-0013/logs/restart.log",
+      "selector": "nueve casos actuales OK",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "1dbaef707f102545c064fd152669b66de777e8c774025ba2d0f73e8ff50bef43",
+      "bytes": 1498,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "HLS-EPOCH",
+      "path": "research/worker01/inc-0013/logs/epochs.log",
+      "selector": "atraso/reinicio, recuperación y 15 callbacks actuales",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "bfe39aa920f165a35da181b4ca407b37c8bb30acdb7b1f4623dbb956ca87b95f",
+      "bytes": 2019,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "historical_routine_comparisons": [
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "historical_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "RunProxy",
+          "historical_lines": [
+            4,
+            68
+          ],
+          "current_lines": [
+            4,
+            68
+          ],
+          "historical_sha256": "3718527500c0eed700d80e8afad58ad0b1897b2cc84faeebd0b07bee5d3a1c6c",
+          "current_sha256": "3718527500c0eed700d80e8afad58ad0b1897b2cc84faeebd0b07bee5d3a1c6c",
+          "equal": true
+        },
+        {
+          "symbol": "AccumulateAndBuild",
+          "historical_lines": [
+            90,
+            141
+          ],
+          "current_lines": [
+            90,
+            141
+          ],
+          "historical_sha256": "d3d1213d3dbdbfed36f857ad1984c525f98d2ad830144c0acd5ee97a52ee8e8f",
+          "current_sha256": "d3d1213d3dbdbfed36f857ad1984c525f98d2ad830144c0acd5ee97a52ee8e8f",
+          "equal": true
+        },
+        {
+          "symbol": "IngestManifest",
+          "historical_lines": [
+            142,
+            197
+          ],
+          "current_lines": [
+            142,
+            197
+          ],
+          "historical_sha256": "ec705d067d54d9c53891bcbe34dd019d8a0377f424d0e1e1db3eff77117a2dae",
+          "current_sha256": "ec705d067d54d9c53891bcbe34dd019d8a0377f424d0e1e1db3eff77117a2dae",
+          "equal": true
+        },
+        {
+          "symbol": "AddSeg",
+          "historical_lines": [
+            210,
+            238
+          ],
+          "current_lines": [
+            210,
+            238
+          ],
+          "historical_sha256": "a84462d9b6f67e1f60fc421e85d65e0e4adc90ddc761da064fe215a93de22b39",
+          "current_sha256": "a84462d9b6f67e1f60fc421e85d65e0e4adc90ddc761da064fe215a93de22b39",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    },
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "historical_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "RecoveryWatch",
+          "historical_lines": [
+            3645,
+            3657
+          ],
+          "current_lines": [
+            3645,
+            3657
+          ],
+          "historical_sha256": "2528e291b94d432c464bea2dc297697fd413f5b5545d6f3a0d8184ed859853f4",
+          "current_sha256": "2528e291b94d432c464bea2dc297697fd413f5b5545d6f3a0d8184ed859853f4",
+          "equal": true
+        },
+        {
+          "symbol": "OnRecoveryWatch",
+          "historical_lines": [
+            3658,
+            3666
+          ],
+          "current_lines": [
+            3658,
+            3666
+          ],
+          "historical_sha256": "90d5b78f7428989f10450d31e3f545445ed92b36e24258f897431a576c5343b5",
+          "current_sha256": "90d5b78f7428989f10450d31e3f545445ed92b36e24258f897431a576c5343b5",
+          "equal": true
+        },
+        {
+          "symbol": "RecoveryQueue",
+          "historical_lines": [
+            3682,
+            3701
+          ],
+          "current_lines": [
+            3682,
+            3701
+          ],
+          "historical_sha256": "7b3297fa61c4cdd5dd112a3105ef9db0ac7ca7151aff55b08bda040b54d7f657",
+          "current_sha256": "7b3297fa61c4cdd5dd112a3105ef9db0ac7ca7151aff55b08bda040b54d7f657",
+          "equal": true
+        },
+        {
+          "symbol": "OnRecoveryTransition",
+          "historical_lines": [
+            3702,
+            3730
+          ],
+          "current_lines": [
+            3702,
+            3730
+          ],
+          "historical_sha256": "b7a20107146b74d817c7e1079a526169a5aa5368daaf35f3b8bbe51da82738fe",
+          "current_sha256": "b7a20107146b74d817c7e1079a526169a5aa5368daaf35f3b8bbe51da82738fe",
+          "equal": true
+        },
+        {
+          "symbol": "OnPlayerState",
+          "historical_lines": [
+            3731,
+            3781
+          ],
+          "current_lines": [
+            3731,
+            3781
+          ],
+          "historical_sha256": "f15bda277c1c8c82d70fd982eb4ca374d03c18c33c95656e75c2eda8171bf63c",
+          "current_sha256": "f15bda277c1c8c82d70fd982eb4ca374d03c18c33c95656e75c2eda8171bf63c",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    }
+  ],
+  "matrix": [
+    [
+      "dos historias con igual prefijo",
+      "comparar observaciones antes/después de divergencia",
+      "no concluir identidad por prefijo"
+    ],
+    [
+      "reemplazo de origen en reloj lógico",
+      "separar aceptación local de procedencia",
+      "control negativo: atraso"
+    ],
+    [
+      "evento Timer retirado",
+      "nodo, generación, estado y orden",
+      "no inferir scheduler"
+    ],
+    [
+      "plataforma real",
+      "correlacionar reproducción, descarga y cierre",
+      "dependencia Roku/SceneGraph"
+    ],
+    [
+      "claves/mapas y contador extremo",
+      "fixture sintético y oracle de lista",
+      "pendiente; sin nueva política"
+    ]
+  ],
+  "pending": [
+    "Escenario nativo de Video y Timer, continuidad de medios y cierre de listener.",
+    "Identidad de instancia y cobertura de límites no ensayados."
+  ]
+}

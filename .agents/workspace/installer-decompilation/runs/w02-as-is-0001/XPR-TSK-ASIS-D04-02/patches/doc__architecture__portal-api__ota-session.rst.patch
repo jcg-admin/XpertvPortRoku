@@ -1,0 +1,13 @@
+--- a/doc/architecture/portal-api/ota-session.rst
++++ b/doc/architecture/portal-api/ota-session.rst
+@@ -46,3 +46,10 @@
+ No prueba atomicidad de archivos, autoridad auténtica, concurrencia nativa
+ ni política de rollback aprobada. El valor de versión no sustituye identidad,
+ autenticidad ni autorización. D04 continúa separado y fail-closed.
++
++Cualificación privada XPR-TSK-ASIS-D04-02
++-----------------------------------------
++
++No confundir configuración del kit con selección del ZIP Installer. La frontera de confianza del portal permanece bajo Coordinación; la presente cualificación no invoca servicios.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

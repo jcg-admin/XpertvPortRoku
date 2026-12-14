@@ -1,0 +1,43 @@
+{
+  "task": "XPR-TSK-ASIS-R01-02",
+  "files": [
+    {
+      "path": "documentation-impact.json",
+      "size": 10001,
+      "sha256": "ce93c197eef5e5f47c2cab77be81ed9548b9d7ce6ef5867fac4c169266dcc6f4"
+    },
+    {
+      "path": "execution-record.json",
+      "size": 4602,
+      "sha256": "a6b819cb957ac9518bc40facbb90dec1d218e3ca0f78294465ba1c4239eabd9a"
+    },
+    {
+      "path": "execution-state.json",
+      "size": 1037,
+      "sha256": "8fda935abde5b76eb3cf471666247cdbf0e5209f4de2b9900221941b7a5787d0"
+    },
+    {
+      "path": "findings.json",
+      "size": 15194,
+      "sha256": "d4e7c8595759e2f87de7eff8cc27a271fe5d58517113ddfdc6388feff04c036f"
+    },
+    {
+      "path": "patch-04.diff",
+      "size": 1166,
+      "sha256": "540276f48258cdad46fa7860fe133f0040e24309738480b26fa0bd2091ee6420"
+    },
+    {
+      "path": "qualification.rst",
+      "size": 3325,
+      "sha256": "90de38ca2c78056c7d36e4c077b90314f9da21185941f7ebae86ce81b64327eb"
+    },
+    {
+      "path": "verification.json",
+      "size": 958,
+      "sha256": "2475dca63554ddaf1abd5943ec4497f9fb35e8b07208d396f7ddecc2fdab42da"
+    }
+  ],
+  "parent": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "candidate": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "state": "awaiting_review"
+}

@@ -1,0 +1,10 @@
+--- a/doc/standards/configuration-management.rst
++++ b/doc/standards/configuration-management.rst
+@@ -29 +29,7 @@
+ base local, no una reconstrucción de un versionado histórico inexistente.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-01
++-----------------------------------------
++
++La identidad del documento de aprobación es una precondición de la CLI, no una autoridad conferida por un hash. La API directa conserva una diferencia de procedencia pendiente.

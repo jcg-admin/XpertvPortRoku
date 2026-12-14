@@ -1,0 +1,101 @@
+{
+  "task": "XPR-TSK-ASIS-D04-02",
+  "destinations": [
+    {
+      "path": "doc/architecture/ota.rst",
+      "preimage_sha256": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D04-F04",
+        "D04-F05",
+        "D04-F06"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__architecture__ota.rst.patch",
+      "patch_sha256": "13ba6ed4d1060e90097b053ced28d5f28d184fa3f347ae64e0d7e85b0cbb1a47",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "preimage_sha256": "c5dfcd613181e5ad35c36d3fbd4a6e8e96737787b0657e00ba583a89dbd06664",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D04-F04",
+        "D04-F05",
+        "D04-F06"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__architecture__portal-api__ota-session.rst.patch",
+      "patch_sha256": "5d403fb0f7b2c5ced1a51f5bc4e5a6b09c1d378503c81be0516dc38889944128",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage_sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D04-F04",
+        "D04-F05",
+        "D04-F06"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D04-F04",
+        "D04-F05",
+        "D04-F06"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D04-F04",
+        "D04-F05",
+        "D04-F06"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/ota.rst, doc/architecture/portal-api/ota-session.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "56772a8ca15fa65133f433ed0ec90be72a529cf44f5dc86143e2b4b63516e3c3",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D04-F04",
+        "D04-F05",
+        "D04-F06"
+      ],
+      "status": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "patch": "patches/doc__architecture__diagrams__as-is-build-install.puml.patch",
+      "patch_sha256": "c3b870f1e43df06a5bfda1021304be76554ae9d7f4eb29682e4352d4f0c371a2"
+    }
+  ],
+  "cross_area": {
+    "Product": "NO_CHANGE_JUSTIFIED: sin cambio de objetivo o alcance",
+    "Business": "NO_CHANGE_JUSTIFIED: sin cambio de negocio",
+    "Standards": "BLOCKED_WITH_REASON: esquema genérico PBI no admite identificador contractual ASIS; solicitar conciliación",
+    "Knowledge Base": "PATCH_PROPOSED: remitir findings y localizadores a Coordinación; no editar índice común"
+  }
+}

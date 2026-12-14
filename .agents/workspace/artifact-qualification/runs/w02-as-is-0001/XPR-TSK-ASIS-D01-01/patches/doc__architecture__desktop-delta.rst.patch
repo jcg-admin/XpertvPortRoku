@@ -1,0 +1,13 @@
+--- a/doc/architecture/desktop-delta.rst
++++ b/doc/architecture/desktop-delta.rst
+@@ -448,3 +448,10 @@
+ las huellas de los PE completos difieren. No se modifica el SDK
+ ni se fabrican assets. No se acredita ejecución Windows nativa.
+ Consultar ``research/runs/coord-0030/disposition.json``.
++
++Cualificación privada XPR-TSK-ASIS-D01-01
++-----------------------------------------
++
++Se conserva el denominador histórico de 164 métodos y 27 prioridades L5. La identidad de la fuente privada no sustituye la huella CIL del original.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

@@ -106,3 +106,11 @@ quién recompiló. Los EXE originales declaran versión de ensamblado
 0.0.0.0 y carecen de tabla de certificados Authenticode. No se halló
 licencia explícita en archivos LICENSE del historial. La trazabilidad
 por sí sola no acredita derechos de redistribución.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-01
+-----------------------------------------
+
+Las ocho huellas por perfil corresponden a cinco artefactos y tres documentos; SBOM y validación se verificaron como documentos. No declarar recuperados bytes de artefactos faltantes.
+
+Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

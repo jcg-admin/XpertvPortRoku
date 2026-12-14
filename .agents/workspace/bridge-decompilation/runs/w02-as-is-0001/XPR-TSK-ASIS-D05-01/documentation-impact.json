@@ -1,0 +1,87 @@
+{
+  "task": "XPR-TSK-ASIS-D05-01",
+  "destinations": [
+    {
+      "path": "doc/architecture/desktop.rst",
+      "preimage_sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D05-F01",
+        "D05-F02",
+        "D05-F03"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__architecture__desktop.rst.patch",
+      "patch_sha256": "78d26f8205b741e1baef3e30bad1228b2b749c93dc5d5577085c0ce12f35d515",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    },
+    {
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D05-F01",
+        "D05-F02",
+        "D05-F03"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/desktop.rst, doc/analysis/behavior-models.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D05-F01",
+        "D05-F02",
+        "D05-F03"
+      ],
+      "status": "PATCH_PROPOSED",
+      "reason": "Nota delimitada por revisión privada; no se altera flujo histórico ni se acredita render. Coordinación concilia proyecciones.",
+      "patch": "patches/doc__architecture__diagrams__as-is-process-boundaries.puml.patch",
+      "patch_sha256": "37501d56c6c2359cd2dab9ee38921a5ee938b9d29047c9f2e1bc2e9ec51d5a80"
+    },
+    {
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D05-F01",
+        "D05-F02",
+        "D05-F03"
+      ],
+      "status": "NO_CHANGE_JUSTIFIED",
+      "reason": "Esta tarea aporta la observación en doc/architecture/desktop.rst, doc/analysis/behavior-models.rst; no se propone duplicarla en este destino de referencia. Conservar contenido histórico y evaluar enlaces/impacto transversal en integración por Coordinación."
+    },
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "evidence_refs": [
+        "D05-F01",
+        "D05-F02",
+        "D05-F03"
+      ],
+      "status": "PATCH_PROPOSED",
+      "patch": "patches/doc__analysis__behavior-models.rst.patch",
+      "patch_sha256": "260efb74c7a58884c2262e65de25878d9515f36a2cb907671828a79f410d18da",
+      "reason": "Añadir observación acotada de esta tarea, sin modificar perspectiva ni estado institucional."
+    }
+  ],
+  "cross_area": {
+    "Product": "NO_CHANGE_JUSTIFIED: sin cambio de objetivo o alcance",
+    "Business": "NO_CHANGE_JUSTIFIED: sin cambio de negocio",
+    "Standards": "BLOCKED_WITH_REASON: esquema genérico PBI no admite identificador contractual ASIS; solicitar conciliación",
+    "Knowledge Base": "PATCH_PROPOSED: remitir findings y localizadores a Coordinación; no editar índice común"
+  }
+}

@@ -1,0 +1,13 @@
+--- a/doc/architecture/audio.rst
++++ b/doc/architecture/audio.rst
+@@ -104,3 +104,10 @@
+ Las dos frecuencias y ambos idiomas sobrevivieron en las dos entradas
+ bilingües. El mapeo de todas las pistas aumenta el costo por pista.
+ Queda medir el consumo y la selección real en Roku y el puente Windows.
++
++Cualificación privada XPR-TSK-ASIS-D03-02
++-----------------------------------------
++
++Mantener seis pistas del ensayo inc-0001: spa, spa, eng, und, fra, por; frecuencia y PID prueban identidad del fixture, no reproducción Roku. El mapeo de cuatro grupos omitió dos pistas.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

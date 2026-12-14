@@ -1,0 +1,33 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-02",
+  "criteria": "CC34",
+  "findings": [
+    {
+      "id": "XPR-TSK-ASIS-Q01-02-F01",
+      "perspective": "AS_IS_AND_SEPARATE_EXPERIMENTAL_EVIDENCE",
+      "statement": "En la referencia activa, main de offline_provision crea verified_stage para la CLI; provision directa consume la ruta que recibe. check-only sólo comprueba la aprobación y el lote. Esta distinción no atribuye al código activo el propietario único experimental.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-02-F02",
+      "perspective": "AS_IS_AND_SEPARATE_EXPERIMENTAL_EVIDENCE",
+      "statement": "La propuesta inc-0019, con adjudicación semántica pendiente, reporta 127 ejecuciones y dos ciclos RED/GREEN. Se verificaron los registros finales, las identidades de los parches y seis métodos AST intactos; dos métodos cambiaron su instrumentación. No se reejecutaron pruebas acreditadas sin nueva hipótesis.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-02-F03",
+      "perspective": "AS_IS_AND_SEPARATE_EXPERIMENTAL_EVIDENCE",
+      "statement": "Las mediciones sintéticas de CLI pasan de dos copias a una para 64 KiB y 1 MiB; directa mantiene una y check-only cero. No son benchmark, RSS ni espacio físico. La limpieza de staging no revierte efectos ni elimina el destino parcial sin profile.json. No se localizó la definición original de CST01–07; se registra pendiente y no se inventa su correspondencia.",
+      "disposition": "candidate_evidence_pending_review",
+      "evidence": "evidence.json"
+    }
+  ],
+  "blockers": [
+    "workspace_registration_requires_coordination",
+    "exact_baseline_commit_not_recovered",
+    "CST01-CST07_definition_not_located"
+  ],
+  "proposals_only": true
+}

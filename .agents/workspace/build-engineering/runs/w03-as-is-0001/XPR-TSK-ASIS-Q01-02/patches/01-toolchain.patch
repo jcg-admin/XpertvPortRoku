@@ -1,0 +1,10 @@
+--- a/doc/engineering/toolchain.rst
++++ b/doc/engineering/toolchain.rst
+@@ -367 +367,7 @@
+ Consultar ``research/runs/coord-0030/disposition.json``.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-02
++-----------------------------------------
++
++La CLI activa prepara verified_stage; provision directa consume su ruta de entrada. El propietario único de staging es una propuesta inc-0019 pendiente de adjudicación.

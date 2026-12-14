@@ -1,0 +1,10 @@
+--- a/doc/quality/recovery-verification.rst
++++ b/doc/quality/recovery-verification.rst
+@@ -99 +99,7 @@
+ y Roslyn. El registro de referencia es research/runs/loopback.log.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-02
++-----------------------------------------
++
++El kit X02 tiene cinco miembros incluido checksums.sha256 y no contiene originales. La recepción futura requiere hashes, integridad, avisos y custodia verificable.

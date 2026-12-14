@@ -97,3 +97,27 @@ históricos por las salidas temporales de Roslyn.
 La verificación loopback usa un puerto TCP efímero exclusivamente local
 y datos sintéticos. Requiere permiso de escucha local además de FFmpeg
 y Roslyn. El registro de referencia es research/runs/loopback.log.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-01
+-----------------------------------------
+
+La recepción por bytes y la comprobación de lote no autorizan instalación ni implican reproducibilidad. Mantener X02 abierta P0, con 37 originales y seis avisos pendientes.
+
+Referencia: ``XPR-TSK-ASIS-Q01-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-02
+-----------------------------------------
+
+Se observó en el candidato un destino parcial sin profile.json y limpieza de staging. No se acredita rollback ni reversión de efectos; preservar evidencia.
+
+Referencia: ``XPR-TSK-ASIS-Q01-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-02
+-----------------------------------------
+
+El kit X02 tiene cinco miembros incluido checksums.sha256 y no contiene originales. La recepción futura requiere hashes, integridad, avisos y custodia verificable.
+
+Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

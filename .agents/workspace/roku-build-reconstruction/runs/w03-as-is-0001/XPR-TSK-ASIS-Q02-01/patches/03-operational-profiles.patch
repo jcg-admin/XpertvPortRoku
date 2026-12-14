@@ -1,0 +1,10 @@
+--- a/doc/engineering/operational-profiles.rst
++++ b/doc/engineering/operational-profiles.rst
+@@ -63 +63,7 @@
+ No evaluar exportaciones de fixtures como autorizaciones reales.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-01
++-----------------------------------------
++
++Optimized (-optimize+) y diagnostic (-optimize-) conservan el mismo ZIP fijado y PE distintos; SDK 8.0.428, net48 1.0.3 y bsc 0.73.9 son las referencias históricas.

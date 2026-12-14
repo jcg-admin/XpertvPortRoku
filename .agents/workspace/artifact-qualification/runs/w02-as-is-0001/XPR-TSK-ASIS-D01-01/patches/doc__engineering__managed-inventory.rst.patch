@@ -1,0 +1,13 @@
+--- a/doc/engineering/managed-inventory.rst
++++ b/doc/engineering/managed-inventory.rst
+@@ -98,3 +98,10 @@
+ de huellas no demuestra equivalencia funcional. Se recorrieron 164 cuerpos,
+ sin redistribuir código decompilado ni atribuir a todos ellos una
+ verificación de comportamiento.
++
++Cualificación privada XPR-TSK-ASIS-D01-01
++-----------------------------------------
++
++El cotejo individual de los 164 tokens conserva artefacto, firma y CIL de EXEC-04 y nivel del overlay EXEC-05. Resultado: 130 L5 y 34 L6, sin promoción; los dos EXE fueron verificados como bytes, no ejecutados.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

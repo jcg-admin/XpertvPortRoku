@@ -1,0 +1,74 @@
+{
+  "task": "XPR-TSK-ASIS-D04-02",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D04-F04",
+      "classification": "hecho estático",
+      "statement": "GetPackageBytes selecciona ruta externa existente, recurso embebido o ZIP local. BtnInstall_Click captura bytes y configuración, encola consulta del dispositivo, desafío Digest y subida; esta ruta no es CheckGitHubUpdate. No extender validación OTA a toda selección manual por inferencia.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "432–466, 1207–1303"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D04-F05",
+      "classification": "hecho estático",
+      "statement": "ConfigPath/LoadSavedConfig/SaveConfig persisten IP y usuario, no contraseña en installer.cfg. publicar_ota.py contiene flujo de kit/build separado del actualizador ZIP; no fue ejecutado ni se leyó configuración real.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "374–405"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+          "sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "20–48 y build_all"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D04-F06",
+      "classification": "límite de alcance",
+      "statement": "La meta de distribución futura es ZIP por Developer Mode y navegador; no es descripción de la implementación histórica ni autorización de retirar Installer.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "1207–1303"
+        }
+      ],
+      "limit": "No se ejecutó instalación, escaneo, OTA ni build."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D04-F04",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D04-F05",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No se ejecutó instalación, escaneo, OTA ni build.",
+      "finding": "D04-F06",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

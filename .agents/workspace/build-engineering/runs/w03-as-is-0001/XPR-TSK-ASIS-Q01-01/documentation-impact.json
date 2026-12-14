@@ -1,0 +1,113 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-01",
+  "destinations": [
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99",
+      "actual_preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Aprovisionamiento exacto",
+      "patch": "patches/01-toolchain.patch",
+      "patch_sha256": "5416cdbe64cd81fd5965bf115189e2037b52f77f622191a9d4a15ab0eb86ab54",
+      "postimage_sha256": "1202bd0b8e942a3f0c201c81aac9da694592fe9706e77aca2f83ecfe7bfed17c"
+    },
+    {
+      "path": "doc/engineering/dependency-register.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3",
+      "actual_preimage_sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Inventario y dependencias",
+      "patch": "patches/02-dependency-register.patch",
+      "patch_sha256": "17384c0cf149cc5d5421e8973032d3daec0feb475156a36dfa21b66516c90a8e",
+      "postimage_sha256": "0af63547627db4d97977d036cff412ee089f737537f3bb12f8fa6635f8a7c15e"
+    },
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "ad686e61ae97ee682b7d4a1b7081778bd878f7c9fc3fe4463c683d072d5e847b",
+      "actual_preimage_sha256": "ad686e61ae97ee682b7d4a1b7081778bd878f7c9fc3fe4463c683d072d5e847b",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Dependencias no intercambiables",
+      "patch": "patches/03-build-dependencies-detail.patch",
+      "patch_sha256": "2a5c0516d69f439901d5646e4acc18e1c30c4ee5a2aec8b834a5562b7e58fc89",
+      "postimage_sha256": "fda5441f6f3e3ac73842fd5f382026c4250cb0fda8f1cc53c6d4c3ea5547384f"
+    },
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "8e63f224401e7665deb4bceb22c522419a1120fa4a60463806081992c7db4c3a",
+      "actual_preimage_sha256": "8e63f224401e7665deb4bceb22c522419a1120fa4a60463806081992c7db4c3a",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Puertas de operación",
+      "patch": "patches/04-build-engineering.patch",
+      "patch_sha256": "a2fa869cf5f2859590641df39587d3fc217db94163655755cebdd7be2e34919f",
+      "postimage_sha256": "10008e9e8a46e1d7daa1cd980ffd59470b7e3df711673daa6cb5eec76d16b6e0"
+    },
+    {
+      "path": "doc/standards/configuration-management.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "65cb4b630d1bac5290fabc7d179afac4779dd49fae001e2aa69c2bf778332767",
+      "actual_preimage_sha256": "65cb4b630d1bac5290fabc7d179afac4779dd49fae001e2aa69c2bf778332767",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Identidad no es autoridad",
+      "patch": "patches/05-configuration-management.patch",
+      "patch_sha256": "8ad59bd89337de0d2afe3bf34ff8b5bf3b686545a9193cce4fdb3002bbfab935",
+      "postimage_sha256": "8761dda13d79b0c4bf1747fa2280348eb5fcdcbf54128111ff0558f4417a6f23"
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5",
+      "actual_preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Recepción no es instalación",
+      "patch": "patches/06-recovery-verification.patch",
+      "patch_sha256": "2b0f9ba16f15cc3cbf672d28ce7cb976bd7bf1ad0e52e7d0254586acd1f1d047",
+      "postimage_sha256": "009e79e717e7c88c879b84be795d6205e3a07c115fde2aeda1d2a1056ede0a59"
+    }
+  ],
+  "additional_impacts": [
+    {
+      "area": "Requirements",
+      "disposition": "proposal_only",
+      "reason": "preserve criteria CC34 and distinguish evidence from acceptance"
+    },
+    {
+      "area": "Product/Business",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "no new authorized product/business requirements in AS-IS"
+    },
+    {
+      "area": "Planning/Standards",
+      "disposition": "proposal_only",
+      "reason": "record blocked controls, source identities and independent review"
+    }
+  ],
+  "common_records_not_modified": true
+}

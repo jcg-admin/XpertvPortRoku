@@ -1,0 +1,74 @@
+{
+  "task": "XPR-TSK-ASIS-D02-02",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D02-F04",
+      "classification": "hecho estático",
+      "statement": "KillActiveStream cambia época y desvincula proceso/SID/directorio bajo procLock; Kill/Wait/Dispose ocurren fuera del lock; eliminación de directorio se encola después de 250 ms. Un efecto lógico no acredita fin físico.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "790–827"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D02-F05",
+      "classification": "hecho estático",
+      "statement": "HandleHlsFile comprueba SID/directorio antes y después de lectura, evita lock durante escritura de red; el resultado ya admitido puede continuar en transporte sin conceder dueño actual.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "705–789, 947–967"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    },
+    {
+      "id": "D02-F06",
+      "classification": "hecho estático",
+      "statement": "ShutdownAll detiene listener y retira sesión; AcceptLoop entrega clientes a ThreadPool. No hay demostración aquí de join de todos los handlers ni retiro de handles nativos.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "239–274"
+        },
+        {
+          "path": "research/worker02/inc-0017/native-obligations.json",
+          "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "N01–N03, N05, N08"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D02-F04",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D02-F05",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D02-F06",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

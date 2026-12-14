@@ -1,0 +1,10 @@
+--- a/doc/architecture/structure-detail.rst
++++ b/doc/architecture/structure-detail.rst
+@@ -69 +69,7 @@
+    :language: json
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-01
++-----------------------------------------
++
++El inventario estructural pasó en la rama privada y falló en coord-0031 durante una comprobación estática dirigida. Conservar la discrepancia de Coordinación y no modificar el oráculo.

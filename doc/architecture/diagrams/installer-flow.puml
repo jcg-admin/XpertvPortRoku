@@ -61,4 +61,8 @@ opt Apertura independiente
 end
 Operador -> UI : cerrar
 UI -> Disk : intentar retirar temporal propio
+note over UI,Disk
+Propuesta privada inc-0018: revalidación tras escritura;
+AUT-01–07 pendientes, proveedor auténtico ausente.
+end note
 @enduml

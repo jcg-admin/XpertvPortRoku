@@ -1,0 +1,13 @@
+--- a/doc/requirements/audio-selection.rst
++++ b/doc/requirements/audio-selection.rst
+@@ -66,3 +66,10 @@
+ durante la lectura, los costos de transcodificar muchos audios y los
+ formatos de diagnóstico de otras versiones de FFmpeg. La compatibilidad
+ con la lista maestra histórica queda pendiente. No hay prueba en Roku.
++
++Cualificación privada XPR-TSK-ASIS-D03-02
++-----------------------------------------
++
++Separar clasificación de idiomas, orden de mapeo, emisión de pistas y selección de VideoPlayer. Fallback conserva mapeo opcional de todas las pistas ante ambigüedad; verificar nativamente cancelación y señalización antes de adjudicar equivalencia.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

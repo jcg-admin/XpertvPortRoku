@@ -1,0 +1,128 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-02",
+  "destinations": [
+    {
+      "path": "doc/engineering/documentation-strategy.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "4994ae707a58056a9e51fae663fcaed99d7d0d141dc177d1bb2bf89c4707cbc3",
+      "actual_preimage_sha256": "4994ae707a58056a9e51fae663fcaed99d7d0d141dc177d1bb2bf89c4707cbc3",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Cualificación documental",
+      "patch": "patches/01-documentation-strategy.patch",
+      "patch_sha256": "bed44c3652a901fc5419c6d73373124c766705124d46d0c0ce4c5d4f43f15e19",
+      "postimage_sha256": "3c8bee497cbbc4d4c7cc51abbad8691fbfe483c08ec32e1bb3572f10ab3af4d7"
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99",
+      "actual_preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Disponibilidad X02",
+      "patch": "patches/02-toolchain.patch",
+      "patch_sha256": "5006a67f52877e9d87dd1c95f13c28500b2a2e32cf15a4e2aea090f6725a3d9d",
+      "postimage_sha256": "92d9f0468f9cec18a69a36f848965c48e5c1eb562b54956f2d1a72a5d22adb50"
+    },
+    {
+      "path": "doc/standards/rst-representation.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "d8ea70d49026247b59c7b8f4f155bfb0c0e84cd51309397f169f58d1480a30d8",
+      "actual_preimage_sha256": "d8ea70d49026247b59c7b8f4f155bfb0c0e84cd51309397f169f58d1480a30d8",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Representación y render",
+      "patch": "patches/03-rst-representation.patch",
+      "patch_sha256": "bbe89a3d807f89d05b67eb039640924194b3cb3daf5eb1e98152c1a8572f6f36",
+      "postimage_sha256": "556e8563712c731e73add789d1bec7515f4e65b34e1f63cc2388fc261c851741"
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5",
+      "actual_preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Recuperación material",
+      "patch": "patches/04-recovery-verification.patch",
+      "patch_sha256": "258c3f456f9a909dd310e149b7cc08d8bf9237d26fdf4468cdb9886dd61e5b81",
+      "postimage_sha256": "99e2aacf388e47cf958b4bd21f47d8db59c5c322cbf75943fe343fb1be63f932"
+    },
+    {
+      "path": "doc/quality/quality-detail.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "1b44408e2700fecf08029621405d0e62169c69ea567152a5d20dbc10dd756cf5",
+      "actual_preimage_sha256": "1b44408e2700fecf08029621405d0e62169c69ea567152a5d20dbc10dd756cf5",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Cobertura y límites",
+      "patch": "patches/05-quality-detail.patch",
+      "patch_sha256": "31d582d867a3a48c9c3625e2c32f65e3d1d6a623524b9e56ddb2eed5146b1b64",
+      "postimage_sha256": "022343754a5a5632b5e213e20a852519bf584b0bb348d92f1e923387df9270bb"
+    },
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "bf9f87346749d857921cc7ace7d3d7b5266cfc61eac0bea27add1351aa461c2b",
+      "actual_preimage_sha256": "bf9f87346749d857921cc7ace7d3d7b5266cfc61eac0bea27add1351aa461c2b",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Fuentes por perspectiva",
+      "patch": "patches/06-as-is-views.patch",
+      "patch_sha256": "5d83369f8f8e27805b05aaeb71d076a548fde575e6ee0402667159cd4230c7a9",
+      "postimage_sha256": "9bcca3ca00fa5497837495cdca75adf7ce1041c5fd0f9ec8142a6e44c195373f"
+    },
+    {
+      "path": "doc/project-management/planning/as-is-documentation.rst",
+      "mode": "propose_patch_only",
+      "preimage_sha256": "4c648c4a3bf2a49689db6c70f5e26e4bed793196042f42158efc0cc67f50139a",
+      "actual_preimage_sha256": "4c648c4a3bf2a49689db6c70f5e26e4bed793196042f42158efc0cc67f50139a",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_reference": "evidence.json",
+      "limits": "no shared edit; independent adjudication; no render or build implied",
+      "disposition": "PATCH_PROPOSED",
+      "rationale": "Plan de cualificación",
+      "patch": "patches/07-as-is-documentation.patch",
+      "patch_sha256": "9ebee0aa7d1bc38205481a3897a0ec0a25b860c1a8dc77f9da7982ac15313a4b",
+      "postimage_sha256": "5fe3b1f71724acc7ae091b2fb85d0f29c261e9862eb4e3113779432c631d788d"
+    }
+  ],
+  "additional_impacts": [
+    {
+      "area": "Requirements",
+      "disposition": "proposal_only",
+      "reason": "preserve criteria CC08, CC19, CC34 and distinguish evidence from acceptance"
+    },
+    {
+      "area": "Product/Business",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "no new authorized product/business requirements in AS-IS"
+    },
+    {
+      "area": "Planning/Standards",
+      "disposition": "proposal_only",
+      "reason": "record blocked controls, source identities and independent review"
+    }
+  ],
+  "common_records_not_modified": true
+}

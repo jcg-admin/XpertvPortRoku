@@ -1,0 +1,198 @@
+{
+  "task": "XPR-TSK-ASIS-R05-01",
+  "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "destinations": [
+    {
+      "path": "doc/architecture/selector.rst",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetAudioChoices",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::AutoSelectSpanishAudio",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetActiveAudioTrackId",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyTracks",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartTsAudioProxy",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ProxyAudioPenalty",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseAudioInfoTokens"
+      ],
+      "evidence_refs": [
+        "AUD-AS",
+        "AUD-PMT",
+        "AUD-T6",
+        "AUD-T7",
+        "AUD-A3"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia algoritmo de selección. Los estados de inventario y la transición están documentados en las propuestas de audio o audio-selection."
+    },
+    {
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetAudioChoices",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::AutoSelectSpanishAudio",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetActiveAudioTrackId",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyTracks",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartTsAudioProxy",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ProxyAudioPenalty",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseAudioInfoTokens"
+      ],
+      "evidence_refs": [
+        "AUD-AS",
+        "AUD-PMT",
+        "AUD-T6",
+        "AUD-T7",
+        "AUD-A3"
+      ],
+      "disposition": "PATCH_PROPOSED",
+      "patch": "patch-02.diff",
+      "patch_sha256": "ee619c3d7dfcd78c7db9a473512933611b338b491c8276b3917755f125cc35f9",
+      "proposed_postimage_sha256": "8f3259afc9e170bf1987a9aeb139e71bd97ae5533a9c9661a592d6ee246ae257",
+      "apply_check": "PASS_against_exact_preimage"
+    },
+    {
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetAudioChoices",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::AutoSelectSpanishAudio",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetActiveAudioTrackId",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyTracks",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartTsAudioProxy",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ProxyAudioPenalty",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseAudioInfoTokens"
+      ],
+      "evidence_refs": [
+        "AUD-AS",
+        "AUD-PMT",
+        "AUD-T6",
+        "AUD-T7",
+        "AUD-A3"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La política de selección no se redefine; la nota de arquitectura conserva la identidad y límites. El contrato dependiente aborda la transición entre variantes."
+    },
+    {
+      "path": "doc/analysis/capabilities.rst",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetAudioChoices",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::AutoSelectSpanishAudio",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetActiveAudioTrackId",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyTracks",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartTsAudioProxy",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ProxyAudioPenalty",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseAudioInfoTokens"
+      ],
+      "evidence_refs": [
+        "AUD-AS",
+        "AUD-PMT",
+        "AUD-T6",
+        "AUD-T7",
+        "AUD-A3"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se acreditó capacidad nueva de plataforma; no elevar nivel de cualificación. Se proponen matices en audio/selector/requisitos."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetAudioChoices",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::AutoSelectSpanishAudio",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetActiveAudioTrackId",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyTracks",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartTsAudioProxy",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ProxyAudioPenalty",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseAudioInfoTokens"
+      ],
+      "evidence_refs": [
+        "AUD-AS",
+        "AUD-PMT",
+        "AUD-T6",
+        "AUD-T7",
+        "AUD-A3"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "3cd53a07b4894350342990053131fa77e4ae362513f5b5b49ed6d0cee96b7c87",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetAudioChoices",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::AutoSelectSpanishAudio",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::GetActiveAudioTrackId",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnTsProxyTracks",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartTsAudioProxy",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopTsProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ProxyAudioPenalty",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseAudioInfoTokens"
+      ],
+      "evidence_refs": [
+        "AUD-AS",
+        "AUD-PMT",
+        "AUD-T6",
+        "AUD-T7",
+        "AUD-A3"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La topología existente no cambia; los matices de esta tarea se concentran en la propuesta RST o en otro diagrama del mismo contrato. Revisión semántica UML conjunta reservada."
+    }
+  ],
+  "shared_records_proposals": {
+    "requirements": "Conservar obligaciones candidatas y alcance, no aprobar política nueva.",
+    "backlog": [
+      {
+        "kind": "qualification_gap",
+        "description": "Identidad de pista entre productores y coherencia nativa de observaciones.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      },
+      {
+        "kind": "qualification_gap",
+        "description": "Política de selección/invalidación reservada.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      }
+    ],
+    "risks": "No inferir ejecución nativa ni cierre por una proyección o doble.",
+    "decisions": "No cambio de protocolo ni de fuentes; solicitar conciliación Desktop si aplica.",
+    "knowledge_index": {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "findings": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-03"
+      ],
+      "source": "findings.json"
+    },
+    "product": "Sin impacto en objetivo de distribución; no se construye ZIP ni se elimina Desktop.",
+    "business": "Sin evidencia nueva sobre mercado, costos o alcance comercial.",
+    "standards": "Sin nueva política o norma; preservar definición de DoD y restricciones.",
+    "knowledge_base": "Registrar referencias exactas y límites de observación, sin duplicar original.",
+    "uml": "Parches sólo de las vistas pertinentes; revisión/render institucional pendiente."
+  }
+}

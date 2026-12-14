@@ -1,0 +1,10 @@
+--- a/doc/engineering/build.rst
++++ b/doc/engineering/build.rst
+@@ -212 +212,7 @@
+ ni se declara un nuevo N4; la vía MSBuild es candidata independiente.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-02
++-----------------------------------------
++
++Distinguir check-only (sin copia), CLI (staging previo) y API directa (ruta mutable en la referencia activa). La secuencia experimental no reemplaza el flujo efectivo.

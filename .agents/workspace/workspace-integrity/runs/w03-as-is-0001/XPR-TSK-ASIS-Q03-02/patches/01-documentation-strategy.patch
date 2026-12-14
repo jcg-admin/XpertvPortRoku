@@ -1,0 +1,10 @@
+--- a/doc/engineering/documentation-strategy.rst
++++ b/doc/engineering/documentation-strategy.rst
+@@ -88 +88,7 @@
+ BLD07 candidata no autoriza promoción institucional.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-02
++-----------------------------------------
++
++La cualificación Sphinx/PlantUML permanece materialmente bloqueada: 29 wheels y un JAR exacto no llegaron en el kit de procedimientos. Conservar las poblaciones de 13 y 33 fuentes separadas.

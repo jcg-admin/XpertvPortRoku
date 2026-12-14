@@ -1,0 +1,12 @@
+--- a/doc/architecture/diagrams/as-is-playback-sequence.puml
++++ b/doc/architecture/diagrams/as-is-playback-sequence.puml
+@@ -27,4 +27,9 @@
+ V --> P : estado observado
+ P -> P : OnVideoState / recuperación / seek
+ 
++note over P,V
++  Resultado Bridge cercado por nodo y generación.
++  Playing y consumo de seek no identifican el intento.
++  F17: evento inyectado, sin causalidad nativa.
++end note
+ @enduml

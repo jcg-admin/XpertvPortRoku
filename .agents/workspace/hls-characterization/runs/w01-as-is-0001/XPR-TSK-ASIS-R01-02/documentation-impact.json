@@ -1,0 +1,186 @@
+{
+  "task": "XPR-TSK-ASIS-R01-02",
+  "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "destinations": [
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryQueue",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryTransition",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnPlayerState",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest"
+      ],
+      "evidence_refs": [
+        "HLS-W31",
+        "HLS-RESTART",
+        "HLS-EPOCH"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación."
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryQueue",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryTransition",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnPlayerState",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest"
+      ],
+      "evidence_refs": [
+        "HLS-W31",
+        "HLS-RESTART",
+        "HLS-EPOCH"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación."
+    },
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryQueue",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryTransition",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnPlayerState",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest"
+      ],
+      "evidence_refs": [
+        "HLS-W31",
+        "HLS-RESTART",
+        "HLS-EPOCH"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La frontera histórica de indistinguibilidad y cercado se conserva. La propuesta específica añade el matiz a transportes/experimentos o session-race; no duplicar el modelo conceptual."
+    },
+    {
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage_sha256": "d214ee19492ddc1d3ead53c09d0952107d730a85ed85405b11e3214b570b6ddd",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryQueue",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryTransition",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnPlayerState",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest"
+      ],
+      "evidence_refs": [
+        "HLS-W31",
+        "HLS-RESTART",
+        "HLS-EPOCH"
+      ],
+      "disposition": "PATCH_PROPOSED",
+      "patch": "patch-04.diff",
+      "patch_sha256": "540276f48258cdad46fa7860fe133f0040e24309738480b26fa0bd2091ee6420",
+      "proposed_postimage_sha256": "aec29609266e37fc3e876d0d9d12480f09a48b21abf3ce1c81d48079fa579dd5",
+      "apply_check": "PASS_against_exact_preimage"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryQueue",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryTransition",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnPlayerState",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest"
+      ],
+      "evidence_refs": [
+        "HLS-W31",
+        "HLS-RESTART",
+        "HLS-EPOCH"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryWatch",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::RecoveryQueue",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnRecoveryTransition",
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs::OnPlayerState",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest"
+      ],
+      "evidence_refs": [
+        "HLS-W31",
+        "HLS-RESTART",
+        "HLS-EPOCH"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El diagrama representa selección VOD; las ventanas Live se documentan en transportes y experimentos. No insertar una transición VOD ficticia."
+    }
+  ],
+  "shared_records_proposals": {
+    "requirements": "Conservar obligaciones candidatas y alcance, no aprobar política nueva.",
+    "backlog": [
+      {
+        "kind": "qualification_gap",
+        "description": "Escenario nativo de Video y Timer, continuidad de medios y cierre de listener.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      },
+      {
+        "kind": "qualification_gap",
+        "description": "Identidad de instancia y cobertura de límites no ensayados.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      }
+    ],
+    "risks": "No inferir ejecución nativa ni cierre por una proyección o doble.",
+    "decisions": "No cambio de protocolo ni de fuentes; solicitar conciliación Desktop si aplica.",
+    "knowledge_index": {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "findings": [
+        "HLS-04",
+        "HLS-05",
+        "HLS-06"
+      ],
+      "source": "findings.json"
+    },
+    "product": "Sin impacto en objetivo de distribución; no se construye ZIP ni se elimina Desktop.",
+    "business": "Sin evidencia nueva sobre mercado, costos o alcance comercial.",
+    "standards": "Sin nueva política o norma; preservar definición de DoD y restricciones.",
+    "knowledge_base": "Registrar referencias exactas y límites de observación, sin duplicar original.",
+    "uml": "Parches sólo de las vistas pertinentes; revisión/render institucional pendiente."
+  }
+}

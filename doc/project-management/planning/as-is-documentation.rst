@@ -59,3 +59,11 @@ no se declaran aceptadas por integridad documental ni por validación
 estructural. El registro de recepción conserva los hallazgos, límites,
 propuestas y revisiones. Worker-03 continúa fuera de esta recepción.
 No se autoriza todavía transición ni cambio de Assignment.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-02
+-----------------------------------------
+
+La preparación documental queda pendiente de transferencia material por Coordinación. No repetir DNS sin capacidad nueva; continuar tareas independientes.
+
+Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

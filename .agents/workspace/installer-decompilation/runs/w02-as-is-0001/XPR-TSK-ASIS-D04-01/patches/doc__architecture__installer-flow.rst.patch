@@ -1,0 +1,13 @@
+--- a/doc/architecture/installer-flow.rst
++++ b/doc/architecture/installer-flow.rst
+@@ -165,3 +165,10 @@
+ 
+ .. literalinclude:: ../../research/runs/exec04/device.log
+    :language: text
++
++Cualificación privada XPR-TSK-ASIS-D04-01
++-----------------------------------------
++
++En fuente privada inc-0018, verificar epochs tras cerrar provisional y antes de RetireDownload. La revocación concurrente todavía puede preceder al efecto: AUT-01–07 permanecen candidatos, D04 fail-closed.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

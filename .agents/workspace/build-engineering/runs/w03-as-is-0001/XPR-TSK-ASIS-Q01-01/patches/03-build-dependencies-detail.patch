@@ -1,0 +1,10 @@
+--- a/doc/engineering/build-dependencies-detail.rst
++++ b/doc/engineering/build-dependencies-detail.rst
+@@ -69 +69,7 @@
+ instalaron ni ejecutaron. Véase :doc:`/engineering/reach`.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-01
++-----------------------------------------
++
++Los perfiles fijados y sus licencias deben conciliarse por lote; los artefactos de otra procedencia no sustituyen hashes bloqueados.

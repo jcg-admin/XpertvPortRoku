@@ -1,0 +1,93 @@
+{
+  "task": "XPR-TSK-ASIS-D05-01",
+  "assignment": "XPR-W02-A0001",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "dependencies": [],
+  "dependency_products": [],
+  "preflight": {
+    "context_entries_verified": 86,
+    "source_identities_verified": 13,
+    "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+    "ownership": "scope exacto del Task Contract; sin cambios fuera de prefijo",
+    "capacity": "Python 3.13.5, Git local, inspección estática",
+    "schema_issue": "SCHEMA-PBI-01: pbi_id contractual no satisface patrón genérico ^XPR-PLN-PBI-[0-9]{4}$; no se sustituye ni modifica schema"
+  },
+  "tools": [
+    "Git cat-file/rev-parse/status",
+    "Python json/hashlib/difflib"
+  ],
+  "inputs": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    },
+    {
+      "path": "research/worker02/inc-0017/native-obligations.json",
+      "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "locator": "archivo completo"
+    }
+  ],
+  "files": [
+    {
+      "path": "backlog-proposal.json",
+      "size_bytes": 457,
+      "sha256": "0027a00a63929ed9000122376d259ec68b142aa2c5c6fa734ca2ebda46ff80a9"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 4171,
+      "sha256": "8f5d72262cf1b9160b70671ea997d6efc1ac30f5ab57bf37a349807e7fe1426a"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 882,
+      "sha256": "25b3e44dcf36c00f0472e7349960641c844c1daebc99d0140175074cc8f140a0"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 2859,
+      "sha256": "255d582636bdd228c63a9f24f078bee09d27bd2db852780736d5a9397c66da06"
+    },
+    {
+      "path": "native-obligation-map.json",
+      "size_bytes": 3277,
+      "sha256": "bae8d4eff667fcf9ada8823861af41a815609c9da76a5fb13c74e793d9f6c3fd"
+    },
+    {
+      "path": "patches/doc__analysis__behavior-models.rst.patch",
+      "size_bytes": 730,
+      "sha256": "260efb74c7a58884c2262e65de25878d9515f36a2cb907671828a79f410d18da"
+    },
+    {
+      "path": "patches/doc__architecture__desktop.rst.patch",
+      "size_bytes": 2183,
+      "sha256": "78d26f8205b741e1baef3e30bad1228b2b749c93dc5d5577085c0ce12f35d515"
+    },
+    {
+      "path": "patches/doc__architecture__diagrams__as-is-process-boundaries.puml.patch",
+      "size_bytes": 425,
+      "sha256": "37501d56c6c2359cd2dab9ee38921a5ee938b9d29047c9f2e1bc2e9ec51d5a80"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1835,
+      "sha256": "b260d4eea99fd290ad2d9744d537aba8a1fd41e97c6fcd88750003badd04f7e9"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 445,
+      "sha256": "e6012ff8a84d008cb038ab4f20d1de152c62da55d292c2e987543edb7567b4d4"
+    }
+  ],
+  "completion": "material documental generado; awaiting_review; sin adjudicación de PBI"
+}

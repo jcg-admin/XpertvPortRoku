@@ -1,0 +1,11 @@
+{
+  "task": "XPR-TSK-ASIS-D03-01",
+  "pbi_id": "XPR-PBI-ASIS-D03",
+  "type": "Spike",
+  "title": "Verificar con fixture sintético si identidad reportada h264_amf corresponde a encoder efectivo libx264 y delimitar impacto; no cambiar código.",
+  "status": "proposed_to_coordination",
+  "owner_for_adjudication": "XPR-COORD-01",
+  "dependencies": [],
+  "evidence": "findings.json",
+  "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+}

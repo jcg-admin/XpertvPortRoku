@@ -17,4 +17,9 @@ endif
 :Interfaz Roku recibe paquete;
 stop
 
+note left
+Propuesta privada inc-0018: selección manual/embebida,
+actualización ZIP con autoridad y OTA de kit son fronteras distintas.
+No se ejecutó instalación.
+end note
 @enduml

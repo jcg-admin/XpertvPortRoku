@@ -140,3 +140,19 @@ Desktop: resultados reportados
      - Controles externos; delta no recibido
 
 No se suman los reportes externos a resultados independientes ni se promueve el nivel de plataforma.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-01
+-----------------------------------------
+
+La evidencia histórica conserva N3 experimental, unsigned, no-device, no-ota, not-for-release y sus once controles. No promueve ni acredita construcción actual.
+
+Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-01
+-----------------------------------------
+
+Conservar las cuatro discrepancias: inventario estructural, catálogo de transportes y dos contratos legacy; los logs originales tienen seis PASS y dos FAIL por revisión legacy.
+
+Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

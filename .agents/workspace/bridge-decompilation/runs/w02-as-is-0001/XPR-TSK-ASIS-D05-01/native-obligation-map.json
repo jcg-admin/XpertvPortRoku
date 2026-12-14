@@ -1,0 +1,106 @@
+[
+  {
+    "id": "N01",
+    "component": "Bridge",
+    "prior_probe": "NativeEntryProbe.cs",
+    "profiles": [
+      "diagnostic",
+      "optimized"
+    ],
+    "expected": "close during BeginSetup; cancellation/owner/thread exit",
+    "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+    "current_medium": "Linux CoreCLR; not equivalent",
+    "native_executed": false
+  },
+  {
+    "id": "N02",
+    "component": "Bridge",
+    "prior_probe": "NativeLifecycleProbe.cs",
+    "profiles": [
+      "diagnostic",
+      "optimized"
+    ],
+    "expected": "callback after close; no handle recreation or late UI mutation",
+    "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+    "current_medium": "Linux CoreCLR; not equivalent",
+    "native_executed": false
+  },
+  {
+    "id": "N03",
+    "component": "Bridge",
+    "prior_probe": "NativeListenerProbe.cs, NativeCallbackProbe.cs",
+    "profiles": [
+      "diagnostic",
+      "optimized"
+    ],
+    "expected": "listener, socket, port and accepted handler retirement",
+    "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+    "current_medium": "Linux CoreCLR; not equivalent",
+    "native_executed": false
+  },
+  {
+    "id": "N04",
+    "component": "Installer",
+    "prior_probe": null,
+    "profiles": [
+      "diagnostic",
+      "optimized"
+    ],
+    "expected": "close during queued download; prior selection and provisional ownership",
+    "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+    "current_medium": "Linux CoreCLR; not equivalent",
+    "native_executed": false
+  },
+  {
+    "id": "N05",
+    "component": "Bridge",
+    "prior_probe": "NativeLifecycleProbe.cs, NativeOwnerProbe.cs",
+    "profiles": [
+      "diagnostic",
+      "optimized"
+    ],
+    "expected": "pending operation retirement and owner epoch",
+    "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+    "current_medium": "Linux CoreCLR; not equivalent",
+    "native_executed": false
+  },
+  {
+    "id": "N06",
+    "component": "Installer",
+    "prior_probe": null,
+    "profiles": [
+      "diagnostic",
+      "optimized"
+    ],
+    "expected": "exclusive handle, failed delete, localizer, retry and owner reconciliation",
+    "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+    "current_medium": "Linux CoreCLR; not equivalent",
+    "native_executed": false
+  },
+  {
+    "id": "N07",
+    "component": "Installer",
+    "prior_probe": null,
+    "profiles": [
+      "diagnostic",
+      "optimized"
+    ],
+    "expected": "HTTP 401/503, truncated response and response disposal",
+    "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+    "current_medium": "Linux CoreCLR; not equivalent",
+    "native_executed": false
+  },
+  {
+    "id": "N08",
+    "component": "Bridge",
+    "prior_probe": null,
+    "profiles": [
+      "diagnostic",
+      "optimized"
+    ],
+    "expected": "FFmpeg child PID/directory/handle retirement and baseline count",
+    "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+    "current_medium": "Linux CoreCLR; not equivalent",
+    "native_executed": false
+  }
+]

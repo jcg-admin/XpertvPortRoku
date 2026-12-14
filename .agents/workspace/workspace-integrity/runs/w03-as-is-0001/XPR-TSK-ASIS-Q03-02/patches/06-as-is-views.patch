@@ -1,0 +1,10 @@
+--- a/doc/architecture/as-is-views.rst
++++ b/doc/architecture/as-is-views.rst
+@@ -173 +173,7 @@
+ de Desktop. Véase :doc:`/project-management/planning/as-is-documentation`.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q03-02
++-----------------------------------------
++
++Se preservan 33 fuentes candidatas, diez AS-IS, y 13 fixtures históricos; no se mezclan sus versiones ni se afirma generación de SVG.

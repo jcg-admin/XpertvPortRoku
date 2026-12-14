@@ -1,0 +1,13 @@
+--- a/doc/quality/verification-model.rst
++++ b/doc/quality/verification-model.rst
+@@ -37,3 +37,10 @@
+      - Equivalencia semántica por sí sola
+ 
+ QG01–QG07: :doc:`/project-management/registers/lessons-learned/xpr-ll-0001-continuous-integration-and-qualification`.
++
++Cualificación privada XPR-TSK-ASIS-D01-02
++-----------------------------------------
++
++Mantener por separado evidencia de preparación de contrato, ejecución portable y cualificación nativa; la preparación histórica de 27 prioridades no constituye cierre L5.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

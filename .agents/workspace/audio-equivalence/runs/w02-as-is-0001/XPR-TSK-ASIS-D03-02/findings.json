@@ -1,0 +1,48 @@
+{
+  "task": "XPR-TSK-ASIS-D03-02",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D03-F04",
+      "classification": "resultado histórico registrado",
+      "statement": "Experimento histórico de seis pistas: salida spa, spa, eng, und, fra, por; frecuencias 600, 800, 500, 700, 900, 400 Hz; seis PID distintos y canales 2. HLS productivo observado no utiliza master groups; el ensayo agrupado de cuatro omitió dos pistas.",
+      "evidence": [
+        {
+          "path": "research/runs/worker02/inc-0001/bridge_audio_resources.json",
+          "sha256": "b53c4104685cfb4268152c61cd4f8d7e5f8d4feef41c42860e583fbf5f4c602e",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        }
+      ],
+      "limit": "FFmpeg real con flags extraídos; no ejecución de los tres cuerpos C#, ni reproducción Roku/Windows."
+    },
+    {
+      "id": "D03-F05",
+      "classification": "hecho estático",
+      "statement": "Fallback -map 0:a? ante reporte ambiguo o sin pistas; límite de 32 pistas; orden por idioma/ordinal. ProbeAudioTracks comparte CanStart y presupuesto 15.5 s, sondeo local 2.5 s y stderr hasta 65,536 caracteres; máximo tres URLs y fallback libx264.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "284–414, 548–590"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "FFmpeg real con flags extraídos; no ejecución de los tres cuerpos C#, ni reproducción Roku/Windows.",
+      "finding": "D03-F04",
+      "owner": "XPR-COORD-01"
+    },
+    {
+      "type": "qualification",
+      "reason": "No acredita ejecución nativa ni adjudicación institucional.",
+      "finding": "D03-F05",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

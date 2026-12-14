@@ -1,0 +1,46 @@
+{
+  "task": "XPR-TSK-ASIS-D01-01",
+  "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+  "findings": [
+    {
+      "id": "D01-F01",
+      "classification": "conciliación documental verificada",
+      "statement": "164 identidades únicas coinciden con Assignment, matriz EXEC-04, overlay EXEC-05 y observación CIL inc-0001; 130 L5, 34 L6, 27 prioritarias (8/8/11 por unidad histórica).",
+      "evidence": [
+        {
+          "path": "research/runs/exec04/semantics.json",
+          "sha256": "999cd438da680d60a1fa2130f0a8a39be233b5257d442464301e54f88daf5c80",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/runs/exec05/desktop.json",
+          "sha256": "c7529c9d45c5cc6f710d95e413770906da42a7b773e133d4807c690b0475f88a",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/runs/worker02/inc-0001/method_contracts.json",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0006/method-coverage.json",
+          "sha256": "6d073aae7d3a9c38a80cbee10e57c168d9cdf641361c0b6b9cfae44b5f5e92a5",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        }
+      ],
+      "limit": "Huella CIL cotejada con registros anteriores, no nueva extracción PE; hashes de ambos EXE comprobados sin ejecución."
+    }
+  ],
+  "proposals": [
+    {
+      "type": "qualification",
+      "reason": "Huella CIL cotejada con registros anteriores, no nueva extracción PE; hashes de ambos EXE comprobados sin ejecución.",
+      "finding": "D01-F01",
+      "owner": "XPR-COORD-01"
+    }
+  ]
+}

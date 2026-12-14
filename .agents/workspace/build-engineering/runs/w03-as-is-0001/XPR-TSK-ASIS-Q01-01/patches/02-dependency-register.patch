@@ -1,0 +1,10 @@
+--- a/doc/engineering/dependency-register.rst
++++ b/doc/engineering/dependency-register.rst
+@@ -33 +33,7 @@
+ Total 250/287, no incluye Node anfitrión. Fuentes: :doc:`/engineering/build-dependencies-detail`, :doc:`/engineering/operational-profiles`; ``.agents/workspace/build-engineering/runs/provisioning-inc-0013/A05-remaining-distributions.json``.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-01
++-----------------------------------------
++
++El inventario observado declara 287 originales únicos y ocho lotes; las 35 ruedas se vinculan por URL, versión, tamaño y SHA-256 al lock. Los 250 recibidos son un estado histórico, no una nueva recepción.

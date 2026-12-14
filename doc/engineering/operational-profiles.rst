@@ -73,3 +73,19 @@ Cuatro declaraciones Desktop y cinco fuentes de arnés cotejadas con native-obli
 Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
 
 Referencia de recepción: ``XPR-TSK-ASIS-D05-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q01-02
+-----------------------------------------
+
+En los dos fixtures sintéticos de inc-0019 la CLI pasa de dos copias a una, la API mantiene una y check-only cero. Son bytes lógicos observados, no benchmark ni RSS.
+
+Referencia: ``XPR-TSK-ASIS-Q01-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-01
+-----------------------------------------
+
+Optimized (-optimize+) y diagnostic (-optimize-) conservan el mismo ZIP fijado y PE distintos; SDK 8.0.428, net48 1.0.3 y bsc 0.73.9 son las referencias históricas.
+
+Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

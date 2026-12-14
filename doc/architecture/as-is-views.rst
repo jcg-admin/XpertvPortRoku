@@ -171,3 +171,19 @@ modelos sin PlantUML cualificado ni se declara ejecución nativa sin
 evidencia. Los resultados permiten preparar trabajo de documentación
 y cualificación; no autorizan una transición a Roku-only ni retiro
 de Desktop. Véase :doc:`/project-management/planning/as-is-documentation`.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q02-02
+-----------------------------------------
+
+Mantener la distinción entre código candidato AS-IS, revisión histórica y objetivo futuro. La vista no prueba construcción ni instalación.
+
+Referencia: ``XPR-TSK-ASIS-Q02-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-02
+-----------------------------------------
+
+Se preservan 33 fuentes candidatas, diez AS-IS, y 13 fixtures históricos; no se mezclan sus versiones ni se afirma generación de SVG.
+
+Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

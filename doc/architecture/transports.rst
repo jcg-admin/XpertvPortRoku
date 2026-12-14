@@ -121,3 +121,11 @@ reconstrucción de segmentos ausentes. StartLive y OnProxyReady/OnProxyError
 origen. La evidencia histórica es sintética, no reproducción física.
 
 Referencia de recepción: ``XPR-TSK-ASIS-R01-01``, incremento ``61fa6c325b11be443ef65905b2a55344b189a554``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-01
+-----------------------------------------
+
+El catálogo de transportes pasó en inc-0019 (428 operaciones) y falló en coord-0031. Se mantiene la discrepancia histórica; el resultado no prueba transporte nativo.
+
+Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

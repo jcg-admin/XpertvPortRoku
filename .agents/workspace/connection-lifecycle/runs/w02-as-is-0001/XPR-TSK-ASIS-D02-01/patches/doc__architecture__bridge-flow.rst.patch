@@ -1,0 +1,13 @@
+--- a/doc/architecture/bridge-flow.rst
++++ b/doc/architecture/bridge-flow.rst
+@@ -126,3 +126,10 @@
+ Las pruebas de :doc:`/architecture/transports` y :doc:`/architecture/pipes` cubren subconjuntos en el
+ laboratorio. Quedan pendientes cierre durante preparación y ejecución
+ del bucle gráfico en Windows.
++
++Cualificación privada XPR-TSK-ASIS-D02-01
++-----------------------------------------
++
++Distinguir generación Roku (BridgeTask y OnBridgeSessionResult), época Bridge y SID. La respuesta 200 puede identificar un resultado retenido; no concede propiedad vigente. STOP sin SID es legacy y no identifica al dueño.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

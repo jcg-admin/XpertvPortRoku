@@ -1,0 +1,12 @@
+{
+  "patches_apply_check": [
+    "doc/architecture/bridge.rst",
+    "doc/architecture/diagrams/as-is-process-boundaries.puml",
+    "doc/requirements/failure-conditions.rst"
+  ],
+  "schema_validation": "FAIL: pbi_id pattern incompatible with contract; all other fields pass",
+  "native_executed": false,
+  "experiments_repeated": false,
+  "candidate_preimages_verified": 6,
+  "doD": "partial: independent adjudication and schema disposition pending"
+}

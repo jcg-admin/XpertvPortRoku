@@ -1,0 +1,10 @@
+--- a/doc/quality/qualification-register.rst
++++ b/doc/quality/qualification-register.rst
+@@ -142 +142,7 @@
+ No se suman los reportes externos a resultados independientes ni se promueve el nivel de plataforma.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-01
++-----------------------------------------
++
++La evidencia histórica conserva N3 experimental, unsigned, no-device, no-ota, not-for-release y sus once controles. No promueve ni acredita construcción actual.

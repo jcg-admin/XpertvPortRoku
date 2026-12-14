@@ -1,0 +1,156 @@
+{
+  "task": "XPR-TSK-ASIS-R04-01",
+  "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "destinations": [
+    {
+      "path": "doc/architecture/duration.rst",
+      "preimage_sha256": "da469542151ea9ff1aadb8d8efafa9e15c313a652c861528b410bc4d68748666",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::RunVodDur",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodRangeTotal",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ExtractPtsFromTs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodVideoPts",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodPtsSeconds"
+      ],
+      "evidence_refs": [
+        "DUR-OLD",
+        "DUR-LOG",
+        "DUR-GAP",
+        "DUR-H13",
+        "DUR-LATEST"
+      ],
+      "disposition": "PATCH_PROPOSED",
+      "patch": "patch-01.diff",
+      "patch_sha256": "63e93fd298ed214f97702f5197d6c16afc960830355d95abe6e661061e54551d",
+      "proposed_postimage_sha256": "d6ca0dbd1eebe8353650d60a32c9afed25ffc40754be5e9a807081cbe1b08c14",
+      "apply_check": "PASS_against_exact_preimage"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::RunVodDur",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodRangeTotal",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ExtractPtsFromTs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodVideoPts",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodPtsSeconds"
+      ],
+      "evidence_refs": [
+        "DUR-OLD",
+        "DUR-LOG",
+        "DUR-GAP",
+        "DUR-H13",
+        "DUR-LATEST"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación."
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::RunVodDur",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodRangeTotal",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ExtractPtsFromTs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodVideoPts",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodPtsSeconds"
+      ],
+      "evidence_refs": [
+        "DUR-OLD",
+        "DUR-LOG",
+        "DUR-GAP",
+        "DUR-H13",
+        "DUR-LATEST"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicó defecto nuevo ni política de falla. La distinción observacional queda en la propuesta técnica; trasladar criterio sólo tras conciliación de requisitos."
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::RunVodDur",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodRangeTotal",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ExtractPtsFromTs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodVideoPts",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodPtsSeconds"
+      ],
+      "evidence_refs": [
+        "DUR-OLD",
+        "DUR-LOG",
+        "DUR-GAP",
+        "DUR-H13",
+        "DUR-LATEST"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La cualificación de muestras se detalla en duration; el contrato dependiente aborda recursos y cancelación en el modelo de verificación."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::RunVodDur",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::FetchVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ReadVodRange",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodRangeTotal",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::ExtractPtsFromTs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodVideoPts",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs::VodPtsSeconds"
+      ],
+      "evidence_refs": [
+        "DUR-OLD",
+        "DUR-LOG",
+        "DUR-GAP",
+        "DUR-H13",
+        "DUR-LATEST"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La vista actual representa configuración/OTA y persistencia, no VodDurTask; no mezclar ambos ciclos. Se propone al coordinador evaluar una vista de duración separada."
+    }
+  ],
+  "shared_records_proposals": {
+    "requirements": "Conservar obligaciones candidatas y alcance, no aprobar política nueva.",
+    "backlog": [
+      {
+        "kind": "qualification_gap",
+        "description": "Cabeceras reales y entidad fuerte; PTS intermedio y duración de presentación.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      }
+    ],
+    "risks": "No inferir ejecución nativa ni cierre por una proyección o doble.",
+    "decisions": "No cambio de protocolo ni de fuentes; solicitar conciliación Desktop si aplica.",
+    "knowledge_index": {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "findings": [
+        "DUR-01",
+        "DUR-02",
+        "DUR-03"
+      ],
+      "source": "findings.json"
+    },
+    "product": "Sin impacto en objetivo de distribución; no se construye ZIP ni se elimina Desktop.",
+    "business": "Sin evidencia nueva sobre mercado, costos o alcance comercial.",
+    "standards": "Sin nueva política o norma; preservar definición de DoD y restricciones.",
+    "knowledge_base": "Registrar referencias exactas y límites de observación, sin duplicar original.",
+    "uml": "Parches sólo de las vistas pertinentes; revisión/render institucional pendiente."
+  }
+}

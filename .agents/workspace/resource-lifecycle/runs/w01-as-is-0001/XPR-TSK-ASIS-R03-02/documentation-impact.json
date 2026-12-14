@@ -1,0 +1,227 @@
+{
+  "task": "XPR-TSK-ASIS-R03-02",
+  "candidate_reference": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "destinations": [
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage_sha256": "beae9a70a1fe4e5ed9f54714986566fb3e623ec85504fc45e14b9091ccb392fe",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ReadUpstreamHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::BuildClientResponseHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseHttpUrl",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ScanAndPatchChunk",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParsePatPmtPid",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ComputeMpeg2Crc32",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking"
+      ],
+      "evidence_refs": [
+        "TS-BASE",
+        "TS-OLD",
+        "TS-P4",
+        "TS-F16"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación."
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ReadUpstreamHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::BuildClientResponseHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseHttpUrl",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ScanAndPatchChunk",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParsePatPmtPid",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ComputeMpeg2Crc32",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking"
+      ],
+      "evidence_refs": [
+        "TS-BASE",
+        "TS-OLD",
+        "TS-P4",
+        "TS-F16"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Sin cambio de estructura o comportamiento aprobado; la propuesta primaria de esta tarea contiene la precisión AS-IS para evitar duplicar conocimiento. La conciliación de esta vista compartida corresponde a Coordinación."
+    },
+    {
+      "path": "doc/engineering/reach.rst",
+      "preimage_sha256": "fa8b7781d41efaab1f0dfee13c5f6cb22849ea5168f8b0c9b473de204ae73c8c",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ReadUpstreamHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::BuildClientResponseHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseHttpUrl",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ScanAndPatchChunk",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParsePatPmtPid",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ComputeMpeg2Crc32",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking"
+      ],
+      "evidence_refs": [
+        "TS-BASE",
+        "TS-OLD",
+        "TS-P4",
+        "TS-F16"
+      ],
+      "disposition": "PATCH_PROPOSED",
+      "patch": "patch-03.diff",
+      "patch_sha256": "c4a14285098f9fcb575cd2b679abf86450be05656bbb986ad9a1e77dd667e279",
+      "proposed_postimage_sha256": "876ee59070c4a3e8a5ca3c3084c70363df2e7c57ff2d9e824937dc2fd63e11bf",
+      "apply_check": "PASS_against_exact_preimage"
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ReadUpstreamHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::BuildClientResponseHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseHttpUrl",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ScanAndPatchChunk",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParsePatPmtPid",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ComputeMpeg2Crc32",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking"
+      ],
+      "evidence_refs": [
+        "TS-BASE",
+        "TS-OLD",
+        "TS-P4",
+        "TS-F16"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El contrato de Portal y OTA no se cambia por esta observación multimedia; sólo se propone delimitar transporte TS en reach/trust-boundaries."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ReadUpstreamHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::BuildClientResponseHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseHttpUrl",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ScanAndPatchChunk",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParsePatPmtPid",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ComputeMpeg2Crc32",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking"
+      ],
+      "evidence_refs": [
+        "TS-BASE",
+        "TS-OLD",
+        "TS-P4",
+        "TS-F16"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de este lote se entrega como propuesta de registro por tarea, no como adjudicación global; Coordinación conserva autoridad de registrar y conciliar."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ReadUpstreamHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::BuildClientResponseHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseHttpUrl",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ScanAndPatchChunk",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParsePatPmtPid",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ComputeMpeg2Crc32",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking"
+      ],
+      "evidence_refs": [
+        "TS-BASE",
+        "TS-OLD",
+        "TS-P4",
+        "TS-F16"
+      ],
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La secuencia actual proyecta Bridge/FFmpeg; el ciclo listener/cliente/origen se documenta en ts-proxy/reach. Proponer ampliación transversal a Coordinación sin afirmar cierre nativo."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage_sha256": "8c868ad5c66ff23280677b3396be2bc112c7f5f13e3f2e11c2c28344b8f84af7",
+      "candidate_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+      "perspective": "AS_IS",
+      "source_localizers": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ServeClient",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ReadUpstreamHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::BuildClientResponseHeaders",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParseHttpUrl",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ScanAndPatchChunk",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ParsePatPmtPid",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::PatchPmtPacket",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::ComputeMpeg2Crc32",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::StreamAndPatch",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs::SendBytesNonBlocking"
+      ],
+      "evidence_refs": [
+        "TS-BASE",
+        "TS-OLD",
+        "TS-P4",
+        "TS-F16"
+      ],
+      "disposition": "PATCH_PROPOSED",
+      "patch": "patch-07.diff",
+      "patch_sha256": "fae802c83e0c7ed17f0bcf3f06a5a47241204d22c75179683960d7a32f081cb1",
+      "proposed_postimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "apply_check": "PASS_against_exact_preimage"
+    }
+  ],
+  "shared_records_proposals": {
+    "requirements": "Conservar obligaciones candidatas y alcance, no aprobar política nueva.",
+    "backlog": [
+      {
+        "kind": "qualification_gap",
+        "description": "Continuidad integral, recepción real, comportamiento HTTP fuera del subconjunto.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      },
+      {
+        "kind": "qualification_gap",
+        "description": "No se ejecutan sockets ni destinos reales.",
+        "owner": "XPR-COORD-01 para adjudicación; Worker-01 para cualificación Roku",
+        "status": "proposed"
+      }
+    ],
+    "risks": "No inferir ejecución nativa ni cierre por una proyección o doble.",
+    "decisions": "No cambio de protocolo ni de fuentes; solicitar conciliación Desktop si aplica.",
+    "knowledge_index": {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "findings": [
+        "TS-04",
+        "TS-05",
+        "TS-06"
+      ],
+      "source": "findings.json"
+    },
+    "product": "Sin impacto en objetivo de distribución; no se construye ZIP ni se elimina Desktop.",
+    "business": "Sin evidencia nueva sobre mercado, costos o alcance comercial.",
+    "standards": "Sin nueva política o norma; preservar definición de DoD y restricciones.",
+    "knowledge_base": "Registrar referencias exactas y límites de observación, sin duplicar original.",
+    "uml": "Parches sólo de las vistas pertinentes; revisión/render institucional pendiente."
+  }
+}

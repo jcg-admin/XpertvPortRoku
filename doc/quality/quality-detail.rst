@@ -78,3 +78,11 @@ método evitó atribuir audio nuevo al puente D. Véase :doc:`/engineering/exter
 Probar entradas de longitud igual al ancho solicitado detectó una divergencia
 del intérprete en el reloj. Conservar un caso mínimo antes de atribuir el
 síntoma al equipo. Véase :doc:`/architecture/upstream`.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-02
+-----------------------------------------
+
+Los controles documentales pendientes incluyen navegación, referencias, advertencias y reproducibilidad. Se registran cero renders y cero construcciones Sphinx.
+
+Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

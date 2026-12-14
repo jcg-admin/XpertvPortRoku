@@ -1,0 +1,13 @@
+{
+  "task": "XPR-TSK-ASIS-D05-02",
+  "pbi_id": "XPR-PBI-ASIS-D05",
+  "type": "impediment",
+  "title": "Identificar medio Windows STA autorizado; conservar arneses y preparar ejecución nativa.",
+  "status": "proposed_to_coordination",
+  "owner_for_adjudication": "XPR-COORD-01",
+  "dependencies": [
+    "XPR-TSK-ASIS-D05-01"
+  ],
+  "evidence": "findings.json",
+  "criteria": "Oráculo explícito, revisión exacta, límites y recuperación independiente; sin adjudicación automática."
+}

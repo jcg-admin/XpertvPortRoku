@@ -86,3 +86,11 @@ explica el estado de la reorganización. Git conserva las revisiones previas;
 los registros de procedencia y custodia fijados a esas revisiones no son
 referencias de navegación ni autoridades actuales. La conciliación de
 BLD07 candidata no autoriza promoción institucional.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-02
+-----------------------------------------
+
+La cualificación Sphinx/PlantUML permanece materialmente bloqueada: 29 wheels y un JAR exacto no llegaron en el kit de procedimientos. Conservar las poblaciones de 13 y 33 fuentes separadas.
+
+Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

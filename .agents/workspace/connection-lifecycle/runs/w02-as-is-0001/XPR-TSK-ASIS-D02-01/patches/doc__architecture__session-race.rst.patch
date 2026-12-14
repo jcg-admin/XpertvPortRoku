@@ -1,0 +1,13 @@
+--- a/doc/architecture/session-race.rst
++++ b/doc/architecture/session-race.rst
+@@ -219,3 +219,10 @@
+ modificó la interfaz compartida. La propuesta y prueba de modelo están en
+ ``research/worker02/pending_sid.puml`` y
+ ``research/runs/worker02/inc-0001/bridge_session.json``.
++
++Cualificación privada XPR-TSK-ASIS-D02-01
++-----------------------------------------
++
++SEM-01/04/05: correlacionar identidad del resultado, vigencia del dueño y admisión de efecto. La ausencia de SID durante admisión no se resuelve por inferencia; mantener la conciliación con Worker-01.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

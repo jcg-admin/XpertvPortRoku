@@ -1,0 +1,10 @@
+--- a/doc/engineering/provenance.rst
++++ b/doc/engineering/provenance.rst
+@@ -108 +108,7 @@
+ por sí sola no acredita derechos de redistribución.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-01
++-----------------------------------------
++
++Las ocho huellas por perfil corresponden a cinco artefactos y tres documentos; SBOM y validación se verificaron como documentos. No declarar recuperados bytes de artefactos faltantes.

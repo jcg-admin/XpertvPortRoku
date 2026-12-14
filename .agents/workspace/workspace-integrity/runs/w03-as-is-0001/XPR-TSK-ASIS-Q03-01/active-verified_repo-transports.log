@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/mnt/data/asis-work/active-verified/repo/research/transports.py", line 73, in <module>
+    raise ValueError("Catálogo de transportes desactualizado")
+ValueError: Catálogo de transportes desactualizado

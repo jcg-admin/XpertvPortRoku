@@ -44,3 +44,11 @@ Relaciones propuestas siguiendo :doc:`/knowledge-base/traceability/semantic-rela
      - :doc:`/architecture/desktop-delta`
 
 La evidencia de las últimas entregas está en :doc:`/quality/qualification-register`. La cobertura de esta matriz es seis requisitos candidatos, no cobertura de todas las rutinas.
+
+
+Nota de cualificación XPR-TSK-ASIS-Q03-01
+-----------------------------------------
+
+CC08, CC19 y CC34 permanecen parciales: XML y referencias literales se verifican por revisión; aislamiento de compilación y activación legacy conservan sus límites.
+
+Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.

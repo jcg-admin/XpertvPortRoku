@@ -1,0 +1,24 @@
+--- a/doc/engineering/reach.rst
++++ b/doc/engineering/reach.rst
+@@ -319,3 +319,21 @@
+ ``backlog.json``. A04 verifica identidad de fuentes, programas, fixtures,
+ CRC y registros completos: 11 contratos de evidencia satisfactorios.
+ Se preservan las fronteras nativas y las adjudicaciones anteriores.
++
++Frontera AS-IS de transporte TS
++-------------------------------
++
++ServeClient (TsAudioProxy.brs) alinea Range al paquete de 188 bytes y valida
++inicio de 206; ReadUpstreamHeaders rechaza transfer-encoding. La ruta se
++limita a HTTP y las redirecciones reconocidas deben permanecer en http://;
++el reenvío de cabeceras de origen está condicionado a hostHeader coincidente
++y excluye Host, Range y Connection. No se generaliza a HTTPS, negociación
++TLS ni integridad HTTP completa.
++
++El procesamiento de PMT valida estructura y CRC en su alcance de paquetes
++completos. P1/P2 registran 188/1128 bytes consumidos y 0/564 aceptados por
++el doble; P4, 564 consumidos y 188/188/564 aceptados. El inventario puede
++ser visible antes de la aceptación. La entrega física, continuidad y
++causalidad del error no se acreditan. Véanse
++research/worker01/inc-0017/qualification-results.json e
++inc-0018/p4/result.json.

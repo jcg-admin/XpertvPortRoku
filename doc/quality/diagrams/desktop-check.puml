@@ -15,4 +15,8 @@ ins ..> ie : 32 nombres comunes
 ie --> r : contiene
 r ..> [ZIP Manguangua 49] : bytes idénticos
 r ..> [ZIP v3 47] : contenido distinto
+note bottom of bs
+Propuesta privada inc-0018: 5 arneses STA conservados;
+compilar net48 no acredita ejecución Windows STA.
+end note
 @enduml

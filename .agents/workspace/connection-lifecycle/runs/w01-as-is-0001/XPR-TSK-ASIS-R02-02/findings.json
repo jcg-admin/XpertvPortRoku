@@ -1,0 +1,386 @@
+{
+  "task": "XPR-TSK-ASIS-R02-02",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "worker_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "semantic_obligations_candidate": [
+    "SEM-01",
+    "SEM-05"
+  ],
+  "findings": [
+    {
+      "id": "BR-04",
+      "claim": "TryStartVodViaBridge transfiere pendingVodSeek a startSec y lo pone en cero antes del resultado. El error vigente no restaura ese valor. SwitchVodVariantByIndex guarda CurPos si mayor que 3; OnVideoState consume un pendiente positivo al observar playing en VOD.",
+      "kind": "static",
+      "evidence_refs": [
+        "SEEK-S",
+        "BR-B3"
+      ],
+      "limit": "Consumo de intención no acredita seek efectivamente aplicado por Video.",
+      "next": "Adjudicar política de conservar, transferir, descartar o restaurar.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::SwitchVodVariantByIndex",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVideoState"
+      ]
+    },
+    {
+      "id": "BR-05",
+      "claim": "S1 registra consumo antes del disparo del fallback; S2 cerca el Timer retirado. B3 rechaza un positivo del Bridge retirado, pero un playing de nodo ajeno inyectado escribe seek 31 sobre el Video actual.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "SEEK-S",
+        "BR-B3"
+      ],
+      "limit": "B3 inyecta seek y llama LaunchVodStream explícitamente; no ejecuta Timer ni acredita evento ajeno nativo.",
+      "next": "Cualificar procedencia de playing y confirmación de seek con SceneGraph.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryNextVodVariant",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVodFallbackTimer",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::LaunchVodStream",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVideoState"
+      ]
+    },
+    {
+      "id": "BR-06",
+      "claim": "OnControlChanged(stop) incrementa vodGen/liveGen, limpia seek, solicita STOP, descarta referencias y detiene Video. RetireVodSelection puede retirar propietario sin cambiar generation.",
+      "kind": "static",
+      "evidence_refs": [
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "limit": "STOP solicitado, retiro y finalización no son equivalentes; no se acredita cierre remoto.",
+      "next": "Confirmar estado nativo de Task y consumidor sucesor.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnControlChanged",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+      ]
+    }
+  ],
+  "source_localizers": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "TryStartVodViaBridge",
+      "lines": [
+        790,
+        826
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnBridgeSessionResult",
+      "lines": [
+        827,
+        850
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::SwitchVodVariantByIndex": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "SwitchVodVariantByIndex",
+      "lines": [
+        2557,
+        2580
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7475b19e7f8af56bbf736f4ae2cd6e8b6f3e9a7be815c1f2f24dcfa6a4ee11c8",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVideoState": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnVideoState",
+      "lines": [
+        1851,
+        1947
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "bcc78fa5bd987d3685d7653684f22a13dead47117bc15d224dd0a69d1edfe69d",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryNextVodVariant": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "TryNextVodVariant",
+      "lines": [
+        1079,
+        1103
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "514a583178b17f7961598000fbcf0e57afa0aacf9e47aa9b481e471e00ea4883",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVodFallbackTimer": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnVodFallbackTimer",
+      "lines": [
+        1104,
+        1110
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "87778d12a2d3ae8ad6bee4b136557470c683e104392ca45df60e899169ab85eb",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::LaunchVodStream": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "LaunchVodStream",
+      "lines": [
+        935,
+        972
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "17fcd2b7c56743df093664dc9db344e8bd29139cebdc675364305ade2cf12758",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnControlChanged": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnControlChanged",
+      "lines": [
+        2017,
+        2058
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "ee5e66b029b64483060ca5f379bdee188020f0012539821ee4984e2ec4bdad21",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "RetireVodSelection",
+      "lines": [
+        772,
+        789
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "1ad9744918e2b764fe8205548234a764219a90827926983376582b8c5d5674dd",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopPcBridge",
+      "lines": [
+        851,
+        865
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "f0118741b53e8f6f187fb314260f17ff7dce62cc3bdcd25a4c593fa9f31bc3fd",
+      "baseline_match_declared": true
+    }
+  },
+  "historical_evidence": [
+    {
+      "id": "SEEK-S",
+      "path": "research/worker01/inc-0017/qualification-results.json",
+      "selector": "S1–S4, F01/F02",
+      "revision": "cca24c246f7980c19be9d64c715532a2c3b07893",
+      "sha256": "2ac7d4a4023c05cb1690b8cf5d91bccda405e903949c27855038cd3f38d5a319",
+      "bytes": 17924,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "BR-B3",
+      "path": "research/worker01/inc-0020/result.json",
+      "selector": "B3, F17",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+      "bytes": 4885,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "SEM-MODEL",
+      "path": "research/worker01/inc-0020/model-result.json",
+      "selector": "efecto admitido frente a finalizado",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "02f6cb0cf082ef6da91873a4eb865eee6a9bec12eb7e0492a83aae454094aa10",
+      "bytes": 1806,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "historical_routine_comparisons": [
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "historical_revision": "cca24c246f7980c19be9d64c715532a2c3b07893",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "TryStartVodViaBridge",
+          "historical_lines": [
+            790,
+            826
+          ],
+          "current_lines": [
+            790,
+            826
+          ],
+          "historical_sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+          "current_sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+          "equal": true
+        },
+        {
+          "symbol": "OnBridgeSessionResult",
+          "historical_lines": [
+            827,
+            850
+          ],
+          "current_lines": [
+            827,
+            850
+          ],
+          "historical_sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+          "current_sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+          "equal": true
+        },
+        {
+          "symbol": "TryNextVodVariant",
+          "historical_lines": [
+            1079,
+            1103
+          ],
+          "current_lines": [
+            1079,
+            1103
+          ],
+          "historical_sha256": "514a583178b17f7961598000fbcf0e57afa0aacf9e47aa9b481e471e00ea4883",
+          "current_sha256": "514a583178b17f7961598000fbcf0e57afa0aacf9e47aa9b481e471e00ea4883",
+          "equal": true
+        },
+        {
+          "symbol": "OnVodFallbackTimer",
+          "historical_lines": [
+            1104,
+            1110
+          ],
+          "current_lines": [
+            1104,
+            1110
+          ],
+          "historical_sha256": "87778d12a2d3ae8ad6bee4b136557470c683e104392ca45df60e899169ab85eb",
+          "current_sha256": "87778d12a2d3ae8ad6bee4b136557470c683e104392ca45df60e899169ab85eb",
+          "equal": true
+        },
+        {
+          "symbol": "OnVideoState",
+          "historical_lines": [
+            1851,
+            1947
+          ],
+          "current_lines": [
+            1851,
+            1947
+          ],
+          "historical_sha256": "bcc78fa5bd987d3685d7653684f22a13dead47117bc15d224dd0a69d1edfe69d",
+          "current_sha256": "bcc78fa5bd987d3685d7653684f22a13dead47117bc15d224dd0a69d1edfe69d",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    },
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "historical_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "OnControlChanged",
+          "historical_lines": [
+            2017,
+            2058
+          ],
+          "current_lines": [
+            2017,
+            2058
+          ],
+          "historical_sha256": "ee5e66b029b64483060ca5f379bdee188020f0012539821ee4984e2ec4bdad21",
+          "current_sha256": "ee5e66b029b64483060ca5f379bdee188020f0012539821ee4984e2ec4bdad21",
+          "equal": true
+        },
+        {
+          "symbol": "SwitchVodVariantByIndex",
+          "historical_lines": [
+            2557,
+            2580
+          ],
+          "current_lines": [
+            2557,
+            2580
+          ],
+          "historical_sha256": "7475b19e7f8af56bbf736f4ae2cd6e8b6f3e9a7be815c1f2f24dcfa6a4ee11c8",
+          "current_sha256": "7475b19e7f8af56bbf736f4ae2cd6e8b6f3e9a7be815c1f2f24dcfa6a4ee11c8",
+          "equal": true
+        },
+        {
+          "symbol": "LaunchVodStream",
+          "historical_lines": [
+            935,
+            972
+          ],
+          "current_lines": [
+            935,
+            972
+          ],
+          "historical_sha256": "17fcd2b7c56743df093664dc9db344e8bd29139cebdc675364305ade2cf12758",
+          "current_sha256": "17fcd2b7c56743df093664dc9db344e8bd29139cebdc675364305ade2cf12758",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    }
+  ],
+  "matrix": [
+    [
+      "creación Bridge",
+      "pendingVodSeek -> startSec",
+      "pendiente 0; no aplicación confirmada"
+    ],
+    [
+      "error vigente",
+      "FAILED",
+      "no restauración demostrada"
+    ],
+    [
+      "fallback",
+      "retiro / Timer vigente",
+      "puede conservar generation"
+    ],
+    [
+      "playing",
+      "pendiente >0 -> seek y 0",
+      "procedencia no cercada por intento"
+    ],
+    [
+      "stop global del cliente",
+      "generaciones incrementadas, STOP",
+      "no prueba cierre remoto"
+    ]
+  ],
+  "pending": [
+    "Procedencia nativa de playing y confirmación de posición después de seek.",
+    "Adjudicación de restauración y finalización de STOP."
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "task": "XPR-TSK-ASIS-R01-01",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "worker_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "semantic_obligations_candidate": [],
+  "findings": [
+    {
+      "id": "HLS-01",
+      "claim": "RunProxy crea historial por Task. AccumulateAndBuild prueba hasta tres lecturas por candidato; una lista no vacía activa gotAny aunque no inserte un segmento. Mantiene hasta 24 bloques y sirve los últimos seis. La ausencia de datos puede conservar una ventana existente.",
+      "kind": "static",
+      "evidence_refs": [
+        "HLS-W31"
+      ],
+      "limit": "Lecturas, retención y ventana son límites del ensamblador; no son duración garantizada ni prueba de origen vivo.",
+      "next": "Medir entrega y cadencia real únicamente en plataforma autorizada.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::FetchManifest"
+      ]
+    },
+    {
+      "id": "HLS-02",
+      "claim": "En el mismo origen AddSeg rechaza secuencias que no avanzan (o contador numérico no creciente si no existe secuencia). IngestManifest reinicia los contadores ante cambio de origen y conserva encabezados si no hubo inserción. Cambio de origen, marca, salto o discontinuidad retirada pueden separar bloques; no se reconstruye un segmento omitido.",
+      "kind": "static",
+      "evidence_refs": [
+        "HLS-W31",
+        "HLS-EPOCH"
+      ],
+      "limit": "URL, secuencia y encabezado no identifican de modo universal una instancia del origen.",
+      "next": "Conservar explícitamente la indistinguibilidad de atraso y reinicio.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::SegKey"
+      ]
+    },
+    {
+      "id": "HLS-03",
+      "claim": "El consumidor VideoPlayer StartLive asigna liveGen a ManifestProxy; OnProxyReady/OnProxyError comprueban nodo y generación. Ready admite PlayUrl local; error permite volver a URL directa.",
+      "kind": "static",
+      "evidence_refs": [
+        "HLS-EPOCH"
+      ],
+      "limit": "No demuestra inicio de reproducción o término nativo de la tarea.",
+      "next": "Medir causalidad de eventos en SceneGraph.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartLive",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnProxyReady",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnProxyError"
+      ]
+    }
+  ],
+  "source_localizers": {
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::RunProxy": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "RunProxy",
+      "lines": [
+        4,
+        68
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "3718527500c0eed700d80e8afad58ad0b1897b2cc84faeebd0b07bee5d3a1c6c",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AccumulateAndBuild": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "AccumulateAndBuild",
+      "lines": [
+        90,
+        141
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "d3d1213d3dbdbfed36f857ad1984c525f98d2ad830144c0acd5ee97a52ee8e8f",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::IngestManifest": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "IngestManifest",
+      "lines": [
+        142,
+        197
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "ec705d067d54d9c53891bcbe34dd019d8a0377f424d0e1e1db3eff77117a2dae",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::FetchManifest": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "FetchManifest",
+      "lines": [
+        254,
+        270
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "a2d82f617dcde98a10c9b81134149619c686df1b7701b8d5b61f8bcc75500d71",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::AddSeg": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "AddSeg",
+      "lines": [
+        210,
+        238
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "a84462d9b6f67e1f60fc421e85d65e0e4adc90ddc761da064fe215a93de22b39",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs::SegKey": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "SegKey",
+      "lines": [
+        239,
+        253
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "3e329f5b020fbadcac3cfe28c0de8ad0791985714df2a80720ea0c92a892323a",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StartLive": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StartLive",
+      "lines": [
+        1307,
+        1320
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "65e0f419cb74318d52e2bf62bcfbe2e7fa51e836491c9e3d22330cd277a90f4f",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnProxyReady": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnProxyReady",
+      "lines": [
+        1321,
+        1330
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "49f8d07228fff2d52c52ce75c37019949a0cfc644f101752b139a805b3631972",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnProxyError": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnProxyError",
+      "lines": [
+        1331,
+        1340
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "b75a7580e40ac9c49d1765c43f93c57e77c046316dc61ec9decb97cd2c4c5470",
+      "baseline_match_declared": true
+    }
+  },
+  "historical_evidence": [
+    {
+      "id": "HLS-W31",
+      "path": "research/worker01/inc-0013/logs/windows-hls.log",
+      "selector": "31 ventanas; cierre «31 ventanas correctas»",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "92479402e0a0b7668d4a34037f019cc4dfe25d1c77ebbfdb03fa7c7c879a457a",
+      "bytes": 1741,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "HLS-EPOCH",
+      "path": "research/worker01/inc-0013/logs/epochs.log",
+      "selector": "14 ventanas lógicas y callbacks actuales",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "bfe39aa920f165a35da181b4ca407b37c8bb30acdb7b1f4623dbb956ca87b95f",
+      "bytes": 2019,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "historical_routine_comparisons": [
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "historical_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "RunProxy",
+          "historical_lines": [
+            4,
+            68
+          ],
+          "current_lines": [
+            4,
+            68
+          ],
+          "historical_sha256": "3718527500c0eed700d80e8afad58ad0b1897b2cc84faeebd0b07bee5d3a1c6c",
+          "current_sha256": "3718527500c0eed700d80e8afad58ad0b1897b2cc84faeebd0b07bee5d3a1c6c",
+          "equal": true
+        },
+        {
+          "symbol": "AccumulateAndBuild",
+          "historical_lines": [
+            90,
+            141
+          ],
+          "current_lines": [
+            90,
+            141
+          ],
+          "historical_sha256": "d3d1213d3dbdbfed36f857ad1984c525f98d2ad830144c0acd5ee97a52ee8e8f",
+          "current_sha256": "d3d1213d3dbdbfed36f857ad1984c525f98d2ad830144c0acd5ee97a52ee8e8f",
+          "equal": true
+        },
+        {
+          "symbol": "IngestManifest",
+          "historical_lines": [
+            142,
+            197
+          ],
+          "current_lines": [
+            142,
+            197
+          ],
+          "historical_sha256": "ec705d067d54d9c53891bcbe34dd019d8a0377f424d0e1e1db3eff77117a2dae",
+          "current_sha256": "ec705d067d54d9c53891bcbe34dd019d8a0377f424d0e1e1db3eff77117a2dae",
+          "equal": true
+        },
+        {
+          "symbol": "AddSeg",
+          "historical_lines": [
+            210,
+            238
+          ],
+          "current_lines": [
+            210,
+            238
+          ],
+          "historical_sha256": "a84462d9b6f67e1f60fc421e85d65e0e4adc90ddc761da064fe215a93de22b39",
+          "current_sha256": "a84462d9b6f67e1f60fc421e85d65e0e4adc90ddc761da064fe215a93de22b39",
+          "equal": true
+        },
+        {
+          "symbol": "SegKey",
+          "historical_lines": [
+            239,
+            253
+          ],
+          "current_lines": [
+            239,
+            253
+          ],
+          "historical_sha256": "3e329f5b020fbadcac3cfe28c0de8ad0791985714df2a80720ea0c92a892323a",
+          "current_sha256": "3e329f5b020fbadcac3cfe28c0de8ad0791985714df2a80720ea0c92a892323a",
+          "equal": true
+        },
+        {
+          "symbol": "FetchManifest",
+          "historical_lines": [
+            254,
+            270
+          ],
+          "current_lines": [
+            254,
+            270
+          ],
+          "historical_sha256": "a2d82f617dcde98a10c9b81134149619c686df1b7701b8d5b61f8bcc75500d71",
+          "current_sha256": "a2d82f617dcde98a10c9b81134149619c686df1b7701b8d5b61f8bcc75500d71",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    },
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "historical_revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": false,
+      "routines": [
+        {
+          "symbol": "StartLive",
+          "historical_lines": [
+            1296,
+            1309
+          ],
+          "current_lines": [
+            1307,
+            1320
+          ],
+          "historical_sha256": "65e0f419cb74318d52e2bf62bcfbe2e7fa51e836491c9e3d22330cd277a90f4f",
+          "current_sha256": "65e0f419cb74318d52e2bf62bcfbe2e7fa51e836491c9e3d22330cd277a90f4f",
+          "equal": true
+        },
+        {
+          "symbol": "OnProxyReady",
+          "historical_lines": [
+            1310,
+            1319
+          ],
+          "current_lines": [
+            1321,
+            1330
+          ],
+          "historical_sha256": "49f8d07228fff2d52c52ce75c37019949a0cfc644f101752b139a805b3631972",
+          "current_sha256": "49f8d07228fff2d52c52ce75c37019949a0cfc644f101752b139a805b3631972",
+          "equal": true
+        },
+        {
+          "symbol": "OnProxyError",
+          "historical_lines": [
+            1320,
+            1329
+          ],
+          "current_lines": [
+            1331,
+            1340
+          ],
+          "historical_sha256": "b75a7580e40ac9c49d1765c43f93c57e77c046316dc61ec9decb97cd2c4c5470",
+          "current_sha256": "b75a7580e40ac9c49d1765c43f93c57e77c046316dc61ec9decb97cd2c4c5470",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    }
+  ],
+  "matrix": [
+    [
+      "lectura vacía",
+      "FetchManifest / gotAny",
+      "conservar bloques existentes; fallback de candidato si ninguno aporta cuerpo",
+      "ausencia de evidencia, no muerte"
+    ],
+    [
+      "lista no vacía sin segmentos aceptados",
+      "IngestManifest",
+      "no actualizar plantilla",
+      "no acredita avance"
+    ],
+    [
+      "secuencia baja, mismo origen",
+      "AddSeg",
+      "no insertar",
+      "atraso o reinicio indistinguibles"
+    ],
+    [
+      "cambio de origen",
+      "IngestManifest / AddSeg",
+      "reinicio de contadores y marca local si aplica",
+      "no identidad de instancia"
+    ],
+    [
+      "ventana servida",
+      "AccumulateAndBuild / ServeOne",
+      "6 recientes, historial 24",
+      "no entrega ni decodificación"
+    ]
+  ],
+  "pending": [
+    "Origen y atraso con prefijo idéntico: identidad de instancia no disponible.",
+    "No se repiten 31 ventanas acreditadas; falta transporte/decodificación nativos."
+  ]
+}

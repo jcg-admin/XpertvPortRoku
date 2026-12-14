@@ -22,4 +22,8 @@ note right of L
   Video.state y vodPlaybackState son distintos.
 end note
 
+note bottom of P
+  playing no acredita pista audible ni seek aplicado.
+  Inventario, preferencia y selección son proyecciones distintas.
+end note
 @enduml

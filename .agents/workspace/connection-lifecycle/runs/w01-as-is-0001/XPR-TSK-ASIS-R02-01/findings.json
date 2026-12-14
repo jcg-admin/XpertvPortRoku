@@ -1,0 +1,335 @@
+{
+  "task": "XPR-TSK-ASIS-R02-01",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "worker_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "semantic_obligations_candidate": [
+    "SEM-01",
+    "SEM-04",
+    "SEM-05"
+  ],
+  "findings": [
+    {
+      "id": "BR-01",
+      "claim": "TryStartVodViaBridge retira selección, captura host y asigna nodo, generation, action=session y payload. RunBridgeTask captura generation, normaliza host y publica resultado terminal con SID/URL si se admite respuesta. OnBridgeSessionResult contrasta identidad del nodo vigente y generation del resultado; no compara una identidad individual de operación.",
+      "kind": "static",
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2",
+        "BR-B3",
+        "SEM-MODEL"
+      ],
+      "limit": "Resultado positivo y efecto registrado no son prueba de HTTP ni reproducción efectiva.",
+      "next": "Conciliar identidad de operación y resultado con Desktop sin adoptar SID, URL o generation universales.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask"
+      ]
+    },
+    {
+      "id": "BR-02",
+      "claim": "Un error vigente establece FAILED, pero no retira el Task ni SID. B2 conserva RUN y admite otro positivo; tras RetireVodSelection se rechaza el evento retirado y se admite contenido igual desde propietario nuevo. B1 cerca nodo y generación; F12 de Coordinación distingue positivos iguales/diferentes.",
+      "kind": "historical_observation",
+      "evidence_refs": [
+        "BR-B1",
+        "BR-B2"
+      ],
+      "limit": "Dobles de PlayUrl; F12 se reconoce por la comunicación de adjudicación, no se reclama como nueva ejecución local.",
+      "next": "Adjudicar idempotencia por identidad y vigencia sin rechazar universalmente resultados nuevos.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection"
+      ]
+    },
+    {
+      "id": "BR-03",
+      "claim": "StopPcBridge captura bridgeSessionHost y SID antes de limpiar referencias; si el host está vacío lee configuración vigente. RetireVodSelection llama sólo si SID no vacío. La ruta stop de BridgeTask añade cabecera SID si se conoce; una operación sin SID no está dirigida al propietario.",
+      "kind": "static",
+      "evidence_refs": [
+        "BR-B2",
+        "BR-B3"
+      ],
+      "limit": "No se infiere cancelación de productor remoto, ni se extrapola a C# de otra revisión.",
+      "next": "Conciliar host cambiado y confirmación de cierre con Worker-02.",
+      "source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask"
+      ]
+    }
+  ],
+  "source_localizers": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "TryStartVodViaBridge",
+      "lines": [
+        790,
+        826
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnBridgeSessionResult",
+      "lines": [
+        827,
+        850
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask": {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "symbol": "RunBridgeTask",
+      "lines": [
+        5,
+        130
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+      "source_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "routine_sha256": "f6a6cac81b920d30587c996b312104d3f1564b194b026b6a4a4ac58121214aca",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "RetireVodSelection",
+      "lines": [
+        772,
+        789
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "1ad9744918e2b764fe8205548234a764219a90827926983376582b8c5d5674dd",
+      "baseline_match_declared": true
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge": {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopPcBridge",
+      "lines": [
+        851,
+        865
+      ],
+      "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "f0118741b53e8f6f187fb314260f17ff7dce62cc3bdcd25a4c593fa9f31bc3fd",
+      "baseline_match_declared": true
+    }
+  },
+  "historical_evidence": [
+    {
+      "id": "BR-B1",
+      "path": "research/worker01/inc-0018/p5-p7/result.json",
+      "selector": "RKU-01-B1",
+      "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+      "bytes": 3757,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "BR-B2",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "RKU-01-B2; F13",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "BR-B3",
+      "path": "research/worker01/inc-0020/result.json",
+      "selector": "RKU-01-B3; F17",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+      "bytes": 4885,
+      "disposition": "preserved_evidence_not_rerun"
+    },
+    {
+      "id": "SEM-MODEL",
+      "path": "research/worker01/inc-0020/model-result.json",
+      "selector": "F19, contramodelo",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "02f6cb0cf082ef6da91873a4eb865eee6a9bec12eb7e0492a83aae454094aa10",
+      "bytes": 1806,
+      "disposition": "preserved_evidence_not_rerun"
+    }
+  ],
+  "historical_routine_comparisons": [
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "historical_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "TryStartVodViaBridge",
+          "historical_lines": [
+            790,
+            826
+          ],
+          "current_lines": [
+            790,
+            826
+          ],
+          "historical_sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+          "current_sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+          "equal": true
+        },
+        {
+          "symbol": "OnBridgeSessionResult",
+          "historical_lines": [
+            827,
+            850
+          ],
+          "current_lines": [
+            827,
+            850
+          ],
+          "historical_sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+          "current_sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+          "equal": true
+        },
+        {
+          "symbol": "RetireVodSelection",
+          "historical_lines": [
+            772,
+            789
+          ],
+          "current_lines": [
+            772,
+            789
+          ],
+          "historical_sha256": "1ad9744918e2b764fe8205548234a764219a90827926983376582b8c5d5674dd",
+          "current_sha256": "1ad9744918e2b764fe8205548234a764219a90827926983376582b8c5d5674dd",
+          "equal": true
+        },
+        {
+          "symbol": "StopPcBridge",
+          "historical_lines": [
+            851,
+            865
+          ],
+          "current_lines": [
+            851,
+            865
+          ],
+          "historical_sha256": "f0118741b53e8f6f187fb314260f17ff7dce62cc3bdcd25a4c593fa9f31bc3fd",
+          "current_sha256": "f0118741b53e8f6f187fb314260f17ff7dce62cc3bdcd25a4c593fa9f31bc3fd",
+          "equal": true
+        },
+        {
+          "symbol": "TryNextVodVariant",
+          "historical_lines": [
+            1079,
+            1103
+          ],
+          "current_lines": [
+            1079,
+            1103
+          ],
+          "historical_sha256": "514a583178b17f7961598000fbcf0e57afa0aacf9e47aa9b481e471e00ea4883",
+          "current_sha256": "514a583178b17f7961598000fbcf0e57afa0aacf9e47aa9b481e471e00ea4883",
+          "equal": true
+        },
+        {
+          "symbol": "LaunchVodStream",
+          "historical_lines": [
+            935,
+            972
+          ],
+          "current_lines": [
+            935,
+            972
+          ],
+          "historical_sha256": "17fcd2b7c56743df093664dc9db344e8bd29139cebdc675364305ade2cf12758",
+          "current_sha256": "17fcd2b7c56743df093664dc9db344e8bd29139cebdc675364305ade2cf12758",
+          "equal": true
+        },
+        {
+          "symbol": "OnVideoState",
+          "historical_lines": [
+            1851,
+            1947
+          ],
+          "current_lines": [
+            1851,
+            1947
+          ],
+          "historical_sha256": "bcc78fa5bd987d3685d7653684f22a13dead47117bc15d224dd0a69d1edfe69d",
+          "current_sha256": "bcc78fa5bd987d3685d7653684f22a13dead47117bc15d224dd0a69d1edfe69d",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    },
+    {
+      "source": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "historical_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "current_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "source_equal": true,
+      "routines": [
+        {
+          "symbol": "RunBridgeTask",
+          "historical_lines": [
+            5,
+            130
+          ],
+          "current_lines": [
+            5,
+            130
+          ],
+          "historical_sha256": "f6a6cac81b920d30587c996b312104d3f1564b194b026b6a4a4ac58121214aca",
+          "current_sha256": "f6a6cac81b920d30587c996b312104d3f1564b194b026b6a4a4ac58121214aca",
+          "equal": true
+        }
+      ],
+      "interpretation": "Coincidencia de bytes conserva aplicabilidad estática; diferencias no se extrapolan, sólo se conservan como historia."
+    }
+  ],
+  "matrix": [
+    [
+      "selección VOD",
+      "vodGen",
+      "varias variantes pueden compartirlo"
+    ],
+    [
+      "intento de sondeo",
+      "vodProbeAttempt",
+      "no extrapolable a Bridge"
+    ],
+    [
+      "propietario Bridge",
+      "nodo, bridgeHost",
+      "result.generation y nodo cercan retorno"
+    ],
+    [
+      "operación",
+      "action / payload",
+      "sin ID individual de solicitud"
+    ],
+    [
+      "resultado",
+      "generation, ok, sid, playUrl",
+      "contenido no identifica ocurrencia"
+    ],
+    [
+      "retiro",
+      "STOP, limpiar referencia, SID/host capturados",
+      "no confirma finalización remota"
+    ]
+  ],
+  "pending": [
+    "Identidad causal, duplicación y orden nativos de resultados.",
+    "Host cambiado y confirmación Desktop en la revisión correcta; dos C# divergentes."
+  ]
+}

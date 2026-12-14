@@ -1,0 +1,13 @@
+--- a/doc/analysis/behavior-models.rst
++++ b/doc/analysis/behavior-models.rst
+@@ -34,3 +34,10 @@
+      - :doc:`/architecture/desktop-delta`; inc-0015 solo reportado
+ 
+ Los estados exactos de implementación y los escenarios de excepción se describen en arquitectura y requisitos. No se inventan transiciones para completar un modelo.
++
++Cualificación privada XPR-TSK-ASIS-D05-01
++-----------------------------------------
++
++Modelo AS-IS: evento UI, trabajo en ThreadPool, callback por BeginInvoke, efecto del propietario y cierre físico son estados distintos; no equiparar ejecución CoreCLR a despacho nativo WinForms.
++
++Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``. Propuesta pendiente de Coordinación.

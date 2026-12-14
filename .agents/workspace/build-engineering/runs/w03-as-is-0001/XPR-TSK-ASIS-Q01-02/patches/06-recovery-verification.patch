@@ -1,0 +1,10 @@
+--- a/doc/quality/recovery-verification.rst
++++ b/doc/quality/recovery-verification.rst
+@@ -99 +99,7 @@
+ y Roslyn. El registro de referencia es research/runs/loopback.log.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-02
++-----------------------------------------
++
++Se observó en el candidato un destino parcial sin profile.json y limpieza de staging. No se acredita rollback ni reversión de efectos; preservar evidencia.

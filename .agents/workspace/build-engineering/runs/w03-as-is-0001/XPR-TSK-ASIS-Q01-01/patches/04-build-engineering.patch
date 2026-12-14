@@ -1,0 +1,10 @@
+--- a/doc/engineering/build-engineering.rst
++++ b/doc/engineering/build-engineering.rst
+@@ -382 +382,7 @@
+ Consultar ``research/runs/coord-0030/disposition.json``.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-01
++-----------------------------------------
++
++La ruta acquire_x02 registra sólo verified_bytes_only; offline_provision/check_lot separa licencia y custodia; native_activation requiere adjudicación independiente. No se activó ninguna propuesta.

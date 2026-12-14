@@ -1,0 +1,10 @@
+--- a/doc/engineering/build-dependencies-detail.rst
++++ b/doc/engineering/build-dependencies-detail.rst
+@@ -69 +69,7 @@
+ instalaron ni ejecutaron. Véase :doc:`/engineering/reach`.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q02-02
++-----------------------------------------
++
++Se mantiene la separación entre perfiles de herramientas históricos y disponibilidad real. No sustituir herramientas, dependencias o versiones fijadas.

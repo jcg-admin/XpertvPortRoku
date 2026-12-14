@@ -1,0 +1,10 @@
+--- a/doc/engineering/package-admission.rst
++++ b/doc/engineering/package-admission.rst
+@@ -31 +31,7 @@
+ Sólo optimized de esa revisión; no autoriza otro perfil ni revisión.
++
++
++Nota de cualificación XPR-TSK-ASIS-Q01-02
++-----------------------------------------
++
++La identidad de una copia y la selección de lote no confieren autoridad ni garantizan una operación atómica. La verificación posterior a sonda sigue siendo parcial.

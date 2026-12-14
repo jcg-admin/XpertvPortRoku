@@ -1,0 +1,121 @@
+{
+  "execution_id": "XPR-TSK-ASIS-Q03-01",
+  "pbi_id": "XPR-PBI-ASIS-Q03",
+  "control": "XPR-COORD-W03-ASIS-0001",
+  "version": "1.0.0",
+  "base_revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "private_parent": "3b138c220b43179595245573ac555e5371de03c1",
+  "active_reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "plan_revision": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+  "agent_id": "XPR-WORKER-03",
+  "state": "awaiting_review",
+  "qualification_state": "partial_candidate",
+  "priority": "P1",
+  "dependencies": [],
+  "predecessor_manifest": null,
+  "DoR": {
+    "authority": "verified",
+    "ownership": "task prefix verified; no common writes",
+    "dependency": "independent",
+    "source_identity": "matching private identities; exact full baseline unavailable",
+    "resources": "sufficient for documented static scope; no tool execution",
+    "ready_adjudication": "conditional dispatch; no PBI self-acceptance"
+  },
+  "execution_plan": [
+    {
+      "step_id": "P01",
+      "action": "Verify dispatch, authority, scope, exact parent and source identities",
+      "status": "completed",
+      "evidence": "predecessor/global intake evidence"
+    },
+    {
+      "step_id": "P02",
+      "action": "Inspect task-specific evidence and relevant source objects",
+      "status": "completed",
+      "evidence": "evidence.json"
+    },
+    {
+      "step_id": "P03",
+      "action": "Reconcile findings and propose changes against candidate preimages",
+      "status": "completed",
+      "evidence": "documentation-impact.json"
+    },
+    {
+      "step_id": "P04",
+      "action": "Preserve manifest and submit independent review",
+      "status": "awaiting_review",
+      "evidence": "manifest.json"
+    }
+  ],
+  "past_steps": [
+    {
+      "step_id": "P01",
+      "action": "Verify dispatch, authority, scope, exact parent and source identities",
+      "status": "completed",
+      "evidence": "predecessor/global intake evidence"
+    },
+    {
+      "step_id": "P02",
+      "action": "Inspect task-specific evidence and relevant source objects",
+      "status": "completed",
+      "evidence": "evidence.json"
+    },
+    {
+      "step_id": "P03",
+      "action": "Reconcile findings and propose changes against candidate preimages",
+      "status": "completed",
+      "evidence": "documentation-impact.json"
+    }
+  ],
+  "observations": [
+    "Se verificaron seis logs de Coordinación. Las dos discrepancias estáticas (inventario estructural y catálogo de transportes) y las dos fallas legacy se conservan. Los resultados de la migración anterior no se convierten en PASS.",
+    "La comprobación nueva en dos revisiones disponibles observó estructura y transportes satisfactorios en inc-0019, y ambos fallidos en coord-0031. No se atribuyen los resultados al commit AS-IS no recuperado. En cada revisión se analizaron 15 XML y 114 referencias literales pkg:/, además de las referencias del manifest, sin faltantes observados. No se prueban referencias dinámicas ni Roku físico.",
+    "Se preservó la evidencia histórica de aislamiento. No se reejecutó build/isolation.py porque compila artefactos. Los dos contratos legacy siguen fallidos en la evidencia de Coordinación; no se cambian oráculos."
+  ],
+  "replanning_record": {
+    "action": "Use read-only active files only where declared hashes match; preserve absent/divergent routes; no full baseline inference; block material execution and institutional registration",
+    "blockers": [
+      "workspace_registration_requires_coordination",
+      "exact_baseline_commit_not_recovered",
+      "preexisting_four_discrepancies",
+      "legacy_and_build_isolation_not_reexecuted"
+    ]
+  },
+  "completion_record": {
+    "investigated": true,
+    "documented": true,
+    "new_native_execution": false,
+    "verified_task_products": true,
+    "external_adjudication": "pending",
+    "DoD": "partial; independent acceptance and gate adjudication pending"
+  },
+  "criteria": "CC08, CC19, CC34",
+  "methods": [
+    "PMBOK 8 / Kanban",
+    "Plan-Execute-RePlan",
+    "Progressive Loading L0-L4",
+    "Context Engineering",
+    "Skills and Tools",
+    "ReAct action/observation",
+    "Evaluator-Optimizer",
+    "Documentation Impact",
+    "Learning by Doing",
+    "Git/Handoff"
+  ],
+  "context_layers": [
+    "assignment/authority",
+    "dispatch/task",
+    "source identities",
+    "technical evidence",
+    "tools/skills",
+    "task state",
+    "handoff"
+  ],
+  "learning": [
+    "LE-01",
+    "LE-02",
+    "LE-03",
+    "XPR-LL-0004"
+  ],
+  "model_limits": "No framework installed, no autonomous planning/model training. Schema of supplied generic ExecutionState expects numeric XPR-PLN-PBI; retain task contract PBI identifier without falsely declaring generic schema compliance."
+}
