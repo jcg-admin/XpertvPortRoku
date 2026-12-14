@@ -1,0 +1,15 @@
+{
+  "baseline": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "changes": [
+    {
+      "after_sha256": "805d9e7d2ade885966cd134cad216e6f20adde532a03bb3c4ec1572e09dd2851",
+      "before_sha256": "1b97afecef1ae676f641c06c6513630618adbb0d3bb052fc74b0fce4ed585ee4",
+      "path": "doc/project_manager/dashboard.rst"
+    },
+    {
+      "after_sha256": "6d82396314998891307273ad45d47a85a7a035ab69d0c0502b967653458a4336",
+      "before_sha256": "0d0a70dd9fd2c1fd45232d1fac0755374deda13a1b64e91f8e34dadfbb12c4fc",
+      "path": ".agents/workspace/roku-build-reconstruction/findings/result.md"
+    }
+  ]
+}

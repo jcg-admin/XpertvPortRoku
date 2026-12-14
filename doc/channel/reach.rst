@@ -306,3 +306,16 @@ RED 10/13 y GREEN/REFACTOR 13/13. Se preservan regresiones y BLD07
 12/826 de coord-0029. Sin cambio de binding, X01 deshabilitada,
 X02 restante P0, X03 abierta. Sin N4 integral/N5. Véase
 ``research/worker01/inc-0015/qualification.rst``.
+
+
+Continuidad local no bloqueante (inc-0016)
+------------------------------------------
+
+Se ejecutaron SK01--SK05, AT01--AT05 y AS01--AS04 sobre inc-0015,
+con 58 observaciones, ocho contratos conformes en su alcance y seis
+caracterizaciones. La activación de BLD07 no suspendió ingeniería local.
+No se modificó producción. La matriz, los oráculos y el backlog están en
+``research/worker01/inc-0016/qualification-results.json`` y
+``backlog.json``. A04 verifica identidad de fuentes, programas, fixtures,
+CRC y registros completos: 11 contratos de evidencia satisfactorios.
+Se preservan las fronteras nativas y las adjudicaciones anteriores.

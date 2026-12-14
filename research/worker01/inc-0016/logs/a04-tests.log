@@ -1,0 +1,14 @@
+test_crc_mutation_is_rejected (__main__.EvidenceTests.test_crc_mutation_is_rejected) ... ok
+test_duplicate_result_is_rejected (__main__.EvidenceTests.test_duplicate_result_is_rejected) ... ok
+test_missing_result_is_rejected (__main__.EvidenceTests.test_missing_result_is_rejected) ... ok
+test_nonzero_and_stderr_are_rejected (__main__.EvidenceTests.test_nonzero_and_stderr_are_rejected) ... ok
+test_observation_mutation_is_rejected (__main__.EvidenceTests.test_observation_mutation_is_rejected) ... ok
+test_program_mutation_is_rejected (__main__.EvidenceTests.test_program_mutation_is_rejected) ... ok
+test_real_complete_evidence (__main__.EvidenceTests.test_real_complete_evidence) ... ok
+test_source_mutation_is_rejected (__main__.EvidenceTests.test_source_mutation_is_rejected) ... ok
+test_wrong_parent_is_rejected (__main__.EvidenceTests.test_wrong_parent_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.071s
+
+OK

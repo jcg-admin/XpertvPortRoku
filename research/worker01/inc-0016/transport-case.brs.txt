@@ -1,0 +1,23 @@
+sub StreamCase(blocks as Object, ids as Object, target as Integer, partial as Boolean)
+    m.crcTable = BuildMpeg2CrcTable()
+    m.pmtPid = -1
+    m.targetAudioIdx = target
+    m.varTokens = []
+    m.reportedPmt = false
+    m.stopFlag = false
+    m.top = {stopReq:false,selectedAudioIdx:-1,detectedTracksJson:""}
+    m.listener = {isReadable:noEvent}
+    allBytes = []
+    sizes = []
+    for each block in blocks
+        sizes.Push(block.Count())
+        for each value in block
+            allBytes.Push(value)
+        end for
+    end for
+    sizes.Push(0)
+    c = {topref:m.top,ids:ids,send:writeObserved,isException:noEvent,eWouldBlock:noEvent,partial:partial,accepted:0,calls:0}
+    up = {sizes:sizes,cursor:0,bytes:allBytes,isReadable:readable,receive:readChunk}
+    result = StreamAndPatch(c,up,[],0,0)
+    print "@" + FormatJson({id:"end",consumed:up.cursor,accepted:c.accepted,calls:c.calls,failed:m.sendFailed,remaining:c.ids.Count()})
+end sub

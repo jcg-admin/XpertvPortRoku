@@ -116,3 +116,23 @@ cero o una pista no se confirman esas opciones tsidx. En el arnés RED OK
 provoca un inicio; GREEN y REFACTOR no lo provocan y conservan la
 revalidación de inc-0014. No se modifica 5ac93.brs en este incremento;
 no se declara atomicidad nativa ni se reclasifican A02--A05 o A09.
+
+
+Vigencia de seek y notificaciones (inc-0016)
+--------------------------------------------
+
+SK01--SK04 confirman captura >3, consumo único y resets de seek en los
+recorridos probados. SK05 conserva 12 durante fallback hasta playing;
+un timer duplicado no reinicia otra vez. Error Bridge consume la
+intención sin restaurarla. Playing sin identidad de intento, inyectado
+sobre el mismo Video, puede consumir una nueva intención de 19; no se
+acredita que sea un aviso tardío nativo. AT01/AT02 rechazan nodos y JSON
+retirados y el cambio detectado por doble lectura. AT03 admite mezcla de
+índice vigente y JSON anterior en intercalado sintético. AT04 observa
+dos solicitudes PlayUrl para dos ready vigentes; error/stop retiran
+propietario y fallback se solicita una vez. Requieren adjudicación la
+procedencia de Video, idempotencia de ready y coherencia de campos.
+AS03 conserva objetivo manual al reemplazar productor, sin demostrar
+identidad de pista. AS04 exige nuevo OK para distinto serial incluso si
+la lista coincide. No se cambia interfaz ni selección. Véase evidencia
+``research/worker01/inc-0016/qualification-results.json``.

@@ -1,0 +1,2 @@
+@{"chosen":"native-b","dirty":false,"duration":70,"generation":8,"id":"AT02-change-during-read","launches":0,"manual":false,"owner":"current","plays":[],"selected":0,"serial":1,"submode":"audio","target":1,"tracks":[{"idx":0,"lang":"spa","pid":257},{"idx":1,"lang":"spa","pid":263}]}
+@{"chosen":"native-b","dirty":true,"duration":70,"generation":8,"id":"AT02-stable-after-barrier","launches":0,"manual":false,"owner":"current","plays":[],"selected":1,"serial":1,"submode":"audio","target":1,"tracks":[{"idx":0,"lang":"spa","pid":263},{"idx":1,"lang":"spa","pid":257}]}

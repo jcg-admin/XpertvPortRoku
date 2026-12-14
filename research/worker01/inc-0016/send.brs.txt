@@ -1,0 +1,17 @@
+function writeObserved(buf as Object, offset as Integer, amount as Integer) as Integer
+    m.calls = m.calls + 1
+    if m.partial and m.calls > 1
+        return -1
+    end if
+    packet = []
+    for i = offset + 376 to offset + 563
+        packet.Push(buf[i])
+    end for
+    tracks = []
+    if m.topref.detectedTracksJson <> "" then tracks = ParseJson(m.topref.detectedTracksJson)
+    accepted = amount
+    if m.partial then accepted = 188
+    m.accepted = m.accepted + accepted
+    print "@" + FormatJson({id:m.ids.Shift(),packet:packet,tracks:tracks,selected:m.topref.selectedAudioIdx,accepted:accepted,observed:m.topref.detectedTracksJson <> ""})
+    return accepted
+end function

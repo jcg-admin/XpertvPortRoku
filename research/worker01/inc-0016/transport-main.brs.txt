@@ -1,0 +1,6 @@
+sub Main()
+FIXTURE_ARRAYS
+    StreamCase([forward,reverse,reverse,forward], ["AS01-first","AS01-reorder","AS01-repeat","AS01-restore"],1,false)
+    StreamCase([reverse,remaining,videoOnly,forward], ["AS02-first","AS02-disappear","AS02-zero","AS02-multiple"],1,false)
+    StreamCase([remaining], ["AT05-partial"],0,true)
+end sub

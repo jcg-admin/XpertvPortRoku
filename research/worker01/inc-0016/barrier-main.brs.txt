@@ -1,0 +1,19 @@
+function ReadIndexAtBarrier(src)
+    v = src.selectedAudioIdx
+    if m.interleave then src.detectedTracksJson = ForwardJson()
+    return v
+end function
+sub Main()
+    m.interleave = false
+    SetupTask()
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = 1
+    m.interleave = true
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("AT02-change-during-read")
+    m.interleave = false
+    m.tsProxyTask.detectedTracksJson = ReverseJson()
+    m.tsProxyTask.selectedAudioIdx = 1
+    OnTsProxyTracks(NewEvent(m.tsProxyTask,ReverseJson()))
+    TraceTask("AT02-stable-after-barrier")
+end sub

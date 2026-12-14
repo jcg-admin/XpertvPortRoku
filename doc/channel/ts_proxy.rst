@@ -135,3 +135,18 @@ las repeticiones no añaden publicaciones. El envío fallido T10 conserva
 la observación procesada, no acredita bytes entregados. Sin cambio de
 política de selección ni de interfaz XML. Véase
 ``research/worker01/inc-0015/qualification-results.json``.
+
+
+Continuidad de selección y frontera de entrega (inc-0016)
+---------------------------------------------------------
+
+AS01 observa objetivo ordinal 1 y PID preparados 263, 257, 257, 263
+al reordenar, repetir y restaurar. AS02 observa índices 1, 0, -1, 1
+al desaparecer la pista y cambiar inventario; se preserva política
+existente y CRC. AT05 consume 564 bytes; el doble de socket acepta 188
+antes de fallar, mientras el inventario procesado reporta PID 263.
+No se aceptó el tercer paquete PMT. El consumidor retira inventario
+ante error vigente y solicita fallback existente. No se acredita entrega
+nativa ni continuidad audible. AT03 no demuestra atomicidad: índice y
+JSON siguen separados. Identidades, secuencias y observaciones en
+``research/worker01/inc-0016/qualification-results.json``.

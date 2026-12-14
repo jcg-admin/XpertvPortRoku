@@ -1,0 +1,31 @@
+@{"contentUrl":"first","generation":8,"id":"SK01-threshold","launches":1,"mode":"vod","owner":null,"pending":0,"position":3,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":1}
+@{"contentUrl":"first","generation":8,"id":"SK01-capture","launches":2,"mode":"vod","owner":null,"pending":4,"position":4,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":2}
+@{"contentUrl":"first","generation":8,"id":"SK01-invalid","launches":2,"mode":"vod","owner":null,"pending":4,"position":9,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":2}
+@{"contentUrl":"first","generation":8,"id":"SK01-consecutive","launches":3,"mode":"vod","owner":null,"pending":9,"position":9,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":2}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"first","generation":8,"id":"SK02-first","launches":0,"mode":"vod","owner":null,"pending":0,"position":10,"seek":12,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"first","generation":8,"id":"SK02-repeat","launches":0,"mode":"vod","owner":null,"pending":0,"position":10,"seek":-777,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":0}
+@{"contentUrl":"first","generation":8,"id":"SK03-bridge","launches":0,"mode":"vod","owner":1,"pending":0,"position":10,"seek":-777,"startSec":12,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"first","generation":8,"id":"SK03-direct-after","launches":0,"mode":"vod","owner":1,"pending":0,"position":10,"seek":-777,"startSec":12,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"first","generation":8,"id":"SK03-bridge-after-direct","launches":0,"mode":"vod","owner":1,"pending":0,"position":10,"seek":12,"startSec":0,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":null,"generation":9,"id":"SK04-stop-late","launches":0,"mode":"vod","owner":null,"pending":0,"position":10,"seek":-777,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=playing mode= live  videoFormat= ts  audioFormat= aac
+@{"contentUrl":null,"generation":9,"id":"SK04-channel-late","launches":0,"mode":"live","owner":null,"pending":0,"position":10,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":null,"generation":9,"id":"SK04-content-late","launches":0,"mode":"vod","owner":null,"pending":0,"position":10,"seek":-777,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":0}
+@{"contentUrl":"first","generation":8,"id":"SK05-retire","launches":0,"mode":"vod","owner":null,"pending":12,"position":10,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=error mode= vod  errCode= 0
+@{"contentUrl":"first","generation":8,"id":"SK05-fallback","launches":0,"mode":"vod","owner":null,"pending":12,"position":10,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":1,"variant":1}
+@{"contentUrl":"first","generation":8,"id":"SK05-timer-repeat","launches":1,"mode":"vod","owner":null,"pending":12,"position":10,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":1}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"first","generation":8,"id":"SK05-playing-after-fallback","launches":1,"mode":"vod","owner":null,"pending":0,"position":10,"seek":12,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":1}
+[XuperBridge] Error:  synthetic
+@{"contentUrl":"first","generation":8,"id":"SK05-bridge-error","launches":0,"mode":"vod","owner":1,"pending":0,"position":10,"seek":-777,"startSec":12,"state":"PLAYBACK_FAILED","stopCalls":0,"timerOwner":null,"variant":0}
+@{"contentUrl":null,"generation":9,"id":"SK05-old-bridge-after-new","launches":0,"mode":"vod","owner":null,"pending":0,"position":10,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}
+@{"contentUrl":"new-content","generation":9,"id":"SK05-new-intent","launches":1,"mode":"vod","owner":null,"pending":19,"position":19,"seek":-777,"startSec":null,"state":"PLAYBACK_LOADING","stopCalls":0,"timerOwner":null,"variant":0}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"contentUrl":"new-content","generation":9,"id":"SK05-untagged-playing","launches":1,"mode":"vod","owner":null,"pending":0,"position":19,"seek":19,"startSec":null,"state":"PLAYBACK_PLAYING","stopCalls":0,"timerOwner":null,"variant":0}
