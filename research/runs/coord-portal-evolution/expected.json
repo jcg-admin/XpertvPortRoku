@@ -1,0 +1,157 @@
+[
+  {
+    "id": "E01",
+    "observation": "stable revision",
+    "expected": true
+  },
+  {
+    "id": "E02",
+    "observation": "mixed kit reads",
+    "expected": true
+  },
+  {
+    "id": "E03",
+    "observation": "matching parse key",
+    "expected": true
+  },
+  {
+    "id": "E04",
+    "observation": "changed parse key",
+    "expected": true
+  },
+  {
+    "id": "E05",
+    "observation": "object response",
+    "expected": true
+  },
+  {
+    "id": "E06",
+    "observation": "logical error saves preference",
+    "expected": true
+  },
+  {
+    "id": "E07",
+    "observation": "first success no write",
+    "expected": true
+  },
+  {
+    "id": "E08",
+    "observation": "origin list and HTTP alternative",
+    "expected": true
+  },
+  {
+    "id": "E09",
+    "observation": "synthetic HTTP reached",
+    "expected": true
+  },
+  {
+    "id": "E10",
+    "observation": "registration activation",
+    "expected": true
+  },
+  {
+    "id": "E11",
+    "observation": "retired registration callback",
+    "expected": true
+  },
+  {
+    "id": "E12",
+    "observation": "retired activation callback and current marker",
+    "expected": true
+  },
+  {
+    "id": "E13",
+    "observation": "repeated activation persistence",
+    "expected": true
+  },
+  {
+    "id": "E14",
+    "observation": "stale with invalid local session",
+    "expected": true
+  },
+  {
+    "id": "E15",
+    "observation": "renewal guard",
+    "expected": true
+  },
+  {
+    "id": "E16",
+    "observation": "error with local valid session",
+    "expected": true
+  },
+  {
+    "id": "E17",
+    "observation": "retry schedule",
+    "expected": true
+  },
+  {
+    "id": "E18",
+    "observation": "retry registration",
+    "expected": true
+  },
+  {
+    "id": "E19",
+    "observation": "active OTA",
+    "expected": true
+  },
+  {
+    "id": "E20",
+    "observation": "lower than active above floor",
+    "expected": true
+  },
+  {
+    "id": "E21",
+    "observation": "below package floor",
+    "expected": true
+  },
+  {
+    "id": "E22",
+    "observation": "same bytes writes",
+    "expected": true
+  },
+  {
+    "id": "E23",
+    "observation": "same version different bytes",
+    "expected": true
+  },
+  {
+    "id": "E24",
+    "observation": "fallback after corrupted write",
+    "expected": true
+  },
+  {
+    "id": "E25",
+    "observation": "failed save old path overwritten",
+    "expected": true
+  },
+  {
+    "id": "E26",
+    "observation": "cache reset after failed save",
+    "expected": true
+  },
+  {
+    "id": "E27",
+    "observation": "same generation cache vs storage",
+    "expected": true
+  },
+  {
+    "id": "E28",
+    "observation": "reset reads changed storage",
+    "expected": true
+  },
+  {
+    "id": "E29",
+    "observation": "OTA configured destination and renewal",
+    "expected": true
+  },
+  {
+    "id": "E30",
+    "observation": "OTA updated while renewing",
+    "expected": true
+  },
+  {
+    "id": "E31",
+    "observation": "explicit retained done callback",
+    "expected": true
+  }
+]

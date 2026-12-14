@@ -1,0 +1,509 @@
+{
+  "source_revision": "fca80534b8c85a98a1cda45698944fa412357d67",
+  "runtime": "brs 0.45.0",
+  "program_sha256": "39e91139088acff4d9523fee4028015b6bbd634ef453bce2d3d7a851b48fb8b1",
+  "sources": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "name": "AsInt",
+      "source_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "first": 13,
+      "last": 17,
+      "original_sha256": "e42208daece76c8a592684c82f18e85efe670fd6b9b0df0998189f483ec43317",
+      "executed_sha256": "e42208daece76c8a592684c82f18e85efe670fd6b9b0df0998189f483ec43317",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "name": "JsonEsc",
+      "source_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "first": 4,
+      "last": 12,
+      "original_sha256": "95dbce1322e2ec7d3008e19a44b90c0b1a1f20041c60a93339e4b35d3749daf6",
+      "executed_sha256": "95dbce1322e2ec7d3008e19a44b90c0b1a1f20041c60a93339e4b35d3749daf6",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "name": "Api_PortalHosts",
+      "source_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "first": 18,
+      "last": 35,
+      "original_sha256": "f714517951ed21d0a97626968e5bebfed2a006c60655c4fc679ac2c9ca4ff577",
+      "executed_sha256": "f714517951ed21d0a97626968e5bebfed2a006c60655c4fc679ac2c9ca4ff577",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "name": "Api_HostFromUrl",
+      "source_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "first": 36,
+      "last": 41,
+      "original_sha256": "b98314de5a8a2e03bc244b2cca15b4acbe63314378d761d9711225c667fff4f1",
+      "executed_sha256": "b98314de5a8a2e03bc244b2cca15b4acbe63314378d761d9711225c667fff4f1",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "name": "Api_BasePathOf",
+      "source_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "first": 42,
+      "last": 47,
+      "original_sha256": "b6d00f29f5692634507507e630e3d8a376e17d67f3f24fb0aaa21681b02d5989",
+      "executed_sha256": "b6d00f29f5692634507507e630e3d8a376e17d67f3f24fb0aaa21681b02d5989",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "name": "Api_BuildPortalUrls",
+      "source_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "first": 90,
+      "last": 134,
+      "original_sha256": "ab0b3b51a783e42238ba5668d4e448cf4996d33ab70cc45d5fb41cb9208e7dd1",
+      "executed_sha256": "ab0b3b51a783e42238ba5668d4e448cf4996d33ab70cc45d5fb41cb9208e7dd1",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "name": "Api_ParseOp",
+      "source_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "first": 149,
+      "last": 171,
+      "original_sha256": "dc93fd25b7c665e1cbb11eca1cd5790a213b8aa29c3004e86ad06b9dff24e9ac",
+      "executed_sha256": "dc93fd25b7c665e1cbb11eca1cd5790a213b8aa29c3004e86ad06b9dff24e9ac",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "name": "Api_OpTask",
+      "source_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "first": 135,
+      "last": 148,
+      "original_sha256": "1e991fed994effc44274fc9c47cf9d0b521e0e2c63ebf0b6877c2f56c75fb1f7",
+      "executed_sha256": "33c6d8493f9d408ba8efa220d6df87c8a879ce255778f77c037197dadfb15d2a",
+      "substitutions": [
+        [
+          "createObject(\"roSGNode\", \"XuperTask\")",
+          "MockNode(\"XuperTask\")"
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "name": "v4a32",
+      "source_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "first": 203,
+      "last": 216,
+      "original_sha256": "0f3dcbf9135b06e90a328f71c74f67c66e992b8ba73b8ed0a8e4b3fa35f46d10",
+      "executed_sha256": "0f3dcbf9135b06e90a328f71c74f67c66e992b8ba73b8ed0a8e4b3fa35f46d10",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "name": "v4a26",
+      "source_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "first": 149,
+      "last": 153,
+      "original_sha256": "0e075d7db66caec3b55f4db7152c1a7ba257985ede6c71afe7d35d8dc8e6c4da",
+      "executed_sha256": "0e075d7db66caec3b55f4db7152c1a7ba257985ede6c71afe7d35d8dc8e6c4da",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "name": "v4a21_activeKv",
+      "source_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "first": 96,
+      "last": 100,
+      "original_sha256": "aeb49a69e9ff8a8b62934b6032f5b750f4a773c693b2d0a7c41d22531a9c21ec",
+      "executed_sha256": "aeb49a69e9ff8a8b62934b6032f5b750f4a773c693b2d0a7c41d22531a9c21ec",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "name": "v4a21_resetCache",
+      "source_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "first": 92,
+      "last": 95,
+      "original_sha256": "7b95fd32dd245d2d01fc446c204c5a5d3fc114e2657b5edb5c9009b2f156eca9",
+      "executed_sha256": "7b95fd32dd245d2d01fc446c204c5a5d3fc114e2657b5edb5c9009b2f156eca9",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "name": "v4a21_readRawActive",
+      "source_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "first": 47,
+      "last": 63,
+      "original_sha256": "f83d90fdd46ccff5845729ce387c1d0f14214d461db47b7471538ad9bbf26424",
+      "executed_sha256": "4eab62b3dc9753858b1d871a993b3867781294b3273060e062df82f55b3cd12c",
+      "substitutions": [
+        [
+          "ReadAsciiFile(",
+          "MockRead("
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "name": "v4a21_saveOta",
+      "source_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "first": 64,
+      "last": 91,
+      "original_sha256": "763f0386ee299df965aa06b32409fbc8d7260208a80d1d1b1e0049b8efcb6764",
+      "executed_sha256": "d6cf587d88d0538ead2b1aa5b2f2063df1bf0e1823cb16b689c0008eadde18c7",
+      "substitutions": [
+        [
+          "ReadAsciiFile(",
+          "MockRead("
+        ],
+        [
+          "WriteAsciiFile(",
+          "MockWrite("
+        ],
+        [
+          "CreateObject(\"roDateTime\").AsSeconds().ToStr()",
+          "MockSeconds().ToStr()"
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "name": "v4a21",
+      "source_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "first": 101,
+      "last": 127,
+      "original_sha256": "e73989e474e53a26b894a715348a4382b727b5a89d44d0e44487f3022cea55f1",
+      "executed_sha256": "41e5b05c3048fe38d1d89d1166ab3cc83ccc0c268a285e5132e4e416f7e9f3c4",
+      "substitutions": [
+        [
+          "function v4a21()",
+          "function ActualKit()"
+        ],
+        [
+          "ReadAsciiFile(",
+          "MockRead("
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "OnSessionStale",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 146,
+      "last": 153,
+      "original_sha256": "9c1a199d46227ea0423abf0b671c280aa19913bc8142076734a5ba3bb302f1c5",
+      "executed_sha256": "9c1a199d46227ea0423abf0b671c280aa19913bc8142076734a5ba3bb302f1c5",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "RegisterAccount",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 154,
+      "last": 168,
+      "original_sha256": "c8e41ea54834a313861799a5cd407f69b9137702f0f8a4a05a7cdd10bdaf7a8d",
+      "executed_sha256": "c8e41ea54834a313861799a5cd407f69b9137702f0f8a4a05a7cdd10bdaf7a8d",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "OnRenewSnToken",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 169,
+      "last": 192,
+      "original_sha256": "7179c2e439c7efdf2a150838c7ef03837046800ca6765178b1dca31cdeb156d1",
+      "executed_sha256": "7179c2e439c7efdf2a150838c7ef03837046800ca6765178b1dca31cdeb156d1",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "OnRenewActive",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 193,
+      "last": 226,
+      "original_sha256": "3ae22fada65e27f29ff8a17ec09d8877894d08c26f324210765e760d13c50b99",
+      "executed_sha256": "3ae22fada65e27f29ff8a17ec09d8877894d08c26f324210765e760d13c50b99",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "OnRenewError",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 227,
+      "last": 229,
+      "original_sha256": "532ddb470145b8f190c6d72b66b6870a2c79a621acb3e5f7243555f200af5334",
+      "executed_sha256": "532ddb470145b8f190c6d72b66b6870a2c79a621acb3e5f7243555f200af5334",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "OnRetryTick",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 250,
+      "last": 254,
+      "original_sha256": "36f0d2b1b51dcfdb9841c8f078a1c3ae9e1612aee4da3b538c414ee4b260b49a",
+      "executed_sha256": "36f0d2b1b51dcfdb9841c8f078a1c3ae9e1612aee4da3b538c414ee4b260b49a",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "TryEnterHome",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 68,
+      "last": 73,
+      "original_sha256": "edfd30c7caaf3c9603e28026f90b491d9ec544dcc092de305e4bcb12f1fa3ddf",
+      "executed_sha256": "edfd30c7caaf3c9603e28026f90b491d9ec544dcc092de305e4bcb12f1fa3ddf",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "RenewFailed",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 230,
+      "last": 249,
+      "original_sha256": "105c19b76523d70809b77279e417411f611ba62f4030b24c4a1db7db033a1ce3",
+      "executed_sha256": "969e323ab7aabbfafd1a579694d95882ef70547dc367f1ad6ded5cad929bfedb",
+      "substitutions": [
+        [
+          "CreateObject(\"roSGNode\", \"Timer\")",
+          "MockNode(\"Timer\")"
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "CheckOtaKit",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 255,
+      "last": 266,
+      "original_sha256": "4d15ecbd0c527dd93653c54d36e39b8fa97813a21c52af06a65d3842d8961fbf",
+      "executed_sha256": "ed8b28f3d2ac87e30a450ff7b909b09c7f7dcdc1b5873a114ff3199bbfdf7bfe",
+      "substitutions": [
+        [
+          "CreateObject(\"roDateTime\").AsSeconds()",
+          "MockSeconds()"
+        ],
+        [
+          "CreateObject(\"roSGNode\", \"OtaKitTask\")",
+          "MockNode(\"OtaKitTask\")"
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "name": "OnOtaDone",
+      "source_sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "first": 267,
+      "last": 296,
+      "original_sha256": "fcab540b71e1ff1862886481de9db39293fe74fcc274b03beeee051abc050908",
+      "executed_sha256": "158cb886dc79d5461563b72683a90aefd8494b6cca3cca467920ca246de75ebf",
+      "substitutions": [
+        [
+          "CreateObject(\"roAppInfo\").GetValue(\"build_version\")",
+          "\"1\""
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "name": "XuperTask",
+      "source_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "first": 4,
+      "last": 68,
+      "original_sha256": "09935204347214abecfb151f2a38c39e4d8ac337bf75b2ec9cefbd817baf540f",
+      "executed_sha256": "4597a574bbd53a83c0202626a3728e5a58cbd6a673f7f1992750b96c4aa00edc",
+      "substitutions": [
+        [
+          "CreateObject(\"roUrlTransfer\")",
+          "MockTransfer()"
+        ],
+        [
+          "CreateObject(\"roMessagePort\")",
+          "MockPort()"
+        ],
+        [
+          "wait(timeoutMs, port)",
+          "MockWait(timeoutMs, port)"
+        ],
+        [
+          "type(msg) <> \"roUrlEvent\"",
+          "MockEventType(msg) <> \"roUrlEvent\""
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "name": "RunOtaCheck",
+      "source_sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841",
+      "first": 5,
+      "last": 63,
+      "original_sha256": "c085f7d14606e1bf1d0cbed7ea5113b221a11ac7df060830686d6c6c97634926",
+      "executed_sha256": "d6f8e557093282f333fcde9a1f06f3c9fba946fcd2f5b3964c995b8f636b6074",
+      "substitutions": [
+        [
+          "CreateObject(\"roDateTime\").AsSeconds().ToStr()",
+          "MockSeconds().ToStr()"
+        ]
+      ]
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "name": "ParseManifestBuild",
+      "source_sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841",
+      "first": 88,
+      "last": 98,
+      "original_sha256": "16fbabbd7bddc2f6ae0f48e09be0cc6d2308083b36d7a144ced4343e90f0ad5a",
+      "executed_sha256": "16fbabbd7bddc2f6ae0f48e09be0cc6d2308083b36d7a144ced4343e90f0ad5a",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "name": "IsValidStr",
+      "source_sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+      "first": 28,
+      "last": 30,
+      "original_sha256": "4ea47ea7ed3791ba5d1b5a9bf6b2de6e5ac30078cf430da47e279aa298ea34dd",
+      "executed_sha256": "4ea47ea7ed3791ba5d1b5a9bf6b2de6e5ac30078cf430da47e279aa298ea34dd",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "name": "SafeStr",
+      "source_sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+      "first": 31,
+      "last": 34,
+      "original_sha256": "83a1ab01ef04604eb6b8242540576043c0f376d259099b2925d9b5f8d6fc8772",
+      "executed_sha256": "83a1ab01ef04604eb6b8242540576043c0f376d259099b2925d9b5f8d6fc8772",
+      "substitutions": []
+    }
+  ],
+  "cases": [
+    {
+      "id": "E01",
+      "passed": true
+    },
+    {
+      "id": "E02",
+      "passed": true
+    },
+    {
+      "id": "E03",
+      "passed": true
+    },
+    {
+      "id": "E04",
+      "passed": true
+    },
+    {
+      "id": "E05",
+      "passed": true
+    },
+    {
+      "id": "E06",
+      "passed": true
+    },
+    {
+      "id": "E07",
+      "passed": true
+    },
+    {
+      "id": "E08",
+      "passed": true
+    },
+    {
+      "id": "E09",
+      "passed": true
+    },
+    {
+      "id": "E10",
+      "passed": true
+    },
+    {
+      "id": "E11",
+      "passed": true
+    },
+    {
+      "id": "E12",
+      "passed": true
+    },
+    {
+      "id": "E13",
+      "passed": true
+    },
+    {
+      "id": "E14",
+      "passed": true
+    },
+    {
+      "id": "E15",
+      "passed": true
+    },
+    {
+      "id": "E16",
+      "passed": true
+    },
+    {
+      "id": "E17",
+      "passed": true
+    },
+    {
+      "id": "E18",
+      "passed": true
+    },
+    {
+      "id": "E19",
+      "passed": true
+    },
+    {
+      "id": "E20",
+      "passed": true
+    },
+    {
+      "id": "E21",
+      "passed": true
+    },
+    {
+      "id": "E22",
+      "passed": true
+    },
+    {
+      "id": "E23",
+      "passed": true
+    },
+    {
+      "id": "E24",
+      "passed": true
+    },
+    {
+      "id": "E25",
+      "passed": true
+    },
+    {
+      "id": "E26",
+      "passed": true
+    },
+    {
+      "id": "E27",
+      "passed": true
+    },
+    {
+      "id": "E28",
+      "passed": true
+    },
+    {
+      "id": "E29",
+      "passed": true
+    },
+    {
+      "id": "E30",
+      "passed": true
+    },
+    {
+      "id": "E31",
+      "passed": true
+    }
+  ],
+  "passed": 31,
+  "network_calls": 0,
+  "scope": "Rutinas extraídas con dobles de configuración, cifrado, registry, reloj, archivos, nodos y transporte. No SceneGraph, DNS, TLS, backend ni OTA real."
+}
