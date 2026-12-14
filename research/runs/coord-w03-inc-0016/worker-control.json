@@ -1,0 +1,377 @@
+{
+  "schema_version": "1.0.0",
+  "base": "c5d238416bd97f367ba0673c0bb733106ede5c56",
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "workers": [
+    {
+      "worker": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+      "units": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "last_reported": "inc-0017",
+      "last_integrated_candidate": "inc-0017",
+      "local_head": "cca24c246f7980c19be9d64c715532a2c3b07893",
+      "runtime_state": "producer_operational_reported_coordinator_private_brs_verified",
+      "dispatch_state": "continuity_dispatched",
+      "ownership": [
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "doc/channel/player_integration.rst",
+          "documentary_destination": "doc/architecture/player-integration.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/ts_proxy.rst",
+          "documentary_destination": "doc/architecture/ts-proxy.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/duration.rst",
+          "documentary_destination": "doc/architecture/duration.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/epochs.rst",
+          "documentary_destination": "doc/analysis/epochs-detail.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/selector.rst",
+          "documentary_destination": "doc/architecture/selector.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/reach.rst",
+          "documentary_destination": "doc/engineering/reach.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/windows_hls.rst",
+          "documentary_destination": "doc/quality/experiments/windows-hls.rst",
+          "authorization": "original_only; destination mapping proposed"
+        }
+      ],
+      "backlog": [
+        {
+          "id": "RKU-01",
+          "priority": "P0",
+          "scope": "SK05: procedencia del evento playing y restauración de intención",
+          "acceptance": "Contrato discriminante sobre intento y seek; no imponer nueva interfaz",
+          "dependency": "Adjudicación si cambia interfaz o política",
+          "status": "partial_reproduced"
+        },
+        {
+          "id": "RKU-02",
+          "priority": "P0",
+          "scope": "AT03/AT04: coherencia de campos e idempotencia ready",
+          "acceptance": "Caracterización de combinaciones y duplicados; distinguir alcanzabilidad nativa",
+          "dependency": "Adjudicación de contrato transversal",
+          "status": "partial_reproduced"
+        },
+        {
+          "id": "RKU-03",
+          "priority": "P1",
+          "scope": "AS01–AS03: continuidad de selección",
+          "acceptance": "Identidad de pista vs ordinal/PID y sustitución de productor",
+          "dependency": "No cambiar política sin adjudicación",
+          "status": "partial_reproduced"
+        },
+        {
+          "id": "RKU-04",
+          "priority": "P1",
+          "scope": "AT05/T10: procesamiento vs entrega",
+          "acceptance": "Evidencia delimitada de transporte; no declarar entrega nativa",
+          "dependency": "Roku físico no autorizado",
+          "status": "partial_reproduced"
+        }
+      ],
+      "receipt_state": "received_replayed_candidate_evidence",
+      "candidate_unintegrated": "d5c8cd5ab2c7a86a16d461466690dcbac5860406"
+    },
+    {
+      "worker": "XPR-WORKER-02",
+      "assignment": "XPR-W02-A0001",
+      "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+      "units": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "last_reported": "inc-0016",
+      "last_integrated_candidate": "inc-0014",
+      "local_head": "bccf2044cef07fcebc29431da9dc35aee26bdb89",
+      "runtime_state": "not_observed",
+      "dispatch_state": "exceptional_continuity_dispatched",
+      "ownership": [
+        {
+          "original": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "documentary_destination": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "doc/channel/desktop_delta.rst",
+          "documentary_destination": "doc/architecture/desktop-delta.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/bridge_flow.rst",
+          "documentary_destination": "doc/architecture/bridge-flow.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/installer_flow.rst",
+          "documentary_destination": "doc/architecture/installer-flow.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/installer_contracts.rst",
+          "documentary_destination": "doc/requirements/installer-contracts.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/groups.rst",
+          "documentary_destination": "doc/architecture/groups.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/languages.rst",
+          "documentary_destination": "doc/requirements/audio-selection.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/session_race.rst",
+          "documentary_destination": "doc/architecture/session-race.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/pipes.rst",
+          "documentary_destination": "doc/architecture/pipes.rst",
+          "authorization": "original_only; destination mapping proposed"
+        }
+      ],
+      "backlog": [
+        {
+          "id": "DSK-01",
+          "priority": "P0",
+          "scope": "D04: custodia inc-0015 y retiro de provisional",
+          "acceptance": "Delta auténtico, siete identidades C# y dos transiciones",
+          "dependency": "Publicación retenida; revisión de Dirección",
+          "status": "bounded_correction_reproduced_private_candidate"
+        },
+        {
+          "id": "DSK-02",
+          "priority": "P0",
+          "scope": "A03: consumo exacto DEFLATE net48",
+          "acceptance": "Oráculo independiente y fixtures válidos/invalidos",
+          "dependency": "No adoptar alternativa que rechaza streams válidos",
+          "status": "open_exact_deflate_boundary"
+        },
+        {
+          "id": "DSK-03",
+          "priority": "P1",
+          "scope": "A02: respuesta legacy retenida",
+          "acceptance": "Contrato de observación de SID y propiedad sin cambiar sucesor",
+          "dependency": "Adjudicar vigencia de respuesta",
+          "status": "retained_response_characterized_cross_component_pending"
+        },
+        {
+          "id": "DSK-04",
+          "priority": "P1",
+          "scope": "A04/A05: construcción y STA",
+          "acceptance": "Identidades y controles portables; PE/Channel.zip/Windows sujetos a autoridad",
+          "dependency": "Construcción de distribución y Windows no autorizados",
+          "status": "partial_static_native_and_distribution_pending"
+        }
+      ],
+      "receipt_state": "received_reproduced_private_custody",
+      "historical_unavailable": "inc-0015",
+      "private_review_head": "877e5d3f0425d7d7818df2b45433a41a22782391",
+      "custody_state": "retrieved_verified_full_acl_not_auditable"
+    },
+    {
+      "worker": "XPR-WORKER-03",
+      "assignment": "XPR-W03-A0001",
+      "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+      "units": [
+        "Q01",
+        "Q02",
+        "Q03"
+      ],
+      "last_reported": "inc-0016",
+      "last_integrated_candidate": "inc-0016",
+      "local_head": "9e721b3982a9978f0ee08ff8c61e3f4fb22ad3be",
+      "runtime_state": "transition_reported_complete",
+      "dispatch_state": "continuity_dispatched",
+      "ownership": [
+        {
+          "original": "build/provision.sh",
+          "documentary_destination": "build/provision.sh",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "build/env.sh",
+          "documentary_destination": "build/env.sh",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "build/node-tools.sh",
+          "documentary_destination": "build/node-tools.sh",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "build/recover.sh",
+          "documentary_destination": "build/recover.sh",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "build/candidates.py",
+          "documentary_destination": "build/candidates.py",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "build/contracts.py",
+          "documentary_destination": "build/contracts.py",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "build/isolation.py",
+          "documentary_destination": "build/isolation.py",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "build/toolchain/inventory.py",
+          "documentary_destination": "build/toolchain/inventory.py",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "build/toolchain/verify.py",
+          "documentary_destination": "build/toolchain/verify.py",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "research/bootstrap.sh",
+          "documentary_destination": "research/bootstrap.sh",
+          "authorization": "unchanged"
+        },
+        {
+          "original": "doc/channel/build.rst",
+          "documentary_destination": "doc/engineering/build.rst",
+          "authorization": "original_only; destination mapping proposed"
+        },
+        {
+          "original": "doc/channel/toolchain.rst",
+          "documentary_destination": "doc/engineering/toolchain.rst",
+          "authorization": "original_only; destination mapping proposed"
+        }
+      ],
+      "backlog": [
+        {
+          "id": "BLD-01",
+          "priority": "P0",
+          "scope": "AP01–AP05: duplicados y permisos por operación",
+          "acceptance": "Candidato y oráculos separados; no instalar",
+          "dependency": "Esquema de permisos pendiente de Dirección",
+          "status": "partial_reproduced"
+        },
+        {
+          "id": "BLD-02",
+          "priority": "P0",
+          "scope": "A03/A06: TOCTOU y receptor X02",
+          "acceptance": "Cualificar candidato de tres fuentes; pruebas discriminantes nuevas",
+          "dependency": "offline consumer divergence demonstrated; no activation",
+          "status": "partial_reproduced"
+        },
+        {
+          "id": "BLD-03",
+          "priority": "P1",
+          "scope": "A04/A05: seis avisos y 37 distribuciones",
+          "acceptance": "Inventario de originales y licencias; no inferir aprobación",
+          "dependency": "Adquisiciones/redistribución según autoridad",
+          "status": "partial_scope_verified"
+        },
+        {
+          "id": "BLD-04",
+          "priority": "P0",
+          "scope": "Sphinx/Furo/PlantUML",
+          "acceptance": "Cualificación de herramientas y render reproducible",
+          "dependency": "pinned receipt and license/host disposition before execution",
+          "status": "partial_scope_verified"
+        }
+      ],
+      "receipt_state": "verified_evidence_only_93_replayed",
+      "pending": "BLD01 operation binding model; BLD02 offline consumers; BLD03 37 originals and 6 notices; BLD04 P0 pinned acquisition"
+    }
+  ],
+  "coordination_reserved": [
+    "Cross-component interfaces and policy",
+    "Canonical documentation and path mapping",
+    "BLD07 transitions and receipt",
+    "Direction adjudication"
+  ],
+  "no_new_dispatch": true,
+  "source_receipt_sha256": "3b34df12bdd2dcd15356d89b6c9236597728ec6defff2a8089567f943335cbfb",
+  "previous_control": "research/runs/coord-w01-inc-0017/worker-control.json",
+  "receipt": "research/runs/coord-w03-inc-0016/receipt.json"
+}

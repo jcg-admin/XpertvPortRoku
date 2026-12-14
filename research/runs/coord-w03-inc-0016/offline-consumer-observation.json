@@ -1,0 +1,8 @@
+{
+  "scope": "synthetic exact hash, check-only; no real authority",
+  "plan_sha256": "0c663b2196fef1575b145661d01cffd050614964356cfba3c1ea0783b5644ec3",
+  "strict_receiver": "Clave JSON duplicada: required_unique",
+  "offline_check_only": "1 distribuciones verificadas y autorizadas; sin instalar",
+  "destination_created": false,
+  "actual_installation": false
+}

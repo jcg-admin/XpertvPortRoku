@@ -1,0 +1,251 @@
+test_count_boolean (__main__.JsonContract.test_count_boolean) ... ok
+test_count_inconsistent (__main__.JsonContract.test_count_inconsistent) ... ok
+test_duplicate_file_entries (__main__.JsonContract.test_duplicate_file_entries) ... ok
+test_duplicate_nested (__main__.JsonContract.test_duplicate_nested) ... FAIL
+test_duplicate_root (__main__.JsonContract.test_duplicate_root) ... FAIL
+test_entries_not_list (__main__.JsonContract.test_entries_not_list) ... ERROR
+test_file_not_string (__main__.JsonContract.test_file_not_string) ... ERROR
+test_hashes_not_object (__main__.JsonContract.test_hashes_not_object) ... FAIL
+test_inconsistent_membership (__main__.JsonContract.test_inconsistent_membership) ... ok
+test_lot_files_not_list (__main__.JsonContract.test_lot_files_not_list) ... FAIL
+test_lots_not_object (__main__.JsonContract.test_lots_not_object) ... ERROR
+test_nominal (__main__.JsonContract.test_nominal) ... ok
+test_nonfinite_json (__main__.JsonContract.test_nonfinite_json) ... FAIL
+test_required_boolean (__main__.JsonContract.test_required_boolean) ... FAIL
+test_root_types (__main__.JsonContract.test_root_types) ... 
+  test_root_types (__main__.JsonContract.test_root_types) (raw=b'[]') ... ERROR
+  test_root_types (__main__.JsonContract.test_root_types) (raw=b'null') ... ERROR
+  test_root_types (__main__.JsonContract.test_root_types) (raw=b'true') ... ERROR
+  test_root_types (__main__.JsonContract.test_root_types) (raw=b'1') ... ERROR
+  test_root_types (__main__.JsonContract.test_root_types) (raw=b'"fixture"') ... ERROR
+
+======================================================================
+ERROR: test_entries_not_list (__main__.JsonContract.test_entries_not_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 66, in test_entries_not_list
+    self.changed(lambda p: p.update(entries={'a': p['entries'][0]}))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 43, in changed
+    self.reject(json.dumps(plan).encode())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 36, in reject
+    receiver.main()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 158, in main
+    rows = selected(plan, args.lots)
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 24, in selected
+    entries = {r['file']: r for r in plan['entries']}
+               ~^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+======================================================================
+ERROR: test_file_not_string (__main__.JsonContract.test_file_not_string)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 69, in test_file_not_string
+    self.changed(lambda p: p['entries'][0].update(file=[]))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 43, in changed
+    self.reject(json.dumps(plan).encode())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 36, in reject
+    receiver.main()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 158, in main
+    rows = selected(plan, args.lots)
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 24, in selected
+    entries = {r['file']: r for r in plan['entries']}
+               ^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+
+======================================================================
+ERROR: test_lots_not_object (__main__.JsonContract.test_lots_not_object)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 75, in test_lots_not_object
+    self.changed(lambda p: p.update(lots=[]))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 43, in changed
+    self.reject(json.dumps(plan).encode())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 36, in reject
+    receiver.main()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 158, in main
+    rows = selected(plan, args.lots)
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 29, in selected
+    for lot_name, lot in plan['lots'].items():
+                         ^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'items'
+
+======================================================================
+ERROR: test_root_types (__main__.JsonContract.test_root_types) (raw=b'[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 57, in test_root_types
+    self.reject(raw)
+    ~~~~~~~~~~~^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 36, in reject
+    receiver.main()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 158, in main
+    rows = selected(plan, args.lots)
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 24, in selected
+    entries = {r['file']: r for r in plan['entries']}
+                                     ~~~~^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+
+======================================================================
+ERROR: test_root_types (__main__.JsonContract.test_root_types) (raw=b'null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 57, in test_root_types
+    self.reject(raw)
+    ~~~~~~~~~~~^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 36, in reject
+    receiver.main()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 158, in main
+    rows = selected(plan, args.lots)
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 24, in selected
+    entries = {r['file']: r for r in plan['entries']}
+                                     ~~~~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_root_types (__main__.JsonContract.test_root_types) (raw=b'true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 57, in test_root_types
+    self.reject(raw)
+    ~~~~~~~~~~~^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 36, in reject
+    receiver.main()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 158, in main
+    rows = selected(plan, args.lots)
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 24, in selected
+    entries = {r['file']: r for r in plan['entries']}
+                                     ~~~~^^^^^^^^^^^
+TypeError: 'bool' object is not subscriptable
+
+======================================================================
+ERROR: test_root_types (__main__.JsonContract.test_root_types) (raw=b'1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 57, in test_root_types
+    self.reject(raw)
+    ~~~~~~~~~~~^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 36, in reject
+    receiver.main()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 158, in main
+    rows = selected(plan, args.lots)
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 24, in selected
+    entries = {r['file']: r for r in plan['entries']}
+                                     ~~~~^^^^^^^^^^^
+TypeError: 'int' object is not subscriptable
+
+======================================================================
+ERROR: test_root_types (__main__.JsonContract.test_root_types) (raw=b'"fixture"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 57, in test_root_types
+    self.reject(raw)
+    ~~~~~~~~~~~^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 36, in reject
+    receiver.main()
+    ~~~~~~~~~~~~~^^
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 158, in main
+    rows = selected(plan, args.lots)
+  File "/mnt/data/xpr-recovery/w03-inc-0015/snapshot/build/toolchain/acquire_x02.py", line 24, in selected
+    entries = {r['file']: r for r in plan['entries']}
+                                     ~~~~^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+======================================================================
+FAIL: test_duplicate_nested (__main__.JsonContract.test_duplicate_nested)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 52, in test_duplicate_nested
+    self.reject(raw.encode())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 35, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_duplicate_root (__main__.JsonContract.test_duplicate_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 47, in test_duplicate_root
+    self.reject(b'{"required_unique":999,' + raw[1:])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 35, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_hashes_not_object (__main__.JsonContract.test_hashes_not_object)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 91, in test_hashes_not_object
+    self.changed(lambda p: p['entries'][0].update(hashes=True))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 43, in changed
+    self.reject(json.dumps(plan).encode())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 35, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_lot_files_not_list (__main__.JsonContract.test_lot_files_not_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 72, in test_lot_files_not_list
+    self.changed(lambda p: p['lots']['fixture'].update(files='a'))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 43, in changed
+    self.reject(json.dumps(plan).encode())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 35, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonfinite_json (__main__.JsonContract.test_nonfinite_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 88, in test_nonfinite_json
+    self.reject(b'{"extra":NaN,' + raw[1:])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 35, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_required_boolean (__main__.JsonContract.test_required_boolean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 60, in test_required_boolean
+    self.changed(lambda p: p.update(required_unique=True))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 43, in changed
+    self.reject(json.dumps(plan).encode())
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-recovery/w03-inc-0016/repo/research/worker03/inc-0016/test_json_contract.py", line 35, in reject
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.024s
+
+FAILED (failures=6, errors=8)

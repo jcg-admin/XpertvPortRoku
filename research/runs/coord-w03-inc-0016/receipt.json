@@ -1,0 +1,72 @@
+{
+  "control": "XPR-COORD-RECEIPT-W03-0016",
+  "verdict": "RECEIVED_AND_REPRODUCED_CANDIDATE_EVIDENCE",
+  "worker_checkpoint": "worker-03-inc-0016",
+  "parent": "bd55c64f7ff38cffdf5613bf969a5b9c17f9bfe2",
+  "head": "9e721b3982a9978f0ee08ff8c61e3f4fb22ad3be",
+  "tree": "398be2098c155df54d8cc6f2109a42eb75f1c1f1",
+  "originals": [
+    {
+      "name": "xpr-worker-03-inc-0016-delta.tar.xz",
+      "size": 38448,
+      "sha256": "a00318199b296953dc8c7d2c79ca5e9cb72a94a95c7fa4a6a2e94da713bcce85"
+    },
+    {
+      "name": "xpr-worker-03-inc-0016-verification.json",
+      "size": 771,
+      "sha256": "01f7758a13143254282f5abf69a028d0698ff93c3b30ecd3ac3829e9f2ad3816"
+    }
+  ],
+  "postimages": 36,
+  "manifest_entries": 35,
+  "checksums": 6,
+  "commits": 79,
+  "files": 1005,
+  "assignment_verified": true,
+  "authority_verified": true,
+  "independent_replay": {
+    "historical": 54,
+    "strict_json": 15,
+    "membership": 6,
+    "receipt_identity": 3,
+    "legacy_adapter": 7,
+    "migration_provenance": 4,
+    "operation_scope": 4,
+    "total": 93,
+    "red_failures": 6,
+    "red_errors": 8,
+    "unchanged_test_methods": 32,
+    "candidate_receiver_sha256": "83905c2e93761ccb0402796bac0b97688beb04f78fd8fca51183a2b3e84ce25b"
+  },
+  "additional_observation": {
+    "scope": "synthetic exact hash, check-only; no real authority",
+    "plan_sha256": "0c663b2196fef1575b145661d01cffd050614964356cfba3c1ea0783b5644ec3",
+    "strict_receiver": "Clave JSON duplicada: required_unique",
+    "offline_check_only": "1 distribuciones verificadas y autorizadas; sin instalar",
+    "destination_created": false,
+    "actual_installation": false
+  },
+  "acquisition": {
+    "priority_count": 30,
+    "verified_scope_count": 37,
+    "new_originals": 0,
+    "new_installations": 0,
+    "new_renders": 0,
+    "disposition_sha256": "55346f1f927317196b877c2ff1f5f255c5608b172e686e7c545a176a6e0df005"
+  },
+  "adjudication": {
+    "fixtures": "accepted_candidate_only",
+    "strict_json": "accepted_candidate_only",
+    "migration": "synthetic_provenance_not_authority",
+    "operation": "accepted_model_only",
+    "offline_consumers": "open_p0",
+    "activation": false,
+    "active_policy_unchanged": true
+  },
+  "limits": [
+    "No replay of real native installation or distribution. Synthetic approval does not confer authority.",
+    "Historical suite passed in previously recovered isolated snapshot with exact new patches, not active repository.",
+    "Complete access audit of Library not performed.",
+    "No additional general availability search or acquisition by Coordination."
+  ]
+}
