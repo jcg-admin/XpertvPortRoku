@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = 'research/knowledge/registry.json'
 INDEX = 'research/knowledge/index.json'
 RECORDS = 'research/runs/coord-modular-knowledge/register-source.json'
+STATUS_VIEW = 'doc/project-management/registers/status-view.rst'
 STATE_VALUES = {
     'authorization': {'proposed', 'prior_operational', 'authorized',
                       'rejected', 'not_applicable', 'unknown'},
@@ -131,6 +132,9 @@ def validate_records(records):
     require(len(ids) == len(records), 'Registro de gestión duplicado')
     require(len({r['path'] for r in records}) == len(records),
             'Ruta de registro duplicada')
+    aliases = [alias for r in records for alias in r.get('aliases', [])]
+    require(len(aliases) == len(set(aliases)) and not set(aliases) & set(ids),
+            'Alias duplicado o ambiguo')
     types = {'lesson': 'LL', 'application': 'LA', 'issue': 'ISS',
              'risk': 'RSK', 'assumption': 'ASM', 'decision': 'DEC',
              'change': 'CHG', 'action': 'ACT'}
@@ -155,11 +159,41 @@ def validate_records(records):
     return ids
 
 
+def render_status(records):
+    validate_records(records)
+    out = [".. _xpr-management-status-view:", "", "===========================",
+           "Vista de estados de gestión", "===========================", "",
+           ":Estado: vista generada; no autoriza ni modifica los registros.", "",
+           "Datos: ``research/runs/coord-modular-knowledge/register-source.json``.",
+           "Las dimensiones se interpretan según :doc:`/knowledge-base/methodology/state-model`.",
+           "", ".. list-table::", "   :header-rows: 1", "   :widths: auto", "",
+           "   * - Registro", "     - Autorización", "     - Implementación",
+           "     - Cualificación", "     - Vigencia", "     - Disponibilidad"]
+    for r in records:
+        target = '/' + r['path'].removeprefix('doc/').removesuffix('.rst')
+        out.append(f"   * - :doc:`{r['id']} <{target}>`")
+        out.extend('     - ' + r['states'][k] for k in STATE_VALUES)
+    return ('\n'.join(out) + '\n').encode()
+
+
+def role(path, mid):
+    if mid:
+        return 'management_record'
+    if path in (STATUS_VIEW, 'doc/engineering/document-disposition.rst',
+                'doc/engineering/document-transition.rst'):
+        return 'generated_view'
+    if path.endswith('/index.rst'):
+        return 'navigation'
+    return 'narrative'
+
+
 def build(root, registry):
     revision = registry['source_revision']
     docs = registry['documents']
     records = json.loads(blob(root, revision, RECORDS))['records']
     management = validate_records(records)
+    require(blob(root, revision, STATUS_VIEW) == render_status(records),
+            'Vista de estados desactualizada')
     require(len({d['path'] for d in docs}) == len(docs), 'Ruta duplicada')
     require(len({d['id'] for d in docs}) == len(docs), 'Documento duplicado')
     require(set(d['path'] for d in docs) == set(files(root, revision)),
@@ -191,13 +225,14 @@ def build(root, registry):
                                   document_sha256=sha(raw), sha256=sha(part),
                                   size_bytes=len(part), labels=labels,
                                   states=states, management_id=mid,
+                                  role=role(d['path'], mid),
                                   structural_candidate=True,
                                   needs_refinement=u['last']-u['first']+1 > 100))
             last = u['last']
         documents.append(dict(id=d['id'], path=d['path'], title=d['title'],
                               sha256=sha(raw), size_bytes=len(raw),
                               units=[u['id'] for u in units], management_id=mid,
-                              states=states))
+                              states=states, role=role(d['path'], mid)))
     require(len({u['id'] for u in all_units}) == len(all_units), 'Unidad duplicada')
     require(registry['next_unit_id'] > max(int(u['id'].split('-')[-1]) for u in all_units),
             'Contador de unidad reutilizado')
@@ -228,6 +263,8 @@ def context(root, index, identity):
     records = {r['id']: r for r in index['management_records']}
     docs = {d['id']: d for d in index['documents']}
     units = {u['id']: u for u in index['units']}
+    identity = next((r['id'] for r in records.values()
+                     if identity in r.get('aliases', [])), identity)
     requested = identity
     if identity in records:
         identity = records[identity]['document_id']
@@ -271,10 +308,12 @@ def search(root, index, query, limit=10):
         heading = words(u['heading'] + ' ' + u['path'])
         match = tokens & words(text)
         score = 3 * len(tokens & heading) + len(match)
+        if u['role'] in {'navigation', 'generated_view'}:
+            score = score // 2
         if score:
             results.append((score, u['id'], {k: u[k] for k in
                             ('id', 'heading', 'path', 'first', 'last', 'states',
-                             'source_revision', 'sha256')}))
+                             'source_revision', 'sha256', 'role')}))
     return [dict(score=s, **r) for s, _, r in
             sorted(results, key=lambda t: (-t[0], t[1]))[:limit]]
 
@@ -284,6 +323,7 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     init = sub.add_parser('init')
     init.add_argument('revision')
+    sub.add_parser('render-status')
     sub.add_parser('build')
     sub.add_parser('check')
     get = sub.add_parser('get')
@@ -299,6 +339,9 @@ def main():
                 'No reinicializar identidades persistentes')
         registry.parent.mkdir(parents=True, exist_ok=True)
         registry.write_bytes(json_bytes(initial_registry(ROOT, args.revision)))
+    elif args.command == 'render-status':
+        records = json.loads((ROOT/RECORDS).read_bytes())['records']
+        (ROOT/STATUS_VIEW).write_bytes(render_status(records))
     elif args.command in {'build', 'check'}:
         r = json.loads(registry.read_bytes())
         data = build(ROOT, r)

@@ -25,3 +25,33 @@ Gobernanza
 ----------
 
 El índice se genera sobre una revisión congelada, no sobre un checkout parcialmente editado. Una nueva edición no sustituye silenciosamente la versión anterior; se verifica y reconcilia el registro de IDs. Las unidades largas o mixtas quedan pendientes de refinamiento. Las vistas derivadas no son autoridades adicionales. Las aplicaciones se enlazan a las lecciones y a evidencias identificadas. Véanse :doc:`/project-management/registers/index` y :doc:`/knowledge-base/methodology/state-model`.
+
+Aplicación de conocimiento entre proyectos
+------------------------------------------
+
+La comunicación de Dirección sobre TTQA-GM-01 describe la recuperación de
+2,631 archivos desde checkpoint-0006 y 2,630 entradas verificadas, con
+la causa de ausencia del directorio desconocida. Es evidencia reportada
+de otro proyecto, no una ejecución XPR. Se utiliza como fundamento de
+la separación entre lección y aplicación; no se importa su numeración,
+la nomenclatura ``docs/project_management/`` ni su estado de aprobación.
+No se declara conformidad con NASA LLIS ni se reproduce su esquema como
+obligación del proyecto.
+
+Consultas reproducibles
+------------------------
+
+Desde el repositorio recuperado:
+
+.. code-block:: console
+
+   python -B research/knowledge_index.py check
+   python -B research/knowledge_index.py get XPR-LA-0003
+   python -B research/knowledge_index.py get LE-03
+   python -B research/knowledge_index.py search "recuperación incremental"
+
+La consulta de una aplicación devuelve el registro y los localizadores de
+sus unidades; una consulta por XPR-KU recupera el texto exacto y sus
+relaciones. El índice distingue navegación, vista generada, registro y
+narrativa. Las vistas no son una segunda autoridad. La regeneración del
+índice nunca asigna nuevos identificadores automáticamente.

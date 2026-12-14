@@ -73,7 +73,9 @@ class KnowledgeIndexTests(unittest.TestCase):
         self.assertEqual(d['management']['id'], 'XPR-LA-0003')
         self.assertEqual(d['related_records'][0]['id'], 'XPR-LL-0004')
         lesson = k.context(k.ROOT, self.index, 'XPR-LL-0004')
-        self.assertEqual(lesson['related_records'][0]['id'], 'XPR-LA-0003')
+        self.assertEqual({r['id'] for r in lesson['related_records']},
+                         {'XPR-LA-0003', 'XPR-LA-0004'})
+        self.assertEqual(k.context(k.ROOT, self.index, 'LE-03'), lesson)
         u = k.context(k.ROOT, self.index, d['units'][0]['id'])
         self.assertIn('2,302', u['text'])
 
@@ -114,6 +116,8 @@ class KnowledgeIndexTests(unittest.TestCase):
             (root/'doc/a.rst').write_text('Ejemplo\n=======\n\nContenido.\n')
             (root/k.RECORDS).parent.mkdir(parents=True)
             (root/k.RECORDS).write_text('{"records": []}\n')
+            (root/k.STATUS_VIEW).parent.mkdir(parents=True)
+            (root/k.STATUS_VIEW).write_bytes(k.render_status([]))
             git('add', '.'); git('commit', '-qm', 'Fixture')
             first = git('rev-parse', 'HEAD').decode().strip()
             r = k.initial_registry(root, first)
@@ -121,7 +125,8 @@ class KnowledgeIndexTests(unittest.TestCase):
             git('mv', 'doc/a.rst', 'doc/b.rst')
             git('commit', '-qm', 'Move fixture')
             r['source_revision'] = git('rev-parse', 'HEAD').decode().strip()
-            r['documents'][0]['path'] = 'doc/b.rst'
+            moved = next(d for d in r['documents'] if d['path'] == 'doc/a.rst')
+            moved['path'] = 'doc/b.rst'
             after = k.build(root, r)
             self.assertEqual(before['documents'][0]['id'], after['documents'][0]['id'])
             self.assertEqual(before['units'][0]['id'], after['units'][0]['id'])

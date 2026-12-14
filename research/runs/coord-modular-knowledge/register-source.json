@@ -13,7 +13,8 @@
         "validity": "historical",
         "availability": "available"
       },
-      "evidence_path": "doc/project-management/lessons-learned/continuous-integration.rst"
+      "evidence_path": "doc/project-management/lessons-learned/continuous-integration.rst",
+      "aliases": []
     },
     {
       "id": "XPR-LL-0002",
@@ -27,7 +28,10 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "doc/engineering/development-case.rst"
+      "evidence_path": "doc/engineering/development-case.rst",
+      "aliases": [
+        "LE-01"
+      ]
     },
     {
       "id": "XPR-LL-0003",
@@ -41,7 +45,10 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "doc/project-management/agent-coordination.rst"
+      "evidence_path": "doc/project-management/agent-coordination.rst",
+      "aliases": [
+        "LE-02"
+      ]
     },
     {
       "id": "XPR-LL-0004",
@@ -55,7 +62,10 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "doc/project-management/continuity-plan.rst"
+      "evidence_path": "doc/project-management/continuity-plan.rst",
+      "aliases": [
+        "LE-03"
+      ]
     },
     {
       "id": "XPR-LA-0001",
@@ -74,7 +84,8 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json"
+      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json",
+      "aliases": []
     },
     {
       "id": "XPR-LA-0002",
@@ -93,7 +104,8 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json"
+      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json",
+      "aliases": []
     },
     {
       "id": "XPR-LA-0003",
@@ -112,7 +124,8 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json"
+      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json",
+      "aliases": []
     },
     {
       "id": "XPR-ISS-0001",
@@ -126,7 +139,8 @@
         "validity": "current",
         "availability": "partial"
       },
-      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json"
+      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json",
+      "aliases": []
     },
     {
       "id": "XPR-RSK-0001",
@@ -140,7 +154,8 @@
         "validity": "current",
         "availability": "available"
       },
-      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json"
+      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json",
+      "aliases": []
     },
     {
       "id": "XPR-ASM-0001",
@@ -154,7 +169,8 @@
         "validity": "current",
         "availability": "available"
       },
-      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json"
+      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json",
+      "aliases": []
     },
     {
       "id": "XPR-DEC-0001",
@@ -168,7 +184,8 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "doc/engineering/documentation-strategy.rst"
+      "evidence_path": "doc/engineering/documentation-strategy.rst",
+      "aliases": []
     },
     {
       "id": "XPR-CHG-0001",
@@ -182,7 +199,8 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "doc/knowledge-base/methodology/modular-knowledge.rst"
+      "evidence_path": "doc/knowledge-base/methodology/modular-knowledge.rst",
+      "aliases": []
     },
     {
       "id": "XPR-ACT-0001",
@@ -201,7 +219,28 @@
         "validity": "current",
         "availability": "partial"
       },
-      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json"
+      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json",
+      "aliases": []
+    },
+    {
+      "id": "XPR-LA-0004",
+      "kind": "application",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0004.rst",
+      "relations": [
+        {
+          "type": "APPLIES",
+          "target": "XPR-LL-0004"
+        }
+      ],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "reported",
+        "validity": "historical",
+        "availability": "available"
+      },
+      "aliases": [],
+      "evidence_path": "research/runs/coord-modular-knowledge/prior-structure-verification.json"
     }
   ]
 }

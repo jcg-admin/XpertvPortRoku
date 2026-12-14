@@ -19,3 +19,4 @@ Cada registro tiene identidad independiente de su ruta y versión. No se duplica
    changes/index
    decisions/index
    actions/index
+   status-view

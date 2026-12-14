@@ -7,7 +7,7 @@ Recuperación del candidato documental
 :Estado: candidato documental; sin promoción institucional.
 
 :Identificador: XPR-LA-0003
-:Aplica: XPR-LL-0004
+:Aplica: :ref:`XPR-LL-0004 <xpr-ll-0004>`
 :Fecha: 2026-12-13 (contexto de la conversación).
 
 **Acontecimiento.** En esta ejecución la ubicación anterior solo contenía copias de algunos documentos y no un repositorio Git. Se verificaron los originales y se recuperaron coord-0031 y el candidato fbf9d758.

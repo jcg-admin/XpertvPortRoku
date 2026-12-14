@@ -7,7 +7,7 @@ De candidatos a contratos ejecutados
 :Estado: candidato documental; sin promoción institucional.
 
 :Identificador: XPR-LA-0002
-:Aplica: XPR-LL-0003
+:Aplica: :ref:`XPR-LL-0003 <xpr-ll-0003>`
 :Fecha: 2026-12-13 (contexto de la conversación).
 
 **Acontecimiento.** La recepción W01 identifica 58 observaciones, ocho contratos conformes y seis caracterizaciones; se preserva el alcance.

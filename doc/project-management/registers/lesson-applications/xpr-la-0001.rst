@@ -7,7 +7,7 @@ Continuidad de actividades independientes
 :Estado: candidato documental; sin promoción institucional.
 
 :Identificador: XPR-LA-0001
-:Aplica: XPR-LL-0002
+:Aplica: :ref:`XPR-LL-0002 <xpr-ll-0002>`
 :Fecha: 2026-12-13 (contexto de la conversación).
 
 **Acontecimiento.** La recepción documentada de W01 inc-0016 y W03 inc-0013 acredita nuevos contratos aun con BLD07 pendiente. W02 inc-0015 se conoce por documentos de control.
