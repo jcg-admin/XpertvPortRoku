@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "9bc4baacd3d88a19436886dc767c3fde40bf2ad7",
-  "next_document_id": 173,
-  "next_unit_id": 326,
+  "source_revision": "bcec718e3d60341ed9c1678707e9747b8b1c45be",
+  "next_document_id": 174,
+  "next_unit_id": 327,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -3495,8 +3495,23 @@
         {
           "id": "XPR-KU-00325",
           "first": 1,
-          "last": 25,
+          "last": 27,
           "heading": "Planificación Agile"
+        }
+      ],
+      "management_id": null,
+      "version": "0.2.0"
+    },
+    {
+      "id": "XPR-DOC-0173",
+      "path": "doc/project-management/planning/agent-engineering.rst",
+      "title": "Ingeniería de agentes y planificación",
+      "units": [
+        {
+          "id": "XPR-KU-00326",
+          "first": 1,
+          "last": 47,
+          "heading": "Ingeniería de agentes y planificación"
         }
       ],
       "management_id": null,
