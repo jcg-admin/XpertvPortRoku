@@ -1,0 +1,85 @@
+{
+  "id": "SEM-MODEL-01",
+  "status": "PASS_MODEL_ONLY",
+  "obligations": [
+    "SEM-01",
+    "SEM-02",
+    "SEM-04",
+    "SEM-05"
+  ],
+  "worlds": [
+    {
+      "id": "retry",
+      "owner": "A",
+      "generation": 8,
+      "payload": true,
+      "url": "B",
+      "observation": "o1",
+      "publication": "p1",
+      "read_publication": "p1",
+      "prior": [
+        "o1"
+      ]
+    },
+    {
+      "id": "new-equal",
+      "owner": "A",
+      "generation": 8,
+      "payload": true,
+      "url": "B",
+      "observation": "o2",
+      "publication": "p2",
+      "read_publication": "p2",
+      "prior": [
+        "o1"
+      ]
+    },
+    {
+      "id": "mixed-read",
+      "owner": "A",
+      "generation": 8,
+      "payload": true,
+      "url": "B",
+      "observation": "o3",
+      "publication": "p2",
+      "read_publication": "p3",
+      "prior": [
+        "o1"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "retry",
+      "same_projection": true,
+      "repeated_observation": true,
+      "coherent_publication": true
+    },
+    {
+      "id": "new-equal",
+      "same_projection": true,
+      "repeated_observation": false,
+      "coherent_publication": true
+    },
+    {
+      "id": "mixed-read",
+      "same_projection": true,
+      "repeated_observation": false,
+      "coherent_publication": false
+    }
+  ],
+  "effects": [
+    {
+      "id": "pending",
+      "admitted": true,
+      "completed": false
+    },
+    {
+      "id": "confirmed",
+      "admitted": true,
+      "completed": true
+    }
+  ],
+  "conclusion": "La proyección común no distingue repetición, observación nueva ni mezcla de publicación. Los tokens son testigos hipotéticos, no una API.",
+  "limits": "No prescribe aceptar/rechazar; no prueba que exista un token nativo, causalidad, atomicidad ni entrega."
+}

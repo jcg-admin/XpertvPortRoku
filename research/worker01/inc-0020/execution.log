@@ -1,0 +1,21 @@
+@{"id":"bridge-start","launches":0,"pending":0,"startSec":13}
+[XuperBridge] Playing HLS enc= H264
+@{"generation":8,"id":"positive-before-playing","launches":1,"oldControl":"RUN","owner":true,"pending":0,"seek":-777,"sid":"sid-a","state":"PLAYBACK_LOADING","stops":0,"variant":0}
+@{"generation":8,"id":"fallback-retired","launches":1,"oldControl":"STOP","owner":false,"pending":31,"seek":-777,"sid":"","state":"PLAYBACK_LOADING","stops":1,"variant":1}
+@{"generation":8,"id":"direct-launched","launches":2,"oldControl":"STOP","owner":false,"pending":31,"seek":-777,"sid":"","state":"PLAYBACK_LOADING","stops":1,"variant":1}
+@{"generation":8,"id":"retired-positive","launches":2,"oldControl":"STOP","owner":false,"pending":31,"seek":-777,"sid":"","state":"PLAYBACK_LOADING","stops":1,"variant":1}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"generation":8,"id":"foreign-playing","launches":2,"oldControl":"STOP","owner":false,"pending":0,"seek":31,"sid":"","state":"PLAYBACK_PLAYING","stops":1,"variant":1}
+[XuperVideo] state=playing mode= vod  videoFormat= ts  audioFormat= aac
+@{"generation":8,"id":"current-playing","launches":2,"oldControl":"STOP","owner":false,"pending":0,"seek":-777,"sid":"","state":"PLAYBACK_PLAYING","stops":1,"variant":1}
+@{"count":-1,"id":"initial-unknown","index":-1,"label":"","pid":-1,"renders":0,"target":1}
+@{"count":2,"id":"old-observed","index":1,"label":"original","pid":257,"renders":1,"target":1}
+@{"count":2,"id":"new-owner-retained","index":1,"label":"original","pid":257,"renders":1,"target":1}
+@{"count":2,"id":"retired-event","index":1,"label":"original","pid":257,"renders":1,"target":1}
+@{"count":2,"id":"pid-reused","index":1,"label":"replacement","pid":257,"renders":2,"target":1}
+@{"count":2,"id":"nonempty-unselected","index":-1,"label":"","pid":-1,"renders":3,"target":1}
+@{"count":2,"id":"empty-invalid-index","index":-1,"label":"","pid":-1,"renders":3,"target":1}
+@{"count":0,"id":"observed-empty","index":-1,"label":"","pid":-1,"renders":4,"target":1}
+@{"count":2,"id":"content-reappears","index":1,"label":"replacement","pid":257,"renders":5,"target":1}
+@{"count":-1,"id":"launch-unknown","index":0,"label":"","pid":-1,"renders":5,"target":1}
+@{"current":"STOP","id":"retirement-control","old":"STOP","owner":false,"serial":2}

@@ -1,0 +1,230 @@
+function SafeStr(v as Dynamic) as String
+    if v = invalid then return ""
+    return v.ToStr()
+end function
+sub StartVodDurTask(url as String, headers as Dynamic)
+end sub
+function VodVariantAudioTokens() as Object
+    return []
+end function
+function AudioTokenPenalty(token as String) as Integer
+    return 0
+end function
+function VodAudioPenalty(audio as String) as Integer
+    return 0
+end function
+function CurPos() as Integer
+    return m.video.position
+end function
+function SameNode(other)
+    return m.nodeId = other.nodeId
+end function
+function EventNode()
+    return m.node
+end function
+function EventData()
+    return m.payload
+end function
+function NewEvent(node, payload)
+    return {node:node, payload:payload, GetRoSGNode:EventNode, GetData:EventData}
+end function
+sub ObserveMock(field, handler)
+end sub
+sub UnobserveMock(field)
+end sub
+function MockTask(kind)
+    m.taskSeq = m.taskSeq + 1
+    return {nodeId:m.taskSeq, IsSameNode:SameNode, ObserveField:ObserveMock, UnobserveField:UnobserveMock}
+end function
+function NoNode(name)
+    return invalid
+end function
+function PcBridge_LoadHost()
+    return m.host
+end function
+sub SetVodPlaybackState(state)
+    m.vodPlaybackState = state
+end sub
+sub FlashAV(text)
+end sub
+sub PlayVodUrlAt(idx)
+    m.launches = m.launches + 1
+end sub
+sub PlayVodUrl()
+    m.launches = m.launches + 1
+end sub
+sub PlayUrl(url, headers, live, fmt)
+    m.launches = m.launches + 1
+    m.lastUrl = url
+end sub
+sub UpdateVodOsdMeta()
+end sub
+sub UpdateVodProgress(pos)
+end sub
+function Hardware_CodecSupported(info, codec)
+    return true
+end function
+sub StopVodDurTask()
+    m.vodDurTask = invalid
+end sub
+sub StopPcBridge()
+    m.stopCalls = m.stopCalls + 1
+    m.bridgeSid = ""
+end sub
+sub ClosePlayerMenu()
+    m.menuOpen = false
+end sub
+sub ResetSubContent()
+end sub
+sub ClearPlaybackError()
+end sub
+sub ApplyVodCoverUrls(urls)
+end sub
+function GetCachedSlb()
+    return invalid
+end function
+function Api_OpTask(op, args)
+    return invalid
+end function
+function IsFormatError()
+    return m.formatError
+end function
+sub CapturePlaybackError()
+end sub
+sub AutoSelectSpanishAudio()
+end sub
+sub RenderPlayerMenu()
+    m.renders = m.renders + 1
+end sub
+sub ShowOSD()
+end sub
+sub InitSeek(pos, pending)
+    m.taskSeq = 0
+    m.video = {position:pos, seek:-777, content:{url:"first"}, videoFormat:"ts", audioFormat:"aac", errorCode:0}
+    m.top = {channelName:"synthetic", channelCategory:"test", channelNumber:"1", channelLogo:"", requestGeneration:20, FindNode:NoNode}
+    m.pendingVodSeek = pending
+    m.spinner = {}
+    m.osd = {visible:false}
+    m.osdMode = "vod"
+    m.vodGen = 8
+    m.liveGen = 4
+    m.playGeneration = 1
+    m.playStartedAt = 0
+    m.acceptLiveVideoEvents = true
+    m.vodIgnoreTerminal = false
+    m.playingVod = false
+    m.playingBridge = false
+    m.bridgeUsed = false
+    m.bridgeSid = ""
+    m.bridgeSessionHost = ""
+    m.bridgeTask = invalid
+    m.tsProxyTask = invalid
+    m.vodDurTask = invalid
+    m.vodFallbackTimer = invalid
+    m.probeTask = invalid
+    m.slbTask = invalid
+    m.licTask = invalid
+    m.proxyTask = invalid
+    m.tsSelectable = true
+    m.vodUrlIdx = 0
+    m.vodVariantIdx = 0
+    m.subLangIdx = -1
+    m.vodPlaybackState = "PLAYBACK_LOADING"
+    m.menuOpen = false
+    m.formatError = false
+    m.launches = 0
+    m.stopCalls = 0
+    m.lastUrl = ""
+    m.host = "synthetic.invalid"
+    m.hardwareInfo = {hevc:true}
+    v = {urls:["http://synthetic.invalid"], headers:{}, urlHeaders:[{}], codec:"h264", score:20000, audioInfo:"spa"}
+    m.vodVariants = [v,v,v]
+    m.bestBridgeVariant = v
+    m.vodUrls = v.urls
+    m.liveOsd = {} : m.liveOsdTitle = {} : m.liveOsdCategory = {} : m.liveOsdLogo = {}
+    m.osdTitle = {} : m.osdCategory = {} : m.osdProgram = {} : m.osdChNumber = {} : m.osdLogo = {}
+    m.liveBadge = {} : m.liveBadgeLbl = {} : m.directoBadge = {} : m.directoLbl = {} : m.progressFill = {}
+end sub
+sub BridgeRow(id as String, old as Object)
+    print "@" + FormatJson({id:id, generation:m.vodGen, variant:m.vodVariantIdx, pending:m.pendingVodSeek, seek:m.video.seek, owner:m.bridgeTask<>invalid, oldControl:old.control, launches:m.launches, sid:m.bridgeSid, state:m.vodPlaybackState, stops:m.stopCalls})
+end sub
+sub BridgeBoundary()
+    InitSeek(11,13)
+    TryStartVodViaBridge(m.vodVariants[0])
+    old = m.bridgeTask
+    print "@" + FormatJson({id:"bridge-start",startSec:old.payload.startSec,pending:m.pendingVodSeek,launches:m.launches})
+    yes = {ok:true,generation:8,sid:"sid-a",playUrl:"http://synthetic.invalid/hls",encoder:"H264"}
+    OnBridgeSessionResult(NewEvent(old,yes))
+    BridgeRow("positive-before-playing",old)
+    m.pendingVodSeek = 31
+    advanced = TryNextVodVariant("synthetic")
+    if not advanced then stop
+    BridgeRow("fallback-retired",old)
+    LaunchVodStream("http://synthetic.invalid/direct",invalid,"hls")
+    BridgeRow("direct-launched",old)
+    OnBridgeSessionResult(NewEvent(old,yes))
+    BridgeRow("retired-positive",old)
+    foreign = {nodeId:999}
+    OnVideoState(NewEvent(foreign,"playing"))
+    BridgeRow("foreign-playing",old)
+    m.video.seek = -777
+    OnVideoState(NewEvent(m.video,"playing"))
+    BridgeRow("current-playing",old)
+end sub
+sub TrackRow(id as String)
+    count = -1
+    pid = -1
+    label = ""
+    if m.tsAudioTracks <> invalid
+        count = m.tsAudioTracks.Count()
+        if m.tsActiveAudioIdx >= 0 and m.tsActiveAudioIdx < count
+            track = m.tsAudioTracks[m.tsActiveAudioIdx]
+            pid = track.pid
+            label = track.label
+        end if
+    end if
+    print "@" + FormatJson({id:id,count:count,pid:pid,label:label,index:m.tsActiveAudioIdx,target:m.vodTargetAudioIdx,renders:m.renders})
+end sub
+sub PublishTracks(node as Object, raw as String, idx as Integer)
+    node.detectedTracksJson = raw
+    node.selectedAudioIdx = idx
+    OnTsProxyTracks(NewEvent(node,raw))
+end sub
+sub InventoryBoundary()
+    InitSeek(11,0)
+    m.audioMenuPlaybackSerial = 0
+    m.renders = 0
+    m.menuOpen = true
+    m.vodTargetAudioIdx = 1
+    m.tsAudioTracks = invalid
+    m.tsActiveAudioIdx = -1
+    StartTsAudioProxy("http://synthetic.invalid/a",invalid,"spa",1)
+    old = m.tsProxyTask
+    TrackRow("initial-unknown")
+    a = FormatJson([{idx:0,pid:258,lang:"spa",label:"same"},{idx:1,pid:257,lang:"spa",label:"original"}])
+    b = FormatJson([{idx:0,pid:258,lang:"spa",label:"same"},{idx:1,pid:257,lang:"spa",label:"replacement"}])
+    PublishTracks(old,a,1)
+    TrackRow("old-observed")
+    StartTsAudioProxy("http://synthetic.invalid/b",invalid,"spa",1)
+    current = m.tsProxyTask
+    TrackRow("new-owner-retained")
+    OnTsProxyTracks(NewEvent(old,a))
+    TrackRow("retired-event")
+    PublishTracks(current,b,1)
+    TrackRow("pid-reused")
+    PublishTracks(current,b,-1)
+    TrackRow("nonempty-unselected")
+    PublishTracks(current,"[]",0)
+    TrackRow("empty-invalid-index")
+    PublishTracks(current,"[]",-1)
+    TrackRow("observed-empty")
+    PublishTracks(current,b,1)
+    TrackRow("content-reappears")
+    LaunchVodStream("http://synthetic.invalid/direct",invalid,"hls")
+    TrackRow("launch-unknown")
+    print "@" + FormatJson({id:"retirement-control",old:old.control,current:current.control,owner:m.tsProxyTask<>invalid,serial:m.audioMenuPlaybackSerial})
+end sub
+sub Main()
+    BridgeBoundary()
+    InventoryBoundary()
+end sub
