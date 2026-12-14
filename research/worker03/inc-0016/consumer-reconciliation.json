@@ -1,0 +1,44 @@
+{
+  "state": "candidate_only",
+  "historical_fixtures": "explicit migration; oracles unchanged",
+  "legacy_adapter": "no automatic fallback; synthetic fixture gains real synthetic sha256",
+  "active_inventory": "287 rows already conform; no migration required",
+  "remaining": "offline_provision parses PLAN directly on three paths; duplicate-key rejection and snapshot binding not yet applied to these consumers",
+  "observed_calls": [
+    {
+      "file": "offline_provision.py",
+      "line": 66,
+      "expression": "rows = selected(plan, [lot])"
+    },
+    {
+      "file": "offline_provision.py",
+      "line": 404,
+      "expression": "plan = json.loads(PLAN.read_bytes())"
+    },
+    {
+      "file": "offline_provision.py",
+      "line": 510,
+      "expression": "rows = check_lot(json.loads(PLAN.read_bytes()), args.lot,"
+    },
+    {
+      "file": "offline_provision.py",
+      "line": 514,
+      "expression": "plan = json.loads(PLAN.read_bytes())"
+    },
+    {
+      "file": "acquire_x02.py",
+      "line": 40,
+      "expression": "def selected(plan, lots):"
+    },
+    {
+      "file": "acquire_x02.py",
+      "line": 191,
+      "expression": "plan = parse_inventory(plan_bytes)"
+    },
+    {
+      "file": "acquire_x02.py",
+      "line": 194,
+      "expression": "rows = selected(plan, args.lots)"
+    }
+  ]
+}

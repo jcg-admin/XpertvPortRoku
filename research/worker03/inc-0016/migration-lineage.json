@@ -1,0 +1,10 @@
+{
+  "authority_id": "SYNTHETIC-FIXTURE-001",
+  "authority_sha256": "ed1219400706ead95f861fa518fd7337d678cd1f63fa191555c2f18f9ada605d",
+  "original_sha256": "9fcdee62ce8dc84cc630acbdfdaf1c20c7184778a5ac82ffea7d39688ceddb16",
+  "derived_sha256": "b43d57cde65cd1ddb5efe9d167745aeb121b77c11609a8b07a2b3c24a8f3ea4d",
+  "mechanism": "inc-0015/legacy_adapter.normalize_legacy",
+  "mechanism_sha256": "9c7e4006c97df1b19cd82581503864931d443c9ae9c5b88702289cf56cb9fda8",
+  "serialization": "utf8_sorted_keys_compact_final_lf",
+  "state": "experimental_only_no_operation_admission"
+}

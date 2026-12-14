@@ -1,0 +1,56 @@
+{
+  "scope": "Library; metadata observed through files listing",
+  "global_recursive_original_extensions": {
+    "types": [
+      "whl",
+      "jar",
+      "nupkg"
+    ],
+    "entries": 8,
+    "exact_missing_names": 0,
+    "complete": true,
+    "warnings": []
+  },
+  "global_recursive_archive_extensions": {
+    "types": [
+      "zip",
+      "tar",
+      "gz",
+      "xz",
+      "7z",
+      "tgz"
+    ],
+    "pages": 6,
+    "entries": 537,
+    "complete": true,
+    "relevant_name_matches": [
+      "xpr-npm-all-originals.tar.gz",
+      "xpr-x02-acquisition-kit.zip and copies",
+      "original_input.zip"
+    ],
+    "limitations": "archive names filtered by relevant terms; not all archive contents inspected"
+  },
+  "recursive_roku": {
+    "entries": 246,
+    "pages": 3,
+    "complete": true,
+    "kit_only_named_match": true
+  },
+  "private_custody": {
+    "entries": 9,
+    "complete": true,
+    "original_names": 0
+  },
+  "projects": {
+    "entries": 267,
+    "complete": true,
+    "relevant_name_matches": 0
+  },
+  "references": {
+    "entries": 168,
+    "complete": true,
+    "relevant_name_matches": 0
+  },
+  "unfiltered_global_attempt": "tool-call limit; supplemented by completed targeted scans",
+  "conclusion": "no exact missing originals identified; not proof of absence from every possible archive"
+}

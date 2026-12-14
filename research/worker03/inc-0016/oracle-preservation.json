@@ -1,0 +1,26 @@
+[
+  {
+    "file": "test_offline_custody.py",
+    "original_sha256": "ffc89517340a6b5ed1f91546ac922d616c0c8e11f735d30e87455e8569c861f9",
+    "candidate_sha256": "3a46899734aa8d50b1714a0e62d2340739892057a28abfb025f457607bc264ea",
+    "unchanged_test_methods": 6
+  },
+  {
+    "file": "test_x02_ancestry.py",
+    "original_sha256": "4d7ca1062b5a1d322892e892e90993d3143303dc1644a0fc7cba04377f2a8f68",
+    "candidate_sha256": "ebb1256ee8f816e3770740ee0e7c3b7d3a7d172f2af7f2bdd34cbcc08c13dfc9",
+    "unchanged_test_methods": 10
+  },
+  {
+    "file": "test_x02_lots.py",
+    "original_sha256": "a7d68d65c78193dac0bf4cb0b90d2ba5bab22e8d5f690e6be94cb5194b52233c",
+    "candidate_sha256": "9b699b4ecdc5d1a3a332f030a717a29d543e408864f35618fba5e50912e23cff",
+    "unchanged_test_methods": 9
+  },
+  {
+    "file": "test_legacy_adapter.py",
+    "original_sha256": "61dcfac6f10eb9b68be0c0d531be231534ece39ffb4a36343809159995399097",
+    "candidate_sha256": "768b7b5ddf2243be26a4affb5aca4e6f62d4de76c6a09367f244369ccbcf2c6e",
+    "unchanged_test_methods": 7
+  }
+]

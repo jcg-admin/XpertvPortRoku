@@ -1,0 +1,42 @@
+{
+  "roots": [
+    "/mnt/data",
+    "/tmp",
+    "/opt",
+    "/home/oai/.cache",
+    "/home/oai/share",
+    "/usr/share",
+    "/usr/local",
+    "/var/cache",
+    "/root/.cache"
+  ],
+  "files_visited": 460245,
+  "candidate_files_hashed": 60,
+  "exact_matches": [],
+  "named_mismatches": [],
+  "limitations": [
+    {
+      "root": "/root/.cache",
+      "reason": "not_present"
+    }
+  ],
+  "kit": {
+    "sha256": "bb8620b37f426c7770ff0031cefd2a09a955e640c4f7c55c238c687d020a2943",
+    "members": [
+      "research/worker03/inc-0003/provisioning.py",
+      "research/worker03/inc-0003/lots.json",
+      "research/worker03/inc-0003/acquisition.md",
+      "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json"
+    ]
+  },
+  "tools": {
+    "python3.12": null,
+    "python3": "/opt/pyvenv/bin/python3",
+    "sphinx-build": null,
+    "plantuml": null,
+    "java": "/usr/bin/java",
+    "dot": "/usr/bin/dot",
+    "uv": "/opt/pyvenv/bin/uv"
+  },
+  "interpretation": "local observation only; archives not exhaustively expanded"
+}
