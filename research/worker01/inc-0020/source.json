@@ -1,0 +1,37 @@
+{
+  "parent": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+  "sources": {
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7"
+  },
+  "routines": {
+    "TryStartVodViaBridge": "bb7654adb3418fb78b56b6eceb8f9a370e5e3c3dce292f4ad1ab50e654b0d829",
+    "OnBridgeSessionResult": "0573d0bd0335d3f13d1d85d7f48c359dcf994bd7a7d1b6d3b12e9da34551cff3",
+    "RetireVodSelection": "29c271da15d4c0adebbab870330fc09900181dd098066821d898baeb5776be19",
+    "TryNextVodVariant": "e4eee11718f25ecd234dca89b525fc39ccab6e0d1bb894106f14d9fb0c12c581",
+    "LaunchVodStream": "387bccbf07036064b8176145e8722daafee7971264143c2232495a8aae186e52",
+    "OnVideoState": "7f19952d5ebaa43ed61964988b440814205f1105369b87b4153bc3eb0f4f7fbb",
+    "StopTsProxy": "0a293cccc2b0a002bed1cd1e85f4d4ebfcd01792c8cac224e17cbc161a672bf5",
+    "OnTsProxyTracks": "7fc03e05d772459d80bfaafe9c6000b2978ae3a39bf9443bddb8d1776f3bd667",
+    "StartTsAudioProxy": "e77cf68eeb5b559dddedae5d5931f2bc8f46b52684b683d7187ee7e9d0391979",
+    "OnTsProxyReady": "5dc412faae643c348bc6211cff96648013eb9c8abf92aa1d22c911ba13f89223"
+  },
+  "transformed_routines": {
+    "TryStartVodViaBridge": "d493430a3a897bfc8ead804e1af976099034be0fd1a0436f10bafeba40c1f600",
+    "TryNextVodVariant": "e71aedd4cbbd150f620473588935808adc23af1de76e760e3fb71e045c5f9788",
+    "StartTsAudioProxy": "c816c623249b32f2f7f74c696cb5861c359326a2e6d13bcea6702a9b38aa339e"
+  },
+  "transformations": {
+    "TryStartVodViaBridge": "CreateObject roSGNode -> MockTask BridgeTask",
+    "TryNextVodVariant": "CreateObject roSGNode -> MockTask Timer",
+    "StartTsAudioProxy": "CreateObject roSGNode -> MockTask TsAudioProxy"
+  },
+  "limits": [
+    "Nodos y eventos sint\u00e9ticos, no scheduler nativo",
+    "PlayUrl, StopPcBridge y funciones auxiliares son dobles",
+    "LaunchVodStream ensayado con formato hls no proxy"
+  ]
+}

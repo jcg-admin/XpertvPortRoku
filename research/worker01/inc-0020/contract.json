@@ -1,0 +1,40 @@
+{
+  "authority": "XPR-COORD-W01-QUALIFICATION-0003 v1.0.0",
+  "parent": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+  "contracts": [
+    {
+      "id": "RKU-01-B3",
+      "obligations": ["SEM-01", "SEM-05"],
+      "hypothesis": "El fencing de Bridge no implica fencing de playing posterior al cambio de intento.",
+      "initial_transition": "Bridge con seek 13; positivo; seek 31 inyectado; fallback, lanzamiento directo explícito, positivo retirado y playing de nodo ajeno/actual.",
+      "oracle": "Conteos, propietario, SID, STOP solicitado, generación, estado, seek y centinela definidos en evaluate.py.",
+      "result": "result.json: siete filas B3; F17 propuesto.",
+      "scope": "Rutinas exactas salvo creación de nodos; PlayUrl y otros efectos como dobles, timer no disparado.",
+      "remaining_evidence": "Identidad y procedencia nativas, correlación de intento, finalización de STOP y reproducción real.",
+      "reserved_decision": "Política de restauración/consumo de seek e identidad del intento."
+    },
+    {
+      "id": "RKU-02-T8/RKU-03-A3",
+      "obligations": ["SEM-02", "SEM-03"],
+      "hypothesis": "Un PID reutilizado no acredita identidad entre productores; unknown, vacío y no seleccionado son estados diferentes.",
+      "initial_transition": "Inventario desconocido, dos propietarios sucesivos con mismo PID y diferente etiqueta; índice -1, vacío inválido/válido, retorno y lanzamiento HLS.",
+      "oracle": "Conteos, PID, etiqueta, índice, preferencia, render, STOP solicitado y serial en evaluate.py.",
+      "result": "result.json: once filas T8/A3; F18 propuesto.",
+      "scope": "Eventos y nodos sintéticos; no se ejecuta el analizador PMT ni se acredita continuidad audible.",
+      "remaining_evidence": "Identidad de pista entre productores y causalidad nativa de los eventos.",
+      "reserved_decision": "Política de invalidación, selección e identidad de pista."
+    },
+    {
+      "id": "SEM-MODEL-01",
+      "obligations": ["SEM-01", "SEM-02", "SEM-04", "SEM-05"],
+      "hypothesis": "Una proyección idéntica de valores y propietario no distingue identidad causal, coherencia ni finalización.",
+      "initial_transition": "Tres mundos hipotéticos con proyección idéntica y dos estados de efecto admitido.",
+      "oracle": "Proyecciones iguales, clasificación repetido/coherente diferente y finalización distinta según model.py.",
+      "result": "model-result.json: tres mundos y dos estados; F19 propuesto como límite de información.",
+      "scope": "Contramodelo abstracto, no evidencia de implementación nativa ni política de admisión.",
+      "remaining_evidence": "Mecanismo legítimo de procedencia, consistencia de observación y confirmación de efecto.",
+      "reserved_decision": "Semántica de repetición, identidad y protocolo compartido."
+    }
+  ],
+  "classification": "characterization_and_model_only"
+}
