@@ -6237,10 +6237,10 @@
       },
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
-        "size": 417574,
-        "sha256": "7acb84c6c680a0f108b25f1e4b09baa424d955b2d73225a9ec67678c14b00b48"
+        "size": 419162,
+        "sha256": "0e7ea13a56cefc8d37690e002b874c502cd6a6d9218f3649a49dc60e68d4f08e"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Adaptive agent planning candidate evolution; preserve original record and revision"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/research/knowledge/registry.json",
@@ -6261,10 +6261,10 @@
       },
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
-        "size": 90263,
-        "sha256": "4a8a84724c3ad95991d3c2262791081b19d41592b9b636a603998bacc02ac387"
+        "size": 90672,
+        "sha256": "97b4f4f37d531620458f375ab4a37e743bc993de7756bbde381833120ca76b2b"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Adaptive agent planning candidate evolution; preserve original record and revision"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/research/knowledge_index.py",
@@ -6429,10 +6429,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 417574,
-        "sha256": "7acb84c6c680a0f108b25f1e4b09baa424d955b2d73225a9ec67678c14b00b48"
+        "size": 419162,
+        "sha256": "0e7ea13a56cefc8d37690e002b874c502cd6a6d9218f3649a49dc60e68d4f08e"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Adaptive agent planning candidate evolution; preserve original record and revision"
     },
     {
       "id": "build-engineering/coord-activity-control/research/knowledge/registry.json",
@@ -6453,10 +6453,10 @@
       },
       "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
       "active": {
-        "size": 90263,
-        "sha256": "4a8a84724c3ad95991d3c2262791081b19d41592b9b636a603998bacc02ac387"
+        "size": 90672,
+        "sha256": "97b4f4f37d531620458f375ab4a37e743bc993de7756bbde381833120ca76b2b"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Adaptive agent planning candidate evolution; preserve original record and revision"
     },
     {
       "id": "build-engineering/coord-activity-control/research/runs/coord-activity-control/diagram-versions.json",
@@ -6789,10 +6789,10 @@
       },
       "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
       "active": {
-        "size": 417574,
-        "sha256": "7acb84c6c680a0f108b25f1e4b09baa424d955b2d73225a9ec67678c14b00b48"
+        "size": 419162,
+        "sha256": "0e7ea13a56cefc8d37690e002b874c502cd6a6d9218f3649a49dc60e68d4f08e"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Adaptive agent planning candidate evolution; preserve original record and revision"
     },
     {
       "id": "build-engineering/coord-portal-consolidation/research/knowledge/registry.json",
@@ -6813,10 +6813,10 @@
       },
       "effective_revision": "d9e492800745a9d7b761bfbd240cd20438401dc5",
       "active": {
-        "size": 90263,
-        "sha256": "4a8a84724c3ad95991d3c2262791081b19d41592b9b636a603998bacc02ac387"
+        "size": 90672,
+        "sha256": "97b4f4f37d531620458f375ab4a37e743bc993de7756bbde381833120ca76b2b"
       },
-      "basis": "Current documentation path candidate evolution; preserve original record and revision"
+      "basis": "Adaptive agent planning candidate evolution; preserve original record and revision"
     },
     {
       "id": "build-engineering/coord-portal-consolidation/research/runs/coord-activity-control/diagram-versions.json",
@@ -7029,10 +7029,10 @@
       },
       "effective_revision": "216682c6ab7d50d97b6d0347517b84aeec0b31e0",
       "active": {
-        "size": 417574,
-        "sha256": "7acb84c6c680a0f108b25f1e4b09baa424d955b2d73225a9ec67678c14b00b48"
+        "size": 419162,
+        "sha256": "0e7ea13a56cefc8d37690e002b874c502cd6a6d9218f3649a49dc60e68d4f08e"
       },
-      "basis": "Current documentation path candidate evolution; original exact historical identity preserved"
+      "basis": "Adaptive agent planning candidate evolution; preserve original record and revision"
     },
     {
       "id": "build-engineering/coord-portal-evolution/research/knowledge/registry.json",
@@ -7053,10 +7053,10 @@
       },
       "effective_revision": "216682c6ab7d50d97b6d0347517b84aeec0b31e0",
       "active": {
-        "size": 90263,
-        "sha256": "4a8a84724c3ad95991d3c2262791081b19d41592b9b636a603998bacc02ac387"
+        "size": 90672,
+        "sha256": "97b4f4f37d531620458f375ab4a37e743bc993de7756bbde381833120ca76b2b"
       },
-      "basis": "Current documentation path candidate evolution; original exact historical identity preserved"
+      "basis": "Adaptive agent planning candidate evolution; preserve original record and revision"
     },
     {
       "id": "desktop-build-resource/coord-0030/.agents/workspace/desktop-build-resource/findings/result.md",
@@ -7177,6 +7177,150 @@
         "sha256": "6f2b809e73eb1f44c5dc0190a2dbc8e0c5ffe64343ffb133d8581ac3fb00eb42"
       },
       "basis": "Current documentation path candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/.agents/README.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/.agents/README.md",
+        "path": ".agents/README.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 1617,
+        "sha256": "0f455966a39261c410d8ae551d8a04025531d7e12000ca7b77ef3b788ccef677",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": ".agents/README.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:.agents/README.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 2560,
+        "sha256": "d1820cc6512a6693e3b02d78e3473ca57b00228fa91148db5596a90702b738b7"
+      },
+      "basis": "Adaptive agent planning candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/AGENTS.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/AGENTS.md",
+        "path": "AGENTS.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 1145,
+        "sha256": "1f15b881c4d91344615222b4ae165a1feaea36bd4dc064f65d7a9a72b2c1694e",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "AGENTS.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:AGENTS.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 1367,
+        "sha256": "0fe0ec6481ea4200b795c61010bdf51170acd184fb9162d5bbbda2adff6cc7de"
+      },
+      "basis": "Adaptive agent planning candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/doc/project-management/planning/index.rst",
+      "record": {
+        "id": "build-engineering/coord-document-paths/doc/project-management/planning/index.rst",
+        "path": "doc/project-management/planning/index.rst",
+        "type": "rst",
+        "role": "Current documentation path and planning control",
+        "size": 1161,
+        "sha256": "70b93871ae0c663fa637eae49ddb932f15040b76442b6f1ac0c21b0f1f73ff58",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/planning/index.rst",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:doc/project-management/planning/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 1037,
+        "sha256": "d515111028da7c62a45ead67bd358b5cfb73ce2f9a50b81474a1591f67c4bc53"
+      },
+      "basis": "Adaptive agent planning candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/research/README.md",
+      "record": {
+        "id": "build-engineering/coord-document-paths/research/README.md",
+        "path": "research/README.md",
+        "type": "md",
+        "role": "Current documentation path and planning control",
+        "size": 402,
+        "sha256": "6a50cd48ebd975286baa58760e3d69add398329d867c374187e191c56bf3848b",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/README.md",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:research/README.md",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 826,
+        "sha256": "7f3163a7e22582a15beb86662275d3b1097adf022d96b1a55a660bc3b62d4a44"
+      },
+      "basis": "Adaptive agent planning candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/research/knowledge/index.json",
+      "record": {
+        "id": "build-engineering/coord-document-paths/research/knowledge/index.json",
+        "path": "research/knowledge/index.json",
+        "type": "json",
+        "role": "Current documentation path and planning control",
+        "size": 417574,
+        "sha256": "7acb84c6c680a0f108b25f1e4b09baa424d955b2d73225a9ec67678c14b00b48",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge/index.json",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:research/knowledge/index.json",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 419162,
+        "sha256": "0e7ea13a56cefc8d37690e002b874c502cd6a6d9218f3649a49dc60e68d4f08e"
+      },
+      "basis": "Adaptive agent planning candidate evolution; original exact historical identity preserved"
+    },
+    {
+      "id": "build-engineering/coord-document-paths/research/knowledge/registry.json",
+      "record": {
+        "id": "build-engineering/coord-document-paths/research/knowledge/registry.json",
+        "path": "research/knowledge/registry.json",
+        "type": "json",
+        "role": "Current documentation path and planning control",
+        "size": 90263,
+        "sha256": "4a8a84724c3ad95991d3c2262791081b19d41592b9b636a603998bacc02ac387",
+        "provenance": "XPR-COORD document path reconciliation",
+        "revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge/registry.json",
+        "recovery": "git show 7463364c490d43726fc0d80c4bb32134ec248fc8:research/knowledge/registry.json",
+        "access": "public"
+      },
+      "effective_revision": "7463364c490d43726fc0d80c4bb32134ec248fc8",
+      "active": {
+        "size": 90672,
+        "sha256": "97b4f4f37d531620458f375ab4a37e743bc993de7756bbde381833120ca76b2b"
+      },
+      "basis": "Adaptive agent planning candidate evolution; original exact historical identity preserved"
     }
   ],
   "document_relocations": {
