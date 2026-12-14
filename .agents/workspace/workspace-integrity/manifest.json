@@ -2519,6 +2519,36 @@
       "location": "research/test_knowledge_index.py",
       "recovery": "git show cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e:research/test_knowledge_index.py",
       "access": "public"
+    },
+    {
+      "id": "workspace-integrity/coord-workspace-migration/.agents/workspace/workspace-integrity/README.md",
+      "path": ".agents/workspace/workspace-integrity/README.md",
+      "type": "md",
+      "role": "Candidate relocation or control postimage",
+      "size": 843,
+      "sha256": "f416ef00b1825c4b414fe21e443a3cd0045f514f36952c8e3f8ee9e703ec10a2",
+      "provenance": "XPR-COORD-01 workspace migration",
+      "revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/workspace-integrity/README.md",
+      "recovery": "git show 556523152bb7546f5424173f8c3c01dad8438b14:.agents/workspace/workspace-integrity/README.md",
+      "access": "public"
+    },
+    {
+      "id": "workspace-integrity/coord-workspace-migration/.agents/workspace/workspace-integrity/assignment.md",
+      "path": ".agents/workspace/workspace-integrity/assignment.md",
+      "type": "md",
+      "role": "Candidate relocation or control postimage",
+      "size": 610,
+      "sha256": "cc699b868af478924448e5757232f6f41e0ac8246dcbcc30aa359c8ab940b1e3",
+      "provenance": "XPR-COORD-01 workspace migration",
+      "revision": "556523152bb7546f5424173f8c3c01dad8438b14",
+      "status": "verified_local_identity",
+      "disposition": "PRESERVED_AS_EVIDENCE",
+      "location": ".agents/workspace/workspace-integrity/assignment.md",
+      "recovery": "git show 556523152bb7546f5424173f8c3c01dad8438b14:.agents/workspace/workspace-integrity/assignment.md",
+      "access": "public"
     }
   ],
   "evidence": [
