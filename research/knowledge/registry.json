@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "7d5f8a95b12642352021c8edf8f602e0ba3a4f93",
-  "next_document_id": 172,
-  "next_unit_id": 325,
+  "source_revision": "9bc4baacd3d88a19436886dc767c3fde40bf2ad7",
+  "next_document_id": 173,
+  "next_unit_id": 326,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -693,42 +693,42 @@
         {
           "id": "XPR-KU-00068",
           "first": 120,
-          "last": 229,
+          "last": 231,
           "heading": "Reconstrucción de la receta de escritorio (W02 inc-0009)"
         },
         {
           "id": "XPR-KU-00069",
-          "first": 230,
-          "last": 262,
+          "first": 232,
+          "last": 264,
           "heading": "Control discriminante del recurso emitido"
         },
         {
           "id": "XPR-KU-00070",
-          "first": 263,
-          "last": 291,
+          "first": 265,
+          "last": 293,
           "heading": "Límites estructurales de metadatos PE32"
         },
         {
           "id": "XPR-KU-00071",
-          "first": 292,
-          "last": 312,
+          "first": 294,
+          "last": 314,
           "heading": "Preparación dirigida de las tres identidades restantes"
         },
         {
           "id": "XPR-KU-00072",
-          "first": 313,
-          "last": 432,
+          "first": 315,
+          "last": 434,
           "heading": "Cualificación MSBuild y correcciones Desktop (inc-0014)"
         },
         {
           "id": "XPR-KU-00073",
-          "first": 433,
-          "last": 448,
+          "first": 435,
+          "last": 450,
           "heading": "Adjudicación de Coordinación 0030"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0033",
@@ -1707,12 +1707,12 @@
         {
           "id": "XPR-KU-00180",
           "first": 1,
-          "last": 434,
+          "last": 287,
           "heading": "Matriz de disposición documental"
         }
       ],
       "management_id": null,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "XPR-DOC-0071",
@@ -1722,12 +1722,12 @@
         {
           "id": "XPR-KU-00181",
           "first": 1,
-          "last": 32,
+          "last": 13,
           "heading": "Documento sin encabezado reconocido"
         }
       ],
       "management_id": null,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "XPR-DOC-0072",
@@ -1737,12 +1737,12 @@
         {
           "id": "XPR-KU-00182",
           "first": 1,
-          "last": 97,
+          "last": 88,
           "heading": "Estrategia documental"
         }
       ],
       "management_id": null,
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "XPR-DOC-0073",
@@ -2100,12 +2100,12 @@
         {
           "id": "XPR-KU-00208",
           "first": 1,
-          "last": 32,
+          "last": 33,
           "heading": "Gestión del proyecto"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0096",
@@ -2510,7 +2510,7 @@
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0123",
@@ -3486,6 +3486,21 @@
       ],
       "management_id": null,
       "version": "0.2.0"
+    },
+    {
+      "id": "XPR-DOC-0172",
+      "path": "doc/project-management/planning/index.rst",
+      "title": "Planificación Agile",
+      "units": [
+        {
+          "id": "XPR-KU-00325",
+          "first": 1,
+          "last": 25,
+          "heading": "Planificación Agile"
+        }
+      ],
+      "management_id": null,
+      "version": "0.1.0"
     }
   ]
 }
