@@ -76,7 +76,7 @@ El fixture gap.ts ejecutado con las rutinas ExtractPtsFromTs,
 VodVideoPts y VodPtsSeconds aisladas da PID 256, PTS 3600/8456400 y
 93 s. La identidad de representación no demuestra continuidad PTS
 intermedia. Esto es una estimación, no duración de presentación. Véase
-``research/worker01/inc-0013/observations/qualification-results.json``.
+``.agents/workspace/audio-equivalence/runs/audio-observation-inc-0013/observations/qualification-results.json``.
 
 Recepción de Coordinación 0026
 ------------------------------
@@ -110,7 +110,7 @@ en la misma respuesta, sin inferir detección de claves colapsadas H11.
 El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
 referencia histórica con tres diferencias; versión actual sin ellas.
 No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
-Consultar ``research/runs/coord-0029/disposition.json``.
+Consultar ``.agents/workspace/playback-lifecycle/runs/coord-0029/disposition.json``.
 
 Contradicciones dentro de una respuesta (inc-0015)
 --------------------------------------------------
@@ -122,4 +122,4 @@ cabecera tengan capitalización diferente. RED 10/13, GREEN y REFACTOR
 observaciones anteriores y [90,0,0] inter-respuesta. Los dobles no
 acreditan representación nativa de cabeceras ni identidad fuerte;
 93 s permanece una estimación de muestras PTS extremas.
-Véase ``research/worker01/inc-0015/qualification-results.json``.
+Véase ``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0015/qualification-results.json``.

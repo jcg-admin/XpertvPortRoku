@@ -9,7 +9,7 @@
 - Entradas: originales en Git, build/profile.json, manifiestos históricos,
   referencias recibidas en Library/Roku y perfiles X02.
 - Destino: doc/engineering/build-engineering.rst, build-dependencies.rst,
-  dashboard y evidencias versionables en research/runs/coord-0014/.
+  dashboard y evidencias versionables en .agents/workspace/build-engineering/runs/coord-0014/.
 - Aceptación: BLD01--BLD07; separar evidencia histórica, análisis,
   candidato y ejecución; pruebas independientes y preservación de hashes.
 - Relevo: conservar padres locales; siguiente operación viable por lote,

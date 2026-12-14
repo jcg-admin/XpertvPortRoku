@@ -116,8 +116,8 @@ Flujos prioritarios y actualización de evidencia
        verificado en copia aislada, no aplicado a la revisión candidata.
 
 Las evidencias reproducidas de Roku están en
-``research/worker01/inc-0016/qualification-results.json``; las de Build
-están en ``research/worker03/inc-0013/activities.json`` y sus contratos.
+``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json``; las de Build
+están en ``.agents/workspace/build-engineering/runs/provisioning-inc-0013/activities.json`` y sus contratos.
 Los documentos externos de Desktop están preservados en
 ``research/runs/coord-doc-consolidation/``; no sustituyen el bundle.
 

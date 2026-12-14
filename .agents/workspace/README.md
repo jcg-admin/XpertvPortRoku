@@ -28,3 +28,5 @@ Desde la raíz usa `source build/env.sh` y `python3 -B .agents/tools/workspace.p
 Los workspaces organizan las investigaciones por finalidad. Las ejecuciones
 congeladas se reproducen desde su revisión Git de origen cuando sus arneses
 dependen de la topología de esa revisión. No se modifican sus bytes.
+
+- [playback-lifecycle](playback-lifecycle/README.md) · Intentos, observaciones, pistas y recursos

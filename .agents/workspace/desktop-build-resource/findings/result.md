@@ -9,7 +9,7 @@ revisión/perfil. Sólo PE32 histórico y mutaciones de fixtures; no
 compilación, no publicación de PE candidato. Ver desktop_delta.rst y
 research/worker02/inc-0011/.
 
-Coordinación: XPR-BLD-CLR-F02, longitud declarada del stream #~ igual a cero aceptada por check_bridge. Ver research/runs/coord-0019/bridge-metadata-probe.json. No se acredita ejecución C#.
+Coordinación: XPR-BLD-CLR-F02, longitud declarada del stream #~ igual a cero aceptada por check_bridge. Ver .agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.json. No se acredita ejecución C#.
 
 W02 inc-0012: XPR-BLD-CLR-F02 reproducido byte por byte. RED: 12 pruebas, 14 fallas de aserción; GREEN 12/12 y 10/10 regresiones anteriores también bajo python -O. Se añadió validación de límites de encabezados, streams y filas antes de ManagedImage; PE32 de alcance limitado, no validador semántico general. Preparación de tres contratos restantes mediante dos sucesores semánticos de cierre y Main mantenible con configuración/OTA omitidas; 27/27 preparados, sin ejecución ni equivalencia CIL histórica. No se activa candidato W03 ni se modifica producción; ver doc/architecture/desktop-delta.rst y research/worker02/inc-0012/.
 

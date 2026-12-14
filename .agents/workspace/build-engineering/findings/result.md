@@ -10,7 +10,7 @@
 - BLD-F02 (hecho): las cinco referencias de Dirección se recuperaron byte
   a byte desde Library/Roku; tres nupkg pasan CRC y dos TAR son fuentes.
   MicroBuild 1.0.0 tiene ID distinto de MicroBuild.Core 0.3.0.
-  Evidencia: research/runs/coord-0014/build-reference-receipt.json.
+  Evidencia: .agents/workspace/build-engineering/runs/coord-0014/build-reference-receipt.json.
 - BLD-F03 (hecho): el build actual invoca csc.dll directamente con net48;
   empaqueta con Python y valida con bsc. No hay proyectos .csproj/.sln
   versionados. Véanse build/profile.json, build/candidates.py y

@@ -201,8 +201,8 @@ PatchPmtPacket publica el inventario solo al primer reporte de múltiples
 pistas; observar la concordancia con la PMT emitida tras un cambio de lista.
 Se prepararon 15 casos con 23 rutinas reales (ocho controles, seis candidatos,
 una observación pendiente de adjudicación), no ejecutados. Véase
-``research/worker01/inc-0012/qualification.rst`` y
-``research/worker01/inc-0012/audio-contracts.json``. No se adopta fallback
+``.agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/qualification.rst`` y
+``.agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/audio-contracts.json``. No se adopta fallback
 ni se presume que SceneGraph exponga PID. R01--R05 abiertas; X02 P0 y X03
 abiertas, X01 deshabilitada. Los programas PMT/PTS anteriores se conservan.
 
@@ -247,7 +247,7 @@ ETag explícitos contradictorios, con RED [90,90,0], GREEN y REFACTOR
 [90,0,0] y 28 observaciones de duración conservadas. No se acredita
 HTTP/SceneGraph nativo ni se impone una política para validadores ausentes.
 Player_integration pasa diez controles; selector compuesto requiere SDK
-.NET. Véase ``research/worker01/inc-0013/qualification.rst`` y
+.NET. Véase ``.agents/workspace/audio-equivalence/runs/audio-observation-inc-0013/qualification.rst`` y
 ``observations/qualification-results.json`` del mismo directorio.
 X01 deshabilitada, X02 P0 por los demás lotes y AP, X03 abierta;
 no N4 integral, N5 ni promoción canónica.
@@ -276,7 +276,7 @@ R04: 11 observaciones con dobles de cabecera, rango y cancelación;
 contradicción de cabeceras en el mismo mapa pendiente de adjudicación.
 R02: cinco observaciones startSec, ninguna negativa; búsqueda previa
 positiva puede conservarse. No se acredita HTTP ni SceneGraph nativo.
-Véase ``research/worker01/inc-0014/qualification.rst`` y
+Véase ``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0014/qualification.rst`` y
 ``qualification-results.json`` del mismo directorio. X01 deshabilitada,
 X02 P0 restante, X03 abierta; no N4 integral, N5 ni promoción canónica.
 
@@ -294,7 +294,7 @@ en la misma respuesta, sin inferir detección de claves colapsadas H11.
 El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
 referencia histórica con tres diferencias; versión actual sin ellas.
 No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
-Consultar ``research/runs/coord-0029/disposition.json``.
+Consultar ``.agents/workspace/playback-lifecycle/runs/coord-0029/disposition.json``.
 
 Cualificación BUILD-0029-01 (inc-0015)
 -------------------------------------
@@ -305,7 +305,7 @@ H04: rechazo de contradicción ETag visible dentro de una respuesta,
 RED 10/13 y GREEN/REFACTOR 13/13. Se preservan regresiones y BLD07
 12/826 de coord-0029. Sin cambio de binding, X01 deshabilitada,
 X02 restante P0, X03 abierta. Sin N4 integral/N5. Véase
-``research/worker01/inc-0015/qualification.rst``.
+``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0015/qualification.rst``.
 
 
 Continuidad local no bloqueante (inc-0016)
@@ -315,7 +315,7 @@ Se ejecutaron SK01--SK05, AT01--AT05 y AS01--AS04 sobre inc-0015,
 con 58 observaciones, ocho contratos conformes en su alcance y seis
 caracterizaciones. La activación de BLD07 no suspendió ingeniería local.
 No se modificó producción. La matriz, los oráculos y el backlog están en
-``research/worker01/inc-0016/qualification-results.json`` y
+``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json`` y
 ``backlog.json``. A04 verifica identidad de fuentes, programas, fixtures,
 CRC y registros completos: 11 contratos de evidencia satisfactorios.
 Se preservan las fronteras nativas y las adjudicaciones anteriores.

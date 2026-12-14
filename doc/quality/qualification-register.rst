@@ -8,7 +8,7 @@ Registro de cualificación
 :Base activa: ``21c9c8415432e9fa060618cd4348eec351a61644``.
 :Base de evidencia candidata: ``fd0c16cbd510fd4fbcc803f919a1f94f6ab01fd1``.
 
-La fuente estructurada de los casos W01 es ``research/worker01/inc-0016/qualification-results.json``; de W03, ``research/worker03/inc-0013/activities.json``; y de W02, el Result Contract externo preservado en ``research/runs/coord-doc-consolidation/``. Se distinguen las reproducciones de Coordinación de los resultados solo reportados.
+La fuente estructurada de los casos W01 es ``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json``; de W03, ``.agents/workspace/build-engineering/runs/provisioning-inc-0013/activities.json``; y de W02, el Result Contract externo preservado en ``research/runs/coord-doc-consolidation/``. Se distinguen las reproducciones de Coordinación de los resultados solo reportados.
 
 Roku: 14 contratos
 ------------------

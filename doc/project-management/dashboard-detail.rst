@@ -360,7 +360,7 @@ XPR-COORD-01 · Conciliación documental coord-0007 a coord-0014
   exacta se localizó en 5650277f, distinta de la revisión declarada, donde la ruta no existe.
   No se cambia el manifiesto anterior. Debe corregirse el verificador
   con TDD y conservar ambas identidades. Véase
-  research/runs/coord-0014/documentation-audit.json.
+  .agents/workspace/build-engineering/runs/coord-0014/documentation-audit.json.
 
 Referencia de entrada: xpr-integrated-0011 (813c6d8b), 784 rutas.
 Referencia de salida: xpr-integrated-0012 (coord-0014), identidad en el
@@ -581,7 +581,7 @@ R04: 11 observaciones con dobles de cabecera, rango y cancelación;
 contradicción de cabeceras en el mismo mapa pendiente de adjudicación.
 R02: cinco observaciones startSec, ninguna negativa; búsqueda previa
 positiva puede conservarse. No se acredita HTTP ni SceneGraph nativo.
-Véase ``research/worker01/inc-0014/qualification.rst`` y
+Véase ``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0014/qualification.rst`` y
 ``qualification-results.json`` del mismo directorio. X01 deshabilitada,
 X02 P0 restante, X03 abierta; no N4 integral, N5 ni promoción canónica.
 
@@ -599,7 +599,7 @@ en la misma respuesta, sin inferir detección de claves colapsadas H11.
 El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
 referencia histórica con tres diferencias; versión actual sin ellas.
 No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
-Consultar ``research/runs/coord-0029/disposition.json``.
+Consultar ``.agents/workspace/playback-lifecycle/runs/coord-0029/disposition.json``.
 
 Adjudicación de Coordinación 0030
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

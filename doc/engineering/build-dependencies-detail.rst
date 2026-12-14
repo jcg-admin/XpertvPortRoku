@@ -52,7 +52,7 @@ Microsoft.Build.Locator 1.11.1 y, si se requiere MSBuildWorkspace,
 Microsoft.CodeAnalysis.Workspaces.MSBuild y dependencias de lenguaje
 compatibles. Evaluar el grafo cerrado antes de elegir versiones.
 
-.. literalinclude:: ../../research/runs/coord-0014/build-reference-receipt.json
+.. literalinclude:: ../../.agents/workspace/build-engineering/runs/coord-0014/build-reference-receipt.json
    :language: json
 
 Consultar :doc:`/engineering/build-engineering` para la arquitectura y las tareas.

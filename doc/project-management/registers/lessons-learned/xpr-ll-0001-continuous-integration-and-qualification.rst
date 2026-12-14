@@ -7,7 +7,7 @@ Integración continua y cualificación entre Workers
 
 XPR-LL-0001, versión inicial 0.1.0, adaptación de TTQA. Dirección autorizó la
 aplicación operativa mediante XPR-COORD-01 1.1.0. El original se conserva
-sin modificar en ``research/runs/coord-0003/``; SHA-256:
+sin modificar en ``.agents/workspace/connection-lifecycle/runs/coord-0003/``; SHA-256:
 ``c73ef0e76d856acb7aa56587c731a63c656a2e253097659b802efe58233e7a04``.
 
 Mantener la arquitectura Manager–Worker, los checkpoints locales y el

@@ -67,7 +67,7 @@ versionados en la revisión de entrada. La documentación de referencia
 N4 en :doc:`/engineering/build` conserva dos construcciones independientes de
 9b99313eb59e4a379f64b201be2e922e60f0bf67 por perfil. W03 reprodujo seis
 identidades ZIP (tres nombres por perfil); faltan cuatro PE. Véanse
-research/worker03/inc-0004/q02-pending.json y
+.agents/workspace/build-engineering/runs/provisioning-inc-0004/q02-pending.json y
 research/runs/exec05/optimized.json y diagnostic.json. Esta revisión no
 repite esas construcciones ni acredita N4 nuevo.
 
@@ -307,7 +307,7 @@ por mera recuperación. PSI de tres medios confirma PMT completas, CRC
 válido, versión 0 e inventarios diferentes. Se preparan pruebas reales
 de frontera de selección y parser; no se acredita ejecución BrightScript
 ni SceneGraph. Véase :doc:`/engineering/reach` y
-``research/worker01/inc-0012/audio-contracts.json``. X02 P0; BLD07 verificada localmente en coord-0021.
+``.agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/audio-contracts.json``. X02 P0; BLD07 verificada localmente en coord-0021.
 
 Recepción concurrente W01/W02 (coord-0022)
 -----------------------------------------

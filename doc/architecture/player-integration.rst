@@ -105,7 +105,7 @@ en la misma respuesta, sin inferir detección de claves colapsadas H11.
 El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
 referencia histórica con tres diferencias; versión actual sin ellas.
 No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
-Consultar ``research/runs/coord-0029/disposition.json``.
+Consultar ``.agents/workspace/playback-lifecycle/runs/coord-0029/disposition.json``.
 
 Inventario inicial observado (inc-0015)
 ---------------------------------------
@@ -135,4 +135,4 @@ procedencia de Video, idempotencia de ready y coherencia de campos.
 AS03 conserva objetivo manual al reemplazar productor, sin demostrar
 identidad de pista. AS04 exige nuevo OK para distinto serial incluso si
 la lista coincide. No se cambia interfaz ni selección. Véase evidencia
-``research/worker01/inc-0016/qualification-results.json``.
+``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json``.

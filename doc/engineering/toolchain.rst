@@ -229,7 +229,7 @@ reales y la cualificación N5 continúan pendientes.
 Perfiles operativos y dependencias de construcción (coord-0014)
 ----------------------------------------------------------------
 
-XPR-X02-PROFILES-0001 en research/runs/coord-0012 distingue el perfil
+XPR-X02-PROFILES-0001 en .agents/workspace/build-engineering/runs/coord-0012 distingue el perfil
 histórico de los perfiles operativos compatibles. La exigencia de las
 versiones exactas anteriores se limita a reproducir la evidencia
 histórica; AP01--AP05 deben conciliar descubrimiento, admisión y
@@ -262,7 +262,7 @@ ocho recuperados y veinte pendientes; total 248 únicos para Linux,
 fsevents 2.3.3 es opcional fuera de Linux.
 
 El inventario y las huellas exactas se conservan en
-``research/runs/coord-0023/npm-inventory.json``. El procedimiento auxiliar
+``.agents/workspace/build-engineering/runs/coord-0023/npm-inventory.json``. El procedimiento auxiliar
 fetch-npm-originals.py permite recibir los pendientes desde un anfitrión
 con red, sin ejecutar paquetes ni modificar locks. Node 22.16.0/npm 10.9.2
 se mantienen como perfil operativo candidato. No se acreditó instalación
@@ -311,7 +311,7 @@ bsc 0.73.9 con Node 22.16.0/npm 10.9.2. Sin scripts, auditoría online ni
 activación compartida AP01--AP05. Bsc valida el canal sin desplegar.
 El intérprete tiene una limitación FormatJson con cadenas JSON anidadas;
 se corrigió la observación en una copia aislada, no el intérprete.
-Véase ``research/worker01/inc-0013/qualification.rst``.
+Véase ``.agents/workspace/audio-equivalence/runs/audio-observation-inc-0013/qualification.rst``.
 
 Integración de interfaces AP (coord-0027)
 -----------------------------------------
@@ -334,7 +334,7 @@ Se comprueban 240 avisos nominales y dos referencias MIT completas en
 README (errno e isarray). Los seis avisos exactos restantes requieren
 revisión; truncate-utf8-bytes declara WTFPL, no MIT. Los recibos npm
 acreditan identidad de los originales, no procedencia del anfitrión.
-Véanse los resultados de research/runs/coord-0027/.
+Véanse los resultados de .agents/workspace/build-engineering/runs/coord-0027/.
 
 coord-0028: recepción y prueba privada .NET
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

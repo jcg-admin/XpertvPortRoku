@@ -119,7 +119,7 @@ en la misma respuesta, sin inferir detección de claves colapsadas H11.
 El selector mixto existente pasó con Roslyn/CoreCLR, FFmpeg y brs:
 referencia histórica con tres diferencias; versión actual sin ellas.
 No se acredita Roku nativo, HTTP nativo, Windows Forms ni N4/N5.
-Consultar ``research/runs/coord-0029/disposition.json``.
+Consultar ``.agents/workspace/playback-lifecycle/runs/coord-0029/disposition.json``.
 
 Primera PMT observada (inc-0015)
 ---------------------------------
@@ -133,7 +133,7 @@ de observación. Las PMT permanecen intactas y sus CRC son válidos;
 las repeticiones no añaden publicaciones. El envío fallido T10 conserva
 la observación procesada, no acredita bytes entregados. Sin cambio de
 política de selección ni de interfaz XML. Véase
-``research/worker01/inc-0015/qualification-results.json``.
+``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0015/qualification-results.json``.
 
 
 Continuidad de selección y frontera de entrega (inc-0016)
@@ -148,4 +148,4 @@ No se aceptó el tercer paquete PMT. El consumidor retira inventario
 ante error vigente y solicita fallback existente. No se acredita entrega
 nativa ni continuidad audible. AT03 no demuestra atomicidad: índice y
 JSON siguen separados. Identidades, secuencias y observaciones en
-``research/worker01/inc-0016/qualification-results.json``.
+``.agents/workspace/playback-lifecycle/runs/playback-contracts-inc-0016/qualification-results.json``.

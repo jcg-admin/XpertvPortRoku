@@ -36,7 +36,7 @@ Hecho R05-0012-02: PID reportado por parser pero descartado en la opción
 TS; ApplyAudioChoice carece de verificación explícita de inventario/generación.
 R03/R05-0012-03: reporte único de PMT, hipótesis de desacoplamiento tras
 transición. 15 casos preparados, no ejecutados. No inferir alcanzabilidad
-UI ni adoptar fallback. Evidencia en research/worker01/inc-0012/.
+UI ni adoptar fallback. Evidencia en .agents/workspace/audio-equivalence/runs/audio-observation-inc-0012/.
 Preservar los 66 registros anteriores, actualizar manifiesto tras recepción
 con commit e identidades efectivas; X02 P0 abierta. BLD07 se mantiene como control continuo.
 
