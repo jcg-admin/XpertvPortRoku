@@ -1,0 +1,45 @@
+{
+  "scope": "synthetic inputs and mocked host/profile/runner, no installation",
+  "cases": [
+    {
+      "route": "direct",
+      "probe_failed": false,
+      "stages": 1,
+      "stage_identity_verified": true,
+      "stages_removed": true,
+      "destination_created": true,
+      "mocked_calls": 3,
+      "actual_execution": false
+    },
+    {
+      "route": "direct",
+      "probe_failed": true,
+      "stages": 1,
+      "stage_identity_verified": true,
+      "stages_removed": true,
+      "destination_created": false,
+      "mocked_calls": 0,
+      "actual_execution": false
+    },
+    {
+      "route": "cli",
+      "probe_failed": false,
+      "stages": 2,
+      "stage_identity_verified": true,
+      "stages_removed": true,
+      "destination_created": true,
+      "mocked_calls": 3,
+      "actual_execution": false
+    },
+    {
+      "route": "cli",
+      "probe_failed": true,
+      "stages": 2,
+      "stage_identity_verified": true,
+      "stages_removed": true,
+      "destination_created": false,
+      "mocked_calls": 0,
+      "actual_execution": false
+    }
+  ]
+}

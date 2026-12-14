@@ -1,0 +1,26 @@
+{
+  "checkpoint_id": "worker-03-inc-0018",
+  "parent_local_checkpoint": "worker-03-inc-0017",
+  "canonical_reference": "xpr-base-0001",
+  "parent_git_head": "e5a868fa5af64ce2147ba1aeffdb011e46dba812",
+  "parent_archive_sha256": "375980ebcc6b60df34cc7312b52e8c818069cc73fe02af4235a99f2771c92f37",
+  "git_head": "e4e76cd7dadd772f972000f38165bc5741e66099",
+  "git_tree": "308b11660dc8362a8dc4c464b7c385fb1e42d0d9",
+  "branch": "worker-03-inc-0018",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "coordination_checkpoint": "coord-0031",
+  "integrated_reference": "xpr-integrated-0029",
+  "integrated_head": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "state": "partial_pending_coordinator_reconciliation",
+  "canonical": false,
+  "change_counts": {
+    "add": 16,
+    "modify": 0,
+    "delete": 0
+  },
+  "delta_manifest_sha256": "46875e06c50aa9c3190719f913b2dd4ec025a8b41a8acc130ff5ea973b3d6efa",
+  "commits": [
+    "e4e76cd7dadd772f972000f38165bc5741e66099"
+  ]
+}

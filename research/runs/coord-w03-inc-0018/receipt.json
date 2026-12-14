@@ -1,0 +1,139 @@
+{
+  "control": "XPR-COORD-RECEIPT-W03-0018",
+  "verdict": "RECEIVED_AND_REPRODUCED_CANDIDATE_EVIDENCE",
+  "checkpoint": "worker-03-inc-0018",
+  "parent": "e5a868fa5af64ce2147ba1aeffdb011e46dba812",
+  "head": "e4e76cd7dadd772f972000f38165bc5741e66099",
+  "tree": "308b11660dc8362a8dc4c464b7c385fb1e42d0d9",
+  "originals": [
+    {
+      "name": "xpr-worker-03-inc-0018-delta.tar.xz",
+      "bytes": 16596,
+      "sha256": "72ea7b80ec96bf1dd6e33f241c68b3a6446592015b37a83d6d4b45478778905a"
+    },
+    {
+      "name": "xpr-worker-03-inc-0018-verification.json",
+      "bytes": 771,
+      "sha256": "127290b032bc93bfc86da84448efe87c1ffa20b669ebb6be660914a527e6ecd8"
+    }
+  ],
+  "assignment_verified": true,
+  "authority_verified": true,
+  "postimages": 16,
+  "evidence_manifest_entries": 15,
+  "checksums": 6,
+  "reachable_commits": 81,
+  "files": 1040,
+  "product_changes": 0,
+  "first_red": {
+    "failures": 2,
+    "pass": 4
+  },
+  "first_green": 6,
+  "second_red": {
+    "failures": 1
+  },
+  "replays": {
+    "historical-replay.log": 54,
+    "test_consumer_snapshot-replay.log": 8,
+    "test_operation_boundaries-replay.log": 5,
+    "green-replay.log": 7,
+    "test_json_contract-replay.log": 15,
+    "test_receiver_contract-replay.log": 6,
+    "test_receipt_identity-replay.log": 3,
+    "test_legacy_adapter-replay.log": 7,
+    "test_migration_provenance-replay.log": 4,
+    "test_operation_scope-replay.log": 4
+  },
+  "worker_matrix": 74,
+  "prior_additional": 39,
+  "total_replays": 113,
+  "proposal_identity": {
+    "state": "candidate_only",
+    "active_head": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "active_policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+    "previous_candidate": {
+      "offline_provision": "1cb059516493e1e494661d606628fb23bfb87ab6965c9a438cb9ab1de8bd362d",
+      "acquire_x02": "3aa085ff04d080baedaa610cb709f02dc1836eb19ca654225dc9786d05893a04"
+    },
+    "new_candidate": {
+      "offline_provision": "dfbfe6dc4e49424f517f6720217c20ef5397eadb311f06f51cab90fec361bc74"
+    },
+    "patch_sha256": "7edc8a363b70358579baf5f833bf7891ddb76541a2b5393b7f94dc22e9607684",
+    "coordinator_observation": {
+      "expected_sha256": "43ae2b4183bfc7f9e6a45d8ef7ca1776a9d285342e5ce4055414fffeb0adf1af",
+      "corrected_payload_sha256": "cf5a361bfd94e2a05850ce2fbe30128ba54529a4a15de41976fd56f392cf0fa9",
+      "source": "direct-payload-observation.json, control XPR-COORD-RECEIPT-W03-0017",
+      "inventory_unchanged": true,
+      "mocked_calls": 3,
+      "real_authority": false,
+      "real_tool_execution": false
+    },
+    "new_fixtures": "distinct synthetic bytes; not claimed identical to Coordinator observation",
+    "limits": [
+      "CLI stages twice in candidate; measure overhead and adjudicate API boundary",
+      "internal _provision_staged is not standalone admission authority",
+      "late stage mutations remain possible; no universal TOCTOU or rollback guarantee",
+      "no actual installation or execution"
+    ]
+  },
+  "new_observation": {
+    "scope": "synthetic inputs and mocked host/profile/runner, no installation",
+    "cases": [
+      {
+        "route": "direct",
+        "probe_failed": false,
+        "stages": 1,
+        "stage_identity_verified": true,
+        "stages_removed": true,
+        "destination_created": true,
+        "mocked_calls": 3,
+        "actual_execution": false
+      },
+      {
+        "route": "direct",
+        "probe_failed": true,
+        "stages": 1,
+        "stage_identity_verified": true,
+        "stages_removed": true,
+        "destination_created": false,
+        "mocked_calls": 0,
+        "actual_execution": false
+      },
+      {
+        "route": "cli",
+        "probe_failed": false,
+        "stages": 2,
+        "stage_identity_verified": true,
+        "stages_removed": true,
+        "destination_created": true,
+        "mocked_calls": 3,
+        "actual_execution": false
+      },
+      {
+        "route": "cli",
+        "probe_failed": true,
+        "stages": 2,
+        "stage_identity_verified": true,
+        "stages_removed": true,
+        "destination_created": false,
+        "mocked_calls": 0,
+        "actual_execution": false
+      }
+    ]
+  },
+  "adjudication": {
+    "custody": "candidate qualified; do not activate",
+    "staging": "direct one, CLI two; optimize only preserving full admission, lifetime and regression oracles",
+    "operations": "no autonomous authority for internal API",
+    "acquisition": "30 exact originals still pending transfer by coordination; no repeated network attempt",
+    "instruction_continuity": "0003 full text reported unavailable by Worker; issue prospective consolidated 0004, no invented historical SHA"
+  },
+  "dispatch": {
+    "name": "XPR-COORD-W03-QUALIFICATION-0004-v1.0.0.md",
+    "bytes": 10257,
+    "sha256": "12dc99bde4e1ed16d34326f17f9abfda143cc5f2803afd75610ab7bba5116ad5",
+    "folder": "/Roku/workers/worker-03/dispatches/QUALIFICATION-0004"
+  },
+  "scope": "Synthetic only; no new acquisition, actual installation, shared activation, native tool execution or promotion."
+}

@@ -1,0 +1,9 @@
+test_changed_original_rejected (__main__.ProvenanceTests.test_changed_original_rejected) ... ok
+test_changed_source_rejected (__main__.ProvenanceTests.test_changed_source_rejected) ... ok
+test_exact_lineage_and_reproducible_derivation (__main__.ProvenanceTests.test_exact_lineage_and_reproducible_derivation) ... ok
+test_wrong_purpose_rejected (__main__.ProvenanceTests.test_wrong_purpose_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

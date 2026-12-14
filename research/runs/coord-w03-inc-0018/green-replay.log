@@ -1,0 +1,14 @@
+test_inventory_change_during_probe (__main__.PayloadCustodyTests.test_inventory_change_during_probe) ... ok
+test_license_failure_precedes_probe (__main__.PayloadCustodyTests.test_license_failure_precedes_probe) ... ok
+test_missing_source_precedes_probe (__main__.PayloadCustodyTests.test_missing_source_precedes_probe) ... ok
+test_replacement_after_verification (__main__.PayloadCustodyTests.test_replacement_after_verification) ... ok
+test_source_replacement_during_profile_probe (__main__.PayloadCustodyTests.test_source_replacement_during_profile_probe) ... ok
+test_stable_payload (__main__.PayloadCustodyTests.test_stable_payload) ... ok
+test_stage_replacement_during_profile_probe (__main__.PayloadCustodyTests.test_stage_replacement_during_profile_probe) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK
+Lote instalado; cualificación funcional y cierre global separados
+Lote instalado; cualificación funcional y cierre global separados

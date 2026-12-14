@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "parent_checkpoint": "worker-03-inc-0017",
+  "parent_archive_sha256": "375980ebcc6b60df34cc7312b52e8c818069cc73fe02af4235a99f2771c92f37",
+  "parent_git_head": "e5a868fa5af64ce2147ba1aeffdb011e46dba812",
+  "git_head": "e4e76cd7dadd772f972000f38165bc5741e66099",
+  "change_counts": {
+    "add": 16,
+    "modify": 0,
+    "delete": 0
+  },
+  "changes": [
+    {
+      "path": "research/worker03/inc-0018/activities.json",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "5f9ee8c3a9676d516ec4d1367ea69e27d6c45f5d",
+        "sha256": "54fa0115f2fb6af2f4fe121350f939028683663cf264c2c465c48ba74b45b241",
+        "size_bytes": 1304
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/consumer-regression.log",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "79ef35d98c7465bdaf4f6cc77e4b17f5dca0fdd7",
+        "sha256": "713972b30bbbb93930114261a846150033bb4ae557443bb0167e5db8710ff990",
+        "size_bytes": 106
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/direct-payload-custody-proposal.patch",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "074186b119ef48cdfb8c28911b6ef267891b7334",
+        "sha256": "7edc8a363b70358579baf5f833bf7891ddb76541a2b5393b7f94dc22e9607684",
+        "size_bytes": 1435
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/evidence-manifest.json",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "9950a04ce1477132b37d3e672bbac6487354c77e",
+        "sha256": "569e2a62f89ac3450965f842dd168703b62ae13d8dd4a84da485be9f9eea9822",
+        "size_bytes": 2364
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/git-gate-tests.log",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "a26fee201a833da0c357f74b304237155666fb46",
+        "sha256": "e807e558c073501890ba176cc6ba3db38a000017e17716fcc8c9c0d69567423a",
+        "size_bytes": 351
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/green-cycle1.log",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "9893108ba1adcb9d7ce96f35e2ac4e22a42b30f3",
+        "sha256": "6a4a2ba08c43aa6d1d3dd96a3294be441eba9723d0ff0d702943654a347a0cd7",
+        "size_bytes": 874
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/green.log",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "f499e7453e20146e220c12b16fe57132dd3034fa",
+        "sha256": "1b5cb0c6135a2cf8c872e9011648767e3b57bd3e25df02bf9f70cd401426fc1b",
+        "size_bytes": 1000
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/historical.log",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "da971d056f7bd65b8cfa14e6b3d7e5fd70c79e58",
+        "sha256": "0c1572add2a9495bc15a743bfda20c05332c11859b0866a96194f149ebebebfe",
+        "size_bytes": 6023
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/operation-regression.log",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "2a5ef05c461bcc7e285a48561ca3bc0e09f02321",
+        "sha256": "352d4eabd8f8c6ee7147303cbaba94bb2340bad8621b851e2814ddec979dee47",
+        "size_bytes": 718
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/proposal-identity.json",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "678e94ceec4a32eaec91534aa196a85486ae2c36",
+        "sha256": "21e266183f0f39bd9011141789a0ec81692dcb82453d3213be5ab90a8e9154aa",
+        "size_bytes": 1430
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/red.exit",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "size_bytes": 2
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/red.log",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "d7d15893df600bb0b4c85f97d8cb2c699bbc8d6b",
+        "sha256": "d1664647f71ba3376ca783a8e72170a47ebbbec98b9aa400d1988cef820cfd17",
+        "size_bytes": 2132
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/report.rst",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "780bba147591c49060847bb2991a3268cf614039",
+        "sha256": "62338620d3d7efea3514da5d2f263b23eb6d23941a1281f89f153dd38feeabc5",
+        "size_bytes": 1802
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/stage-red.exit",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "size_bytes": 2
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/stage-red.log",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "e699cfc4b720559292fb99b4a795267244b411f1",
+        "sha256": "55662657a45eb62b6e58c32222056f7214208504bbda2d53d8bb2b296e9cf64c",
+        "size_bytes": 876
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    },
+    {
+      "path": "research/worker03/inc-0018/test_payload_custody.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "blob": "310f87b2f0b85306b95685c9dc99d7e4cefcc25a",
+        "sha256": "c4a9087d4016824a0962f1b1976be1438adc36ae5dd784f7a3fdd41afdc82491",
+        "size_bytes": 4680
+      },
+      "recovery": "worker-03-inc-0018.bundle"
+    }
+  ]
+}

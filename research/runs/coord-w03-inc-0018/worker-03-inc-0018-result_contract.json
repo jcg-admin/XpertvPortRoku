@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "assignment_id": "XPR-W03-A0001",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "worker_id": "XPR-WORKER-03",
+  "coordinator_id": "XPR-COORD-01",
+  "authority": {
+    "id": "XPR-AUTH-0001",
+    "path": "XPR-effective-authority-base-0001.json",
+    "sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326"
+  },
+  "baseline": {
+    "id": "xpr-base-0001",
+    "library_path": "/Roku/XpertvPortRoku.7z",
+    "size_bytes": 6114635,
+    "sha256": "ac84a3ce5dfbc6eeb9d7dfdc0930535333929b3bbf82adb6fd916c9e7cc27752",
+    "git_head": "1c03939ffd9e06398843fd80c1218ef7a98b277f",
+    "git_object_format": "sha1",
+    "reachable_commits": 62,
+    "packed_objects": 1264,
+    "tracked_files": 491,
+    "checksums_verified_on_git_blobs": 448
+  },
+  "local_checkpoint": "worker-03-inc-0018",
+  "git_head": "e4e76cd7dadd772f972000f38165bc5741e66099",
+  "state": "partial_pending_coordinator_reconciliation",
+  "work_units": [
+    {
+      "id": "Q01",
+      "state": "partial; candidate operation boundaries preserved",
+      "product": "research/worker03/inc-0018/activities.json",
+      "criteria": [
+        "CC34"
+      ],
+      "evidence": [
+        "research/worker03/inc-0018/operation-regression.log"
+      ]
+    },
+    {
+      "id": "Q02",
+      "state": "historical preserved; no new builds",
+      "product": "research/worker03/inc-0018/report.rst",
+      "criteria": [
+        "CC34"
+      ],
+      "evidence": [
+        "research/worker03/inc-0018/report.rst"
+      ]
+    },
+    {
+      "id": "Q03",
+      "state": "partial; direct payload staging candidate",
+      "product": "research/worker03/inc-0018/activities.json",
+      "criteria": [
+        "CC08",
+        "CC19",
+        "CC34"
+      ],
+      "evidence": [
+        "research/worker03/inc-0018/activities.json",
+        "research/worker03/inc-0018/consumer-regression.log",
+        "research/worker03/inc-0018/direct-payload-custody-proposal.patch",
+        "research/worker03/inc-0018/evidence-manifest.json",
+        "research/worker03/inc-0018/git-gate-tests.log",
+        "research/worker03/inc-0018/green-cycle1.log",
+        "research/worker03/inc-0018/green.log",
+        "research/worker03/inc-0018/historical.log",
+        "research/worker03/inc-0018/operation-regression.log",
+        "research/worker03/inc-0018/proposal-identity.json",
+        "research/worker03/inc-0018/red.exit",
+        "research/worker03/inc-0018/red.log",
+        "research/worker03/inc-0018/report.rst",
+        "research/worker03/inc-0018/stage-red.exit",
+        "research/worker03/inc-0018/stage-red.log",
+        "research/worker03/inc-0018/test_payload_custody.py"
+      ]
+    }
+  ],
+  "parent_local_checkpoint": "worker-03-inc-0017",
+  "integrated_reference": "xpr-integrated-0029",
+  "canonical": false,
+  "limits": [
+    "Candidate only; no activation",
+    "No general TOCTOU guarantee; CLI stages twice",
+    "Full 0003 dispatch not located; known scope executed",
+    "No new originals; material transfer assigned to Coordination",
+    "X01 disabled; X02 open P0; X03 and W03-C5-04 open; no N4 integral, N5 or canonical promotion"
+  ],
+  "products": {
+    "report": "research/worker03/inc-0018/report.rst",
+    "unit_index": "research/worker03/inc-0018/activities.json",
+    "units": [
+      "research/worker03/inc-0018/activities.json",
+      "research/worker03/inc-0018/consumer-regression.log",
+      "research/worker03/inc-0018/direct-payload-custody-proposal.patch",
+      "research/worker03/inc-0018/evidence-manifest.json",
+      "research/worker03/inc-0018/git-gate-tests.log",
+      "research/worker03/inc-0018/green-cycle1.log",
+      "research/worker03/inc-0018/green.log",
+      "research/worker03/inc-0018/historical.log",
+      "research/worker03/inc-0018/operation-regression.log",
+      "research/worker03/inc-0018/proposal-identity.json",
+      "research/worker03/inc-0018/red.exit",
+      "research/worker03/inc-0018/red.log",
+      "research/worker03/inc-0018/report.rst",
+      "research/worker03/inc-0018/stage-red.exit",
+      "research/worker03/inc-0018/stage-red.log",
+      "research/worker03/inc-0018/test_payload_custody.py"
+    ],
+    "transitions": []
+  },
+  "change_counts": {
+    "add": 16,
+    "modify": 0,
+    "delete": 0
+  },
+  "status": {
+    "instruction": "XPR-COORD-W03-QUALIFICATION-0003 1.0.0",
+    "reference": "xpr-integrated-0029",
+    "parent": "worker-03-inc-0017",
+    "Q01": "partial",
+    "Q02": "partial",
+    "Q03": "partial",
+    "X01": "disabled",
+    "X02": "open_P0",
+    "X03": "open",
+    "W03_C5_04": "open",
+    "tests": {
+      "state": "partial_candidate",
+      "first_red_failures": 2,
+      "first_red_pass": 4,
+      "first_green": 6,
+      "second_red_failures": 1,
+      "final_green": 7,
+      "historical_pass": 54,
+      "consumer_pass": 8,
+      "operation_pass": 5,
+      "total_final_pass": 74
+    },
+    "workspace": {
+      "active": 988,
+      "activities": 12,
+      "candidate": "not_activated"
+    },
+    "originals": {
+      "historical_required": 287,
+      "verified_by_prior_receipts": 250,
+      "remaining": 37
+    },
+    "PE": {
+      "Roslyn_profiles_preserved": 4,
+      "MSBuild_profiles_preserved": 4,
+      "MSBuild_builds_preserved": 8,
+      "CIL_matches_preserved": 682,
+      "new_builds": 0
+    },
+    "backlog": {
+      "BLD-01": {
+        "state": "partial_candidate",
+        "operation_regression": 5,
+        "new_license_and_availability_contracts": 2
+      },
+      "BLD-02": {
+        "state": "partial_candidate",
+        "first_red_failures": 2,
+        "first_red_pass": 4,
+        "first_green": 6,
+        "second_red_failures": 1,
+        "final_green": 7,
+        "historical_pass": 54,
+        "consumer_pass": 8,
+        "operation_pass": 5,
+        "total_final_pass": 74
+      },
+      "BLD-03": {
+        "historical_verified": 250,
+        "remaining": 37,
+        "exact_notices_pending": 6,
+        "new_originals": 0
+      },
+      "BLD-04": {
+        "state": "transfer_by_coordination",
+        "priority": 30,
+        "new_originals": 0,
+        "new_renders": 0,
+        "new_sphinx_builds": 0
+      }
+    }
+  }
+}

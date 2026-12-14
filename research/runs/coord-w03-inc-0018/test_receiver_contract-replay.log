@@ -1,0 +1,11 @@
+test_proposed_gate_before_double (__main__.CompositionContract.test_proposed_gate_before_double) ... ok
+test_no_positive_receipt_for_inconsistent_count (__main__.ReceiverContract.test_no_positive_receipt_for_inconsistent_count) ... ok
+test_nominal_fixture_and_real_inventory (__main__.ReceiverContract.test_nominal_fixture_and_real_inventory) ... ok
+test_reject_count (__main__.ReceiverContract.test_reject_count) ... ok
+test_reject_duplicate_reverse_membership (__main__.ReceiverContract.test_reject_duplicate_reverse_membership) ... ok
+test_reject_inverse_membership (__main__.ReceiverContract.test_reject_inverse_membership) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK
