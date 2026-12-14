@@ -1,0 +1,11 @@
+{
+  "reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "state": "proposal_only",
+  "path": "doc/channel/admission-negative-qualification.rst",
+  "before": null,
+  "after": {
+    "sha256": "b03e112a5b341048f963c6f47acab0f68e220a7e01822feef70b7199819c611e",
+    "size": 5290
+  },
+  "index_change": "not_proposed_without_adjudication"
+}

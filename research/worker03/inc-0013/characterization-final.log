@@ -1,0 +1,40 @@
+test_duplicate_json_keys_boundary (__main__.A02.test_duplicate_json_keys_boundary) ... ok
+test_explicit_separation_and_scope_candidate (__main__.A02.test_explicit_separation_and_scope_candidate) ... ok
+test_invalid_json_after_digest (__main__.A02.test_invalid_json_after_digest) ... ok
+test_missing_authority_file_no_effect (__main__.A02.test_missing_authority_file_no_effect) ... ok
+test_normal_entry_gate_composition_with_pending_operation (__main__.A02.test_normal_entry_gate_composition_with_pending_operation) ... ok
+test_normal_install_scope_not_bound_at_core (__main__.A02.test_normal_install_scope_not_bound_at_core) ... ok
+test_other_lot_and_wrong_profile_precede_version (__main__.A02.test_other_lot_and_wrong_profile_precede_version) ... ok
+test_private_receipt_rejects_tampered_bytes_with_fixed_digest (__main__.A02.test_private_receipt_rejects_tampered_bytes_with_fixed_digest) ... ok
+test_proposal_decisions_do_not_grant_activation (__main__.A02.test_proposal_decisions_do_not_grant_activation) ... ok
+test_activation_interval_executable_swap_observed_by_double (__main__.A03.test_activation_interval_executable_swap_observed_by_double) ... ok
+test_audit_permission_change_after_digest (__main__.A03.test_audit_permission_change_after_digest) ... ok
+test_directory_rename_after_open_pins_descriptor (__main__.A03.test_directory_rename_after_open_pins_descriptor) ... ok
+test_mutation_during_descriptor_read_rejected (__main__.A03.test_mutation_during_descriptor_read_rejected) ... ok
+test_stage_after_copy_isolated_from_source_replacement (__main__.A03.test_stage_after_copy_isolated_from_source_replacement) ... ok
+test_symlink_substituted_after_path_check_rejected (__main__.A03.test_symlink_substituted_after_path_check_rejected) ... ok
+test_verify_to_use_path_swap_is_not_pinned (__main__.A03.test_verify_to_use_path_swap_is_not_pinned) ... ok
+test_authorities (__main__.A04.test_authorities) ... ok
+test_duplicate_notice (__main__.A04.test_duplicate_notice) ... ok
+test_generic_notice_not_a_version_specific_reference (__main__.A04.test_generic_notice_not_a_version_specific_reference) ... ok
+test_generic_package_notice_substituted (__main__.A04.test_generic_package_notice_substituted) ... ok
+test_missing_pending (__main__.A04.test_missing_pending) ... ok
+test_version_substitution (__main__.A04.test_version_substitution) ... ok
+test_wtfpl_not_mit (__main__.A04.test_wtfpl_not_mit) ... ok
+test_duplicate_dotnet_receipt (__main__.A05.test_duplicate_dotnet_receipt) ... ok
+test_duplicate_original (__main__.A05.test_duplicate_original) ... ok
+test_exact_population (__main__.A05.test_exact_population) ... ok
+test_missing_from_lot (__main__.A05.test_missing_from_lot) ... ok
+test_wrong_receipt (__main__.A05.test_wrong_receipt) ... ok
+test_duplicate_entry_boundary (__main__.A06.test_duplicate_entry_boundary) ... ok
+test_hash_absent_never_verified (__main__.A06.test_hash_absent_never_verified) ... ok
+test_invalid_path_has_failed_status (__main__.A06.test_invalid_path_has_failed_status) ... ok
+test_partial_mixed_truncated (__main__.A06.test_partial_mixed_truncated) ... ok
+test_report_no_overwrite (__main__.A06.test_report_no_overwrite) ... ok
+test_unexpected_file_boundary (__main__.A06.test_unexpected_file_boundary) ... ok
+test_manifest_differential_negatives (__main__.A07.test_manifest_differential_negatives) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 4.589s
+
+OK

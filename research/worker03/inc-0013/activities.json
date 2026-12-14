@@ -1,0 +1,70 @@
+{
+  "assignment": "XPR-W03-A0001",
+  "activities": {
+    "A01": {
+      "state": "recovered",
+      "evidence": [
+        "A01-state.json",
+        "recovery.json",
+        "bld07-active.log"
+      ]
+    },
+    "A02": {
+      "characterizations": 9,
+      "evidence": [
+        "characterization-final.log",
+        "qualification.py",
+        "negative-controls-proposal.patch"
+      ],
+      "boundary": "synthetic documents and doubles; scope model not integrated"
+    },
+    "A03": {
+      "characterizations": 7,
+      "evidence": [
+        "characterization-final.log",
+        "candidate-red.log",
+        "candidate-green.log"
+      ],
+      "boundary": "deterministic intervals, no hostile concurrency guarantee"
+    },
+    "A04": {
+      "characterizations": 7,
+      "evidence": [
+        "A04-license-matrix.json"
+      ],
+      "boundary": "six exact notices pending"
+    },
+    "A05": {
+      "characterizations": 5,
+      "evidence": [
+        "A05-remaining-distributions.json"
+      ],
+      "boundary": "37 without verified receipt, no acquisition"
+    },
+    "A06": {
+      "characterizations": 6,
+      "evidence": [
+        "characterization-final.log",
+        "negative-controls-proposal.patch"
+      ],
+      "boundary": "actual receiver; no extraction qualification"
+    },
+    "A07": {
+      "characterizations": 1,
+      "evidence": [
+        "characterization-final.log",
+        "source-identities.json"
+      ],
+      "boundary": "Git recovery and differential manifest verified independently outside commit"
+    }
+  },
+  "characterizations": 35,
+  "candidate_contracts": 7,
+  "red_failures": 6,
+  "regressions": 54,
+  "active_workspace_records": 988,
+  "policy_changed": false,
+  "admission_granted": false,
+  "originals_reacquired": false,
+  "new_builds": 0
+}
