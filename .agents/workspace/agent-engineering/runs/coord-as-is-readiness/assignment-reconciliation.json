@@ -1,0 +1,62 @@
+{
+  "source_control": ".agents/workspace/portal-api/runs/coord-portal-consolidation/worker-control.json",
+  "source_revision": "6a3ea764ac095b48ea7c70e9cd8f7f3a632a0403",
+  "contracts": [
+    {
+      "worker": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+      "archive": "xpr-worker-01-continuity-inputs.zip",
+      "archive_sha256": "b07e3213e55f769db4838ecada5c9532efb1e6c3ffee41bad9c071065d28453e",
+      "member": "XPR-W01-A0001-assignment.json",
+      "units": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "control_revision": "6a3ea764ac095b48ea7c70e9cd8f7f3a632a0403",
+      "receipt_as_of_control": "inc-0020",
+      "latest_worker_state": "requires_current_reconciliation"
+    },
+    {
+      "worker": "XPR-WORKER-02",
+      "assignment": "XPR-W02-A0001",
+      "sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+      "archive": "xpr-worker-02-continuity-inputs.zip",
+      "archive_sha256": "c67ce6a581d8cb6e6f644496a5b318815682dd0f002a6ea03b99b8d6a6a83084",
+      "member": "XPR-W02-A0001-assignment.json",
+      "units": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "control_revision": "6a3ea764ac095b48ea7c70e9cd8f7f3a632a0403",
+      "receipt_as_of_control": "inc-0018",
+      "latest_worker_state": "requires_current_reconciliation"
+    },
+    {
+      "worker": "XPR-WORKER-03",
+      "assignment": "XPR-W03-A0001",
+      "sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+      "archive": "xpr-worker-03-continuity-inputs.zip",
+      "archive_sha256": "5f95e406f797ac9c10d220f738d029c92ba0f259adb1035da256f05bc78ac4be",
+      "member": "XPR-W03-A0001-assignment.json",
+      "units": [
+        "Q01",
+        "Q02",
+        "Q03"
+      ],
+      "control_revision": "6a3ea764ac095b48ea7c70e9cd8f7f3a632a0403",
+      "receipt_as_of_control": "inc-0018",
+      "latest_worker_state": "requires_current_reconciliation"
+    }
+  ],
+  "coverage_count": 13,
+  "new_assignments": 0,
+  "ownership_changed": false,
+  "warning": "Contratos originales verificados; no se presume que recepciones o instrucciones posteriores estén conciliadas."
+}

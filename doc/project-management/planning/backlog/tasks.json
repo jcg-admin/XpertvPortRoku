@@ -1,0 +1,1078 @@
+{
+  "version": "0.1.0",
+  "scope": "refinement_only",
+  "pbi_source": "doc/project-management/planning/backlog/product-backlog.json",
+  "items": [
+    {
+      "id": "XPR-TSK-ASIS-R01-01",
+      "pbi_id": "XPR-PBI-ASIS-R01",
+      "title": "Conciliar señales de reinicio/atraso en HLS",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Matriz señal, ventana, consumidor y casos acreditados; conservar indistinguibilidad cuando proceda.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R01-02",
+      "pbi_id": "XPR-PBI-ASIS-R01",
+      "title": "Delimitar cobertura de recuperación HLS",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-R01-01"
+      ],
+      "acceptance": [
+        "Identificar escenarios no acreditados y criterios discriminantes, sin umbrales arbitrarios.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R02-01",
+      "pbi_id": "XPR-PBI-ASIS-R02",
+      "title": "Conciliar intento, propietario y respuesta Bridge",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Relacionar RetireVodSelection, respuesta tardía, host cambiado y generaciones con F11–F13, F17 y F19.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R02-02",
+      "pbi_id": "XPR-PBI-ASIS-R02",
+      "title": "Documentar intención de seek y parada",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-R02-01"
+      ],
+      "acceptance": [
+        "Distinguir playing, consumo/restauración de intención, STOP y sucesor; cambios de protocolo reservados.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R03-01",
+      "pbi_id": "XPR-PBI-ASIS-R03",
+      "title": "Mapear propiedad y ciclo del transporte TS",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Listener, cliente, origen, cancelación, cierre y recursos con referencias F05–F10.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R03-02",
+      "pbi_id": "XPR-PBI-ASIS-R03",
+      "title": "Identificar límites de señalización y transporte",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-R03-01"
+      ],
+      "acceptance": [
+        "Integridad HTTP/TS, PMT, continuidad, HTTPS y cabeceras; distinguir procesamiento de entrega física.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R04-01",
+      "pbi_id": "XPR-PBI-ASIS-R04",
+      "title": "Conciliar ventanas Range y PTS",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Vincular tamaño, identidad de entidad, discontinuidades y estimación parcial con sus pruebas.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R04-02",
+      "pbi_id": "XPR-PBI-ASIS-R04",
+      "title": "Documentar temporales y cancelación de duración",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-R04-01"
+      ],
+      "acceptance": [
+        "Mapear nodo/generación, inicio, resultado y retiro; no declarar duración exacta de muestra parcial.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-01",
+      "pbi_id": "XPR-PBI-ASIS-R05",
+      "title": "Conciliar inventario y selección de pistas",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Cruzar F15–F18 con identidad, PID, ordinal, productor, idioma y preferencia.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-02",
+      "pbi_id": "XPR-PBI-ASIS-R05",
+      "title": "Documentar transición entre variantes y regreso directo",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-R05-01"
+      ],
+      "acceptance": [
+        "Separar estados internos, Video, selección manual, posición, eventos retirados y audio efectivamente reproducido.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D01-01",
+      "pbi_id": "XPR-PBI-ASIS-D01",
+      "title": "Reconciliar población histórica de métodos",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Preservar identificación artefacto/token/firma/CIL, 130 L5 y 34 L6 sin inferir equivalencia por compilación.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D01-02",
+      "pbi_id": "XPR-PBI-ASIS-D01",
+      "title": "Clasificar evidencia residual de métodos",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-D01-01"
+      ],
+      "acceptance": [
+        "Separar pruebas portables, privadas y nativas; no repetir poblaciones acreditadas ni promover L6 sin evidencia.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D02-01",
+      "pbi_id": "XPR-PBI-ASIS-D02",
+      "title": "Mapear contrato Bridge de solicitud y retiro",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Contrastar HandleSession, SID, generación y STOP con eventos de Roku y resultados retenidos.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D02-02",
+      "pbi_id": "XPR-PBI-ASIS-D02",
+      "title": "Documentar propietarios, transporte y cierre",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-D02-01"
+      ],
+      "acceptance": [
+        "Separar admisión, efecto lógico, finalización y liberación; no modificar protocolo.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D03-01",
+      "pbi_id": "XPR-PBI-ASIS-D03",
+      "title": "Inventariar funciones multimedia de Bridge",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Localizar selección y mapeo de pistas, FFmpeg, encoders, HLS y recursos; distinguir transcodificación de remuxing.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D03-02",
+      "pbi_id": "XPR-PBI-ASIS-D03",
+      "title": "Conciliar evidencia de audio y alternativas",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-D03-01"
+      ],
+      "acceptance": [
+        "Identificar seis pistas históricas, idiomas, fallback, cancelación y límites nativos; no retirar Bridge.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D04-01",
+      "pbi_id": "XPR-PBI-ASIS-D04",
+      "title": "Documentar autoridad y admisión del Installer",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Revisar selección, descargas, ZIP/DEFLATE, identidad, fail-closed y temporales; conservar oráculos 350 y 42 según su revisión.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D04-02",
+      "pbi_id": "XPR-PBI-ASIS-D04",
+      "title": "Documentar instalación y configuración actual",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-D04-01"
+      ],
+      "acceptance": [
+        "Separar actualizador ZIP, instalación y OTA de kit; no instalar, no escanear redes ni activar actualización real.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D05-01",
+      "pbi_id": "XPR-PBI-ASIS-D05",
+      "title": "Mapear propiedad STA y ciclo de formularios",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Relacionar Main, inicialización, colas, delegados y cierre con las obligaciones nativas.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-D05-02",
+      "pbi_id": "XPR-PBI-ASIS-D05",
+      "title": "Clasificar utilidad de pruebas Desktop",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-D05-01"
+      ],
+      "acceptance": [
+        "Conservar arneses nativos mientras se evalúa AS-IS; identificar dependencias y criterios sin ejecutar EXE originales.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-01",
+      "pbi_id": "XPR-PBI-ASIS-Q01",
+      "title": "Conciliar aprovisionamiento y autorización por operación",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Trazar lock, inventario, identidad y consumo; no activar ni instalar por una comprobación.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-02",
+      "pbi_id": "XPR-PBI-ASIS-Q01",
+      "title": "Mapear staging, custodia y recuperación",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-Q01-01"
+      ],
+      "acceptance": [
+        "Identificar consumidores directos/CLI, copias, fallas de etapa y límites de recursos; preservar contratos históricos.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-01",
+      "pbi_id": "XPR-PBI-ASIS-Q02",
+      "title": "Conciliar revisiones y perfiles históricos",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Relacionar exacta 9b99313 y cinco artefactos por perfil con evidencia recuperable.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-02",
+      "pbi_id": "XPR-PBI-ASIS-Q02",
+      "title": "Delimitar brechas de construcción actual",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-Q02-01"
+      ],
+      "acceptance": [
+        "Separar build histórico, candidato y ZIP futuro; no afirmar reproducción actual sin evidencia.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-01",
+      "pbi_id": "XPR-PBI-ASIS-Q03",
+      "title": "Conciliar regresiones y discrepancias transversales",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "XML, estructura, recursos, transportes, aislamiento y activación legacy; reproducir sólo controles afectados.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-02",
+      "pbi_id": "XPR-PBI-ASIS-Q03",
+      "title": "Preparar cualificación de Sphinx y PlantUML",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-Q03-01"
+      ],
+      "acceptance": [
+        "Verificar insumos X02 exactos y plan de render; no confundir presencia de fuente con render válido.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-C01-01",
+      "pbi_id": "XPR-PBI-ASIS-C01",
+      "title": "Reconciliar custodia vigente de Workers",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Obtener originales actuales, validar SHA, HEAD/padre, Assignment y Ownership; no asumir reportes posteriores.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-C02-01",
+      "pbi_id": "XPR-PBI-ASIS-C02",
+      "title": "Conciliar NET y SEM con baseline",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Matriz de admisión, renovación, OTA, destino y efecto; evidencia y brechas por revisión.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-C03-01",
+      "pbi_id": "XPR-PBI-ASIS-C03",
+      "title": "Cerrar cualificación documental",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [],
+      "acceptance": [
+        "Verificar referencias, render y fuentes de herramienta; declarar limitaciones y diferencias respecto al AS-IS.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-C04-01",
+      "pbi_id": "XPR-PBI-ASIS-C04",
+      "title": "Adjudicar suficiencia AS-IS",
+      "type": "qualification",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-C02-01",
+        "XPR-TSK-ASIS-C03-01",
+        "XPR-TSK-ASIS-R01-02",
+        "XPR-TSK-ASIS-R02-02",
+        "XPR-TSK-ASIS-R03-02",
+        "XPR-TSK-ASIS-R04-02",
+        "XPR-TSK-ASIS-R05-02",
+        "XPR-TSK-ASIS-D01-02",
+        "XPR-TSK-ASIS-D02-02",
+        "XPR-TSK-ASIS-D03-02",
+        "XPR-TSK-ASIS-D04-02",
+        "XPR-TSK-ASIS-D05-02",
+        "XPR-TSK-ASIS-Q01-02",
+        "XPR-TSK-ASIS-Q02-02",
+        "XPR-TSK-ASIS-Q03-02"
+      ],
+      "acceptance": [
+        "Criterios por vista y cobertura, brechas aceptadas o bloqueantes; no declarar equivalencia integral.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-C05-01",
+      "pbi_id": "XPR-PBI-ASIS-C05",
+      "title": "Elaborar TO-BE y análisis de brechas",
+      "type": "refinement",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-C04-01"
+      ],
+      "acceptance": [
+        "Sólo tras AS-IS adjudicado; distinguir capacidad conservada, adaptada o retirada y sus pruebas.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    },
+    {
+      "id": "XPR-TSK-ASIS-C06-01",
+      "pbi_id": "XPR-PBI-ASIS-C06",
+      "title": "Refinar transición y preparar contratos",
+      "type": "refinement",
+      "status": "refinement",
+      "assignee": null,
+      "authority": "not_dispatched",
+      "dependencies": [
+        "XPR-TSK-ASIS-C01-01",
+        "XPR-TSK-ASIS-C05-01"
+      ],
+      "acceptance": [
+        "Conciliar población de 91 entradas, evidencia y dependencias; propuesta de nuevos Assignments sólo si requiere autoridad distinta.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [],
+      "evidence_refs": []
+    }
+  ]
+}

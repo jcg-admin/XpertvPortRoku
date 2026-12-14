@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0",
+  "status": "candidate_not_authority",
+  "definition_of_ready": [
+    "Identidad única y PBI de referencia",
+    "Objetivo, criterio observable, fuentes y evidencia recuperables",
+    "Dependencias y precondiciones satisfechas",
+    "Assignment y Ownership vigentes verificados por Coordinación",
+    "Recursos y capacidad comprobados; bloqueo local explícito",
+    "Adjudicación Ready y alcance de escritura explícitos"
+  ],
+  "definition_of_done": [
+    "Criterios observables satisfechos o disposición explícita sin falsa aceptación",
+    "Regresión y TDD cuando aplique; independencia del evaluador",
+    "Evidencias, hashes, identidad Git, estado limpio y recuperación comprobados",
+    "RST y PlantUML actualizados cuando corresponda; límites y referencias verificados",
+    "Backlog, hallazgos, riesgos y decisiones conciliados",
+    "Adjudicación independiente; no equivale a integración, cualificación nativa o release"
+  ],
+  "hard_constraints": [
+    "No Datadog remoto",
+    "Sin publicación en catálogo oficial",
+    "Sin modificación de autoridad por una puntuación",
+    "Sin instrucciones nuevas en esta etapa"
+  ],
+  "flow": {
+    "states": [
+      "refinement",
+      "ready",
+      "in_progress",
+      "qualification",
+      "review",
+      "accepted",
+      "integrated",
+      "released"
+    ],
+    "blocked_is_local": true,
+    "wip": "Pendiente de capacidad real; no cuota arbitraria",
+    "priority_is_not_executability": true
+  }
+}

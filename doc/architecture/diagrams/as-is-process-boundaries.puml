@@ -1,0 +1,18 @@
+@startuml
+ title AS-IS — Fronteras de proceso (proyección estática)
+ participant "SceneGraph / VideoPlayer" as V
+ participant "BridgeTask" as T
+ participant "Bridge Windows" as B
+ participant "FFmpeg" as F
+ V -> T : action, payload, generation
+ T -> B : solicitud HTTP
+ B -> F : LaunchTranscode
+ B --> T : respuesta de sesión
+ T --> V : result (generation)
+ note over V,T : OnBridgeSessionResult compara nodo y generación
+No acredita procedencia del evento playing
+ V -> T : retiro / stop según estado
+ T -> B : operación stop
+ B -> F : KillActiveStream (según propietario)
+ note over B,F : Cierre y entrega física no demostrados
+@enduml

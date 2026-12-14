@@ -1,0 +1,22 @@
+@startuml
+ title AS-IS — Configuración y persistencia
+ component "OtaKitTask" as O
+ component "MainScene / OnOtaDone" as S
+ component "v4a21_saveOta" as K
+ artifact "Kit empaquetado" as P
+ artifact "Copias OTA" as A
+ database "roRegistrySection" as R
+ component "Caché activa" as C
+ component "Api_SavePreferredPortalHost" as H
+ component "CodecCache_Save" as F
+ O --> S : resultado
+ O --> K : evaluación del kit
+ K --> P : lectura base
+ K --> A : escritura / relectura
+ K --> R : marcador
+ K --> C : invalidación
+ S --> C : invalidación
+ H --> R : host preferido
+ F --> R : códecs
+ note bottom of A : Relectura no acredita atomicidad ni autenticidad
+@enduml

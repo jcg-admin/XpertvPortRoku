@@ -1,0 +1,273 @@
+{
+  "source": ".agents/workspace/agent-engineering/runs/coord-as-is-readiness/methodology-source.md",
+  "source_sha256": "8962de1011cbb31daa4c65b1f873c9ae82cf2332947ab4fdf72e82c45563aaf5",
+  "source_sections": "1–26",
+  "path_disposition": {
+    "project_manager/planning/": "doc/project-management/planning/",
+    "research/experiments/": ".agents/workspace/<domain>/experiments/",
+    "research/runs/": ".agents/workspace/<domain>/runs/",
+    "research/knowledge/": "doc/knowledge-base/",
+    "research/worker01/": "retirada progresiva; procedencia como metadato",
+    "research/worker02/": "retirada progresiva; procedencia como metadato",
+    "research/worker03/": "retirada progresiva; procedencia como metadato"
+  },
+  "activities": [
+    {
+      "id": "AIE-01",
+      "title": "Adaptar Plan-Execute-RePlan",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0006",
+      "state": "partial",
+      "disposition": "Workflow candidato; transición declarada"
+    },
+    {
+      "id": "AIE-02",
+      "title": "Definir Execution State persistente",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0006",
+      "state": "partial",
+      "disposition": "Esquema de Execution State; falta persistencia integral"
+    },
+    {
+      "id": "AIE-03",
+      "title": "Construir grafo de dependencias",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0004",
+      "state": "partial",
+      "disposition": "Grafo PBI y precondiciones declaradas"
+    },
+    {
+      "id": "AIE-04",
+      "title": "Cualificar selección de tareas Ready",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0004",
+      "state": "partial",
+      "disposition": "Filtro declarativo; autoridad externa pendiente"
+    },
+    {
+      "id": "AIE-05",
+      "title": "Adaptar Context Engineering",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0005",
+      "state": "partial",
+      "disposition": "Contexto común y capas de contexto propuestas"
+    },
+    {
+      "id": "AIE-06",
+      "title": "Diseñar Task Context Package",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0005",
+      "state": "partial",
+      "disposition": "Paquete de contexto de refinamiento, sin autoridad"
+    },
+    {
+      "id": "AIE-07",
+      "title": "Implementar carga progresiva de Skills",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0005",
+      "state": "planned",
+      "disposition": "Catálogo de Skills existente; carga efectiva pendiente"
+    },
+    {
+      "id": "AIE-08",
+      "title": "Conciliar Skills con prácticas Superpowers",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0005",
+      "state": "planned",
+      "disposition": "Conciliación selectiva con Superpowers pendiente"
+    },
+    {
+      "id": "AIE-09",
+      "title": "Formalizar herramientas y esquemas",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0003",
+      "state": "partial",
+      "disposition": "Herramientas y esquemas locales; no sistema completo"
+    },
+    {
+      "id": "AIE-10",
+      "title": "Consolidar Evaluator-Optimizer",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0007",
+      "state": "partial",
+      "disposition": "Verificación independiente y reglas de aceptación"
+    },
+    {
+      "id": "AIE-11",
+      "title": "Convertir hallazgos en PBI",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0007",
+      "state": "partial",
+      "disposition": "PBI y hallazgos vinculados; conversión general pendiente"
+    },
+    {
+      "id": "AIE-12",
+      "title": "Formalizar Compact y Handoff",
+      "priority": "P0",
+      "pbi_id": "XPR-PLN-PBI-0008",
+      "state": "partial",
+      "disposition": "Custodia Git existente; contrato integral pendiente"
+    },
+    {
+      "id": "AIE-13",
+      "title": "Registrar trazas de ejecución",
+      "priority": "P1",
+      "pbi_id": "XPR-PLN-PBI-0010",
+      "state": "planned",
+      "disposition": "Trazas JSONL operativas pendientes"
+    },
+    {
+      "id": "AIE-14",
+      "title": "Construir Knowledge Index",
+      "priority": "P1",
+      "pbi_id": "XPR-PLN-PBI-0011",
+      "state": "implemented_local",
+      "disposition": "Knowledge Index existente, comprobar regeneración"
+    },
+    {
+      "id": "AIE-15",
+      "title": "Construir Knowledge Graph",
+      "priority": "P1",
+      "pbi_id": "XPR-PLN-PBI-0011",
+      "state": "planned",
+      "disposition": "Grafo relacional semántico pendiente"
+    },
+    {
+      "id": "AIE-16",
+      "title": "Evaluar recuperación semántica RAG",
+      "priority": "P1",
+      "pbi_id": "XPR-PLN-PBI-0011",
+      "state": "experimental",
+      "disposition": "RAG requiere comparación con recuperación exacta"
+    },
+    {
+      "id": "AIE-17",
+      "title": "Construir Experience Repository",
+      "priority": "P1",
+      "pbi_id": "XPR-PLN-PBI-0011",
+      "state": "planned",
+      "disposition": "Índice de experiencias sin duplicar evidencias"
+    },
+    {
+      "id": "AIE-18",
+      "title": "Definir métricas de valor y aprendizaje",
+      "priority": "P1",
+      "pbi_id": "XPR-PLN-PBI-0010",
+      "state": "planned",
+      "disposition": "Métricas de valor y aprendizaje sin recompensa fija"
+    },
+    {
+      "id": "AIE-19",
+      "title": "Cualificar workflows mediante benchmarking",
+      "priority": "P1",
+      "pbi_id": "XPR-PLN-PBI-0012",
+      "state": "planned",
+      "disposition": "Benchmarking de workflows pendiente"
+    },
+    {
+      "id": "AIE-20",
+      "title": "Evaluar Ablation Studies",
+      "priority": "P1",
+      "pbi_id": "XPR-PLN-PBI-0012",
+      "state": "planned",
+      "disposition": "Ablation Studies pendientes"
+    },
+    {
+      "id": "AIE-21",
+      "title": "Evaluar planificación simbólica avanzada",
+      "priority": "P2",
+      "pbi_id": "XPR-PLN-PBI-0013",
+      "state": "experimental",
+      "disposition": "PDDL avanzado sólo si grafo insuficiente"
+    },
+    {
+      "id": "AIE-22",
+      "title": "Evaluar políticas aprendidas de selección",
+      "priority": "P2",
+      "pbi_id": "XPR-PLN-PBI-0013",
+      "state": "experimental",
+      "disposition": "Políticas aprendidas después de datos comparables"
+    },
+    {
+      "id": "AIE-23",
+      "title": "Evaluar exploración y explotación adaptativa",
+      "priority": "P2",
+      "pbi_id": "XPR-PLN-PBI-0013",
+      "state": "experimental",
+      "disposition": "Exploración y explotación sin cuota fija"
+    },
+    {
+      "id": "AIE-24",
+      "title": "Evaluar optimización experimental de Skills",
+      "priority": "P2",
+      "pbi_id": "XPR-PLN-PBI-0013",
+      "state": "experimental",
+      "disposition": "Optimización de Skills con adjudicación"
+    }
+  ],
+  "tools_proposed": [
+    "get_ready_tasks",
+    "get_task_context",
+    "validate_task",
+    "update_task_state",
+    "validate_dependencies",
+    "register_evidence",
+    "validate_completion",
+    "create_handoff",
+    "verify_handoff",
+    "generate_worker_view",
+    "reconcile_backlog",
+    "calculate_flow_metrics"
+  ],
+  "experiments": [
+    {
+      "id": "EXP-01",
+      "comparison": "Instrucciones extensas vs Skills",
+      "state": "proposed_not_run"
+    },
+    {
+      "id": "EXP-02",
+      "comparison": "Contexto completo vs seleccionado",
+      "state": "proposed_not_run"
+    },
+    {
+      "id": "EXP-03",
+      "comparison": "Plan estático vs RePlan",
+      "state": "proposed_not_run"
+    },
+    {
+      "id": "EXP-04",
+      "comparison": "Textual vs relacional",
+      "state": "proposed_not_run"
+    },
+    {
+      "id": "EXP-05",
+      "comparison": "Selección manual vs determinista",
+      "state": "proposed_not_run"
+    },
+    {
+      "id": "EXP-06",
+      "comparison": "Autoverificación vs independiente",
+      "state": "proposed_not_run"
+    },
+    {
+      "id": "EXP-07",
+      "comparison": "Handoff narrativo vs estructurado",
+      "state": "proposed_not_run"
+    },
+    {
+      "id": "EXP-08",
+      "comparison": "Secuencial vs concurrente",
+      "state": "proposed_not_run"
+    }
+  ],
+  "guardrails": [
+    "Prohibido conectar Datadog; observabilidad local",
+    "LLM no autentica ni concede autoridad",
+    "No entrenar LLM, RL productivo, fine-tuning, GraphRAG obligatorio ni autoevolución",
+    "No registrar razonamiento privado; sólo decisiones y resultados observables",
+    "No maximizar conteo de pruebas, commits o tareas",
+    "No repetir trabajo aceptado sin nueva hipótesis adjudicada",
+    "Roles, Skills y Tools no amplían Ownership"
+  ]
+}

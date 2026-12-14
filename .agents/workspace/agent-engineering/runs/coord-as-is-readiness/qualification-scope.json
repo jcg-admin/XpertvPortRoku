@@ -1,0 +1,17 @@
+{
+  "additional_anchor_occurrences_verified": 35,
+  "new_intake_contracts": 17,
+  "global_suite": "interrupted_by_timeout",
+  "completed_before_timeout": 39,
+  "global_suite_terminal_summary": false,
+  "new_TDD_red_green_claim": false,
+  "native_execution": "not_executed",
+  "sphinx_build": "not_executed",
+  "plantuml_render": "not_executed",
+  "worker_dispatches": 0,
+  "authority_changes": 0,
+  "notes": [
+    "Publication test_read_only had no terminal result in this run. No external Git publication attempted.",
+    "AS-IS remains candidate; static coverage does not certify native behavior."
+  ]
+}

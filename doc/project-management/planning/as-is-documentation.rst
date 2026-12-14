@@ -29,3 +29,17 @@ experimentar si es necesario, preservar, actualizar RST y PlantUML,
 conciliar backlog y registros, verificar y versionar. Distinguir
 observación estática, resultado reproducido, inferencia y pendiente.
 Una investigación comunicada solo en chat no satisface el cierre.
+
+Preparación de asignaciones
+---------------------------
+
+La segunda elaboración describe nueve vistas en
+:doc:`/architecture/as-is-views`. Se recuperaron los tres contratos
+originales y se preparó una población de refinamiento que referencia
+sus trece unidades. Los controles anteriores permanecen vigentes en sus
+revisiones; los reportes posteriores requieren recepción y conciliación.
+El backlog no equivale a un despacho. Se prepara documentación y
+cualificación con tareas independientes; las obligaciones residuales
+se refinan con Plan-Execute-RePlan. La adjudicación AS-IS, el render y
+los controles nativos aún no están cerrados; el diseño TO-BE y la
+retirada de componentes se condicionan a esa adjudicación.

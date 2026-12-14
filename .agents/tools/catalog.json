@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "source_revision": "65578b513b4dec51cf73d7374b6b7ca6745c852a",
   "status": "candidate_inventory",
   "tools": [
@@ -578,6 +578,12 @@
       "purpose": "Verificación BLD07, manifiestos e identidades",
       "disposition": "relocated_candidate",
       "sha256": "c990eead74c2ac01efbbb690c88d38209c1c0ad03760d945298eac8b5d156ea2"
+    },
+    {
+      "path": ".agents/tools/work_intake.py",
+      "purpose": "Preparación de PBI, tareas y contexto de sólo lectura",
+      "disposition": "candidate_17_contracts_pass_no_authority",
+      "sha256": "8e89580a8224ef8e2a79d3f61d6998a1f744e7e9f24ae754bbe1049986861d92"
     }
   ]
 }

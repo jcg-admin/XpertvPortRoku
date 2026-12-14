@@ -1,0 +1,867 @@
+{
+  "version": "0.1.0",
+  "scope": "as_is_and_transition_refinement_not_product_complete",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "parent": "6a3ea764ac095b48ea7c70e9cd8f7f3a632a0403",
+  "epics": [
+    {
+      "id": "XPR-EPIC-ASIS",
+      "title": "Conocimiento y cualificación de la arquitectura existente"
+    }
+  ],
+  "features": [
+    {
+      "id": "XPR-FEAT-ASIS-ROKU",
+      "epic_id": "XPR-EPIC-ASIS",
+      "title": "Canal y multimedia actuales"
+    },
+    {
+      "id": "XPR-FEAT-ASIS-DESKTOP",
+      "epic_id": "XPR-EPIC-ASIS",
+      "title": "Desktop actual"
+    },
+    {
+      "id": "XPR-FEAT-ASIS-BUILD",
+      "epic_id": "XPR-EPIC-ASIS",
+      "title": "Construcción y calidad"
+    },
+    {
+      "id": "XPR-FEAT-ASIS-CROSS",
+      "epic_id": "XPR-EPIC-ASIS",
+      "title": "Coordinación transversal y preparación de transición"
+    }
+  ],
+  "items": [
+    {
+      "id": "XPR-PBI-ASIS-R01",
+      "feature_id": "XPR-FEAT-ASIS-ROKU",
+      "type": "qualification",
+      "title": "HLS: reinicio frente a atraso",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Roku Engineering",
+      "candidate_worker": "XPR-WORKER-01",
+      "assignment_ref": "XPR-W01-A0001",
+      "unit_ref": "R01",
+      "source_ids": [
+        "RKU-04"
+      ],
+      "priority": "P0",
+      "objective": "Conciliar el AS-IS y la evidencia existente de R01; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Contrastar señales disponibles; preservar ventanas y producir casos discriminantes o demostrar indistinguibilidad. No introducir umbrales arbitrarios.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-BEHAVIOR"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/player-integration.rst",
+        "doc/architecture/session-race.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-R02",
+      "feature_id": "XPR-FEAT-ASIS-ROKU",
+      "type": "qualification",
+      "title": "Cancelación anterior al SID",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Roku Engineering",
+      "candidate_worker": "XPR-WORKER-01",
+      "assignment_ref": "XPR-W01-A0001",
+      "unit_ref": "R02",
+      "source_ids": [
+        "RKU-01",
+        "RKU-02"
+      ],
+      "priority": "P0",
+      "objective": "Conciliar el AS-IS y la evidencia existente de R02; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Reproducir retirada de solicitud pendiente, respuesta tardía, nuevo productor y host cambiado; no emitir una parada global como sustituto de identidad; cualquier cambio de protocolo requiere coordinación con Worker-02.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-BEHAVIOR"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/player-integration.rst",
+        "doc/architecture/session-race.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-R03",
+      "feature_id": "XPR-FEAT-ASIS-ROKU",
+      "type": "qualification",
+      "title": "Ciclo de vida del proxy MPEG-TS",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Roku Engineering",
+      "candidate_worker": "XPR-WORKER-01",
+      "assignment_ref": "XPR-W01-A0001",
+      "unit_ref": "R03",
+      "source_ids": [
+        "RKU-02",
+        "RKU-04"
+      ],
+      "priority": "P0",
+      "objective": "Conciliar el AS-IS y la evidencia existente de R03; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Revisar propiedad de listener/cliente/origen, cierre, cancelación, límites, integridad HTTP/TS y redirecciones sin fuga de cabeceras; pruebas con dobles y datos propios, separar límites del runtime Roku.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-SECURITY"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/session-race.rst",
+        "doc/project-management/planning/as-is-documentation.rst",
+        "doc/requirements/portal-trust.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-R04",
+      "feature_id": "XPR-FEAT-ASIS-ROKU",
+      "type": "qualification",
+      "title": "Duración VOD y temporales",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Roku Engineering",
+      "candidate_worker": "XPR-WORKER-01",
+      "assignment_ref": "XPR-W01-A0001",
+      "unit_ref": "R04",
+      "source_ids": [
+        "RKU-04"
+      ],
+      "priority": "P1",
+      "objective": "Conciliar el AS-IS y la evidencia existente de R04; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Caracterizar Range, tamaño, identidad de entidad, PTS, discontinuidades, temporales y cancelación; validar nodo/generación. No afirmar duración exacta de muestras parciales.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-DATA",
+        "ASIS-VIEW-BEHAVIOR"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/player-integration.rst",
+        "doc/architecture/portal-api/ota-session.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-R05",
+      "feature_id": "XPR-FEAT-ASIS-ROKU",
+      "type": "qualification",
+      "title": "Selector y transición de reproducción",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Roku Engineering",
+      "candidate_worker": "XPR-WORKER-01",
+      "assignment_ref": "XPR-W01-A0001",
+      "unit_ref": "R05",
+      "source_ids": [
+        "RKU-01",
+        "RKU-03"
+      ],
+      "priority": "P1",
+      "objective": "Conciliar el AS-IS y la evidencia existente de R05; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Verificar selección manual, eventos viejos, cambios de variante, pistas tardías, retorno directo, posición y estados; distinguir simulación de audio real.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-LOGICAL",
+        "ASIS-VIEW-BEHAVIOR"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+        "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/current-architecture.rst",
+        "doc/architecture/player-integration.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-D01",
+      "feature_id": "XPR-FEAT-ASIS-DESKTOP",
+      "type": "qualification",
+      "title": "Conciliación y verificación semántica L5→L6",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Desktop Engineering",
+      "candidate_worker": "XPR-WORKER-02",
+      "assignment_ref": "XPR-W02-A0001",
+      "unit_ref": "D01",
+      "source_ids": [
+        "DSK-02"
+      ],
+      "priority": "P0",
+      "objective": "Conciliar el AS-IS y la evidencia existente de D01; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Disposición individual de los 130 objetivos, preservación de 34 L6, evidencia discriminante para toda promoción; identificar método histórico por artefacto, token, firma y CIL. No afirmar equivalencia integral por recompilar.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-DEVELOPMENT",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/structure-detail.rst",
+        "doc/project-management/planning/as-is-documentation.rst",
+        "doc/quality/recovery-verification.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-D02",
+      "feature_id": "XPR-FEAT-ASIS-DESKTOP",
+      "type": "qualification",
+      "title": "Bridge: sesión, HTTP y parada anterior al SID",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Desktop Engineering",
+      "candidate_worker": "XPR-WORKER-02",
+      "assignment_ref": "XPR-W02-A0001",
+      "unit_ref": "D02",
+      "source_ids": [
+        "DSK-01",
+        "DSK-03"
+      ],
+      "priority": "P0",
+      "objective": "Conciliar el AS-IS y la evidencia existente de D02; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Caracterizar solicitud aceptada sin SID visible, propiedad de generación y carreras; probar transporte local y retiro de productor sin afectar sucesor; conservar parada global heredada para consumidores autorizados. Proponer contrato coordinado con W01 antes de cambiar protocolo.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-PHYSICAL"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/network.rst",
+        "doc/architecture/session-race.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-D03",
+      "feature_id": "XPR-FEAT-ASIS-DESKTOP",
+      "type": "qualification",
+      "title": "Audio, FFmpeg, HLS y procesos",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Desktop Engineering",
+      "candidate_worker": "XPR-WORKER-02",
+      "assignment_ref": "XPR-W02-A0001",
+      "unit_ref": "D03",
+      "source_ids": [
+        "DSK-03",
+        "DSK-04"
+      ],
+      "priority": "P1",
+      "objective": "Conciliar el AS-IS y la evidencia existente de D03; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Verificar pistas efectivamente emitidas, identidad/nombres/grupos por generación, fallback, cancelación, plazo, diagnósticos, cierre de procesos y archivos; preservar seis pistas y correcciones de idioma; medios propios.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-PHYSICAL"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/network.rst",
+        "doc/architecture/session-race.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-D04",
+      "feature_id": "XPR-FEAT-ASIS-DESKTOP",
+      "type": "qualification",
+      "title": "Installer: selección, actualización simulada y transporte",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Desktop Engineering",
+      "candidate_worker": "XPR-WORKER-02",
+      "assignment_ref": "XPR-W02-A0001",
+      "unit_ref": "D04",
+      "source_ids": [
+        "DSK-01",
+        "DSK-02"
+      ],
+      "priority": "P0",
+      "objective": "Conciliar el AS-IS y la evidencia existente de D04; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Verificar recurso/versión, actualización y selección fuera de orden, configuración, errores y cancelación, respuestas cerradas y temporales; servicios locales simulados; no instalar ni OTA real ni escanear redes externas.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-DATA",
+        "ASIS-VIEW-SECURITY"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/portal-api/ota-session.rst",
+        "doc/project-management/planning/as-is-documentation.rst",
+        "doc/requirements/portal-trust.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-D05",
+      "feature_id": "XPR-FEAT-ASIS-DESKTOP",
+      "type": "qualification",
+      "title": "Windows Forms, flujos y ciclo de vida",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Desktop Engineering",
+      "candidate_worker": "XPR-WORKER-02",
+      "assignment_ref": "XPR-W02-A0001",
+      "unit_ref": "D05",
+      "source_ids": [
+        "DSK-04"
+      ],
+      "priority": "P1",
+      "objective": "Conciliar el AS-IS y la evidencia existente de D05; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Mapear hilo, cola, propietarios y cierre; probar contratos aislables y regresiones; distinguir sustitutos de ejecución nativa; plan de validación Windows aislada si no disponible. No cambiar firewall, privilegios o configuración del anfitrión.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-PHYSICAL"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/network.rst",
+        "doc/architecture/session-race.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-Q01",
+      "feature_id": "XPR-FEAT-ASIS-BUILD",
+      "type": "qualification",
+      "title": "Aprovisionamiento bloqueado y reproducible",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Build and Quality Engineering",
+      "candidate_worker": "XPR-WORKER-03",
+      "assignment_ref": "XPR-W03-A0001",
+      "unit_ref": "Q01",
+      "source_ids": [
+        "BLD-01",
+        "BLD-02",
+        "BLD-03"
+      ],
+      "priority": "P0",
+      "objective": "Conciliar el AS-IS y la evidencia existente de Q01; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Inventario efectivo; adquirir sólo versiones bloqueadas si posible; validar hashes y permisos; si no disponible registrar bloqueo sin cambiar locks.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "doc/architecture/as-is-views.rst",
+        "doc/engineering/build.rst",
+        "doc/project-management/planning/as-is-documentation.rst",
+        "doc/quality/recovery-verification.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-Q02",
+      "feature_id": "XPR-FEAT-ASIS-BUILD",
+      "type": "qualification",
+      "title": "Recuperar dos perfiles históricos por Git local",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Build and Quality Engineering",
+      "candidate_worker": "XPR-WORKER-03",
+      "assignment_ref": "XPR-W03-A0001",
+      "unit_ref": "Q02",
+      "source_ids": [
+        "BLD-02"
+      ],
+      "priority": "P0",
+      "objective": "Conciliar el AS-IS y la evidencia existente de Q02; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Recuperar revisión exacta 9b99313eb59e4a379f64b201be2e922e60f0bf67 en árbol limpio local; comparar 5 artefactos por perfil, no ejecutar EXE ni pedir red GitHub.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "doc/architecture/as-is-views.rst",
+        "doc/engineering/build.rst",
+        "doc/project-management/planning/as-is-documentation.rst",
+        "doc/quality/recovery-verification.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-Q03",
+      "feature_id": "XPR-FEAT-ASIS-BUILD",
+      "type": "qualification",
+      "title": "Regresiones transversales, referencias XML, recursos y aislamiento",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Build and Quality Engineering",
+      "candidate_worker": "XPR-WORKER-03",
+      "assignment_ref": "XPR-W03-A0001",
+      "unit_ref": "Q03",
+      "source_ids": [
+        "BLD-03",
+        "BLD-04"
+      ],
+      "priority": "P1",
+      "objective": "Conciliar el AS-IS y la evidencia existente de Q03; refinar sólo obligaciones residuales, sin reejecutar trabajo acreditado sin nueva hipótesis.",
+      "acceptance": [
+        "Registrar códigos, dependencias y diferencias esperadas; ejecutar controles disponibles; no calificar N5 integral.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-DEVELOPMENT",
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "context_paths": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "doc/architecture/as-is-views.rst",
+        "doc/architecture/structure-detail.rst",
+        "doc/engineering/build.rst",
+        "doc/project-management/planning/as-is-documentation.rst",
+        "doc/quality/recovery-verification.rst"
+      ],
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-C01",
+      "feature_id": "XPR-FEAT-ASIS-CROSS",
+      "type": "technical_enabler",
+      "title": "Conciliar recepciones y límites de Ownership",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Coordinación",
+      "candidate_worker": null,
+      "assignment_ref": null,
+      "unit_ref": null,
+      "source_ids": [],
+      "priority": "P0",
+      "objective": "Conciliar recepciones y límites de Ownership",
+      "acceptance": [
+        "Recuperar originales vigentes, verificar padres, cambios de rutas y adjudicaciones; mantener obligaciones y evidencia privada separadas."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "context_paths": [
+        "doc/architecture/as-is-views.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-C02",
+      "feature_id": "XPR-FEAT-ASIS-CROSS",
+      "type": "technical_enabler",
+      "title": "Completar Portal y fronteras de confianza",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Coordinación",
+      "candidate_worker": null,
+      "assignment_ref": null,
+      "unit_ref": null,
+      "source_ids": [],
+      "priority": "P0",
+      "objective": "Completar Portal y fronteras de confianza",
+      "acceptance": [
+        "Conciliar NET-EV01–07 y SEM01–05 con baseline; distinguir simulación de red de ejecución real."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-PHYSICAL",
+        "ASIS-VIEW-DATA",
+        "ASIS-VIEW-SECURITY"
+      ],
+      "context_paths": [
+        "doc/architecture/as-is-views.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-C03",
+      "feature_id": "XPR-FEAT-ASIS-CROSS",
+      "type": "technical_enabler",
+      "title": "Cualificar documentación y modelos AS-IS",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Coordinación",
+      "candidate_worker": null,
+      "assignment_ref": null,
+      "unit_ref": null,
+      "source_ids": [],
+      "priority": "P0",
+      "objective": "Cualificar documentación y modelos AS-IS",
+      "acceptance": [
+        "Sphinx y PlantUML con insumos exactos, revisión de renders, referencias y discrepancias; declarar pendientes nativos."
+      ],
+      "dependencies": [],
+      "views": [
+        "ASIS-VIEW-DEVELOPMENT",
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "context_paths": [
+        "doc/architecture/as-is-views.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-C04",
+      "feature_id": "XPR-FEAT-ASIS-CROSS",
+      "type": "technical_enabler",
+      "title": "Adjudicar suficiencia AS-IS",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Coordinación",
+      "candidate_worker": null,
+      "assignment_ref": null,
+      "unit_ref": null,
+      "source_ids": [],
+      "priority": "P0",
+      "objective": "Adjudicar suficiencia AS-IS",
+      "acceptance": [
+        "Revisión independiente de cobertura y brechas; determinar cuáles son límites aceptados y cuáles bloquean el diseño objetivo."
+      ],
+      "dependencies": [
+        "XPR-PBI-ASIS-C02",
+        "XPR-PBI-ASIS-C03",
+        "XPR-PBI-ASIS-R01",
+        "XPR-PBI-ASIS-R02",
+        "XPR-PBI-ASIS-R03",
+        "XPR-PBI-ASIS-R04",
+        "XPR-PBI-ASIS-R05",
+        "XPR-PBI-ASIS-D01",
+        "XPR-PBI-ASIS-D02",
+        "XPR-PBI-ASIS-D03",
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-D05",
+        "XPR-PBI-ASIS-Q01",
+        "XPR-PBI-ASIS-Q02",
+        "XPR-PBI-ASIS-Q03"
+      ],
+      "views": [
+        "ASIS-VIEW-LOGICAL",
+        "ASIS-VIEW-DEVELOPMENT",
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-PHYSICAL",
+        "ASIS-VIEW-DATA",
+        "ASIS-VIEW-BEHAVIOR",
+        "ASIS-VIEW-SECURITY",
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "context_paths": [
+        "doc/architecture/as-is-views.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-C05",
+      "feature_id": "XPR-FEAT-ASIS-CROSS",
+      "type": "technical_enabler",
+      "title": "Diseñar TO-BE y Gap Analysis",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Coordinación",
+      "candidate_worker": null,
+      "assignment_ref": null,
+      "unit_ref": null,
+      "source_ids": [],
+      "priority": "P1",
+      "objective": "Diseñar TO-BE y Gap Analysis",
+      "acceptance": [
+        "Sólo tras adjudicación AS-IS: Roku-only, sideloading ZIP, sin Datadog; evaluar sustitución de capacidades antes de retirar componentes."
+      ],
+      "dependencies": [
+        "XPR-PBI-ASIS-C04"
+      ],
+      "views": [
+        "ASIS-VIEW-LOGICAL",
+        "ASIS-VIEW-PHYSICAL",
+        "ASIS-VIEW-BUILD"
+      ],
+      "context_paths": [
+        "doc/architecture/as-is-views.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    },
+    {
+      "id": "XPR-PBI-ASIS-C06",
+      "feature_id": "XPR-FEAT-ASIS-CROSS",
+      "type": "technical_enabler",
+      "title": "Conciliar backlog de transición y Assignments",
+      "state": "refinement",
+      "authorization": "not_dispatched",
+      "assignee": null,
+      "candidate_role": "Coordinación",
+      "candidate_worker": null,
+      "assignment_ref": null,
+      "unit_ref": null,
+      "source_ids": [],
+      "priority": "P1",
+      "objective": "Conciliar backlog de transición y Assignments",
+      "acceptance": [
+        "Conciliar 91 entradas preliminares con evidencias y contratos; proponer nuevas autoridades si cambia Ownership; no autorizar por simple selección."
+      ],
+      "dependencies": [
+        "XPR-PBI-ASIS-C01",
+        "XPR-PBI-ASIS-C05"
+      ],
+      "views": [
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "context_paths": [
+        "doc/architecture/as-is-views.rst",
+        "doc/project-management/planning/as-is-documentation.rst"
+      ],
+      "blockers": [
+        "NO_NEW_DISPATCH"
+      ],
+      "evidence_refs": [],
+      "write_scope": []
+    }
+  ],
+  "infrastructure_pbi_refs": [
+    "XPR-PLN-PBI-0001",
+    "XPR-PLN-PBI-0002",
+    "XPR-PLN-PBI-0003",
+    "XPR-PLN-PBI-0004",
+    "XPR-PLN-PBI-0005",
+    "XPR-PLN-PBI-0006",
+    "XPR-PLN-PBI-0007",
+    "XPR-PLN-PBI-0008",
+    "XPR-PLN-PBI-0009",
+    "XPR-PLN-PBI-0010",
+    "XPR-PLN-PBI-0011",
+    "XPR-PLN-PBI-0012",
+    "XPR-PLN-PBI-0013"
+  ],
+  "source_control": ".agents/workspace/portal-api/runs/coord-portal-consolidation/worker-control.json",
+  "assignment_reconciliation": ".agents/workspace/agent-engineering/runs/coord-as-is-readiness/assignment-reconciliation.json",
+  "notes": [
+    "No se ha conciliado exhaustivamente la población preliminar de 91 entradas; se conservan las 13 unidades contractuales originales y 12 líneas de control verificadas.",
+    "C05 y C06 son trabajo futuro dependiente, no diseño TO-BE ya aprobado.",
+    "Las vistas derivadas por Worker son sugerencias de refinamiento; no son Execution Backlogs autorizados.",
+    "No hay nuevas actividades ejecutables por Workers."
+  ]
+}

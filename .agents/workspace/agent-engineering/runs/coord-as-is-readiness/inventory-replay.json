@@ -1,0 +1,14 @@
+{
+  "declarations_by_language": {
+    ".brs": 575,
+    ".cs": 90,
+    ".py": 4
+  },
+  "xml_components": 15,
+  "xml_fields": 96,
+  "xml_functions": 5,
+  "event_occurrences": 161,
+  "node_creations": 40,
+  "registry_occurrences": 23,
+  "operation_occurrences": 218
+}

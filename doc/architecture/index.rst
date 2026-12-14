@@ -18,6 +18,7 @@ materializado por esta actualización.
    architecture-classification
    current-architecture
    as-is-code-baseline
+   as-is-views
    current-flows-persistence-and-operations
    design-vocabulary
    target-architecture-and-evolution

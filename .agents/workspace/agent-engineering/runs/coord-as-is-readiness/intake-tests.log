@@ -1,0 +1,22 @@
+test_context_preserves_contract_identity (test_work_intake.IntakeTests.test_context_preserves_contract_identity) ... ok
+test_context_seven_layers (test_work_intake.IntakeTests.test_context_seven_layers) ... ok
+test_coverage (test_work_intake.IntakeTests.test_coverage) ... ok
+test_dependencies_in_context (test_work_intake.IntakeTests.test_dependencies_in_context) ... ok
+test_duplicate_unit (test_work_intake.IntakeTests.test_duplicate_unit) ... ok
+test_missing_control_line (test_work_intake.IntakeTests.test_missing_control_line) ... ok
+test_missing_task_dependency (test_work_intake.IntakeTests.test_missing_task_dependency) ... ok
+test_missing_unit (test_work_intake.IntakeTests.test_missing_unit) ... ok
+test_no_assignee (test_work_intake.IntakeTests.test_no_assignee) ... ok
+test_no_authority_from_record (test_work_intake.IntakeTests.test_no_authority_from_record) ... ok
+test_no_write_scope (test_work_intake.IntakeTests.test_no_write_scope) ... ok
+test_path_traversal (test_work_intake.IntakeTests.test_path_traversal) ... ok
+test_pbi_cycle (test_work_intake.IntakeTests.test_pbi_cycle) ... ok
+test_task_cycle (test_work_intake.IntakeTests.test_task_cycle) ... ok
+test_unknown_feature (test_work_intake.IntakeTests.test_unknown_feature) ... ok
+test_unknown_skill (test_work_intake.IntakeTests.test_unknown_skill) ... ok
+test_worker_views (test_work_intake.IntakeTests.test_worker_views) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.598s
+
+OK

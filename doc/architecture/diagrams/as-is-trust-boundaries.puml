@@ -1,0 +1,23 @@
+@startuml
+ title AS-IS — Fronteras de confianza observadas
+ node "Roku" as R {
+ component XuperTask as X
+ component BridgeTask as T
+ component TsAudioProxy as P
+ }
+ node "Servicios externos" {
+ component "Portal / configuración" as A
+ component "Origen multimedia" as M
+ }
+ node "Desktop" {
+ component Bridge as B
+ component Installer as I
+ }
+ X --> A : HTTP(S), cabeceras, certificados configurados
+ T --> B : host configurado, HTTP(S)
+ P --> M : ruta TS HTTP observada
+ I --> R : instalación ZIP / autenticación
+ note right of I : Validaciones de identidad y admisión
+No equivalen a autoridad comprobada
+ note bottom of X : No se exponen destinos, claves ni credenciales
+@enduml

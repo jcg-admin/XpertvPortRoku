@@ -1,0 +1,343 @@
+{
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "views": [
+    {
+      "id": "ASIS-VIEW-LOGICAL",
+      "title": "Vista lógica",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "Main inicia MainScene; HomeScreen administra catálogo y navegación; VideoPlayer coordina las rutas directa, proxy y Bridge. SettingsScreen conserva preferencias y prueba Bridge. XuperTask y OtaKitTask separan solicitud y actualización de kit. Los campos XML son interfaces declaradas, no contratos temporales demostrados.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+          "symbol": "Main",
+          "line": 1,
+          "sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+          "symbol": "LoadCategoriesForSection",
+          "line": 242,
+          "sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+          "symbol": "TestBridgeConnection",
+          "line": 171,
+          "sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "TryStartVod",
+          "line": 688,
+          "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+          "symbol": "XuperTask",
+          "line": 4,
+          "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6"
+        }
+      ],
+      "diagrams": [
+        "doc/architecture/diagrams/as-is-components.puml"
+      ],
+      "supporting_document": "doc/architecture/current-architecture.rst",
+      "open_obligation": "Completar asociación de eventos, consumidores y responsabilidades de cada campo."
+    },
+    {
+      "id": "ASIS-VIEW-DEVELOPMENT",
+      "title": "Vista de desarrollo",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "El canal usa 25 fuentes .brs, 15 XML y recursos empaquetados; los nombres de archivo opacos no definen paquetes lógicos. Los imports pkg:/ exponen código compartido por componentes. El inventario léxico conserva declaraciones por ruta y línea, incluyendo init repetidos en distintos componentes. No se infiere un grafo de llamadas a partir de coincidencias de nombres.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+          "symbol": "Api_OpTask",
+          "line": 135,
+          "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+          "symbol": "RunProxy",
+          "line": 4,
+          "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+          "symbol": "RunSrt",
+          "line": 4,
+          "sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206"
+        }
+      ],
+      "diagrams": [
+        "doc/architecture/diagrams/as-is-packages.puml"
+      ],
+      "supporting_document": "doc/architecture/structure-detail.rst",
+      "open_obligation": "Resolver dependencias dinámicas, consumidores indirectos y discrepancia de inventario existente."
+    },
+    {
+      "id": "ASIS-VIEW-PROCESS",
+      "title": "Vista de procesos",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "Main espera eventos de roSGScreen; las Tasks usan functionName, campos y callbacks. El control Bridge tiene operaciones asíncronas, respuesta con generación y cancelación; Bridge Windows acepta clientes, administra procesos y usa un propietario de sesión. La recepción de un evento no demuestra causalidad ni entrega nativa. Los puertos de mensajes y colas no son una única transacción.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "OnBridgeSessionResult",
+          "line": 827,
+          "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "symbol": "RunBridgeTask",
+          "line": 5,
+          "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+          "symbol": "ServeClient",
+          "line": 124,
+          "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "symbol": "AcceptLoop",
+          "line": 259,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "symbol": "KillActiveStream",
+          "line": 790,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        }
+      ],
+      "diagrams": [
+        "doc/architecture/diagrams/as-is-process-boundaries.puml",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml"
+      ],
+      "supporting_document": "doc/architecture/session-race.rst",
+      "open_obligation": "Distinguir productor, propietario, intento, observación, retiro y terminación de recursos; cualificación nativa pendiente."
+    },
+    {
+      "id": "ASIS-VIEW-PHYSICAL",
+      "title": "Vista física",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "El canal existe en Roku OS; Bridge e Installer son procesos auxiliares Windows. Bridge ejecuta FFmpeg y sirve HLS; el Installer habla con la interfaz de desarrollo del dispositivo. Portal, SLB, CDN y configuración remota son fronteras externas lógicas. La inspección no demuestra accesibilidad, permisos o disponibilidad de los servicios.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "symbol": "LaunchTranscode",
+          "line": 593,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "symbol": "HandleHlsFile",
+          "line": 705,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "symbol": "PostPluginInstall",
+          "line": 1388,
+          "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "symbol": "RunBridgeTask",
+          "line": 5,
+          "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+        }
+      ],
+      "diagrams": [
+        "doc/architecture/diagrams/as-is-deployment.puml"
+      ],
+      "supporting_document": "doc/architecture/network.rst",
+      "open_obligation": "Comprobar topología autorizada y capacidades de dispositivos; no conectar servicios reales en esta etapa."
+    },
+    {
+      "id": "ASIS-VIEW-DATA",
+      "title": "Vista de datos",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "Existen kit empaquetado y copias OTA, registro de preferencias y cache de códecs. Api_SavePreferredPortalHost guarda preferencia; v4a21_saveOta escribe y relee antes de reportar resultado; v4a21_resetCache afecta la lectura. VideoPlayer usa inventarios y estado local. Installer mantiene configuración, selección de ZIP y autoridad de actualización. No se acredita atomicidad ni autenticidad por relectura.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+          "symbol": "v4a21_saveOta",
+          "line": 64,
+          "sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+          "symbol": "v4a21_resetCache",
+          "line": 92,
+          "sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+          "symbol": "Api_SavePreferredPortalHost",
+          "line": 55,
+          "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+          "symbol": "CodecCache_Save",
+          "line": 174,
+          "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "symbol": "SaveConfig",
+          "line": 395,
+          "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+        }
+      ],
+      "diagrams": [
+        "doc/architecture/diagrams/as-is-data-flow.puml"
+      ],
+      "supporting_document": "doc/architecture/portal-api/ota-session.rst",
+      "open_obligation": "Contrastar coherencia, recuperación de persistencia, identidad de entidad y cambio de sesión."
+    },
+    {
+      "id": "ASIS-VIEW-BEHAVIOR",
+      "title": "Vista de comportamiento",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "TryStartVod puntúa variantes; LaunchVodStream decide ruta; OnVideoState procesa estados del Video y TryNextVodVariant intenta alternativas. RetireVodSelection y OnBridgeSessionResult gestionan retiro y respuesta. SetVodPlaybackState es estado interno, no equivalente a todos los estados del decodificador. Se preservan oráculos anteriores y diferencias entre transporte y códec.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "TryStartVod",
+          "line": 688,
+          "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "LaunchVodStream",
+          "line": 935,
+          "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "OnVideoState",
+          "line": 1851,
+          "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "TryNextVodVariant",
+          "line": 1079,
+          "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "SetVodPlaybackState",
+          "line": 2059,
+          "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+        }
+      ],
+      "diagrams": [
+        "doc/architecture/diagrams/as-is-vod-state.puml",
+        "doc/architecture/diagrams/as-is-vod-selection.puml"
+      ],
+      "supporting_document": "doc/architecture/player-integration.rst",
+      "open_obligation": "Completar casos de error y continuidad Live/VOD; no afirmar alcanzabilidad física a partir de dobles."
+    },
+    {
+      "id": "ASIS-VIEW-SECURITY",
+      "title": "Vista de seguridad",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "XuperTask configura certificados y usa URLs y cabeceras suministradas; admite HTTP 200 con prefijo de objeto antes de análisis semántico. BridgeTask admite host con esquema HTTP o HTTPS y la ruta TS revisada está limitada a HTTP. Installer tiene comprobaciones de identidad, autoridad y admisión de ZIP. No se acredita seguridad integral ni se publica información de credenciales. La prohibición Datadog es una restricción de Dirección, no un hallazgo de vulnerabilidad.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+          "symbol": "XuperTask",
+          "line": 4,
+          "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "symbol": "RunBridgeTask",
+          "line": 5,
+          "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+          "symbol": "ParseHttpUrl",
+          "line": 864,
+          "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "symbol": "HasUpdateAuthority",
+          "line": 539,
+          "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "symbol": "VerifyUpdateIdentity",
+          "line": 829,
+          "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+        }
+      ],
+      "diagrams": [
+        "doc/architecture/diagrams/as-is-trust-boundaries.puml"
+      ],
+      "supporting_document": "doc/requirements/portal-trust.rst",
+      "open_obligation": "Verificar propagación de cabeceras, autoridad, TLS, límites y errores sin tráfico real ni datos sensibles."
+    },
+    {
+      "id": "ASIS-VIEW-BUILD",
+      "title": "Vista de construcción",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "publicar_ota.py contiene la construcción histórica de ZIP y EXE. build/ contiene aprovisionamiento bloqueado, perfiles optimized/diagnostic, herramientas Node/.NET y fachada declarativa. Los manifiestos históricos identifican revisiones y perfiles; no acreditan construcción actual de XpertvPortRoku.zip. La infraestructura de agentes no integra el runtime del canal.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+          "symbol": "build_all",
+          "line": 48,
+          "sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c"
+        }
+      ],
+      "diagrams": [
+        "doc/architecture/diagrams/as-is-build-install.puml"
+      ],
+      "supporting_document": "doc/engineering/build.rst",
+      "open_obligation": "Cualificar build histórico y aislamiento de artefactos; separar propósito de futuro ZIP instalable y herramientas de desarrollo."
+    },
+    {
+      "id": "ASIS-VIEW-TRACEABILITY",
+      "title": "Vista de trazabilidad",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "status": "documented_static_partial",
+      "description": "Inventario original, relaciones léxicas, modelos y evidencias se vinculan por ruta, símbolo, línea, SHA-256 y revisión. Las unidades del contrato original R/D/Q y las 12 líneas del control anterior se conservan como referencias, no como asignaciones nuevas. El Knowledge Index deriva de RST versionado; las evidencias privadas no se exponen.",
+      "anchors": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+          "symbol": "Main",
+          "line": 1,
+          "sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "symbol": "RetireVodSelection",
+          "line": 772,
+          "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+        }
+      ],
+      "diagrams": [],
+      "supporting_document": "doc/quality/recovery-verification.rst",
+      "open_obligation": "Revisar cobertura semántica, reconciliar recepciones posteriores y cualificar render; no sustituir evidencias por recuentos."
+    }
+  ],
+  "qualification": "static_only",
+  "to_be_included": false
+}

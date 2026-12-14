@@ -1,0 +1,181 @@
+{
+  "pbi_id": "XPR-PBI-ASIS-R02",
+  "task_id": "XPR-TSK-ASIS-R02-01",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "status": "REFINEMENT_ONLY_NOT_DISPATCHED",
+  "authority_verified": false,
+  "ready": false,
+  "layers": {
+    "authority": {
+      "contract_reference": {
+        "worker": "XPR-WORKER-01",
+        "assignment": "XPR-W01-A0001",
+        "sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+        "archive": "xpr-worker-01-continuity-inputs.zip",
+        "archive_sha256": "b07e3213e55f769db4838ecada5c9532efb1e6c3ffee41bad9c071065d28453e",
+        "member": "XPR-W01-A0001-assignment.json",
+        "units": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05"
+        ],
+        "control_revision": "6a3ea764ac095b48ea7c70e9cd8f7f3a632a0403",
+        "receipt_as_of_control": "inc-0020",
+        "latest_worker_state": "requires_current_reconciliation"
+      },
+      "common": {
+        "path": ".agents/context/common.md",
+        "sha256": "44940a3f3b125cbf1c29ab54587c5251171a16a93ebfd99091bd0ade189497ad",
+        "size": 2174
+      },
+      "write_scope": [],
+      "required": [
+        "current_assignment",
+        "ownership",
+        "independent_adjudication"
+      ]
+    },
+    "project": [
+      {
+        "path": "doc/project-management/planning/as-is-documentation.rst",
+        "sha256": "4c648c4a3bf2a49689db6c70f5e26e4bed793196042f42158efc0cc67f50139a",
+        "size": 2344
+      },
+      {
+        "path": "doc/architecture/as-is-views.rst",
+        "sha256": "bf9f87346749d857921cc7ace7d3d7b5266cfc61eac0bea27add1351aa461c2b",
+        "size": 8893
+      }
+    ],
+    "role": {
+      "candidate": "Roku Engineering",
+      "assigned": null
+    },
+    "task": {
+      "reference": "XPR-TSK-ASIS-R02-01",
+      "backlog": {
+        "path": "doc/project-management/planning/backlog/product-backlog.json",
+        "sha256": "5981351bd208be1e943ed03bffac7b7ebd0ce12f8cad9cdf44739078d1849741",
+        "size": 33564
+      },
+      "tasks": {
+        "path": "doc/project-management/planning/backlog/tasks.json",
+        "sha256": "27bd4ae8a82a2e43ec2fee4357beca16cccccd1d3f23abb68ea3d6bf1a8939a2",
+        "size": 34106
+      }
+    },
+    "skill": {
+      "catalog": [
+        {
+          "path": ".agents/skills/artifact-provenance/SKILL.md",
+          "sha256": "bd66977be9e3bc3e50689819a68a0d8fdc44632d46c9b4fe2a42080cb6837fd8",
+          "size": 828
+        },
+        {
+          "path": ".agents/skills/artifact-qualification/SKILL.md",
+          "sha256": "1eec6b4ca008bdbda3966a708f28a7f37c0dac297e9dd12f08c2271328b6d75c",
+          "size": 858
+        },
+        {
+          "path": ".agents/skills/behavioral-characterization/SKILL.md",
+          "sha256": "11c48c51933a775bde7d272e49161906fa7ee54cdb83343c08e72c49014809dc",
+          "size": 879
+        },
+        {
+          "path": ".agents/skills/findings-preservation/SKILL.md",
+          "sha256": "4afb2e27d2b7cd7265566f7593706c58b424881655e2cfe54ad01eda231bc44b",
+          "size": 1493
+        },
+        {
+          "path": ".agents/skills/git-workflow/SKILL.md",
+          "sha256": "892dcc28dbf20d85b9420c4724bd343bac9fb5c032dddf7109f1b5821eba342d",
+          "size": 850
+        },
+        {
+          "path": ".agents/skills/reverse-engineering/SKILL.md",
+          "sha256": "ef6b81a0d9823436f72258e3d58bdf00bad934aa5b5326f44446e3a89510b060",
+          "size": 958
+        },
+        {
+          "path": ".agents/skills/source-reconciliation/SKILL.md",
+          "sha256": "4d6e812dc98b0ee4b2a0ffdbf5e8d6f91421683d2db5e45ab7a802e9029449f7",
+          "size": 823
+        },
+        {
+          "path": ".agents/skills/workspace-recovery/SKILL.md",
+          "sha256": "86fd0809c378e1413071ff7ea527db968c8b4dc6c420d66b710cc80219fdb1ad",
+          "size": 909
+        },
+        {
+          "path": ".agents/skills/workspace-verification/SKILL.md",
+          "sha256": "51bae6b0f284d8d5dd22c952816a6737f1d59ef339833c3da949a96df77082f4",
+          "size": 904
+        }
+      ],
+      "selected": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "loading": "L0-L4_on_demand"
+    },
+    "evidence": [
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+        "size": 114425
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+        "size": 4435
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+        "size": 30758
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+        "size": 46108
+      },
+      {
+        "path": "doc/architecture/as-is-views.rst",
+        "sha256": "bf9f87346749d857921cc7ace7d3d7b5266cfc61eac0bea27add1351aa461c2b",
+        "size": 8893
+      },
+      {
+        "path": "doc/architecture/player-integration.rst",
+        "sha256": "4a5fc2b996f087b0a83900ade5aee46db6275524c374d60bb5d97587fc78d832",
+        "size": 7547
+      },
+      {
+        "path": "doc/architecture/session-race.rst",
+        "sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2",
+        "size": 11493
+      },
+      {
+        "path": "doc/project-management/planning/as-is-documentation.rst",
+        "sha256": "4c648c4a3bf2a49689db6c70f5e26e4bed793196042f42158efc0cc67f50139a",
+        "size": 2344
+      }
+    ],
+    "execution": {
+      "state": "not_started",
+      "blockers": [
+        "CURRENT_CUSTODY_RECONCILIATION",
+        "NO_NEW_DISPATCH"
+      ],
+      "dependencies": [],
+      "past_steps": [],
+      "replanning_records": [],
+      "completion": null
+    }
+  }
+}

@@ -268,5 +268,32 @@
     "perspective": "as_is_candidate_code",
     "render": "pending",
     "basis": "561b6bd691d7fafb275bccfa312793b8e2d51726; static source inspection; .agents/workspace/agent-engineering/runs/coord-architecture-as-is/diagram-trace.json"
+  },
+  {
+    "id": "XPR-DGM-0031",
+    "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+    "version": "1.0.0",
+    "sha256": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f",
+    "perspective": "as_is_candidate_code",
+    "render": "pending",
+    "basis": "561b6bd691d7fafb275bccfa312793b8e2d51726; .agents/workspace/agent-engineering/runs/coord-as-is-readiness/architecture-views.json"
+  },
+  {
+    "id": "XPR-DGM-0032",
+    "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+    "version": "1.0.0",
+    "sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+    "perspective": "as_is_candidate_code",
+    "render": "pending",
+    "basis": "561b6bd691d7fafb275bccfa312793b8e2d51726; .agents/workspace/agent-engineering/runs/coord-as-is-readiness/architecture-views.json"
+  },
+  {
+    "id": "XPR-DGM-0033",
+    "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+    "version": "1.0.0",
+    "sha256": "8c868ad5c66ff23280677b3396be2bc112c7f5f13e3f2e11c2c28344b8f84af7",
+    "perspective": "as_is_candidate_code",
+    "render": "pending",
+    "basis": "561b6bd691d7fafb275bccfa312793b8e2d51726; .agents/workspace/agent-engineering/runs/coord-as-is-readiness/architecture-views.json"
   }
 ]

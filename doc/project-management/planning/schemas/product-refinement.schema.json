@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xpr:planning:product-refinement:0.1.0",
+  "type": "object",
+  "required": [
+    "version",
+    "scope",
+    "baseline",
+    "parent",
+    "epics",
+    "features",
+    "items",
+    "infrastructure_pbi_refs",
+    "source_control",
+    "assignment_reconciliation",
+    "notes"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1.0"
+    },
+    "scope": {
+      "const": "as_is_and_transition_refinement_not_product_complete"
+    },
+    "baseline": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "parent": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "epics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "epic_id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "epic_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "feature_id",
+          "type",
+          "title",
+          "state",
+          "authorization",
+          "assignee",
+          "candidate_role",
+          "candidate_worker",
+          "assignment_ref",
+          "unit_ref",
+          "source_ids",
+          "priority",
+          "objective",
+          "acceptance",
+          "dependencies",
+          "views",
+          "context_paths",
+          "blockers",
+          "evidence_refs",
+          "write_scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^XPR-PBI-ASIS-[RDQC][0-9]{2}$"
+          },
+          "feature_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "qualification",
+              "technical_enabler"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "const": "refinement"
+          },
+          "authorization": {
+            "const": "not_dispatched"
+          },
+          "assignee": {
+            "type": "null"
+          },
+          "candidate_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_worker": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignment_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1
+          },
+          "acceptance": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "context_paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "write_scope": {
+            "type": "array",
+            "maxItems": 0
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "infrastructure_pbi_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "source_control": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assignment_reconciliation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}
