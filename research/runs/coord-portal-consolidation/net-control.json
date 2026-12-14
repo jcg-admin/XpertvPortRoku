@@ -1,0 +1,97 @@
+{
+  "id": "XPR-COORD-PORTAL-0001",
+  "version": "0.1.0",
+  "owner": "XPR-COORD-01",
+  "new_worker": false,
+  "new_dispatch": false,
+  "source_revision": "ecbfdcffce8c2dc768519044351fabb5b9b2e40a",
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "products": [
+    {
+      "id": "NET-01",
+      "path": "doc/architecture/portal-api/external-destinations.rst",
+      "sha256": "da045cdc40dc4b83b57f18b2689871f1f4b2bd9197a5a6182f9a8be428847cc7",
+      "implementation": "materialized",
+      "qualification": "static_trace_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-02",
+      "path": "doc/architecture/portal-api/configuration.rst",
+      "sha256": "7eca37c0109ab0daefd1951c560ce17ce08117c336ca79ad2b7d2593caa9335c",
+      "implementation": "materialized",
+      "qualification": "static_trace_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-03",
+      "path": "doc/analysis/portal-operations.rst",
+      "sha256": "d7bb216d7631d7fe3da13bdcb4b6a97069b31bdf48daa7944486c11eedf9f551",
+      "implementation": "materialized",
+      "qualification": "static_trace_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-04",
+      "path": "doc/architecture/portal-api/host-selection.rst",
+      "sha256": "4ff89dd3b54fb3844ed967262daaadbc781e21a9cfa6eaf3d0b9c2372660a086",
+      "implementation": "materialized",
+      "qualification": "static_trace_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-05",
+      "path": "doc/analysis/portal-session.rst",
+      "sha256": "c31efb1a4fcb17cd5010bd38d30ccfbec335474687a53e75a7dfc6885cde099a",
+      "implementation": "materialized",
+      "qualification": "static_trace_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-06",
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "sha256": "d84f081eee6e57ddbe422e8c61fb27d646e912118c0edbe807391584d68c5549",
+      "implementation": "materialized",
+      "qualification": "static_trace_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-07",
+      "path": "doc/requirements/portal-trust.rst",
+      "sha256": "9de7fda768aabd2878dca715e532ed0bd051d8a66f01d533979bd4f9a575f105",
+      "implementation": "materialized",
+      "qualification": "static_trace_partial",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-08",
+      "path": "doc/quality/portal-contracts.rst",
+      "sha256": "587e5f8a0adb0b859812ecbd79e8aead72cb1942b2d85bf0c560a58dabbfcc6c",
+      "implementation": "materialized",
+      "qualification": "22_synthetic_contracts_verified",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    },
+    {
+      "id": "NET-09",
+      "path": "doc/architecture/portal-api/diagrams.rst",
+      "sha256": "7c17ff00d9f951d665aac3a005b42c7c804f3180b21572acc00661e3914aaafb",
+      "implementation": "materialized",
+      "qualification": "source_registered_render_pending",
+      "validity": "candidate",
+      "authorization": "coordination_documentation_only"
+    }
+  ],
+  "external_network_calls": 0,
+  "limits": [
+    "Native, live services and effective kit pending",
+    "No new authority, product fixes or dispatches"
+  ]
+}

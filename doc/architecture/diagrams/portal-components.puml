@@ -1,0 +1,32 @@
+@startuml
+ title NET-09 / Portal: componentes AS-IS candidatos
+ component MainScene
+ component HomeScreen
+ component VideoPlayer
+ component "Api_OpTask / Api_ParseOp" as API
+ component XuperTask
+ component CodecProbeTask
+ component OtaKitTask
+ database "Kit activo / registry" as Kit
+ cloud "Portal API: base + pool" as Portal
+ cloud "OTA kit / manifest" as OTA
+ cloud "SLB / CDN / medios" as Media
+ component "Bridge LAN" as Bridge
+ MainScene --> API : registro / activación
+ HomeScreen --> API : catálogo
+ VideoPlayer --> API : SLB / reproducción
+ API --> Kit : configuración / sesión
+ API --> XuperTask : solicitud
+ XuperTask --> Portal : POST
+ CodecProbeTask --> Portal : ProbeOp
+ CodecProbeTask --> Media : sonda
+ MainScene --> OtaKitTask
+ OtaKitTask --> OTA : GET
+ OtaKitTask --> Kit : copia validada
+ VideoPlayer --> Media : destino derivado
+ VideoPlayer --> Bridge : ruta independiente
+ note bottom of Portal
+   No se verificó red externa.
+   Pool efectivo dependiente de kit.
+ end note
+@enduml

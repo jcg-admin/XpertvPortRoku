@@ -1,0 +1,96 @@
+{
+  "id": "XPR-COORD-SEMANTIC-BOUNDARIES-0001",
+  "version": "0.2.0",
+  "status": "candidate_requirements_not_approved",
+  "source_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+  "evidence": {
+    "roku": "research/worker01/inc-0019/result.json",
+    "roku_sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+    "desktop": "research/runs/coord-w02-inc-0017/receipt.json",
+    "desktop_sha256": "6c4cc1d730402443d01cb8bc339be8c2131d4e3e572065c5d167b32ed799cbf7"
+  },
+  "dimensions": [
+    {
+      "id": "SEM-01",
+      "concept": "Operation, result and owner identity",
+      "evidence": [
+        "F12",
+        "F13",
+        "DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP",
+        "F17",
+        "F19"
+      ],
+      "obligation": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+      "open": "Native event multiplicity; policy for repeated effects.",
+      "additional_candidate_relation": "NET-RQ-01/04; local provider and delayed result distinct",
+      "state": "open"
+    },
+    {
+      "id": "SEM-02",
+      "concept": "Observation coherence",
+      "evidence": [
+        "F14",
+        "F18",
+        "F19"
+      ],
+      "obligation": "Identify provenance of event payload and separately read fields before admitting an effect.",
+      "open": "Native scheduling and observation consistency; no assumption that rereading ready alone repairs the contract.",
+      "additional_candidate_relation": "NET-RQ-01/02; hypothetical observation coherence",
+      "state": "open"
+    },
+    {
+      "id": "SEM-03",
+      "concept": "Inventory state and preference",
+      "evidence": [
+        "F15",
+        "F18"
+      ],
+      "obligation": "Distinguish unknown, retained and observed-empty inventory; distinguish ordinal preference from selected track identity.",
+      "open": "Track identity across producers, PID reuse, invalidation and selection policies.",
+      "additional_candidate_relation": "PID reuse; retained/empty/no-selection states",
+      "state": "open"
+    },
+    {
+      "id": "SEM-04",
+      "concept": "Producer publication and consumer idempotence",
+      "evidence": [
+        "F12",
+        "F15",
+        "F16",
+        "F19"
+      ],
+      "obligation": "Keep publication suppression, observation occurrence and effect admission separate.",
+      "open": "Identity of observation and admissible repetition; do not deduplicate globally by value.",
+      "additional_candidate_relation": "NET-RQ-02/08; distinguish transport and admitted result",
+      "state": "open"
+    },
+    {
+      "id": "SEM-05",
+      "concept": "Resource responsibility and finalization",
+      "evidence": [
+        "F09",
+        "F10",
+        "F13",
+        "F17",
+        "F19",
+        "AUT-01–AUT-07"
+      ],
+      "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+      "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+      "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+      "state": "open"
+    }
+  ],
+  "limits": "Proposed semantic obligations, not approved interface, policy, or claim of native reachability.",
+  "previous": {
+    "version": "0.1.0",
+    "sha256": "b06e5ddf3ef75e8dede25433a12555c7b5cd6f32a977787c0f9a1ce47f12bfd8",
+    "path": "research/runs/coord-w01-inc-0019/semantic-boundaries-candidate.json"
+  },
+  "additional_evidence": {
+    "research/worker01/inc-0020/result.json": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+    "research/worker01/inc-0020/model-result.json": "02f6cb0cf082ef6da91873a4eb865eee6a9bec12eb7e0492a83aae454094aa10",
+    "research/runs/coord-portal-consolidation/portal-results.json": "928b309344db295dc2dde42fd673f09fb6eff3cd37365766d887bb85d859bc5b",
+    "research/runs/coord-portal-consolidation/worker-02-receipt/authority-results.json": "f56140f39ca88e9d2c7d1e668597e7b383492ac4a256c1bf0d0066f5c367f03e"
+  }
+}

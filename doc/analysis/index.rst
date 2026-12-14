@@ -22,3 +22,5 @@ Modelos del problema y del comportamiento, separados de implementación.
    behavior-models
    /analysis/catalog
    /analysis/epochs-detail
+   portal-operations
+   portal-session

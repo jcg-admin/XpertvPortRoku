@@ -1,0 +1,23 @@
+@startuml
+ title NET-09 / Sesión local: modelo candidato
+ [*] --> EvaluacionLocal
+ EvaluacionLocal --> LocalValida : userId + kv coinciden
+ EvaluacionLocal --> Registro : no satisface predicado
+ Registro --> Activacion : resultado snToken admitido
+ Activacion --> LocalValida : guardar sesión
+ Registro --> Fallo : error
+ Activacion --> Fallo : error
+ Fallo --> LocalValida : predicado local válido
+ Fallo --> Espera : predicado local inválido
+ Espera --> Registro : timer
+ LocalValida --> Registro : señal stale / guarda permite
+ LocalValida --> EvaluacionLocal : OTA actualizado / reevaluación
+ note right of LocalValida
+  No prueba vigencia remota.
+  Guarda de renovación independiente.
+ end note
+ note right of Espera
+  5/10/20/40/60 s.
+  Finalización nativa pendiente.
+ end note
+@enduml

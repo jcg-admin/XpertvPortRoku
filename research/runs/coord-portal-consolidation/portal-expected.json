@@ -1,0 +1,90 @@
+[
+  {
+    "id": "NET08-01",
+    "observation": "Ten fallback hosts"
+  },
+  {
+    "id": "NET08-02",
+    "observation": "Nonempty kit hosts override fallback"
+  },
+  {
+    "id": "NET08-03",
+    "observation": "Preference, base, deduplication and HTTP tail"
+  },
+  {
+    "id": "NET08-04",
+    "observation": "Ignore preference absent from pool"
+  },
+  {
+    "id": "NET08-05",
+    "observation": "slbInfo alternate path"
+  },
+  {
+    "id": "NET08-06",
+    "observation": "vodRows alternate path"
+  },
+  {
+    "id": "NET08-07",
+    "observation": "Missing operation or kit"
+  },
+  {
+    "id": "NET08-08",
+    "observation": "Default base path and HTTP tail"
+  },
+  {
+    "id": "NET08-09",
+    "observation": "Session userId and kv match"
+  },
+  {
+    "id": "NET08-10",
+    "observation": "Session kv mismatch"
+  },
+  {
+    "id": "NET08-11",
+    "observation": "Session without userId"
+  },
+  {
+    "id": "NET08-12",
+    "observation": "Lexical transport acceptance differs from JSON parser"
+  },
+  {
+    "id": "NET08-13",
+    "observation": "Alternate preference persists before semantic parsing"
+  },
+  {
+    "id": "NET08-14",
+    "observation": "Six attempts, eleven-second budget, seventh not reached"
+  },
+  {
+    "id": "NET08-15",
+    "observation": "Non-JSON response advances to next candidate"
+  },
+  {
+    "id": "NET08-16",
+    "observation": "No URLs"
+  },
+  {
+    "id": "NET08-17",
+    "observation": "HTTP error retained"
+  },
+  {
+    "id": "NET08-18",
+    "observation": "Renewal signal when predicate allows"
+  },
+  {
+    "id": "NET08-19",
+    "observation": "No renewal signal when predicate denies"
+  },
+  {
+    "id": "NET08-20",
+    "observation": "Empty decoded data rejected"
+  },
+  {
+    "id": "NET08-21",
+    "observation": "Synthetic decoded object admitted"
+  },
+  {
+    "id": "NET08-22",
+    "observation": "LicenseGone always false"
+  }
+]

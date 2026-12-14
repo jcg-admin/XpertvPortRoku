@@ -178,5 +178,32 @@
     "perspective": "prior_source_as_preserved",
     "render": "pending",
     "basis": "initial documentary version; no semantic revision claimed"
+  },
+  {
+    "id": "XPR-DGM-0021",
+    "path": "doc/architecture/diagrams/portal-components.puml",
+    "version": "0.1.0",
+    "sha256": "59bd46dfe632e1b22a5afe1f66131ee77ce2a172501afde9e710e8fe178418e6",
+    "perspective": "candidate_as_is_portal",
+    "render": "pending",
+    "basis": "NET-09; static source and NET-08 synthetic qualification; ecbfdcffce8c2dc768519044351fabb5b9b2e40a"
+  },
+  {
+    "id": "XPR-DGM-0022",
+    "path": "doc/architecture/diagrams/portal-sequence.puml",
+    "version": "0.1.0",
+    "sha256": "eb0502db8a73723facd368a78c9a7a43b786261caa586dd68601479458e487fd",
+    "perspective": "candidate_as_is_portal",
+    "render": "pending",
+    "basis": "NET-09; static source and NET-08 synthetic qualification; ecbfdcffce8c2dc768519044351fabb5b9b2e40a"
+  },
+  {
+    "id": "XPR-DGM-0023",
+    "path": "doc/architecture/diagrams/portal-session-state.puml",
+    "version": "0.1.0",
+    "sha256": "cfa05e35dfb894eb0bfb2918b587e344798e874a972a2e6c79611318a043f985",
+    "perspective": "candidate_as_is_portal",
+    "render": "pending",
+    "basis": "NET-09; static source and NET-08 synthetic qualification; ecbfdcffce8c2dc768519044351fabb5b9b2e40a"
   }
 ]

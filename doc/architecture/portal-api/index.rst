@@ -1,0 +1,28 @@
+Portal API, External Services and Session Lifecycle
+===================================================
+
+:Estado: AS-IS recuperado y obligaciones candidatas; sin aprobación productiva.
+:Responsable: XPR-COORD-01.
+:Fuente congelada: ``ecbfdcffce8c2dc768519044351fabb5b9b2e40a``.
+
+Línea NET-01–NET-09 de Coordinación. No amplía Assignments ni Ownership.
+Separa el Portal de control, OTA del kit, resolución SLB, medios/CDN, imágenes,
+sondas y Bridge local. Los hosts del fallback no constituyen un inventario
+operativo completo. Ninguna conexión externa fue efectuada.
+
+.. toctree::
+   :maxdepth: 1
+
+   external-destinations
+   configuration
+   host-selection
+   ota-session
+   diagrams
+
+Vistas relacionadas: :doc:`/analysis/portal-operations`,
+:doc:`/analysis/portal-session`, :doc:`/requirements/portal-trust`,
+:doc:`/quality/portal-contracts`. Se preservan :doc:`/architecture/network`,
+:doc:`/architecture/ota` y :doc:`/architecture/transports` como antecedentes.
+El inventario verificable y la matriz de control se encuentran en
+``research/runs/coord-portal-consolidation/``. Las decisiones institucionales
+sobre seguridad, protocolos, restauración y autorización siguen reservadas.

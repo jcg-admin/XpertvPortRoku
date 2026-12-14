@@ -1,0 +1,39 @@
+@startuml
+ title NET-09 / Portal: selección y respuesta AS-IS
+ participant Consumer
+ participant Api_OpTask as API
+ participant Kit
+ participant XuperTask as Task
+ participant Portal
+ participant Api_ParseOp as Parser
+ participant MainScene
+ Consumer -> API : operación / argumentos
+ API -> Kit : configuración y cuerpo
+ API -> Kit : hosts / preferencia
+ API --> Consumer : Task con URLs ordenadas
+ Consumer -> Task : RUN
+ loop hasta seis intentos
+  Task -> Portal : POST (modelo estático)
+  alt timeout o respuesta no admitida
+   Task -> Task : cancelar timeout / continuar
+  else HTTP 200 y prefijo JSON
+   opt intento posterior
+    Task -> Kit : guardar host preferido
+   end
+   Task --> Consumer : respuesta
+   break fin de selección
+   end
+  end
+ end
+ Consumer -> Parser : interpretar respuesta
+ alt código 0
+  Parser -> Kit : configuración actual si data cifrada
+  Parser --> Consumer : datos o invalid
+ else otro código
+  opt criterio de renovación
+   Parser -> MainScene : sessionStale
+  end
+  Parser --> Consumer : invalid
+ end
+ note over Consumer,Parser : No acredita orden nativo ni sesión vigente.
+@enduml

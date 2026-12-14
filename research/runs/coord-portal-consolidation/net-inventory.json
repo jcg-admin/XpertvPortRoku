@@ -1,0 +1,2340 @@
+{
+  "id": "XPR-COORD-PORTAL-0001",
+  "version": "0.1.0",
+  "source_revision": "ecbfdcffce8c2dc768519044351fabb5b9b2e40a",
+  "scope": "Portal Roku; static evidence and synthetic contracts, no external contact",
+  "fallback_hosts": [
+    "edastu.udigkkrc.com",
+    "brkhzs.udigkkrc.com",
+    "mptec.dhkrxuzcy.com",
+    "ftmrmy.jdfey0cd.com",
+    "fuxok.nguvmqhpk.com",
+    "eajmnp.hcgv1dt8.com",
+    "hinumz.a878kkoyc.com",
+    "krdwvd.swcaw7qx.com",
+    "osuhk.m3x8o50te.com",
+    "oogoy.f30c96w8.com"
+  ],
+  "effective_hosts": "unknown; depends on active kit, registry preference and base",
+  "sources": {
+    "XuperTV Roku vmanguangua fixed/source/a7f19.brs": {
+      "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "size": 5631,
+      "routines": [
+        {
+          "function": "Q",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "function": "JsonEsc",
+          "first": 4,
+          "last": 12
+        },
+        {
+          "function": "AsInt",
+          "first": 13,
+          "last": 17
+        },
+        {
+          "function": "Api_PortalHosts",
+          "first": 18,
+          "last": 35
+        },
+        {
+          "function": "Api_HostFromUrl",
+          "first": 36,
+          "last": 41
+        },
+        {
+          "function": "Api_BasePathOf",
+          "first": 42,
+          "last": 47
+        },
+        {
+          "function": "Api_PreferredPortalHost",
+          "first": 48,
+          "last": 54
+        },
+        {
+          "function": "Api_SavePreferredPortalHost",
+          "first": 55,
+          "last": 63
+        },
+        {
+          "function": "Api_ClearPreferredPortalHost",
+          "first": 64,
+          "last": 70
+        },
+        {
+          "function": "Api_PortalHeaders",
+          "first": 71,
+          "last": 89
+        },
+        {
+          "function": "Api_BuildPortalUrls",
+          "first": 90,
+          "last": 134
+        },
+        {
+          "function": "Api_OpTask",
+          "first": 135,
+          "last": 148
+        },
+        {
+          "function": "Api_ParseOp",
+          "first": 149,
+          "last": 171
+        },
+        {
+          "function": "Api_LicenseGone",
+          "first": 172,
+          "last": 174
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/source/72ab4.brs": {
+      "sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "size": 10817,
+      "routines": [
+        {
+          "function": "q9",
+          "first": 3,
+          "last": 9
+        },
+        {
+          "function": "v4a20",
+          "first": 10,
+          "last": 14
+        },
+        {
+          "function": "v4a19_otaPaths",
+          "first": 15,
+          "last": 17
+        },
+        {
+          "function": "v4a21_parseHex",
+          "first": 18,
+          "last": 27
+        },
+        {
+          "function": "v4a19_otaPref",
+          "first": 28,
+          "last": 34
+        },
+        {
+          "function": "v4a19_setOtaPref",
+          "first": 35,
+          "last": 46
+        },
+        {
+          "function": "v4a21_readRawActive",
+          "first": 47,
+          "last": 63
+        },
+        {
+          "function": "v4a21_saveOta",
+          "first": 64,
+          "last": 91
+        },
+        {
+          "function": "v4a21_resetCache",
+          "first": 92,
+          "last": 95
+        },
+        {
+          "function": "v4a21_activeKv",
+          "first": 96,
+          "last": 100
+        },
+        {
+          "function": "v4a21",
+          "first": 101,
+          "last": 127
+        },
+        {
+          "function": "v4a22",
+          "first": 128,
+          "last": 130
+        },
+        {
+          "function": "v4a23",
+          "first": 131,
+          "last": 135
+        },
+        {
+          "function": "v4a24",
+          "first": 136,
+          "last": 141
+        },
+        {
+          "function": "v4a25",
+          "first": 142,
+          "last": 148
+        },
+        {
+          "function": "v4a26",
+          "first": 149,
+          "last": 153
+        },
+        {
+          "function": "v4a27",
+          "first": 154,
+          "last": 169
+        },
+        {
+          "function": "v4a28",
+          "first": 170,
+          "last": 176
+        },
+        {
+          "function": "v4a29",
+          "first": 177,
+          "last": 180
+        },
+        {
+          "function": "v4a30",
+          "first": 181,
+          "last": 183
+        },
+        {
+          "function": "v4a31",
+          "first": 184,
+          "last": 202
+        },
+        {
+          "function": "v4a32",
+          "first": 203,
+          "last": 216
+        },
+        {
+          "function": "v4a33",
+          "first": 217,
+          "last": 223
+        },
+        {
+          "function": "v4a34",
+          "first": 224,
+          "last": 239
+        },
+        {
+          "function": "v4a35",
+          "first": 240,
+          "last": 242
+        },
+        {
+          "function": "v4a36",
+          "first": 243,
+          "last": 253
+        },
+        {
+          "function": "v4a37",
+          "first": 254,
+          "last": 264
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs": {
+      "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "size": 2566,
+      "routines": [
+        {
+          "function": "init",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "function": "XuperTask",
+          "first": 4,
+          "last": 68
+        },
+        {
+          "function": "XuperSaveHost",
+          "first": 70,
+          "last": 81
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/29bd4.brs": {
+      "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+      "size": 9250,
+      "routines": [
+        {
+          "function": "init",
+          "first": 1,
+          "last": 35
+        },
+        {
+          "function": "PlayStartupIntro",
+          "first": 36,
+          "last": 43
+        },
+        {
+          "function": "OnIntroAudioState",
+          "first": 44,
+          "last": 50
+        },
+        {
+          "function": "OnIntroTimeout",
+          "first": 51,
+          "last": 53
+        },
+        {
+          "function": "FinishIntro",
+          "first": 54,
+          "last": 67
+        },
+        {
+          "function": "TryEnterHome",
+          "first": 68,
+          "last": 73
+        },
+        {
+          "function": "onKeyEvent",
+          "first": 74,
+          "last": 81
+        },
+        {
+          "function": "OnShowSettings",
+          "first": 82,
+          "last": 88
+        },
+        {
+          "function": "OnSettingsAction",
+          "first": 89,
+          "last": 100
+        },
+        {
+          "function": "ShowSetup",
+          "first": 101,
+          "last": 113
+        },
+        {
+          "function": "ShowHome",
+          "first": 114,
+          "last": 121
+        },
+        {
+          "function": "OnShowDebug",
+          "first": 122,
+          "last": 128
+        },
+        {
+          "function": "OnDebugAction",
+          "first": 129,
+          "last": 142
+        },
+        {
+          "function": "CloseDebug",
+          "first": 143,
+          "last": 145
+        },
+        {
+          "function": "OnSessionStale",
+          "first": 146,
+          "last": 153
+        },
+        {
+          "function": "RegisterAccount",
+          "first": 154,
+          "last": 168
+        },
+        {
+          "function": "OnRenewSnToken",
+          "first": 169,
+          "last": 192
+        },
+        {
+          "function": "OnRenewActive",
+          "first": 193,
+          "last": 226
+        },
+        {
+          "function": "OnRenewError",
+          "first": 227,
+          "last": 229
+        },
+        {
+          "function": "RenewFailed",
+          "first": 230,
+          "last": 249
+        },
+        {
+          "function": "OnRetryTick",
+          "first": 250,
+          "last": 254
+        },
+        {
+          "function": "CheckOtaKit",
+          "first": 255,
+          "last": 266
+        },
+        {
+          "function": "OnOtaDone",
+          "first": 267,
+          "last": 296
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs": {
+      "sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841",
+      "size": 3213,
+      "routines": [
+        {
+          "function": "init",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "function": "RunOtaCheck",
+          "first": 5,
+          "last": 63
+        },
+        {
+          "function": "FetchOtaText",
+          "first": 65,
+          "last": 86
+        },
+        {
+          "function": "ParseManifestBuild",
+          "first": 88,
+          "last": 98
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/17c82.brs": {
+      "sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "size": 186505,
+      "routines": [
+        {
+          "function": "init",
+          "first": 1,
+          "last": 180
+        },
+        {
+          "function": "CountStarPress",
+          "first": 181,
+          "last": 195
+        },
+        {
+          "function": "OnClockTick",
+          "first": 196,
+          "last": 198
+        },
+        {
+          "function": "UpdateClock",
+          "first": 199,
+          "last": 203
+        },
+        {
+          "function": "OnStart",
+          "first": 204,
+          "last": 221
+        },
+        {
+          "function": "OnHalt",
+          "first": 222,
+          "last": 225
+        },
+        {
+          "function": "IsVodSection",
+          "first": 226,
+          "last": 228
+        },
+        {
+          "function": "IsLiveSection",
+          "first": 229,
+          "last": 231
+        },
+        {
+          "function": "PreviewBtnCount",
+          "first": 232,
+          "last": 235
+        },
+        {
+          "function": "SetGridError",
+          "first": 236,
+          "last": 241
+        },
+        {
+          "function": "LoadCategoriesForSection",
+          "first": 242,
+          "last": 338
+        },
+        {
+          "function": "OnCategoriesResp",
+          "first": 339,
+          "last": 370
+        },
+        {
+          "function": "OnCategoriesError",
+          "first": 371,
+          "last": 376
+        },
+        {
+          "function": "LoadVodPage",
+          "first": 377,
+          "last": 392
+        },
+        {
+          "function": "OnVodPageResp",
+          "first": 393,
+          "last": 429
+        },
+        {
+          "function": "OnVodPageError",
+          "first": 430,
+          "last": 438
+        },
+        {
+          "function": "MaybeLoadMoreVod",
+          "first": 439,
+          "last": 447
+        },
+        {
+          "function": "LoadItemsForCurrentCategory",
+          "first": 448,
+          "last": 514
+        },
+        {
+          "function": "OnItemsResp",
+          "first": 515,
+          "last": 540
+        },
+        {
+          "function": "OnVodItemsResp",
+          "first": 541,
+          "last": 563
+        },
+        {
+          "function": "OnItemsError",
+          "first": 564,
+          "last": 576
+        },
+        {
+          "function": "VisRows",
+          "first": 577,
+          "last": 581
+        },
+        {
+          "function": "EnsureRowVisible",
+          "first": 582,
+          "last": 590
+        },
+        {
+          "function": "GetCatId",
+          "first": 591,
+          "last": 595
+        },
+        {
+          "function": "LastLiveLoad",
+          "first": 596,
+          "last": 602
+        },
+        {
+          "function": "LiveProviderId",
+          "first": 603,
+          "last": 606
+        },
+        {
+          "function": "LiveStableId",
+          "first": 607,
+          "last": 612
+        },
+        {
+          "function": "FindLiveCategory",
+          "first": 613,
+          "last": 626
+        },
+        {
+          "function": "StartLiveCategory",
+          "first": 627,
+          "last": 636
+        },
+        {
+          "function": "BeginLiveStartup",
+          "first": 637,
+          "last": 664
+        },
+        {
+          "function": "TryNextStartupCategory",
+          "first": 665,
+          "last": 674
+        },
+        {
+          "function": "FindStartupChannel",
+          "first": 675,
+          "last": 695
+        },
+        {
+          "function": "ContinueLiveStartup",
+          "first": 696,
+          "last": 719
+        },
+        {
+          "function": "TryStartupFallback",
+          "first": 720,
+          "last": 732
+        },
+        {
+          "function": "SavePendingLive",
+          "first": 733,
+          "last": 752
+        },
+        {
+          "function": "ContinueLiveResume",
+          "first": 753,
+          "last": 766
+        },
+        {
+          "function": "FavLoad",
+          "first": 767,
+          "last": 781
+        },
+        {
+          "function": "FavSave",
+          "first": 782,
+          "last": 786
+        },
+        {
+          "function": "FavItems",
+          "first": 787,
+          "last": 793
+        },
+        {
+          "function": "IsChannelFav",
+          "first": 794,
+          "last": 798
+        },
+        {
+          "function": "IsFavCat",
+          "first": 799,
+          "last": 802
+        },
+        {
+          "function": "InjectFavCategory",
+          "first": 803,
+          "last": 811
+        },
+        {
+          "function": "RefreshFavCategoryLabel",
+          "first": 812,
+          "last": 826
+        },
+        {
+          "function": "ShowUiNotice",
+          "first": 827,
+          "last": 837
+        },
+        {
+          "function": "OnUiNoticeHide",
+          "first": 838,
+          "last": 841
+        },
+        {
+          "function": "ShowFavToast",
+          "first": 842,
+          "last": 851
+        },
+        {
+          "function": "OnFavToastHide",
+          "first": 852,
+          "last": 856
+        },
+        {
+          "function": "ToggleFavItem",
+          "first": 857,
+          "last": 891
+        },
+        {
+          "function": "HistoryItems",
+          "first": 892,
+          "last": 902
+        },
+        {
+          "function": "HistoryAdd",
+          "first": 903,
+          "last": 923
+        },
+        {
+          "function": "RenderRail",
+          "first": 924,
+          "last": 967
+        },
+        {
+          "function": "RenderHeader",
+          "first": 968,
+          "last": 1050
+        },
+        {
+          "function": "SetHardwareIndicator",
+          "first": 1051,
+          "last": 1059
+        },
+        {
+          "function": "RenderHardwareSummary",
+          "first": 1060,
+          "last": 1087
+        },
+        {
+          "function": "RenderCategories",
+          "first": 1088,
+          "last": 1165
+        },
+        {
+          "function": "RenderLiveCategories",
+          "first": 1166,
+          "last": 1277
+        },
+        {
+          "function": "CalculateFullPanelWidth",
+          "first": 1278,
+          "last": 1307
+        },
+        {
+          "function": "RenderFullLivePanel",
+          "first": 1308,
+          "last": 1485
+        },
+        {
+          "function": "OpenFullLivePanel",
+          "first": 1486,
+          "last": 1502
+        },
+        {
+          "function": "CloseFullLivePanel",
+          "first": 1503,
+          "last": 1508
+        },
+        {
+          "function": "FullCategoryLoaded",
+          "first": 1509,
+          "last": 1519
+        },
+        {
+          "function": "RenderGrid",
+          "first": 1520,
+          "last": 1554
+        },
+        {
+          "function": "ClearGridArea",
+          "first": 1555,
+          "last": 1559
+        },
+        {
+          "function": "MakeLiveBrowser",
+          "first": 1560,
+          "last": 1879
+        },
+        {
+          "function": "EnsureLiveChannelVisible",
+          "first": 1880,
+          "last": 1887
+        },
+        {
+          "function": "MakeStatusLabel",
+          "first": 1888,
+          "last": 1909
+        },
+        {
+          "function": "MakeLockedState",
+          "first": 1910,
+          "last": 1961
+        },
+        {
+          "function": "MakeNoHevcState",
+          "first": 1962,
+          "last": 1980
+        },
+        {
+          "function": "MakeErrorState",
+          "first": 1981,
+          "last": 2042
+        },
+        {
+          "function": "MakeEmptyState",
+          "first": 2043,
+          "last": 2094
+        },
+        {
+          "function": "MakeTileGrid",
+          "first": 2095,
+          "last": 2250
+        },
+        {
+          "function": "ApplyTileCodecBadge",
+          "first": 2252,
+          "last": 2281
+        },
+        {
+          "function": "UrlHost",
+          "first": 2283,
+          "last": 2295
+        },
+        {
+          "function": "RewriteUrlHost",
+          "first": 2297,
+          "last": 2311
+        },
+        {
+          "function": "ExpandPosterFallbacks",
+          "first": 2313,
+          "last": 2352
+        },
+        {
+          "function": "SetupPoster",
+          "first": 2354,
+          "last": 2383
+        },
+        {
+          "function": "OnPosterLoadStatus",
+          "first": 2385,
+          "last": 2415
+        },
+        {
+          "function": "ImageUrlsForItem",
+          "first": 2417,
+          "last": 2451
+        },
+        {
+          "function": "FirstImageUrl",
+          "first": 2453,
+          "last": 2457
+        },
+        {
+          "function": "IsLocked",
+          "first": 2459,
+          "last": 2463
+        },
+        {
+          "function": "ItemCode",
+          "first": 2464,
+          "last": 2469
+        },
+        {
+          "function": "VodContentVersion",
+          "first": 2470,
+          "last": 2476
+        },
+        {
+          "function": "VodCodecKey",
+          "first": 2477,
+          "last": 2481
+        },
+        {
+          "function": "VodCodecForItem",
+          "first": 2482,
+          "last": 2491
+        },
+        {
+          "function": "SaveVodCodec",
+          "first": 2492,
+          "last": 2499
+        },
+        {
+          "function": "OnDetectedVideoCodec",
+          "first": 2500,
+          "last": 2506
+        },
+        {
+          "function": "IsVodFilterContext",
+          "first": 2508,
+          "last": 2512
+        },
+        {
+          "function": "VodFilterLabel",
+          "first": 2514,
+          "last": 2518
+        },
+        {
+          "function": "CycleVodFilter",
+          "first": 2520,
+          "last": 2534
+        },
+        {
+          "function": "ApplyVodFilter",
+          "first": 2536,
+          "last": 2579
+        },
+        {
+          "function": "ScheduleGridCodecProbe",
+          "first": 2581,
+          "last": 2588
+        },
+        {
+          "function": "OnGridCodecProbeTimer",
+          "first": 2590,
+          "last": 2639
+        },
+        {
+          "function": "StartGridCodecProbe",
+          "first": 2641,
+          "last": 2656
+        },
+        {
+          "function": "OnGridCodecProbeDone",
+          "first": 2658,
+          "last": 2679
+        },
+        {
+          "function": "ProbeDetailItemCodec",
+          "first": 2681,
+          "last": 2705
+        },
+        {
+          "function": "OnCodecProbeResult",
+          "first": 2707,
+          "last": 2723
+        },
+        {
+          "function": "OnDetailCodecProbeResult",
+          "first": 2725,
+          "last": 2741
+        },
+        {
+          "function": "OnDetectedAudioFormat",
+          "first": 2742,
+          "last": 2746
+        },
+        {
+          "function": "VodAudioForItem",
+          "first": 2747,
+          "last": 2753
+        },
+        {
+          "function": "VodRawValue",
+          "first": 2754,
+          "last": 2767
+        },
+        {
+          "function": "VodTextValue",
+          "first": 2768,
+          "last": 2783
+        },
+        {
+          "function": "VodSynopsis",
+          "first": 2784,
+          "last": 2806
+        },
+        {
+          "function": "VodSecondaryLine",
+          "first": 2807,
+          "last": 2820
+        },
+        {
+          "function": "AddVodTag",
+          "first": 2821,
+          "last": 2836
+        },
+        {
+          "function": "AddVodTechnicalTags",
+          "first": 2837,
+          "last": 2860
+        },
+        {
+          "function": "EpisodeSeasonKey",
+          "first": 2861,
+          "last": 2863
+        },
+        {
+          "function": "EpisodeNumberText",
+          "first": 2864,
+          "last": 2866
+        },
+        {
+          "function": "BuildVodSeasons",
+          "first": 2867,
+          "last": 2887
+        },
+        {
+          "function": "OpenVodDetail",
+          "first": 2888,
+          "last": 2922
+        },
+        {
+          "function": "OnVodDetailResp",
+          "first": 2923,
+          "last": 2952
+        },
+        {
+          "function": "OnVodDetailError",
+          "first": 2953,
+          "last": 2967
+        },
+        {
+          "function": "CloseVodDetail",
+          "first": 2968,
+          "last": 2984
+        },
+        {
+          "function": "RenderVodDetail",
+          "first": 2985,
+          "last": 3004
+        },
+        {
+          "function": "RenderVodErrorPanel",
+          "first": 3005,
+          "last": 3086
+        },
+        {
+          "function": "RenderVodPlayableDetail",
+          "first": 3087,
+          "last": 3149
+        },
+        {
+          "function": "RenderVodSeriesDetail",
+          "first": 3150,
+          "last": 3255
+        },
+        {
+          "function": "OpenVodEpisodeDetail",
+          "first": 3256,
+          "last": 3266
+        },
+        {
+          "function": "ReturnToVodSeriesDetail",
+          "first": 3267,
+          "last": 3273
+        },
+        {
+          "function": "StartVodDetailPlayback",
+          "first": 3274,
+          "last": 3281
+        },
+        {
+          "function": "PlayVodDetail",
+          "first": 3282,
+          "last": 3296
+        },
+        {
+          "function": "OnVodDetailWarning",
+          "first": 3297,
+          "last": 3301
+        },
+        {
+          "function": "HandleVodDetailKey",
+          "first": 3302,
+          "last": 3349
+        },
+        {
+          "function": "HandleVodErrorKey",
+          "first": 3350,
+          "last": 3368
+        },
+        {
+          "function": "IsSeries",
+          "first": 3369,
+          "last": 3371
+        },
+        {
+          "function": "OpenSeries",
+          "first": 3372,
+          "last": 3390
+        },
+        {
+          "function": "OnEpisodesResp",
+          "first": 3391,
+          "last": 3407
+        },
+        {
+          "function": "ExitSeries",
+          "first": 3408,
+          "last": 3422
+        },
+        {
+          "function": "OpenItem",
+          "first": 3423,
+          "last": 3457
+        },
+        {
+          "function": "DoOpenItem",
+          "first": 3458,
+          "last": 3493
+        },
+        {
+          "function": "StartVodPlayback",
+          "first": 3494,
+          "last": 3531
+        },
+        {
+          "function": "ShowCodecWarning",
+          "first": 3532,
+          "last": 3543
+        },
+        {
+          "function": "OnCodecWarningButton",
+          "first": 3544,
+          "last": 3561
+        },
+        {
+          "function": "OnCodecWarningClosed",
+          "first": 3562,
+          "last": 3571
+        },
+        {
+          "function": "PlayLiveItem",
+          "first": 3572,
+          "last": 3632
+        },
+        {
+          "function": "StopRecoveryTimers",
+          "first": 3633,
+          "last": 3638
+        },
+        {
+          "function": "RecoveryCancel",
+          "first": 3639,
+          "last": 3644
+        },
+        {
+          "function": "RecoveryWatch",
+          "first": 3645,
+          "last": 3657
+        },
+        {
+          "function": "OnRecoveryWatch",
+          "first": 3658,
+          "last": 3666
+        },
+        {
+          "function": "RecoveryKey",
+          "first": 3667,
+          "last": 3672
+        },
+        {
+          "function": "RecoveryEligible",
+          "first": 3673,
+          "last": 3681
+        },
+        {
+          "function": "RecoveryQueue",
+          "first": 3682,
+          "last": 3701
+        },
+        {
+          "function": "OnRecoveryTransition",
+          "first": 3702,
+          "last": 3730
+        },
+        {
+          "function": "OnPlayerState",
+          "first": 3731,
+          "last": 3781
+        },
+        {
+          "function": "ShowVodPlaybackError",
+          "first": 3782,
+          "last": 3802
+        },
+        {
+          "function": "ClosePlayer",
+          "first": 3803,
+          "last": 3836
+        },
+        {
+          "function": "PinLoad",
+          "first": 3837,
+          "last": 3840
+        },
+        {
+          "function": "PinSave",
+          "first": 3841,
+          "last": 3843
+        },
+        {
+          "function": "PinShowCreate",
+          "first": 3844,
+          "last": 3854
+        },
+        {
+          "function": "OnPinCreateChange",
+          "first": 3855,
+          "last": 3856
+        },
+        {
+          "function": "OnPinCreateButton",
+          "first": 3857,
+          "last": 3899
+        },
+        {
+          "function": "OnPinCreateClosed",
+          "first": 3900,
+          "last": 3911
+        },
+        {
+          "function": "PinShowVerify",
+          "first": 3912,
+          "last": 3927
+        },
+        {
+          "function": "OnPinVerifyChange",
+          "first": 3928,
+          "last": 3929
+        },
+        {
+          "function": "OnPinVerifyButton",
+          "first": 3930,
+          "last": 3966
+        },
+        {
+          "function": "OnPinVerifyClosed",
+          "first": 3967,
+          "last": 3978
+        },
+        {
+          "function": "PinScheduleReset",
+          "first": 3979,
+          "last": 3990
+        },
+        {
+          "function": "OnPinResetFire",
+          "first": 3991,
+          "last": 4003
+        },
+        {
+          "function": "UnlockAndOpenPending",
+          "first": 4004,
+          "last": 4046
+        },
+        {
+          "function": "PinCancel",
+          "first": 4047,
+          "last": 4067
+        },
+        {
+          "function": "PinShowError",
+          "first": 4068,
+          "last": 4076
+        },
+        {
+          "function": "OnErrorDlgClosed",
+          "first": 4077,
+          "last": 4085
+        },
+        {
+          "function": "ClearHistoryMemory",
+          "first": 4086,
+          "last": 4093
+        },
+        {
+          "function": "ClearFavoritesMemory",
+          "first": 4094,
+          "last": 4106
+        },
+        {
+          "function": "ToggleFav",
+          "first": 4107,
+          "last": 4135
+        },
+        {
+          "function": "SetSection",
+          "first": 4136,
+          "last": 4154
+        },
+        {
+          "function": "EnterContent",
+          "first": 4155,
+          "last": 4201
+        },
+        {
+          "function": "MaybeEnterPending",
+          "first": 4202,
+          "last": 4207
+        },
+        {
+          "function": "ShowSearchDialog",
+          "first": 4208,
+          "last": 4223
+        },
+        {
+          "function": "OnSearchText",
+          "first": 4224,
+          "last": 4226
+        },
+        {
+          "function": "OnSearchButton",
+          "first": 4227,
+          "last": 4231
+        },
+        {
+          "function": "OnSearchClosed",
+          "first": 4232,
+          "last": 4238
+        },
+        {
+          "function": "RunSearch",
+          "first": 4239,
+          "last": 4256
+        },
+        {
+          "function": "OnSearchResp",
+          "first": 4257,
+          "last": 4283
+        },
+        {
+          "function": "OnSearchErr",
+          "first": 4284,
+          "last": 4287
+        },
+        {
+          "function": "IsCatAdult",
+          "first": 4288,
+          "last": 4294
+        },
+        {
+          "function": "ChooseCat",
+          "first": 4295,
+          "last": 4314
+        },
+        {
+          "function": "onKeyEvent",
+          "first": 4315,
+          "last": 4318
+        },
+        {
+          "function": "RequestFullLiveChannel",
+          "first": 4319,
+          "last": 4336
+        },
+        {
+          "function": "SelectFullLiveCategory",
+          "first": 4337,
+          "last": 4368
+        },
+        {
+          "function": "ExitLiveFullscreen",
+          "first": 4369,
+          "last": 4377
+        },
+        {
+          "function": "HandleFullLiveKey",
+          "first": 4378,
+          "last": 4498
+        },
+        {
+          "function": "OnPlayerMenuAction",
+          "first": 4499,
+          "last": 4522
+        },
+        {
+          "function": "HandleRemoteKey",
+          "first": 4523,
+          "last": 4593
+        },
+        {
+          "function": "Select_",
+          "first": 4594,
+          "last": 4677
+        },
+        {
+          "function": "PinDispatch",
+          "first": 4678,
+          "last": 4687
+        },
+        {
+          "function": "MoveBack",
+          "first": 4688,
+          "last": 4721
+        },
+        {
+          "function": "Move",
+          "first": 4722,
+          "last": 4883
+        },
+        {
+          "function": "Max",
+          "first": 4884,
+          "last": 4887
+        },
+        {
+          "function": "Min",
+          "first": 4888,
+          "last": 4891
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": {
+      "sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "size": 114425,
+      "routines": [
+        {
+          "function": "init",
+          "first": 1,
+          "last": 147
+        },
+        {
+          "function": "OnFavoriteChanged",
+          "first": 148,
+          "last": 158
+        },
+        {
+          "function": "OnStatusMessage",
+          "first": 159,
+          "last": 163
+        },
+        {
+          "function": "OnVideoFormat",
+          "first": 164,
+          "last": 169
+        },
+        {
+          "function": "OnAudioFormat",
+          "first": 170,
+          "last": 173
+        },
+        {
+          "function": "OnDisplayMode",
+          "first": 174,
+          "last": 198
+        },
+        {
+          "function": "OnTransport",
+          "first": 199,
+          "last": 223
+        },
+        {
+          "function": "NudgeSub",
+          "first": 224,
+          "last": 230
+        },
+        {
+          "function": "SeekBy",
+          "first": 231,
+          "last": 241
+        },
+        {
+          "function": "OnChannelLogoChanged",
+          "first": 242,
+          "last": 250
+        },
+        {
+          "function": "OnVodPosterUrlsChanged",
+          "first": 251,
+          "last": 253
+        },
+        {
+          "function": "ApplyVodCoverUrls",
+          "first": 254,
+          "last": 267
+        },
+        {
+          "function": "OnVodCoverStatus",
+          "first": 268,
+          "last": 280
+        },
+        {
+          "function": "OnVodContentSet",
+          "first": 281,
+          "last": 386
+        },
+        {
+          "function": "GetCachedSlb",
+          "first": 387,
+          "last": 395
+        },
+        {
+          "function": "SaveCachedSlb",
+          "first": 396,
+          "last": 400
+        },
+        {
+          "function": "OnVodSlbResp",
+          "first": 401,
+          "last": 413
+        },
+        {
+          "function": "OnVodLicResp",
+          "first": 414,
+          "last": 427
+        },
+        {
+          "function": "ExtractVodLicense",
+          "first": 428,
+          "last": 484
+        },
+        {
+          "function": "VodFirstStr",
+          "first": 485,
+          "last": 495
+        },
+        {
+          "function": "VodTrackNumber",
+          "first": 496,
+          "last": 506
+        },
+        {
+          "function": "VodTrackBitrate",
+          "first": 507,
+          "last": 522
+        },
+        {
+          "function": "VodTrackHeight",
+          "first": 523,
+          "last": 536
+        },
+        {
+          "function": "VodDurationOf",
+          "first": 537,
+          "last": 565
+        },
+        {
+          "function": "VodCollectCdns",
+          "first": 566,
+          "last": 602
+        },
+        {
+          "function": "AudioTokenPenalty",
+          "first": 603,
+          "last": 612
+        },
+        {
+          "function": "VodVariantAudioTokens",
+          "first": 613,
+          "last": 625
+        },
+        {
+          "function": "VodAudioPenalty",
+          "first": 626,
+          "last": 638
+        },
+        {
+          "function": "VodVariantScore",
+          "first": 639,
+          "last": 687
+        },
+        {
+          "function": "TryStartVod",
+          "first": 688,
+          "last": 771
+        },
+        {
+          "function": "RetireVodSelection",
+          "first": 772,
+          "last": 789
+        },
+        {
+          "function": "TryStartVodViaBridge",
+          "first": 790,
+          "last": 826
+        },
+        {
+          "function": "OnBridgeSessionResult",
+          "first": 827,
+          "last": 850
+        },
+        {
+          "function": "StopPcBridge",
+          "first": 851,
+          "last": 865
+        },
+        {
+          "function": "StreamFormatForUrl",
+          "first": 866,
+          "last": 877
+        },
+        {
+          "function": "PlayVodUrl",
+          "first": 878,
+          "last": 899
+        },
+        {
+          "function": "OnVodHostPicked",
+          "first": 900,
+          "last": 922
+        },
+        {
+          "function": "PlayVodUrlAt",
+          "first": 923,
+          "last": 934
+        },
+        {
+          "function": "LaunchVodStream",
+          "first": 935,
+          "last": 972
+        },
+        {
+          "function": "StartVodDurTask",
+          "first": 973,
+          "last": 983
+        },
+        {
+          "function": "StopVodDurTask",
+          "first": 984,
+          "last": 991
+        },
+        {
+          "function": "OnVodDurDone",
+          "first": 992,
+          "last": 1005
+        },
+        {
+          "function": "StartTsAudioProxy",
+          "first": 1006,
+          "last": 1024
+        },
+        {
+          "function": "StopTsProxy",
+          "first": 1025,
+          "last": 1034
+        },
+        {
+          "function": "OnTsProxyReady",
+          "first": 1035,
+          "last": 1044
+        },
+        {
+          "function": "OnTsProxyError",
+          "first": 1045,
+          "last": 1057
+        },
+        {
+          "function": "OnTsProxyTracks",
+          "first": 1058,
+          "last": 1078
+        },
+        {
+          "function": "TryNextVodVariant",
+          "first": 1079,
+          "last": 1103
+        },
+        {
+          "function": "OnVodFallbackTimer",
+          "first": 1104,
+          "last": 1110
+        },
+        {
+          "function": "SingleLangName",
+          "first": 1111,
+          "last": 1122
+        },
+        {
+          "function": "LangName",
+          "first": 1123,
+          "last": 1140
+        },
+        {
+          "function": "OnChannelCodeSet",
+          "first": 1141,
+          "last": 1213
+        },
+        {
+          "function": "RetryLiveLicenseFallback",
+          "first": 1214,
+          "last": 1227
+        },
+        {
+          "function": "IsFormatError",
+          "first": 1228,
+          "last": 1233
+        },
+        {
+          "function": "OnStreamError",
+          "first": 1234,
+          "last": 1242
+        },
+        {
+          "function": "OnVodStreamError",
+          "first": 1243,
+          "last": 1249
+        },
+        {
+          "function": "OnSlbResp",
+          "first": 1250,
+          "last": 1264
+        },
+        {
+          "function": "OnLicResp",
+          "first": 1265,
+          "last": 1286
+        },
+        {
+          "function": "TryStartPlayback",
+          "first": 1287,
+          "last": 1306
+        },
+        {
+          "function": "StartLive",
+          "first": 1307,
+          "last": 1320
+        },
+        {
+          "function": "OnProxyReady",
+          "first": 1321,
+          "last": 1330
+        },
+        {
+          "function": "OnProxyError",
+          "first": 1331,
+          "last": 1340
+        },
+        {
+          "function": "BuildStreamRequests",
+          "first": 1341,
+          "last": 1401
+        },
+        {
+          "function": "SignLiveAuthO3",
+          "first": 1402,
+          "last": 1413
+        },
+        {
+          "function": "LivePairAdd",
+          "first": 1414,
+          "last": 1418
+        },
+        {
+          "function": "LiveRotl",
+          "first": 1419,
+          "last": 1432
+        },
+        {
+          "function": "LiveBitXor",
+          "first": 1433,
+          "last": 1435
+        },
+        {
+          "function": "LiveSignO3",
+          "first": 1436,
+          "last": 1514
+        },
+        {
+          "function": "StreamHeaders",
+          "first": 1515,
+          "last": 1525
+        },
+        {
+          "function": "HostOf",
+          "first": 1526,
+          "last": 1531
+        },
+        {
+          "function": "OnVodUrlSet",
+          "first": 1532,
+          "last": 1554
+        },
+        {
+          "function": "PlayUrl",
+          "first": 1555,
+          "last": 1597
+        },
+        {
+          "function": "CycleSub",
+          "first": 1598,
+          "last": 1616
+        },
+        {
+          "function": "ResetSubContent",
+          "first": 1617,
+          "last": 1622
+        },
+        {
+          "function": "SubOff",
+          "first": 1623,
+          "last": 1634
+        },
+        {
+          "function": "LoadSub",
+          "first": 1635,
+          "last": 1649
+        },
+        {
+          "function": "OnSrtParsed",
+          "first": 1650,
+          "last": 1669
+        },
+        {
+          "function": "CurPos",
+          "first": 1670,
+          "last": 1674
+        },
+        {
+          "function": "RenderSubAt",
+          "first": 1675,
+          "last": 1698
+        },
+        {
+          "function": "FlashAV",
+          "first": 1699,
+          "last": 1708
+        },
+        {
+          "function": "HideAV",
+          "first": 1709,
+          "last": 1711
+        },
+        {
+          "function": "ShowOSD",
+          "first": 1712,
+          "last": 1740
+        },
+        {
+          "function": "UpdateClock",
+          "first": 1741,
+          "last": 1745
+        },
+        {
+          "function": "SyncVodDurationFromVideo",
+          "first": 1746,
+          "last": 1752
+        },
+        {
+          "function": "UpdateVodOsdMeta",
+          "first": 1753,
+          "last": 1804
+        },
+        {
+          "function": "UpdateVodProgress",
+          "first": 1805,
+          "last": 1846
+        },
+        {
+          "function": "HideOSD",
+          "first": 1847,
+          "last": 1850
+        },
+        {
+          "function": "OnVideoState",
+          "first": 1851,
+          "last": 1947
+        },
+        {
+          "function": "OnAvailableAudioTracks",
+          "first": 1948,
+          "last": 1953
+        },
+        {
+          "function": "AutoSelectSpanishAudio",
+          "first": 1954,
+          "last": 1995
+        },
+        {
+          "function": "OnPosition",
+          "first": 1996,
+          "last": 2005
+        },
+        {
+          "function": "FmtTime",
+          "first": 2006,
+          "last": 2016
+        },
+        {
+          "function": "OnControlChanged",
+          "first": 2017,
+          "last": 2058
+        },
+        {
+          "function": "SetVodPlaybackState",
+          "first": 2059,
+          "last": 2062
+        },
+        {
+          "function": "ClearPlaybackError",
+          "first": 2063,
+          "last": 2067
+        },
+        {
+          "function": "CapturePlaybackError",
+          "first": 2068,
+          "last": 2075
+        },
+        {
+          "function": "OnPoke",
+          "first": 2076,
+          "last": 2078
+        },
+        {
+          "function": "LoadPlayerPrefInt",
+          "first": 2080,
+          "last": 2087
+        },
+        {
+          "function": "SavePlayerPrefInt",
+          "first": 2089,
+          "last": 2093
+        },
+        {
+          "function": "ScreenFormats",
+          "first": 2095,
+          "last": 2103
+        },
+        {
+          "function": "ApplyScreenFormat",
+          "first": 2105,
+          "last": 2115
+        },
+        {
+          "function": "SubSizeConfigs",
+          "first": 2117,
+          "last": 2123
+        },
+        {
+          "function": "ApplySubSize",
+          "first": 2125,
+          "last": 2135
+        },
+        {
+          "function": "OpenPlayerMenu",
+          "first": 2137,
+          "last": 2154
+        },
+        {
+          "function": "ClosePlayerMenu",
+          "first": 2156,
+          "last": 2167
+        },
+        {
+          "function": "FormatMenuText",
+          "first": 2169,
+          "last": 2174
+        },
+        {
+          "function": "GetActiveAudioTrackId",
+          "first": 2176,
+          "last": 2194
+        },
+        {
+          "function": "VodQualityShort",
+          "first": 2196,
+          "last": 2209
+        },
+        {
+          "function": "VodQualityOptionLabel",
+          "first": 2211,
+          "last": 2225
+        },
+        {
+          "function": "VodVariantLabel",
+          "first": 2227,
+          "last": 2246
+        },
+        {
+          "function": "GetAudioChoices",
+          "first": 2248,
+          "last": 2347
+        },
+        {
+          "function": "GetSubChoices",
+          "first": 2349,
+          "last": 2393
+        },
+        {
+          "function": "GetQualityChoices",
+          "first": 2395,
+          "last": 2460
+        },
+        {
+          "function": "GetSubCfgChoices",
+          "first": 2462,
+          "last": 2483
+        },
+        {
+          "function": "GetSubListForMode",
+          "first": 2485,
+          "last": 2499
+        },
+        {
+          "function": "ActiveLabelOf",
+          "first": 2501,
+          "last": 2506
+        },
+        {
+          "function": "BuildPlayerMenuRows",
+          "first": 2508,
+          "last": 2555
+        },
+        {
+          "function": "SwitchVodVariantByIndex",
+          "first": 2557,
+          "last": 2580
+        },
+        {
+          "function": "ApplyAudioChoice",
+          "first": 2582,
+          "last": 2603
+        },
+        {
+          "function": "ApplySubChoice",
+          "first": 2605,
+          "last": 2628
+        },
+        {
+          "function": "ApplySubItemChoice",
+          "first": 2630,
+          "last": 2663
+        },
+        {
+          "function": "QuickCycleRow",
+          "first": 2665,
+          "last": 2687
+        },
+        {
+          "function": "AudioKeyPart",
+          "first": 2689,
+          "last": 2692
+        },
+        {
+          "function": "AudioMenuKey",
+          "first": 2694,
+          "last": 2710
+        },
+        {
+          "function": "HandleMenuKey",
+          "first": 2712,
+          "last": 2823
+        },
+        {
+          "function": "RenderPlayerMenu",
+          "first": 2825,
+          "last": 3010
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs": {
+      "sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+      "size": 13804,
+      "routines": [
+        {
+          "function": "init",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "function": "RunCodecProbe",
+          "first": 5,
+          "last": 37
+        },
+        {
+          "function": "ProbeCollectVodCdns",
+          "first": 39,
+          "last": 73
+        },
+        {
+          "function": "ProbeSingleItem",
+          "first": 75,
+          "last": 136
+        },
+        {
+          "function": "ProbeVariantBytes",
+          "first": 138,
+          "last": 165
+        },
+        {
+          "function": "ProbeHlsManifest",
+          "first": 167,
+          "last": 182
+        },
+        {
+          "function": "ProbeSupportsRange",
+          "first": 184,
+          "last": 197
+        },
+        {
+          "function": "FetchByteRange",
+          "first": 199,
+          "last": 226
+        },
+        {
+          "function": "DetectCodecFromBytes",
+          "first": 228,
+          "last": 248
+        },
+        {
+          "function": "ParseMpegTsCodec",
+          "first": 250,
+          "last": 303
+        },
+        {
+          "function": "ProbeOp",
+          "first": 305,
+          "last": 340
+        },
+        {
+          "function": "NewHttpReq",
+          "first": 342,
+          "last": 353
+        },
+        {
+          "function": "ProbeStreamHeaders",
+          "first": 355,
+          "last": 365
+        },
+        {
+          "function": "ProbeHostOf",
+          "first": 367,
+          "last": 372
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/source/19d6e.brs": {
+      "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "size": 11507,
+      "routines": [
+        {
+          "function": "Hardware_Decode",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "function": "Hardware_YesNo",
+          "first": 7,
+          "last": 11
+        },
+        {
+          "function": "Hardware_Mark",
+          "first": 12,
+          "last": 16
+        },
+        {
+          "function": "Hardware_CodecLabel",
+          "first": 17,
+          "last": 27
+        },
+        {
+          "function": "Hardware_CodecFromMetadata",
+          "first": 28,
+          "last": 42
+        },
+        {
+          "function": "Hardware_CodecSupported",
+          "first": 43,
+          "last": 50
+        },
+        {
+          "function": "Hardware_Detect",
+          "first": 51,
+          "last": 107
+        },
+        {
+          "function": "Hardware_Summary",
+          "first": 108,
+          "last": 115
+        },
+        {
+          "function": "Hardware_DetailText",
+          "first": 116,
+          "last": 127
+        },
+        {
+          "function": "CodecCache_CodeToLabel",
+          "first": 128,
+          "last": 135
+        },
+        {
+          "function": "CodecCache_LabelToCode",
+          "first": 136,
+          "last": 143
+        },
+        {
+          "function": "CodecCache_Load",
+          "first": 144,
+          "last": 173
+        },
+        {
+          "function": "CodecCache_Save",
+          "first": 174,
+          "last": 196
+        },
+        {
+          "function": "VodFilterPref_Load",
+          "first": 197,
+          "last": 203
+        },
+        {
+          "function": "VodFilterPref_Save",
+          "first": 204,
+          "last": 209
+        },
+        {
+          "function": "PcBridge_DefaultHost",
+          "first": 210,
+          "last": 212
+        },
+        {
+          "function": "PcBridge_LoadHost",
+          "first": 213,
+          "last": 221
+        },
+        {
+          "function": "PcBridge_SaveHost",
+          "first": 222,
+          "last": 235
+        }
+      ]
+    },
+    "XuperTV Roku vmanguangua fixed/rsc/4d91.dat": {
+      "sha256": "b8f6f0a7ad0019a934e4021a9540dfe0b8d6a3c4896530ed0f9895f1b6a7629c",
+      "size": 23872
+    }
+  },
+  "call_sites": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 158,
+      "caller": "RegisterAccount",
+      "entry": "Api_OpTask",
+      "operation": "snToken"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+      "line": 182,
+      "caller": "OnRenewSnToken",
+      "entry": "Api_OpTask",
+      "operation": "active"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 331,
+      "caller": "LoadCategoriesForSection",
+      "entry": "Api_OpTask",
+      "operation": "columns"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 383,
+      "caller": "LoadVodPage",
+      "entry": "Api_OpTask",
+      "operation": "filter"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 507,
+      "caller": "LoadItemsForCurrentCategory",
+      "entry": "Api_OpTask",
+      "operation": "channels"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2913,
+      "caller": "OpenVodDetail",
+      "entry": "Api_OpTask",
+      "operation": "itemData"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2929,
+      "caller": "OnVodDetailResp",
+      "entry": "Api_OpTask",
+      "operation": "itemData"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 2957,
+      "caller": "OnVodDetailError",
+      "entry": "Api_OpTask",
+      "operation": "itemData"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 3383,
+      "caller": "OpenSeries",
+      "entry": "Api_OpTask",
+      "operation": "itemData"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "line": 4249,
+      "caller": "RunSearch",
+      "entry": "Api_OpTask",
+      "operation": "search"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 363,
+      "caller": "OnVodContentSet",
+      "entry": "Api_OpTask",
+      "operation": "slbInfo"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 375,
+      "caller": "OnVodContentSet",
+      "entry": "Api_OpTask",
+      "operation": "dynamic_review_required"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1188,
+      "caller": "OnChannelCodeSet",
+      "entry": "Api_OpTask",
+      "operation": "slbInfo"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1201,
+      "caller": "OnChannelCodeSet",
+      "entry": "Api_OpTask",
+      "operation": "startPlayLive"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "line": 1218,
+      "caller": "RetryLiveLicenseFallback",
+      "entry": "Api_OpTask",
+      "operation": "startPlayLive"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 17,
+      "caller": "RunCodecProbe",
+      "entry": "ProbeOp",
+      "operation": "slbInfo"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 83,
+      "caller": "ProbeSingleItem",
+      "entry": "ProbeOp",
+      "operation": "itemData"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "line": 102,
+      "caller": "ProbeSingleItem",
+      "entry": "ProbeOp",
+      "operation": "dynamic_review_required"
+    }
+  ],
+  "logical_operations": [
+    "snToken",
+    "active",
+    "columns",
+    "filter",
+    "channels",
+    "itemData",
+    "search",
+    "slbInfo",
+    "playVod",
+    "playVodEp",
+    "startPlayLive"
+  ],
+  "builder_only": [
+    "vodRows"
+  ],
+  "other_destinations": [
+    {
+      "role": "OTA kit and manifest",
+      "provenance": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+      "default_host": "raw.githubusercontent.com",
+      "override": "otaUrl, manifestUrl from kit"
+    },
+    {
+      "role": "SLB/CDN/media/images",
+      "provenance": "response-derived or caller configuration; not a fixed host list"
+    },
+    {
+      "role": "local Bridge",
+      "provenance": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "effective": "registry or local default, separate from Portal"
+    },
+    {
+      "role": "CodecProbe",
+      "provenance": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+      "effective": "Portal plus separate media probes"
+    }
+  ],
+  "limits": [
+    "No decoded kit, credentials or session values",
+    "No DNS/TLS, endpoint availability, ownership or traffic claims",
+    "No product changes"
+  ]
+}

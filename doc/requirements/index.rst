@@ -25,3 +25,4 @@ Requisitos recuperados candidatos, sin aprobación implícita.
    /requirements/audio-selection
    /requirements/installer-contracts
    /requirements/subtitle-contracts
+   portal-trust

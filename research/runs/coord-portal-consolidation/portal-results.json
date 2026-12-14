@@ -1,0 +1,217 @@
+{
+  "source_revision": "ecbfdcffce8c2dc768519044351fabb5b9b2e40a",
+  "runtime": "brs 0.45.0",
+  "program_sha256": "2c41b4dcf41886e42295d1c28a90483817721da3db81887462fd435896f42827",
+  "routines": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "file_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "function": "Api_PortalHosts",
+      "first": 18,
+      "last": 35,
+      "original_sha256": "f714517951ed21d0a97626968e5bebfed2a006c60655c4fc679ac2c9ca4ff577",
+      "executed_sha256": "f714517951ed21d0a97626968e5bebfed2a006c60655c4fc679ac2c9ca4ff577",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "file_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "function": "Api_HostFromUrl",
+      "first": 36,
+      "last": 41,
+      "original_sha256": "b98314de5a8a2e03bc244b2cca15b4acbe63314378d761d9711225c667fff4f1",
+      "executed_sha256": "b98314de5a8a2e03bc244b2cca15b4acbe63314378d761d9711225c667fff4f1",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "file_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "function": "Api_BasePathOf",
+      "first": 42,
+      "last": 47,
+      "original_sha256": "b6d00f29f5692634507507e630e3d8a376e17d67f3f24fb0aaa21681b02d5989",
+      "executed_sha256": "b6d00f29f5692634507507e630e3d8a376e17d67f3f24fb0aaa21681b02d5989",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "file_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "function": "Api_BuildPortalUrls",
+      "first": 90,
+      "last": 134,
+      "original_sha256": "ab0b3b51a783e42238ba5668d4e448cf4996d33ab70cc45d5fb41cb9208e7dd1",
+      "executed_sha256": "ab0b3b51a783e42238ba5668d4e448cf4996d33ab70cc45d5fb41cb9208e7dd1",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "file_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "function": "Api_ParseOp",
+      "first": 149,
+      "last": 171,
+      "original_sha256": "dc93fd25b7c665e1cbb11eca1cd5790a213b8aa29c3004e86ad06b9dff24e9ac",
+      "executed_sha256": "dc93fd25b7c665e1cbb11eca1cd5790a213b8aa29c3004e86ad06b9dff24e9ac",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "file_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "function": "Api_LicenseGone",
+      "first": 172,
+      "last": 174,
+      "original_sha256": "9b340ee184ba1f049167a50ab174d411edba846d1c8e46373700b0b64cc625c7",
+      "executed_sha256": "9b340ee184ba1f049167a50ab174d411edba846d1c8e46373700b0b64cc625c7",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "file_sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+      "function": "IsValidStr",
+      "first": 28,
+      "last": 30,
+      "original_sha256": "4ea47ea7ed3791ba5d1b5a9bf6b2de6e5ac30078cf430da47e279aa298ea34dd",
+      "executed_sha256": "4ea47ea7ed3791ba5d1b5a9bf6b2de6e5ac30078cf430da47e279aa298ea34dd",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "file_sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+      "function": "SafeStr",
+      "first": 31,
+      "last": 34,
+      "original_sha256": "83a1ab01ef04604eb6b8242540576043c0f376d259099b2925d9b5f8d6fc8772",
+      "executed_sha256": "83a1ab01ef04604eb6b8242540576043c0f376d259099b2925d9b5f8d6fc8772",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "file_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "function": "v4a26",
+      "first": 149,
+      "last": 153,
+      "original_sha256": "0e075d7db66caec3b55f4db7152c1a7ba257985ede6c71afe7d35d8dc8e6c4da",
+      "executed_sha256": "0e075d7db66caec3b55f4db7152c1a7ba257985ede6c71afe7d35d8dc8e6c4da",
+      "substitutions": []
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "file_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "function": "XuperTask",
+      "first": 4,
+      "last": 68,
+      "original_sha256": "09935204347214abecfb151f2a38c39e4d8ac337bf75b2ec9cefbd817baf540f",
+      "executed_sha256": "4597a574bbd53a83c0202626a3728e5a58cbd6a673f7f1992750b96c4aa00edc",
+      "substitutions": [
+        [
+          "CreateObject(\"roUrlTransfer\")",
+          "MockTransfer()"
+        ],
+        [
+          "CreateObject(\"roMessagePort\")",
+          "MockPort()"
+        ],
+        [
+          "wait(timeoutMs, port)",
+          "MockWait(timeoutMs, port)"
+        ],
+        [
+          "type(msg) <> \"roUrlEvent\"",
+          "MockEventType(msg) <> \"roUrlEvent\""
+        ]
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "NET08-01",
+      "pass": true
+    },
+    {
+      "id": "NET08-02",
+      "pass": true
+    },
+    {
+      "id": "NET08-03",
+      "pass": true
+    },
+    {
+      "id": "NET08-04",
+      "pass": true
+    },
+    {
+      "id": "NET08-05",
+      "pass": true
+    },
+    {
+      "id": "NET08-06",
+      "pass": true
+    },
+    {
+      "id": "NET08-07",
+      "pass": true
+    },
+    {
+      "id": "NET08-08",
+      "pass": true
+    },
+    {
+      "id": "NET08-09",
+      "pass": true
+    },
+    {
+      "id": "NET08-10",
+      "pass": true
+    },
+    {
+      "id": "NET08-11",
+      "pass": true
+    },
+    {
+      "id": "NET08-12",
+      "pass": true
+    },
+    {
+      "id": "NET08-13",
+      "pass": true
+    },
+    {
+      "id": "NET08-14",
+      "pass": true
+    },
+    {
+      "id": "NET08-15",
+      "pass": true
+    },
+    {
+      "id": "NET08-16",
+      "pass": true
+    },
+    {
+      "id": "NET08-17",
+      "pass": true
+    },
+    {
+      "id": "NET08-18",
+      "pass": true
+    },
+    {
+      "id": "NET08-19",
+      "pass": true
+    },
+    {
+      "id": "NET08-20",
+      "pass": true
+    },
+    {
+      "id": "NET08-21",
+      "pass": true
+    },
+    {
+      "id": "NET08-22",
+      "pass": true
+    }
+  ],
+  "passed": 22,
+  "network_calls": 0,
+  "scope": "Source routines with synthetic configuration, event, registry, crypto and transport doubles. Not native SceneGraph, actual TLS, DNS, service authority, session delivery or OTA."
+}

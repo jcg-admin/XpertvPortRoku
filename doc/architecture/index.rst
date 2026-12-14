@@ -41,3 +41,4 @@ Separar original, AS-IS y candidato; los diagramas históricos mantienen su proc
    bridge
    desktop
    installer
+   portal-api/index

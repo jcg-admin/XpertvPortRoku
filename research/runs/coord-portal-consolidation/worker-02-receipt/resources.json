@@ -1,0 +1,165 @@
+{
+  "scope": "Single fresh Linux CoreCLR process per sample; RSS includes runtime, ZIP bytes, JIT and GC. Not a bound or isolated analyzer allocation.",
+  "rows": [
+    {
+      "name": "deflated",
+      "mode": "base",
+      "measurements": {
+        "RSS_KIB": "33828",
+        "WALL_SECONDS": "0.14",
+        "CPU_USER": "0.04",
+        "CPU_SYSTEM": "0.04"
+      }
+    },
+    {
+      "name": "deflated",
+      "mode": "scan",
+      "measurements": {
+        "RSS_KIB": "34020",
+        "WALL_SECONDS": "0.06",
+        "CPU_USER": "0.04",
+        "CPU_SYSTEM": "0.00"
+      }
+    },
+    {
+      "name": "empty-32768",
+      "mode": "base",
+      "measurements": {
+        "RSS_KIB": "34220",
+        "WALL_SECONDS": "0.09",
+        "CPU_USER": "0.06",
+        "CPU_SYSTEM": "0.02"
+      }
+    },
+    {
+      "name": "empty-32768",
+      "mode": "scan",
+      "measurements": {
+        "RSS_KIB": "33896",
+        "WALL_SECONDS": "0.07",
+        "CPU_USER": "0.04",
+        "CPU_SYSTEM": "0.01"
+      }
+    },
+    {
+      "name": "empty-65536",
+      "mode": "base",
+      "measurements": {
+        "RSS_KIB": "34208",
+        "WALL_SECONDS": "0.06",
+        "CPU_USER": "0.04",
+        "CPU_SYSTEM": "0.00"
+      }
+    },
+    {
+      "name": "empty-65536",
+      "mode": "scan",
+      "measurements": {
+        "RSS_KIB": "34260",
+        "WALL_SECONDS": "0.08",
+        "CPU_USER": "0.05",
+        "CPU_SYSTEM": "0.00"
+      }
+    },
+    {
+      "name": "dynamic-32",
+      "mode": "base",
+      "measurements": {
+        "RSS_KIB": "34136",
+        "WALL_SECONDS": "0.09",
+        "CPU_USER": "0.05",
+        "CPU_SYSTEM": "0.01"
+      }
+    },
+    {
+      "name": "dynamic-32",
+      "mode": "scan",
+      "measurements": {
+        "RSS_KIB": "34344",
+        "WALL_SECONDS": "0.06",
+        "CPU_USER": "0.04",
+        "CPU_SYSTEM": "0.01"
+      }
+    },
+    {
+      "name": "dynamic-128",
+      "mode": "base",
+      "measurements": {
+        "RSS_KIB": "33900",
+        "WALL_SECONDS": "0.08",
+        "CPU_USER": "0.05",
+        "CPU_SYSTEM": "0.01"
+      }
+    },
+    {
+      "name": "dynamic-128",
+      "mode": "scan",
+      "measurements": {
+        "RSS_KIB": "34648",
+        "WALL_SECONDS": "0.07",
+        "CPU_USER": "0.04",
+        "CPU_SYSTEM": "0.01"
+      }
+    },
+    {
+      "name": "dynamic-multiple",
+      "mode": "base",
+      "measurements": {
+        "RSS_KIB": "34300",
+        "WALL_SECONDS": "0.07",
+        "CPU_USER": "0.03",
+        "CPU_SYSTEM": "0.01"
+      }
+    },
+    {
+      "name": "dynamic-multiple",
+      "mode": "scan",
+      "measurements": {
+        "RSS_KIB": "35596",
+        "WALL_SECONDS": "0.07",
+        "CPU_USER": "0.05",
+        "CPU_SYSTEM": "0.00"
+      }
+    },
+    {
+      "name": "empty-multiple",
+      "mode": "base",
+      "measurements": {
+        "RSS_KIB": "33960",
+        "WALL_SECONDS": "0.06",
+        "CPU_USER": "0.04",
+        "CPU_SYSTEM": "0.00"
+      }
+    },
+    {
+      "name": "empty-multiple",
+      "mode": "scan",
+      "measurements": {
+        "RSS_KIB": "34304",
+        "WALL_SECONDS": "0.08",
+        "CPU_USER": "0.04",
+        "CPU_SYSTEM": "0.02"
+      }
+    },
+    {
+      "name": "expanded-2097132",
+      "mode": "base",
+      "measurements": {
+        "RSS_KIB": "38076",
+        "WALL_SECONDS": "0.12",
+        "CPU_USER": "0.09",
+        "CPU_SYSTEM": "0.01"
+      }
+    },
+    {
+      "name": "expanded-2097132",
+      "mode": "scan",
+      "measurements": {
+        "RSS_KIB": "45500",
+        "WALL_SECONDS": "0.98",
+        "CPU_USER": "0.93",
+        "CPU_SYSTEM": "0.04"
+      }
+    }
+  ]
+}

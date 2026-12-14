@@ -1,0 +1,33 @@
+{
+  "id": "XPR-COORD-PORTAL-0001",
+  "parent_common": "ecbfdcffce8c2dc768519044351fabb5b9b2e40a",
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "worker01": {
+    "verdict": "RECEIVED_AND_REPRODUCED_CANDIDATE_EVIDENCE",
+    "head": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+    "merge": "222eb4ee1cbdf9c95f97d361969c0daeda0f784a",
+    "duplicate_deliveries_ignored": 1
+  },
+  "worker02": {
+    "verdict": "RECEIVED_AND_REPRODUCED_PRIVATE_CUSTODY",
+    "head": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+    "private_review_head": "cbd0ea317ba3bca380e27ec5622620ae910e9ef4",
+    "tree": "3b89578fd29f0c2ff1548413af0483b0c60b1c1c",
+    "new_paths_held": 43,
+    "common_code_integration": false
+  },
+  "intake_verification_sha256": "66efba6470f1000c2f1bd2a22877566334d21f393b82c2360385cba17bfa7d42",
+  "portal_contracts": {
+    "passed": 22,
+    "total": 22,
+    "network_calls": 0
+  },
+  "net_control_sha256": "6da8b5af0db264bd5637121455f7b13af7d4ca023cb3484663eac6e39962882a",
+  "new_dispatches": 0,
+  "limits": [
+    "No native or real OTA",
+    "No approved semantic requirements",
+    "No PlantUML rendering or Sphinx build",
+    "BLD07 active unchanged"
+  ]
+}

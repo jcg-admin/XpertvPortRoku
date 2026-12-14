@@ -1,0 +1,712 @@
+{
+  "scope": "Python threaded model; synthetic provider, injected physical cleanup failure, no product change",
+  "stats": {
+    "local-check": 6,
+    "serial": 11,
+    "conditional": 11
+  },
+  "rows": [
+    {
+      "mode": "local-check",
+      "name": "normal",
+      "passed": true,
+      "published": true,
+      "revision": 1,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "linearize",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "revoked-before",
+      "passed": false,
+      "published": true,
+      "revision": null,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "revoke",
+        "linearize",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "replaced-before",
+      "passed": false,
+      "published": true,
+      "revision": 2,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "replace",
+        "linearize",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "request-before",
+      "passed": false,
+      "published": true,
+      "revision": 1,
+      "request": 2,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "request",
+        "linearize",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "selection-before",
+      "passed": false,
+      "published": true,
+      "revision": 1,
+      "request": 1,
+      "selection": 3,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "selection",
+        "linearize",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "revoke-after",
+      "passed": true,
+      "published": true,
+      "revision": null,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "linearize",
+        "revoke",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "replace-after",
+      "passed": true,
+      "published": true,
+      "revision": 2,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "linearize",
+        "replace",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "confirm-failure",
+      "passed": true,
+      "published": false,
+      "revision": 1,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "retire-failure",
+      "passed": true,
+      "published": true,
+      "revision": 1,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [
+        "old"
+      ],
+      "files": [
+        "old",
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "linearize",
+        "cleanup-deferred:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "rejected-cleanup-failure",
+      "passed": false,
+      "published": true,
+      "revision": null,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [
+        "old"
+      ],
+      "files": [
+        "old",
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "revoke",
+        "linearize",
+        "cleanup-deferred:old"
+      ]
+    },
+    {
+      "mode": "local-check",
+      "name": "no-authority",
+      "passed": true,
+      "published": false,
+      "revision": null,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "revoke",
+        "denied-no-authority",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "normal",
+      "passed": true,
+      "published": true,
+      "revision": 1,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "provider-consumer-gate",
+        "linearize",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "revoked-before",
+      "passed": true,
+      "published": false,
+      "revision": null,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "revoke",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "replaced-before",
+      "passed": true,
+      "published": false,
+      "revision": 2,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "replace",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "request-before",
+      "passed": true,
+      "published": false,
+      "revision": 1,
+      "request": 2,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "request",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "selection-before",
+      "passed": true,
+      "published": false,
+      "revision": 1,
+      "request": 1,
+      "selection": 2,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "selection",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "revoke-after",
+      "passed": true,
+      "published": true,
+      "revision": null,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "provider-consumer-gate",
+        "linearize",
+        "revoke",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "replace-after",
+      "passed": true,
+      "published": true,
+      "revision": 2,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "provider-consumer-gate",
+        "linearize",
+        "replace",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "confirm-failure",
+      "passed": true,
+      "published": false,
+      "revision": 1,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "retire-failure",
+      "passed": true,
+      "published": true,
+      "revision": 1,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [
+        "old"
+      ],
+      "files": [
+        "old",
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "provider-consumer-gate",
+        "linearize",
+        "cleanup-deferred:old"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "rejected-cleanup-failure",
+      "passed": true,
+      "published": false,
+      "revision": null,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [
+        "provisional"
+      ],
+      "files": [
+        "old",
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "revoke",
+        "reject-before-linearization",
+        "cleanup-deferred:provisional"
+      ]
+    },
+    {
+      "mode": "serial",
+      "name": "no-authority",
+      "passed": true,
+      "published": false,
+      "revision": null,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "revoke",
+        "denied-no-authority",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "normal",
+      "passed": true,
+      "published": true,
+      "revision": 1,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "conditional-commit",
+        "linearize",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "revoked-before",
+      "passed": true,
+      "published": false,
+      "revision": null,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "revoke",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "replaced-before",
+      "passed": true,
+      "published": false,
+      "revision": 2,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "replace",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "request-before",
+      "passed": true,
+      "published": false,
+      "revision": 1,
+      "request": 2,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "request",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "selection-before",
+      "passed": true,
+      "published": false,
+      "revision": 1,
+      "request": 1,
+      "selection": 2,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "selection",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "revoke-after",
+      "passed": true,
+      "published": true,
+      "revision": null,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "conditional-commit",
+        "linearize",
+        "revoke",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "replace-after",
+      "passed": true,
+      "published": true,
+      "revision": 2,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [],
+      "files": [
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "conditional-commit",
+        "linearize",
+        "replace",
+        "cleanup:old"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "confirm-failure",
+      "passed": true,
+      "published": false,
+      "revision": 1,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "prepare",
+        "reject-before-linearization",
+        "cleanup:provisional"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "retire-failure",
+      "passed": true,
+      "published": true,
+      "revision": 1,
+      "request": 1,
+      "selection": 2,
+      "selected": "provisional",
+      "cleanup": [
+        "old"
+      ],
+      "files": [
+        "old",
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "conditional-commit",
+        "linearize",
+        "cleanup-deferred:old"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "rejected-cleanup-failure",
+      "passed": true,
+      "published": false,
+      "revision": null,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [
+        "provisional"
+      ],
+      "files": [
+        "old",
+        "provisional"
+      ],
+      "events": [
+        "prepare",
+        "revoke",
+        "reject-before-linearization",
+        "cleanup-deferred:provisional"
+      ]
+    },
+    {
+      "mode": "conditional",
+      "name": "no-authority",
+      "passed": true,
+      "published": false,
+      "revision": null,
+      "request": 1,
+      "selection": 1,
+      "selected": "old",
+      "cleanup": [],
+      "files": [
+        "old"
+      ],
+      "events": [
+        "revoke",
+        "denied-no-authority",
+        "cleanup:provisional"
+      ]
+    }
+  ],
+  "concurrency": [
+    {
+      "name": "provider-attempt-inside-common-gate",
+      "passed": true,
+      "events": [
+        "checked-under-common-gate",
+        "linearize",
+        "revoke"
+      ],
+      "state": {
+        "revision": null,
+        "selection": 2
+      }
+    },
+    {
+      "name": "two-prepared-consumers-conditional-commit",
+      "passed": true,
+      "events": [
+        "commit-1",
+        "reject-0"
+      ],
+      "state": {
+        "revision": 1,
+        "request": 1,
+        "selection": 2,
+        "owner": "candidate-1"
+      }
+    }
+  ]
+}
