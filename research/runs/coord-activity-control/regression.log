@@ -1,0 +1,69 @@
+test_desktop_report_not_integrated (research.test_activity_control.ActivityControlTest.test_desktop_report_not_integrated) ... ok
+test_diagram_versions_and_render_state (research.test_activity_control.ActivityControlTest.test_diagram_versions_and_render_state) ... ok
+test_every_migration_preimage_and_postimage (research.test_activity_control.ActivityControlTest.test_every_migration_preimage_and_postimage) ... ok
+test_management_names_and_persistent_ids (research.test_activity_control.ActivityControlTest.test_management_names_and_persistent_ids) ... ok
+test_ownership_mapping_not_new_permission (research.test_activity_control.ActivityControlTest.test_ownership_mapping_not_new_permission) ... ok
+test_relocations_reject_identity_tampering (research.test_activity_control.ActivityControlTest.test_relocations_reject_identity_tampering) ... ok
+test_workers_not_dispatched (research.test_activity_control.ActivityControlTest.test_workers_not_dispatched) ... ok
+test_artifacts (research.test_workspace.WorkspaceTest.test_artifacts) ... ok
+test_baseline_lost_activity (research.test_workspace.WorkspaceTest.test_baseline_lost_activity) ... ok
+test_changed_disposition (research.test_workspace.WorkspaceTest.test_changed_disposition) ... ok
+test_changed_file (research.test_workspace.WorkspaceTest.test_changed_file) ... ok
+test_duplicate (research.test_workspace.WorkspaceTest.test_duplicate) ... ok
+test_manifest (research.test_workspace.WorkspaceTest.test_manifest) ... ok
+test_missing_manifest (research.test_workspace.WorkspaceTest.test_missing_manifest) ... ok
+test_staged (research.test_workspace.WorkspaceTest.test_staged) ... ok
+test_staged_fixture (research.test_workspace.WorkspaceTest.test_staged_fixture) ... ok
+test_undeclared (research.test_workspace.WorkspaceTest.test_undeclared) ... ok
+test_valid (research.test_workspace.WorkspaceTest.test_valid) ... ok
+test_active_commit_not_automatically_admitted (research.test_workspace_history.HistoricalRecordTest.test_active_commit_not_automatically_admitted) ... ok
+test_actual_global_workspace (research.test_workspace_history.HistoricalRecordTest.test_actual_global_workspace) ... ok
+test_all_adjudicated_records (research.test_workspace_history.HistoricalRecordTest.test_all_adjudicated_records) ... ok
+test_corrupted_current_bytes (research.test_workspace_history.HistoricalRecordTest.test_corrupted_current_bytes) ... ok
+test_corrupted_historical_blob (research.test_workspace_history.HistoricalRecordTest.test_corrupted_historical_blob) ... ok
+test_evolved_document_records (research.test_workspace_history.HistoricalRecordTest.test_evolved_document_records) ... ok
+test_evolved_document_wrong_revision (research.test_workspace_history.HistoricalRecordTest.test_evolved_document_wrong_revision) ... ok
+test_exact_record (research.test_workspace_history.HistoricalRecordTest.test_exact_record) ... ok
+test_independent_authorization_required (research.test_workspace_history.HistoricalRecordTest.test_independent_authorization_required) ... ok
+test_indirect_path (research.test_workspace_history.HistoricalRecordTest.test_indirect_path) ... ok
+test_missing_current_file (research.test_workspace_history.HistoricalRecordTest.test_missing_current_file) ... ok
+test_missing_historical_revision (research.test_workspace_history.HistoricalRecordTest.test_missing_historical_revision) ... ok
+test_modified_historical_record (research.test_workspace_history.HistoricalRecordTest.test_modified_historical_record) ... ok
+test_ordinary_record_checks_historical_bytes (research.test_workspace_history.HistoricalRecordTest.test_ordinary_record_checks_historical_bytes) ... ok
+test_policy_not_committed (research.test_workspace_history.HistoricalRecordTest.test_policy_not_committed) ... ok
+test_unrelated_record_cannot_use_exception (research.test_workspace_history.HistoricalRecordTest.test_unrelated_record_cannot_use_exception) ... ok
+test_verifier_historical_identity (research.test_workspace_history.HistoricalRecordTest.test_verifier_historical_identity) ... ok
+test_versioned_paths_preserved (research.test_workspace_history.HistoricalRecordTest.test_versioned_paths_preserved) ... ok
+test_wrong_declared_revision (research.test_workspace_history.HistoricalRecordTest.test_wrong_declared_revision) ... ok
+test_body (research.test_git_gate.GitGateTest.test_body) ... ok
+test_empty_range (research.test_git_gate.GitGateTest.test_empty_range) ... ok
+test_hook (research.test_git_gate.GitGateTest.test_hook) ... ok
+test_identities (research.test_git_gate.GitGateTest.test_identities) ... ok
+test_invalid_subject (research.test_git_gate.GitGateTest.test_invalid_subject) ... ok
+test_limits (research.test_git_gate.GitGateTest.test_limits) ... ok
+test_range (research.test_git_gate.GitGateTest.test_range) ... ok
+test_application_context (research.test_knowledge_index.KnowledgeIndexTests.test_application_context) ... ok
+test_digest_tampering (research.test_knowledge_index.KnowledgeIndexTests.test_digest_tampering) ... ok
+test_duplicate_document (research.test_knowledge_index.KnowledgeIndexTests.test_duplicate_document) ... ok
+test_duplicate_unit (research.test_knowledge_index.KnowledgeIndexTests.test_duplicate_unit) ... ok
+test_evidence_integrity (research.test_knowledge_index.KnowledgeIndexTests.test_evidence_integrity) ... ok
+test_exact_coverage (research.test_knowledge_index.KnowledgeIndexTests.test_exact_coverage) ... ok
+test_gap (research.test_knowledge_index.KnowledgeIndexTests.test_gap) ... ok
+test_missing_document (research.test_knowledge_index.KnowledgeIndexTests.test_missing_document) ... ok
+test_path_traversal (research.test_knowledge_index.KnowledgeIndexTests.test_path_traversal) ... ok
+test_persistent_identity_after_move (research.test_knowledge_index.KnowledgeIndexTests.test_persistent_identity_after_move) ... ok
+test_query (research.test_knowledge_index.KnowledgeIndexTests.test_query) ... ok
+test_regeneration (research.test_knowledge_index.KnowledgeIndexTests.test_regeneration) ... ok
+test_relation_invalid (research.test_knowledge_index.KnowledgeIndexTests.test_relation_invalid) ... ok
+test_state_invalid (research.test_knowledge_index.KnowledgeIndexTests.test_state_invalid) ... ok
+test_unknown_identity (research.test_knowledge_index.KnowledgeIndexTests.test_unknown_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 23.946s
+
+OK
+commit-msg Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.
+c Autor incorrecto
+b Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.

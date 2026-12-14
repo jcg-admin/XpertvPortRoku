@@ -1,0 +1,29 @@
+[
+  {
+    "worker": "XPR-WORKER-01",
+    "assignment": "XPR-W01-A0001",
+    "sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+    "units": 5,
+    "original_write_paths": 17,
+    "document_relocations": 7,
+    "backlog": 4
+  },
+  {
+    "worker": "XPR-WORKER-02",
+    "assignment": "XPR-W02-A0001",
+    "sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "units": 5,
+    "original_write_paths": 10,
+    "document_relocations": 8,
+    "backlog": 4
+  },
+  {
+    "worker": "XPR-WORKER-03",
+    "assignment": "XPR-W03-A0001",
+    "sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+    "units": 3,
+    "original_write_paths": 12,
+    "document_relocations": 2,
+    "backlog": 4
+  }
+]

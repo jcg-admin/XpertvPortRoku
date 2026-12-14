@@ -1,0 +1,7 @@
+{"population": 83, "counts": {".rst": 60, ".puml": 11, ".svg": 11, ".py": 1}, "dispositions": {"SPLIT": 35, "ARCHIVE": 3, "MOVE": 21, "UPDATE": 22, "MERGE": 1, "PRESERVE": 1}, "changed_since_active": ["doc/channel/desktop_delta.rst", "doc/channel/duration.rst", "doc/channel/player_integration.rst", "doc/channel/reach.rst", "doc/channel/ts_proxy.rst"]}
+sections 303 references 206 pairs 11
+Población exacta: 83/83; destinos únicos: 83
+Identidades activas y candidatas: 166/166
+Localizadores: 303; referencias originales: 206; pares de diagramas: 11
+Referencias actuales comprobadas: 524; documentos alcanzables: 161/161
+Regeneración exacta: 3/3; no se acredita análisis RST completo, render ni preservación de una migración.
