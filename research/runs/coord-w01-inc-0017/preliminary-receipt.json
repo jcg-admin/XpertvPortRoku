@@ -1,0 +1,548 @@
+{
+  "schema_version": "1.0.0",
+  "control": "XPR-COORD-RECEIPT-W01-0017",
+  "assignment": "XPR-W01-A0001",
+  "checkpoint": "worker-01-inc-0017",
+  "disposition": "DOCUMENTARY_RECEIPT_VERIFIED_PENDING_AUTHENTIC_DELTA",
+  "transition": "COMPLETED_REPORTED_AND_DOCUMENTS_CONSISTENT",
+  "external_documents": [
+    {
+      "name": "xpr-worker-01-inc-0017-checkpoint.json",
+      "bytes": 2532,
+      "sha256": "bdc186082ea36d312073eea1ded326b0b09359f66cc8804cf7383eaf51fac373"
+    },
+    {
+      "name": "xpr-worker-01-inc-0017-delta_manifest.json",
+      "bytes": 15807,
+      "sha256": "9783fb2825f47ae305513a681010084b7ff7838561e25119bdf1582526ed11b1"
+    },
+    {
+      "name": "xpr-worker-01-inc-0017-report.md",
+      "bytes": 4060,
+      "sha256": "cf76054e783100bbac00f2868bdd73c89d138f6c68b1cb2a638a23744a2b54f1"
+    },
+    {
+      "name": "xpr-worker-01-inc-0017-result_contract.json",
+      "bytes": 9996,
+      "sha256": "0f03603d12afea1bfaec460618cc5672b69903c6f970bc9516063c54c684a3c5"
+    },
+    {
+      "name": "xpr-worker-01-inc-0017-verification.json",
+      "bytes": 1364,
+      "sha256": "7a681efc2013e46018691de9e0c5af6bc4c3959e89cc2520eec4603b44f142bc"
+    }
+  ],
+  "authority": {
+    "effective": {
+      "id": "XPR-WORKER-01-continuity",
+      "version": "1.0.0",
+      "sha256": "c27a712c3580ba857481327f697c0e8d1b94ab027669722abdc057af95b86d73",
+      "previous_effective": {
+        "id": "XPR-W01-BUILD-0031-01",
+        "version": "1.0.1",
+        "sha256": "67bd5a0bdc25379ec5ae22d7f78ed61ea6c504470f2574d1f5ce310381ed9280"
+      }
+    },
+    "historical_instruction_field": "3fecf376f68b6f3dbffd419ec226a98c2148a7ca8a6cda49448a85a2e530c778",
+    "historical_field_not_effective": true,
+    "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326"
+  },
+  "parent": {
+    "head": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+    "tree": "d817fd2ce3dcb90275742fa7e9941eacec41ff40",
+    "clean": true,
+    "archive_sha256": "2a70dfd5a3f51791f67fc7eb17936e41ba136ff6f8d72eb3152154b77300927e"
+  },
+  "expected": {
+    "head": "cca24c246f7980c19be9d64c715532a2c3b07893",
+    "tree": "aa71ed0ab3269e5a243465c6b662f35ecd05aaff",
+    "archive_name": "xpr-worker-01-inc-0017-delta.tar.xz",
+    "archive_bytes": 60772,
+    "archive_sha256": "1d5ceba874069603a9433052064add23dc0f410cd0b0da3e4b0388214869a6e5",
+    "bundle_sha256": "d497b954306f2ff73530dfe1823d9282c75e9c4fa62ea382db666e330b700625",
+    "changes": {
+      "add": 37,
+      "modify": 0,
+      "delete": 0
+    },
+    "declared_total_postimage_bytes": 233977
+  },
+  "checks": {
+    "repositories_inspected": 12,
+    "object_hits": {
+      "git_head": [],
+      "git_tree": []
+    },
+    "manifest_result_contract_exact_path_set": true,
+    "all_37_paths_absent_at_parent": true,
+    "all_37_additions_under_worker_evidence": true,
+    "available_exact_postimages": 11,
+    "unique_available_blobs": 5,
+    "missing_postimages": 26,
+    "postimages": [
+      {
+        "path": "research/worker01/inc-0017/active-recovery.json",
+        "mode": "100644",
+        "blob": "ee13a99a8567b84e171dffa4265d9dbe2e5b2da3",
+        "sha256": "dd2018ae9845c65e8406824e12fb924b590ee28c0cd23c01eca4f3dd5f6d2a2c",
+        "size_bytes": 478,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/backlog.json",
+        "mode": "100644",
+        "blob": "6ab552b2ca22d401dd9820864bc61577b8d92509",
+        "sha256": "8f9a1f5a918cbfad1eb489a95f181109f7308de617321c0afba0a2c13fcb1364",
+        "size_bytes": 9831,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/barrier-main.brs.txt",
+        "mode": "100644",
+        "blob": "07ddb3bae0e6efd70004d5dda90fb81a163b3128",
+        "sha256": "6cdea740540862e821e6b38d6bc27b63e901e203a28ae1d39f94fe87d35062c5",
+        "size_bytes": 1257,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/contracts.json",
+        "mode": "100644",
+        "blob": "c9c13e46411d5bf96826b22fbb0b0b5e559f04be",
+        "sha256": "eacba01d57d67a81e859cfe00a1e1bfd905da07f5cfa4ff770891ad4a00952d6",
+        "size_bytes": 1604,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/evaluate.py",
+        "mode": "100644",
+        "blob": "4f2581162b57407160be6322efdc39d38855fb4c",
+        "sha256": "860f2de9618701348627040460d7e1bd3ba5e8dfa1236cc149e0f15f259fef1c",
+        "size_bytes": 4503,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/execute.py",
+        "mode": "100644",
+        "blob": "7e3f1e993c03abd0677882ca6a6c3a6de39bdc68",
+        "sha256": "f61952b0dce07d3d6ca0851b8b138157842d99037a510c5f70abc82456b54c9c",
+        "size_bytes": 969,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/intake.json",
+        "mode": "100644",
+        "blob": "4abddcbca15865e7f6dd6c32db9af346b48a9287",
+        "sha256": "e0b82ad7004c5d8b5d083bd72fbcfe7b8b25feb2033f34b9002d471984908623",
+        "size_bytes": 769,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/barrier.err",
+        "mode": "100644",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w02/recovered",
+          "/mnt/data/xpr-recovery/handover-w02/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/barrier.exit",
+        "mode": "100644",
+        "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size_bytes": 2,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w02/recovered",
+          "/mnt/data/xpr-recovery/handover-w02/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/barrier.log",
+        "mode": "100644",
+        "blob": "f3eff18370947aad6f8f6a2686f330ede866e92e",
+        "sha256": "b0cddf534c619e94e5fda67121b510d070071c263cc9cd6ac621d684a00cc8e8",
+        "size_bytes": 897,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/bld07-active.log",
+        "mode": "100644",
+        "blob": "7e5b1e60df682d670702d230e42538c2329afa30",
+        "sha256": "d2bb4faff87e5a95bb5ab0053bd332f8a0e246a6d991736b89d8b3eeb274659e",
+        "size_bytes": 126,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/runtime-restore-first.log",
+        "mode": "100644",
+        "blob": "b452a368b0bbf375ca456231436e89a30ade0ea7",
+        "sha256": "ee69eef381b1a1dc5735cdcc19f07469a375e4f60e1ed8873205f22c14580df0",
+        "size_bytes": 1295,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/runtime-restore.log",
+        "mode": "100644",
+        "blob": "7e75f90bd9ec8b14bffee12d22bccb79938e3071",
+        "sha256": "847f4e7d2eb95028da8ed974fd80261fa7722c2f053f334e8da2f19724457991",
+        "size_bytes": 641,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/seek.err",
+        "mode": "100644",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w02/recovered",
+          "/mnt/data/xpr-recovery/handover-w02/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/seek.exit",
+        "mode": "100644",
+        "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size_bytes": 2,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w02/recovered",
+          "/mnt/data/xpr-recovery/handover-w02/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/seek.log",
+        "mode": "100644",
+        "blob": "460295de2618c51469bdd81ddea835c74fe7a544",
+        "sha256": "bccd29f5f6cef2f283fc65a4652b492a79e1a9d8287709c9790cf9926605a4ac",
+        "size_bytes": 2608,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/task.err",
+        "mode": "100644",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w02/recovered",
+          "/mnt/data/xpr-recovery/handover-w02/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/task.exit",
+        "mode": "100644",
+        "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size_bytes": 2,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w02/recovered",
+          "/mnt/data/xpr-recovery/handover-w02/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/task.log",
+        "mode": "100644",
+        "blob": "a349cce5551c455cfdbfd1d57ac61844849d085a",
+        "sha256": "08f3dbcf9b38fc4b56778d328da7d58f84aa5628f9b800257cdb38985e6257d6",
+        "size_bytes": 3426,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/transport.err",
+        "mode": "100644",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w02/recovered",
+          "/mnt/data/xpr-recovery/handover-w02/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/transport.exit",
+        "mode": "100644",
+        "blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size_bytes": 2,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/recovered",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w02/recovered",
+          "/mnt/data/xpr-recovery/handover-w02/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/transport.log",
+        "mode": "100644",
+        "blob": "bc1a5c618557afe84cb1b988aa988ecf3008a91d",
+        "sha256": "577ff6b0b6c5ad2e7822dab64fbacaf809db2650b7d51ab8d5e779cd1a65c2e1",
+        "size_bytes": 674,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/logs/whitespace-gate-first.log",
+        "mode": "100644",
+        "blob": "a389761b06e0e0e849f1ef89938259e46a1572f7",
+        "sha256": "d85547a230e2ab94fbc1735e8a5d889cac7574d4290ceabeba112efa959c3003",
+        "size_bytes": 485,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/prepare.py",
+        "mode": "100644",
+        "blob": "9080feaa3834c156fb59f89507836ec0258d6463",
+        "sha256": "30e70d4061f82e76341c66dec0d17719cdb232c6b04437fd69577fa416b452da",
+        "size_bytes": 2563,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/programs/barrier.brs",
+        "mode": "100644",
+        "blob": "5fb8fc874e7d5118bd8323af19469e2b2b220c3b",
+        "sha256": "786a6487c42684cac087d2dbf5b1dc2553f8904c9eb6fab7120e8494116a0ef6",
+        "size_bytes": 49474,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/programs/manifest.json",
+        "mode": "100644",
+        "blob": "c05a81713d38dc0714cfe93db5928f9d40726237",
+        "sha256": "d4e9076e0153e138b6fd3c03615ef56a5153f3530790ee5d191ae63b07a9cf0b",
+        "size_bytes": 3821,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/programs/seek.brs",
+        "mode": "100644",
+        "blob": "e0158db516bee0409c84183aabfbe0e771ad07af",
+        "sha256": "077c26717837f4115292183089abf7876ac4f0805c35845ad7208dbc75d2138a",
+        "size_bytes": 23493,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/programs/task.brs",
+        "mode": "100644",
+        "blob": "689eb8f6635e38fb98a8a7f6b3f1a61cddcf7d13",
+        "sha256": "3b35a6572396bee2979280f2e843db95d11afb13416e9e116fecdb9d9f59f407",
+        "size_bytes": 49977,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/programs/transport.brs",
+        "mode": "100644",
+        "blob": "32567d6c7247a56bd0f8fef9dc812ed586dcba50",
+        "sha256": "2c8d404270fc131a05242d2a0ce9160a1d20642068c7d0e39b9929bd435e06e9",
+        "size_bytes": 24218,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/qualification-results.json",
+        "mode": "100644",
+        "blob": "ec4bdb66c9ec52fbf62dc15885906d0e7b77e923",
+        "sha256": "2ac7d4a4023c05cb1690b8cf5d91bccda405e903949c27855038cd3f38d5a319",
+        "size_bytes": 17924,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/qualification.rst",
+        "mode": "100644",
+        "blob": "e5ceb44ef5eba7ec15f757dc9c89b43f7ce3dbca",
+        "sha256": "65b5f8fa16e4e719bdf150e6670af2581ef03d6443d37d92abe29bd0633d0b07",
+        "size_bytes": 3606,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/runtime-receipt.json",
+        "mode": "100644",
+        "blob": "57934739d6f942d1273e7a01a838988c011cc0d2",
+        "sha256": "b75e8a5ffa04de2ec0f5cc5174669c249f31625eda1cdcf08403eedcdcc6e6ca",
+        "size_bytes": 18489,
+        "exact_existing_blob_locations": [
+          "/mnt/data/xpr-recovery/coord-activity-control/independent",
+          "/mnt/data/xpr-recovery/coord-activity-control/repo",
+          "/mnt/data/xpr-recovery/handover-w01/staging",
+          "/mnt/data/xpr-recovery/handover-w03/recovered",
+          "/mnt/data/xpr-recovery/handover-w03/standalone",
+          "/mnt/data/xpr-recovery/modular-continuity/active/repo",
+          "/mnt/data/xpr-recovery/modular-continuity/independent",
+          "/mnt/data/xpr-recovery/modular-continuity/repo"
+        ]
+      },
+      {
+        "path": "research/worker01/inc-0017/seek-main.brs.txt",
+        "mode": "100644",
+        "blob": "37a0511e25cf3f353a90723e31cc8ffc77fd9fd8",
+        "sha256": "450ad178c02c98f586db8b933189d13c15410f2518d85513a5d9f24caed37158",
+        "size_bytes": 1379,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/send.brs.txt",
+        "mode": "100644",
+        "blob": "8b27ce7fefcbf976831d319aff95ee28cadcd03a",
+        "sha256": "bd4b311c7a9d510c2942200086d1bdb33967ea12c76b8dd7b9312d609fbaf020",
+        "size_bytes": 554,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/task-main.brs.txt",
+        "mode": "100644",
+        "blob": "ed50fcaa49a706705fb9e10d02fdf872519eafe7",
+        "sha256": "a7e67857c7c4fae4c6347dfeecbe93e5df4752eba872a07e1210c87f43613bc9",
+        "size_bytes": 1765,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/transport-main.brs.txt",
+        "mode": "100644",
+        "blob": "ba6ae122f34f27acf18f4c75884d3147b34b68b7",
+        "sha256": "707714f07ec21bdecec4e65e248a0f7f51a718830fdd51bc256d3870b9f9665c",
+        "size_bytes": 256,
+        "exact_existing_blob_locations": []
+      },
+      {
+        "path": "research/worker01/inc-0017/workspace-record.json",
+        "mode": "100644",
+        "blob": "371159622d8f0ecf6fbfe010fb0430d99644c0c5",
+        "sha256": "a2ac1fc40f860b0732da24005edcb3615a56e46dbebe60aa84866e8202858c0a",
+        "size_bytes": 6887,
+        "exact_existing_blob_locations": []
+      }
+    ]
+  },
+  "reported_only": {
+    "contracts_executed": 11,
+    "observation_records": 32,
+    "pass_scope": 4,
+    "characterized": 7,
+    "new_product_red": 0,
+    "production_changes": 0,
+    "programs": 4,
+    "bld07_activities": 12,
+    "bld07_records": 988,
+    "workspace_candidate_records": 36,
+    "independent_replay": true,
+    "git_gate_commit_msg": true
+  },
+  "active_reference": {
+    "head": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "checkpoint": "coord-0031",
+    "bld07": {
+      "activities": 12,
+      "records": 988,
+      "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853"
+    }
+  },
+  "not_verified": [
+    "original delta and bundle bytes",
+    "commit and tree",
+    "actual 37 postimages as a complete increment",
+    "workspace-record content and 36 records",
+    "functional independent replay by coordinator"
+  ],
+  "disposition_by_finding": {
+    "F01": "PROVISIONAL_SYNTHETIC_CHARACTERIZATION",
+    "F02": "POLICY_OPEN",
+    "F03": "IDENTITY_OF_RESULT_CANDIDATE",
+    "F04": "SYNTHETIC_NOT_NATIVE",
+    "F05": "OWNER_INVALIDATION_CANDIDATE",
+    "F06": "TRANSPORT_BOUNDARY_CHARACTERIZATION"
+  },
+  "custody": {
+    "requested": "preserve exact original bytes using accessible authorized private means, separate custody from publication; transfer to coordinator for receipt only",
+    "publication_or_integration_authorized_by_this_receipt": false
+  },
+  "new_worker_checkpoint": false,
+  "new_coordinator_checkpoint": false
+}

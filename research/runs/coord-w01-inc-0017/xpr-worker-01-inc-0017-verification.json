@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "archive_sha256": "1d5ceba874069603a9433052064add23dc0f410cd0b0da3e4b0388214869a6e5",
+  "archive_size_bytes": 60772,
+  "members": 7,
+  "checksums_verified": 6,
+  "assignment_verified": true,
+  "parent": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+  "head": "cca24c246f7980c19be9d64c715532a2c3b07893",
+  "tree": "aa71ed0ab3269e5a243465c6b662f35ecd05aaff",
+  "postimages_verified": 37,
+  "preimages_verified": 0,
+  "previous_checkpoint_postimages_verified": 80,
+  "previous_checkpoint_preimages_verified": 3,
+  "workspace_records_verified": 36,
+  "effective_programs_verified": 4,
+  "replay": {
+    "contracts": 11,
+    "observation_records": 32,
+    "pass_scope": 4,
+    "characterized": 7,
+    "programs_and_manifest_byte_identical": true,
+    "stdout_stderr_exit_byte_identical": true,
+    "qualification_report_byte_identical": true
+  },
+  "qualification_report_sha256": "2ac7d4a4023c05cb1690b8cf5d91bccda405e903949c27855038cd3f38d5a319",
+  "git_fsck": true,
+  "recovered_clean": true,
+  "canonical": false,
+  "publication": "local custody pending BLD07; no Library publication; G02 no origin",
+  "bld07_active": {
+    "activities": 12,
+    "records": 988,
+    "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853"
+  },
+  "bundle_sha256": "d497b954306f2ff73530dfe1823d9282c75e9c4fa62ea382db666e330b700625"
+}
