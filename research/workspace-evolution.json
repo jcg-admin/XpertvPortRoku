@@ -4485,10 +4485,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 532,
-        "sha256": "a1ec0167d550292e81c82493f606b76db62e3d3771dc69eb3b7c5040988a6465"
+        "size": 571,
+        "sha256": "4d0f1d018371d623702b7e5caedd806a2d3bb68da9c3a7a310581d87a801bd2d"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision; candidate NET documentary evolution"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/analysis/processes.rst",
@@ -4653,10 +4653,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 1131,
-        "sha256": "61159fa38685af9c8716559dfc05d4b88851ee4505be917252b0af881c3e68ca"
+        "size": 1151,
+        "sha256": "30f86aeda406a79e0e6e92a92da8172cc0ae5979d10fbc49c55d4a3f326e143b"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision; candidate NET documentary evolution"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/architecture/target-architecture-and-evolution.rst",
@@ -5277,10 +5277,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 610,
-        "sha256": "29a56a77aecb4a5d632af17296f6197a48b083fb14f19b90e927fc95a9a0cc73"
+        "size": 630,
+        "sha256": "82a08df3a0fb3f48f92a14aa3ad445aa7fb0b1b4d6752d90691976fe900049f5"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision; candidate NET documentary evolution"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/quality/verification-model.rst",
@@ -5421,10 +5421,10 @@
       },
       "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
       "active": {
-        "size": 689,
-        "sha256": "eb4d69c9630fb7bb2d5d23970da95e43e89aea5537520c27bcab8968be2236b5"
+        "size": 705,
+        "sha256": "d718cc0345c26d3adf32799b7b165bbec408a35fcfd30daf783e5199ac62cc4f"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision; candidate NET documentary evolution"
     },
     {
       "id": "workspace-integrity/coord-doc-structure/doc/requirements/supplementary-specification.rst",
@@ -6237,10 +6237,10 @@
       },
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
-        "size": 400887,
-        "sha256": "c785cc3499f039b09bd40fdef03913763dd5f05f680f4f4a17251155e7773c89"
+        "size": 416059,
+        "sha256": "82da9098909fc7791467f9423ee836e96521461fa80a6ceeeafe4d544519f8ab"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision; candidate NET documentary evolution"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/research/knowledge/registry.json",
@@ -6261,10 +6261,10 @@
       },
       "effective_revision": "cf9f70dfd6a1ab801e3e43c59c5b764b12c4b54e",
       "active": {
-        "size": 85908,
-        "sha256": "ea553a7cff726a37f39b1c7cd128add609dda7622a7fcecff63722ccdcbf72ef"
+        "size": 89904,
+        "sha256": "fe0f4c1d09dff91f82cd9d764bca1e820df999fb63a26f6827f57dbfc5ea785c"
       },
-      "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+      "basis": "candidate exact relocation/revision; preserve original record and effective revision; candidate NET documentary evolution"
     },
     {
       "id": "workspace-integrity/coord-modular-knowledge/research/knowledge_index.py",
@@ -6313,6 +6313,174 @@
         "sha256": "03cd94099ea57f6a90ed55a596f9180b9c7cb4805c87935ed137e39febae9819"
       },
       "basis": "candidate exact relocation/revision; preserve original record and effective revision"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/analysis/index.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/analysis/index.rst",
+        "path": "doc/analysis/index.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 532,
+        "sha256": "a1ec0167d550292e81c82493f606b76db62e3d3771dc69eb3b7c5040988a6465",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/analysis/index.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/analysis/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 571,
+        "sha256": "4d0f1d018371d623702b7e5caedd806a2d3bb68da9c3a7a310581d87a801bd2d"
+      },
+      "basis": "NET candidate documentary evolution; prior exact object preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/architecture/index.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/architecture/index.rst",
+        "path": "doc/architecture/index.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 1131,
+        "sha256": "61159fa38685af9c8716559dfc05d4b88851ee4505be917252b0af881c3e68ca",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/architecture/index.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/architecture/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 1151,
+        "sha256": "30f86aeda406a79e0e6e92a92da8172cc0ae5979d10fbc49c55d4a3f326e143b"
+      },
+      "basis": "NET candidate documentary evolution; prior exact object preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/quality/index.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/quality/index.rst",
+        "path": "doc/quality/index.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 610,
+        "sha256": "29a56a77aecb4a5d632af17296f6197a48b083fb14f19b90e927fc95a9a0cc73",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/quality/index.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/quality/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 630,
+        "sha256": "82a08df3a0fb3f48f92a14aa3ad445aa7fb0b1b4d6752d90691976fe900049f5"
+      },
+      "basis": "NET candidate documentary evolution; prior exact object preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/doc/requirements/index.rst",
+      "record": {
+        "id": "build-engineering/coord-activity-control/doc/requirements/index.rst",
+        "path": "doc/requirements/index.rst",
+        "type": "rst",
+        "role": "documentary migration and coordination control",
+        "size": 689,
+        "sha256": "eb4d69c9630fb7bb2d5d23970da95e43e89aea5537520c27bcab8968be2236b5",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/requirements/index.rst",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:doc/requirements/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 705,
+        "sha256": "d718cc0345c26d3adf32799b7b165bbec408a35fcfd30daf783e5199ac62cc4f"
+      },
+      "basis": "NET candidate documentary evolution; prior exact object preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/research/knowledge/index.json",
+      "record": {
+        "id": "build-engineering/coord-activity-control/research/knowledge/index.json",
+        "path": "research/knowledge/index.json",
+        "type": "json",
+        "role": "documentary migration and coordination control",
+        "size": 400887,
+        "sha256": "c785cc3499f039b09bd40fdef03913763dd5f05f680f4f4a17251155e7773c89",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge/index.json",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:research/knowledge/index.json",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 416059,
+        "sha256": "82da9098909fc7791467f9423ee836e96521461fa80a6ceeeafe4d544519f8ab"
+      },
+      "basis": "NET candidate documentary evolution; prior exact object preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/research/knowledge/registry.json",
+      "record": {
+        "id": "build-engineering/coord-activity-control/research/knowledge/registry.json",
+        "path": "research/knowledge/registry.json",
+        "type": "json",
+        "role": "documentary migration and coordination control",
+        "size": 85908,
+        "sha256": "ea553a7cff726a37f39b1c7cd128add609dda7622a7fcecff63722ccdcbf72ef",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/knowledge/registry.json",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:research/knowledge/registry.json",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 89904,
+        "sha256": "fe0f4c1d09dff91f82cd9d764bca1e820df999fb63a26f6827f57dbfc5ea785c"
+      },
+      "basis": "NET candidate documentary evolution; prior exact object preserved"
+    },
+    {
+      "id": "build-engineering/coord-activity-control/research/runs/coord-activity-control/diagram-versions.json",
+      "record": {
+        "id": "build-engineering/coord-activity-control/research/runs/coord-activity-control/diagram-versions.json",
+        "path": "research/runs/coord-activity-control/diagram-versions.json",
+        "type": "json",
+        "role": "documentary migration and coordination control",
+        "size": 7117,
+        "sha256": "1b9bba76851d41f6e7df6ea246a710752a0a4bde015d43a26805818686551a02",
+        "provenance": "coord-activity-control",
+        "revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "research/runs/coord-activity-control/diagram-versions.json",
+        "recovery": "git show f771182aff9c4f8faf6c01c95d560615e8d4be67:research/runs/coord-activity-control/diagram-versions.json",
+        "access": "public"
+      },
+      "effective_revision": "f771182aff9c4f8faf6c01c95d560615e8d4be67",
+      "active": {
+        "size": 8285,
+        "sha256": "45cba08b5e58754954449346129d33c160a9410e9000d5c186da3c375e4a02ce"
+      },
+      "basis": "NET candidate documentary evolution; prior exact object preserved"
     }
   ],
   "document_relocations": {
