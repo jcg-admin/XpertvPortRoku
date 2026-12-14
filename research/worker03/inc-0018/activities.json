@@ -1,0 +1,50 @@
+{
+  "assignment": "XPR-W03-A0001",
+  "instruction": "XPR-COORD-W03-QUALIFICATION-0003 1.0.0",
+  "parent": "worker-03-inc-0017",
+  "instruction_scope": "confirmación idempotente y observación estructurada recuperada; texto íntegro del despacho 0003 no localizado",
+  "activities": {
+    "BLD-01": {
+      "state": "partial_candidate",
+      "operation_regression": 5,
+      "new_license_and_availability_contracts": 2
+    },
+    "BLD-02": {
+      "state": "partial_candidate",
+      "first_red_failures": 2,
+      "first_red_pass": 4,
+      "first_green": 6,
+      "second_red_failures": 1,
+      "final_green": 7,
+      "historical_pass": 54,
+      "consumer_pass": 8,
+      "operation_pass": 5,
+      "total_final_pass": 74
+    },
+    "BLD-03": {
+      "historical_verified": 250,
+      "remaining": 37,
+      "exact_notices_pending": 6,
+      "new_originals": 0
+    },
+    "BLD-04": {
+      "state": "transfer_by_coordination",
+      "priority": 30,
+      "new_originals": 0,
+      "new_renders": 0,
+      "new_sphinx_builds": 0
+    }
+  },
+  "limits": {
+    "Q01": "partial",
+    "Q02": "partial",
+    "Q03": "partial",
+    "X01": "disabled",
+    "X02": "open_P0",
+    "X03": "open",
+    "W03_C5_04": "open",
+    "canonical": false,
+    "shared_activation": false,
+    "policy_changed": false
+  }
+}

@@ -1,0 +1,30 @@
+--- a/build/toolchain/offline_provision.py
++++ b/build/toolchain/offline_provision.py
+@@ -407,6 +407,17 @@
+         raise ValueError('Ruta de inventario incorrecta')
+     snapshot.assert_current()
+     plan = snapshot.document()
++    # También la API directa consume una copia privada reverificada.
++    # La CLI puede entregar una copia previa; no se confía en esa ruta.
++    with verified_stage(plan, lot, payload, approval, snapshot.digest,
++                        snapshot=snapshot) as stage:
++        _provision_staged(lot, stage, approval, dest, profile,
++                          snapshot, plan, host)
++
++
++def _provision_staged(lot, payload, approval, dest, profile,
++                      snapshot, plan, host):
++    """Consumidor interno; no constituye una nueva frontera de autoridad."""
+     rows = check_lot(plan, lot, payload, approval, snapshot.digest)
+     snapshot.assert_current()
+     admit_profile(lot, approval, profile)
+@@ -415,6 +426,9 @@
+     if platform.libc_ver()[0] != 'glibc':
+         raise ValueError('ABI glibc requerida')
+     snapshot.assert_current()
++    # Revalida la copia privada después de la sonda observada.
++    check_lot(plan, lot, payload, approval, snapshot.digest, auxiliary=True)
++    snapshot.assert_current()
+     # No reutilizar instalaciones ni permitir su modificación parcial.
+     if dest.exists() or dest.is_symlink():
+         raise ValueError('El destino debe ser nuevo')

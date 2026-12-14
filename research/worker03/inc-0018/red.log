@@ -1,0 +1,32 @@
+test_inventory_change_during_probe (__main__.PayloadCustodyTests.test_inventory_change_during_probe) ... ok
+test_license_failure_precedes_probe (__main__.PayloadCustodyTests.test_license_failure_precedes_probe) ... ok
+test_missing_source_precedes_probe (__main__.PayloadCustodyTests.test_missing_source_precedes_probe) ... ok
+test_replacement_after_verification (__main__.PayloadCustodyTests.test_replacement_after_verification) ... FAIL
+test_source_replacement_during_profile_probe (__main__.PayloadCustodyTests.test_source_replacement_during_profile_probe) ... FAIL
+test_stable_payload (__main__.PayloadCustodyTests.test_stable_payload) ... ok
+
+======================================================================
+FAIL: test_replacement_after_verification (__main__.PayloadCustodyTests.test_replacement_after_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/w03-inc18-work/repo/research/worker03/inc-0018/test_payload_custody.py", line 64, in test_replacement_after_verification
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_source_replacement_during_profile_probe (__main__.PayloadCustodyTests.test_source_replacement_during_profile_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/w03-inc18-work/repo/research/worker03/inc-0018/test_payload_custody.py", line 73, in test_source_replacement_during_profile_probe
+    self.assertEqual(self.copied(), self.raw)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'custody replacement synthetic' != b'custody original synthetic'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+FAILED (failures=2)
+Lote instalado; cualificación funcional y cierre global separados
+Lote instalado; cualificación funcional y cierre global separados
+Lote instalado; cualificación funcional y cierre global separados
