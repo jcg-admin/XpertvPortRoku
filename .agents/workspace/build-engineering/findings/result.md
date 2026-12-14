@@ -32,7 +32,7 @@ Disposición: evidencia preservada, propuestas pendientes, X01--X03 abiertas.
   revisión), 76 entradas, CRC/XML/rutas/recursos correctos; bsc/brs no
   ejecutados. Siete pruebas del verificador de recepción pasan tras RED.
 - Evidencia: research/worker01/inc-0009/package-results.json; autoridad
-  doc/channel/reach.rst. Próxima prueba: target separado W03 y recurso
+  doc/engineering/reach.rst. Próxima prueba: target separado W03 y recurso
   CLR W02; W01 bsc/brs y R01--R05 según precondiciones.
 
 - coord-0016: se admite la sustancia de BLD-W02-F01–F04 sobre PE/CLR y staging. El recurso histórico se verifica directamente; los candidatos no se compilaron. Véase la actividad desktop-build-resource. XPR-BLD-F01 permanece abierto.

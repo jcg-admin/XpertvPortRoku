@@ -1,6 +1,6 @@
 # Contrato de asignación
 
-Completar en la actividad o en el encargo. Citar doc/project_manager/dashboard.rst y la autoridad técnica aplicable. Explicar las omisiones pertinentes.
+Completar en la actividad o en el encargo. Citar doc/project-management/dashboard-detail.rst y la autoridad técnica aplicable. Explicar las omisiones pertinentes.
 
 | Campo | Valor a completar |
 |---|---|

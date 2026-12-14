@@ -1,8 +1,8 @@
 # Ingeniería inversa del build
 
 Actividad build-engineering · coord-0014. Autoridades:
-`doc/channel/build-engineering.rst`, `doc/channel/build-dependencies.rst`
-y `doc/project_manager/dashboard.rst`. Usar las Skills artifact-provenance,
+`doc/engineering/build-engineering.rst`, `doc/engineering/build-dependencies-detail.rst`
+y `doc/project-management/dashboard-detail.rst`. Usar las Skills artifact-provenance,
 artifact-qualification, source-reconciliation, findings-preservation,
 workspace-recovery, workspace-verification y git-workflow pertinentes.
 

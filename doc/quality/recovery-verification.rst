@@ -43,7 +43,7 @@ Herramientas
 
      bash research/bootstrap.sh --discover python_docs
      # Cualificar y activar los lotes de documentación antes de continuar.
-     XDG_CACHE_HOME=/tmp/xpr-cache java -jar /workspace/.roku-tools/plantuml.jar -tsvg -nometadata doc/channel/channel.puml
+     XDG_CACHE_HOME=/tmp/xpr-cache java -jar /workspace/.roku-tools/plantuml.jar -tsvg -nometadata doc/architecture/diagrams/channel.puml
      /workspace/.roku-tools/venv/bin/sphinx-build -W -n -E -b html doc /tmp/xpr-html
 
 No ejecutar el publicador completo para probar el ZIP. La prueba auxiliar

@@ -5,7 +5,7 @@ description: Identificar un original o un recurso integrado
 
 # Identificar un original o un recurso integrado
 
-Consulta doc/channel/provenance.rst. Trabaja desde la raíz del repositorio.
+Consulta doc/engineering/provenance.rst. Trabaja desde la raíz del repositorio.
 
 ## Entradas
 

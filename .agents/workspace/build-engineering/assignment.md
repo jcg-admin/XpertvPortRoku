@@ -8,7 +8,7 @@
   sólo mediante propuesta adjudicada.
 - Entradas: originales en Git, build/profile.json, manifiestos históricos,
   referencias recibidas en Library/Roku y perfiles X02.
-- Destino: doc/channel/build-engineering.rst, build-dependencies.rst,
+- Destino: doc/engineering/build-engineering.rst, build-dependencies.rst,
   dashboard y evidencias versionables en research/runs/coord-0014/.
 - Aceptación: BLD01--BLD07; separar evidencia histórica, análisis,
   candidato y ejecución; pruebas independientes y preservación de hashes.

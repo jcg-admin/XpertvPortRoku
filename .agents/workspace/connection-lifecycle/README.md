@@ -2,7 +2,7 @@
 
 Actividad connection-lifecycle · XPR-EXEC-03 desde 497e95b4f834b026110015219031afe35a325976. Estado parcial con evidencia preservada.
 
-Objetivo y alcance del ensayo local · Comprobar salidas de error HTTP. Autoridad en doc/channel/installer_contracts.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `python3 -B research/installer_contracts.py`.
+Objetivo y alcance del ensayo local · Comprobar salidas de error HTTP. Autoridad en doc/requirements/installer-contracts.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `python3 -B research/installer_contracts.py`.
 
 ## Frontera
 

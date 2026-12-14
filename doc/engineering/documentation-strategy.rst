@@ -52,10 +52,8 @@ Método de transición
    someter la política exacta a autorización independiente.
 8. Integrar únicamente el lote adjudicado y conservar recuperación Git.
 
-La :doc:`matriz de disposición <document-disposition>` tiene una fila
-por cada archivo de la población congelada. La clasificación de secciones
-es preliminar y requiere revisión por contenido antes de dividir un RST.
-No se modifican las rutas de origen ni los diagramas en esta etapa.
+La clasificación de secciones requiere revisión por contenido antes de
+dividir un RST. El inventario vigente se consulta por destino efectivo.
 
 Referencias metodológicas examinadas
 -------------------------------------
@@ -72,26 +70,19 @@ VM-a753-log-20261129T142310.txt sustentan el enfoque de inventario,
 autoridades, disposición y verificación por etapas. No se importan sus
 productos como requisitos de XpertvPortRoku.
 
-Primera transición materializada
---------------------------------
+Disposición documental vigente
+------------------------------
 
-La matriz anterior conserva la población congelada y sus identidades.
-La organización de diez áreas se materializa en una rama candidata.
-Tres documentos se trasladan preservando bytes; el resto permanece en
-sus rutas históricas mientras existan consumidores o registros.
-La disposición efectiva del lote se registra en
-``research/runs/coord-doc-structure/structure-transition.json`` y en
-:doc:`document-transition`. No se confunde la ejecución de la transición
-local con la aprobación de BLD07.
+La estructura modular es la referencia de consulta del candidato. Las
+referencias operativas apuntan a los destinos efectivos. No se mantienen
+raíces alternativas, alias ni copias de documentos trasladados.
+La gestión del proyecto reside exclusivamente en ``doc/project-management/``,
+incluidos la planificación adaptativa y sus registros estructurados.
+La operación de agentes permanece en ``.agents/``.
 
-Segunda transición materializada
----------------------------------
-
-La disposición anterior describe la etapa anterior, no una prohibición
-vigente de trasladar o actualizar. Las raíces ``doc/channel/`` y
-``doc/project_manager/`` se retiran del árbol local candidato. Las fuentes
-se conservan por responsabilidad y se mantiene una correspondencia exacta
-de rutas para recuperación Git y recepción de deltas de los Workers.
-La matriz congelada de 83 archivos conserva su alcance original. El nuevo
-registro ``research/runs/coord-activity-control/migration-map.json``
-identifica las reubicaciones; la separación semántica por sección continúa.
+La :doc:`matriz de disposición <document-disposition>` identifica los
+archivos actuales y la :doc:`vista de transición <document-transition>`
+explica el estado de la reorganización. Git conserva las revisiones previas;
+los registros de procedencia y custodia fijados a esas revisiones no son
+referencias de navegación ni autoridades actuales. La conciliación de
+BLD07 candidata no autoriza promoción institucional.

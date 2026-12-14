@@ -5,7 +5,7 @@ description: Contrastar un comportamiento observado con su hipótesis
 
 # Contrastar un comportamiento observado con su hipótesis
 
-Consulta doc/channel/lab.rst. Trabaja desde la raíz del repositorio.
+Consulta doc/quality/experiments/lab.rst. Trabaja desde la raíz del repositorio.
 
 ## Entradas
 

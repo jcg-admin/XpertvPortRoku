@@ -2,7 +2,7 @@
 
 Actividad bridge-decompilation · XPR-EXEC-03 desde 497e95b4f834b026110015219031afe35a325976. Estado parcial con evidencia preservada.
 
-Objetivo y alcance del ensayo local · Recuperar C# de Bridge. Autoridad en doc/channel/decompilation.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `bash .agents/workspace/bridge-decompilation/scripts/regenerate.sh`.
+Objetivo y alcance del ensayo local · Recuperar C# de Bridge. Autoridad en doc/engineering/decompilation-detail.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `bash .agents/workspace/bridge-decompilation/scripts/regenerate.sh`.
 
 ## Frontera
 

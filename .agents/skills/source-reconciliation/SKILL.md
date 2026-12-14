@@ -5,7 +5,7 @@ description: Resolver diferencias entre las tres líneas base
 
 # Resolver diferencias entre las tres líneas base
 
-Consulta doc/channel/build.rst. Trabaja desde la raíz del repositorio.
+Consulta doc/engineering/build.rst. Trabaja desde la raíz del repositorio.
 
 ## Entradas
 

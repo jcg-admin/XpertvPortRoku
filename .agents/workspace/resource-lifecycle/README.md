@@ -2,7 +2,7 @@
 
 Actividad resource-lifecycle · XPR-EXEC-03 desde 497e95b4f834b026110015219031afe35a325976. Estado parcial con evidencia preservada.
 
-Objetivo y alcance del ensayo local · Distinguir tuberías y procesos retenidos. Autoridad en doc/channel/pipes.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `python3 -B research/pipes_encoder.py`.
+Objetivo y alcance del ensayo local · Distinguir tuberías y procesos retenidos. Autoridad en doc/architecture/pipes.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `python3 -B research/pipes_encoder.py`.
 
 ## Frontera
 

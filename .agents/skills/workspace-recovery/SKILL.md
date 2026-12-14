@@ -5,7 +5,7 @@ description: Retomar una investigación tras un cambio de entorno
 
 # Retomar una investigación tras un cambio de entorno
 
-Consulta doc/project_manager/repository-management.rst. Trabaja desde la raíz del repositorio.
+Consulta doc/project-management/repository-management-detail.rst. Trabaja desde la raíz del repositorio.
 
 ## Entradas
 

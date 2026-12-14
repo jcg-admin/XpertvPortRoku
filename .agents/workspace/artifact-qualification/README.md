@@ -2,7 +2,7 @@
 
 Actividad artifact-qualification · XPR-EXEC-03 desde 497e95b4f834b026110015219031afe35a325976. Estado parcial con evidencia preservada.
 
-Objetivo y alcance del ensayo local · Reproducir y aislar los candidatos. Autoridad en doc/channel/build.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `python3 -B build/isolation.py`.
+Objetivo y alcance del ensayo local · Reproducir y aislar los candidatos. Autoridad en doc/engineering/build.rst. Inventario en manifest.json. Desde la raíz con build/env.sh activo ejecuta `python3 -B build/isolation.py`.
 
 ## Frontera
 

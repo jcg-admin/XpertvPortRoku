@@ -5,7 +5,7 @@ description: Evaluar el nivel acreditado de un candidato
 
 # Evaluar el nivel acreditado de un candidato
 
-Consulta doc/channel/build.rst. Trabaja desde la raíz del repositorio.
+Consulta doc/engineering/build.rst. Trabaja desde la raíz del repositorio.
 
 ## Entradas
 

@@ -13,6 +13,7 @@ Dirección, continuidad y registros; autoridades históricas conservadas.
 .. toctree::
    :maxdepth: 1
 
+   planning/index
    agent-coordination
    compliance-matrix
    continuity-plan

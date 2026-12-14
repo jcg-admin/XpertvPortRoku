@@ -123,9 +123,11 @@ Reconstrucción de la receta de escritorio (W02 inc-0009)
 BLD01, BLD03 y BLD06 refinan D01--D05, sin sustituir el contrato
 XPR-W02-A0001. La referencia de entrada es xpr-integrated-0012
 (6815806fabc30afd7ca6c1588b4521e9b872d566); el padre local es inc-0008.
-Consultar ``doc/channel/build-engineering.rst`` y
-``doc/channel/build-dependencies.rst`` de la revisión integrada,
-así como :doc:`/engineering/build`. La propuesta de modificación de
+Para consulta en el candidato documental, véanse
+:doc:`/engineering/build-engineering` y
+:doc:`/engineering/build-dependencies-detail`, así como
+:doc:`/engineering/build`. La revisión de entrada conserva sus propios
+localizadores en Git. La propuesta de modificación de
 las autoridades compartidas se entrega a Coordinación con preimagen;
 no se integra unilateralmente.
 

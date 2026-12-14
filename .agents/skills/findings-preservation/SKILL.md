@@ -5,7 +5,7 @@ description: Preservar hallazgos por hito
 
 # Preservar hallazgos por hito
 
-Consulta doc/project_manager/lessons-learned/quality.rst. Trabaja desde la raíz del repositorio.
+Consulta doc/quality/quality-detail.rst. Trabaja desde la raíz del repositorio.
 
 ## Entradas
 
