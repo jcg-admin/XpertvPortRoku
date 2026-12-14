@@ -1,0 +1,16 @@
+test_stage_replacement_during_profile_probe (__main__.PayloadCustodyTests.test_stage_replacement_during_profile_probe) ... FAIL
+
+======================================================================
+FAIL: test_stage_replacement_during_profile_probe (__main__.PayloadCustodyTests.test_stage_replacement_during_profile_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/w03-inc18-work/repo/research/worker03/inc-0018/test_payload_custody.py", line 87, in test_stage_replacement_during_profile_probe
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+Lote instalado; cualificación funcional y cierre global separados

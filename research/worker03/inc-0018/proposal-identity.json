@@ -1,0 +1,29 @@
+{
+  "state": "candidate_only",
+  "active_head": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "active_policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+  "previous_candidate": {
+    "offline_provision": "1cb059516493e1e494661d606628fb23bfb87ab6965c9a438cb9ab1de8bd362d",
+    "acquire_x02": "3aa085ff04d080baedaa610cb709f02dc1836eb19ca654225dc9786d05893a04"
+  },
+  "new_candidate": {
+    "offline_provision": "dfbfe6dc4e49424f517f6720217c20ef5397eadb311f06f51cab90fec361bc74"
+  },
+  "patch_sha256": "7edc8a363b70358579baf5f833bf7891ddb76541a2b5393b7f94dc22e9607684",
+  "coordinator_observation": {
+    "expected_sha256": "43ae2b4183bfc7f9e6a45d8ef7ca1776a9d285342e5ce4055414fffeb0adf1af",
+    "corrected_payload_sha256": "cf5a361bfd94e2a05850ce2fbe30128ba54529a4a15de41976fd56f392cf0fa9",
+    "source": "direct-payload-observation.json, control XPR-COORD-RECEIPT-W03-0017",
+    "inventory_unchanged": true,
+    "mocked_calls": 3,
+    "real_authority": false,
+    "real_tool_execution": false
+  },
+  "new_fixtures": "distinct synthetic bytes; not claimed identical to Coordinator observation",
+  "limits": [
+    "CLI stages twice in candidate; measure overhead and adjudicate API boundary",
+    "internal _provision_staged is not standalone admission authority",
+    "late stage mutations remain possible; no universal TOCTOU or rollback guarantee",
+    "no actual installation or execution"
+  ]
+}

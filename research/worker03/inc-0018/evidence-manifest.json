@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "path": "activities.json",
+      "size_bytes": 1304,
+      "sha256": "54fa0115f2fb6af2f4fe121350f939028683663cf264c2c465c48ba74b45b241"
+    },
+    {
+      "path": "consumer-regression.log",
+      "size_bytes": 106,
+      "sha256": "713972b30bbbb93930114261a846150033bb4ae557443bb0167e5db8710ff990"
+    },
+    {
+      "path": "direct-payload-custody-proposal.patch",
+      "size_bytes": 1435,
+      "sha256": "7edc8a363b70358579baf5f833bf7891ddb76541a2b5393b7f94dc22e9607684"
+    },
+    {
+      "path": "git-gate-tests.log",
+      "size_bytes": 351,
+      "sha256": "e807e558c073501890ba176cc6ba3db38a000017e17716fcc8c9c0d69567423a"
+    },
+    {
+      "path": "green-cycle1.log",
+      "size_bytes": 874,
+      "sha256": "6a4a2ba08c43aa6d1d3dd96a3294be441eba9723d0ff0d702943654a347a0cd7"
+    },
+    {
+      "path": "green.log",
+      "size_bytes": 1000,
+      "sha256": "1b5cb0c6135a2cf8c872e9011648767e3b57bd3e25df02bf9f70cd401426fc1b"
+    },
+    {
+      "path": "historical.log",
+      "size_bytes": 6023,
+      "sha256": "0c1572add2a9495bc15a743bfda20c05332c11859b0866a96194f149ebebebfe"
+    },
+    {
+      "path": "operation-regression.log",
+      "size_bytes": 718,
+      "sha256": "352d4eabd8f8c6ee7147303cbaba94bb2340bad8621b851e2814ddec979dee47"
+    },
+    {
+      "path": "proposal-identity.json",
+      "size_bytes": 1430,
+      "sha256": "21e266183f0f39bd9011141789a0ec81692dcb82453d3213be5ab90a8e9154aa"
+    },
+    {
+      "path": "red.exit",
+      "size_bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "red.log",
+      "size_bytes": 2132,
+      "sha256": "d1664647f71ba3376ca783a8e72170a47ebbbec98b9aa400d1988cef820cfd17"
+    },
+    {
+      "path": "report.rst",
+      "size_bytes": 1802,
+      "sha256": "62338620d3d7efea3514da5d2f263b23eb6d23941a1281f89f153dd38feeabc5"
+    },
+    {
+      "path": "stage-red.exit",
+      "size_bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "stage-red.log",
+      "size_bytes": 876,
+      "sha256": "55662657a45eb62b6e58c32222056f7214208504bbda2d53d8bb2b296e9cf64c"
+    },
+    {
+      "path": "test_payload_custody.py",
+      "size_bytes": 4680,
+      "sha256": "c4a9087d4016824a0962f1b1976be1438adc36ae5dd784f7a3fdd41afdc82491"
+    }
+  ]
+}
