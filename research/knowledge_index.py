@@ -84,7 +84,7 @@ def headings(lines):
 
 
 def segments(raw):
-    lines = raw.decode('utf-8').splitlines(keepends=True)
+    lines = [line.decode('utf-8') for line in raw.splitlines(keepends=True)]
     require(bool(lines), 'Documento vacío')
     h = headings(lines)
     title = h[0][1] if h else 'Documento sin encabezado reconocido'
@@ -228,6 +228,7 @@ def context(root, index, identity):
     records = {r['id']: r for r in index['management_records']}
     docs = {d['id']: d for d in index['documents']}
     units = {u['id']: u for u in index['units']}
+    requested = identity
     if identity in records:
         identity = records[identity]['document_id']
     if identity in docs:
@@ -235,7 +236,12 @@ def context(root, index, identity):
         return dict(document=docs[identity],
                     units=[{k: units[u][k] for k in ('id', 'heading', 'first', 'last')}
                            for u in docs[identity]['units']],
-                    management=records.get(docs[identity]['management_id']))
+                    management=records.get(docs[identity]['management_id']),
+                    related_records=[r for r in records.values()
+                                     if any(link['target'] == requested
+                                            for link in r['relations'])] +
+                    [records[link['target']] for link in
+                     records.get(requested, {}).get('relations', [])])
     require(identity in units, 'Identidad desconocida')
     u = units[identity]
     d = docs[u['document_id']]
@@ -258,6 +264,7 @@ def words(text):
 def search(root, index, query, limit=10):
     tokens = words(query)
     require(bool(tokens), 'Consulta vacía')
+    require(1 <= limit <= 100, 'Límite de búsqueda inválido')
     results = []
     for u in index['units']:
         text = extract(root, u)

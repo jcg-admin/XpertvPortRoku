@@ -27,7 +27,7 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "docSeparar precondiciones por operación; registrar bloqueo particular y seleccionar otra actividad ejecutable..rst"
+      "evidence_path": "doc/engineering/development-case.rst"
     },
     {
       "id": "XPR-LL-0003",
@@ -41,7 +41,7 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "docMaterializar y ejecutar contratos; distinguir conformidad, caracterización, defecto y bloqueo. No contabilizar planes como resultados..rst"
+      "evidence_path": "doc/project-management/agent-coordination.rst"
     },
     {
       "id": "XPR-LL-0004",
@@ -55,7 +55,7 @@
         "validity": "candidate",
         "availability": "available"
       },
-      "evidence_path": "docConservar commits, bundles, manifiestos e identidades; recuperar desde el último estado verificable sin borrar avances ni repetir tareas ya acreditadas..rst"
+      "evidence_path": "doc/project-management/continuity-plan.rst"
     },
     {
       "id": "XPR-LA-0001",
