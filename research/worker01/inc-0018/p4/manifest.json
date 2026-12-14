@@ -1,0 +1,60 @@
+{
+  "contract": "RKU-04-P4",
+  "records": [
+    {
+      "path": "research/worker01/inc-0018/p4/contract.json",
+      "size_bytes": 646,
+      "sha256": "a8360dd46b3f6ae940b399cb6f3a0bd134a9213f44e834064f3a5d5a7676f7cc"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/evaluate.py",
+      "size_bytes": 1572,
+      "sha256": "e35604732c69ade1089bc2fef6836c47e605fd5b7b65ec42abbb26a10b99d528"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/execution.err",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/execution.exit",
+      "size_bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/execution.log",
+      "size_bytes": 742,
+      "sha256": "b858616dcd2e462dce83ca0e5283f54064261d6644074d5c89a8a860c01965f7"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/fixture.brs.txt",
+      "size_bytes": 2173,
+      "sha256": "ba71703aaaf26f00e2dd4a3b286b43b9583284c8adfea8fe05c6c7ff3383fe0a"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/prepare.py",
+      "size_bytes": 2681,
+      "sha256": "a3e85528dd43a87b7c56055e549b87b3f6765c7b4541f45536e0dc07963ef37b"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/qualification.rst",
+      "size_bytes": 1206,
+      "sha256": "87f116209552ec864cdf2dbc7641e52b730a860477752e3487e21c6256089558"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/result.json",
+      "size_bytes": 983,
+      "sha256": "25b9d161682e17e6c035829274850298c6a0ccbab07321f12e029cce8e61a22a"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/serve.brs",
+      "size_bytes": 31061,
+      "sha256": "fa5177d97607aef002e6b533c2cec9a84e99c66878ba5c2cdc4d34fb3e8c7ce6"
+    },
+    {
+      "path": "research/worker01/inc-0018/p4/source.json",
+      "size_bytes": 835,
+      "sha256": "d251bc55aa4065a913712a9e7401f61fac3b36689fc827c12b5de3486f3c8410"
+    }
+  ]
+}

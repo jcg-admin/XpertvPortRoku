@@ -1,0 +1,40 @@
+{
+  "contract": "RKU-04-P4",
+  "status": "PASS_CHARACTERIZATION",
+  "observations": [
+    {
+      "accepted": 188,
+      "calls": 1,
+      "consumed": 564,
+      "error": "",
+      "id": "P4-successor",
+      "inventory": true,
+      "sendFailed": true,
+      "successor": true,
+      "upstreamClosed": true
+    },
+    {
+      "accepted": 188,
+      "calls": 2,
+      "consumed": 564,
+      "error": "",
+      "id": "P4-failure",
+      "inventory": true,
+      "sendFailed": true,
+      "successor": false,
+      "upstreamClosed": true
+    },
+    {
+      "accepted": 564,
+      "calls": 2,
+      "consumed": 564,
+      "error": "",
+      "id": "P4-eof",
+      "inventory": true,
+      "sendFailed": false,
+      "successor": false,
+      "upstreamClosed": true
+    }
+  ],
+  "limit": "Dobles de socket, cabeceras y disponibilidad; no ejecuta SceneGraph ni RunTsProxy completo. El campo error no cambia en estos tres caminos; no acredita notificación nativa ni su ausencia global."
+}

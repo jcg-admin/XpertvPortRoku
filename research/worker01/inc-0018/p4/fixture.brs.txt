@@ -1,0 +1,48 @@
+function P4Connect(host as String, port as Integer) as Dynamic
+    return m.upstream
+end function
+function ConnectUpstream(host as String, port as Integer) as Dynamic
+    return P4Connect(host,port)
+end function
+function ReadUpstreamHeaders(s as Object) as Object
+    return {statusCode:200,location:"",rawHeaders:"HTTP/1.1 200 OK",bodyBytes:[],bodyLen:0}
+end function
+function SendStringAll(s as Object, txt as String) as Boolean
+    return true
+end function
+function SafeStr(v as Dynamic) as String
+    if v = invalid then return ""
+    return v.ToStr()
+end function
+sub CloseUpstream()
+    m.closed = true
+end sub
+function P4Send(buf as Object, offset as Integer, amount as Integer) as Integer
+    m.calls = m.calls + 1
+    n = amount
+    if m.calls = 1 then n = 188
+    if m.calls = 2 and m.failSecond then return -1
+    m.accepted = m.accepted + n
+    return n
+end function
+sub ServeCase(block as Object, id as String, replaceClient as Boolean, failSecond as Boolean)
+    m.crcTable = BuildMpeg2CrcTable()
+    m.pmtPid = -1
+    m.targetAudioIdx = 0
+    m.varTokens = []
+    m.reportedPmt = false
+    m.stopFlag = false
+    m.top = {stopReq:false,selectedAudioIdx:-1,detectedTracksJson:"",error:""}
+    m.requestPath = "/current"
+    m.pendingRequest = "GET /current HTTP/1.1"
+    m.srcUrl = "http://example.invalid/body"
+    m.headers = invalid
+    m.mp = invalid
+    nc = {req:"GET /current HTTP/1.1",closed:false,SetMessagePort:ignorePort,NotifyReadable:ignoreFlag,NotifyException:ignoreFlag,Close:closeNext}
+    m.listener = {polls:0,IsReadable:noEvent,Accept:acceptNext,nextClient:nc}
+    if replaceClient then m.listener.IsReadable = listenerReady
+    c = {send:P4Send,isException:noEvent,eWouldBlock:noEvent,accepted:0,calls:0,failSecond:failSecond}
+    m.upstream = {sizes:[block.Count(),0],cursor:0,bytes:block,isReadable:readable,receive:readChunk,Close:CloseUpstream,closed:false}
+    result = ServeClient(c)
+    print "@" + FormatJson({id:id,consumed:m.upstream.cursor,accepted:c.accepted,calls:c.calls,successor:result <> invalid,upstreamClosed:m.upstream.closed,sendFailed:m.sendFailed,error:m.top.error,inventory:m.top.detectedTracksJson <> ""})
+end sub
