@@ -15,6 +15,8 @@ Fundamentos, metodología, referencias y relaciones; no sustituye autoridad de r
 
    foundations/evidence-and-identity
    methodology/work-product-model
+   methodology/modular-knowledge
+   methodology/state-model
    references/index
    research/index
    traceability/semantic-relations

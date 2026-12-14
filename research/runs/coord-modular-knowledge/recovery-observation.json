@@ -1,0 +1,12 @@
+{
+  "source": "direct observation in current execution",
+  "prior_worktree": "partial document copies; .git absent",
+  "cause": "unknown",
+  "active": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "candidate": "fbf9d7586576827ab1ed089a4bb547a9528e30b3",
+  "candidate_tree": "45fa5c3f5bd0ce69e60c490ba3a59ffe777e120d",
+  "candidate_bundle_sha256": "8fa6e16cb5b4e8ada3948e7028c2c53376064b1b123e28deb9b902d5e5cbaf39",
+  "candidate_files": 2302,
+  "result": "recovered clean; git fsck strict passed",
+  "source_recovery": "active-recovery.json"
+}

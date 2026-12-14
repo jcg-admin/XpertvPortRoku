@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "records": [
+    {
+      "id": "XPR-LL-0001",
+      "kind": "lesson",
+      "path": "doc/project-management/lessons-learned/continuous-integration.rst",
+      "relations": [],
+      "states": {
+        "authorization": "authorized",
+        "implementation": "materialized",
+        "qualification": "partial",
+        "validity": "historical",
+        "availability": "available"
+      },
+      "evidence_path": "doc/project-management/lessons-learned/continuous-integration.rst"
+    },
+    {
+      "id": "XPR-LL-0002",
+      "kind": "lesson",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0002.rst",
+      "relations": [],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "partial",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "docSeparar precondiciones por operación; registrar bloqueo particular y seleccionar otra actividad ejecutable..rst"
+    },
+    {
+      "id": "XPR-LL-0003",
+      "kind": "lesson",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0003.rst",
+      "relations": [],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "partial",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "docMaterializar y ejecutar contratos; distinguir conformidad, caracterización, defecto y bloqueo. No contabilizar planes como resultados..rst"
+    },
+    {
+      "id": "XPR-LL-0004",
+      "kind": "lesson",
+      "path": "doc/project-management/registers/lessons-learned/xpr-ll-0004.rst",
+      "relations": [],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "partial",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "docConservar commits, bundles, manifiestos e identidades; recuperar desde el último estado verificable sin borrar avances ni repetir tareas ya acreditadas..rst"
+    },
+    {
+      "id": "XPR-LA-0001",
+      "kind": "application",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0001.rst",
+      "relations": [
+        {
+          "type": "APPLIES",
+          "target": "XPR-LL-0002"
+        }
+      ],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "verified_local",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json"
+    },
+    {
+      "id": "XPR-LA-0002",
+      "kind": "application",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0002.rst",
+      "relations": [
+        {
+          "type": "APPLIES",
+          "target": "XPR-LL-0003"
+        }
+      ],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "verified_local",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json"
+    },
+    {
+      "id": "XPR-LA-0003",
+      "kind": "application",
+      "path": "doc/project-management/registers/lesson-applications/xpr-la-0003.rst",
+      "relations": [
+        {
+          "type": "APPLIES",
+          "target": "XPR-LL-0004"
+        }
+      ],
+      "states": {
+        "authorization": "prior_operational",
+        "implementation": "materialized",
+        "qualification": "verified_local",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json"
+    },
+    {
+      "id": "XPR-ISS-0001",
+      "kind": "issue",
+      "path": "doc/project-management/registers/issues/xpr-iss-0001.rst",
+      "relations": [],
+      "states": {
+        "authorization": "not_applicable",
+        "implementation": "blocked",
+        "qualification": "reported",
+        "validity": "current",
+        "availability": "partial"
+      },
+      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json"
+    },
+    {
+      "id": "XPR-RSK-0001",
+      "kind": "risk",
+      "path": "doc/project-management/registers/risks/xpr-rsk-0001.rst",
+      "relations": [],
+      "states": {
+        "authorization": "not_applicable",
+        "implementation": "monitoring",
+        "qualification": "verified_local",
+        "validity": "current",
+        "availability": "available"
+      },
+      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json"
+    },
+    {
+      "id": "XPR-ASM-0001",
+      "kind": "assumption",
+      "path": "doc/project-management/registers/assumptions/xpr-asm-0001.rst",
+      "relations": [],
+      "states": {
+        "authorization": "not_applicable",
+        "implementation": "monitoring",
+        "qualification": "unverified",
+        "validity": "current",
+        "availability": "available"
+      },
+      "evidence_path": "research/runs/coord-modular-knowledge/recovery-observation.json"
+    },
+    {
+      "id": "XPR-DEC-0001",
+      "kind": "decision",
+      "path": "doc/project-management/registers/decisions/xpr-dec-0001.rst",
+      "relations": [],
+      "states": {
+        "authorization": "proposed",
+        "implementation": "materialized",
+        "qualification": "documented",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "doc/engineering/documentation-strategy.rst"
+    },
+    {
+      "id": "XPR-CHG-0001",
+      "kind": "change",
+      "path": "doc/project-management/registers/changes/xpr-chg-0001.rst",
+      "relations": [],
+      "states": {
+        "authorization": "proposed",
+        "implementation": "materialized",
+        "qualification": "documented",
+        "validity": "candidate",
+        "availability": "available"
+      },
+      "evidence_path": "doc/knowledge-base/methodology/modular-knowledge.rst"
+    },
+    {
+      "id": "XPR-ACT-0001",
+      "kind": "action",
+      "path": "doc/project-management/registers/actions/xpr-act-0001.rst",
+      "relations": [
+        {
+          "type": "ADDRESSES",
+          "target": "XPR-ISS-0001"
+        }
+      ],
+      "states": {
+        "authorization": "not_applicable",
+        "implementation": "blocked",
+        "qualification": "unverified",
+        "validity": "current",
+        "availability": "partial"
+      },
+      "evidence_path": "research/runs/coord-doc-consolidation/receipt.json"
+    }
+  ]
+}

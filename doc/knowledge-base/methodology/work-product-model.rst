@@ -43,3 +43,8 @@ Un producto de trabajo puede ser una sección, contrato, vista, prueba o mecanis
      - :doc:`/standards/index`
 
 No se atribuye aprobación a los contratos de esta reorganización.
+
+Extensión modular
+-----------------
+
+El :doc:`modelo de conocimiento modular <modular-knowledge>` define identidades y recuperación; el :doc:`modelo multidimensional <state-model>` distingue estados. Los registros de gestión se materializan en :doc:`/project-management/registers/index`.

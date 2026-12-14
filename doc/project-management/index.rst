@@ -20,7 +20,7 @@ Dirección, continuidad y registros; autoridades históricas conservadas.
    governance
    repository-branches
    risk-list
-   lessons-learned/continuous-integration
+   registers/index
    succession/x01-add0001-confirmation
    succession/x01-roku-confirmation
    /project_manager/index
