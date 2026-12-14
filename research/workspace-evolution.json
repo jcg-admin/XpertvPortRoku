@@ -3985,6 +3985,78 @@
         "sha256": "d1c6f4b1c4dc0956a82d3f25312f7c4d1ae3cfee020a746e33f1f5f94f351807"
       },
       "basis": "Propuesta de transición documental; requiere adjudicación independiente"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/index.rst",
+        "path": "doc/knowledge-base/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 574,
+        "sha256": "73a79b3bcd477eb784cfbd01e23ebd1c5ade73a5fe517c205131ef7a60550178",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/knowledge-base/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/knowledge-base/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 634,
+        "sha256": "9ea7f8f3fb243f5e1935eb26db210e8d522d7db1b76ee75f5f394d2a7c52d293"
+      },
+      "basis": "Propuesta de evolución modular: conservar registro y objeto histórico; autorización independiente pendiente"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/methodology/work-product-model.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/knowledge-base/methodology/work-product-model.rst",
+        "path": "doc/knowledge-base/methodology/work-product-model.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 1711,
+        "sha256": "7d0df98ff2264de742d7fcc88edaf8e07b9df37102dddb7fe62da27a43f93fee",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/knowledge-base/methodology/work-product-model.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/knowledge-base/methodology/work-product-model.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 2003,
+        "sha256": "0a4fb0edaab49371945fdd36a6b790d6d1452fc637550729a0556d1e9c19e433"
+      },
+      "basis": "Propuesta de evolución modular: conservar registro y objeto histórico; autorización independiente pendiente"
+    },
+    {
+      "id": "workspace-integrity/coord-doc-structure/doc/project-management/index.rst",
+      "record": {
+        "id": "workspace-integrity/coord-doc-structure/doc/project-management/index.rst",
+        "path": "doc/project-management/index.rst",
+        "type": "rst",
+        "role": "producto de transición documental candidato",
+        "size": 695,
+        "sha256": "876d3093db6992a2cb5fa4ac8f6e72a9d682572b88e7aed03da7325e2bdea17c",
+        "provenance": "coord-doc-structure",
+        "revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+        "status": "verified_local_identity",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "location": "doc/project-management/index.rst",
+        "recovery": "git show ad62969c64cc105b23d0e99ddd60483e6ec48915:doc/project-management/index.rst",
+        "access": "public"
+      },
+      "effective_revision": "ad62969c64cc105b23d0e99ddd60483e6ec48915",
+      "active": {
+        "size": 672,
+        "sha256": "3b51a17bc49af67ac0bdb814d66059e2902090f5097c3a96a22b3a9224d44cc7"
+      },
+      "basis": "Propuesta de evolución modular: conservar registro y objeto histórico; autorización independiente pendiente"
     }
   ]
 }
