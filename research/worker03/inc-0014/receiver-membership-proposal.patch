@@ -1,0 +1,27 @@
+diff --git a/build/toolchain/acquire_x02.py b/build/toolchain/acquire_x02.py
+--- a/build/toolchain/acquire_x02.py
++++ b/build/toolchain/acquire_x02.py
+@@ -25,10 +25,21 @@
+     if (len(entries) != plan['required_unique'] or
+             len(entries) != len(plan['entries'])):
+         raise ValueError('Inventario inconsistente')
+-    for lot in plan['lots'].values():
++    memberships = {name: set() for name in entries}
++    for lot_name, lot in plan['lots'].items():
+         files = lot['files']
+-        if len(files) != len(set(files)) or not set(files) <= entries.keys():
++        if (len(files) != len(set(files)) or not set(files) <= entries.keys()
++                or type(lot.get('count')) is not int or lot['count'] != len(files)):
+             raise ValueError('Pertenencia de lote inconsistente')
++        for name in files:
++            memberships[name].add(lot_name)
++    for name, row in entries.items():
++        declared = row.get('lots')
++        if (not isinstance(declared, list) or not declared
++                or any(not isinstance(lot, str) for lot in declared)
++                or len(declared) != len(set(declared))
++                or set(declared) != memberships[name]):
++            raise ValueError('Pertenencia inversa de lote inconsistente')
+     names = (set(entries) if 'all' in lots else
+              set().union(*(set(plan['lots'][lot]['files']) for lot in lots)))
+     return [entries[n] for n in sorted(names)]

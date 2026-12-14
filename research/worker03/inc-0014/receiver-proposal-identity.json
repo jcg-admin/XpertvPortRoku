@@ -1,0 +1,9 @@
+{
+  "state": "proposal_only_requires_prior_unactivated_patch_and_adjudication",
+  "reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+  "prior_patch_sha256": "2b9438f845721f841a6e4ddd28236152cfd04d62f097db855b98578f21b12327",
+  "path": "build/toolchain/acquire_x02.py",
+  "preimage_sha256": "77240a68b88fd1f5c1fee1a4982ff7782737888ac07ea3fc5653b0e9d5f27ace",
+  "postimage_sha256": "85750692af44c60ddcdc03ae8e6e8b467820f2a2df08d20cdaccbd8efae5dcfb",
+  "patch_sha256": "84212da4e8f9956286e216a489c3995f2afe452a9069879b5d56ac15132afc37"
+}

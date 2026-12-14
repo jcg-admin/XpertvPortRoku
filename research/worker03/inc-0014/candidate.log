@@ -1,0 +1,14 @@
+test_entry_composition_independent_denials_and_ignored_bindings (__main__.Cases.test_entry_composition_independent_denials_and_ignored_bindings) ... ok
+test_gate_rejects_wrong_types_and_conflicting_fields (__main__.Cases.test_gate_rejects_wrong_types_and_conflicting_fields) ... ok
+test_late_swap_after_probe_checks_not_prevented (__main__.Cases.test_late_swap_after_probe_checks_not_prevented) ... ok
+test_lot_membership_and_count_mismatches (__main__.Cases.test_lot_membership_and_count_mismatches) ... ok
+test_nested_duplicate_distinguishes_prior_candidate (__main__.Cases.test_nested_duplicate_distinguishes_prior_candidate) ... ok
+test_permission_truth_table (__main__.Cases.test_permission_truth_table) ... ok
+test_probe_effect_persists_after_detection (__main__.Cases.test_probe_effect_persists_after_detection) ... ok
+test_receiver_bytes_not_archive_qualification (__main__.Cases.test_receiver_bytes_not_archive_qualification) ... ok
+test_render_receipt_synthetic_negative_controls (__main__.Cases.test_render_receipt_synthetic_negative_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.026s
+
+OK

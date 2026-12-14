@@ -1,0 +1,66 @@
+{
+  "assignment": "XPR-W03-A0001",
+  "instruction": "1.0.0",
+  "activities": {
+    "BLD-01": {
+      "state": "partial_experimental",
+      "evidence": [
+        "test_directed.py",
+        "controls.py",
+        "original.log",
+        "candidate.log",
+        "test_receiver_contract.py"
+      ],
+      "limit": "scope model not adjudicated or integrated"
+    },
+    "BLD-02": {
+      "state": "partial_proposal_only",
+      "evidence": [
+        "receiver-red.log",
+        "receiver-green.log",
+        "receiver-legacy-compatibility.log",
+        "receiver-observed-receipt.json",
+        "receiver-membership-proposal.patch",
+        "receiver-proposal-identity.json"
+      ],
+      "limit": "late swap remains; strict schema compatibility error; no activation"
+    },
+    "BLD-03": {
+      "state": "partial_request_only",
+      "evidence": [
+        "acquisition-request.json"
+      ],
+      "limit": "no new original bytes or notices"
+    },
+    "BLD-04": {
+      "state": "partial_controls_and_source_identity",
+      "evidence": [
+        "documentation-inputs.json",
+        "documentation-initial.log",
+        "qualify_inputs.py",
+        "test_directed.py"
+      ],
+      "limit": "no PlantUML render or Sphinx build"
+    }
+  },
+  "tests": {
+    "directed_distinct_methods": 9,
+    "directed_original_pass": 9,
+    "directed_prior_candidate_pass": 9,
+    "permission_cases_per_run": 160,
+    "receiver_contract_red_failures": 4,
+    "receiver_contract_red_pass": 2,
+    "receiver_contract_green_pass": 6,
+    "targeted_compatibility_errors": 1
+  },
+  "limits": {
+    "X01": "disabled",
+    "X02": "open_P0",
+    "X03": "open",
+    "W03_C5_04": "open",
+    "canonical": false,
+    "new_builds": 0,
+    "shared_activation": false,
+    "policy_changed": false
+  }
+}
