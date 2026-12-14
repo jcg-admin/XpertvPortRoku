@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "ce025f53f6772f94cccab42a9fbb40fd594c2dd6",
+  "source_revision": "18e776945674f31f673742411f8b5237c3c78931",
   "next_document_id": 177,
-  "next_unit_id": 375,
+  "next_unit_id": 399,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -443,10 +443,16 @@
           "first": 1,
           "last": 69,
           "heading": "Componentes candidatos para el build declarativo"
+        },
+        {
+          "id": "XPR-KU-00375",
+          "first": 70,
+          "last": 85,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "id": "XPR-DOC-0025",
@@ -536,10 +542,16 @@
           "first": 367,
           "last": 382,
           "heading": "Adjudicación de Coordinación 0030"
+        },
+        {
+          "id": "XPR-KU-00376",
+          "first": 383,
+          "last": 398,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "id": "XPR-DOC-0026",
@@ -587,10 +599,16 @@
           "first": 205,
           "last": 212,
           "heading": "Ingeniería inversa y build declarativo"
+        },
+        {
+          "id": "XPR-KU-00377",
+          "first": 213,
+          "last": 228,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "id": "XPR-DOC-0027",
@@ -1031,10 +1049,16 @@
           "first": 1,
           "last": 25,
           "heading": "Documento sin encabezado reconocido"
+        },
+        {
+          "id": "XPR-KU-00378",
+          "first": 26,
+          "last": 33,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "id": "XPR-DOC-0045",
@@ -1109,10 +1133,16 @@
           "first": 64,
           "last": 75,
           "heading": "Conciliación documental AS-IS recibida"
+        },
+        {
+          "id": "XPR-KU-00379",
+          "first": 76,
+          "last": 91,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0049",
@@ -1169,10 +1199,16 @@
           "first": 1,
           "last": 31,
           "heading": "Adjudicación coord-0025"
+        },
+        {
+          "id": "XPR-KU-00380",
+          "first": 32,
+          "last": 39,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0051",
@@ -1289,10 +1325,16 @@
           "first": 86,
           "last": 108,
           "heading": "Delta verificable"
+        },
+        {
+          "id": "XPR-KU-00381",
+          "first": 109,
+          "last": 116,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "id": "XPR-DOC-0055",
@@ -1379,10 +1421,16 @@
           "first": 1,
           "last": 77,
           "heading": "Recompilación de los documentos históricos"
+        },
+        {
+          "id": "XPR-KU-00382",
+          "first": 78,
+          "last": 85,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "id": "XPR-DOC-0057",
@@ -1481,10 +1529,16 @@
           "first": 1,
           "last": 69,
           "heading": "Inventario de relaciones del canal y auxiliares"
+        },
+        {
+          "id": "XPR-KU-00383",
+          "first": 70,
+          "last": 77,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "id": "XPR-DOC-0061",
@@ -1607,10 +1661,16 @@
           "first": 352,
           "last": 367,
           "heading": "Adjudicación de Coordinación 0030"
+        },
+        {
+          "id": "XPR-KU-00384",
+          "first": 368,
+          "last": 391,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0063",
@@ -1652,10 +1712,16 @@
           "first": 103,
           "last": 123,
           "heading": "Conciliación documental AS-IS recibida"
+        },
+        {
+          "id": "XPR-KU-00385",
+          "first": 124,
+          "last": 131,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0064",
@@ -1790,10 +1856,16 @@
           "first": 1,
           "last": 62,
           "heading": "Integridad de evidencia y evolución de autoridades"
+        },
+        {
+          "id": "XPR-KU-00386",
+          "first": 63,
+          "last": 70,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0068",
@@ -1811,10 +1883,16 @@
           "first": 34,
           "last": 45,
           "heading": "Conciliación documental AS-IS recibida"
+        },
+        {
+          "id": "XPR-KU-00387",
+          "first": 46,
+          "last": 53,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0069",
@@ -1871,10 +1949,16 @@
           "first": 1,
           "last": 88,
           "heading": "Estrategia documental"
+        },
+        {
+          "id": "XPR-KU-00388",
+          "first": 89,
+          "last": 96,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "id": "XPR-DOC-0073",
@@ -2645,10 +2729,16 @@
           "first": 1,
           "last": 99,
           "heading": "Verificación independiente"
+        },
+        {
+          "id": "XPR-KU-00389",
+          "first": 100,
+          "last": 123,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0123",
@@ -2918,10 +3008,16 @@
           "first": 1,
           "last": 80,
           "heading": "B-01 y la resolución de nombres"
+        },
+        {
+          "id": "XPR-KU-00390",
+          "first": 81,
+          "last": 88,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0128",
@@ -3011,10 +3107,16 @@
           "first": 113,
           "last": 142,
           "heading": "Desktop: resultados reportados"
+        },
+        {
+          "id": "XPR-KU-00391",
+          "first": 143,
+          "last": 158,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0133",
@@ -3032,10 +3134,16 @@
           "first": 40,
           "last": 72,
           "heading": "Conciliación documental AS-IS recibida"
+        },
+        {
+          "id": "XPR-KU-00392",
+          "first": 73,
+          "last": 88,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.2"
+      "version": "1.0.3"
     },
     {
       "id": "XPR-DOC-0134",
@@ -3173,10 +3281,16 @@
           "first": 1,
           "last": 46,
           "heading": "Trazabilidad inicial"
+        },
+        {
+          "id": "XPR-KU-00393",
+          "first": 47,
+          "last": 54,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0143",
@@ -3263,10 +3377,16 @@
           "first": 1,
           "last": 29,
           "heading": "Gestión de configuración"
+        },
+        {
+          "id": "XPR-KU-00394",
+          "first": 30,
+          "last": 37,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "XPR-DOC-0149",
@@ -3353,10 +3473,16 @@
           "first": 1,
           "last": 25,
           "heading": "Representación RST"
+        },
+        {
+          "id": "XPR-KU-00395",
+          "first": 26,
+          "last": 33,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "id": "XPR-DOC-0155",
@@ -3413,10 +3539,16 @@
           "first": 1,
           "last": 13,
           "heading": "Verificación y evidencia"
+        },
+        {
+          "id": "XPR-KU-00396",
+          "first": 14,
+          "last": 21,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0159",
@@ -3752,10 +3884,16 @@
           "first": 46,
           "last": 61,
           "heading": "Conciliación documental AS-IS recibida"
+        },
+        {
+          "id": "XPR-KU-00397",
+          "first": 62,
+          "last": 69,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "id": "XPR-DOC-0176",
@@ -3827,10 +3965,16 @@
           "first": 166,
           "last": 173,
           "heading": "Límites y salida"
+        },
+        {
+          "id": "XPR-KU-00398",
+          "first": 174,
+          "last": 189,
+          "heading": "Conciliación candidata AS-IS de Build and Quality"
         }
       ],
       "management_id": null,
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }
