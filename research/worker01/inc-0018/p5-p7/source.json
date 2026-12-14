@@ -1,0 +1,26 @@
+{
+  "parent": "d5c8cd5ab2c7a86a16d461466690dcbac5860406",
+  "sources": {
+    "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+    "XuperTV Roku vmanguangua fixed/components/5ac93.brs": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+  },
+  "outer_loop_sha256": "bda104e87964653906d434e31062d7105a298a786fb5d219db94e6c0ace6ae1d",
+  "routines": {
+    "StopTsProxy": "0a293cccc2b0a002bed1cd1e85f4d4ebfcd01792c8cac224e17cbc161a672bf5",
+    "OnTsProxyReady": "5dc412faae643c348bc6211cff96648013eb9c8abf92aa1d22c911ba13f89223",
+    "OnTsProxyError": "c291d7ed0d268848737427d32057b139ca2f3fa2a9b92c50eb7b7c49b4c01ef0",
+    "OnBridgeSessionResult": "0573d0bd0335d3f13d1d85d7f48c359dcf994bd7a7d1b6d3b12e9da34551cff3"
+  },
+  "boundaries": [
+    "RunTsProxy: exact loop and cleanup, synthetic setup",
+    "ServeClient: return/stop double, no transport",
+    "ProxyWait: bounded synthetic stop",
+    "Task and event objects: doubles",
+    "PlayUrl, FlashAV, SetVodPlaybackState: effect doubles"
+  ],
+  "static_only": [
+    "OnVideoState",
+    "StartTsAudioProxy",
+    "ProxyWait"
+  ]
+}
