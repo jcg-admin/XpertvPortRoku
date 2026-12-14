@@ -1,0 +1,10 @@
+function writeObserved(buf as Object, offset as Integer, amount as Integer) as Integer
+    m.calls = m.calls + 1
+    tracks = []
+    if m.topref.detectedTracksJson <> "" then tracks = ParseJson(m.topref.detectedTracksJson)
+    accepted = amount
+    if m.calls = m.failAt then accepted = -1
+    if accepted > 0 then m.accepted = m.accepted + accepted
+    print "@" + FormatJson({id:m.ids.Shift(),tracks:tracks,selected:m.topref.selectedAudioIdx,accepted:accepted,observed:m.topref.detectedTracksJson <> "",amount:amount})
+    return accepted
+end function

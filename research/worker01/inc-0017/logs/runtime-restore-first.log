@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w01-active/repo/build/toolchain/private_node_restore.py", line 85, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/xpr-w01-active/repo/build/toolchain/private_node_restore.py", line 80, in main
+    restore(args.lot, args.payload.absolute(), args.receipt.absolute(),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            args.receipt_sha256, args.dest.absolute())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xpr-w01-active/repo/build/toolchain/private_node_restore.py", line 56, in restore
+    with open_original(payload, row['file']) as original:
+         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/mnt/data/xpr-w01-active/repo/build/toolchain/acquire_x02.py", line 69, in open_original
+    with parent_directory(path) as parent:
+         ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/mnt/data/xpr-w01-active/repo/build/toolchain/acquire_x02.py", line 57, in parent_directory
+    next_fd = os.open(part, flags, dir_fd=fd)
+NotADirectoryError: [Errno 20] Not a directory: 'xpr-npm-all-originals.tar.gz'
