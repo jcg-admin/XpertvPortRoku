@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "b38c18997570f25b7477b49cb5954f1943f346e8",
-  "next_document_id": 176,
-  "next_unit_id": 336,
+  "source_revision": "4ffd49b8f962cb238c1035d92e2426c4f1b7ee4c",
+  "next_document_id": 177,
+  "next_unit_id": 347,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -207,12 +207,12 @@
         {
           "id": "XPR-KU-00014",
           "first": 1,
-          "last": 47,
+          "last": 48,
           "heading": "Arquitectura"
         }
       ],
       "management_id": null,
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "id": "XPR-DOC-0015",
@@ -3510,12 +3510,12 @@
         {
           "id": "XPR-KU-00326",
           "first": 1,
-          "last": 46,
+          "last": 93,
           "heading": "Ingeniería de agentes y planificación"
         }
       ],
       "management_id": null,
-      "version": "0.1.1"
+      "version": "0.2.0"
     },
     {
       "id": "XPR-DOC-0174",
@@ -3582,8 +3582,83 @@
         {
           "id": "XPR-KU-00335",
           "first": 1,
-          "last": 31,
+          "last": 45,
           "heading": "Control de documentación AS-IS"
+        }
+      ],
+      "management_id": null,
+      "version": "1.1.0"
+    },
+    {
+      "id": "XPR-DOC-0176",
+      "path": "doc/architecture/as-is-views.rst",
+      "title": "Vistas arquitectónicas AS-IS",
+      "units": [
+        {
+          "id": "XPR-KU-00336",
+          "first": 1,
+          "last": 13,
+          "heading": "Vistas arquitectónicas AS-IS"
+        },
+        {
+          "id": "XPR-KU-00337",
+          "first": 14,
+          "last": 31,
+          "heading": "Vista lógica"
+        },
+        {
+          "id": "XPR-KU-00338",
+          "first": 32,
+          "last": 47,
+          "heading": "Vista de desarrollo"
+        },
+        {
+          "id": "XPR-KU-00339",
+          "first": 48,
+          "last": 65,
+          "heading": "Vista de procesos"
+        },
+        {
+          "id": "XPR-KU-00340",
+          "first": 66,
+          "last": 82,
+          "heading": "Vista física"
+        },
+        {
+          "id": "XPR-KU-00341",
+          "first": 83,
+          "last": 100,
+          "heading": "Vista de datos"
+        },
+        {
+          "id": "XPR-KU-00342",
+          "first": 101,
+          "last": 118,
+          "heading": "Vista de comportamiento"
+        },
+        {
+          "id": "XPR-KU-00343",
+          "first": 119,
+          "last": 136,
+          "heading": "Vista de seguridad"
+        },
+        {
+          "id": "XPR-KU-00344",
+          "first": 137,
+          "last": 150,
+          "heading": "Vista de construcción"
+        },
+        {
+          "id": "XPR-KU-00345",
+          "first": 151,
+          "last": 165,
+          "heading": "Vista de trazabilidad"
+        },
+        {
+          "id": "XPR-KU-00346",
+          "first": 166,
+          "last": 173,
+          "heading": "Límites y salida"
         }
       ],
       "management_id": null,
