@@ -12,6 +12,7 @@ namespace XpertvPortRoku.Tests
     internal static partial class DesktopCharacterization
     {
         private static int failures;
+        private static int notRun;
 
         private static object Invoke(Type owner, string name, params object[] args)
         {
@@ -207,7 +208,8 @@ namespace XpertvPortRoku.Tests
                 return failures == 0 ? 2 : 1;
             }
             RunPackageCases(args[0]);
-            return failures == 0 ? 0 : 1;
+            if (failures != 0) return 1;
+            return notRun == 0 ? 0 : 2;
         }
     }
 }

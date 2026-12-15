@@ -250,3 +250,17 @@ custodia local y publicación. ILSpy 9.1.0.7988 no fue localizado como
 paquete original en el ámbito examinado. Las decisiones siguientes son
 conseguir un entorno de ejecución Desktop y ampliar los contratos
 reales de sesión, recursos y reproducción con las fronteras pertinentes.
+
+Continuidad de caracterización y aprovisionamiento
+--------------------------------------------------
+
+Coordinación recuperó coord-0032 y adjudicó CHARACTERIZATION-0001.
+Los cambios de pruebas Desktop distinguen NOT_RUN de FAIL por fixture
+individual; se conservaron las dos fuentes C# productivas. Dos nuevas
+compilaciones deterministas de 30 casos fueron exitosas; no se ejecutaron
+por ausencia de runtime Windows/net48. La evidencia y los tres despachos
+actualizados residen bajo .agents/workspace/product-characterization/.
+Los 36 originales X02 restantes se verificaron individualmente y se
+confirmó ILSpy 9.1.0.7988. La recepción histórica 287/287 no equivale a
+aprovisionamiento ni cualificación. Se mantiene X02 en Worker-03. No se
+promueve la referencia institucional ni se modifica BLD07.

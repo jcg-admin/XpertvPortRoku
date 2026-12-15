@@ -98,9 +98,28 @@ namespace XpertvPortRoku.Tests
             int size, string digest, int version, int authorizedSize,
             string authorizedDigest, bool expected, bool identityOnly)
         {
+            byte[] bytes;
+            try
+            {
+                bytes = ReadFixture(root, name, size, digest);
+            }
+            catch (InvalidDataException error)
+            {
+                ReportUnavailableFixture(name, error);
+                return;
+            }
+            catch (IOException error)
+            {
+                ReportUnavailableFixture(name, error);
+                return;
+            }
+            catch (UnauthorizedAccessException error)
+            {
+                ReportUnavailableFixture(name, error);
+                return;
+            }
             Run("Installer ZIP " + name, () =>
             {
-                byte[] bytes = ReadFixture(root, name, size, digest);
                 Type owner = typeof(MainForm);
                 Type authorityType = owner.GetNestedType("UpdateAuthority",
                     BindingFlags.NonPublic);
@@ -132,20 +151,28 @@ namespace XpertvPortRoku.Tests
             });
         }
 
+        private static void ReportUnavailableFixture(string name, Exception error)
+        {
+            notRun++;
+            Console.Error.WriteLine("NOT_RUN Installer ZIP " + name + ": " + error);
+        }
+
         private static byte[] ReadFixture(string root, string name,
             int size, string digest)
         {
             // No se extraen miembros de los archivos ZIP.
             string path = Path.Combine(root, name + ".zip");
             if (new FileInfo(path).Length != size)
-                throw new InvalidOperationException("Fixture size mismatch: " + name);
+                throw new InvalidDataException("Fixture size mismatch: " + name);
             byte[] bytes = File.ReadAllBytes(path);
-            Equal(size, bytes.Length);
+            if (bytes.Length != size)
+                throw new InvalidDataException("Fixture size mismatch: " + name);
             using (SHA256 sha = SHA256.Create())
             {
                 string actual = BitConverter.ToString(sha.ComputeHash(bytes))
                     .Replace("-", "").ToLowerInvariant();
-                Equal(digest, actual);
+                if (!string.Equals(digest, actual, StringComparison.Ordinal))
+                    throw new InvalidDataException("Fixture SHA-256 mismatch: " + name);
             }
             return bytes;
         }

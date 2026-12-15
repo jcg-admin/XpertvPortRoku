@@ -1,0 +1,105 @@
+diff --git a/tests/desktop/DesktopCharacterization.cs b/tests/desktop/DesktopCharacterization.cs
+index 425fe07..41fb62a 100644
+--- a/tests/desktop/DesktopCharacterization.cs
++++ b/tests/desktop/DesktopCharacterization.cs
+@@ -12,6 +12,7 @@ namespace XpertvPortRoku.Tests
+     internal static partial class DesktopCharacterization
+     {
+         private static int failures;
++        private static int notRun;
+ 
+         private static object Invoke(Type owner, string name, params object[] args)
+         {
+@@ -207,7 +208,8 @@ namespace XpertvPortRoku.Tests
+                 return failures == 0 ? 2 : 1;
+             }
+             RunPackageCases(args[0]);
+-            return failures == 0 ? 0 : 1;
++            if (failures != 0) return 1;
++            return notRun == 0 ? 0 : 2;
+         }
+     }
+ }
+diff --git a/tests/desktop/PackageAdmissionTests.cs b/tests/desktop/PackageAdmissionTests.cs
+index b6e7804..1353c36 100644
+--- a/tests/desktop/PackageAdmissionTests.cs
++++ b/tests/desktop/PackageAdmissionTests.cs
+@@ -98,9 +98,28 @@ namespace XpertvPortRoku.Tests
+             int size, string digest, int version, int authorizedSize,
+             string authorizedDigest, bool expected, bool identityOnly)
+         {
++            byte[] bytes;
++            try
++            {
++                bytes = ReadFixture(root, name, size, digest);
++            }
++            catch (InvalidDataException error)
++            {
++                ReportUnavailableFixture(name, error);
++                return;
++            }
++            catch (IOException error)
++            {
++                ReportUnavailableFixture(name, error);
++                return;
++            }
++            catch (UnauthorizedAccessException error)
++            {
++                ReportUnavailableFixture(name, error);
++                return;
++            }
+             Run("Installer ZIP " + name, () =>
+             {
+-                byte[] bytes = ReadFixture(root, name, size, digest);
+                 Type owner = typeof(MainForm);
+                 Type authorityType = owner.GetNestedType("UpdateAuthority",
+                     BindingFlags.NonPublic);
+@@ -132,20 +151,28 @@ namespace XpertvPortRoku.Tests
+             });
+         }
+ 
++        private static void ReportUnavailableFixture(string name, Exception error)
++        {
++            notRun++;
++            Console.Error.WriteLine("NOT_RUN Installer ZIP " + name + ": " + error);
++        }
++
+         private static byte[] ReadFixture(string root, string name,
+             int size, string digest)
+         {
+             // No se extraen miembros de los archivos ZIP.
+             string path = Path.Combine(root, name + ".zip");
+             if (new FileInfo(path).Length != size)
+-                throw new InvalidOperationException("Fixture size mismatch: " + name);
++                throw new InvalidDataException("Fixture size mismatch: " + name);
+             byte[] bytes = File.ReadAllBytes(path);
+-            Equal(size, bytes.Length);
++            if (bytes.Length != size)
++                throw new InvalidDataException("Fixture size mismatch: " + name);
+             using (SHA256 sha = SHA256.Create())
+             {
+                 string actual = BitConverter.ToString(sha.ComputeHash(bytes))
+                     .Replace("-", "").ToLowerInvariant();
+-                Equal(digest, actual);
++                if (!string.Equals(digest, actual, StringComparison.Ordinal))
++                    throw new InvalidDataException("Fixture SHA-256 mismatch: " + name);
+             }
+             return bytes;
+         }
+diff --git a/tests/desktop/README.rst b/tests/desktop/README.rst
+index 532cf7b..b505ba0 100644
+--- a/tests/desktop/README.rst
++++ b/tests/desktop/README.rst
+@@ -87,7 +87,11 @@ la suite informa NOT_RUN para los casos ZIP y devuelve 2 si los demás
+ casos pasan (1 si fallan). Los ZIP no se agregan al repositorio común ni
+ se cambian de extensión; se recuperan desde la genealogía privada
+ verificada de Worker-02. El código de salida cero sólo es posible si
+-se ejecutan todos los casos y no hay fallas. No se habilita la ejecución
++se ejecutan todos los casos y no hay fallas. Si un ZIP individual falta,
++no es legible o su identidad no coincide, ese caso informa NOT_RUN sin
++invocar el producto; los demás casos continúan. El código 1 tiene
++precedencia cuando existe una falla; en su ausencia, cualquier NOT_RUN
++produce 2. No se habilita la ejecución
+ por el simple hecho de escribir los tests.
+ 
+ Se mantiene la revalidación de publicación provisional como propuesta

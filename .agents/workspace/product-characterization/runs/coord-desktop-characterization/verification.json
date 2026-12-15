@@ -1,0 +1,128 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0001",
+  "status": "integrated_local_compiled_not_executed",
+  "parent": "20ae4fbbb4638f38acb9fbdb17dae07428e3c78c",
+  "candidate": "077fb48a3fc44a5b59376f1b0df5199818fe41ca",
+  "candidate_parent": "daee21fd0301a126835cde746323053053bb65f4",
+  "originals": [
+    {
+      "path": "XPR-W02-CHARACTERIZATION-0001-review.rst",
+      "bytes": 20364,
+      "sha256": "2e845e939fde149d3facba13dd16c6186a09af6be14f122508078f272896bffa"
+    },
+    {
+      "path": "checksums.sha256",
+      "bytes": 335,
+      "sha256": "b5e6b65d4617a4edff1177852ec825740d89b6ce61da3b2497a2283ccaecac15"
+    },
+    {
+      "path": "desktop-characterization-candidate.diff",
+      "bytes": 4571,
+      "sha256": "b6a3348ab16022571f2c422bdc6aa2d93cb5b603e3c4ae64ab9616ec4cb609a9"
+    },
+    {
+      "path": "xpr-worker-02-desktop-characterization-candidate.bundle",
+      "bytes": 1564,
+      "sha256": "aeb55022014c461d51dd00b0ea62222f7ad9464f63adb1c4834abdf63e7b3349"
+    }
+  ],
+  "candidate_diff_matches_bundle": true,
+  "code_patch_exact": true,
+  "documentation_resolution": "preserve current compilation and local authority; add individual NOT_RUN and exit precedence",
+  "inputs": [
+    {
+      "path": "tests/desktop/DesktopCharacterization.cs",
+      "bytes": 9010,
+      "sha256": "2c4b92878a0b4280c5abb30f3eb1cff8375ac640faecb5962b0d4fc0558af620"
+    },
+    {
+      "path": "tests/desktop/PackageAdmissionTests.cs",
+      "bytes": 8520,
+      "sha256": "1ed1cc05755ab34cd9bdb2ad11da032d9e2ebc21059fc79cac68a2c326864c7e"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "bytes": 46108,
+      "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "bytes": 67442,
+      "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+    }
+  ],
+  "toolchain": [
+    {
+      "path": "dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "bytes": 217266728,
+      "sha256": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe"
+    },
+    {
+      "path": "microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg",
+      "bytes": 20997929,
+      "sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
+    }
+  ],
+  "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4)",
+  "target": "net48",
+  "compile_exit_codes": [
+    0,
+    0
+  ],
+  "compile_warnings": 0,
+  "output": {
+    "path": "DesktopCharacterization.exe",
+    "bytes": 90624,
+    "sha256": "d05ae65dbf3e293c9d97631927805eef1004f5f4f43bae532f2286e58712343a"
+  },
+  "deterministic_byte_equality": true,
+  "desktop_cases": {
+    "total": 30,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 30
+  },
+  "runtime_blocker": "Windows/.NET Framework 4.8 compatible environment absent",
+  "roku_historical": {
+    "passed": 31,
+    "rerun": false
+  },
+  "x02": {
+    "new_originals_verified": 36,
+    "historical_received": 287,
+    "historical_required": 287,
+    "qualified": false,
+    "archive": {
+      "path": "xpr-x02-all-originals.tar.gz",
+      "bytes": 42852570,
+      "sha256": "e8ed863c97bab04fdbd5d244b5ff2896887916fd37efd380874d4f764ba760e8"
+    },
+    "ilspy": {
+      "path": "ilspycmd.9.1.0.7988.nupkg",
+      "bytes": 4183395,
+      "sha256": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c"
+    },
+    "ilspy_version": "9.1.0.7988"
+  },
+  "canonical_promoted": false,
+  "product_sources_modified": false,
+  "inherited_custody_failures": 9,
+  "methodological_regression": {
+    "total": 126,
+    "passed": 117,
+    "failures": 2,
+    "errors": 7,
+    "same_historical_failure_cases": true,
+    "cases": [
+      "ERROR: test_actual_global_workspace (test_workspace_history.HistoricalRecordTest.test_actual_global_workspace)",
+      "ERROR: test_all_adjudicated_records (test_workspace_history.HistoricalRecordTest.test_all_adjudicated_records)",
+      "ERROR: test_evolved_document_records (test_workspace_history.HistoricalRecordTest.test_evolved_document_records)",
+      "ERROR: test_exact_record (test_workspace_history.HistoricalRecordTest.test_exact_record)",
+      "ERROR: test_ordinary_record_checks_historical_bytes (test_workspace_history.HistoricalRecordTest.test_ordinary_record_checks_historical_bytes)",
+      "ERROR: test_verifier_historical_identity (test_workspace_history.HistoricalRecordTest.test_verifier_historical_identity)",
+      "ERROR: test_versioned_paths_preserved (test_workspace_history.HistoricalRecordTest.test_versioned_paths_preserved)",
+      "FAIL: test_active_commit_not_automatically_admitted (test_workspace_history.HistoricalRecordTest.test_active_commit_not_automatically_admitted)",
+      "FAIL: test_indirect_path (test_workspace_history.HistoricalRecordTest.test_indirect_path)"
+    ]
+  }
+}

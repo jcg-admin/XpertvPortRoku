@@ -1,0 +1,181 @@
+................................................................................................FEE..E.E.F...E..EE............
+======================================================================
+ERROR: test_actual_global_workspace (test_workspace_history.HistoricalRecordTest.test_actual_global_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 24, in test_actual_global_workspace
+    activities, records = ws.verify(self.root, 'HEAD', ws.identity(
+                          ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (self.root / ws.EVOLUTION_POLICY).read_bytes())['sha256'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 326, in verify
+    policy = evolution_policy(root, history, evolution_sha256,
+                              publication=publication)
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 213, in evolution_policy
+    validate_relocations(root, history, relocations)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 179, in validate_relocations
+    require(identity(active) == record["active"] and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            path.read_bytes() == active, "postimagen de traslado distinta")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 52, in require
+    raise ValueError(message)
+ValueError: postimagen de traslado distinta
+
+======================================================================
+ERROR: test_all_adjudicated_records (test_workspace_history.HistoricalRecordTest.test_all_adjudicated_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 103, in test_all_adjudicated_records
+    policy = ws.evolution_policy(self.root, self.history)
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 213, in evolution_policy
+    validate_relocations(root, history, relocations)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 179, in validate_relocations
+    require(identity(active) == record["active"] and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            path.read_bytes() == active, "postimagen de traslado distinta")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 52, in require
+    raise ValueError(message)
+ValueError: postimagen de traslado distinta
+
+======================================================================
+ERROR: test_evolved_document_records (test_workspace_history.HistoricalRecordTest.test_evolved_document_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 89, in test_evolved_document_records
+    ws.verify_artifact_bytes(self.root, self.root / item['path'],
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             item, self.history)
+                             ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 222, in verify_artifact_bytes
+    policy = evolution_policy(root, history)
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 213, in evolution_policy
+    validate_relocations(root, history, relocations)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 179, in validate_relocations
+    require(identity(active) == record["active"] and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            path.read_bytes() == active, "postimagen de traslado distinta")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 52, in require
+    raise ValueError(message)
+ValueError: postimagen de traslado distinta
+
+======================================================================
+ERROR: test_exact_record (test_workspace_history.HistoricalRecordTest.test_exact_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 30, in test_exact_record
+    ws.verify_artifact_bytes(self.root, self.path, self.item, self.history)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 222, in verify_artifact_bytes
+    policy = evolution_policy(root, history)
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 213, in evolution_policy
+    validate_relocations(root, history, relocations)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 179, in validate_relocations
+    require(identity(active) == record["active"] and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            path.read_bytes() == active, "postimagen de traslado distinta")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 52, in require
+    raise ValueError(message)
+ValueError: postimagen de traslado distinta
+
+======================================================================
+ERROR: test_ordinary_record_checks_historical_bytes (test_workspace_history.HistoricalRecordTest.test_ordinary_record_checks_historical_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 125, in test_ordinary_record_checks_historical_bytes
+    policy = ws.evolution_policy(self.root, self.history)
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 213, in evolution_policy
+    validate_relocations(root, history, relocations)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 179, in validate_relocations
+    require(identity(active) == record["active"] and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            path.read_bytes() == active, "postimagen de traslado distinta")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 52, in require
+    raise ValueError(message)
+ValueError: postimagen de traslado distinta
+
+======================================================================
+ERROR: test_verifier_historical_identity (test_workspace_history.HistoricalRecordTest.test_verifier_historical_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 65, in test_verifier_historical_identity
+    ws.verify_artifact_bytes(self.root, self.root / item['path'], item,
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             self.history)
+                             ^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 222, in verify_artifact_bytes
+    policy = evolution_policy(root, history)
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 213, in evolution_policy
+    validate_relocations(root, history, relocations)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 179, in validate_relocations
+    require(identity(active) == record["active"] and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            path.read_bytes() == active, "postimagen de traslado distinta")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 52, in require
+    raise ValueError(message)
+ValueError: postimagen de traslado distinta
+
+======================================================================
+ERROR: test_versioned_paths_preserved (test_workspace_history.HistoricalRecordTest.test_versioned_paths_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 111, in test_versioned_paths_preserved
+    policy = ws.evolution_policy(self.root, self.history)
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 213, in evolution_policy
+    validate_relocations(root, history, relocations)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 179, in validate_relocations
+    require(identity(active) == record["active"] and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            path.read_bytes() == active, "postimagen de traslado distinta")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/XpertvPortRoku/.agents/tools/workspace.py", line 52, in require
+    raise ValueError(message)
+ValueError: postimagen de traslado distinta
+
+======================================================================
+FAIL: test_active_commit_not_automatically_admitted (test_workspace_history.HistoricalRecordTest.test_active_commit_not_automatically_admitted)
+----------------------------------------------------------------------
+ValueError: postimagen de traslado distinta
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 148, in test_active_commit_not_automatically_admitted
+    with self.assertRaisesRegex(ValueError, 'no autorizada'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "no autorizada" does not match "postimagen de traslado distinta"
+
+======================================================================
+FAIL: test_indirect_path (test_workspace_history.HistoricalRecordTest.test_indirect_path)
+----------------------------------------------------------------------
+ValueError: postimagen de traslado distinta
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/XpertvPortRoku/.agents/tools/tests/test_workspace_history.py", line 170, in test_indirect_path
+    with self.assertRaisesRegex(ValueError, 'ruta indirecta'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "ruta indirecta" does not match "postimagen de traslado distinta"
+
+----------------------------------------------------------------------
+Ran 126 tests in 17.044s
+
+FAILED (failures=2, errors=7)
+commit-msg Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.
+c Autor incorrecto
+b Identidades y sintaxis correctas
+Revisión humana pendiente del inglés, imperativo, propósito y cambios.

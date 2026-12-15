@@ -2,7 +2,8 @@ Caracterización directa de Bridge e Installer
 ============================================
 
 Estado: ``COMPILED_NOT_EXECUTED``. La suite completa de 30 casos
-compila contra net48 con Roslyn 4.11.0; todavía no hay resultados de
+(incluida la corrección NOT_RUN individual) compila contra net48 con
+Roslyn 4.11.0; todavía no hay resultados de
 ejecución Desktop. No constituye un producto auxiliar.
 
 Las dos fuentes C# del producto se enlazan como entradas de compilación.
@@ -118,7 +119,10 @@ la suite informa NOT_RUN para los casos ZIP y devuelve 2 si los demás
 casos pasan (1 si fallan). Los ZIP se conservan fuera del árbol de trabajo en esta ejecución;
 se recuperan desde la genealogía privada verificada de Worker-02.
 El código de salida cero sólo es posible si se ejecutan todos los
-casos y no hay fallas.
+casos y no hay fallas. Si un ZIP individual falta, no es legible o
+su identidad no coincide, ese caso informa NOT_RUN sin invocar el
+producto; los demás casos continúan. El código 1 tiene precedencia
+cuando existe una falla; en su ausencia, cualquier NOT_RUN produce 2.
 
 Se mantiene la revalidación de publicación provisional como propuesta
 pendiente de un contrato ejecutable de concurrencia. No se confunde la
