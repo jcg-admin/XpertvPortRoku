@@ -1,0 +1,51 @@
+{
+  "execution_id": "XPR-TSK-ASIS-R03-03",
+  "pbi_id": "XPR-PBI-ASIS-R03",
+  "plan_revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "base_revision": "61fa6c325b11be443ef65905b2a55344b189a554",
+  "agent_id": "XPR-WORKER-01",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "step_id": "preflight",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/evidence.json"
+      ]
+    },
+    {
+      "step_id": "reconcile",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/evidence.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/findings.json"
+      ]
+    },
+    {
+      "step_id": "document",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/documentation-impact.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/qualification.rst"
+      ]
+    },
+    {
+      "step_id": "verify",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/evidence.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/documentation-impact.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/qualification.rst"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/evidence.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/findings.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/documentation-impact.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/qualification.rst"
+  ],
+  "blocker_refs": []
+}

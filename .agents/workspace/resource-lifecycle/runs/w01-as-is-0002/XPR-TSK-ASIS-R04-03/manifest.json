@@ -1,0 +1,54 @@
+{
+  "task": "XPR-TSK-ASIS-R04-03",
+  "scope": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/",
+  "parent": "61fa6c325b11be443ef65905b2a55344b189a554",
+  "context_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "entries": [
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/documentation-impact.json",
+      "size_bytes": 2505,
+      "sha256": "02f86b3576367803aea9f2353e6f99f08bd50d747c5adc2ea092f5d6b281f2e6"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/evidence.json",
+      "size_bytes": 23366,
+      "sha256": "4da4e371246e20c1b3dcd7347b264b09034970e5f9325baaa9f6f87ebc699e5a"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/execution-record.json",
+      "size_bytes": 1110,
+      "sha256": "d7088d921844bf3326d33cc06b31d08aa298dc794093112f176778351d461b8e"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/execution-state.json",
+      "size_bytes": 2128,
+      "sha256": "91c762bfc18b98f21cf1e866ae1619bfddee4a3a4b7ca7927673c3e2bffbbbbf"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/findings.json",
+      "size_bytes": 4404,
+      "sha256": "c53574c87ec7c8ca1828b07ab989d9018b3924d08e22d9e82220d08154fb9b6c"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/proposal.diff",
+      "size_bytes": 3285,
+      "sha256": "9e22761b34dde564610bf0add5657a76d38006439e49fa11cb008910521931f5"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/qualification.rst",
+      "size_bytes": 2747,
+      "sha256": "2602312dd1edcdc7fb9fcae85060d2d79a2cf9019ab5db198de8fd6e3a18be46"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/read-vod-range-historical.diff.txt",
+      "size_bytes": 1222,
+      "sha256": "011713da4a835156bafa91dd8a32930c27527e27a97e3896ca63d6d4535e8358"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/verification.json",
+      "size_bytes": 317,
+      "sha256": "5034e8a8345c51e8387db9267f11f74706e49216d230da04283780dba8f8d6d1"
+    }
+  ],
+  "status": "candidate_pending_adjudication"
+}

@@ -1,0 +1,56 @@
+{
+  "task": "XPR-TSK-ASIS-R05-03",
+  "reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "destinations": [
+    {
+      "path": "doc/analysis/capabilities.rst",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se acredita nueva capacidad ni equivalencia audible.",
+      "related_proposal": "doc/architecture/audio.rst"
+    },
+    {
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/proposal.diff",
+      "patch_sha256": "dc41f51eabdb3f47a40741494e825de0cc12b5082bc9195e1b1e62333057cf45",
+      "postimage_sha256": "560c72530bd4e8f0f12afaa14b6026779c2285045674f28449bca6fccda5e541",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se autoriza modificar estados ni transiciones de VOD; se conservan estados observados y límites.",
+      "related_proposal": "doc/architecture/audio.rst"
+    },
+    {
+      "path": "doc/architecture/selector.rst",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el algoritmo de selección; se documenta identidad entre productores.",
+      "related_proposal": "doc/architecture/audio.rst"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Registro común reservado a Coordinación; los oráculos y resultados se entregan por tarea.",
+      "related_proposal": "doc/architecture/audio.rst"
+    },
+    {
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudica nueva política de selección o continuidad; decisión reservada.",
+      "related_proposal": "doc/architecture/audio.rst"
+    }
+  ]
+}

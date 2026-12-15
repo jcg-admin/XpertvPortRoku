@@ -1,0 +1,49 @@
+{
+  "task": "XPR-TSK-ASIS-R05-03",
+  "scope": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/",
+  "parent": "61fa6c325b11be443ef65905b2a55344b189a554",
+  "context_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "entries": [
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/documentation-impact.json",
+      "size_bytes": 2803,
+      "sha256": "ec643cd3e023c6dd8e3cb5db5749e612585dec0dfdf872ef5577ca7983bbaeaa"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/evidence.json",
+      "size_bytes": 26591,
+      "sha256": "38cf49676d4428fa7051e4cdbf3da9b8e1ff75aaeb2eb15654414c1416212b38"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/execution-record.json",
+      "size_bytes": 1167,
+      "sha256": "7aa581cf771cb6a3ee22a0a58231aef8771967951ef0f5d4d822285d5408e195"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/execution-state.json",
+      "size_bytes": 2115,
+      "sha256": "35119efb852ca25b8b94af09a132ef54777a74880a8ca5c6e6e87eaa9b61825c"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/findings.json",
+      "size_bytes": 4847,
+      "sha256": "3b7a7e035187bf1378799a932266e2a1bd09495decdcdf99d5a3211845ce0b43"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/proposal.diff",
+      "size_bytes": 3385,
+      "sha256": "dc41f51eabdb3f47a40741494e825de0cc12b5082bc9195e1b1e62333057cf45"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/qualification.rst",
+      "size_bytes": 2868,
+      "sha256": "5aa5ffa1808dcc6890e2ed37e18a857d8ca74cb9df00be6213d689736ed43be7"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/verification.json",
+      "size_bytes": 317,
+      "sha256": "ec3b27af5a6ac5be83d6bb32a149e4da3c142e8e94845f465105587cd3537313"
+    }
+  ],
+  "status": "candidate_pending_adjudication"
+}

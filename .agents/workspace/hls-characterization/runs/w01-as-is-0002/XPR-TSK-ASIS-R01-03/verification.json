@@ -1,0 +1,12 @@
+{
+  "task": "XPR-TSK-ASIS-R01-03",
+  "source_localizers": 14,
+  "historical_refs": 3,
+  "prior_findings_files": 2,
+  "document_preimages": 6,
+  "state_schema": "PASS",
+  "patch_check": "verified separately against context before commit",
+  "functional_reruns": 0,
+  "native_execution": false,
+  "shared_changes": 0
+}

@@ -1,0 +1,49 @@
+{
+  "task": "XPR-TSK-ASIS-R01-03",
+  "scope": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/",
+  "parent": "61fa6c325b11be443ef65905b2a55344b189a554",
+  "context_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "entries": [
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/documentation-impact.json",
+      "size_bytes": 2996,
+      "sha256": "94dc4d96f134d774305f9612abc0198a9f044ca1888679f7d0801d5fe6d93a99"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/evidence.json",
+      "size_bytes": 22717,
+      "sha256": "be0b7cd175ce66984d4c76a32edd5bc93dd1566d0bf147e37eb9761e1c442eaa"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/execution-record.json",
+      "size_bytes": 1105,
+      "sha256": "e7ef2f680288b7c9ad9e5c49ff797bc41531bf81278548bd08ebae8903d5fa6f"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/execution-state.json",
+      "size_bytes": 2154,
+      "sha256": "51a2305bd84c5e96c33aae5bdcc2eba454e8b12b5664eb7ea89dfe2673188825"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/findings.json",
+      "size_bytes": 4735,
+      "sha256": "ed9d81652da29c27ed7726dccda9126143a9ae52fb6f2761fd4af41d6d4c7740"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/proposal.diff",
+      "size_bytes": 3151,
+      "sha256": "d79b1107ee785fd7dd59d4c2d29903c4b66751d9099e4b247967cefdd47f0a22"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/qualification.rst",
+      "size_bytes": 2642,
+      "sha256": "d93c5c9f5a1ede7faa1592c6cde7a8ee0e96f855be6054412644485b8921ca70"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/verification.json",
+      "size_bytes": 317,
+      "sha256": "57e149a1a1c7f1c486ed43cc30c13a180d27dae9de8b53d508e06b4ce5a57409"
+    }
+  ],
+  "status": "candidate_pending_adjudication"
+}

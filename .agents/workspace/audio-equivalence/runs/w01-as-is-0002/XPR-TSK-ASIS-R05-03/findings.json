@@ -1,0 +1,79 @@
+{
+  "task": "XPR-TSK-ASIS-R05-03",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "summary": "La identidad de pista entre productores no se obtiene de un único campo. Desktop recodifica y ordena sus pistas; Roku selecciona/señaliza PMT. Se preservan las identidades y límites de ambas revisiones, sin afirmar equivalencia audible.",
+  "findings": [
+    {
+      "id": "R05-RES-01",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-03",
+        "D03-F02",
+        "D03-F03"
+      ],
+      "initial_or_transition": "Inventario desconocido/retendido/vacío",
+      "observation": "A3 count -1, 2 retenido, 0 vacío; [] con índice 0 rechazado y -1 admitido. PMT no es transcodificación; Desktop sondea y recodifica.",
+      "oracle_proposed": "Distinguir inventario observado y propietario, índice y publicación; no usar fallback de metadatos para [] como si fuera invalid.",
+      "additional_evidence": "Confirmar fuente vigente y señalización entregada, no sólo menú.",
+      "limit": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R05-RES-02",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "AUD-02",
+        "AUD-03",
+        "AUD-06",
+        "D03-F04",
+        "D03-F05"
+      ],
+      "initial_or_transition": "PID/ordinal e idioma repetidos",
+      "observation": "T6 reordena y cambia PID 258 a 257 con ordinal 1; A3 PID 257/ordinal 1 reutilizado con etiqueta replacement. Desktop registra seis pistas spa,spa,eng,und,fra,por con seis PID y frecuencias distintas.",
+      "oracle_proposed": "Identificar pista dentro del inventario y comparar procedencia entre productores; igualdad de PID/idioma/ordinal no prueba equivalencia.",
+      "additional_evidence": "Identidad de pista entre productores y prueba audible separada; datos Desktop históricos no son ejecución Roku.",
+      "limit": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R05-RES-03",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "AUD-04",
+        "AUD-06",
+        "D03-F02",
+        "D03-F05"
+      ],
+      "initial_or_transition": "Elección manual",
+      "observation": "native escribe audioTrack; tsidx fija ordinal y relanza, variant sustituye; Desktop ordena mapeo por idioma/ordinal y usa fallback -map 0:a?.",
+      "oracle_proposed": "Registrar preferencia manual, selección solicitada, índice publicado y efecto solicitado; distinguir mapa FFmpeg de selector Roku.",
+      "additional_evidence": "Correlación entre fuente, mapeo, salida y audio efectivamente reproducido, sin política nueva.",
+      "limit": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R05-RES-04",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "AUD-05",
+        "AUD-06",
+        "D03-F03",
+        "D03-F04"
+      ],
+      "initial_or_transition": "Retorno directo y reaparición",
+      "observation": "A3 reaparición 2 pistas e índice 1; LaunchVodStream vuelve a invalid/índice 0 conservando target 1. P6 error vigente limpia target a -1 y manual false; RetireVodSelection también limpia target.",
+      "oracle_proposed": "Distinguir sustitución directa de StartTsAudioProxy, lanzamiento y error; estado de menú no acredita audio audible.",
+      "additional_evidence": "Origen del callback y confirmación del decoder; no generalizar conservación de preferencia a todos los retiros.",
+      "limit": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    }
+  ],
+  "limitations": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes."
+}

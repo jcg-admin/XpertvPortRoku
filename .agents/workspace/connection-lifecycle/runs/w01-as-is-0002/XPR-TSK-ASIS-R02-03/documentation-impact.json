@@ -1,0 +1,64 @@
+{
+  "task": "XPR-TSK-ASIS-R02-03",
+  "reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "destinations": [
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el significado de las generaciones; se propone una matriz de correlación, no otra época.",
+      "related_proposal": "doc/architecture/session-race.rst"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se agrega una interacción real al diagrama; los eventos tardíos son caracterizaciones o propuestas.",
+      "related_proposal": "doc/architecture/session-race.rst"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se autoriza modificar estados ni transiciones de VOD; se conservan estados observados y límites.",
+      "related_proposal": "doc/architecture/session-race.rst"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la integración o el orden de llamadas; el detalle de oráculos queda en la propuesta específica.",
+      "related_proposal": "doc/architecture/session-race.rst"
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/proposal.diff",
+      "patch_sha256": "dd06d8274378f3adf33f4b36cd6a68b0ac2c7278b115562dbda33d59733d2041",
+      "postimage_sha256": "51a60824a62b0fde94715e350c1f9c0f15eb3be8a219741d87fed9b9750ce8ee",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Registro común reservado a Coordinación; los oráculos y resultados se entregan por tarea.",
+      "related_proposal": "doc/architecture/session-race.rst"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicaron condiciones de fallo ni umbrales nuevos; no convertir oráculos candidatos en requisitos.",
+      "related_proposal": "doc/architecture/session-race.rst"
+    }
+  ]
+}

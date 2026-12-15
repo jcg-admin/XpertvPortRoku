@@ -1,0 +1,56 @@
+{
+  "task": "XPR-TSK-ASIS-R01-03",
+  "reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "destinations": [
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El modelo de comportamiento general no adquiere un nuevo estado productivo por la indistinguibilidad experimental.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el flujo de selección ni sus transiciones productivas.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la integración o el orden de llamadas; el detalle de oráculos queda en la propuesta específica.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el catálogo de transportes; la distinción de señales/propiedad se desarrolla en el destino específico.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    },
+    {
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage_sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/proposal.diff",
+      "patch_sha256": "d79b1107ee785fd7dd59d4c2d29903c4b66751d9099e4b247967cefdd47f0a22",
+      "postimage_sha256": "95164439270f9ebad054dca98625f1cb136a516331e5a8ffbfcc94d9b1f3b286",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido."
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicaron condiciones de fallo ni umbrales nuevos; no convertir oráculos candidatos en requisitos.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    }
+  ]
+}

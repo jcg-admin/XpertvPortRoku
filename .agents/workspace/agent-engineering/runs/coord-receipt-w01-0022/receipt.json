@@ -1,0 +1,1018 @@
+{
+  "postimages": 46,
+  "task_manifest_entries": 41,
+  "states": 5,
+  "source_localizers": 66,
+  "historical_refs": 27,
+  "historical_unresolved": [],
+  "source_identity_discrepancies": [],
+  "routine_hash_discrepancies": [],
+  "prior_findings_discrepancies": [],
+  "document_preimages": 31,
+  "current_document_preimages": 31,
+  "dispositions": [
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El modelo de comportamiento general no adquiere un nuevo estado productivo por la indistinguibilidad experimental.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el flujo de selección ni sus transiciones productivas.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la integración o el orden de llamadas; el detalle de oráculos queda en la propuesta específica.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el catálogo de transportes; la distinción de señales/propiedad se desarrolla en el destino específico.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage_sha256": "d8fefc334a07dc6adc630c21a44b1c55179d5fca12c46930dcefdaf9ff1b4c59",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/proposal.diff",
+      "patch_sha256": "d79b1107ee785fd7dd59d4c2d29903c4b66751d9099e4b247967cefdd47f0a22",
+      "postimage_sha256": "95164439270f9ebad054dca98625f1cb136a516331e5a8ffbfcc94d9b1f3b286",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido.",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_CANDIDATE_POSTIMAGE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicaron condiciones de fallo ni umbrales nuevos; no convertir oráculos candidatos en requisitos.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el significado de las generaciones; se propone una matriz de correlación, no otra época.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se agrega una interacción real al diagrama; los eventos tardíos son caracterizaciones o propuestas.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se autoriza modificar estados ni transiciones de VOD; se conservan estados observados y límites.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la integración o el orden de llamadas; el detalle de oráculos queda en la propuesta específica.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/proposal.diff",
+      "patch_sha256": "dd06d8274378f3adf33f4b36cd6a68b0ac2c7278b115562dbda33d59733d2041",
+      "postimage_sha256": "51a60824a62b0fde94715e350c1f9c0f15eb3be8a219741d87fed9b9750ce8ee",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido.",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_CANDIDATE_POSTIMAGE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Registro común reservado a Coordinación; los oráculos y resultados se entregan por tarea.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFERRED_GLOBAL_QUALIFICATION_REGISTER"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicaron condiciones de fallo ni umbrales nuevos; no convertir oráculos candidatos en requisitos.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambian las fronteras de proceso; no se representa cierre físico no demostrado.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la frontera de confianza; los dobles no acreditan seguridad ni transporte real.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el catálogo de transportes; la distinción de señales/propiedad se desarrolla en el destino específico.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage_sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/proposal.diff",
+      "patch_sha256": "30e2d605819d9b5aa0f1efdfb80768cb985cb0cdd1616c0e0c7c6b41e3a505df",
+      "postimage_sha256": "980729bd198a1b7bf8353e017fd4defb0cc6f9bd9d943c7d293d7fe07e0a6e53",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido.",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_CANDIDATE_POSTIMAGE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "path": "doc/engineering/reach.rst",
+      "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hay nueva evidencia de alcance nativo ni de continuidad física.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Registro común reservado a Coordinación; los oráculos y resultados se entregan por tarea.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFERRED_GLOBAL_QUALIFICATION_REGISTER"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica autenticación, cabeceras o requisitos de confianza.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se incorpora flujo de datos nuevo; estimación y cancelación siguen siendo los caminos observados.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "path": "doc/architecture/duration.rst",
+      "preimage_sha256": "d615f40f7cf4acda09b9090766d02079e820be6603748f9c68d94cebd0753f48",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/proposal.diff",
+      "patch_sha256": "9e22761b34dde564610bf0add5657a76d38006439e49fa11cb008910521931f5",
+      "postimage_sha256": "63daafad25cac2e8689c9862b28d9f9a22da7f833b85bbe533e3e07e8ea76c9b",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido.",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_CANDIDATE_POSTIMAGE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la integración o el orden de llamadas; el detalle de oráculos queda en la propuesta específica.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Se preserva el modelo general; el oráculo específico Range/PTS se propone en duration.rst.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudicaron condiciones de fallo ni umbrales nuevos; no convertir oráculos candidatos en requisitos.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "path": "doc/analysis/capabilities.rst",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se acredita nueva capacidad ni equivalencia audible.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/proposal.diff",
+      "patch_sha256": "dc41f51eabdb3f47a40741494e825de0cc12b5082bc9195e1b1e62333057cf45",
+      "postimage_sha256": "560c72530bd4e8f0f12afaa14b6026779c2285045674f28449bca6fccda5e541",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido.",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_CANDIDATE_POSTIMAGE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se autoriza modificar estados ni transiciones de VOD; se conservan estados observados y límites.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "path": "doc/architecture/selector.rst",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el algoritmo de selección; se documenta identidad entre productores.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Registro común reservado a Coordinación; los oráculos y resultados se entregan por tarea.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFERRED_GLOBAL_QUALIFICATION_REGISTER"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se adjudica nueva política de selección o continuidad; decisión reservada.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_JUSTIFIED_FOR_CURRENT_DOCUMENTARY_SCOPE"
+    }
+  ],
+  "findings": [
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "id": "R01-RES-01",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-01",
+        "HLS-04"
+      ],
+      "initial_or_transition": "Atraso frente a reinicio, 0/5/10/15/20 s",
+      "observation": "Ambas historias exponen 90.ts/91.ts; lectura vacía a 10 s (HLS-EPOCH).",
+      "oracle_proposed": "Distinguir sólo si aparece evidencia adicional causal de instancia; ninguna de las cinco parejas basta.",
+      "additional_evidence": "Identificador de instancia correlacionado con la respuesta, no sólo URL/secuencia.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar caracterización histórica; cinco pares idénticos y sexto distinguible; no umbral universal.",
+      "residual": "Procedencia de instancia y cualificación nativa"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "id": "R01-RES-02",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-02",
+        "HLS-04"
+      ],
+      "initial_or_transition": "Atraso frente a reinicio, 25 s",
+      "observation": "Atraso añade 92.ts; reinicio conserva 90.ts/91.ts.",
+      "oracle_proposed": "Discrimina estas dos trazas lógicas por inserción nueva, no todas las historias posibles.",
+      "additional_evidence": "Secuencia y procedencia de respuesta, confirmación independiente de renovación.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar caracterización histórica; cinco pares idénticos y sexto distinguible; no umbral universal.",
+      "residual": "Procedencia de instancia y cualificación nativa"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "id": "R01-RES-03",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-04"
+      ],
+      "initial_or_transition": "Sustituir Task a 20 s frente a origen reiniciado",
+      "observation": "La rama atrasada admite 3.ts/4.ts tras sustitución (umbral del arnés); nueva tarea a 25 s admite 4.ts/5.ts.",
+      "oracle_proposed": "Separar identidad del Task local de identidad remota; no inferir reinicio por secuencia baja admitida.",
+      "additional_evidence": "Identidad explícita de la instancia de origen y vínculo con generación local.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar caracterización histórica; cinco pares idénticos y sexto distinguible; no umbral universal.",
+      "residual": "Procedencia de instancia y cualificación nativa"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "id": "R01-RES-04",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-01",
+        "HLS-02",
+        "HLS-06"
+      ],
+      "initial_or_transition": "Sin datos frente a manifiesto sin nuevos segmentos",
+      "observation": "restart actual: retroceso, sin datos, sin segmentos y atrasada conservan 3/2; intercalada/continuidad 3/3.",
+      "oracle_proposed": "Comparar resultado FetchManifest, número de inserciones y retención de ventana por separado.",
+      "additional_evidence": "Traza por lectura, respuesta, candidato, inserción; no inferir vida del origen de una ventana.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar caracterización histórica; cinco pares idénticos y sexto distinguible; no umbral universal.",
+      "residual": "Procedencia de instancia y cualificación nativa"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "id": "R01-RES-05",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-03",
+        "HLS-05"
+      ],
+      "initial_or_transition": "Callback vigente frente a retirado",
+      "observation": "epochs actual: Ready 6/5/7 sin efecto y 6/6/7 proxy; Error 6/6/7 direct, Error IDLE sin efecto.",
+      "oracle_proposed": "Oráculo del callback: identidad, generación, estado y efecto solicitado; no oráculo de entrega.",
+      "additional_evidence": "Evento nativo y confirmación de reproducción independientes.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar caracterización histórica; cinco pares idénticos y sexto distinguible; no umbral universal.",
+      "residual": "Procedencia de instancia y cualificación nativa"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "id": "R02-RES-01",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "BR-01",
+        "BR-02",
+        "D02-F01",
+        "D02-F03",
+        "D02-F05",
+        "SEM-01",
+        "SEM-04"
+      ],
+      "initial_or_transition": "Resultado positivo tardío",
+      "observation": "B1 rechaza nodo o generación ajenos; B2 admite positivo posterior a error vigente; Desktop documenta HTTP 200 retenido y lectura antes/después de comprobación SID.",
+      "oracle_proposed": "Registrar operación, propietario, generación, identidad del resultado y efecto admitido; separar llegada HTTP de callback y PlayUrl.",
+      "additional_evidence": "Dobles con cola de resultado positiva retenida, retiro A, B vigente o retirado; sin HTTP. No decidir deduplicación.",
+      "limit": "Experimentos nuevos sólo propuestos, no ejecutados: host/retirada sin SID con dobles sin red, cola causal de resultados; B3 ya caracteriza la inyección playing.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar separación entre resultado, propietario y destino STOP; consumo seek por playing ajeno observado en arnés B3.",
+      "residual": "Causalidad SEM-01/04/05 y oráculos aislados; sin HTTP real"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "id": "R02-RES-02",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "BR-01",
+        "BR-03",
+        "D02-F01",
+        "D02-F02",
+        "SEM-01",
+        "SEM-02"
+      ],
+      "initial_or_transition": "Host cambiado después de captura",
+      "observation": "TryStartVodViaBridge captura host; resultado vigente copia bridgeHost del nodo; StopPcBridge toma bridgeSessionHost o carga configuración si vacío.",
+      "oracle_proposed": "Contrastar host capturado H1, configuración H2, destino del stop con SID conocido y sin host capturado.",
+      "additional_evidence": "Arnés con dos valores sintéticos H1/H2 y registro de destino sin red; no unificar SID entre hosts.",
+      "limit": "Experimentos nuevos sólo propuestos, no ejecutados: host/retirada sin SID con dobles sin red, cola causal de resultados; B3 ya caracteriza la inyección playing.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar separación entre resultado, propietario y destino STOP; consumo seek por playing ajeno observado en arnés B3.",
+      "residual": "Causalidad SEM-01/04/05 y oráculos aislados; sin HTTP real"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "id": "R02-RES-03",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "BR-03",
+        "BR-06",
+        "D02-F01",
+        "D02-F02",
+        "D02-F04",
+        "D02-F06",
+        "SEM-05"
+      ],
+      "initial_or_transition": "Retiro antes de conocer SID",
+      "observation": "RetireVodSelection solicita STOP local y sólo StopPcBridge si SID no vacío; Desktop caracteriza stop sin SID como potencial retiro del propietario vigente, no identidad.",
+      "oracle_proposed": "Contabilizar STOP, llamada remota solicitada (cero en retiro sin SID), retiro local, confirmación remota separada.",
+      "additional_evidence": "Dobles de Task y registro de invocación; finalización remota requiere otro medio. No enviar stop sin SID como solución.",
+      "limit": "Experimentos nuevos sólo propuestos, no ejecutados: host/retirada sin SID con dobles sin red, cola causal de resultados; B3 ya caracteriza la inyección playing.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar separación entre resultado, propietario y destino STOP; consumo seek por playing ajeno observado en arnés B3.",
+      "residual": "Causalidad SEM-01/04/05 y oráculos aislados; sin HTTP real"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "id": "R02-RES-04",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "BR-04",
+        "BR-05",
+        "BR-06",
+        "D02-F03",
+        "SEM-01",
+        "SEM-02",
+        "SEM-04",
+        "SEM-05"
+      ],
+      "initial_or_transition": "Playing ajeno después de fallback",
+      "observation": "B3: positivo retirado no aumenta lanzamientos (2); playing ajeno inyectado consume seek 31; S1/S2 distinguen timer retirado.",
+      "oracle_proposed": "Separar seek transferido, pendiente, escritura y confirmación; comprobar nodo que origina evento y efecto sobre video actual.",
+      "additional_evidence": "Propuesta: propietario nuevo, evento retenido y seek centinela, registrar escritura; no repetir B3 ni afirmar scheduler nativo.",
+      "limit": "Experimentos nuevos sólo propuestos, no ejecutados: host/retirada sin SID con dobles sin red, cola causal de resultados; B3 ya caracteriza la inyección playing.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar separación entre resultado, propietario y destino STOP; consumo seek por playing ajeno observado en arnés B3.",
+      "residual": "Causalidad SEM-01/04/05 y oráculos aislados; sin HTTP real"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "id": "R03-RES-01",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-01",
+        "TS-02"
+      ],
+      "initial_or_transition": "Listener",
+      "observation": "RunTsProxy posee listener loopback; P5 cierra listener al terminar en tres trazas.",
+      "oracle_proposed": "Registrar creación/cierre solicitado por identidad del listener, no sólo ready final.",
+      "additional_evidence": "Doble con contador de cierre y puerto lógico; confirmación nativa separada.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar matriz de propiedad y transferencia, distinguiendo aceptación y entrega.",
+      "residual": "Cierre de sucesor y finalización física no acreditados"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "id": "R03-RES-02",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-01",
+        "TS-02",
+        "TS-04"
+      ],
+      "initial_or_transition": "Cliente atendido / sucesor",
+      "observation": "PendingProxyClient devuelve candidato válido o cierra rechazado; P5 sirve y cierra sucesor en camino normal, no observa cierre de sucesor con stop inyectado.",
+      "oracle_proposed": "Registrar propietario antes/después de retorno, solicitud de cierre de cada identidad, no asumir liberación.",
+      "additional_evidence": "Doble de préstamo de recurso con terminales independientes: sucesor devuelto, consumidor servido, cierre solicitado. No afirmar fuga.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar matriz de propiedad y transferencia, distinguiendo aceptación y entrega.",
+      "residual": "Cierre de sucesor y finalización física no acreditados"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "id": "R03-RES-03",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-04",
+        "TS-06"
+      ],
+      "initial_or_transition": "Origen / envío parcial",
+      "observation": "P4 consume 564 en tres escenarios, acepta 188/188/564; upstreamClosed true; sucesor distingue sustitución de fallo parcial.",
+      "oracle_proposed": "Contadores independientes de consumo, aceptación y cierre upstream; distinguir sendFailed de motivo y retorno.",
+      "additional_evidence": "Doble de transporte con identificador de operación y confirmación simulada separada; nunca entrega real.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar matriz de propiedad y transferencia, distinguiendo aceptación y entrega.",
+      "residual": "Cierre de sucesor y finalización física no acreditados"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "id": "R03-RES-04",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-05",
+        "TS-06"
+      ],
+      "initial_or_transition": "PMT e inventario",
+      "observation": "P2 consume 1128/acepta 564; segunda observación PMT precede al rechazo de envío. P1 188/0.",
+      "oracle_proposed": "Correlacionar publicación con paquete procesado, aceptación y entrega (tres oráculos).",
+      "additional_evidence": "Doble con secuencia de publicación y aceptación parcial; no repetir P1/P2, prueba nueva sólo con acuse independiente.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar matriz de propiedad y transferencia, distinguiendo aceptación y entrega.",
+      "residual": "Cierre de sucesor y finalización física no acreditados"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "id": "R03-RES-05",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-02",
+        "TS-03"
+      ],
+      "initial_or_transition": "STOP y notificaciones",
+      "observation": "P6 error vacío vigente retira Task, invalidación y PlayUrl; ready=false no. P5 error vacío en todos los caminos.",
+      "oracle_proposed": "Registrar petición STOP, retiro de referencia, fin del bucle, cierre por identidad, observación nativa y entrega separadas.",
+      "additional_evidence": "Finalización y causalidad de evento requieren SceneGraph/sockets; no convertir doble en evidencia nativa.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar matriz de propiedad y transferencia, distinguiendo aceptación y entrega.",
+      "residual": "Cierre de sucesor y finalización física no acreditados"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "id": "R04-RES-01",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "DUR-01",
+        "DUR-03"
+      ],
+      "initial_or_transition": "ReadVodRange histórico frente al actual",
+      "observation": "Diferencia única: etagSeen y comparación de valores contradictorios visibles de claves case-insensitive; antes se retenía el último encontrado. H04/H12/H13 rechazan contradicción, H05 admite igualdad; H11 no recupera colapso previo.",
+      "oracle_proposed": "Comparar bytes de rutina histórica/actual y aceptación de mapa visible; no inferir encabezados ocultos.",
+      "additional_evidence": "Identidad fuerte de entidad sólo con validador y correlación adecuados; no cambiar protocolo.",
+      "limit": "No se repiten H01–H13 ni se ejecutan transferencias. Se propone validar oráculos de cancelación/borrado en arnés sin efectos externos.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar distinción de contradicción ETag visible, ausencia/debilidad y muestreo PTS; los logs 13/13 y estimación de 93 s son históricos.",
+      "residual": "Identidad fuerte, continuidad intermedia y borrado efectivo"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "id": "R04-RES-02",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "DUR-01",
+        "DUR-03"
+      ],
+      "initial_or_transition": "Cambio de entidad entre muestras",
+      "observation": "RunVodDur exige total igual y ETag no vacíos iguales; H02/H03 permiten ausencia/debilidad. Primera muestra 0..65535; final últimos 131072.",
+      "oracle_proposed": "Oráculo de admisión de muestras: 206, inicio/fin/tamaño/total, contradicción visible; distinguir entidad efectiva.",
+      "additional_evidence": "Respuesta con total igual, validador ausente/débil y contenido cambiado: no deducir identidad.",
+      "limit": "No se repiten H01–H13 ni se ejecutan transferencias. Se propone validar oráculos de cancelación/borrado en arnés sin efectos externos.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar distinción de contradicción ETag visible, ausencia/debilidad y muestreo PTS; los logs 13/13 y estimación de 93 s son históricos.",
+      "residual": "Identidad fuerte, continuidad intermedia y borrado efectivo"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "id": "R04-RES-03",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "DUR-02",
+        "DUR-03"
+      ],
+      "initial_or_transition": "Discontinuidad PTS no muestreada",
+      "observation": "Fixture histórico PID 256, 3600/8456400; delta entero 93 s. VodPtsSeconds descarta last<=first y <=60 o >=43200; ExtractPtsFromTs examina muestras.",
+      "oracle_proposed": "Comprobar resultado de estimación y discontinuidad visible por separado. Dos historias con mismos extremos pueden diferir en medio.",
+      "additional_evidence": "Tramo intermedio o referencia temporal independiente; nunca duración exacta por extremos.",
+      "limit": "No se repiten H01–H13 ni se ejecutan transferencias. Se propone validar oráculos de cancelación/borrado en arnés sin efectos externos.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar distinción de contradicción ETag visible, ausencia/debilidad y muestreo PTS; los logs 13/13 y estimación de 93 s son históricos.",
+      "residual": "Identidad fuerte, continuidad intermedia y borrado efectivo"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "id": "R04-RES-04",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "DUR-04",
+        "DUR-05",
+        "DUR-06"
+      ],
+      "initial_or_transition": "Cancelación y temporal",
+      "observation": "H08 rechaza con una AsyncCancel; FetchVodRange llama DeleteFile al retorno sin comprobar resultado; STOP retira referencia y cerca callback.",
+      "oracle_proposed": "Registrar solicitud cancelación, retorno, intento y resultado de borrado, ausencia posterior del archivo; oráculos separados.",
+      "additional_evidence": "Doble de filesystem con borrado fallido y terminal interrumpido, sin archivos reales de producción; confirmación nativa pendiente.",
+      "limit": "No se repiten H01–H13 ni se ejecutan transferencias. Se propone validar oráculos de cancelación/borrado en arnés sin efectos externos.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar distinción de contradicción ETag visible, ausencia/debilidad y muestreo PTS; los logs 13/13 y estimación de 93 s son históricos.",
+      "residual": "Identidad fuerte, continuidad intermedia y borrado efectivo"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "id": "R05-RES-01",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-03",
+        "D03-F02",
+        "D03-F03"
+      ],
+      "initial_or_transition": "Inventario desconocido/retendido/vacío",
+      "observation": "A3 count -1, 2 retenido, 0 vacío; [] con índice 0 rechazado y -1 admitido. PMT no es transcodificación; Desktop sondea y recodifica.",
+      "oracle_proposed": "Distinguir inventario observado y propietario, índice y publicación; no usar fallback de metadatos para [] como si fuera invalid.",
+      "additional_evidence": "Confirmar fuente vigente y señalización entregada, no sólo menú.",
+      "limit": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar identidad y selección entre productores; D03-F04 recuperado por identidad exacta.",
+      "residual": "Equivalencia audible y calificación nativa no acreditadas"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "id": "R05-RES-02",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "AUD-02",
+        "AUD-03",
+        "AUD-06",
+        "D03-F04",
+        "D03-F05"
+      ],
+      "initial_or_transition": "PID/ordinal e idioma repetidos",
+      "observation": "T6 reordena y cambia PID 258 a 257 con ordinal 1; A3 PID 257/ordinal 1 reutilizado con etiqueta replacement. Desktop registra seis pistas spa,spa,eng,und,fra,por con seis PID y frecuencias distintas.",
+      "oracle_proposed": "Identificar pista dentro del inventario y comparar procedencia entre productores; igualdad de PID/idioma/ordinal no prueba equivalencia.",
+      "additional_evidence": "Identidad de pista entre productores y prueba audible separada; datos Desktop históricos no son ejecución Roku.",
+      "limit": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar identidad y selección entre productores; D03-F04 recuperado por identidad exacta.",
+      "residual": "Equivalencia audible y calificación nativa no acreditadas"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "id": "R05-RES-03",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "AUD-04",
+        "AUD-06",
+        "D03-F02",
+        "D03-F05"
+      ],
+      "initial_or_transition": "Elección manual",
+      "observation": "native escribe audioTrack; tsidx fija ordinal y relanza, variant sustituye; Desktop ordena mapeo por idioma/ordinal y usa fallback -map 0:a?.",
+      "oracle_proposed": "Registrar preferencia manual, selección solicitada, índice publicado y efecto solicitado; distinguir mapa FFmpeg de selector Roku.",
+      "additional_evidence": "Correlación entre fuente, mapeo, salida y audio efectivamente reproducido, sin política nueva.",
+      "limit": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar identidad y selección entre productores; D03-F04 recuperado por identidad exacta.",
+      "residual": "Equivalencia audible y calificación nativa no acreditadas"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "id": "R05-RES-04",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "AUD-05",
+        "AUD-06",
+        "D03-F03",
+        "D03-F04"
+      ],
+      "initial_or_transition": "Retorno directo y reaparición",
+      "observation": "A3 reaparición 2 pistas e índice 1; LaunchVodStream vuelve a invalid/índice 0 conservando target 1. P6 error vigente limpia target a -1 y manual false; RetireVodSelection también limpia target.",
+      "oracle_proposed": "Distinguir sustitución directa de StartTsAudioProxy, lanzamiento y error; estado de menú no acredita audio audible.",
+      "additional_evidence": "Origen del callback y confirmación del decoder; no generalizar conservación de preferencia a todos los retiros.",
+      "limit": "Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS",
+      "coord_reason": "Conservar identidad y selección entre productores; D03-F04 recuperado por identidad exacta.",
+      "residual": "Equivalencia audible y calificación nativa no acreditadas"
+    }
+  ],
+  "patches": [
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "patch": ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/proposal.diff",
+      "expected_postimage": "95164439270f9ebad054dca98625f1cb136a516331e5a8ffbfcc94d9b1f3b286"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "path": "doc/architecture/session-race.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/proposal.diff",
+      "expected_postimage": "51a60824a62b0fde94715e350c1f9c0f15eb3be8a219741d87fed9b9750ce8ee"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "path": "doc/architecture/ts-proxy.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/proposal.diff",
+      "expected_postimage": "980729bd198a1b7bf8353e017fd4defb0cc6f9bd9d943c7d293d7fe07e0a6e53"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "path": "doc/architecture/duration.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/proposal.diff",
+      "expected_postimage": "63daafad25cac2e8689c9862b28d9f9a22da7f833b85bbe533e3e07e8ea76c9b"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "path": "doc/architecture/audio.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/proposal.diff",
+      "expected_postimage": "560c72530bd4e8f0f12afaa14b6026779c2285045674f28449bca6fccda5e541"
+    }
+  ],
+  "tasks": [
+    "XPR-TSK-ASIS-R01-03",
+    "XPR-TSK-ASIS-R02-03",
+    "XPR-TSK-ASIS-R03-03",
+    "XPR-TSK-ASIS-R04-03",
+    "XPR-TSK-ASIS-R05-03"
+  ],
+  "patches_combined": "PASS",
+  "patch_postimages": 5,
+  "control": "XPR-COORD-RECEIPT-W01-0022",
+  "version": "1.0.0",
+  "assignment": "XPR-W01-A0001",
+  "dispatch": "XPR-COORD-W01-ASIS-0002",
+  "worker_head": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+  "worker_tree": "29ebc78e6c3f752eb37a33bd9b965b1b901bab3d",
+  "worker_parent": "61fa6c325b11be443ef65905b2a55344b189a554",
+  "coordinator_parent": "2f8568c0096a20d548965f6533e60f84866c1b30",
+  "worker_commits": 86,
+  "worker_files": 1333,
+  "dispatch_contexts": [
+    68,
+    139
+  ],
+  "external_checksums": 6,
+  "internal_checksums": 6,
+  "source_identities_unique": 19,
+  "source_identity_comparisons": 285,
+  "git_fsck": "PASS",
+  "history_checks": {
+    "HLS_pairs": [
+      {
+        "seconds": 0,
+        "delay": [
+          "90.ts",
+          "91.ts"
+        ],
+        "restart": [
+          "90.ts",
+          "91.ts"
+        ],
+        "equal": true
+      },
+      {
+        "seconds": 5,
+        "delay": [
+          "90.ts",
+          "91.ts"
+        ],
+        "restart": [
+          "90.ts",
+          "91.ts"
+        ],
+        "equal": true
+      },
+      {
+        "seconds": 10,
+        "delay": [
+          "90.ts",
+          "91.ts"
+        ],
+        "restart": [
+          "90.ts",
+          "91.ts"
+        ],
+        "equal": true
+      },
+      {
+        "seconds": 15,
+        "delay": [
+          "90.ts",
+          "91.ts"
+        ],
+        "restart": [
+          "90.ts",
+          "91.ts"
+        ],
+        "equal": true
+      },
+      {
+        "seconds": 20,
+        "delay": [
+          "90.ts",
+          "91.ts"
+        ],
+        "restart": [
+          "90.ts",
+          "91.ts"
+        ],
+        "equal": true
+      },
+      {
+        "seconds": 25,
+        "delay": [
+          "90.ts",
+          "91.ts",
+          "92.ts"
+        ],
+        "restart": [
+          "90.ts",
+          "91.ts"
+        ],
+        "equal": false
+      }
+    ],
+    "B3_retired_positive": {
+      "generation": 8,
+      "id": "retired-positive",
+      "launches": 2,
+      "oldControl": "STOP",
+      "owner": false,
+      "pending": 31,
+      "seek": -777,
+      "sid": "",
+      "state": "PLAYBACK_LOADING",
+      "stops": 1,
+      "variant": 1
+    },
+    "B3_foreign_playing": {
+      "generation": 8,
+      "id": "foreign-playing",
+      "launches": 2,
+      "oldControl": "STOP",
+      "owner": false,
+      "pending": 0,
+      "seek": 31,
+      "sid": "",
+      "state": "PLAYBACK_PLAYING",
+      "stops": 1,
+      "variant": 1
+    },
+    "PTS_estimate": {
+      "firstPts": "3600",
+      "lastPts": "8456400",
+      "pid": 256,
+      "seconds": 93
+    },
+    "historical_header_tests": {
+      "passed": 13,
+      "total": 13
+    },
+    "D03_F04": {
+      "path": "research/runs/worker02/inc-0001/bridge_audio_resources.json",
+      "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+      "sha256": "b53c4104685cfb4268152c61cd4f8d7e5f8d4feef41c42860e583fbf5f4c602e",
+      "bytes": 2728,
+      "output_tracks": 6,
+      "languages": [
+        "spa",
+        "spa",
+        "eng",
+        "und",
+        "fra",
+        "por"
+      ],
+      "distinct_output_pids": 6,
+      "limitation": "No execution of ProbeAudioTracks/AudioMap/LaunchTranscode in C#; no Roku playback or Windows process handles."
+    }
+  },
+  "worker_task_states": "awaiting_review",
+  "candidate_only": true,
+  "policy": "UNCHANGED",
+  "limits": [
+    "No native test execution or Sphinx/PlantUML render",
+    "No BLD07 admission; no global workspace manifest modification",
+    "Documentary assessment does not establish functional equivalence",
+    "D03-F04 original JSON record recovered; original media fixture bytes not established",
+    "No new dispatch issued in this receipt"
+  ]
+}

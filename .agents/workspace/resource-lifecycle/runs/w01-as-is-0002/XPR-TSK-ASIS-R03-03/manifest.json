@@ -1,0 +1,49 @@
+{
+  "task": "XPR-TSK-ASIS-R03-03",
+  "scope": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/",
+  "parent": "61fa6c325b11be443ef65905b2a55344b189a554",
+  "context_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "entries": [
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/documentation-impact.json",
+      "size_bytes": 3277,
+      "sha256": "c212412f8a1dbea9d5e0b6c0c84b6047f5b294ac1fa560b08a0dbc36da0beca4"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/evidence.json",
+      "size_bytes": 26648,
+      "sha256": "fe0828149f96ea620e0e247e8e326be7fab56702f36ec8e08a9c73efbd7b3f24"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/execution-record.json",
+      "size_bytes": 1096,
+      "sha256": "af6a6219328263da562f24f7ed34550f9f98134f226aaf31d0cd4361a1016a31"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/execution-state.json",
+      "size_bytes": 2128,
+      "sha256": "635f6389710c84ebd5b1f39ea81a80e78b9111bda75720efdf736bd40c905da9"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/findings.json",
+      "size_bytes": 4866,
+      "sha256": "681b524b38c4eb7fa5f237fca9e1273197f081e345eb1a050463a5f4a9af396e"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/proposal.diff",
+      "size_bytes": 3288,
+      "sha256": "30e2d605819d9b5aa0f1efdfb80768cb985cb0cdd1616c0e0c7c6b41e3a505df"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/qualification.rst",
+      "size_bytes": 2798,
+      "sha256": "77437074c1d012c0d81e33c907cfc1f5ed8a256eeddf9616adecdc155f38d870"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/verification.json",
+      "size_bytes": 317,
+      "sha256": "e784d3f42902eecf044c5e1bf3946b0730849434391b76940e2df82b0738a7c4"
+    }
+  ],
+  "status": "candidate_pending_adjudication"
+}

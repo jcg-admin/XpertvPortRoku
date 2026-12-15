@@ -1,0 +1,29 @@
+{
+  "task": "XPR-TSK-ASIS-R02-03",
+  "authority": "XPR-COORD-W01-ASIS-0002",
+  "gates": {
+    "authority_adjudicated": "PASS",
+    "ownership_verified": "PASS",
+    "dependencies_satisfied": "PASS",
+    "evidence_available": "PASS",
+    "capacity_available": "PASS",
+    "ready_adjudicated": "PASS"
+  },
+  "dependency_count": 0,
+  "transitions": [
+    "planned",
+    "executing",
+    "observed",
+    "verifying",
+    "awaiting_review"
+  ],
+  "plan": "Verificar precondiciones, conciliar hallazgos y evidencia exacta, distinguir oráculos, proponer documentación, verificar recuperación.",
+  "observations": 4,
+  "replanning": "No ejecutar pruebas ya acreditadas; no extender alcance a medios nativos ni a Spike reservado.",
+  "pending": "Experimentos nuevos sólo propuestos, no ejecutados: host/retirada sin SID con dobles sin red, cola causal de resultados; B3 ya caracteriza la inyección playing.",
+  "adjudication": "coordinator_only",
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "scope": [
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/"
+  ]
+}

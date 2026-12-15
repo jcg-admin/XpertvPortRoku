@@ -1,0 +1,64 @@
+{
+  "task": "XPR-TSK-ASIS-R03-03",
+  "reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+  "destinations": [
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambian las fronteras de proceso; no se representa cierre físico no demostrado.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la frontera de confianza; los dobles no acreditan seguridad ni transporte real.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el catálogo de transportes; la distinción de señales/propiedad se desarrolla en el destino específico.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage_sha256": "21e3698490b2aba8c9d295ee2f4c788a03c02942a79f77d80e6c0c987e28bc96",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/proposal.diff",
+      "patch_sha256": "30e2d605819d9b5aa0f1efdfb80768cb985cb0cdd1616c0e0c7c6b41e3a505df",
+      "postimage_sha256": "980729bd198a1b7bf8353e017fd4defb0cc6f9bd9d943c7d293d7fe07e0a6e53",
+      "reason": "Concentrar la matriz nueva en su destino específico; sin editar documento compartido."
+    },
+    {
+      "path": "doc/engineering/reach.rst",
+      "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hay nueva evidencia de alcance nativo ni de continuidad física.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Registro común reservado a Coordinación; los oráculos y resultados se entregan por tarea.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica autenticación, cabeceras o requisitos de confianza.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    }
+  ]
+}

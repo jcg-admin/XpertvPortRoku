@@ -1,0 +1,85 @@
+{
+  "task": "XPR-TSK-ASIS-R03-03",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "summary": "La responsabilidad del listener, cliente actual, sucesor y upstream no termina en el mismo instante. P4/P5/P6 permiten localizar transferencias lógicas, no finalización física. No se amplía la población sólo para aumentar cobertura nominal.",
+  "findings": [
+    {
+      "id": "R03-RES-01",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-01",
+        "TS-02"
+      ],
+      "initial_or_transition": "Listener",
+      "observation": "RunTsProxy posee listener loopback; P5 cierra listener al terminar en tres trazas.",
+      "oracle_proposed": "Registrar creación/cierre solicitado por identidad del listener, no sólo ready final.",
+      "additional_evidence": "Doble con contador de cierre y puerto lógico; confirmación nativa separada.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R03-RES-02",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-01",
+        "TS-02",
+        "TS-04"
+      ],
+      "initial_or_transition": "Cliente atendido / sucesor",
+      "observation": "PendingProxyClient devuelve candidato válido o cierra rechazado; P5 sirve y cierra sucesor en camino normal, no observa cierre de sucesor con stop inyectado.",
+      "oracle_proposed": "Registrar propietario antes/después de retorno, solicitud de cierre de cada identidad, no asumir liberación.",
+      "additional_evidence": "Doble de préstamo de recurso con terminales independientes: sucesor devuelto, consumidor servido, cierre solicitado. No afirmar fuga.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R03-RES-03",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-04",
+        "TS-06"
+      ],
+      "initial_or_transition": "Origen / envío parcial",
+      "observation": "P4 consume 564 en tres escenarios, acepta 188/188/564; upstreamClosed true; sucesor distingue sustitución de fallo parcial.",
+      "oracle_proposed": "Contadores independientes de consumo, aceptación y cierre upstream; distinguir sendFailed de motivo y retorno.",
+      "additional_evidence": "Doble de transporte con identificador de operación y confirmación simulada separada; nunca entrega real.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R03-RES-04",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-05",
+        "TS-06"
+      ],
+      "initial_or_transition": "PMT e inventario",
+      "observation": "P2 consume 1128/acepta 564; segunda observación PMT precede al rechazo de envío. P1 188/0.",
+      "oracle_proposed": "Correlacionar publicación con paquete procesado, aceptación y entrega (tres oráculos).",
+      "additional_evidence": "Doble con secuencia de publicación y aceptación parcial; no repetir P1/P2, prueba nueva sólo con acuse independiente.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R03-RES-05",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "TS-02",
+        "TS-03"
+      ],
+      "initial_or_transition": "STOP y notificaciones",
+      "observation": "P6 error vacío vigente retira Task, invalidación y PlayUrl; ready=false no. P5 error vacío en todos los caminos.",
+      "oracle_proposed": "Registrar petición STOP, retiro de referencia, fin del bucle, cierre por identidad, observación nativa y entrega separadas.",
+      "additional_evidence": "Finalización y causalidad de evento requieren SceneGraph/sockets; no convertir doble en evidencia nativa.",
+      "limit": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    }
+  ],
+  "limitations": "Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica."
+}

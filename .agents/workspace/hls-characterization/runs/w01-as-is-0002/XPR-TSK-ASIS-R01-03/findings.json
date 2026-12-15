@@ -1,0 +1,84 @@
+{
+  "task": "XPR-TSK-ASIS-R01-03",
+  "perspective": "AS_IS",
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "summary": "El prefijo común impide clasificar de forma universal atraso y reinicio. A los 25 s se separan las trazas concretas, no se obtiene un umbral. La señal mínima candidata es procedencia/identidad de instancia vinculada a la observación; no existe evidencia de que el origen la exponga.",
+  "findings": [
+    {
+      "id": "R01-RES-01",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-01",
+        "HLS-04"
+      ],
+      "initial_or_transition": "Atraso frente a reinicio, 0/5/10/15/20 s",
+      "observation": "Ambas historias exponen 90.ts/91.ts; lectura vacía a 10 s (HLS-EPOCH).",
+      "oracle_proposed": "Distinguir sólo si aparece evidencia adicional causal de instancia; ninguna de las cinco parejas basta.",
+      "additional_evidence": "Identificador de instancia correlacionado con la respuesta, no sólo URL/secuencia.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R01-RES-02",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-02",
+        "HLS-04"
+      ],
+      "initial_or_transition": "Atraso frente a reinicio, 25 s",
+      "observation": "Atraso añade 92.ts; reinicio conserva 90.ts/91.ts.",
+      "oracle_proposed": "Discrimina estas dos trazas lógicas por inserción nueva, no todas las historias posibles.",
+      "additional_evidence": "Secuencia y procedencia de respuesta, confirmación independiente de renovación.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R01-RES-03",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-04"
+      ],
+      "initial_or_transition": "Sustituir Task a 20 s frente a origen reiniciado",
+      "observation": "La rama atrasada admite 3.ts/4.ts tras sustitución (umbral del arnés); nueva tarea a 25 s admite 4.ts/5.ts.",
+      "oracle_proposed": "Separar identidad del Task local de identidad remota; no inferir reinicio por secuencia baja admitida.",
+      "additional_evidence": "Identidad explícita de la instancia de origen y vínculo con generación local.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R01-RES-04",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-01",
+        "HLS-02",
+        "HLS-06"
+      ],
+      "initial_or_transition": "Sin datos frente a manifiesto sin nuevos segmentos",
+      "observation": "restart actual: retroceso, sin datos, sin segmentos y atrasada conservan 3/2; intercalada/continuidad 3/3.",
+      "oracle_proposed": "Comparar resultado FetchManifest, número de inserciones y retención de ventana por separado.",
+      "additional_evidence": "Traza por lectura, respuesta, candidato, inserción; no inferir vida del origen de una ventana.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    },
+    {
+      "id": "R01-RES-05",
+      "classification": "documentary_reconciliation_candidate",
+      "evidence_ids": [
+        "HLS-03",
+        "HLS-05"
+      ],
+      "initial_or_transition": "Callback vigente frente a retirado",
+      "observation": "epochs actual: Ready 6/5/7 sin efecto y 6/6/7 proxy; Error 6/6/7 direct, Error IDLE sin efecto.",
+      "oracle_proposed": "Oráculo del callback: identidad, generación, estado y efecto solicitado; no oráculo de entrega.",
+      "additional_evidence": "Evento nativo y confirmación de reproducción independientes.",
+      "limit": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.",
+      "disposition": "awaiting_review",
+      "decision_owner": "XPR-COORD-01"
+    }
+  ],
+  "limitations": "Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente."
+}
