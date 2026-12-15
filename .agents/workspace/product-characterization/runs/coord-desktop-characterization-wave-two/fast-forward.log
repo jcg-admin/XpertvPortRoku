@@ -1,0 +1,71 @@
+Updating f8b3c90..f0cdf35
+Fast-forward
+ .../build/first.log                                |    0
+ .../build/git-gate-regression.log                  |   10 +
+ .../build/harness-compile.log                      |    0
+ .../build/harness-run.log                          |    9 +
+ .../build/second.log                               |    0
+ .../case_results.json                              |  426 ++
+ .../dispatch-identities.sha256                     |    3 +
+ .../review.rst                                     |  152 +
+ .../verification.json                              |   91 +
+ .../build/AssemblyIdentityReader.cs                |   29 +
+ .../HarnessCharacterization.runtimeconfig.json     |    1 +
+ .../build/commands.rst                             |   58 +
+ .../build/git-gate-regression.log                  |   10 +
+ .../build/harness-compile.log                      |    0
+ .../build/harness-run.log                          |    7 +
+ .../build/net48-first.log                          |    0
+ .../build/net48-second.log                         |    0
+ .../case_results.json                              |  312 +
+ .../decompilation/assembly-identities.txt          |   21 +
+ .../decompilation/bridge.cs                        | 1468 +++++
+ .../decompilation/bridge.il                        | 6800 ++++++++++++++++++++
+ .../decompilation/bridge.types                     |   14 +
+ .../decompilation/installer.cs                     | 1188 ++++
+ .../decompilation/installer.il                     | 5998 +++++++++++++++++
+ .../decompilation/installer.types                  |   18 +
+ .../fixture-identities.sha256                      |   16 +
+ .../review.rst                                     |  236 +
+ .../verification.json                              |  236 +
+ .../installer/XuperTvBridge.cs                     |   81 +-
+ .../installer/XuperTvInstaller.cs                  |   28 +-
+ tests/desktop/BridgeCharacterization.cs            |  144 +
+ tests/desktop/CaseRunner.cs                        |   76 +
+ tests/desktop/DesktopCharacterization.cs           |   27 +-
+ tests/desktop/DesktopCharacterization.csproj       |    3 +
+ tests/desktop/HarnessCharacterization.cs           |  117 +
+ tests/desktop/PackageAdmissionTests.cs             |  104 +-
+ tests/desktop/README.rst                           |   60 +-
+ 37 files changed, 17643 insertions(+), 100 deletions(-)
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/first.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/git-gate-regression.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/harness-compile.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/harness-run.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/second.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/case_results.json
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/dispatch-identities.sha256
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/review.rst
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/verification.json
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/build/AssemblyIdentityReader.cs
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/build/HarnessCharacterization.runtimeconfig.json
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/build/commands.rst
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/build/git-gate-regression.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/build/harness-compile.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/build/harness-run.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/build/net48-first.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/build/net48-second.log
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/case_results.json
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/assembly-identities.txt
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/bridge.cs
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/bridge.il
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/bridge.types
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/installer.cs
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/installer.il
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/installer.types
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/fixture-identities.sha256
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/review.rst
+ create mode 100644 .agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/verification.json
+ create mode 100644 tests/desktop/BridgeCharacterization.cs
+ create mode 100644 tests/desktop/CaseRunner.cs
+ create mode 100644 tests/desktop/HarnessCharacterization.cs

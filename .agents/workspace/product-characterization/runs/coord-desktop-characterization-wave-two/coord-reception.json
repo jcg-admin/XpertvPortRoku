@@ -1,0 +1,129 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0002",
+  "disposition": "INTEGRATED_LOCAL_WITH_FUNCTIONAL_QUALIFICATION_PENDING",
+  "base": "f8b3c90a35957b892f70711ec002574de5b1b935",
+  "wave_head": "2408b20923969f48554849855109b2daeb2a0e4c",
+  "candidate_head": "f0cdf3550ed4941bf91ed1d2f23a104004c8565d",
+  "candidate_tree": "4230aa74fb24727fff419572430e1587b503f129",
+  "originals": [
+    {
+      "stage": "wave",
+      "file": "XPR-W02-CHARACTERIZATION-0002-review.rst",
+      "size_bytes": 13734,
+      "sha256": "58b23da7eb92ebcd77449deb60d7c96b54f4c7e3381baf72252939dde93b92d1"
+    },
+    {
+      "stage": "wave",
+      "file": "case_results.json",
+      "size_bytes": 8912,
+      "sha256": "d4c5357931353d50aa22ca854618a2421ba5ef9f58436a2a57fb526f4e362ddb"
+    },
+    {
+      "stage": "wave",
+      "file": "checksums.sha256",
+      "size_bytes": 502,
+      "sha256": "092381d6d08cc07e2ba877fa88adbe4ae1cc92f7c9532f4b160df9a12ab9488f"
+    },
+    {
+      "stage": "wave",
+      "file": "delivery-verification.json",
+      "size_bytes": 2281,
+      "sha256": "7acb796c0364b3b292511e3811cd559098c53270dcca0bb5a8ae3175dcc6edd7"
+    },
+    {
+      "stage": "wave",
+      "file": "desktop-characterization-wave-two.diff",
+      "size_bytes": 682549,
+      "sha256": "f2bc03cca68f4df69b650139444ca5e7db63671c5f4fd6a8bad9d40f740ddff0"
+    },
+    {
+      "stage": "wave",
+      "file": "xpr-worker-02-characterization-wave-two.bundle",
+      "size_bytes": 112596,
+      "sha256": "0f8e763b55e7b7c695d5555d6af447317614069bbf925f1ad53e891d374bfaf7"
+    },
+    {
+      "stage": "continuation",
+      "file": "XPR-W02-CHARACTERIZATION-0002-continuation.rst",
+      "size_bytes": 8644,
+      "sha256": "b22889b5b676751dfa86f6bdaa8fed1bf92e8d4bf08cae0140240715932b543c"
+    },
+    {
+      "stage": "continuation",
+      "file": "case_results.json",
+      "size_bytes": 13297,
+      "sha256": "2d4dfb9a47cc81ecdadafc22b4f5237135ff17bfc384e6baa229f17e4735558d"
+    },
+    {
+      "stage": "continuation",
+      "file": "checksums.sha256",
+      "size_bytes": 516,
+      "sha256": "288500fc7946414125e3c90758b4399676e1b9d545ff40b9d0c7a181c1ef4b55"
+    },
+    {
+      "stage": "continuation",
+      "file": "delivery-verification.json",
+      "size_bytes": 5124,
+      "sha256": "4aa15c69f2f30d3186b3e4790db82ab514e87b3dbae324b524ca4e31e42d4a0b"
+    },
+    {
+      "stage": "continuation",
+      "file": "desktop-characterization-continuation.diff",
+      "size_bytes": 51017,
+      "sha256": "041fe3c4b965fbbe8ada8f931d52a00e4131b491841322dc0cd27bbfc28620f1"
+    },
+    {
+      "stage": "continuation",
+      "file": "xpr-worker-02-characterization-continuation.bundle",
+      "size_bytes": 124155,
+      "sha256": "d0964788ebd939c88df8b91ac73da80b3da158aa813ab6a8dc00d62dcd6a95b3"
+    }
+  ],
+  "delivery_checksums_verified": 10,
+  "base_files_verified": 4301,
+  "bundles_verified": 2,
+  "diffs_apply_reverse_exact": 2,
+  "continuation_pre_post_images_verified": 7,
+  "preceding_case_names_and_scope_preserved": 48,
+  "source_and_test_whitespace_check": "pass",
+  "generated_ilspy_trailing_whitespace_lines": 332,
+  "generated_ilspy_whitespace_policy": "Preserve original evidence; no exception for authored source",
+  "git_gate": "pass for two received commits; human review pending",
+  "git_gate_regression": {
+    "passed": 7,
+    "total": 7
+  },
+  "net48": {
+    "compilations": 2,
+    "byte_equality": true,
+    "output_bytes": 109568,
+    "output_sha256": "4ae4c843dd441e6dab151b468c3e13126ef71d533827f7894de110908b8442dc",
+    "warnings": 0,
+    "total": 57,
+    "product_cases": 48,
+    "harness_cases": 9,
+    "pass": 0,
+    "fail": 0,
+    "not_run": 57
+  },
+  "linux_net8_harness": {
+    "pass": 9,
+    "fail": 0,
+    "not_run": 0
+  },
+  "worker_reported_not_reproduced": [
+    "private custody restoration",
+    "16 private fixture bytes",
+    "six ILSpy operations",
+    "historical Roku tests"
+  ],
+  "inherited_custody_failures": 9,
+  "scope": "local engineering only; no native acceptance, promotion, BLD07 change or distributed executable equivalence",
+  "open_obligations": [
+    "D02 concurrent session and late response",
+    "D03 encoder effective; D03-F01-SPIKE reserved",
+    "D04 strict DEFLATE admission and publication/consumption provenance",
+    "D05 resource ownership and cleanup",
+    "Windows/net48 runtime"
+  ]
+}

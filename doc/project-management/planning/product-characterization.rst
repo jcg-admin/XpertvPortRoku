@@ -264,3 +264,38 @@ Los 36 originales X02 restantes se verificaron individualmente y se
 confirmó ILSpy 9.1.0.7988. La recepción histórica 287/287 no equivale a
 aprovisionamiento ni cualificación. Se mantiene X02 en Worker-03. No se
 promueve la referencia institucional ni se modifica BLD07.
+
+Recepción acumulativa de caracterización Desktop
+-------------------------------------------------
+
+Coordinación recuperó los doce originales de CHARACTERIZATION-0002 y
+su continuación, verificó diez checksums, reconstruyó ambos commits y
+reprodujo la aplicación y reversión exacta de los dos diffs. Se admite
+el candidato acumulativo f0cdf355 mediante avance rápido exclusivamente
+para ingeniería local. Se conservan las dos fuentes productivas
+modificadas con sus identidades anteriores y nuevas; los originales
+ZIP y EXE permanecen intactos. La decompilación recibida identifica
+no equivalencia de los EXE distribuidos con las fuentes mantenibles;
+no se repitió ILSpy ni se ejecutaron esos EXE en esta recepción.
+
+Coordinación reprodujo dos compilaciones net48 idénticas del candidato
+final (109,568 bytes, SHA-256
+4ae4c843dd441e6dab151b468c3e13126ef71d533827f7894de110908b8442dc).
+La suite de 57 casos incluye 48 productivos y nueve del arnés; todos
+quedan NOT_RUN en net48. Los nueve casos del arnés compartido pasaron
+independientemente en .NET 8 Linux. Git Gate pasó para ambos commits y
+sus siete pruebas de regresión. Se preserva la evidencia de ILSpy con
+espacios finales; el código y las pruebas pasan diff --check ordinario.
+La recepción no reproduce los 16 fixtures privados ni la ejecución
+nativa del producto, ni declara cerradas las incidencias históricas.
+
+CHARACTERIZATION-0003 focaliza D02 en intercalados reales de sesión,
+propiedad y respuesta; D04/D05 en procedencia, punto de publicación,
+consumo y retiro de paquetes; D01 en ejecución efectiva de los contratos.
+D03 conserva su evidencia y D03-F01-SPIKE permanece reservado. La
+revalidación de provisional no acredita atomicidad. Se conserva
+fail-closed y la obligación de admisión DEFLATE estricta; no se activa
+el prototipo ni se debilitan expectativas. Las decisiones históricas
+reservadas, BLD07 y la referencia institucional siguen intactas.
+La disponibilidad de Windows/net48 es una obligación específica,
+no un bloqueo de todo el trabajo local independiente.

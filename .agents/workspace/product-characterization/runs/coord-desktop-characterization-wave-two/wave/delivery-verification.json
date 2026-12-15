@@ -1,0 +1,74 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0002",
+  "disposition": "CANDIDATE_EVIDENCE_READY_WITH_CONDITIONS",
+  "base": "f8b3c90a35957b892f70711ec002574de5b1b935",
+  "base_tree": "12cb955ef90cefd030488992d0ad8ba773dc3bed",
+  "branch": "worker-02-characterization-wave-two",
+  "head": "2408b20923969f48554849855109b2daeb2a0e4c",
+  "tree": "df02b427be2603d29fc2a4fcdddc8a44e1654b0b",
+  "commits": 342,
+  "tracked_files": 4323,
+  "added": 22,
+  "modified": 5,
+  "deleted": 0,
+  "git_gate": "pass",
+  "git_gate_regression": {
+    "total": 7,
+    "passed": 7
+  },
+  "git_fsck_strict": "pass",
+  "independent_recovery": "pass",
+  "independent_diff_apply_and_reverse": "pass",
+  "original_30_cases_preserved": true,
+  "original_16_fixture_invocations_preserved": true,
+  "source_pre_post_images_verified": 9,
+  "raw_ilspy_outputs_preserved": true,
+  "whitespace_check": "authored content passes; raw ILSpy output preserves tool whitespace and is checked with blank-at-eol/blank-at-eof excluded",
+  "private_checkpoint": "worker-02-inc-0025",
+  "private_transfer_preserved": true,
+  "net48": {
+    "total": 48,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 48,
+    "compile_exit_codes": [
+      0,
+      0
+    ],
+    "deterministic_byte_equality": true,
+    "output": {
+      "path": "../evidence/build/first/DesktopCharacterization.exe",
+      "bytes": 101888,
+      "sha256": "aebaa9f5fbd6a77a7a01c07ec595d495b5424477aab46be5edea1133b98a0f91"
+    }
+  },
+  "net8_harness_only": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "not_run": 0,
+    "exit_code": 0
+  },
+  "artifacts": [
+    {
+      "name": "XPR-W02-CHARACTERIZATION-0002-review.rst",
+      "bytes": 13734,
+      "sha256": "58b23da7eb92ebcd77449deb60d7c96b54f4c7e3381baf72252939dde93b92d1"
+    },
+    {
+      "name": "case_results.json",
+      "bytes": 8912,
+      "sha256": "d4c5357931353d50aa22ca854618a2421ba5ef9f58436a2a57fb526f4e362ddb"
+    },
+    {
+      "name": "desktop-characterization-wave-two.diff",
+      "bytes": 682549,
+      "sha256": "f2bc03cca68f4df69b650139444ca5e7db63671c5f4fd6a8bad9d40f740ddff0"
+    },
+    {
+      "name": "xpr-worker-02-characterization-wave-two.bundle",
+      "bytes": 112596,
+      "sha256": "0f8e763b55e7b7c695d5555d6af447317614069bbf925f1ad53e891d374bfaf7"
+    }
+  ]
+}

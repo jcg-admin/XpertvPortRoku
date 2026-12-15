@@ -1,0 +1,1093 @@
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/first.log b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/first.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/git-gate-regression.log b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/git-gate-regression.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..15c8d6544543e69ff63edfb6cfcb45d65bcfc9c2
+--- /dev/null
++++ b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/git-gate-regression.log
+@@ -0,0 +1,10 @@
++.......
++----------------------------------------------------------------------
++Ran 7 tests in 0.003s
++
++OK
++commit-msg Identidades y sintaxis correctas
++Revisión humana pendiente del inglés, imperativo, propósito y cambios.
++c Autor incorrecto
++b Identidades y sintaxis correctas
++Revisión humana pendiente del inglés, imperativo, propósito y cambios.
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/harness-compile.log b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/harness-compile.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/harness-run.log b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/harness-run.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..a5a59bfe2b7e98af71d383152d0a9e73c7635fd3
+--- /dev/null
++++ b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/harness-run.log
+@@ -0,0 +1,9 @@
++PASS Harness missing directory
++PASS Harness missing file
++PASS Harness unreadable input
++PASS Harness wrong size
++PASS Harness wrong digest
++PASS Harness valid identity
++PASS Harness failure precedence
++PASS Harness failure before unavailable fixture
++PASS Harness consumer access denial is failure
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/second.log b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/build/second.log
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/case_results.json b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/case_results.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..8c1bcad946b6b063741c0635cec956c2418a6a8a
+--- /dev/null
++++ b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/case_results.json
+@@ -0,0 +1,426 @@
++{
++  "control": "XPR-COORD-W02-CHARACTERIZATION-0002",
++  "net48": {
++    "total": 57,
++    "passed": 0,
++    "failed": 0,
++    "not_run": 57
++  },
++  "net8_linux_harness_only": {
++    "total": 9,
++    "passed": 9,
++    "failed": 0,
++    "not_run": 0,
++    "exit_code": 0
++  },
++  "cases": [
++    {
++      "name": "Bridge language aliases",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge Latin Spanish priority",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge stable audio ordering",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge ambiguous audio",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge missing audio",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge six-track ordering",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer manifest version",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer duplicate version",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer missing version",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer noncanonical version key",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer manifest size",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer download exact limit",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer download excess",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer source syntax",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge owner and cancellation",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge time budget boundary",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge stale admission and SID",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge encoder argument divergence",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge language metadata overrides tag",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge hints classify unknown audio",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge classification priority and identity",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge unknown language remains unknown",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge audio count boundary",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Bridge complete transcode arguments",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true
++    },
++    {
++      "name": "Bridge HLS readiness boundaries",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true
++    },
++    {
++      "name": "Bridge HLS replaced session identity",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true
++    },
++    {
++      "name": "Installer CRC reference vector",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer product exception is failure",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer stale provisional is discarded",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true
++    },
++    {
++      "name": "Installer current provisional is retained",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true
++    },
++    {
++      "name": "Installer locked stale provisional remains rejected",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true
++    },
++    {
++      "name": "Installer missing provisional cleanup is idempotent",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true
++    },
++    {
++      "name": "Harness missing directory",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Harness missing file",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Harness unreadable input",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Harness wrong size",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Harness wrong digest",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Harness valid identity",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Harness failure precedence",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Harness failure before unavailable fixture",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Harness consumer access denial is failure",
++      "scope": "harness",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": true,
++      "net8_linux_harness_only": "PASS"
++    },
++    {
++      "name": "Installer ZIP stored",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP deflated",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP multiple",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP compressed-manifest",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP no-manifest",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP wrong-version",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP ambiguous-version",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP identity-mismatch",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP identity-size",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP crc",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP trailing",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP concatenated",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP local-name",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP truncated-eob",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP duplicate",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    },
++    {
++      "name": "Installer ZIP ratio-over",
++      "scope": "product",
++      "net48": "NOT_RUN",
++      "reason": "compatible Windows/.NET Framework runtime absent",
++      "introduced_in_continuation": false
++    }
++  ]
++}
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/dispatch-identities.sha256 b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/dispatch-identities.sha256
+new file mode 100644
+index 0000000000000000000000000000000000000000..70e1e02d97e6235ad4659981b1e5ea3850c0fc72
+--- /dev/null
++++ b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/dispatch-identities.sha256
+@@ -0,0 +1,3 @@
++76a782f5b52223ee0164038bd19e600608f6de6850b704c7de4e7302de75730d  XPR-COORD-W02-CHARACTERIZATION-0002-v1.0.0.rst
++9f11e3e7c1d240f8b8ba61ac26c1b7ea6ed7c54b97783a68ac0f48bee3c15205  XPR-COORD-W02-CHARACTERIZATION-0002-operational-instructions-v1.0.0.md
++2792ccb04a2c8475124baac1586fb8cc7ca9aa5a0a23aa1cb68d471f5ff1146a  XPR-COORD-01-HANDOVER-0002-continuity.md
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/review.rst b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/review.rst
+new file mode 100644
+index 0000000000000000000000000000000000000000..4fdb5ca2a2850c7cb9acadc86e467861abd78da1
+--- /dev/null
++++ b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/review.rst
+@@ -0,0 +1,152 @@
++Continuación de CHARACTERIZATION-0002
++====================================
++
++:Assignment: XPR-W02-A0001
++:Ownership: D01–D05
++:Control: XPR-COORD-W02-CHARACTERIZATION-0002 v1.0.0
++:Referencia común: coord-0033
++:Padre del incremento: 2408b20923969f48554849855109b2daeb2a0e4c
++:Disposición: CANDIDATE_EVIDENCE_READY_WITH_CONDITIONS
++
++Recepción y continuidad
++-----------------------
++
++Se recuperaron los cuatro documentos consolidados y se verificaron los
++tres checksums. El RST original coincide byte a byte con la copia
++anterior. El MD operativo confirma el mismo alcance; el handover es
++antecedente de Coordinación, no reasignación ni adjudicación del candidato
++posterior. Se conservaron el Assignment, la rama privada de transferencia
++(e22360edf8e82e8a3baf9a22e8001a75ccc31a01) y el checkpoint privado oficial
++4106156fa0772f0589d29e1e4fb412376db5fdc7. No se reconoció inc-0026.
++
++El padre común f8b3c90a35957b892f70711ec002574de5b1b935 (341 commits,
++4,301 archivos) y el candidato previo estaban disponibles localmente.
++Se verificaron el archivo del checkpoint, sus 15 checksums internos,
++los tres del control de ingeniería y los tres originales de herramientas;
++se mantuvieron los repositorios separados. Los 16 fixtures de la revisión
++privada conservaron sus hashes. No se reconstruyeron productos perdidos
++ASIS-0008. Se usaron las autoridades, fuentes y herramientas ya recuperadas.
++
++La evidencia anterior en ``worker-desktop-characterization-wave-two``
++conserva las seis decompilaciones ILSpy, los tipos, identidades PE/CLR,
++contraste con fuentes y resultados anteriores. No se repitió esa campaña.
++Los ejecutables distribuidos siguen sin equivalencia probada con las
++fuentes, incluidas sus nuevas modificaciones. No se ejecutaron los EXE
++originales. Las identidades SHA-256 anteriores y actuales se distinguen.
++
++D01-09: ejecutor de pruebas
++-------------------------
++
++Se conservaron las 48 identidades de prueba anteriores, incluidas las 30
++originales y 16 ZIP. Dos casos nuevos ejercen CaseRunner sin sustituir el
++producto: FAIL anterior a un fixture ausente, y excepción de acceso del
++consumidor posterior a la validación de identidad. En .NET 8 Linux los
++nueve casos del arnés dieron PASS, código 0. La excepción controlada no
++constituye prueba de permisos NTFS ni excepción de Installer ejecutada.
++La suite net48 de 57 casos compila; todos permanecen NOT_RUN en net48.
++
++D02-09: sesión, disponibilidad HLS y respuestas tardías
++------------------------------------------------------
++
++Bridge conserva HandleSession (línea 481), CanStart (585) y
++KillActiveStream (834). En LaunchTranscode (653) se extraen directamente
++BuildTranscodeArguments (630) e IsHlsReady (735). La lógica, cadenas,
++condiciones de tamaño (>2048), marca EXTINF cero, búsqueda de extensión
++.TS sin distinción de mayúsculas, bloqueos y presupuestos se preservan.
++HandleHlsFile (749) usa IsHlsSessionCurrent (743) en los tres controles
++originales: espera, antes de leer y después de I/O. No se cambia el
++contrato de retorno de KillActiveStream ni el orden de retiro.
++
++Los casos llaman los métodos reales por reflexión. Se probarán los
++límites de disponibilidad y la sustitución de SID/directorio con datos
++sintéticos, no un servidor o modelo paralelo. La ventana entre la última
++comprobación de vigencia y el envío HTTP en HandleSession y HandleHlsFile
++continúa abierta: las verificaciones previas no prueban entrega atómica.
++También queda pendiente correlacionar la salida del proceso, cancelación,
++retiro y nuevo propietario bajo intercalados reales. No se introdujo un
++bloqueo durante la escritura de red ni se acredita que una carrera se
++haya reproducido en esta interacción.
++
++D03-09: argumentos de transcodificación
++--------------------------------------
++
++BuildTranscodeArguments conserva exactamente el formato anterior: headers,
++escape de comillas, seek positivo, URL, audioMap, encoder, parámetros HLS
++y rutas. Se añadió una expectativa completa independiente para un caso
++AMF y controles negativos de seek y headers vacíos. Las pruebas enlazan
++las fuentes reales; no ejecutan FFmpeg. AMF detectado/reportado permanece
++h264_amf y su argumento libx264 en el caso estático. El encoder efectivo
++no está acreditado; D03-F01-SPIKE permanece reservado. Se conservan los
++casos de normalización, clasificación y selección de audio previos.
++
++D04/D05: publicación provisional y retiro
++----------------------------------------
++
++Se revisó la propuesta histórica installer-revalidation-proposal.diff
++contra la fuente actual. En CheckGitHubUpdate (885) la verificación
++CurrentUpdate (839) antes del callback de UI no cubría el intervalo de
++escritura del archivo provisional. Se añadió RevalidateProvisional (865)
++que consulta el predicado real después de cerrar el archivo y antes de
++RetireDownload, cambios a downloadedZip/customZipPath y packageEpoch.
++Si la vigencia se perdió, sólo se descarta la ruta provisional propia.
++DiscardProvisional (858) también se usa al fallar una escritura que creó
++el archivo. Si File.Delete falla por IOException o UnauthorizedAccessException,
++registra la ruta y el error mediante el Log existente.
++
++Los cuatro casos invocan el método productivo con un predicado controlado
++y archivos temporales sintéticos: vigente, vencido, vencido con handle
++exclusivo, y eliminación de un archivo ya ausente. Se comprueba preservación
++del archivo anterior. No invocan CurrentUpdate en un formulario real ni
++simulan el flujo completo del callback STA. El caso de handle exige Windows;
++no se interpreta como ejecutado. La corrección es local y no acredita
++atomicidad: queda una ventana tras la segunda consulta de vigencia. No
++establece autenticación del proveedor. Se conservan HasUpdateAuthority,
++VerifyUpdateIdentity, ValidateUpdatePackage, UpdateLimits, el algoritmo
++CRC y las 16 expectativas ZIP sin modificaciones. Sigue pendiente la
++admisión DEFLATE estricta de trailing/concatenated/truncated-eob.
++
++GetPackageBytes (437) vuelve a leer la ruta seleccionada sin verificar
++la identidad de una descarga ya admitida; si desaparece, puede caer al
++paquete embebido. RetireDownload (847) pierde su localizador si falla la
++eliminación. Estas obligaciones D04/D05 se registran sin corregir todavía:
++requieren distinguir explícitamente procedencia manual/embebida/OTA y
++propiedad de cada ruta; no se acredita una revalidación de consumo ni
++recuperación de archivos huérfanos. La autoridad de publicación permanece
++fail-closed; no se modificó la raíz de confianza, los criterios de
++admisión ni la fuente externa. No se ejecutó OTA.
++
++Compilación, pruebas y Execution State
++-------------------------------------
++
++Roslyn 4.11.0 del SDK Linux 8.0.428 y referencias net48 1.0.3, con sintaxis
++C# 5, sin restauración remota. Dos compilaciones definitivas con código 0,
++ninguna advertencia, resultado binario idéntico de 109,568 bytes, SHA-256
++4ae4c843dd441e6dab151b468c3e13126ef71d533827f7894de110908b8442dc.
++El comando es el mismo documentado en build/commands.rst del expediente
++precedente, utilizando tests/desktop/*.cs y ambas fuentes reales.
++
++* net48: 57 compiladas; 0 PASS, 0 FAIL, 57 NOT_RUN; no hay runtime compatible.
++* net8 Linux: nueve casos del arnés, 9 PASS, 0 FAIL, 0 NOT_RUN.
++* Git Gate: siete regresiones PASS. No sustituyen pruebas del producto.
++* D01-09: ampliación compilada y arnés ejecutado; ejecución net48 pendiente.
++* D02-09: fronteras reales ampliadas, compiladas; intercalados pendientes.
++* D03-09: argumentos completos caracterizados; FFmpeg efectivo no probado.
++* D04: revalidación local candidata, compilada; aceptación y DEFLATE pendientes.
++* D05: descarte de provisional candidato; retiro integral y STA pendientes.
++
++Los resultados individuales están en case_results.json. verification.json
++conserva hashes, pre/postimágenes y comprobaciones. No se suman los nueve
++PASS Linux a los 57 casos net48. No se intentó cargar net48 con CoreCLR.
++
++Documentation Impact y reservas
++-------------------------------
++
++Se actualiza tests/desktop/README.rst para distinguir los dos entornos y
++el alcance del incremento. Este expediente complementa el anterior y no
++sustituye las salidas ILSpy originales. Las rutas de arquitectura Desktop,
++contratos de sesión y documentación de admisión/recursos requieren
++conciliación por Coordinación después de la adjudicación; no se cambia
++la documentación institucional ni los estados de tareas reservadas.
++Las evidencias previas conservan sus hashes. Los cambios no modifican
++BLD07, G02, X02, autoridades de custodia ni las reservas nativas. No hay
++push, promoción, dispositivos, servicios externos ni subagentes.
+diff --git a/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/verification.json b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/verification.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..63b169e80319298ac1e3c46b235b06167a28506c
+--- /dev/null
++++ b/.agents/workspace/product-characterization/runs/worker-desktop-characterization-continuation/verification.json
+@@ -0,0 +1,91 @@
++{
++  "control": "XPR-COORD-W02-CHARACTERIZATION-0002",
++  "scope": "continuation of the previously delivered candidate, not a new dispatch",
++  "common_reference": "f8b3c90a35957b892f70711ec002574de5b1b935",
++  "parent": "2408b20923969f48554849855109b2daeb2a0e4c",
++  "private_head": "e22360edf8e82e8a3baf9a22e8001a75ccc31a01",
++  "private_official": "4106156fa0772f0589d29e1e4fb412376db5fdc7",
++  "dispatch_checksums_pass": 3,
++  "authority_checksums_pass": 3,
++  "checkpoint_manifest_checksums_pass": 15,
++  "fixtures_pass": 16,
++  "tool_packages_verified": 3,
++  "net48_compilations": {
++    "count": 2,
++    "exit_codes": [
++      0,
++      0
++    ],
++    "warnings": 0,
++    "byte_equality": true,
++    "output_size": 109568,
++    "sha256": "4ae4c843dd441e6dab151b468c3e13126ef71d533827f7894de110908b8442dc"
++  },
++  "net48": {
++    "total": 57,
++    "passed": 0,
++    "failed": 0,
++    "not_run": 57
++  },
++  "net8_linux_harness_only": {
++    "total": 9,
++    "passed": 9,
++    "failed": 0,
++    "not_run": 0,
++    "exit_code": 0
++  },
++  "git_gate_regression": {
++    "passed": 7,
++    "total": 7
++  },
++  "source_and_test_images": [
++    {
++      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
++      "preimage_sha256": "43824eb1ada64ae3693d588d1a1411c25d9d31a81b78decfc9058afa3c625a08",
++      "postimage_sha256": "a9abb3101f0396441a0e34d0f1c9ae68fa7a545bb661da23038572f470f4132b"
++    },
++    {
++      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
++      "preimage_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
++      "postimage_sha256": "3d5bafc056f12a883d69e44c0ab0f088e411ba283fe8dd2e4d02c1a7ba483c26"
++    },
++    {
++      "path": "tests/desktop/BridgeCharacterization.cs",
++      "preimage_sha256": "c1bba39ea91f0e68084325d0456e8f19f4bc0c717adc7d272561508d5621cc62",
++      "postimage_sha256": "6915c111b4094ff5f568257469bc55b758c7cafe619de9832601a6811cbf35cb"
++    },
++    {
++      "path": "tests/desktop/DesktopCharacterization.cs",
++      "preimage_sha256": "7c830a0c7c310addc1fb2c5b632c07a90538f0060b3f036ea57a20ee2b6743e4",
++      "postimage_sha256": "37627673639999e9c85a78521f8cbb5b47f0b80e684a41a7aef37d16d095145c"
++    },
++    {
++      "path": "tests/desktop/HarnessCharacterization.cs",
++      "preimage_sha256": "404fff58b538bf498faadb6cdb518e39e7ee1c1c482fc1d06fdb6b9022f0057a",
++      "postimage_sha256": "b2e2c8b91391211f9d0073713fc108c2abb2d7dc3c42fb291eb267bd4624477f"
++    },
++    {
++      "path": "tests/desktop/PackageAdmissionTests.cs",
++      "preimage_sha256": "4996c532c58c0051c092a3419404ce01935ea88392da6a1f8ccee811d7a798a5",
++      "postimage_sha256": "f4d558d13fffc4df5bc4e8ffc2dee581415bbb26de4394418fb2584732fe6306"
++    }
++  ],
++  "new_cases": [
++    "Bridge complete transcode arguments",
++    "Bridge HLS readiness boundaries",
++    "Bridge HLS replaced session identity",
++    "Installer stale provisional is discarded",
++    "Installer current provisional is retained",
++    "Installer locked stale provisional remains rejected",
++    "Installer missing provisional cleanup is idempotent",
++    "Harness failure before unavailable fixture",
++    "Harness consumer access denial is failure"
++  ],
++  "documentation_images": [
++    {
++      "path": "tests/desktop/README.rst",
++      "preimage_sha256": "7a650e101d14720355f0676fe2a6570bb65ed7a4133966fea476ca3cbabb86c7",
++      "postimage_sha256": "46edd9fad3a3f1983cba39e9d0c6f0a3e9b14c0789cf0de6f77d27ed30f80a97"
++    }
++  ]
++}
+diff --git a/XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs b/XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs
+index e6047f61463a8cefab48a5a97603a2bb1f00179f..44117221257ee667d2fc1144f49b15ddd8feada7 100644
+--- a/XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs	
++++ b/XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs	
+@@ -626,9 +626,10 @@ namespace XuperTvBridge
+             }
+         }
+ 
+-        private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget, string audioMap)
++        // Construye los argumentos reales sin crear procesos ni acceder al disco.
++        private static string BuildTranscodeArguments(string dir, string srcUrl,
++            Dictionary<string, string> hdrs, string enc, int startSec, string audioMap)
+         {
+-
+             StringBuilder hdrArg = new StringBuilder();
+             foreach (var kv in hdrs)
+             {
+@@ -642,12 +643,17 @@ namespace XuperTvBridge
+             string m3u8Path = Path.Combine(dir, "index.m3u8");
+             string escapedHdr = hdrArg.ToString().Replace("\"", "\\\"");
+ 
+-            string args = string.Format(
++            return string.Format(
+                 "-hide_banner -y -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 2 -headers \"{0}\" {1}-i \"{2}\" " +
+                 "-map 0:v:0 {6} {3} -c:a aac -ac 2 -b:a 192k " +
+                 "-f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename \"{4}\" \"{5}\"",
+                 escapedHdr, seekArg, srcUrl, vEncArgs, segTpl, m3u8Path, audioMap);
++        }
+ 
++        private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget, string audioMap)
++        {
++            string args = BuildTranscodeArguments(dir, srcUrl, hdrs, enc, startSec, audioMap);
++            string m3u8Path = Path.Combine(dir, "index.m3u8");
+             ProcessStartInfo psi = new ProcessStartInfo
+             {
+                 FileName = ffmpegPath,
+@@ -709,7 +715,7 @@ namespace XuperTvBridge
+                     string txt = ReadSharedText(m3u8Path);
+                     long segLen = 0;
+                     try { segLen = new FileInfo(firstSegPath).Length; } catch { }
+-                    if (!string.IsNullOrEmpty(txt) && txt.IndexOf(".ts", StringComparison.OrdinalIgnoreCase) >= 0 && segLen > 2048 && txt.IndexOf("#EXTINF:0.000000", StringComparison.OrdinalIgnoreCase) < 0)
++                    if (IsHlsReady(txt, segLen))
+                     {
+                         return true;
+                     }
+@@ -726,6 +732,20 @@ namespace XuperTvBridge
+             return false;
+         }
+ 
++        private static bool IsHlsReady(string playlist, long segmentLength)
++        {
++            return !string.IsNullOrEmpty(playlist) &&
++                playlist.IndexOf(".ts", StringComparison.OrdinalIgnoreCase) >= 0 &&
++                segmentLength > 2048 &&
++                playlist.IndexOf("#EXTINF:0.000000", StringComparison.OrdinalIgnoreCase) < 0;
++        }
++
++        private static bool IsHlsSessionCurrent(string currentSid, string currentDir,
++            string requestedSid, string requestedDir)
++        {
++            return currentSid == requestedSid && currentDir == requestedDir;
++        }
++
+         private void HandleHlsFile(NetworkStream ns, string path)
+         {
+             // /hls/<sid>/<file>
+@@ -755,14 +775,14 @@ namespace XuperTvBridge
+             {
+                 lock (procLock)
+                 {
+-                    if (activeSid != sid || activeDir != dirNow) break;
++                    if (!IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow)) break;
+                 }
+                 Thread.Sleep(40);
+             }
+             bool expired;
+             lock (procLock)
+             {
+-                expired = activeSid != sid || activeDir != dirNow;
++                expired = !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
+             }
+             if (expired || !File.Exists(full))
+             {
+@@ -791,7 +811,7 @@ namespace XuperTvBridge
+             // procLock across a network write to a potentially slow client.
+             lock (procLock)
+             {
+-                expired = activeSid != sid || activeDir != dirNow;
++                expired = !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
+             }
+             if (expired)
+             {
+diff --git a/XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs b/XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs
+index b3ac751d457b820af116c81a367dc70c68801860..57b998cce27fe65c14cb272d14457cdf7dcaa0a5 100644
+--- a/XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs	
++++ b/XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs	
+@@ -853,6 +853,23 @@ namespace XuperTvInstaller
+             downloadedZip = null;
+         }
+ 
++        // Retira exclusivamente el archivo provisional de esta solicitud.
++        // Si el sistema impide eliminarlo, registra su ruta para diagnóstico.
++        private static void DiscardProvisional(string path, Action<string> log)
++        {
++            try { File.Delete(path); }
++            catch (IOException error) { log("No se pudo retirar el provisional: " + path + ": " + error.Message); }
++            catch (UnauthorizedAccessException error) { log("No se pudo retirar el provisional: " + path + ": " + error.Message); }
++        }
++
++        private static bool RevalidateProvisional(string path, Func<bool> isCurrent,
++            Action<string> log)
++        {
++            if (isCurrent()) return true;
++            DiscardProvisional(path, log);
++            return false;
++        }
++
+         private void PostPackage(long request, long selection, UpdateAuthority authority, Action apply)
+         {
+             try
+@@ -905,15 +922,14 @@ namespace XuperTvInstaller
+                         }
+                         catch (Exception error)
+                         {
+-                            if (created)
+-                            {
+-                                try { File.Delete(outZip); }
+-                                catch (IOException) { }
+-                                catch (UnauthorizedAccessException) { }
+-                            }
++                            if (created) DiscardProvisional(outZip, Log);
+                             Log("No se pudo guardar el paquete: " + error.Message);
+                             return;
+                         }
++                        // La escritura pudo tardar mientras cambiaba la solicitud.
++                        // Esta revalidación no equivale a una publicación atómica.
++                        if (!RevalidateProvisional(outZip,
++                            () => CurrentUpdate(request, selection, authority), Log)) return;
+                         RetireDownload();
+                         downloadedZip = outZip;
+                         customZipPath = outZip;
+diff --git a/tests/desktop/BridgeCharacterization.cs b/tests/desktop/BridgeCharacterization.cs
+index cca8a0f5f6ddfdd3375c5ea0cb2ed16415d51f17..b16d4d5b6c3c545f7fe88a9b912304ca7e042609 100644
+--- a/tests/desktop/BridgeCharacterization.cs
++++ b/tests/desktop/BridgeCharacterization.cs
+@@ -74,6 +74,52 @@ namespace XpertvPortRoku.Tests
+                 report.Append("Stream #0:32(eng): Audio: aac\n");
+                 Equal("-map 0:a?", Invoke(typeof(BridgeForm), "AudioMap", report.ToString(), ""));
+             });
++            Run("Bridge complete transcode arguments", () =>
++            {
++                var headers = new System.Collections.Generic.Dictionary<string, string>();
++                headers.Add("X-Synthetic", "quoted \"value\"");
++                const string root = "synthetic directory";
++                const string source = "https://example.invalid/video";
++                const string audio = "-map 0:a:1? -metadata:s:a:0 language=spa";
++                string result = (string)Invoke(typeof(BridgeForm), "BuildTranscodeArguments",
++                    root, source, headers, "h264_amf", 12, audio);
++                const string expectedPrefix = "-hide_banner -y -reconnect 1 -reconnect_streamed 1 " +
++                    "-reconnect_delay_max 2 -headers \"X-Synthetic: quoted \\\"value\\\"\r\n\" " +
++                    "-ss 12 -i \"https://example.invalid/video\" -map 0:v:0 " +
++                    "-map 0:a:1? -metadata:s:a:0 language=spa " +
++                    "-vf \"scale=-2:min(1080\\,ih),format=yuv420p\" -c:v libx264 " +
++                    "-profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 " +
++                    "-c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 " +
++                    "-hls_playlist_type event -hls_segment_filename \"";
++                Equal(expectedPrefix + System.IO.Path.Combine(root, "seg_%05d.ts") +
++                    "\" \"" + System.IO.Path.Combine(root, "index.m3u8") + "\"", result);
++                headers.Clear();
++                foreach (int start in new[] { 0, -1 })
++                {
++                    result = (string)Invoke(typeof(BridgeForm), "BuildTranscodeArguments",
++                        root, source, headers, "h264_qsv", start, "-map 0:a?");
++                    Equal(false, result.Contains("-ss "));
++                    Equal(true, result.Contains("-headers \"\" -i "));
++                    Equal(true, result.Contains("-c:v h264_qsv "));
++                }
++            });
++            Run("Bridge HLS readiness boundaries", () =>
++            {
++                const string ready = "#EXTM3U\n#EXTINF:2.0,\nseg_00000.TS\n";
++                Equal(true, Invoke(typeof(BridgeForm), "IsHlsReady", ready, 2049L));
++                Equal(false, Invoke(typeof(BridgeForm), "IsHlsReady", ready, 2048L));
++                Equal(false, Invoke(typeof(BridgeForm), "IsHlsReady", "#EXTM3U", 2049L));
++                Equal(false, Invoke(typeof(BridgeForm), "IsHlsReady", "", 2049L));
++                Equal(false, Invoke(typeof(BridgeForm), "IsHlsReady",
++                    "#EXTINF:0.000000,\nseg_00000.ts", 2049L));
++            });
++            Run("Bridge HLS replaced session identity", () =>
++            {
++                Equal(true, Invoke(typeof(BridgeForm), "IsHlsSessionCurrent", "sid", "dir", "sid", "dir"));
++                Equal(false, Invoke(typeof(BridgeForm), "IsHlsSessionCurrent", "new", "dir", "sid", "dir"));
++                Equal(false, Invoke(typeof(BridgeForm), "IsHlsSessionCurrent", "sid", "new", "sid", "dir"));
++                Equal(false, Invoke(typeof(BridgeForm), "IsHlsSessionCurrent", null, null, "sid", "dir"));
++            });
+             Run("Installer CRC reference vector", () =>
+             {
+                 byte[] bytes = Encoding.ASCII.GetBytes("123456789");
+diff --git a/tests/desktop/DesktopCharacterization.cs b/tests/desktop/DesktopCharacterization.cs
+index 4730b9e1ccae81b7b40b4ecdc693e50a85d662dc..64ddf3a662b248fdd730dbce298e787c7345050b 100644
+--- a/tests/desktop/DesktopCharacterization.cs
++++ b/tests/desktop/DesktopCharacterization.cs
+@@ -193,6 +193,7 @@ namespace XpertvPortRoku.Tests
+             Run("Installer download excess", ExcessDownloadBytesAreRejected);
+             Run("Installer source syntax", UpdateSourceSyntaxIsRestricted);
+             RunAdditionalProductCases();
++            RunProvisionalCases();
+             HarnessCharacterization.RunAll(Runner);
+             RunPackageCases(args.Length == 1 ? args[0] : null);
+             return Runner.ExitCode;
+diff --git a/tests/desktop/HarnessCharacterization.cs b/tests/desktop/HarnessCharacterization.cs
+index b714cc5a9c8b3d61c87283de13f8e31b964c87b8..d8f79b665d49ae1f0a4b754b82d987bab2964e6a 100644
+--- a/tests/desktop/HarnessCharacterization.cs
++++ b/tests/desktop/HarnessCharacterization.cs
+@@ -78,6 +78,32 @@ namespace XpertvPortRoku.Tests
+                     Require(output.ToString().Contains("PASS later") && candidate.ExitCode == 1);
+                 }
+             }));
++            runner.Run("Harness failure before unavailable fixture", () =>
++            {
++                using (var output = new StringWriter())
++                using (var errors = new StringWriter())
++                {
++                    var candidate = new CaseRunner(output, errors);
++                    candidate.Run("failure", () => { throw new InvalidOperationException(); });
++                    candidate.RunWithFixture("absent", () => { throw new FileNotFoundException(); },
++                        bytes => { throw new InvalidOperationException("Must not invoke"); });
++                    Require(candidate.ExitCode == 1 && errors.ToString().Contains("NOT_RUN absent: "));
++                    candidate.Run("later", () => { });
++                    Require(candidate.ExitCode == 1 && output.ToString().Contains("PASS later"));
++                }
++            });
++            runner.Run("Harness consumer access denial is failure", () => WithFixture(root =>
++            {
++                using (var output = new StringWriter())
++                using (var errors = new StringWriter())
++                {
++                    var candidate = new CaseRunner(output, errors);
++                    candidate.RunWithFixture("consumer", () => CaseRunner.ReadFixture(root, "present", 3, Digest),
++                        bytes => { throw new UnauthorizedAccessException("Consumer denial"); });
++                    Require(candidate.ExitCode == 1 && errors.ToString().Contains("FAIL consumer: "));
++                    Require(!errors.ToString().Contains("NOT_RUN"));
++                }
++            }));
+         }
+ 
+         // Entrada independiente para verificar solamente el arnés en un runtime compatible.
+diff --git a/tests/desktop/PackageAdmissionTests.cs b/tests/desktop/PackageAdmissionTests.cs
+index 1ba807658eae51148b374473b227a29090ba194f..5386e0386586383c42e62627353f7a0c45655b90 100644
+--- a/tests/desktop/PackageAdmissionTests.cs
++++ b/tests/desktop/PackageAdmissionTests.cs
+@@ -93,6 +93,63 @@ namespace XpertvPortRoku.Tests
+                 false, false);
+         }
+ 
++        private static void RunProvisionalCases()
++        {
++            Run("Installer stale provisional is discarded", () => CheckProvisional(false));
++            Run("Installer current provisional is retained", () => CheckProvisional(true));
++            Run("Installer locked stale provisional remains rejected", () =>
++            {
++                string root = Path.Combine(Path.GetTempPath(), "xpr-locked-" + Guid.NewGuid().ToString("N"));
++                Directory.CreateDirectory(root);
++                string path = Path.Combine(root, "provisional.zip");
++                var messages = new System.Collections.Generic.List<string>();
++                try
++                {
++                    using (var handle = new FileStream(path, FileMode.CreateNew,
++                        FileAccess.Write, FileShare.None))
++                    {
++                        Equal(false, Invoke(typeof(MainForm), "RevalidateProvisional", path,
++                            (Func<bool>)(() => false), (Action<string>)messages.Add));
++                        Equal(true, File.Exists(path));
++                        Equal(1, messages.Count);
++                        Equal(true, messages[0].Contains(path));
++                    }
++                }
++                finally { Directory.Delete(root, true); }
++            });
++            Run("Installer missing provisional cleanup is idempotent", () =>
++            {
++                string path = Path.Combine(Path.GetTempPath(), "xpr-absent-" + Guid.NewGuid().ToString("N"));
++                var messages = new System.Collections.Generic.List<string>();
++                Invoke(typeof(MainForm), "DiscardProvisional", path, (Action<string>)messages.Add);
++                Equal(0, messages.Count);
++            });
++        }
++
++        private static void CheckProvisional(bool current)
++        {
++            string root = Path.Combine(Path.GetTempPath(), "xpr-provisional-" + Guid.NewGuid().ToString("N"));
++            Directory.CreateDirectory(root);
++            try
++            {
++                string provisional = Path.Combine(root, "provisional.zip");
++                string previous = Path.Combine(root, "previous.zip");
++                File.WriteAllBytes(provisional, new byte[] { 1 });
++                File.WriteAllBytes(previous, new byte[] { 2 });
++                var messages = new System.Collections.Generic.List<string>();
++                int checks = 0;
++                Func<bool> isCurrent = () => { checks++; return current; };
++                Equal(current, Invoke(typeof(MainForm), "RevalidateProvisional",
++                    provisional, isCurrent, (Action<string>)messages.Add));
++                Equal(1, checks);
++                Equal(current, File.Exists(provisional));
++                Equal(true, File.Exists(previous));
++                Equal((byte)2, File.ReadAllBytes(previous)[0]);
++                Equal(0, messages.Count);
++            }
++            finally { Directory.Delete(root, true); }
++        }
++
+         private static void RunPackageCase(string root, string name,
+             int size, string digest, int version, int authorizedSize,
+             string authorizedDigest, bool expected, bool identityOnly)
+diff --git a/tests/desktop/README.rst b/tests/desktop/README.rst
+index 67d540ca154e81f3d07457423a7a8847bc48885d..3d1291c86e8d19ab76c3d2bccc33afb9f159d0ef 100644
+--- a/tests/desktop/README.rst
++++ b/tests/desktop/README.rst
+@@ -1,9 +1,9 @@
+ Caracterización directa de Bridge e Installer
+ ============================================
+ 
+-Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 48
+-casos compila contra net48 con Roslyn 4.11.0; 48 NOT_RUN en ese runtime.
+-Siete casos del arnés compartido pasan por separado en .NET 8 Linux,
++Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 57
++casos compila contra net48 con Roslyn 4.11.0; 57 NOT_RUN en ese runtime.
++Nueve casos del arnés compartido pasan por separado en .NET 8 Linux,
+ sin enlazar las fuentes del producto. No constituye ejecución Desktop.
+ 
+ Las dos fuentes C# del producto se enlazan como entradas de compilación.
+@@ -148,3 +148,24 @@ pre/post, la decompilación, comandos y resultados por runtime. Los hashes
+ de referencia de la primera sección corresponden al AS-IS original, no
+ a la nueva versión de Bridge. No se acredita equivalencia con los EXE
+ distribuidos ni ejecución de sesiones, FFmpeg, instalación u OTA.
++
++Continuación del mismo despacho
++--------------------------------
++
++Se conservan los 48 casos anteriores, incluidas las 16 invocaciones ZIP.
++Se incorporan nueve casos: tres de Bridge (argumentos completos, criterios
++HLS y SID/directorio), cuatro de Installer (vigencia y limpieza del
++provisional) y dos del arnés. La prueba de archivo bloqueado exige las
++condiciones de compartición de Windows y permanece NOT_RUN.
++
++Bridge enlaza los métodos extraídos en sus rutas reales, sin alterar la
++selección de encoder ni los bloqueos. Installer vuelve a consultar la
++vigencia después de guardar el provisional y antes de retirar el paquete
++anterior; descarta únicamente el provisional propio si perdió vigencia.
++No equivale a atomicidad ni prueba la autenticación del proveedor o el
++consumo posterior del paquete. La raíz de autoridad sigue sin admitirse.
++
++El expediente ``worker-desktop-characterization-continuation`` conserva
++los resultados individuales, hashes de pre/postimagen y compilación. Se
++mantiene la evidencia de ingeniería inversa de la oleada precedente, sin
++repetirla ni confundirla con los nuevos hashes de las fuentes.

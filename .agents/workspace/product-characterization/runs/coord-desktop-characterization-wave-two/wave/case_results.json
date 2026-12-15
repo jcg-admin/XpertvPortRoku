@@ -1,0 +1,312 @@
+{
+  "net48": {
+    "total": 48,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 48
+  },
+  "net8_linux_harness_only": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "not_run": 0,
+    "exit_code": 0
+  },
+  "cases": [
+    {
+      "name": "Bridge language aliases",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge Latin Spanish priority",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge stable audio ordering",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge ambiguous audio",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge missing audio",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge six-track ordering",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer manifest version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer duplicate version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer missing version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer noncanonical version key",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer manifest size",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer download exact limit",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer download excess",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer source syntax",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge owner and cancellation",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge time budget boundary",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge stale admission and SID",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge encoder argument divergence",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge language metadata overrides tag",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge hints classify unknown audio",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge classification priority and identity",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge unknown language remains unknown",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Bridge audio count boundary",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer CRC reference vector",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer product exception is failure",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Harness missing directory",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent",
+      "net8_linux": "PASS"
+    },
+    {
+      "name": "Harness missing file",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent",
+      "net8_linux": "PASS"
+    },
+    {
+      "name": "Harness unreadable input",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent",
+      "net8_linux": "PASS"
+    },
+    {
+      "name": "Harness wrong size",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent",
+      "net8_linux": "PASS"
+    },
+    {
+      "name": "Harness wrong digest",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent",
+      "net8_linux": "PASS"
+    },
+    {
+      "name": "Harness valid identity",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent",
+      "net8_linux": "PASS"
+    },
+    {
+      "name": "Harness failure precedence",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent",
+      "net8_linux": "PASS"
+    },
+    {
+      "name": "Installer ZIP stored",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP deflated",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP multiple",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP compressed-manifest",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP no-manifest",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP wrong-version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP ambiguous-version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP identity-mismatch",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP identity-size",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP crc",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP trailing",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP concatenated",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP local-name",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP truncated-eob",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP duplicate",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    },
+    {
+      "name": "Installer ZIP ratio-over",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "reason": "compatible Windows/.NET Framework runtime absent"
+    }
+  ]
+}
