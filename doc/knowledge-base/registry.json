@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "41264ed390e7dc8aa9ebe46b1151f3494c85155d",
+  "source_revision": "3999024e3c2d682172251cfd4529bd1e78b98df4",
   "next_document_id": 177,
-  "next_unit_id": 449,
+  "next_unit_id": 457,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -431,10 +431,16 @@
           "first": 61,
           "last": 66,
           "heading": "Migración aislada Desktop D03"
+        },
+        {
+          "id": "XPR-KU-00449",
+          "first": 67,
+          "last": 72,
+          "heading": "Cualificación de consumidores D03"
         }
       ],
       "management_id": null,
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "id": "XPR-DOC-0023",
@@ -734,10 +740,16 @@
           "first": 165,
           "last": 170,
           "heading": "Migración aislada Desktop D01"
+        },
+        {
+          "id": "XPR-KU-00451",
+          "first": 171,
+          "last": 176,
+          "heading": "Cualificación de consumidores D01"
         }
       ],
       "management_id": null,
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "id": "XPR-DOC-0030",
@@ -794,10 +806,16 @@
           "first": 92,
           "last": 97,
           "heading": "Migración aislada Desktop D05"
+        },
+        {
+          "id": "XPR-KU-00454",
+          "first": 98,
+          "last": 103,
+          "heading": "Cualificación de consumidores D05"
         }
       ],
       "management_id": null,
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "id": "XPR-DOC-0032",
@@ -1073,10 +1091,16 @@
           "first": 115,
           "last": 120,
           "heading": "Migración aislada Desktop D04"
+        },
+        {
+          "id": "XPR-KU-00456",
+          "first": 121,
+          "last": 126,
+          "heading": "Cualificación de consumidores D04"
         }
       ],
       "management_id": null,
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "id": "XPR-DOC-0041",
@@ -1475,10 +1499,16 @@
           "first": 124,
           "last": 131,
           "heading": "Cualificación discriminante XPR-TSK-ASIS-Q02-04"
+        },
+        {
+          "id": "XPR-KU-00452",
+          "first": 132,
+          "last": 139,
+          "heading": "Custodia de registros de construcción histórica"
         }
       ],
       "management_id": null,
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "id": "XPR-DOC-0055",
@@ -1706,10 +1736,16 @@
           "first": 354,
           "last": 359,
           "heading": "Migración aislada Desktop D02"
+        },
+        {
+          "id": "XPR-KU-00450",
+          "first": 360,
+          "last": 365,
+          "heading": "Cualificación de consumidores D02"
         }
       ],
       "management_id": null,
-      "version": "1.0.8"
+      "version": "1.0.9"
     },
     {
       "id": "XPR-DOC-0060",
@@ -1871,10 +1907,16 @@
           "first": 368,
           "last": 391,
           "heading": "Conciliación candidata AS-IS de Build and Quality"
+        },
+        {
+          "id": "XPR-KU-00453",
+          "first": 392,
+          "last": 399,
+          "heading": "Custodia histórica de X02"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0063",
@@ -3302,10 +3344,16 @@
           "first": 96,
           "last": 103,
           "heading": "Cualificación discriminante XPR-TSK-ASIS-Q03-04"
+        },
+        {
+          "id": "XPR-KU-00455",
+          "first": 104,
+          "last": 111,
+          "heading": "Custodia de evidencia histórica de calidad"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0128",
