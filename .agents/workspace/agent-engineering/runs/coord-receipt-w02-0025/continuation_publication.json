@@ -1,0 +1,38 @@
+{
+  "control": "XPR-COORD-W02-ASIS-0008",
+  "library_path": "/Roku/workers/worker-02/dispatches/ASIS-0008/",
+  "library_url": "https://chatgpt.com/library/d/6b20eee2981c8191affdf122e4f9bd9e",
+  "originals": [
+    {
+      "name": "XPR-COORD-W02-ASIS-0008-context.zip",
+      "size": 17898533,
+      "sha256": "83c9dda854548e628b0c0a64c82686c875b7d887237157bd658559e20dc50a17"
+    },
+    {
+      "name": "XPR-COORD-W02-ASIS-0008-task-contract.json",
+      "size": 85131,
+      "sha256": "48f8bfb01cb6dbf67fe3c6b4d6e698f24cc15565224a1c07aba20419b5ee8d15"
+    },
+    {
+      "name": "XPR-COORD-W02-ASIS-0008-v1.0.0.md",
+      "size": 8399,
+      "sha256": "1515ea3b99ad8b21039a90832849cd29669d78269ed68ad95ffe7cd9dd0a89b0"
+    },
+    {
+      "name": "checksums.sha256",
+      "size": 311,
+      "sha256": "c15e4eec8bdde986fc09bdce70054e2dbb11fa2276e19c39a9fe89ef15c86960"
+    }
+  ],
+  "binary_equal": true,
+  "external_checksums": 3,
+  "context_entries": 1149,
+  "reference_recovery_files": 4163,
+  "reference_head": "44578d0b92968a4738b82b17c10c3fe645f0fae4",
+  "authority_granted": false,
+  "task_ids": [
+    "XPR-TSK-ASIS-D01-09",
+    "XPR-TSK-ASIS-D02-09",
+    "XPR-TSK-ASIS-D03-09"
+  ]
+}
