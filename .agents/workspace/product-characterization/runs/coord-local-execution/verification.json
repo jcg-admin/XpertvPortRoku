@@ -1,0 +1,286 @@
+{
+  "control": "XPR-COORD-PRODUCT-EXECUTION-0001",
+  "parent": "2b7b054c0dd99329c4f2e7b1be3c0e92da45df63",
+  "inputs": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "size": 46108
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "size": 67442
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+      "sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+      "size": 1997
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "size": 30758
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "size": 10012
+    },
+    {
+      "path": "tests/desktop/DesktopCharacterization.cs",
+      "sha256": "a776405a09a8134b4e111b6c4a98dac0bb8b97b7237bf2ec83e42ff8017f8179",
+      "size": 8936
+    },
+    {
+      "path": "tests/desktop/PackageAdmissionTests.cs",
+      "sha256": "83a2af9b24b75777bbce43f8074bf0d890078931dc0e24457fb4376e1282fcaa",
+      "size": 7582
+    },
+    {
+      "path": "tests/roku/ManifestProxyTests.brs",
+      "sha256": "f54b044590a996e8edd99fc6a312a20359635be4aa8466fa99cddf7831c7e59e",
+      "size": 2220
+    },
+    {
+      "path": "tests/roku/TsAudioProxyTests.brs",
+      "sha256": "850a63b1364d38991165349bad4715d524e354eb46627540f7b545ee4df63496",
+      "size": 1974
+    }
+  ],
+  "desktop": {
+    "status": "COMPILED_NOT_EXECUTED",
+    "cases": 30,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 30,
+    "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4)",
+    "target": "net48",
+    "compile_exit_codes": [
+      0,
+      0
+    ],
+    "compile_command": "/mnt/data/xpr-local-tools/sdk/dotnet /mnt/data/xpr-local-tools/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll -nologo -nostdlib+ -target:exe -deterministic+ -platform:anycpu -langversion:5 -debug- -optimize+ -main:XpertvPortRoku.Tests.DesktopCharacterization -out:/mnt/data/xpr-characterization-run/DesktopCharacterization.exe -r:/mnt/data/xpr-local-tools/net48/build/.NETFramework/v4.8/mscorlib.dll -r:/mnt/data/xpr-local-tools/net48/build/.NETFramework/v4.8/System.dll -r:/mnt/data/xpr-local-tools/net48/build/.NETFramework/v4.8/System.Core.dll -r:/mnt/data/xpr-local-tools/net48/build/.NETFramework/v4.8/System.Drawing.dll -r:/mnt/data/xpr-local-tools/net48/build/.NETFramework/v4.8/System.Windows.Forms.dll -r:/mnt/data/xpr-local-tools/net48/build/.NETFramework/v4.8/System.Web.Extensions.dll -r:/mnt/data/xpr-local-tools/net48/build/.NETFramework/v4.8/System.Xml.dll -r:/mnt/data/xpr-local-tools/net48/build/.NETFramework/v4.8/System.IO.Compression.dll tests/desktop/DesktopCharacterization.cs tests/desktop/PackageAdmissionTests.cs XuperTV\\ Roku\\ vmanguangua\\ fixed/installer/XuperTvBridge.cs XuperTV\\ Roku\\ vmanguangua\\ fixed/installer/XuperTvInstaller.cs",
+    "artifact": {
+      "name": "DesktopCharacterization.exe",
+      "size": 90624,
+      "sha256": "1c44d017b204edb6e55451f0a67bbde91734dedc84ea53454c6f665483f9e061",
+      "repeat_sha256": "1c44d017b204edb6e55451f0a67bbde91734dedc84ea53454c6f665483f9e061"
+    },
+    "runtime_inventory": [
+      "Microsoft.AspNetCore.App 8.0.34 [/mnt/data/xpr-local-tools/sdk/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 8.0.34 [/mnt/data/xpr-local-tools/sdk/shared/Microsoft.NETCore.App]"
+    ],
+    "blocker": "No compatible Windows/.NET Framework runtime located; no execution attempted"
+  },
+  "roku": {
+    "status": "INTERPRETER_EXECUTED",
+    "interpreter": "brs 0.45.0",
+    "passed": 31,
+    "failed": 0,
+    "suites": [
+      {
+        "log": "roku-tests.log",
+        "exit_code": 0,
+        "passed": [
+          "request current GET",
+          "request current HEAD",
+          "request stale generation",
+          "request invalid method",
+          "request incomplete",
+          "request invalid protocol",
+          "audio Latin Spanish",
+          "audio Spanish",
+          "audio Castilian",
+          "audio English",
+          "audio unknown",
+          "audio Portuguese",
+          "audio token count",
+          "audio token identity",
+          "HTTP explicit port",
+          "HTTP request path",
+          "HTTP rejects HTTPS",
+          "range digits",
+          "range invalid digits"
+        ],
+        "warnings": [
+          "Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension."
+        ],
+        "sha256": "c8adecef5e0f6d3791622c3f772081dd514697599b792133c462f1105e328215"
+      },
+      {
+        "log": "manifest-tests.log",
+        "exit_code": 0,
+        "passed": [
+          "HLS initial segments",
+          "HLS initial sequence",
+          "HLS local sequence",
+          "HLS replay does not append",
+          "HLS stale header preserved",
+          "HLS stale sequence preserved",
+          "HLS gap appends one segment",
+          "HLS gap marks discontinuity",
+          "HLS discontinuity count",
+          "HLS fallback keeps local sequence",
+          "HLS fallback marks discontinuity",
+          "HLS fallback count"
+        ],
+        "warnings": [
+          "Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.",
+          "Warning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension."
+        ],
+        "sha256": "7ca462f88a5385765e5443e8af2315f2ed9bc184703462a3bb0c9b9a6a93e316"
+      }
+    ],
+    "bsc": "0.73.9",
+    "bsc_exit_code": 0,
+    "bsc_log_sha256": "ddc86cde5d39c8fa147bd6f96066d3cbcb23a86ee29dd058fec7b30fa3f4c88e",
+    "physical_device_tested": false,
+    "network_task_started": false
+  },
+  "toolchain": {
+    "sdk_extracted_and_compiler_executed": true,
+    "npm_receipt_sha256": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f",
+    "npm_verified_packages": 248,
+    "brs": {
+      "lot": "brs",
+      "profile": "XPR-OP-NODE22-NPM10-0001",
+      "version_output": "0.45.0",
+      "lock_sha256": "b89d4af71e989233872deb874032b57237051a6ad0ecee7869b1b39bce4d9393",
+      "package_sha256": "bd99d62156619d8b7241465f4dffba5ad1077c168cdb8e6a16d18811bb18a4f8",
+      "installed_tree_sha256": "3d5a5e74a85933078ba21c65ecde557d7634c252f58337f0ec1e7afca7d33eb3",
+      "installed_tree_entries": 2046,
+      "receipt_sha256": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f",
+      "plan_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "state": "private_diagnostic_restored_not_admitted",
+      "custody_license_approval": "pending",
+      "activation_approval": "pending"
+    },
+    "bsc": {
+      "lot": "bsc",
+      "profile": "XPR-OP-NODE22-NPM10-0001",
+      "version_output": "0.73.9",
+      "lock_sha256": "2de949bc8a571bf667744fdd4fe74906db820fc6dc12fc16c313803e5d4a6c05",
+      "package_sha256": "898e25db9fdcd183bfdab7cf2109c4358e672b4108f96d896320a4b6a80b3606",
+      "installed_tree_sha256": "aed2cae39926b5c0316bd982c3d9b12af947e01610e74b2df29691a6b83c7f77",
+      "installed_tree_entries": 2643,
+      "receipt_sha256": "3226f4274c41777632dd83db80500984eaa54189c9384d82811865add3192b0f",
+      "plan_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "state": "private_diagnostic_restored_not_admitted",
+      "custody_license_approval": "pending",
+      "activation_approval": "pending"
+    },
+    "archive_split": "214 plus 34 originals; no external download",
+    "historical_sdk_receipt": {
+      "materialized": [
+        {
+          "name": "dotnet-sdk-8.0.428-linux-x64.tar.gz",
+          "size": 217266728,
+          "sha256": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe"
+        },
+        {
+          "name": "microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg",
+          "size": 20997929,
+          "sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
+        }
+      ],
+      "compiler_members": [
+        {
+          "path": "sdk/8.0.428/Roslyn/bincore/csc.dll",
+          "sha256": "1b1253cf4fb6ba61db478c9aee3711d8941daec264e57243fae76f5e0465f293",
+          "size": 122880
+        },
+        {
+          "path": "sdk/8.0.428/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll",
+          "sha256": "c31e5f415a2ea22c849b40ef957c9d7eed6b9be0f723382c703eea9c2e34dc48",
+          "size": 18601984
+        }
+      ],
+      "reference_members": [
+        {
+          "name": "System.Core",
+          "path": "build/.NETFramework/v4.8/System.Core.dll",
+          "size": 256560,
+          "sha256": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2"
+        },
+        {
+          "name": "System.Drawing",
+          "path": "build/.NETFramework/v4.8/System.Drawing.dll",
+          "size": 189696,
+          "sha256": "65a42d3e5bd4508e3c75133cd1967301a84b5dae6698f300cd831ff79c54b611"
+        },
+        {
+          "name": "System.IO.Compression",
+          "path": "build/.NETFramework/v4.8/System.IO.Compression.dll",
+          "size": 29744,
+          "sha256": "c251b0f18d96251db2326f67cba338903d04dbae2838dd72f537576e84007d8c"
+        },
+        {
+          "name": "System.Web.Extensions",
+          "path": "build/.NETFramework/v4.8/System.Web.Extensions.dll",
+          "size": 1393712,
+          "sha256": "7512218c4a6a83de0cdbb8a25240b8b5ee542f93ff9b31acfbf9f7399394450e"
+        },
+        {
+          "name": "System.Windows.Forms",
+          "path": "build/.NETFramework/v4.8/System.Windows.Forms.dll",
+          "size": 2472496,
+          "sha256": "0b0bc1f2ebfefe0cf827b2e2a0caa3fb8c772d84df26ab8e40abe98e0f2eb300"
+        },
+        {
+          "name": "System.Xml",
+          "path": "build/.NETFramework/v4.8/System.Xml.dll",
+          "size": 925232,
+          "sha256": "00208e20e3d1d520c233e7ffc10e4e56f9e6b3920bf4a971faee864268c7e5a5"
+        },
+        {
+          "name": "System",
+          "path": "build/.NETFramework/v4.8/System.dll",
+          "size": 1477168,
+          "sha256": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca"
+        },
+        {
+          "name": "mscorlib",
+          "path": "build/.NETFramework/v4.8/mscorlib.dll",
+          "size": 2731056,
+          "sha256": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9"
+        }
+      ],
+      "extracted": false,
+      "installed": false,
+      "executed": false
+    }
+  },
+  "ilspy": {
+    "status": "NOT_LOCATED_IN_EXAMINED_SCOPE",
+    "package": "ilspycmd.9.1.0.7988.nupkg"
+  },
+  "production_modified": false,
+  "remote_configured": false,
+  "logs": {
+    "compile.log": "",
+    "compile-repeat.log": "",
+    "roku-tests.log": "Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.\nPASS request current GET\nPASS request current HEAD\nPASS request stale generation\nPASS request invalid method\nPASS request incomplete\nPASS request invalid protocol\nPASS audio Latin Spanish\nPASS audio Spanish\nPASS audio Castilian\nPASS audio English\nPASS audio unknown\nPASS audio Portuguese\nPASS audio token count\nPASS audio token identity\nPASS HTTP explicit port\nPASS HTTP request path\nPASS HTTP rejects HTTPS\nPASS range digits\nPASS range invalid digits\nFAILURES= 0\n",
+    "manifest-tests.log": "Warning: XML component 'BridgeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'CodecProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ManifestProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'OtaKitTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'ProbeTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'SrtTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'TsAudioProxy' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'VodDurTask' extends unknown component 'Task'. Ignoring extension.\nWarning: XML component 'XuperTask' extends unknown component 'Task'. Ignoring extension.\nPASS HLS initial segments\nPASS HLS initial sequence\nPASS HLS local sequence\nPASS HLS replay does not append\nPASS HLS stale header preserved\nPASS HLS stale sequence preserved\nPASS HLS gap appends one segment\nPASS HLS gap marks discontinuity\nPASS HLS discontinuity count\nPASS HLS fallback keeps local sequence\nPASS HLS fallback marks discontinuity\nPASS HLS fallback count\nFAILURES= 0\n",
+    "roku-bsc.log": "[\u001b[90m09:19:48:280 AM\u001b[39m] No bsconfig.json file found, using default options\n[\u001b[90m09:19:48:281 AM\u001b[39m] Loading 0 plugins for cwd \"/mnt/data/XpertvPortRoku/XuperTV Roku vmanguangua fixed\" []\n[\u001b[90m09:19:48:285 AM\u001b[39m] Parsing files\n[\u001b[90m09:19:48:601 AM\u001b[39m] Parsing files finished. (\u001b[34m315.486ms\u001b[39m)\n[\u001b[90m09:19:48:601 AM\u001b[39m] Validating project\n[\u001b[90m09:19:48:720 AM\u001b[39m] Validating project finished. (\u001b[34m118.385ms\u001b[39m)\n",
+    "brs-restore-final.log": "Seeded 176\nnpm warn deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated\nnpm warn deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated\nnpm warn deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated\nnpm warn deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated\nnpm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).\n\nadded 187 packages in 786ms\n0.45.0\n",
+    "bsc-restore-final.log": "Seeded 100\nnpm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.\n\nadded 103 packages in 832ms\n0.73.9\n",
+    "brs-restore.log": "Traceback (most recent call last):\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/private_node_restore.py\", line 85, in <module>\n    main()\n    ~~~~^^\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/private_node_restore.py\", line 80, in main\n    restore(args.lot, args.payload.absolute(), args.receipt.absolute(),\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            args.receipt_sha256, args.dest.absolute())\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/private_node_restore.py\", line 56, in restore\n    with open_original(payload, row['file']) as original:\n         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/acquire_x02.py\", line 69, in open_original\n    with parent_directory(path) as parent:\n         ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.13/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/acquire_x02.py\", line 57, in parent_directory\n    next_fd = os.open(part, flags, dir_fd=fd)\nNotADirectoryError: [Errno 20] Not a directory: 'xpr-npm-all-originals.tar.gz'\n",
+    "brs-restore-retry.log": "Traceback (most recent call last):\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/private_node_restore.py\", line 85, in <module>\n    main()\n    ~~~~^^\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/private_node_restore.py\", line 80, in main\n    restore(args.lot, args.payload.absolute(), args.receipt.absolute(),\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            args.receipt_sha256, args.dest.absolute())\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/private_node_restore.py\", line 56, in restore\n    with open_original(payload, row['file']) as original:\n         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/acquire_x02.py\", line 69, in open_original\n    with parent_directory(path) as parent:\n         ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.13/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/mnt/data/XpertvPortRoku/build/toolchain/acquire_x02.py\", line 57, in parent_directory\n    next_fd = os.open(part, flags, dir_fd=fd)\nFileNotFoundError: [Errno 2] No such file or directory: '00aa5a6251e7f2de1255b387'\n"
+  }
+}

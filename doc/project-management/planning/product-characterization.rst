@@ -219,3 +219,34 @@ admisión BLD07 y no modifica sus manifiestos o autoridades.
 La propuesta anterior de admitir dos fuentes C# por hash queda desplazada
 como requisito de trabajo local. No se justifica crear más infraestructura
 auxiliar; se priorizan las pruebas que ejercen el código real.
+
+Ejecución local de contratos del producto
+-----------------------------------------
+
+Control XPR-COORD-PRODUCT-EXECUTION-0001. Sobre la referencia 2b7b054,
+Coordinación recuperó los originales SDK 8.0.428 y net48 1.0.3 y ejecutó
+Roslyn 4.11.0. Las 30 pruebas Desktop compilaron con las dos fuentes
+productivas originales. Dos compilaciones deterministas produjeron un
+PE32 idéntico. No hay ejecución Desktop: el runtime Linux 8.0.34 no
+proporciona Windows Forms/net48 y no se localizó Mono o Wine. No se
+confunden los casos preparados con resultados GREEN. La revalidación
+provisional de Installer y los contraejemplos DEFLATE siguen pendientes
+hasta obtener evidencia de ejecución real.
+
+Se recuperaron los 248 originales npm (214 del archivo principal y 34
+del expediente anterior), con SHA-256 y SHA-512 coincidentes. Se
+restauraron brs 0.45.0 y BrighterScript 0.73.9 sin descarga externa.
+BrighterScript validó el canal sin creación de paquete ni despliegue.
+Las suites nuevas en tests/roku/ ejecutaron 31 casos sobre las fuentes
+productivas: 19 de TsAudioProxy y 12 de ManifestProxy, todos PASS.
+Se comprobó salida, número de aserciones y ausencia de fallas; las
+advertencias de Task delimitan la capacidad del intérprete. No se
+acredita reproducción física ni SceneGraph real. No se modificaron las
+fuentes del producto ni se generaron modelos Python.
+
+La evidencia está en .agents/workspace/product-characterization/runs/
+coord-local-execution/verification.json. Se mantiene la separación entre
+custodia local y publicación. ILSpy 9.1.0.7988 no fue localizado como
+paquete original en el ámbito examinado. Las decisiones siguientes son
+conseguir un entorno de ejecución Desktop y ampliar los contratos
+reales de sesión, recursos y reproducción con las fronteras pertinentes.

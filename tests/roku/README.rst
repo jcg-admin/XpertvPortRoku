@@ -1,0 +1,37 @@
+Caracterización directa de Roku
+===============================
+
+Las suites ejecutan las funciones de los archivos productivos completos,
+sin copiar algoritmos ni iniciar tareas de red. Se prepara exclusivamente
+el estado inicial requerido por las funciones. Los datos son sintéticos.
+No se requieren dispositivos, Rooibos ni servicios externos para estos
+casos. El intérprete brs 0.45.0 no equivale a un Roku físico.
+
+Desde la raíz del repositorio, con el toolchain local recuperado::
+
+    tools=/mnt/data/xpr-local-tools
+    channel='XuperTV Roku vmanguangua fixed'
+    brs="$tools/brs/node_modules/.bin/brs"
+    "$brs" -r "$PWD/$channel" \
+      "$channel/source/d29a3.brs" \
+      "$channel/components/Tasks/TsAudioProxy.brs" \
+      tests/roku/TsAudioProxyTests.brs
+    "$brs" -r "$PWD/$channel" \
+      "$channel/components/Tasks/68d2f.brs" \
+      tests/roku/ManifestProxyTests.brs
+
+Cada ejecución debe terminar con código cero, 19 o 12 líneas PASS,
+respectivamente, ninguna línea FAIL y un resumen FAILURES= 0. El
+intérprete no convierte por sí mismo las aserciones fallidas en un código
+de salida distinto de cero. No considerar únicamente el código de salida.
+Las suites se ejecutan por separado para conservar el ámbito de funciones
+de cada componente. Las advertencias sobre Task no acreditan SceneGraph.
+
+TsAudioProxy: solicitudes vigentes y obsoletas, métodos y protocolos,
+prioridad de seis idiomas, tokens, URL y dígitos de rango. ManifestProxy:
+secuencias iniciales, duplicados, listas atrasadas, huecos y cambio de
+origen. No se prueba transporte, reproducción ni selección audible.
+
+El registro de Coordinación documenta las primeras ejecuciones y su
+procedencia. BrighterScript 0.73.9 valida el canal sin crear paquetes ni
+desplegar. El dispositivo físico y sus efectos permanecen pendientes.

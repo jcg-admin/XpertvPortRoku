@@ -1,8 +1,9 @@
 Caracterización directa de Bridge e Installer
 ============================================
 
-Estado: ``AUTHORED_NOT_COMPILED_NOT_EXECUTED``. Candidato de pruebas;
-no constituye un nuevo producto auxiliar ni un resultado de ejecución.
+Estado: ``COMPILED_NOT_EXECUTED``. La suite completa de 30 casos
+compila contra net48 con Roslyn 4.11.0; todavía no hay resultados de
+ejecución Desktop. No constituye un producto auxiliar.
 
 Las dos fuentes C# del producto se enlazan como entradas de compilación.
 No se copian ni se reimplementan sus métodos. Un punto de entrada de
@@ -32,19 +33,49 @@ No se prueba AudioMap como si fuera selección real de pistas o continuidad
 sonora. Los ejecutables distribuidos no se identifican con esta compilación
 sin evidencia independiente de equivalencia de fuentes y artefactos.
 
-Ejecución condicionada
-----------------------
+Compilación y ejecución local
+-----------------------------
 
-Con autorización explícita de compilación y ejecución de estas pruebas,
-usar Windows aislado con el SDK 8.0.428 y las referencias net48 aprobadas.
-Verificar primero hashes de las fuentes, disponibilidad de herramientas,
-resolución exclusivamente local de referencias y ausencia de red. No
-restaurar paquetes desde internet ni instalar herramientas por esta tarea.
-Compilar el proyecto sólo después de establecer esas precondiciones y
-registrar comando, compilador, dependencias, hashes y salida. Ejecutar
-únicamente el binario de pruebas generado. Registrar cada caso, código de
-salida y cualquier excepción. No ejecutar los EXE originales. No se han
-realizado estos pasos en el entorno actual.
+La directriz XPR-COORD-LOCAL-ENGINEERING-0001 permite la ingeniería local
+sin admisión de publicación BLD07. El SDK Linux 8.0.428 y las referencias
+net48 1.0.3 se recuperaron y verificaron desde Library. La compilación
+cruzada se realizó directamente con Roslyn, sin restauración remota,
+mediante el punto de entrada DesktopCharacterization y las cuatro
+fuentes enlazadas. Dos compilaciones generaron bytes idénticos.
+
+Para reproducir la compilación desde la raíz del repositorio en Bash::
+
+    tools=/mnt/data/xpr-local-tools
+    refs="$tools/net48/build/.NETFramework/v4.8"
+    channel='XuperTV Roku vmanguangua fixed'
+    out=/mnt/data/xpr-characterization-run
+    mkdir -p "$out"
+    export DOTNET_ROOT="$tools/sdk"
+    export DOTNET_CLI_HOME="$tools/home"
+    export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+    assemblies=()
+    for name in mscorlib System System.Core System.Drawing \
+      System.Windows.Forms System.Web.Extensions System.Xml \
+      System.IO.Compression; do
+        assemblies+=("-r:$refs/$name.dll")
+    done
+    "$tools/sdk/dotnet" "$tools/sdk/sdk/8.0.428/Roslyn/bincore/csc.dll" \
+      -nologo -nostdlib+ -target:exe -deterministic+ -platform:anycpu \
+      -langversion:5 -debug- -optimize+ \
+      -main:XpertvPortRoku.Tests.DesktopCharacterization \
+      "-out:$out/DesktopCharacterization.exe" "${assemblies[@]}" \
+      tests/desktop/DesktopCharacterization.cs \
+      tests/desktop/PackageAdmissionTests.cs \
+      "$channel/installer/XuperTvBridge.cs" \
+      "$channel/installer/XuperTvInstaller.cs"
+
+La compilación no equivale a ejecutar la suite. Este anfitrión sólo
+contiene Microsoft.NETCore.App y Microsoft.AspNetCore.App 8.0.34 para
+Linux; no dispone de un runtime Windows/.NET Framework 4.8 compatible.
+En Windows aislado, ejecutar el binario de prueba con la ruta absoluta
+de los 16 ZIP sintéticos verificados. Registrar cada caso, excepciones y
+código de salida. No ejecutar los EXE de distribución para esta suite.
+No se acredita equivalencia entre Mono y .NET Framework por defecto.
 
 Procedencia metodológica
 -------------------------
@@ -60,8 +91,8 @@ Procedencia metodológica
 Se adoptan prácticas, no código ni dependencias de esos proyectos.
 La siguiente ampliación deberá reutilizar los arneses C# históricos y
 probar límites reales de sesión, propietario, cancelación, CRC y admisión
-ZIP. La ejecución nativa, transporte, FFmpeg, instalación, OTA y uso de
-Roku permanecen reservados hasta autorización específica.
+ZIP. La ejecución nativa requiere un entorno adecuado. Las pruebas de
+transporte, FFmpeg, instalación, OTA y Roku físico no se han realizado.
 
 Ampliación de contratos ZIP y audio
 ----------------------------------
@@ -84,11 +115,10 @@ constituyen expectativas, no resultados observados.
 El ejecutable requiere un argumento: ruta absoluta de un directorio
 privado que contenga los 16 ZIP originales de inc-0018. Sin el argumento
 la suite informa NOT_RUN para los casos ZIP y devuelve 2 si los demás
-casos pasan (1 si fallan). Los ZIP no se agregan al repositorio común ni
-se cambian de extensión; se recuperan desde la genealogía privada
-verificada de Worker-02. El código de salida cero sólo es posible si
-se ejecutan todos los casos y no hay fallas. No se habilita la ejecución
-por el simple hecho de escribir los tests.
+casos pasan (1 si fallan). Los ZIP se conservan fuera del árbol de trabajo en esta ejecución;
+se recuperan desde la genealogía privada verificada de Worker-02.
+El código de salida cero sólo es posible si se ejecutan todos los
+casos y no hay fallas.
 
 Se mantiene la revalidación de publicación provisional como propuesta
 pendiente de un contrato ejecutable de concurrencia. No se confunde la
