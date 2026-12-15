@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "9cc90a2a219c1dc3f6c86795ad23e99cb54d2a15",
+  "source_revision": "ec613d810ac22a6fe2d1df121bef7b9aae6a372b",
   "next_document_id": 179,
-  "next_unit_id": 488,
+  "next_unit_id": 489,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -4523,10 +4523,16 @@
           "first": 111,
           "last": 126,
           "heading": "Coordinación y suficiencia"
+        },
+        {
+          "id": "XPR-KU-00488",
+          "first": 127,
+          "last": 157,
+          "heading": "Contratos de admisión y siguiente frontera de ejecución"
         }
       ],
       "management_id": null,
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }
