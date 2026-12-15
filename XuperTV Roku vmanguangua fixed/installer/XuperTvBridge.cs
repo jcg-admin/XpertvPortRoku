@@ -586,7 +586,43 @@ namespace XuperTvBridge
         {
             lock (procLock)
             {
-                return running && sessionEpoch == owner && budget.ElapsedMilliseconds < 15500;
+                return IsCurrentOwner(running, sessionEpoch, owner) &&
+                    IsSessionBudgetAvailable(budget.ElapsedMilliseconds);
+            }
+        }
+
+        // Predicados sin transporte: se invocan bajo el bloqueo existente.
+        private static bool IsCurrentOwner(bool isRunning, long epoch, long owner)
+        {
+            return isRunning && epoch == owner;
+        }
+
+        private static bool IsSessionBudgetAvailable(long elapsedMilliseconds)
+        {
+            return elapsedMilliseconds < 15500;
+        }
+
+        private static bool CanReplaceSession(bool isRunning, long epoch,
+            long? admissionEpoch, string activeSid, string expectedSid)
+        {
+            return (!admissionEpoch.HasValue ||
+                IsCurrentOwner(isRunning, epoch, admissionEpoch.Value)) &&
+                (expectedSid == null || expectedSid == activeSid);
+        }
+
+        private static string BuildVideoEncoderArguments(string enc)
+        {
+            if (enc == "h264_qsv")
+            {
+                return "-vf \"scale=-2:min(1080\\,ih),format=nv12\" -c:v h264_qsv -profile:v high -level 4.1 -preset veryfast -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
+            }
+            else if (enc == "h264_nvenc")
+            {
+                return "-vf \"scale=-2:min(1080\\,ih),format=yuv420p\" -c:v h264_nvenc -profile:v high -level 4.1 -preset p3 -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
+            }
+            else
+            {
+                return "-vf \"scale=-2:min(1080\\,ih),format=yuv420p\" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48";
             }
         }
 
@@ -599,19 +635,7 @@ namespace XuperTvBridge
                 hdrArg.Append(kv.Key).Append(": ").Append(kv.Value).Append("\r\n");
             }
 
-            string vEncArgs;
-            if (enc == "h264_qsv")
-            {
-                vEncArgs = "-vf \"scale=-2:min(1080\\,ih),format=nv12\" -c:v h264_qsv -profile:v high -level 4.1 -preset veryfast -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
-            }
-            else if (enc == "h264_nvenc")
-            {
-                vEncArgs = "-vf \"scale=-2:min(1080\\,ih),format=yuv420p\" -c:v h264_nvenc -profile:v high -level 4.1 -preset p3 -b:v 4500k -maxrate 6000k -bufsize 9000k -g 48";
-            }
-            else
-            {
-                vEncArgs = "-vf \"scale=-2:min(1080\\,ih),format=yuv420p\" -c:v libx264 -profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48";
-            }
+            string vEncArgs = BuildVideoEncoderArguments(enc);
 
             string seekArg = startSec > 0 ? string.Format("-ss {0} ", startSec) : "";
             string segTpl = Path.Combine(dir, "seg_%05d.ts");
@@ -796,9 +820,8 @@ namespace XuperTvBridge
             lock (procLock)
             {
                 // La comprobación y el cambio de propietario son atómicos.
-                if (admissionEpoch.HasValue && (!running || admissionEpoch.Value != sessionEpoch)) return -1;
-                // A late stop must not detach the replacement. Legacy stops have no SID.
-                if (expectedSid != null && expectedSid != activeSid) return -1;
+                if (!CanReplaceSession(running, sessionEpoch, admissionEpoch, activeSid, expectedSid))
+                    return -1;
                 if (owner.HasValue && owner.Value != sessionEpoch) return sessionEpoch;
                 if (!owner.HasValue) sessionEpoch++;
                 epoch = sessionEpoch;

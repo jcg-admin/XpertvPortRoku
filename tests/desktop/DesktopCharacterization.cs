@@ -11,8 +11,7 @@ namespace XpertvPortRoku.Tests
     // No construyen formularios ni ejecutan las entradas Main del producto.
     internal static partial class DesktopCharacterization
     {
-        private static int failures;
-        private static int notRun;
+        private static readonly CaseRunner Runner = new CaseRunner(Console.Out, Console.Error);
 
         private static object Invoke(Type owner, string name, params object[] args)
         {
@@ -49,16 +48,7 @@ namespace XpertvPortRoku.Tests
 
         private static void Run(string name, Action test)
         {
-            try
-            {
-                test();
-                Console.WriteLine("PASS " + name);
-            }
-            catch (Exception error)
-            {
-                failures++;
-                Console.Error.WriteLine("FAIL " + name + ": " + error);
-            }
+            Runner.Run(name, test);
         }
 
         private static void LanguageAliasesAreNormalized()
@@ -202,14 +192,10 @@ namespace XpertvPortRoku.Tests
             Run("Installer download exact limit", ExactDownloadLimitPreservesBytes);
             Run("Installer download excess", ExcessDownloadBytesAreRejected);
             Run("Installer source syntax", UpdateSourceSyntaxIsRestricted);
-            if (args.Length != 1 || !Directory.Exists(args[0]))
-            {
-                Console.Error.WriteLine("NOT_RUN Installer ZIP: fixture directory required");
-                return failures == 0 ? 2 : 1;
-            }
-            RunPackageCases(args[0]);
-            if (failures != 0) return 1;
-            return notRun == 0 ? 0 : 2;
+            RunAdditionalProductCases();
+            HarnessCharacterization.RunAll(Runner);
+            RunPackageCases(args.Length == 1 ? args[0] : null);
+            return Runner.ExitCode;
         }
     }
 }

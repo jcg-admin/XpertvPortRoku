@@ -1,0 +1,236 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0002",
+  "parent": "f8b3c90a35957b892f70711ec002574de5b1b935",
+  "parent_tree": "12cb955ef90cefd030488992d0ad8ba773dc3bed",
+  "common_files_verified": 4301,
+  "private_checkpoint": "worker-02-inc-0025",
+  "private_transfer_head": "e22360edf8e82e8a3baf9a22e8001a75ccc31a01",
+  "tools": [
+    {
+      "path": "../tools/dotnet-sdk-8.0.428-linux-x64.tar.gz",
+      "bytes": 217266728,
+      "sha256": "6f8b64ef9644b11bcab6748ebfec088d2ae4868df26204bb2354c3ada0f09cbe"
+    },
+    {
+      "path": "../tools/ilspycmd.9.1.0.7988.nupkg",
+      "bytes": 4183395,
+      "sha256": "2b5058f5ccc164c33b7aabf1a5eb0cf3d3a6af6c145aaf58efd3ed891443af7c"
+    },
+    {
+      "path": "../tools/microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg",
+      "bytes": 20997929,
+      "sha256": "8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "../dispatch/XPR-COORD-W02-CHARACTERIZATION-0002-v1.0.0.rst",
+      "bytes": 2579,
+      "sha256": "76a782f5b52223ee0164038bd19e600608f6de6850b704c7de4e7302de75730d"
+    },
+    {
+      "path": "../checkpoint/xpr-coord-0033-delta.tar.xz",
+      "bytes": 12893704,
+      "sha256": "8708c5eeda8b3e7ec0793c6fb49e4d99476c6e1f647f0e6001b0ac007255727c"
+    },
+    {
+      "path": "../authority/XPR-COORD-LOCAL-ENGINEERING-0001-v1.0.0.rst",
+      "bytes": 2859,
+      "sha256": "0c7354b479f1baac0ef418aa9562f9e8f1ecae0056c4edab1ef75886462d51e8"
+    },
+    {
+      "path": "../authority/checksums.sha256",
+      "bytes": 313,
+      "sha256": "2b82bddc8dff5fded61f48ccd76c18027f18310c388469668fc79d5ef99418ac"
+    },
+    {
+      "path": "../authority/integration-verification.json",
+      "bytes": 1175,
+      "sha256": "b6efafab50bf6ffa1f1653e11f0a57c765510f059f5a567c980c2b0f33b8a7ab"
+    },
+    {
+      "path": "../authority/xpr-coord-local-engineering-delta.bundle",
+      "bytes": 9049,
+      "sha256": "88cd3b66754baf989129194bc20ceff74ae52d246ba104a7e6a463519af7e359"
+    }
+  ],
+  "distributed_executables": [
+    {
+      "path": "XuperTV-Instalador.exe",
+      "bytes": 1519104,
+      "sha256": "71284c2f5ceda52d588fa412781320614706b7be4b92634681de010eef0f1c62"
+    },
+    {
+      "path": "XuperTV-Puente-PC.exe",
+      "bytes": 39424,
+      "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243"
+    }
+  ],
+  "decompilation": [
+    {
+      "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/assembly-identities.txt",
+      "bytes": 988,
+      "sha256": "7ee1d4856994d5167ea86156b3d84b59c7a5bd0f69f3ed3823f07dcb5681276d"
+    },
+    {
+      "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/bridge.cs",
+      "bytes": 38871,
+      "sha256": "1b02caca4267176b8bb85418ae7ddb2ed6bb909f29cb42d35ae083367bfc3b9e"
+    },
+    {
+      "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/bridge.il",
+      "bytes": 258415,
+      "sha256": "a122ccfd705d70ca5810908636f39f8771896d57c2eeec5235e0a727ed474473"
+    },
+    {
+      "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/bridge.types",
+      "bytes": 580,
+      "sha256": "ad0ca6ecd23e851a1084182073ce6060f3eb88f64716ad8c89c0cb1d5125ec9f"
+    },
+    {
+      "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/installer.cs",
+      "bytes": 35631,
+      "sha256": "b48bad71308e8703b4ba75a09d0d7a97bb23d63dbaa52f7926485d78c8f0544e"
+    },
+    {
+      "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/installer.il",
+      "bytes": 257829,
+      "sha256": "ce822cdabf866cc6f0762632bfc7fc6a30688bf7aa4442d747acc97fd4e2428d"
+    },
+    {
+      "path": ".agents/workspace/product-characterization/runs/worker-desktop-characterization-wave-two/decompilation/installer.types",
+      "bytes": 981,
+      "sha256": "51669e9468f19032598742ffa530d0ef0f53f0159c2d4ceef34d34d19a7991f3"
+    }
+  ],
+  "ilspy_final_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "compile_exit_codes": [
+    0,
+    0
+  ],
+  "compile_warnings": 0,
+  "deterministic_byte_equality": true,
+  "net48_output": {
+    "path": "../evidence/build/first/DesktopCharacterization.exe",
+    "bytes": 101888,
+    "sha256": "aebaa9f5fbd6a77a7a01c07ec595d495b5424477aab46be5edea1133b98a0f91"
+  },
+  "harness_output": {
+    "path": "../evidence/build/HarnessCharacterization.dll",
+    "bytes": 11776,
+    "sha256": "1d39fe40207ec6e09a941fd71850d37c98c2b7a866852d0bfaa62842c972933a"
+  },
+  "source_identities": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "preimage": {
+        "bytes": 46108,
+        "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+      },
+      "postimage": {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "bytes": 46857,
+        "sha256": "43824eb1ada64ae3693d588d1a1411c25d9d31a81b78decfc9058afa3c625a08"
+      }
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "preimage": {
+        "bytes": 67442,
+        "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+      },
+      "postimage": {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "bytes": 67442,
+        "sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733"
+      }
+    },
+    {
+      "path": "tests/desktop/BridgeCharacterization.cs",
+      "preimage": null,
+      "postimage": {
+        "path": "tests/desktop/BridgeCharacterization.cs",
+        "bytes": 5370,
+        "sha256": "c1bba39ea91f0e68084325d0456e8f19f4bc0c717adc7d272561508d5621cc62"
+      }
+    },
+    {
+      "path": "tests/desktop/CaseRunner.cs",
+      "preimage": null,
+      "postimage": {
+        "path": "tests/desktop/CaseRunner.cs",
+        "bytes": 2677,
+        "sha256": "76d3e63e099064531d6f4465193f5a26803fcc3056c4fb56de3dc37fa9a36993"
+      }
+    },
+    {
+      "path": "tests/desktop/DesktopCharacterization.cs",
+      "preimage": {
+        "bytes": 9010,
+        "sha256": "2c4b92878a0b4280c5abb30f3eb1cff8375ac640faecb5962b0d4fc0558af620"
+      },
+      "postimage": {
+        "path": "tests/desktop/DesktopCharacterization.cs",
+        "bytes": 8629,
+        "sha256": "7c830a0c7c310addc1fb2c5b632c07a90538f0060b3f036ea57a20ee2b6743e4"
+      }
+    },
+    {
+      "path": "tests/desktop/DesktopCharacterization.csproj",
+      "preimage": {
+        "bytes": 1089,
+        "sha256": "f027943e075997e8b119be092138d301cf25433d7991ea37766cd8668f23f1bc"
+      },
+      "postimage": {
+        "path": "tests/desktop/DesktopCharacterization.csproj",
+        "bytes": 1234,
+        "sha256": "8338f8340047d189d8d028c41a1fbb988b1e4056378e3fe112e0764c60a316a3"
+      }
+    },
+    {
+      "path": "tests/desktop/HarnessCharacterization.cs",
+      "preimage": null,
+      "postimage": {
+        "path": "tests/desktop/HarnessCharacterization.cs",
+        "bytes": 4382,
+        "sha256": "404fff58b538bf498faadb6cdb518e39e7ee1c1c482fc1d06fdb6b9022f0057a"
+      }
+    },
+    {
+      "path": "tests/desktop/PackageAdmissionTests.cs",
+      "preimage": {
+        "bytes": 8520,
+        "sha256": "1ed1cc05755ab34cd9bdb2ad11da032d9e2ebc21059fc79cac68a2c326864c7e"
+      },
+      "postimage": {
+        "path": "tests/desktop/PackageAdmissionTests.cs",
+        "bytes": 6817,
+        "sha256": "4996c532c58c0051c092a3419404ce01935ea88392da6a1f8ccee811d7a798a5"
+      }
+    },
+    {
+      "path": "tests/desktop/README.rst",
+      "preimage": {
+        "bytes": 6783,
+        "sha256": "ef34ceea2e404f89fc72b9047333e7dcbae28d75d710a75c95ab5849af99db53"
+      },
+      "postimage": {
+        "path": "tests/desktop/README.rst",
+        "bytes": 7981,
+        "sha256": "7a650e101d14720355f0676fe2a6570bb65ed7a4133966fea476ca3cbabb86c7"
+      }
+    }
+  ],
+  "fixture_count": 16,
+  "net48_runtime_available": false,
+  "native_execution": false,
+  "original_executables_executed": false,
+  "canonical_promoted": false
+}

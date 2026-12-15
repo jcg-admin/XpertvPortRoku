@@ -1,10 +1,10 @@
 Caracterización directa de Bridge e Installer
 ============================================
 
-Estado: ``COMPILED_NOT_EXECUTED``. La suite completa de 30 casos
-(incluida la corrección NOT_RUN individual) compila contra net48 con
-Roslyn 4.11.0; todavía no hay resultados de
-ejecución Desktop. No constituye un producto auxiliar.
+Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 48
+casos compila contra net48 con Roslyn 4.11.0; 48 NOT_RUN en ese runtime.
+Siete casos del arnés compartido pasan por separado en .NET 8 Linux,
+sin enlazar las fuentes del producto. No constituye ejecución Desktop.
 
 Las dos fuentes C# del producto se enlazan como entradas de compilación.
 No se copian ni se reimplementan sus métodos. Un punto de entrada de
@@ -41,8 +41,8 @@ La directriz XPR-COORD-LOCAL-ENGINEERING-0001 permite la ingeniería local
 sin admisión de publicación BLD07. El SDK Linux 8.0.428 y las referencias
 net48 1.0.3 se recuperaron y verificaron desde Library. La compilación
 cruzada se realizó directamente con Roslyn, sin restauración remota,
-mediante el punto de entrada DesktopCharacterization y las cuatro
-fuentes enlazadas. Dos compilaciones generaron bytes idénticos.
+mediante el punto de entrada DesktopCharacterization y las fuentes
+productivas y de prueba enlazadas. Dos compilaciones generaron bytes idénticos.
 
 Para reproducir la compilación desde la raíz del repositorio en Bash::
 
@@ -65,8 +65,7 @@ Para reproducir la compilación desde la raíz del repositorio en Bash::
       -langversion:5 -debug- -optimize+ \
       -main:XpertvPortRoku.Tests.DesktopCharacterization \
       "-out:$out/DesktopCharacterization.exe" "${assemblies[@]}" \
-      tests/desktop/DesktopCharacterization.cs \
-      tests/desktop/PackageAdmissionTests.cs \
+      tests/desktop/*.cs \
       "$channel/installer/XuperTvBridge.cs" \
       "$channel/installer/XuperTvInstaller.cs"
 
@@ -115,7 +114,7 @@ constituyen expectativas, no resultados observados.
 
 El ejecutable requiere un argumento: ruta absoluta de un directorio
 privado que contenga los 16 ZIP originales de inc-0018. Sin el argumento
-la suite informa NOT_RUN para los casos ZIP y devuelve 2 si los demás
+la suite informa un NOT_RUN por cada uno de los 16 casos ZIP y devuelve 2 si los demás
 casos pasan (1 si fallan). Los ZIP se conservan fuera del árbol de trabajo en esta ejecución;
 se recuperan desde la genealogía privada verificada de Worker-02.
 El código de salida cero sólo es posible si se ejecutan todos los
@@ -127,3 +126,25 @@ cuando existe una falla; en su ausencia, cualquier NOT_RUN produce 2.
 Se mantiene la revalidación de publicación provisional como propuesta
 pendiente de un contrato ejecutable de concurrencia. No se confunde la
 segunda comprobación de vigencia con una publicación atómica.
+
+Oleada CHARACTERIZATION-0002
+---------------------------
+
+Los 30 casos precedentes se conservan; se añaden once casos productivos
+y siete del arnés. CaseRunner comparte la lectura de fixtures, las salidas
+y la precedencia de códigos con el ejecutor net48 y el arnés net8.0.
+Las pruebas de denegación de lectura y excepción del consumidor usan
+inyección controlada; una prueba adicional net48 llama al método real
+UpdateManifestVersion y verifica FAIL ante su excepción.
+
+Bridge extrae predicados de propiedad y tiempo y el generador de
+argumentos de encoder de sus rutas reales; no se cambia el algoritmo,
+los bloqueos ni el comportamiento AMF reservado. El caso de clasificación
+invoca ClassifyAudioTrack y conserva el índice de pista. Se añade el
+vector CRC estándar de Installer, sin modificar la admisión.
+
+Consultar el expediente de esta oleada para las identidades de fuentes
+pre/post, la decompilación, comandos y resultados por runtime. Los hashes
+de referencia de la primera sección corresponden al AS-IS original, no
+a la nueva versión de Bridge. No se acredita equivalencia con los EXE
+distribuidos ni ejecución de sesiones, FFmpeg, instalación u OTA.

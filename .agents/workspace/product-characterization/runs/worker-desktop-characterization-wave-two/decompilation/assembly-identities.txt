@@ -1,0 +1,21 @@
+XuperTV-Puente-PC.exe
+Assembly=XuperTV-Puente-PC, Version=0.0.0.0
+MVID=53ca9e99-de82-4f98-b658-93d3ba4ee187
+Machine=I386; Magic=PE32; CLR flags=ILOnly; Metadata=v4.0.30319
+Methods=76; Types=14
+mscorlib, Version=4.0.0.0, Token=B77A5C561934E089
+System.Windows.Forms, Version=4.0.0.0, Token=B77A5C561934E089
+System, Version=4.0.0.0, Token=B77A5C561934E089
+System.Drawing, Version=4.0.0.0, Token=B03F5F7F11D50A3A
+System.Web.Extensions, Version=4.0.0.0, Token=31BF3856AD364E35
+XuperTV-Instalador.exe
+Assembly=XuperTV-Instalador, Version=0.0.0.0
+MVID=46206dbf-dcdb-4670-b3bb-cc6a65d44b46
+Machine=I386; Magic=PE32; CLR flags=ILOnly; Metadata=v4.0.30319
+Methods=88; Types=18
+mscorlib, Version=4.0.0.0, Token=B77A5C561934E089
+System.Windows.Forms, Version=4.0.0.0, Token=B77A5C561934E089
+System.Drawing, Version=4.0.0.0, Token=B03F5F7F11D50A3A
+System.Xml, Version=4.0.0.0, Token=B77A5C561934E089
+System, Version=4.0.0.0, Token=B77A5C561934E089
+System.Core, Version=4.0.0.0, Token=B77A5C561934E089
