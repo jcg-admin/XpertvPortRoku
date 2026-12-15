@@ -1,0 +1,11 @@
+--- a/doc/architecture/transports.rst
++++ b/doc/architecture/transports.rst
+@@ -138,0 +139,8 @@
++
++
++Cualificación discriminante XPR-TSK-ASIS-Q03-04
++-----------------------------------------------
++
++Baseline AS-IS y candidato: 428 filas registradas y 426 observadas, +171/-173. Hay 129 pares compatibles con desplazamiento, 12 altas y nueve bajas de firma no emparejada, y 30 altas y 35 bajas ambiguas. 128 pares tienen correspondencia de línea fuente de origen. No regenerar el catálogo sin adjudicación.
++
++Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json``. Adjudicación pendiente.

@@ -1,0 +1,67 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-04",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0003",
+  "parent": {
+    "reference": "worker-03-as-is-0002-private-candidate",
+    "head": "a5b8efded65348ec329f081439936238978c515d",
+    "tree": "eb3d41664a9a33b2d61db481e29c80a91410992d"
+  },
+  "files": [
+    {
+      "path": "artifact-search-new.json",
+      "size_bytes": 17554,
+      "sha256": "deb1be305b28a519007cd33c82f352d34f29ef26ffe70667059d532eded1e154"
+    },
+    {
+      "path": "artifact_search_new.py",
+      "size_bytes": 6539,
+      "sha256": "9f2d6793c005e3fc4b85a366734a465bbfe3e654ed4543dcf5ea888c3dfac681"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 5738,
+      "sha256": "8d13fa329e44446cdc8096d4a86e7c1f8100cede37aa1c11d9e825e6673729c3"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 4905,
+      "sha256": "2b8718b30fed71e9b29db467bf30e737d927ff54094096da5975b1e35ce767be"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 2416,
+      "sha256": "a819f834fa5d07100dff08706c634f657c8955773058a9f9143cd96605ee0a0a"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1221,
+      "sha256": "db30a0dca96b3c3ced49322266ce14b5f27b87369d14989733a576c8914d2d1d"
+    },
+    {
+      "path": "patches/doc__engineering__provenance.rst.patch",
+      "size_bytes": 653,
+      "sha256": "d48ac54b4a6ea33bcbb976561f0b757164302caa19afef92140c9d90d57986a3"
+    },
+    {
+      "path": "patches/doc__engineering__rebuild.rst.patch",
+      "size_bytes": 597,
+      "sha256": "c6bb3dfa441d373bcccfbd1fb2e3ae8123da5b4f419657e797f24ad411b6d29d"
+    },
+    {
+      "path": "patches/doc__quality__qualification-register.rst.patch",
+      "size_bytes": 596,
+      "sha256": "59c8f6f4d34ff3c069d1f71ae5f01215e4fbf8b0683d96f94c683ede06f32320"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 880,
+      "sha256": "97d3ed0af035e805511d4e3c72fdcbe21820ae66c5df57e1b681bdb0114fdd2f"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 367,
+      "sha256": "022f7bfa888e83ff98000ce808740448ac0c1c8bbea355db87b0a486eaa8bfbe"
+    }
+  ]
+}

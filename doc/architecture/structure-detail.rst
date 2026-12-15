@@ -82,3 +82,11 @@ Cualificación residual XPR-TSK-ASIS-Q03-03
 En coord-0031 (21c9c8415432e9fa060618cd4348eec351a61644), la captura estructural versionada tiene 8704 filas y la observación de sólo lectura 8755; 2069 filas nuevas y 2018 retiradas afectan cuatro rutas. Se conserva el rechazo del oráculo. En el padre privado 6bfe2e27 las 8701 filas coinciden. No se atribuye el resultado al baseline 561b6bd no materializado.
 
 Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q03-04
+-----------------------------------------------
+
+Baseline AS-IS 561b6bd y candidato c41db008: 8,704 filas registradas, 8,875 observadas, +2,457/-2,286. Clasificación: 1,297 pares únicos compatibles con desplazamiento; 169 altas y tres bajas de firma léxica no emparejada; 991 altas y 986 bajas ambiguas. Se confirmó correspondencia de línea de origen para 1,273 pares. No implica equivalencia funcional.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json``. Adjudicación pendiente.

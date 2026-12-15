@@ -1,0 +1,98 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-04",
+  "reference": {
+    "head": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+    "tree": "fbefdfbeaadbf23f85701c89d44a6a24748a72ed"
+  },
+  "impacts": [
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se alteró el cierre de dependencias ni las identidades fijadas."
+    },
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "preimage_sha256": "83152b601c7b32c0b96c21f4ecc5dee9b29901b2901d7e8084d3748685bbecee",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__engineering__build-engineering.rst.patch",
+      "patch_sha256": "a659c5f19b1fbbd7310b5682a209d9d39c907da93d958121b70f3758b47d0aeb",
+      "postimage_sha256": "3239e4fd7624c624718205418b5cc7b34a9d7f70d1652b50fd3769d80d777020",
+      "postimage_size_bytes": 23002,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes"
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se ejecutaron builds ni cambió el procedimiento de construcción."
+    },
+    {
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se recibieron distribuciones ni se inspeccionaron nuevos avisos."
+    },
+    {
+      "path": "doc/engineering/diagrams/build.puml",
+      "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se activó ni alteró el flujo de construcción documentado."
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambió ningún perfil operativo ni se adjudicó otro."
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "40021dd0b64ef75fef54afdb151489b8d23382e05e436c8b1e3dee69b24098dc",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__engineering__package-admission.rst.patch",
+      "patch_sha256": "32ada9d5059c3988617be3ab0bb8483f7542721fe5048f6cca08a77c720ec453",
+      "postimage_sha256": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+      "postimage_size_bytes": 3291,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes"
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hubo nuevo original, instalación o modificación de herramientas."
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "3f7f43badc5c89c783368906a489c506225ca15617f96381038ff5408646e927",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__quality__recovery-verification.rst.patch",
+      "patch_sha256": "b41a2dcdff066f17148fff76c1751076f915aad4c7984112074a9f52fc1029cc",
+      "postimage_sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+      "postimage_size_bytes": 7574,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes"
+    },
+    {
+      "path": "doc/standards/configuration-management.rst",
+      "preimage_sha256": "6b87f34ec256d052cb06f8dcc05dc566c89545fc121a0a0bddae052f802655f5",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modificaron autoridades, configuración ni locks."
+    },
+    {
+      "path": "doc/standards/workspace-evolution-detail.rst",
+      "preimage_sha256": "b4a214d30e7480de1839aa601c8b4acb1258534397087826d46385f1daeed4be",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Se conserva la política vigente y su rechazo; no se modifica el manifiesto global."
+    }
+  ]
+}

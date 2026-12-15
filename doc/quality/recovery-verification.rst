@@ -128,3 +128,11 @@ Cualificación residual XPR-TSK-ASIS-Q01-03
 La custodia experimental del payload se comprobó con archivos sintéticos, ejecutor doble y control adicional de efectos. No se observó ejecución externa ni residuo temporal; el destino parcial sólo se conservó dentro del fixture y no recibió registro de finalización. El guard Python no es una frontera de seguridad general del anfitrión.
 
 Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q01-04
+-----------------------------------------------
+
+Los seis contratos restantes de staging conservan los oráculos de rechazo de adjudicación, destino, licencia e instantánea. La ausencia de una interfaz interna autónoma es estructural y no una frontera de seguridad Python. No acredita rollback ni TOCTOU integral.
+
+Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json``. Adjudicación pendiente.

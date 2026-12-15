@@ -1,0 +1,11 @@
+--- a/doc/quality/quality-detail.rst
++++ b/doc/quality/quality-detail.rst
+@@ -95,0 +96,8 @@
++
++
++Cualificación discriminante XPR-TSK-ASIS-Q03-04
++-----------------------------------------------
++
++La comparación de catálogos sobre baseline auténtico y candidato recuperado produce las mismas filas observadas y discrepancias. Se verificaron controles negativos de cardinalidad igual y contenido distinto, desplazamiento y ambigüedad. Cuatro casos de un modelo puro legacy conservan precedencia de rechazo sin exportaciones ni ejecución de contratos completos.
++
++Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json``. Adjudicación pendiente.

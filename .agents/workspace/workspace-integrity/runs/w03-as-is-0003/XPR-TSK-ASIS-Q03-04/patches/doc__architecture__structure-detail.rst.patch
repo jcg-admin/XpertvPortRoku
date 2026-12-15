@@ -1,0 +1,11 @@
+--- a/doc/architecture/structure-detail.rst
++++ b/doc/architecture/structure-detail.rst
+@@ -84,0 +85,8 @@
++
++
++Cualificación discriminante XPR-TSK-ASIS-Q03-04
++-----------------------------------------------
++
++Baseline AS-IS 561b6bd y candidato c41db008: 8,704 filas registradas, 8,875 observadas, +2,457/-2,286. Clasificación: 1,297 pares únicos compatibles con desplazamiento; 169 altas y tres bajas de firma léxica no emparejada; 991 altas y 986 bajas ambiguas. Se confirmó correspondencia de línea de origen para 1,273 pares. No implica equivalencia funcional.
++
++Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json``. Adjudicación pendiente.

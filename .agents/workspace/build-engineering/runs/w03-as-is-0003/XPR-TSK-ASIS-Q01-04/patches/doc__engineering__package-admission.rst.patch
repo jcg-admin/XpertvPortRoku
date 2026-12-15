@@ -1,0 +1,11 @@
+--- a/doc/engineering/package-admission.rst
++++ b/doc/engineering/package-admission.rst
+@@ -46,0 +47,8 @@
++
++
++Cualificación discriminante XPR-TSK-ASIS-Q01-04
++-----------------------------------------------
++
++La CLI verifica la huella externa del documento mediante ``load_approval``; la API directa recibe una estructura del llamador. El modelo puro distingue identidad esperada independiente, identidad de bytes y vinculación al inventario. Tres fallas RED y cinco pruebas GREEN del modelo no constituyen una fuente institucional de autorización.
++
++Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json``. Adjudicación pendiente.

@@ -1,0 +1,10 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-04",
+  "state_schema": "PASS",
+  "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "preimages_verified": 13,
+  "patches_verified": 4,
+  "scope_verified": true,
+  "authority_and_sources": "verified preflight; independent adjudication pending",
+  "status": "candidate_evidence_ready_with_conditions"
+}

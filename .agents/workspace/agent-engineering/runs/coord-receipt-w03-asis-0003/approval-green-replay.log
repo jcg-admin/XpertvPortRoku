@@ -1,0 +1,10 @@
+test_ambiguous_document (__main__.Contract.test_ambiguous_document) ... ok
+test_matching_identity (__main__.Contract.test_matching_identity) ... ok
+test_missing_independent_digest (__main__.Contract.test_missing_independent_digest) ... ok
+test_substituted_approval (__main__.Contract.test_substituted_approval) ... ok
+test_wrong_inventory (__main__.Contract.test_wrong_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

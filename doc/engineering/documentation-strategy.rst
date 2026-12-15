@@ -101,3 +101,11 @@ Cualificación residual XPR-TSK-ASIS-Q03-03
 Se conciliaron las 30 entradas X02 prioritarias y 29 ruedas con uv.lock. Se conservan separadas 13 fuentes PlantUML históricas, 33 candidatas anteriores y los tres archivos PlantUML incluidos en el contexto actualizado. No se declara identidad actual de las restantes fuentes sin comprobación. Continúan pendientes transferencia material, licencia, autoridad de ejecución, renders y construcción Sphinx.
 
 Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q03-04
+-----------------------------------------------
+
+Se verificaron las 33 fuentes PlantUML actuales contra el contexto y Git de Coordinación; ocho difieren de ASIS-0001, todas conservan un delimitador inicial y final. Separar 13 fixtures históricos de las poblaciones candidatas. Recepción exacta, licencia y autoridad de operación siguen siendo precondiciones de render y Sphinx.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json``. Adjudicación pendiente.

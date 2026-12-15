@@ -1,0 +1,613 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-04",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0003",
+  "private_parent": {
+    "reference": "worker-03-as-is-0002-private-candidate",
+    "head": "a5b8efded65348ec329f081439936238978c515d",
+    "tree": "eb3d41664a9a33b2d61db481e29c80a91410992d"
+  },
+  "reference": {
+    "head": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+    "tree": "fbefdfbeaadbf23f85701c89d44a6a24748a72ed"
+  },
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "workflow": {
+    "control": "XPR-COORD-SCHEMA-WORKFLOW-0001",
+    "schema_version": "0.2.0",
+    "serialized_workflow_version": "0.1.0",
+    "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+    "definition_version": "0.1.1",
+    "definition_sha256": "ed453d8419b14b6a096142298b8839b5c0260ab03dc4dfb26e6d66bd59f66ab9",
+    "semantic_compatibility": "not adjudicated"
+  },
+  "runtime": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "commands": [
+    "python -B catalog_discriminant.py WORK",
+    "python -B catalog_line_provenance.py WORK",
+    "Python standard-library SHA-256, delimiter and tomllib comparisons recorded in documentary-readiness.json"
+  ],
+  "summary": "Baseline AS-IS y candidato común: estructura 8,704/8,875 (+2,457/-2,286), transportes 428/426 (+171/-173). Las dos poblaciones observadas coinciden. Se distinguen pares de firma única compatibles con desplazamiento, firmas no emparejadas y ambigüedad. Se verificó correspondencia de líneas de origen en 1,273/1,297 y 128/129 pares respectivamente; no se afirma equivalencia dinámica. Las 33 fuentes PlantUML actuales coinciden con el contexto, ocho cambiaron frente a ASIS-0001; se conservan 13 históricas. No hubo render, instalación o construcción Sphinx.",
+  "scope": "AS_IS_ISOLATED_DISCRIMINANT_QUALIFICATION_ONLY",
+  "prior_adjudication": "not repeated; prior evidence retained",
+  "negative_and_limit": [
+    "Catálogos desactualizados; no se regeneraron ni modificaron oráculos.",
+    "Dos fallas legacy conservadas; cuatro pruebas del modelo puro no equivalen a activación.",
+    "X02: 30 originales prioritarios, seis avisos exactos pendientes y transferencia exclusivamente de Coordinación.",
+    "Admisión BLD07 y evaluación independiente pendientes."
+  ],
+  "source_identities_verified": 38,
+  "preimages_verified": 13,
+  "catalogs": [
+    {
+      "recorded_rows": 8704,
+      "observed_rows": 8875,
+      "added_rows": 2457,
+      "removed_rows": 2286,
+      "content_equal": false,
+      "classification": {
+        "unique_locator_shift_compatible": {
+          "added": 1297,
+          "removed": 1297,
+          "groups": 1297
+        },
+        "unmatched_lexical_signature": {
+          "added": 169,
+          "removed": 3,
+          "groups": 96
+        },
+        "ambiguous_lexical_pairing": {
+          "added": 991,
+          "removed": 986,
+          "groups": 359
+        }
+      },
+      "per_file": {
+        "components/5ac93.brs": {
+          "added": 1934,
+          "removed": 1888
+        },
+        "components/Tasks/TsAudioProxy.brs": {
+          "added": 87,
+          "removed": 85
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "added": 46,
+          "removed": 44
+        },
+        "components/VideoPlayer.xml": {
+          "added": 3,
+          "removed": 3
+        },
+        "installer/XuperTvBridge.cs": {
+          "added": 124,
+          "removed": 121
+        },
+        "installer/XuperTvInstaller.cs": {
+          "added": 263,
+          "removed": 145
+        }
+      },
+      "per_relation": {
+        "routine": {
+          "added": 202,
+          "removed": 182
+        },
+        "call": {
+          "added": 787,
+          "removed": 687
+        },
+        "state": {
+          "added": 1108,
+          "removed": 1074
+        },
+        "create": {
+          "added": 28,
+          "removed": 28
+        },
+        "external-or-unknown": {
+          "added": 257,
+          "removed": 247
+        },
+        "instantiate": {
+          "added": 13,
+          "removed": 13
+        },
+        "timer": {
+          "added": 3,
+          "removed": 3
+        },
+        "callback": {
+          "added": 45,
+          "removed": 45
+        },
+        "duplicate": {
+          "added": 1,
+          "removed": 1
+        },
+        "interface": {
+          "added": 3,
+          "removed": 3
+        },
+        "event": {
+          "added": 2,
+          "removed": 2
+        },
+        "class": {
+          "added": 3,
+          "removed": 0
+        },
+        "entry": {
+          "added": 1,
+          "removed": 1
+        },
+        "member": {
+          "added": 3,
+          "removed": 0
+        },
+        "no-static-caller": {
+          "added": 1,
+          "removed": 0
+        }
+      },
+      "revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "tool_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+      "recorded_sha256": "52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d",
+      "catalog_last_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+      "tool": "structure",
+      "scope": "baseline",
+      "observed_sha256": "7c414d37fe1d5d82ea14cdb08103ada38b539599b07962bc0d42d6a7ce735b20",
+      "byte_equal": false
+    },
+    {
+      "recorded_rows": 428,
+      "observed_rows": 426,
+      "added_rows": 171,
+      "removed_rows": 173,
+      "content_equal": false,
+      "classification": {
+        "ambiguous_lexical_pairing": {
+          "added": 30,
+          "removed": 35,
+          "groups": 15
+        },
+        "unique_locator_shift_compatible": {
+          "added": 129,
+          "removed": 129,
+          "groups": 129
+        },
+        "unmatched_lexical_signature": {
+          "added": 12,
+          "removed": 9,
+          "groups": 14
+        }
+      },
+      "per_file": {
+        "components/5ac93.brs": {
+          "added": 67,
+          "removed": 67
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "added": 8,
+          "removed": 8
+        },
+        "installer/XuperTvBridge.cs": {
+          "added": 28,
+          "removed": 28
+        },
+        "installer/XuperTvInstaller.cs": {
+          "added": 68,
+          "removed": 70
+        }
+      },
+      "per_relation": {
+        "tiempo": {
+          "added": 21,
+          "removed": 23
+        },
+        "control": {
+          "added": 51,
+          "removed": 51
+        },
+        "crear": {
+          "added": 26,
+          "removed": 27
+        },
+        "confianza": {
+          "added": 4,
+          "removed": 4
+        },
+        "cerrar": {
+          "added": 11,
+          "removed": 12
+        },
+        "cliente": {
+          "added": 14,
+          "removed": 16
+        },
+        "flujo": {
+          "added": 12,
+          "removed": 12
+        },
+        "retirar": {
+          "added": 4,
+          "removed": 4
+        },
+        "alcance": {
+          "added": 28,
+          "removed": 24
+        }
+      },
+      "revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "tool_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+      "recorded_sha256": "dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03",
+      "catalog_last_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+      "tool": "transports",
+      "scope": "baseline",
+      "observed_sha256": "02b9215163bf0ffb7709a337bd7ef0c701cb200ccb39233e6c3172b26fe00ff4",
+      "byte_equal": false
+    },
+    {
+      "recorded_rows": 8704,
+      "observed_rows": 8875,
+      "added_rows": 2457,
+      "removed_rows": 2286,
+      "content_equal": false,
+      "classification": {
+        "unique_locator_shift_compatible": {
+          "added": 1297,
+          "removed": 1297,
+          "groups": 1297
+        },
+        "unmatched_lexical_signature": {
+          "added": 169,
+          "removed": 3,
+          "groups": 96
+        },
+        "ambiguous_lexical_pairing": {
+          "added": 991,
+          "removed": 986,
+          "groups": 359
+        }
+      },
+      "per_file": {
+        "components/5ac93.brs": {
+          "added": 1934,
+          "removed": 1888
+        },
+        "components/Tasks/TsAudioProxy.brs": {
+          "added": 87,
+          "removed": 85
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "added": 46,
+          "removed": 44
+        },
+        "components/VideoPlayer.xml": {
+          "added": 3,
+          "removed": 3
+        },
+        "installer/XuperTvBridge.cs": {
+          "added": 124,
+          "removed": 121
+        },
+        "installer/XuperTvInstaller.cs": {
+          "added": 263,
+          "removed": 145
+        }
+      },
+      "per_relation": {
+        "routine": {
+          "added": 202,
+          "removed": 182
+        },
+        "call": {
+          "added": 787,
+          "removed": 687
+        },
+        "state": {
+          "added": 1108,
+          "removed": 1074
+        },
+        "create": {
+          "added": 28,
+          "removed": 28
+        },
+        "external-or-unknown": {
+          "added": 257,
+          "removed": 247
+        },
+        "instantiate": {
+          "added": 13,
+          "removed": 13
+        },
+        "timer": {
+          "added": 3,
+          "removed": 3
+        },
+        "callback": {
+          "added": 45,
+          "removed": 45
+        },
+        "duplicate": {
+          "added": 1,
+          "removed": 1
+        },
+        "interface": {
+          "added": 3,
+          "removed": 3
+        },
+        "event": {
+          "added": 2,
+          "removed": 2
+        },
+        "class": {
+          "added": 3,
+          "removed": 0
+        },
+        "entry": {
+          "added": 1,
+          "removed": 1
+        },
+        "member": {
+          "added": 3,
+          "removed": 0
+        },
+        "no-static-caller": {
+          "added": 1,
+          "removed": 0
+        }
+      },
+      "revision": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "tool_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+      "recorded_sha256": "52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d",
+      "catalog_last_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+      "tool": "structure",
+      "scope": "reference",
+      "observed_sha256": "7c414d37fe1d5d82ea14cdb08103ada38b539599b07962bc0d42d6a7ce735b20",
+      "byte_equal": false
+    },
+    {
+      "recorded_rows": 428,
+      "observed_rows": 426,
+      "added_rows": 171,
+      "removed_rows": 173,
+      "content_equal": false,
+      "classification": {
+        "ambiguous_lexical_pairing": {
+          "added": 30,
+          "removed": 35,
+          "groups": 15
+        },
+        "unique_locator_shift_compatible": {
+          "added": 129,
+          "removed": 129,
+          "groups": 129
+        },
+        "unmatched_lexical_signature": {
+          "added": 12,
+          "removed": 9,
+          "groups": 14
+        }
+      },
+      "per_file": {
+        "components/5ac93.brs": {
+          "added": 67,
+          "removed": 67
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "added": 8,
+          "removed": 8
+        },
+        "installer/XuperTvBridge.cs": {
+          "added": 28,
+          "removed": 28
+        },
+        "installer/XuperTvInstaller.cs": {
+          "added": 68,
+          "removed": 70
+        }
+      },
+      "per_relation": {
+        "tiempo": {
+          "added": 21,
+          "removed": 23
+        },
+        "control": {
+          "added": 51,
+          "removed": 51
+        },
+        "crear": {
+          "added": 26,
+          "removed": 27
+        },
+        "confianza": {
+          "added": 4,
+          "removed": 4
+        },
+        "cerrar": {
+          "added": 11,
+          "removed": 12
+        },
+        "cliente": {
+          "added": 14,
+          "removed": 16
+        },
+        "flujo": {
+          "added": 12,
+          "removed": 12
+        },
+        "retirar": {
+          "added": 4,
+          "removed": 4
+        },
+        "alcance": {
+          "added": 28,
+          "removed": 24
+        }
+      },
+      "revision": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "tool_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+      "recorded_sha256": "dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03",
+      "catalog_last_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+      "tool": "transports",
+      "scope": "reference",
+      "observed_sha256": "02b9215163bf0ffb7709a337bd7ef0c701cb200ccb39233e6c3172b26fe00ff4",
+      "byte_equal": false
+    },
+    {
+      "recorded_rows": 8875,
+      "observed_rows": 8875,
+      "added_rows": 0,
+      "removed_rows": 0,
+      "content_equal": true,
+      "classification": {},
+      "per_file": {},
+      "per_relation": {},
+      "tool": "structure",
+      "scope": "baseline_vs_candidate_observed"
+    },
+    {
+      "recorded_rows": 426,
+      "observed_rows": 426,
+      "added_rows": 0,
+      "removed_rows": 0,
+      "content_equal": true,
+      "classification": {},
+      "per_file": {},
+      "per_relation": {},
+      "tool": "transports",
+      "scope": "baseline_vs_candidate_observed"
+    }
+  ],
+  "line_provenance": [
+    {
+      "tool": "structure",
+      "recorded_catalog_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "source_provenance": {
+        "components/5ac93.brs": {
+          "record_source_sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+          "observed_source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "identical": false
+        },
+        "components/Tasks/TsAudioProxy.brs": {
+          "record_source_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+          "observed_source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+          "identical": false
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "record_source_sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+          "observed_source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+          "identical": false
+        },
+        "components/VideoPlayer.xml": {
+          "record_source_sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+          "observed_source_sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+          "identical": true
+        },
+        "installer/XuperTvBridge.cs": {
+          "record_source_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+          "observed_source_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "identical": false
+        },
+        "installer/XuperTvInstaller.cs": {
+          "record_source_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+          "observed_source_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+          "identical": false
+        }
+      },
+      "pair_counts": {
+        "source_exact_line_mapping": 1273,
+        "target_not_applicable": 937,
+        "target_exact_line_mapping": 356,
+        "lexical_only_or_unmapped": 24,
+        "target_unresolved_target_mapping": 4
+      },
+      "limit": "SequenceMatcher establishes exact matching line blocks, not identity of dynamic behavior; repeated lines may align non-uniquely."
+    },
+    {
+      "tool": "transports",
+      "recorded_catalog_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+      "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+      "source_provenance": {
+        "components/5ac93.brs": {
+          "record_source_sha256": "c5a1274f04b6f76c196848eaac9f0aad60439d6759cf72f457464ac82d4de7a9",
+          "observed_source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+          "identical": false
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "record_source_sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+          "observed_source_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+          "identical": false
+        },
+        "installer/XuperTvBridge.cs": {
+          "record_source_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+          "observed_source_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+          "identical": false
+        },
+        "installer/XuperTvInstaller.cs": {
+          "record_source_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+          "observed_source_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+          "identical": false
+        }
+      },
+      "pair_counts": {
+        "source_exact_line_mapping": 128,
+        "target_not_applicable": 129,
+        "lexical_only_or_unmapped": 1
+      },
+      "limit": "SequenceMatcher establishes exact matching line blocks, not identity of dynamic behavior; repeated lines may align non-uniquely."
+    }
+  ],
+  "legacy": [
+    {
+      "env": {
+        "NODE_PATH": "synthetic"
+      },
+      "path_match": false,
+      "expected": "environment_denial",
+      "observed": "environment_denial"
+    },
+    {
+      "env": {
+        "NODE_OPTIONS": "synthetic"
+      },
+      "path_match": false,
+      "expected": "environment_denial",
+      "observed": "environment_denial"
+    },
+    {
+      "env": {},
+      "path_match": false,
+      "expected": "path_denial",
+      "observed": "path_denial"
+    },
+    {
+      "env": {},
+      "path_match": true,
+      "expected": "model_pass_only",
+      "observed": "model_pass_only"
+    }
+  ],
+  "negative_controls": {
+    "equal_count_different_content": "PASS",
+    "unique_shift": "PASS",
+    "ambiguous_pairing": "PASS"
+  },
+  "uml_current": 33,
+  "uml_previous": 33,
+  "uml_historic": 13,
+  "uml_changed": [
+    "doc/architecture/diagrams/as-is-build-install.puml",
+    "doc/architecture/diagrams/as-is-playback-sequence.puml",
+    "doc/architecture/diagrams/as-is-process-boundaries.puml",
+    "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+    "doc/architecture/diagrams/as-is-vod-state.puml",
+    "doc/architecture/diagrams/bridge-flow.puml",
+    "doc/architecture/diagrams/installer-flow.puml",
+    "doc/quality/diagrams/desktop-check.puml"
+  ],
+  "priority_originals": 30,
+  "notices_pending": 6
+}

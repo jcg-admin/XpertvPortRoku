@@ -1,0 +1,37 @@
+test_ambiguous_document (__main__.Contract.test_ambiguous_document) ... FAIL
+test_matching_identity (__main__.Contract.test_matching_identity) ... ok
+test_missing_independent_digest (__main__.Contract.test_missing_independent_digest) ... FAIL
+test_substituted_approval (__main__.Contract.test_substituted_approval) ... FAIL
+test_wrong_inventory (__main__.Contract.test_wrong_inventory) ... ok
+
+======================================================================
+FAIL: test_ambiguous_document (__main__.Contract.test_ambiguous_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0003-work/approval_model.py", line 51, in test_ambiguous_document
+    self.assertFalse(MODEL(raw, digest(raw), PLAN))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_independent_digest (__main__.Contract.test_missing_independent_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0003-work/approval_model.py", line 47, in test_missing_independent_digest
+    self.assertFalse(MODEL(RAW, None, PLAN))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_substituted_approval (__main__.Contract.test_substituted_approval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0003-work/approval_model.py", line 41, in test_substituted_approval
+    self.assertFalse(MODEL(REPLACED, EXPECTED, PLAN))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=3)

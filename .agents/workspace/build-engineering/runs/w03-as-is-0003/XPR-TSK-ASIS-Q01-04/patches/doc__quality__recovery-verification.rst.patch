@@ -1,0 +1,11 @@
+--- a/doc/quality/recovery-verification.rst
++++ b/doc/quality/recovery-verification.rst
+@@ -130,0 +131,8 @@
++
++
++Cualificación discriminante XPR-TSK-ASIS-Q01-04
++-----------------------------------------------
++
++Los seis contratos restantes de staging conservan los oráculos de rechazo de adjudicación, destino, licencia e instantánea. La ausencia de una interfaz interna autónoma es estructural y no una frontera de seguridad Python. No acredita rollback ni TOCTOU integral.
++
++Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json``. Adjudicación pendiente.

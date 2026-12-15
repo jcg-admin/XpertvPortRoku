@@ -44,3 +44,11 @@ Cualificación residual XPR-TSK-ASIS-Q01-03
 La cualificación residual distinguió CLI, API directa y check-only. La propuesta de staging único conserva limpieza ante fallo de sonda, rechazo de licencia pendiente y destino parcial sin profile.json. La API directa mantiene pendiente la procedencia independiente del dict de adjudicación. Las copias verificadas y la identidad del inventario no confieren permisos.
 
 Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q01-04
+-----------------------------------------------
+
+La CLI verifica la huella externa del documento mediante ``load_approval``; la API directa recibe una estructura del llamador. El modelo puro distingue identidad esperada independiente, identidad de bytes y vinculación al inventario. Tres fallas RED y cinco pruebas GREEN del modelo no constituyen una fuente institucional de autorización.
+
+Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json``. Adjudicación pendiente.

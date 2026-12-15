@@ -1,0 +1,11 @@
+--- a/doc/engineering/provenance.rst
++++ b/doc/engineering/provenance.rst
+@@ -123,0 +124,8 @@
++
++
++Cualificación discriminante XPR-TSK-ASIS-Q02-04
++-----------------------------------------------
++
++La referencia Git adicional permite acotar la búsqueda a 2,531 objetos nuevos, de los cuales 1,526 son blobs. Se inspeccionaron 797 miembros y no se obtuvieron candidatos por tamaño. Las cinco identidades históricas siguen sin localizarse dentro del alcance; no se concluye inexistencia universal.
++
++Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json``. Adjudicación pendiente.

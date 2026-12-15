@@ -1,0 +1,104 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-04",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0003",
+  "private_parent": {
+    "reference": "worker-03-as-is-0002-private-candidate",
+    "head": "a5b8efded65348ec329f081439936238978c515d",
+    "tree": "eb3d41664a9a33b2d61db481e29c80a91410992d"
+  },
+  "reference": {
+    "head": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+    "tree": "fbefdfbeaadbf23f85701c89d44a6a24748a72ed"
+  },
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "workflow": {
+    "control": "XPR-COORD-SCHEMA-WORKFLOW-0001",
+    "schema_version": "0.2.0",
+    "serialized_workflow_version": "0.1.0",
+    "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+    "definition_version": "0.1.1",
+    "definition_sha256": "ed453d8419b14b6a096142298b8839b5c0260ab03dc4dfb26e6d66bd59f66ab9",
+    "semantic_compatibility": "not adjudicated"
+  },
+  "runtime": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "commands": [
+    "python -B guarded_remaining.py WORK",
+    "python -B approval_model.py red",
+    "python -B approval_model.py green"
+  ],
+  "summary": "Los seis contratos restantes pasaron con guard adicional y datos sintéticos. El modelo puro produjo tres fallas RED y cinco pruebas GREEN. Exigir un digest esperado independiente es una precondición de procedencia, no una autoridad ni un cambio de API. La CLI llama a load_approval con la identidad esperada; provision directa recibe el dict. Se conserva la brecha y las definiciones CST01–CST07 pendientes.",
+  "scope": "AS_IS_ISOLATED_DISCRIMINANT_QUALIFICATION_ONLY",
+  "prior_adjudication": "not repeated; prior evidence retained",
+  "negative_and_limit": [
+    "Procedencia independiente de aprobación directa no localizada; no se autoriza por un dict.",
+    "CST01–CST07 permanecen sin definiciones auténticas.",
+    "Admisión BLD07 y evaluación independiente pendientes."
+  ],
+  "source_identities_verified": 38,
+  "preimages_verified": 11,
+  "modules": {
+    "acquire_x02.py": "3aa085ff04d080baedaa610cb709f02dc1836eb19ca654225dc9786d05893a04",
+    "offline_provision.py": "e543d6b51ac5611ae4566b9d9b9f9c7219d9f6a1a1e2b3c51742a2181f47f3e5",
+    "native_activation.py": "1e358e9c9ac912faa51153cb927d6d0473c0fcf037fa7976279d8254199c799b"
+  },
+  "expected_modules": {
+    "acquire_x02.py": "3aa085ff04d080baedaa610cb709f02dc1836eb19ca654225dc9786d05893a04",
+    "offline_provision.py": "e543d6b51ac5611ae4566b9d9b9f9c7219d9f6a1a1e2b3c51742a2181f47f3e5",
+    "native_activation.py": "1e358e9c9ac912faa51153cb927d6d0473c0fcf037fa7976279d8254199c799b"
+  },
+  "patches": [
+    {
+      "path": "research/worker03/inc-0013/negative-controls-proposal.patch",
+      "sha256": "2b9438f845721f841a6e4ddd28236152cfd04d62f097db855b98578f21b12327"
+    },
+    {
+      "path": "research/worker03/inc-0014/receiver-membership-proposal.patch",
+      "sha256": "84212da4e8f9956286e216a489c3995f2afe452a9069879b5d56ac15132afc37"
+    },
+    {
+      "path": "research/worker03/inc-0015/receipt-snapshot-proposal.patch",
+      "sha256": "4530640dd09f9b8b607f144cf6d1d41d48f340073838730c2f372ab163f25f1b"
+    },
+    {
+      "path": "research/worker03/inc-0016/strict-json-proposal.patch",
+      "sha256": "c96f2d3ffdfcbb1e044c1155c574281b77739d4b66c073a060fbb6e25e678ca5"
+    },
+    {
+      "path": "research/worker03/inc-0017/shared-inventory-snapshot-proposal.patch",
+      "sha256": "119a02e4af916e6c1ecf2ff22f108de73c52a41eb35b96694a152221c783a2c4"
+    },
+    {
+      "path": "research/worker03/inc-0018/direct-payload-custody-proposal.patch",
+      "sha256": "7edc8a363b70358579baf5f833bf7891ddb76541a2b5393b7f94dc22e9607684"
+    },
+    {
+      "path": "research/worker03/inc-0019/single-staging-proposal.patch",
+      "sha256": "f686b7c4c1e6bcb5a95375c4dee2ce7c92a8bdfa75844eb0049067667d359350"
+    }
+  ],
+  "guard_result": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "negative_controls": 3,
+    "blocked_events": 0,
+    "remaining_temporary_children": 0
+  },
+  "model_red": {
+    "tests": 5,
+    "failures": 3
+  },
+  "model_green": {
+    "tests": 5,
+    "failures": 0
+  },
+  "authority_limit": "Expected digest synthetic; no authenticated independent source for direct API located. The CLI load_approval is a separate boundary.",
+  "source_locators": {
+    "check_lot": 62,
+    "provision": 402,
+    "main": 527,
+    "load_approval_call": 537
+  },
+  "preflight_incident": "Initial verification of older context raised KeyError entries; corrected to recognize files/size_bytes; final all 444 entries verified. The six contracts ran after module and parent identities but before final combined manifest preflight completion. No repetition to hide the incident."
+}

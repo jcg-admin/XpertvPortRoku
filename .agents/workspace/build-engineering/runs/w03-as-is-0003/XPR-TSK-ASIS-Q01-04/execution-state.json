@@ -1,0 +1,59 @@
+{
+  "execution_id": "XPR-TSK-ASIS-Q01-04",
+  "pbi_id": "XPR-PBI-ASIS-Q01",
+  "plan_revision": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+  "base_revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "agent_id": "XPR-WORKER-03",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "step_id": "P01",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json"
+      ]
+    },
+    {
+      "step_id": "P02",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/findings.json"
+      ]
+    },
+    {
+      "step_id": "P03",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/documentation-impact.json"
+      ]
+    },
+    {
+      "step_id": "P04",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/qualification.rst"
+      ]
+    },
+    {
+      "step_id": "P05",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/verification.json"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json",
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/findings.json",
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/documentation-impact.json",
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/qualification.rst",
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/verification.json",
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/manifest.json"
+  ],
+  "blocker_refs": [
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/findings.json#/blockers/0",
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/findings.json#/blockers/1",
+    ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/findings.json#/blockers/2"
+  ]
+}

@@ -93,3 +93,11 @@ Cualificación residual XPR-TSK-ASIS-Q03-03
 Las dos fallas legacy históricas se preservan. Tres ensayos mínimos del guard de entorno sobre coord-0031 demostraron que NODE_PATH o NODE_OPTIONS heredados producen el rechazo previo de entorno; con entorno sintético limpio se alcanza el rechazo de resolución PATH. No se ejecutaron los contratos completos de activación, no se aplicaron exportaciones ni se alteraron los oráculos.
 
 Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q03-04
+-----------------------------------------------
+
+La comparación de catálogos sobre baseline auténtico y candidato recuperado produce las mismas filas observadas y discrepancias. Se verificaron controles negativos de cardinalidad igual y contenido distinto, desplazamiento y ambigüedad. Cuatro casos de un modelo puro legacy conservan precedencia de rechazo sin exportaciones ni ejecución de contratos completos.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json``. Adjudicación pendiente.

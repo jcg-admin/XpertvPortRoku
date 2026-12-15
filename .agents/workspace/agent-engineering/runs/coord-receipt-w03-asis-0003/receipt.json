@@ -1,0 +1,1240 @@
+{
+  "control": "XPR-COORD-RECEIPT-W03-ASIS-0003",
+  "version": "1.0.0",
+  "assignment": "XPR-W03-A0001",
+  "official_checkpoint": "worker-03-inc-0019",
+  "private_parent": "a5b8efded65348ec329f081439936238978c515d",
+  "private_head": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+  "private_tree": "735ee42ba7cc7c5ab07a17abe7c3ed71e1662a92",
+  "private_files": 1238,
+  "private_commits": 85,
+  "contexts": [
+    139,
+    86,
+    219
+  ],
+  "source_identities": 38,
+  "postimages": 43,
+  "manifest_entries": 40,
+  "states": 3,
+  "patches": [
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "original_preimage": "83152b601c7b32c0b96c21f4ecc5dee9b29901b2901d7e8084d3748685bbecee",
+      "worker_postimage": "3239e4fd7624c624718205418b5cc7b34a9d7f70d1652b50fd3769d80d777020",
+      "current_preimage": "83152b601c7b32c0b96c21f4ecc5dee9b29901b2901d7e8084d3748685bbecee",
+      "merged_postimage": "3239e4fd7624c624718205418b5cc7b34a9d7f70d1652b50fd3769d80d777020",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "original_preimage": "40021dd0b64ef75fef54afdb151489b8d23382e05e436c8b1e3dee69b24098dc",
+      "worker_postimage": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+      "current_preimage": "40021dd0b64ef75fef54afdb151489b8d23382e05e436c8b1e3dee69b24098dc",
+      "merged_postimage": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "original_preimage": "3f7f43badc5c89c783368906a489c506225ca15617f96381038ff5408646e927",
+      "worker_postimage": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+      "current_preimage": "3f7f43badc5c89c783368906a489c506225ca15617f96381038ff5408646e927",
+      "merged_postimage": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/engineering/provenance.rst",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "original_preimage": "09f1c93e402b34dc92a20f36f43182599c63af98f929b0383798efa5a33af4f7",
+      "worker_postimage": "e5b5e268f9c74514e936d7bc7d4c1fee923fe16d875e89d23e23d90a773fd2c8",
+      "current_preimage": "09f1c93e402b34dc92a20f36f43182599c63af98f929b0383798efa5a33af4f7",
+      "merged_postimage": "e5b5e268f9c74514e936d7bc7d4c1fee923fe16d875e89d23e23d90a773fd2c8",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/engineering/rebuild.rst",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "original_preimage": "e73f04fd620cb842754ce8c6a5f231688ec6d0a604f398c40e59cfd458f53419",
+      "worker_postimage": "241d217d90f76d741daa6383cc98f9f53d4d625e872dd40b6a7566e46b0c4ebf",
+      "current_preimage": "e73f04fd620cb842754ce8c6a5f231688ec6d0a604f398c40e59cfd458f53419",
+      "merged_postimage": "241d217d90f76d741daa6383cc98f9f53d4d625e872dd40b6a7566e46b0c4ebf",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "original_preimage": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "worker_postimage": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+      "current_preimage": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "merged_postimage": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/architecture/structure-detail.rst",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "original_preimage": "b34012926121215d886a90796e09c462554c1edfa38504086a34df7cc700ccff",
+      "worker_postimage": "e2cd66529179457c5802fa38a3b6823a9f3b040a228519bfdb7fd20713b9297c",
+      "current_preimage": "b34012926121215d886a90796e09c462554c1edfa38504086a34df7cc700ccff",
+      "merged_postimage": "e2cd66529179457c5802fa38a3b6823a9f3b040a228519bfdb7fd20713b9297c",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "original_preimage": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "worker_postimage": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "current_preimage": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "merged_postimage": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/engineering/documentation-strategy.rst",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "original_preimage": "54c40cd6c76a8545b91a26024163c04231338fbf31fe18a482ff0c61271ca259",
+      "worker_postimage": "e91fabec1bf6b792ecde204679217bd555e83364a812c806d4064490fffc344e",
+      "current_preimage": "54c40cd6c76a8545b91a26024163c04231338fbf31fe18a482ff0c61271ca259",
+      "merged_postimage": "e91fabec1bf6b792ecde204679217bd555e83364a812c806d4064490fffc344e",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/quality/quality-detail.rst",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "original_preimage": "483b4ccf988e5f0810eeee28f337597722f1cbf11a27ce7e7c22f2e629ce1e6a",
+      "worker_postimage": "e267795a2ec5cce4ec6b176854d79a97d828b6e6f48ef078655477a1c45f3ece",
+      "current_preimage": "483b4ccf988e5f0810eeee28f337597722f1cbf11a27ce7e7c22f2e629ce1e6a",
+      "merged_postimage": "e267795a2ec5cce4ec6b176854d79a97d828b6e6f48ef078655477a1c45f3ece",
+      "parallel_append": false
+    }
+  ],
+  "dispositions": [
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se alteró el cierre de dependencias ni las identidades fijadas.",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "preimage_sha256": "83152b601c7b32c0b96c21f4ecc5dee9b29901b2901d7e8084d3748685bbecee",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__engineering__build-engineering.rst.patch",
+      "patch_sha256": "a659c5f19b1fbbd7310b5682a209d9d39c907da93d958121b70f3758b47d0aeb",
+      "postimage_sha256": "3239e4fd7624c624718205418b5cc7b34a9d7f70d1652b50fd3769d80d777020",
+      "postimage_size_bytes": 23002,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se ejecutaron builds ni cambió el procedimiento de construcción.",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se recibieron distribuciones ni se inspeccionaron nuevos avisos.",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/diagrams/build.puml",
+      "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se activó ni alteró el flujo de construcción documentado.",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambió ningún perfil operativo ni se adjudicó otro.",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "40021dd0b64ef75fef54afdb151489b8d23382e05e436c8b1e3dee69b24098dc",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__engineering__package-admission.rst.patch",
+      "patch_sha256": "32ada9d5059c3988617be3ab0bb8483f7542721fe5048f6cca08a77c720ec453",
+      "postimage_sha256": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+      "postimage_size_bytes": 3291,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hubo nuevo original, instalación o modificación de herramientas.",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "3f7f43badc5c89c783368906a489c506225ca15617f96381038ff5408646e927",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__quality__recovery-verification.rst.patch",
+      "patch_sha256": "b41a2dcdff066f17148fff76c1751076f915aad4c7984112074a9f52fc1029cc",
+      "postimage_sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+      "postimage_size_bytes": 7574,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/standards/configuration-management.rst",
+      "preimage_sha256": "6b87f34ec256d052cb06f8dcc05dc566c89545fc121a0a0bddae052f802655f5",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modificaron autoridades, configuración ni locks.",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/standards/workspace-evolution-detail.rst",
+      "preimage_sha256": "b4a214d30e7480de1839aa601c8b4acb1258534397087826d46385f1daeed4be",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Se conserva la política vigente y su rechazo; no se modifica el manifiesto global.",
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se altera la arquitectura AS-IS; se registra la diferencia en la vista especializada.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la arquitectura ni se autoriza regeneración del diagrama.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-packages.puml",
+      "preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La población de paquetes y decisiones no cambia.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se alteró el cierre de dependencias ni las identidades fijadas.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "preimage_sha256": "83152b601c7b32c0b96c21f4ecc5dee9b29901b2901d7e8084d3748685bbecee",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El registro de nuevos hallazgos queda en el documento especializado de esta tarea; el proceso de construcción no cambia.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se ejecutaron builds ni cambió el procedimiento de construcción.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/managed-build-admission.rst",
+      "preimage_sha256": "cc49a7e1d5de399d20a34c39d220d38658913bb7dffe1c81d8fec4351dac73cd",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se admitieron nuevos artefactos administrados ni se ejecutaron binarios.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambió ningún perfil operativo ni se adjudicó otro.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/provenance.rst",
+      "preimage_sha256": "09f1c93e402b34dc92a20f36f43182599c63af98f929b0383798efa5a33af4f7",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/patches/doc__engineering__provenance.rst.patch",
+      "patch_sha256": "d48ac54b4a6ea33bcbb976561f0b757164302caa19afef92140c9d90d57986a3",
+      "postimage_sha256": "e5b5e268f9c74514e936d7bc7d4c1fee923fe16d875e89d23e23d90a773fd2c8",
+      "postimage_size_bytes": 7134,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/engineering/rebuild.rst",
+      "preimage_sha256": "e73f04fd620cb842754ce8c6a5f231688ec6d0a604f398c40e59cfd458f53419",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/patches/doc__engineering__rebuild.rst.patch",
+      "patch_sha256": "c6bb3dfa441d373bcccfbd1fb2e3ae8123da5b4f419657e797f24ad411b6d29d",
+      "postimage_sha256": "241d217d90f76d741daa6383cc98f9f53d4d625e872dd40b6a7566e46b0c4ebf",
+      "postimage_size_bytes": 5467,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/patches/doc__quality__qualification-register.rst.patch",
+      "patch_sha256": "59c8f6f4d34ff3c069d1f71ae5f01215e4fbf8b0683d96f94c683ede06f32320",
+      "postimage_sha256": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+      "postimage_size_bytes": 7850,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modificó el modelo institucional de verificación ni sus oráculos.",
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se altera la arquitectura AS-IS; se registra la diferencia en la vista especializada.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/structure-detail.rst",
+      "preimage_sha256": "b34012926121215d886a90796e09c462554c1edfa38504086a34df7cc700ccff",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__architecture__structure-detail.rst.patch",
+      "patch_sha256": "ea79b2c2c3403472316b7f3bdae3505df450889b751f3b238317759e2afb0179",
+      "postimage_sha256": "e2cd66529179457c5802fa38a3b6823a9f3b040a228519bfdb7fd20713b9297c",
+      "postimage_size_bytes": 5072,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__architecture__transports.rst.patch",
+      "patch_sha256": "9eea9ca23343689cf56458f2cd0496ccc9879425c819beb8a1e3f1709f8e9e20",
+      "postimage_sha256": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "postimage_size_bytes": 9258,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/engineering/documentation-strategy.rst",
+      "preimage_sha256": "54c40cd6c76a8545b91a26024163c04231338fbf31fe18a482ff0c61271ca259",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__engineering__documentation-strategy.rst.patch",
+      "patch_sha256": "fe61fb0957b53f77d19fa16c0a41979c76ab42981bb1211d8725cdf34ee96b2f",
+      "postimage_sha256": "e91fabec1bf6b792ecde204679217bd555e83364a812c806d4064490fffc344e",
+      "postimage_size_bytes": 6459,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hubo nuevo original, instalación o modificación de herramientas.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/project-management/planning/as-is-documentation.rst",
+      "preimage_sha256": "827c6930d78df5f9da3398c1c08b3ecd7e4e82bc4e25ce850d204ba6831c4fcc",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se cambia la planificación institucional; el resultado queda awaiting_review.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se declara cierre de criterio; el hallazgo se preserva en quality-detail y en el expediente.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "path": "doc/quality/quality-detail.rst",
+      "preimage_sha256": "483b4ccf988e5f0810eeee28f337597722f1cbf11a27ce7e7c22f2e629ce1e6a",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__quality__quality-detail.rst.patch",
+      "patch_sha256": "953eef86fbbbd890b69c316aaa0bd07f55ec29259c9000195e934983a7cc408f",
+      "postimage_sha256": "e267795a2ec5cce4ec6b176854d79a97d828b6e6f48ef078655477a1c45f3ece",
+      "postimage_size_bytes": 5712,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "3f7f43badc5c89c783368906a489c506225ca15617f96381038ff5408646e927",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el contrato de recuperación; los resultados están vinculados al expediente específico.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modificó el modelo institucional de verificación ni sus oráculos.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se declaran requisitos nuevos ni cierre de CC08, CC19 o CC34.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/standards/rst-representation.rst",
+      "preimage_sha256": "bf24565dcb832ec9844c8b39a236197d05677ec0eb1d53d39ec8dc9bc7e6616d",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se altera la convención reStructuredText.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/standards/verification-and-evidence.rst",
+      "preimage_sha256": "f8e4757e08060bd2164d218022fc8dc08ac4006c27a2d7c8fbc154bd156375fa",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se altera el estándar de evidencia; los controles y límites se conservan en los productos específicos.",
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-Q01-04",
+      "state": "awaiting_review",
+      "files": 15,
+      "findings": {
+        "task": "XPR-TSK-ASIS-Q01-04",
+        "state": "awaiting_review",
+        "findings": [
+          {
+            "id": "Q01-ASIS0003-F01",
+            "type": "observed",
+            "summary": "Los seis contratos restantes pasaron con guard adicional y datos sintéticos. El modelo puro produjo tres fallas RED y cinco pruebas GREEN. Exigir un digest esperado independiente es una precondición de procedencia, no una autoridad ni un cambio de API. La CLI llama a load_approval con la identidad esperada; provision directa recibe el dict. Se conserva la brecha y las definiciones CST01–CST07 pendientes.",
+            "evidence": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json"
+          }
+        ],
+        "blockers": [
+          "Procedencia independiente de aprobación directa no localizada; no se autoriza por un dict.",
+          "CST01–CST07 permanecen sin definiciones auténticas.",
+          "Admisión BLD07 y evaluación independiente pendientes."
+        ],
+        "hypothesis": "Seis contratos de staging y modelo de procedencia",
+        "replanning": "Independent operations completed despite material and workspace admission limits. No automatic acceptance."
+      }
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-04",
+      "state": "awaiting_review",
+      "files": 12,
+      "findings": {
+        "task": "XPR-TSK-ASIS-Q02-04",
+        "state": "awaiting_review",
+        "findings": [
+          {
+            "id": "Q02-ASIS0003-F01",
+            "type": "observed",
+            "summary": "Diez registros, cinco identidades exactas de 9b99313eb59e4a379f64b201be2e922e60f0bf67. Se excluyeron 3,759 objetos ya presentes en las poblaciones anteriores; se examinaron 2,531 objetos nuevos alcanzables, de ellos 1,526 blobs. Se inventariaron 797 miembros de 18 contenedores con 32,422,710 bytes declarados; ningún candidato por tamaño. No se localizaron bytes exactos. Se omitieron anidamiento 7z y un tercer nivel; no se afirma ausencia universal. No se regeneraron ni ejecutaron originales.",
+            "evidence": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json"
+          }
+        ],
+        "blockers": [
+          "Cinco identidades materiales no localizadas en el alcance.",
+          "7z anidado y profundidad superior al presupuesto autorizado sin examinar.",
+          "Admisión BLD07 y evaluación independiente pendientes."
+        ],
+        "hypothesis": "Localización incremental de artefactos históricos",
+        "replanning": "Independent operations completed despite material and workspace admission limits. No automatic acceptance."
+      }
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-04",
+      "state": "awaiting_review",
+      "files": 16,
+      "findings": {
+        "task": "XPR-TSK-ASIS-Q03-04",
+        "state": "awaiting_review",
+        "findings": [
+          {
+            "id": "Q03-ASIS0003-F01",
+            "type": "observed",
+            "summary": "Baseline AS-IS y candidato común: estructura 8,704/8,875 (+2,457/-2,286), transportes 428/426 (+171/-173). Las dos poblaciones observadas coinciden. Se distinguen pares de firma única compatibles con desplazamiento, firmas no emparejadas y ambigüedad. Se verificó correspondencia de líneas de origen en 1,273/1,297 y 128/129 pares respectivamente; no se afirma equivalencia dinámica. Las 33 fuentes PlantUML actuales coinciden con el contexto, ocho cambiaron frente a ASIS-0001; se conservan 13 históricas. No hubo render, instalación o construcción Sphinx.",
+            "evidence": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json"
+          }
+        ],
+        "blockers": [
+          "Catálogos desactualizados; no se regeneraron ni modificaron oráculos.",
+          "Dos fallas legacy conservadas; cuatro pruebas del modelo puro no equivalen a activación.",
+          "X02: 30 originales prioritarios, seis avisos exactos pendientes y transferencia exclusivamente de Coordinación.",
+          "Admisión BLD07 y evaluación independiente pendientes."
+        ],
+        "hypothesis": "Discriminación de catálogos y disponibilidad documental",
+        "replanning": "Independent operations completed despite material and workspace admission limits. No automatic acceptance."
+      }
+    }
+  ],
+  "code_quality": [
+    {
+      "path": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/guarded_remaining.py",
+      "lines_over_79": 16,
+      "functions_without_docstring": [
+        "within",
+        "deny"
+      ],
+      "identifiers_with_digits": [],
+      "module_docstring": true
+    },
+    {
+      "path": ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/approval_model.py",
+      "lines_over_79": 4,
+      "functions_without_docstring": [
+        "digest",
+        "unique",
+        "caller_model",
+        "bound_model",
+        "test_matching_identity",
+        "test_substituted_approval",
+        "test_wrong_inventory",
+        "test_missing_independent_digest",
+        "test_ambiguous_document"
+      ],
+      "identifiers_with_digits": [],
+      "module_docstring": true
+    },
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/artifact_search_new.py",
+      "lines_over_79": 20,
+      "functions_without_docstring": [
+        "git",
+        "allobjects",
+        "inspect",
+        "is_archive",
+        "scan"
+      ],
+      "identifiers_with_digits": [],
+      "module_docstring": true
+    },
+    {
+      "path": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog_line_provenance.py",
+      "lines_over_79": 12,
+      "functions_without_docstring": [
+        "gitfile"
+      ],
+      "identifiers_with_digits": [],
+      "module_docstring": true
+    },
+    {
+      "path": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog_discriminant.py",
+      "lines_over_79": 28,
+      "functions_without_docstring": [
+        "git",
+        "guard",
+        "signature",
+        "classify",
+        "legacy_guard"
+      ],
+      "identifiers_with_digits": [],
+      "module_docstring": true
+    }
+  ],
+  "coordinator_parent": "8ef477989cdf43bfbc4036cc171821905def22f1",
+  "limitations": [
+    "No independent BLD07 authorization; no official checkpoint advance",
+    "Historical search is bounded and not reproduced in full",
+    "No native execution, original build, X02 acquisition or render",
+    "Direct approval provenance and CST01–CST07 remain open",
+    "Workflow version mismatch remains open"
+  ],
+  "reproduction": {
+    "guarded_staging": 6,
+    "negative_guard_controls": 3,
+    "approval_red_failures": 3,
+    "approval_green_pass": 5,
+    "catalogue_json_equal": true,
+    "line_provenance_json_equal": true,
+    "catalogue_controls": {
+      "equal_count_different_content": "PASS",
+      "unique_shift": "PASS",
+      "ambiguous_pairing": "PASS"
+    },
+    "legacy_model_cases": 4,
+    "observations": [
+      {
+        "recorded_rows": 8704,
+        "observed_rows": 8875,
+        "added_rows": 2457,
+        "removed_rows": 2286,
+        "content_equal": false,
+        "classification": {
+          "unique_locator_shift_compatible": {
+            "added": 1297,
+            "removed": 1297,
+            "groups": 1297
+          },
+          "unmatched_lexical_signature": {
+            "added": 169,
+            "removed": 3,
+            "groups": 96
+          },
+          "ambiguous_lexical_pairing": {
+            "added": 991,
+            "removed": 986,
+            "groups": 359
+          }
+        },
+        "per_file": {
+          "components/5ac93.brs": {
+            "added": 1934,
+            "removed": 1888
+          },
+          "components/Tasks/TsAudioProxy.brs": {
+            "added": 87,
+            "removed": 85
+          },
+          "components/Tasks/VodDurTask.brs": {
+            "added": 46,
+            "removed": 44
+          },
+          "components/VideoPlayer.xml": {
+            "added": 3,
+            "removed": 3
+          },
+          "installer/XuperTvBridge.cs": {
+            "added": 124,
+            "removed": 121
+          },
+          "installer/XuperTvInstaller.cs": {
+            "added": 263,
+            "removed": 145
+          }
+        },
+        "per_relation": {
+          "routine": {
+            "added": 202,
+            "removed": 182
+          },
+          "call": {
+            "added": 787,
+            "removed": 687
+          },
+          "state": {
+            "added": 1108,
+            "removed": 1074
+          },
+          "create": {
+            "added": 28,
+            "removed": 28
+          },
+          "external-or-unknown": {
+            "added": 257,
+            "removed": 247
+          },
+          "instantiate": {
+            "added": 13,
+            "removed": 13
+          },
+          "timer": {
+            "added": 3,
+            "removed": 3
+          },
+          "callback": {
+            "added": 45,
+            "removed": 45
+          },
+          "duplicate": {
+            "added": 1,
+            "removed": 1
+          },
+          "interface": {
+            "added": 3,
+            "removed": 3
+          },
+          "event": {
+            "added": 2,
+            "removed": 2
+          },
+          "class": {
+            "added": 3,
+            "removed": 0
+          },
+          "entry": {
+            "added": 1,
+            "removed": 1
+          },
+          "member": {
+            "added": 3,
+            "removed": 0
+          },
+          "no-static-caller": {
+            "added": 1,
+            "removed": 0
+          }
+        },
+        "revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+        "tool_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+        "recorded_sha256": "52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d",
+        "catalog_last_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+        "tool": "structure",
+        "scope": "baseline",
+        "observed_sha256": "7c414d37fe1d5d82ea14cdb08103ada38b539599b07962bc0d42d6a7ce735b20",
+        "byte_equal": false
+      },
+      {
+        "recorded_rows": 428,
+        "observed_rows": 426,
+        "added_rows": 171,
+        "removed_rows": 173,
+        "content_equal": false,
+        "classification": {
+          "ambiguous_lexical_pairing": {
+            "added": 30,
+            "removed": 35,
+            "groups": 15
+          },
+          "unique_locator_shift_compatible": {
+            "added": 129,
+            "removed": 129,
+            "groups": 129
+          },
+          "unmatched_lexical_signature": {
+            "added": 12,
+            "removed": 9,
+            "groups": 14
+          }
+        },
+        "per_file": {
+          "components/5ac93.brs": {
+            "added": 67,
+            "removed": 67
+          },
+          "components/Tasks/VodDurTask.brs": {
+            "added": 8,
+            "removed": 8
+          },
+          "installer/XuperTvBridge.cs": {
+            "added": 28,
+            "removed": 28
+          },
+          "installer/XuperTvInstaller.cs": {
+            "added": 68,
+            "removed": 70
+          }
+        },
+        "per_relation": {
+          "tiempo": {
+            "added": 21,
+            "removed": 23
+          },
+          "control": {
+            "added": 51,
+            "removed": 51
+          },
+          "crear": {
+            "added": 26,
+            "removed": 27
+          },
+          "confianza": {
+            "added": 4,
+            "removed": 4
+          },
+          "cerrar": {
+            "added": 11,
+            "removed": 12
+          },
+          "cliente": {
+            "added": 14,
+            "removed": 16
+          },
+          "flujo": {
+            "added": 12,
+            "removed": 12
+          },
+          "retirar": {
+            "added": 4,
+            "removed": 4
+          },
+          "alcance": {
+            "added": 28,
+            "removed": 24
+          }
+        },
+        "revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+        "tool_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+        "recorded_sha256": "dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03",
+        "catalog_last_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+        "tool": "transports",
+        "scope": "baseline",
+        "observed_sha256": "02b9215163bf0ffb7709a337bd7ef0c701cb200ccb39233e6c3172b26fe00ff4",
+        "byte_equal": false
+      },
+      {
+        "recorded_rows": 8704,
+        "observed_rows": 8875,
+        "added_rows": 2457,
+        "removed_rows": 2286,
+        "content_equal": false,
+        "classification": {
+          "unique_locator_shift_compatible": {
+            "added": 1297,
+            "removed": 1297,
+            "groups": 1297
+          },
+          "unmatched_lexical_signature": {
+            "added": 169,
+            "removed": 3,
+            "groups": 96
+          },
+          "ambiguous_lexical_pairing": {
+            "added": 991,
+            "removed": 986,
+            "groups": 359
+          }
+        },
+        "per_file": {
+          "components/5ac93.brs": {
+            "added": 1934,
+            "removed": 1888
+          },
+          "components/Tasks/TsAudioProxy.brs": {
+            "added": 87,
+            "removed": 85
+          },
+          "components/Tasks/VodDurTask.brs": {
+            "added": 46,
+            "removed": 44
+          },
+          "components/VideoPlayer.xml": {
+            "added": 3,
+            "removed": 3
+          },
+          "installer/XuperTvBridge.cs": {
+            "added": 124,
+            "removed": 121
+          },
+          "installer/XuperTvInstaller.cs": {
+            "added": 263,
+            "removed": 145
+          }
+        },
+        "per_relation": {
+          "routine": {
+            "added": 202,
+            "removed": 182
+          },
+          "call": {
+            "added": 787,
+            "removed": 687
+          },
+          "state": {
+            "added": 1108,
+            "removed": 1074
+          },
+          "create": {
+            "added": 28,
+            "removed": 28
+          },
+          "external-or-unknown": {
+            "added": 257,
+            "removed": 247
+          },
+          "instantiate": {
+            "added": 13,
+            "removed": 13
+          },
+          "timer": {
+            "added": 3,
+            "removed": 3
+          },
+          "callback": {
+            "added": 45,
+            "removed": 45
+          },
+          "duplicate": {
+            "added": 1,
+            "removed": 1
+          },
+          "interface": {
+            "added": 3,
+            "removed": 3
+          },
+          "event": {
+            "added": 2,
+            "removed": 2
+          },
+          "class": {
+            "added": 3,
+            "removed": 0
+          },
+          "entry": {
+            "added": 1,
+            "removed": 1
+          },
+          "member": {
+            "added": 3,
+            "removed": 0
+          },
+          "no-static-caller": {
+            "added": 1,
+            "removed": 0
+          }
+        },
+        "revision": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+        "tool_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+        "recorded_sha256": "52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d",
+        "catalog_last_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+        "tool": "structure",
+        "scope": "reference",
+        "observed_sha256": "7c414d37fe1d5d82ea14cdb08103ada38b539599b07962bc0d42d6a7ce735b20",
+        "byte_equal": false
+      },
+      {
+        "recorded_rows": 428,
+        "observed_rows": 426,
+        "added_rows": 171,
+        "removed_rows": 173,
+        "content_equal": false,
+        "classification": {
+          "ambiguous_lexical_pairing": {
+            "added": 30,
+            "removed": 35,
+            "groups": 15
+          },
+          "unique_locator_shift_compatible": {
+            "added": 129,
+            "removed": 129,
+            "groups": 129
+          },
+          "unmatched_lexical_signature": {
+            "added": 12,
+            "removed": 9,
+            "groups": 14
+          }
+        },
+        "per_file": {
+          "components/5ac93.brs": {
+            "added": 67,
+            "removed": 67
+          },
+          "components/Tasks/VodDurTask.brs": {
+            "added": 8,
+            "removed": 8
+          },
+          "installer/XuperTvBridge.cs": {
+            "added": 28,
+            "removed": 28
+          },
+          "installer/XuperTvInstaller.cs": {
+            "added": 68,
+            "removed": 70
+          }
+        },
+        "per_relation": {
+          "tiempo": {
+            "added": 21,
+            "removed": 23
+          },
+          "control": {
+            "added": 51,
+            "removed": 51
+          },
+          "crear": {
+            "added": 26,
+            "removed": 27
+          },
+          "confianza": {
+            "added": 4,
+            "removed": 4
+          },
+          "cerrar": {
+            "added": 11,
+            "removed": 12
+          },
+          "cliente": {
+            "added": 14,
+            "removed": 16
+          },
+          "flujo": {
+            "added": 12,
+            "removed": 12
+          },
+          "retirar": {
+            "added": 4,
+            "removed": 4
+          },
+          "alcance": {
+            "added": 28,
+            "removed": 24
+          }
+        },
+        "revision": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+        "tool_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+        "recorded_sha256": "dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03",
+        "catalog_last_commit": "d5c0b414dfb458c19c5f3748b28f88cf7ff7ed6c",
+        "tool": "transports",
+        "scope": "reference",
+        "observed_sha256": "02b9215163bf0ffb7709a337bd7ef0c701cb200ccb39233e6c3172b26fe00ff4",
+        "byte_equal": false
+      },
+      {
+        "recorded_rows": 8875,
+        "observed_rows": 8875,
+        "added_rows": 0,
+        "removed_rows": 0,
+        "content_equal": true,
+        "classification": {},
+        "per_file": {},
+        "per_relation": {},
+        "tool": "structure",
+        "scope": "baseline_vs_candidate_observed"
+      },
+      {
+        "recorded_rows": 426,
+        "observed_rows": 426,
+        "added_rows": 0,
+        "removed_rows": 0,
+        "content_equal": true,
+        "classification": {},
+        "per_file": {},
+        "per_relation": {},
+        "tool": "transports",
+        "scope": "baseline_vs_candidate_observed"
+      }
+    ],
+    "line_provenance_counts": [
+      {
+        "tool": "structure",
+        "pair_counts": {
+          "source_exact_line_mapping": 1273,
+          "target_not_applicable": 937,
+          "target_exact_line_mapping": 356,
+          "lexical_only_or_unmapped": 24,
+          "target_unresolved_target_mapping": 4
+        }
+      },
+      {
+        "tool": "transports",
+        "pair_counts": {
+          "source_exact_line_mapping": 128,
+          "target_not_applicable": 129,
+          "lexical_only_or_unmapped": 1
+        }
+      }
+    ],
+    "plantuml_verified": 33,
+    "x02_priority_verified": 30,
+    "new_originals_acquired": 0
+  },
+  "migration": {
+    "common_research_total": 643,
+    "common_worker_paths": 42,
+    "private_worker_paths": 591,
+    "classification": {
+      "COMMON_AND_PRIVATE_IDENTICAL": 42,
+      "ALREADY_RELOCATED_EXACT": 507,
+      "PRIVATE_ONLY_REQUIRES_ADMISSION": 42
+    },
+    "assignment_counts": {
+      "Q02": 12,
+      "Q01": 22,
+      "Q03": 8
+    },
+    "pilot": {
+      "paths": 4,
+      "renames": [
+        "R100\tresearch/runs/worker-03/inc-0001/historical-diagnostic.err\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+        "R100\tresearch/runs/worker-03/inc-0001/historical-diagnostic.json\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+        "R100\tresearch/runs/worker-03/inc-0001/historical-optimized.err\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+        "R100\tresearch/runs/worker-03/inc-0001/historical-optimized.json\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json"
+      ],
+      "consumers": [
+        ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+        ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+        ".agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning.py",
+        ".agents/workspace/build-engineering/runs/provisioning-inc-0016/local-originals-search.json",
+        ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0004/x02-lot-readiness.json",
+        "doc/engineering/toolchain.rst",
+        "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md"
+      ],
+      "literal_scan": [
+        {
+          "path": "research/runs/worker-03/inc-0001/",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+            ".agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning.py",
+            ".agents/workspace/build-engineering/runs/provisioning-inc-0016/local-originals-search.json",
+            ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0004/x02-lot-readiness.json",
+            "doc/engineering/toolchain.rst",
+            "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md"
+          ]
+        },
+        {
+          "path": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker-03/inc-0001/historical-optimized.err",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json"
+          ]
+        },
+        {
+          "path": "research/runs/worker-03/inc-0001/historical-optimized.json",
+          "literal_consumers": [
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+            ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json"
+          ]
+        }
+      ],
+      "common_paths_removed": 0,
+      "disposition": "ISOLATED_EXACT_RELOCATION_PENDING_CONSUMER_AND_BLD07_ADJUDICATION"
+    }
+  },
+  "preflight_disposition": "Worker deviation recorded; independent reproduction performed after all original/context/source checks. Historical results preserved.",
+  "historical_artifact_search": "Reported bounded search received; not independently repeated; no material originals located.",
+  "originals": [
+    {
+      "path": "xpr-worker-03-asis-0003-private-candidate-delta.tar.xz",
+      "size_bytes": 4122964,
+      "sha256": "364498f0f50c44384da97005be5a61afe8d805e208774208d4266bb673e8b160"
+    },
+    {
+      "path": "xpr-worker-03-asis-0003-private-candidate-verification.json",
+      "size_bytes": 865,
+      "sha256": "08b77ac90d4790d28ad78a6b1e96f3bc75849f7d35d62945ea22af2aac99e64a"
+    }
+  ],
+  "code_quality_control": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0; successor correction required; originals intact"
+}

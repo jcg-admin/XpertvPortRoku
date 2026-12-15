@@ -403,3 +403,11 @@ Cualificación residual XPR-TSK-ASIS-Q01-03
 En la revisión candidata inc-0019 se conservaron 127 ejecuciones satisfactorias reportadas. Ocho contratos representativos se reprodujeron con guard adicional de proceso, red y escritura fuera de temporales sintéticos; los ocho pasaron, sin consumo real de herramientas. La evidencia de este ensayo no modifica la referencia AS-IS ni acredita una protección integral frente a TOCTOU.
 
 Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q01-04
+-----------------------------------------------
+
+Se reprodujeron los seis contratos de staging aún pendientes bajo guard de procesos, red y escritura externa al fixture. Seis PASS, tres controles negativos del guard, cero eventos prohibidos observados y cero temporales residuales. Es evidencia experimental, no una cualificación nativa.
+
+Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json``. Adjudicación pendiente.

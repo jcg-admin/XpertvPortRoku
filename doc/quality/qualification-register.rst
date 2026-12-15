@@ -163,3 +163,11 @@ Cualificación residual XPR-TSK-ASIS-Q02-03
 Para Q02 se mantienen por separado la identidad de los manifiestos históricos, la disponibilidad de los objetos fuente y la disponibilidad material de los resultados. Los diez registros fueron conciliados; ninguna de las cinco identidades de contenido se recuperó en la búsqueda dirigida. No procede declarar un nuevo nivel de cualificación.
 
 Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q02-04
+-----------------------------------------------
+
+Q02-04: los diez registros históricos permanecen sustentados por sus manifiestos, checksums, SBOM y validación, no por recuperación material nueva. Cinco identidades no localizadas en el alcance incremental. Awaiting review.
+
+Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json``. Adjudicación pendiente.

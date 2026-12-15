@@ -136,3 +136,11 @@ Cualificación residual XPR-TSK-ASIS-Q03-03
 En coord-0031 la captura y la observación tienen 428 operaciones cada una, pero 75 filas nuevas y 75 retiradas afectan components/5ac93.brs y components/Tasks/VodDurTask.brs. La comparación de contenido rechaza la discrepancia pese a conservar el total. La rama privada coincide con su propia captura; no se regeneró el catálogo.
 
 Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q03-04
+-----------------------------------------------
+
+Baseline AS-IS y candidato: 428 filas registradas y 426 observadas, +171/-173. Hay 129 pares compatibles con desplazamiento, 12 altas y nueve bajas de firma no emparejada, y 30 altas y 35 bajas ambiguas. 128 pares tienen correspondencia de línea fuente de origen. No regenerar el catálogo sin adjudicación.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json``. Adjudicación pendiente.

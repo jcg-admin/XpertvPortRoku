@@ -1,0 +1,11 @@
+--- a/doc/engineering/build-engineering.rst
++++ b/doc/engineering/build-engineering.rst
+@@ -405,0 +406,8 @@
++
++
++Cualificación discriminante XPR-TSK-ASIS-Q01-04
++-----------------------------------------------
++
++Se reprodujeron los seis contratos de staging aún pendientes bajo guard de procesos, red y escritura externa al fixture. Seis PASS, tres controles negativos del guard, cero eventos prohibidos observados y cero temporales residuales. Es evidencia experimental, no una cualificación nativa.
++
++Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json``. Adjudicación pendiente.

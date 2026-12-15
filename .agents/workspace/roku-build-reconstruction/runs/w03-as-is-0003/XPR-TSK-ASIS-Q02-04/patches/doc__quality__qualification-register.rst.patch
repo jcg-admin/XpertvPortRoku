@@ -1,0 +1,11 @@
+--- a/doc/quality/qualification-register.rst
++++ b/doc/quality/qualification-register.rst
+@@ -165,0 +166,8 @@
++
++
++Cualificación discriminante XPR-TSK-ASIS-Q02-04
++-----------------------------------------------
++
++Q02-04: los diez registros históricos permanecen sustentados por sus manifiestos, checksums, SBOM y validación, no por recuperación material nueva. Cinco identidades no localizadas en el alcance incremental. Awaiting review.
++
++Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json``. Adjudicación pendiente.

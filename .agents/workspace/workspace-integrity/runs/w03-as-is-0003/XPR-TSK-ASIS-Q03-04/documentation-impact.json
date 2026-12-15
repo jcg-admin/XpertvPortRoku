@@ -1,0 +1,116 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-04",
+  "reference": {
+    "head": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+    "tree": "fbefdfbeaadbf23f85701c89d44a6a24748a72ed"
+  },
+  "impacts": [
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se altera la arquitectura AS-IS; se registra la diferencia en la vista especializada."
+    },
+    {
+      "path": "doc/architecture/structure-detail.rst",
+      "preimage_sha256": "b34012926121215d886a90796e09c462554c1edfa38504086a34df7cc700ccff",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__architecture__structure-detail.rst.patch",
+      "patch_sha256": "ea79b2c2c3403472316b7f3bdae3505df450889b751f3b238317759e2afb0179",
+      "postimage_sha256": "e2cd66529179457c5802fa38a3b6823a9f3b040a228519bfdb7fd20713b9297c",
+      "postimage_size_bytes": 5072,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__architecture__transports.rst.patch",
+      "patch_sha256": "9eea9ca23343689cf56458f2cd0496ccc9879425c819beb8a1e3f1709f8e9e20",
+      "postimage_sha256": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+      "postimage_size_bytes": 9258,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes"
+    },
+    {
+      "path": "doc/engineering/documentation-strategy.rst",
+      "preimage_sha256": "54c40cd6c76a8545b91a26024163c04231338fbf31fe18a482ff0c61271ca259",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__engineering__documentation-strategy.rst.patch",
+      "patch_sha256": "fe61fb0957b53f77d19fa16c0a41979c76ab42981bb1211d8725cdf34ee96b2f",
+      "postimage_sha256": "e91fabec1bf6b792ecde204679217bd555e83364a812c806d4064490fffc344e",
+      "postimage_size_bytes": 6459,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes"
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hubo nuevo original, instalación o modificación de herramientas."
+    },
+    {
+      "path": "doc/project-management/planning/as-is-documentation.rst",
+      "preimage_sha256": "827c6930d78df5f9da3398c1c08b3ecd7e4e82bc4e25ce850d204ba6831c4fcc",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se cambia la planificación institucional; el resultado queda awaiting_review."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se declara cierre de criterio; el hallazgo se preserva en quality-detail y en el expediente."
+    },
+    {
+      "path": "doc/quality/quality-detail.rst",
+      "preimage_sha256": "483b4ccf988e5f0810eeee28f337597722f1cbf11a27ce7e7c22f2e629ce1e6a",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__quality__quality-detail.rst.patch",
+      "patch_sha256": "953eef86fbbbd890b69c316aaa0bd07f55ec29259c9000195e934983a7cc408f",
+      "postimage_sha256": "e267795a2ec5cce4ec6b176854d79a97d828b6e6f48ef078655477a1c45f3ece",
+      "postimage_size_bytes": 5712,
+      "verification": "exact preimage; git apply --check and apply --unidiff-zero; exact bytes"
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "3f7f43badc5c89c783368906a489c506225ca15617f96381038ff5408646e927",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el contrato de recuperación; los resultados están vinculados al expediente específico."
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modificó el modelo institucional de verificación ni sus oráculos."
+    },
+    {
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se declaran requisitos nuevos ni cierre de CC08, CC19 o CC34."
+    },
+    {
+      "path": "doc/standards/rst-representation.rst",
+      "preimage_sha256": "bf24565dcb832ec9844c8b39a236197d05677ec0eb1d53d39ec8dc9bc7e6616d",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se altera la convención reStructuredText."
+    },
+    {
+      "path": "doc/standards/verification-and-evidence.rst",
+      "preimage_sha256": "f8e4757e08060bd2164d218022fc8dc08ac4006c27a2d7c8fbc154bd156375fa",
+      "preimage_reference": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se altera el estándar de evidencia; los controles y límites se conservan en los productos específicos."
+    }
+  ]
+}

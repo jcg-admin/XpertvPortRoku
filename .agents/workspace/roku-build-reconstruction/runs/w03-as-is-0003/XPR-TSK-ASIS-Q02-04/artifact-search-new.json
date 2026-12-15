@@ -1,0 +1,408 @@
+{
+  "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+  "historical_records": [
+    {
+      "profile": "diagnostic",
+      "name": "Bridge.exe",
+      "size": 39424,
+      "sha256": "78f8e1c95813692fb62759f55c5908be39160b96d0e4c307014f7417559ae39c",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "diagnostic",
+      "name": "Channel.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "diagnostic",
+      "name": "Installer.exe",
+      "size": 1541120,
+      "sha256": "151eef6c47613b09d827c2852d39f147165147793510ef0a10adc2ca9b034bb7",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "diagnostic",
+      "name": "XuperTV-v3-fixed.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "diagnostic",
+      "name": "XuperTV-vManguangua-fixed.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "Bridge.exe",
+      "size": 37376,
+      "sha256": "e8d35a41b408c2d6d20febb3ba7d74ce94596d3523ea6152f58eeea2bba75e0a",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "Channel.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "Installer.exe",
+      "size": 1539584,
+      "sha256": "96e84a949df1d354b32dd2d708e6aa06375e055092f01b5c869c754400af6a8b",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "XuperTV-v3-fixed.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "XuperTV-vManguangua-fixed.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    }
+  ],
+  "previous_scope": [
+    {
+      "repository": "repo",
+      "objects": 2035,
+      "blobs": 1379,
+      "size_candidates": 1
+    },
+    {
+      "repository": "active/repo",
+      "objects": 3706,
+      "blobs": 2295,
+      "size_candidates": 1
+    }
+  ],
+  "excluded_previous_objects": 3759,
+  "new_reachable_objects": 2531,
+  "new_blobs": 1526,
+  "new_object_kinds": {
+    "blob": 1526,
+    "tree": 903,
+    "commit": 102
+  },
+  "archive_budget": {
+    "members": 797,
+    "declared_bytes": 32422710,
+    "max_members": 10000,
+    "max_bytes": 268435456,
+    "max_archive_levels": 2,
+    "exhausted": false
+  },
+  "archives": [
+    {
+      "locator": "/mnt/data/xpr-w03-asis-0003-intake/XPR-COORD-W03-ASIS-0003-context.zip",
+      "sha256": "634f0df8ebb9d371cb1eec413d89ab16eb11003d8b1fb31bd96c337bb7a0f24e",
+      "depth": 0,
+      "members_including_nested": 220,
+      "new_top_level": true
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-active-inputs/xpr-coord-0030-delta.tar.xz",
+      "sha256": "6452b09c8c3dd2f0787f0956885030376ef3568187dc2b7d8a56716e94ca325e",
+      "depth": 0,
+      "members_including_nested": 62,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-active-inputs/xpr-coord-0031-delta.tar.xz",
+      "sha256": "d872bd8a381cba05f0aef32d7a80a76d3ab010a6a53c2b448290513c16ce3cd7",
+      "depth": 0,
+      "members_including_nested": 20,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-asis-0002-intake/XPR-COORD-W03-ASIS-0002-context.zip",
+      "sha256": "01e709e48572917467f8db51e7e96b05e91a7171c9b34e18dae1367a61114f6a",
+      "depth": 0,
+      "members_including_nested": 87,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-asis-0002-library-recovery/xpr-worker-03-asis-0002-private-candidate-delta.tar.xz!./dispatch/ASIS-0001/XPR-COORD-W03-ASIS-0001-context.zip",
+      "sha256": "72b8f3866c0576c2cf356e50efce388321697d6c4df21ad470781cfabb1265f6",
+      "depth": 1,
+      "members_including_nested": 140,
+      "new_top_level": true
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-asis-0002-library-recovery/xpr-worker-03-asis-0002-private-candidate-delta.tar.xz",
+      "sha256": "67609fba5b98a1f40336989c4e0c4e7095701e2c2121b10a0da0645858f89723",
+      "depth": 0,
+      "members_including_nested": 168,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-asis-0020-library-recovery/xpr-worker-03-inc-0020-private-candidate-delta.tar.xz",
+      "sha256": "b543e8498ec6167a08a3b821e0fd710b71479facba9a1008053591fa676ad6fe",
+      "depth": 0,
+      "members_including_nested": 15,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-continuity-local/XuperTV-v3-fixed.zip",
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+      "depth": 0,
+      "members_including_nested": 72,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-continuity-local/XuperTV-vManguangua-fixed.zip",
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+      "depth": 0,
+      "members_including_nested": 72,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-inc0014-library-recovery/xpr-worker-03-inc-0014-delta.tar.xz",
+      "sha256": "3c12659ff74fe53aaf455f3227e0dc4e7ee421e782c6eba917795c01ad55d239",
+      "depth": 0,
+      "members_including_nested": 7,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-inc0015-library-recovery/xpr-worker-03-inc-0015-delta.tar.xz",
+      "sha256": "7dc44d1d56532c0412ba95b996681d54281fade46a8b722ac9ebfa997da90403",
+      "depth": 0,
+      "members_including_nested": 7,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-inc0016-acquisition-kit/xpr-x02-acquisition-kit.zip",
+      "sha256": "bb8620b37f426c7770ff0031cefd2a09a955e640c4f7c55c238c687d020a2943",
+      "depth": 0,
+      "members_including_nested": 4,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-inc0016-library-recovery/xpr-worker-03-inc-0016-delta.tar.xz",
+      "sha256": "a00318199b296953dc8c7d2c79ca5e9cb72a94a95c7fa4a6a2e94da713bcce85",
+      "depth": 0,
+      "members_including_nested": 7,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-inc0017-library-recovery/xpr-worker-03-inc-0017-delta.tar.xz",
+      "sha256": "375980ebcc6b60df34cc7312b52e8c818069cc73fe02af4235a99f2771c92f37",
+      "depth": 0,
+      "members_including_nested": 7,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-inc0018-library-recovery/xpr-worker-03-inc-0018-delta.tar.xz",
+      "sha256": "72ea7b80ec96bf1dd6e33f241c68b3a6446592015b37a83d6d4b45478778905a",
+      "depth": 0,
+      "members_including_nested": 7,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-inc0019-library-recovery/xpr-worker-03-inc-0019-delta.tar.xz",
+      "sha256": "e9dd45b45ba38bb6b377cb38185349070f26941b83877dba23643df5755a0bc8",
+      "depth": 0,
+      "members_including_nested": 7,
+      "new_top_level": false
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-intake/xpr-worker-03-continuity-inputs.zip!xpr-worker-03-inc-0013-delta.tar.xz",
+      "sha256": "b1f0c158661fe7db86eccb0c9d07112a24fa6658c8c481cdfcd964ae8bac84fa",
+      "depth": 1,
+      "members_including_nested": 7,
+      "new_top_level": true
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-intake/xpr-worker-03-continuity-inputs.zip",
+      "sha256": "5f95e406f797ac9c10d220f738d029c92ba0f259adb1035da256f05bc78ac4be",
+      "depth": 0,
+      "members_including_nested": 35,
+      "new_top_level": false
+    }
+  ],
+  "omissions": [
+    {
+      "locator": "/mnt/data/xpr-w03-active-inputs/XpertvPortRoku.7z",
+      "reason": "prior 7z direct scan preserved; nested content not scanned with standard library"
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-asis-0002-library-recovery/xpr-worker-03-asis-0002-private-candidate-delta.tar.xz!./dispatch/ASIS-0001/XPR-COORD-W03-ASIS-0001-context.zip!acquisition/xpr-x02-docs-acquisition-kit.zip",
+      "reason": "depth limit (two archive levels)"
+    }
+  ],
+  "size_candidates": [],
+  "identities": [
+    {
+      "sha256": "151eef6c47613b09d827c2852d39f147165147793510ef0a10adc2ca9b034bb7",
+      "size": 1541120,
+      "records": [
+        {
+          "profile": "diagnostic",
+          "name": "Installer.exe"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    },
+    {
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "size": 1498878,
+      "records": [
+        {
+          "profile": "diagnostic",
+          "name": "Channel.zip"
+        },
+        {
+          "profile": "diagnostic",
+          "name": "XuperTV-v3-fixed.zip"
+        },
+        {
+          "profile": "diagnostic",
+          "name": "XuperTV-vManguangua-fixed.zip"
+        },
+        {
+          "profile": "optimized",
+          "name": "Channel.zip"
+        },
+        {
+          "profile": "optimized",
+          "name": "XuperTV-v3-fixed.zip"
+        },
+        {
+          "profile": "optimized",
+          "name": "XuperTV-vManguangua-fixed.zip"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    },
+    {
+      "sha256": "78f8e1c95813692fb62759f55c5908be39160b96d0e4c307014f7417559ae39c",
+      "size": 39424,
+      "records": [
+        {
+          "profile": "diagnostic",
+          "name": "Bridge.exe"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    },
+    {
+      "sha256": "96e84a949df1d354b32dd2d708e6aa06375e055092f01b5c869c754400af6a8b",
+      "size": 1539584,
+      "records": [
+        {
+          "profile": "optimized",
+          "name": "Installer.exe"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    },
+    {
+      "sha256": "e8d35a41b408c2d6d20febb3ba7d74ce94596d3523ea6152f58eeea2bba75e0a",
+      "size": 37376,
+      "records": [
+        {
+          "profile": "optimized",
+          "name": "Bridge.exe"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    }
+  ],
+  "negative_control": "equal_size_distinct_sha256 PASS",
+  "limits": "No universal absence; only recognized archive suffixes, no nested 7z; no execution or extraction. Previous first-level members are metadata-only for nested discovery."
+}

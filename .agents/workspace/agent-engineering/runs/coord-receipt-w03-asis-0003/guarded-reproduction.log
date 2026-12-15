@@ -1,0 +1,13 @@
+GUARD_CONTROL_PASS ["subprocess.Popen", "socket.connect", "open"]
+test_bad_approval_identity_zero_stage (test_single_staging.SingleStagingTests.test_bad_approval_identity_zero_stage) ... ok
+test_no_standalone_internal_admission (test_single_staging.SingleStagingTests.test_no_standalone_internal_admission) ... ok
+test_existing_destination_preserved (test_single_staging.SingleStagingTests.test_existing_destination_preserved) ... ok
+test_license_pending_zero_stage (test_single_staging.SingleStagingTests.test_license_pending_zero_stage) ... ok
+test_stale_snapshot_rejected (test_single_staging.SingleStagingTests.test_stale_snapshot_rejected) ... ok
+test_mismatched_inventory_approval_zero_stage (test_single_staging.SingleStagingTests.test_mismatched_inventory_approval_zero_stage) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK
+STAGING_RESULT {"tests": 6, "failures": 0, "errors": 0, "blocked_events": [], "temporary_children": []}

@@ -90,3 +90,11 @@ Cualificación residual XPR-TSK-ASIS-Q02-03
 Se verificaron 79 localizadores de fuente por perfil contra los blobs del commit histórico y los registros de los cinco artefactos por perfil. No se regeneraron ZIP ni PE y no se ejecutaron los EXE. El siguiente paso material es localizar o transferir los cinco contenidos exactos sin sustituir hashes ni versiones.
 
 Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json``. Adjudicación pendiente.
+
+
+Cualificación discriminante XPR-TSK-ASIS-Q02-04
+-----------------------------------------------
+
+Los cinco SHA-256 de la construcción histórica 9b99313eb59e4a379f64b201be2e922e60f0bf67 permanecen fijados. Se amplió la búsqueda, sin ejecutar ni reconstruir artefactos. El límite de dos niveles y la omisión de 7z anidado permanecen explícitos.
+
+Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json``. Adjudicación pendiente.

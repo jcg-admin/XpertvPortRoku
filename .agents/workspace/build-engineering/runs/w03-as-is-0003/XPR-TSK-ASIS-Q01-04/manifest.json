@@ -1,0 +1,82 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-04",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0003",
+  "parent": {
+    "reference": "worker-03-as-is-0002-private-candidate",
+    "head": "a5b8efded65348ec329f081439936238978c515d",
+    "tree": "eb3d41664a9a33b2d61db481e29c80a91410992d"
+  },
+  "files": [
+    {
+      "path": "approval-green.log",
+      "size_bytes": 485,
+      "sha256": "14765055cb40395bf62a6e7ba6b6a46d8f11deb6b61e1bd5b332d56c8c086310"
+    },
+    {
+      "path": "approval-red.log",
+      "size_bytes": 1989,
+      "sha256": "9c1ff37abb0f7b2f4e9cc508aaca22f382ff96e517afe2774b5d9194aff2bc97"
+    },
+    {
+      "path": "approval_model.py",
+      "size_bytes": 2046,
+      "sha256": "76f7f6f73059befe53fdd68990dbe9e2be9e44a2853faa08a55870779448df4f"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 5298,
+      "sha256": "c3efb802323c6a1d5155488eb8892b18b2e35f8c0047855a6a736bd42ef7e9df"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 4704,
+      "sha256": "976d99030fb057eeffb4c35c8dbfd83c4192e614eb65dd628f785e6bf82a5c46"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 2304,
+      "sha256": "d4559732d6e4a623b8c693a53d41c3a57272a827d9686a0c7db59e3ca03333ed"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1138,
+      "sha256": "dc433b6627fed5e650f35e64b2411d9715a48237433e4d6012acfb4fc79a5ae7"
+    },
+    {
+      "path": "guarded-remaining.log",
+      "size_bytes": 994,
+      "sha256": "f7685de0d238bd74f4ed9bfeb566245bb84fb3a146ee7a6495c210cd4698f491"
+    },
+    {
+      "path": "guarded_remaining.py",
+      "size_bytes": 3334,
+      "sha256": "96939af4dc367d1e1036527443490eeb14d1cab9da87e393de8c9216c33b2111"
+    },
+    {
+      "path": "patches/doc__engineering__build-engineering.rst.patch",
+      "size_bytes": 649,
+      "sha256": "a659c5f19b1fbbd7310b5682a209d9d39c907da93d958121b70f3758b47d0aeb"
+    },
+    {
+      "path": "patches/doc__engineering__package-admission.rst.patch",
+      "size_bytes": 698,
+      "sha256": "32ada9d5059c3988617be3ab0bb8483f7542721fe5048f6cca08a77c720ec453"
+    },
+    {
+      "path": "patches/doc__quality__recovery-verification.rst.patch",
+      "size_bytes": 626,
+      "sha256": "b41a2dcdff066f17148fff76c1751076f915aad4c7984112074a9f52fc1029cc"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 805,
+      "sha256": "e47cef6af7539ee0442e9682e432281cb3d0f5aa521dfb1e7fd015e36b54c727"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 367,
+      "sha256": "821ec3f7df9d3bd877dc6b3fa933a0b44f012b2f48a4d71b9adc8e1da4aff79b"
+    }
+  ]
+}

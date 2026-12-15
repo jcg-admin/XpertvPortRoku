@@ -1,0 +1,87 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-04",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0003",
+  "parent": {
+    "reference": "worker-03-as-is-0002-private-candidate",
+    "head": "a5b8efded65348ec329f081439936238978c515d",
+    "tree": "eb3d41664a9a33b2d61db481e29c80a91410992d"
+  },
+  "files": [
+    {
+      "path": "catalog-discriminant.json",
+      "size_bytes": 3323730,
+      "sha256": "ed267e5ef25c8eee3992d5dc2968e6d37b9c2366268c5e5e87983b04a457da7d"
+    },
+    {
+      "path": "catalog-line-provenance.json",
+      "size_bytes": 596306,
+      "sha256": "099ed98840ec3fc0b2fc3178c041de6df3a9e83209205aecfb872d56793a17f1"
+    },
+    {
+      "path": "catalog_discriminant.py",
+      "size_bytes": 6536,
+      "sha256": "1f3565af2d573fd5e38f90a2f75fafd5e27ebe02d995fdf572615e117beb28c4"
+    },
+    {
+      "path": "catalog_line_provenance.py",
+      "size_bytes": 2904,
+      "sha256": "78e8d5aca5b3716ff75149cc51208d0f3b77a1b70f62c353dc562f19db535c95"
+    },
+    {
+      "path": "documentary-readiness.json",
+      "size_bytes": 33423,
+      "sha256": "53fc8b7a3ca834ab5bcfd12d1491f4d7adadf5eb0e9326597441c5b5600ce4e8"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 6520,
+      "sha256": "4eaa31cb23263a74a7c69c21b1aff84b785057e610c772622bde08532164f89a"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 18582,
+      "sha256": "34dbf01d85a54c4394ef315aef9f0d2760308577cfbddbc64df908aa7ca7aa1c"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 2443,
+      "sha256": "3d0fc1caeb3cff5b24ba2965e6263d6846896be8af214ec937f788bcc12ce81d"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1438,
+      "sha256": "88f3a093a22249ac15d2be823c3cd3e65f89b4df05287b0a787ef0ecdc719ca3"
+    },
+    {
+      "path": "patches/doc__architecture__structure-detail.rst.patch",
+      "size_bytes": 718,
+      "sha256": "ea79b2c2c3403472316b7f3bdae3505df450889b751f3b238317759e2afb0179"
+    },
+    {
+      "path": "patches/doc__architecture__transports.rst.patch",
+      "size_bytes": 658,
+      "sha256": "9eea9ca23343689cf56458f2cd0496ccc9879425c819beb8a1e3f1709f8e9e20"
+    },
+    {
+      "path": "patches/doc__engineering__documentation-strategy.rst.patch",
+      "size_bytes": 703,
+      "sha256": "fe61fb0957b53f77d19fa16c0a41979c76ab42981bb1211d8725cdf34ee96b2f"
+    },
+    {
+      "path": "patches/doc__quality__quality-detail.rst.patch",
+      "size_bytes": 712,
+      "sha256": "953eef86fbbbd890b69c316aaa0bd07f55ec29259c9000195e934983a7cc408f"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 1104,
+      "sha256": "42b0c1fdda403755de04366bef2060d16df6a587ddad8ea3e19c6d20cbd32804"
+    },
+    {
+      "path": "verification.json",
+      "size_bytes": 367,
+      "sha256": "2b477271470f8b13ff36736ef0032f24d710b0016853c9e3bc1ffabacbb791d2"
+    }
+  ]
+}
