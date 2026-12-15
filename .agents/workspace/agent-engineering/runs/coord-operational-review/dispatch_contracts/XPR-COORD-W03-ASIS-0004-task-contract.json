@@ -1,0 +1,1237 @@
+{
+  "id": "XPR-COORD-W03-ASIS-0004",
+  "version": "1.0.0",
+  "recipient": "XPR-WORKER-03",
+  "assignment": "XPR-W03-A0001",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "previous_control": "XPR-COORD-W03-ASIS-0003",
+  "official_checkpoint": "worker-03-inc-0019",
+  "execution_parent": {
+    "reference": "worker-03-as-is-0003-private-candidate",
+    "head": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+    "tree": "735ee42ba7cc7c5ab07a17abe7c3ed71e1662a92"
+  },
+  "candidate_reference": {
+    "head": "03789bf00507758be0c8cf94eb0709434363c72f",
+    "tree": "de6427403a47be37823abce09a7cc51f0b73e4bb"
+  },
+  "as_is_baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "next_checkpoint_conditional": null,
+  "state": "AUTHORIZED_CONDITIONAL_PREFLIGHT",
+  "scope": "AS_IS_RESEARCH_RELOCATION_QUALIFICATION_AND_CODE_QUALITY",
+  "source_identities": [
+    {
+      "path": ".agents/tools/bootstrap.sh",
+      "baseline_sha256": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+      "worker_parent_sha256": null,
+      "coord_sha256": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".agents/tools/structure.py",
+      "baseline_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+      "worker_parent_sha256": null,
+      "coord_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".agents/tools/transports.py",
+      "baseline_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+      "worker_parent_sha256": null,
+      "coord_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".agents/tools/verify.py",
+      "baseline_sha256": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+      "worker_parent_sha256": null,
+      "coord_sha256": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".agents/tools/workspace.py",
+      "baseline_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "worker_parent_sha256": null,
+      "coord_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": ".python-version",
+      "baseline_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "worker_parent_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "coord_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+      "coord_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "coord_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "baseline_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "worker_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "coord_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+      "baseline_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "worker_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "coord_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "baseline_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "coord_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "baseline_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "coord_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+    },
+    {
+      "path": "build/candidates.py",
+      "baseline_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "worker_parent_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "coord_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672"
+    },
+    {
+      "path": "build/contracts.py",
+      "baseline_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "worker_parent_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "coord_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864"
+    },
+    {
+      "path": "build/env.sh",
+      "baseline_sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+      "worker_parent_sha256": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf",
+      "coord_sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf"
+    },
+    {
+      "path": "build/isolation.py",
+      "baseline_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "worker_parent_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "coord_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+      "baseline_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "worker_parent_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "coord_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+      "baseline_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "worker_parent_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "coord_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48"
+    },
+    {
+      "path": "build/node-tools.sh",
+      "baseline_sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+      "worker_parent_sha256": "2a33c8962171b5e1e94ff52bdc57b6d1f83f0538a6307ab6769463ff2768fcbc",
+      "coord_sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "2a33c8962171b5e1e94ff52bdc57b6d1f83f0538a6307ab6769463ff2768fcbc"
+    },
+    {
+      "path": "build/profile.json",
+      "baseline_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "worker_parent_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "coord_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841"
+    },
+    {
+      "path": "build/provision.sh",
+      "baseline_sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+      "worker_parent_sha256": "454e9b9d0b8af3932b18db24c967f96a4478c2f00fa96b19c3cfdc4e7da50c1d",
+      "coord_sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "454e9b9d0b8af3932b18db24c967f96a4478c2f00fa96b19c3cfdc4e7da50c1d"
+    },
+    {
+      "path": "build/recover.sh",
+      "baseline_sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+      "worker_parent_sha256": "fbf344a0ab1feecc6a7e52b6af91a8fb8a8aa1fff31da82ec15b838d97cb5103",
+      "coord_sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "fbf344a0ab1feecc6a7e52b6af91a8fb8a8aa1fff31da82ec15b838d97cb5103"
+    },
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "baseline_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+      "worker_parent_sha256": null,
+      "coord_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "baseline_sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "worker_parent_sha256": null,
+      "coord_sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "baseline_sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "worker_parent_sha256": null,
+      "coord_sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "build/toolchain/verify.py",
+      "baseline_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "worker_parent_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "coord_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39"
+    },
+    {
+      "path": "build/toolchain/x02-host.json",
+      "baseline_sha256": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+      "worker_parent_sha256": null,
+      "coord_sha256": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "build/toolchain/x02-lots.json",
+      "baseline_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "worker_parent_sha256": null,
+      "coord_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "doc/Makefile",
+      "baseline_sha256": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+      "worker_parent_sha256": null,
+      "coord_sha256": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": null
+    },
+    {
+      "path": "doc/conf.py",
+      "baseline_sha256": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+      "worker_parent_sha256": "4cbc21c97957927e51282af616ef47d6056d4fe0d74bae56c4a070eb7376b461",
+      "coord_sha256": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "4cbc21c97957927e51282af616ef47d6056d4fe0d74bae56c4a070eb7376b461"
+    },
+    {
+      "path": "doc/index.rst",
+      "baseline_sha256": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+      "worker_parent_sha256": "7d683a849d830cf998be5fc6fbcb3e84469467719401c68ccd58329d0b815f92",
+      "coord_sha256": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "7d683a849d830cf998be5fc6fbcb3e84469467719401c68ccd58329d0b815f92"
+    },
+    {
+      "path": "global.json",
+      "baseline_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "worker_parent_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "coord_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc"
+    },
+    {
+      "path": "pyproject.toml",
+      "baseline_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "worker_parent_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "coord_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01"
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c",
+      "coord_sha256": null,
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c"
+    },
+    {
+      "path": "research/runs/exec05/outcomes.json",
+      "baseline_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "worker_parent_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "coord_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22"
+    },
+    {
+      "path": "research/verify.py",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24",
+      "coord_sha256": null,
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24"
+    },
+    {
+      "path": "research/workspace.py",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+      "coord_sha256": null,
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb"
+    },
+    {
+      "path": "uv.lock",
+      "baseline_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "worker_parent_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "coord_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path",
+      "execution_parent_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-Q01-05",
+      "pbi_id": "XPR-PBI-ASIS-Q01",
+      "unit": "Q01",
+      "title": "Reubicar aprovisionamiento y evidencia de admisión",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q01-01",
+        "XPR-TSK-ASIS-Q01-02",
+        "XPR-TSK-ASIS-Q01-03",
+        "XPR-TSK-ASIS-Q01-04"
+      ],
+      "acceptance": [
+        "Conciliar las 22 rutas comunes exactas asignadas: revisar finalidad, hash, blob, modo, revisión, destino por responsabilidad, consumidores históricos y efectivos. Reubicar materialmente todas las rutas admisibles en un laboratorio Git separado del candidato común con renombres exactos y mapa reversible; conservar fuente histórica y consumidores, registrar obstáculos por ruta, proponer resolución de referencias con controles negativos de pérdida, colisión e identidad. No quitar archivos de las referencias originales. Preservar X02-1.0.1 como expediente histórico: inventarios, comunicación, procedimientos y logs no equivalen a aprobación actual. Identificar consumidores, restricciones de autoridad y ruta de aprobación directa. Normalizar guarded_remaining.py y approval_model.py; tras completar TODO preflight reproducir seis contratos bajo guard y tres controles negativos, y las cinco pruebas RED/GREEN del modelo de aprobación; conservar las siete propuestas, límites TOCTOU/atomicidad/rollback y CST01–CST07 sin inventar definiciones. Ninguna adquisición ni activación.",
+        "Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0 a módulos sucesores test_staging_effect_boundaries.py, test_approval_provenance.py. Revisar AST, nombres descriptivos en inglés sin dígitos, estilo PEP 8/257, separación de efectos y lógica, trazabilidad a fuentes, contratos, datos y dependencias. No sobrescribir originales ni modificar expectativas. Reportar equivalencia comprobada y limitaciones, no atribuir conformidad funcional o autorización de operación."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/build-dependencies-detail.rst",
+          "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-engineering.rst",
+          "preimage_sha256": "3239e4fd7624c624718205418b5cc7b34a9d7f70d1652b50fd3769d80d777020",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/dependency-register.rst",
+          "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/diagrams/build.puml",
+          "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/package-admission.rst",
+          "preimage_sha256": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "preimage_sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/configuration-management.rst",
+          "preimage_sha256": "6b87f34ec256d052cb06f8dcc05dc566c89545fc121a0a0bddae052f802655f5",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/workspace-evolution-detail.rst",
+          "preimage_sha256": "b4a214d30e7480de1839aa601c8b4acb1258534397087826d46385f1daeed4be",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/findings.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/findings.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/documentation-impact.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/execution-state.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/findings.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/guarded-staging.log",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/guarded_checks.py",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/manifest.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/qualification.rst",
+        "coordination/w03-asis-0002-receipt.json",
+        "reference/recovery-verification.json",
+        "coordination/guarded-reproduction.log",
+        "research/worker03/inc-0013/negative-controls-proposal.patch",
+        "research/worker03/inc-0014/receiver-membership-proposal.patch",
+        "research/worker03/inc-0015/receipt-snapshot-proposal.patch",
+        "research/worker03/inc-0016/strict-json-proposal.patch",
+        "research/worker03/inc-0017/shared-inventory-snapshot-proposal.patch",
+        "research/worker03/inc-0018/direct-payload-custody-proposal.patch",
+        "research/worker03/inc-0019/single-staging-proposal.patch",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/approval-green.log",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/approval-red.log",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/approval_model.py",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/documentation-impact.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/evidence.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/execution-state.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/findings.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/guarded-remaining.log",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/guarded_remaining.py",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/manifest.json",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__engineering__build-engineering.rst.patch",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__engineering__package-admission.rst.patch",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/patches/doc__quality__recovery-verification.rst.patch",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/qualification.rst",
+        ".agents/workspace/build-engineering/runs/w03-as-is-0003/XPR-TSK-ASIS-Q01-04/verification.json",
+        "coordination/w03-asis-0003-receipt.json",
+        "coordination/research_migration_inventory.json",
+        "coordination/historical_build_relocation.diff",
+        "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+        "reference/xpr-coord-reference-w03-asis-0004.bundle"
+      ],
+      "ready_gate": "Completar la verificación de padre, doce originales anteriores, cuatro originales nuevos, manifiestos, identidades de fuente, autoridad, capacidad y guard antes de iniciar la operación correspondiente; continuar otras operaciones independientes si una queda impedida.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json",
+        "qualification.rst",
+        "migration_inventory.json",
+        "consumer_resolution.json",
+        "relocation_verification.json",
+        "relocation_proposal.diff (when admissible)",
+        "code_quality_review.json",
+        "behavior_preservation.json",
+        "source_traceability.json",
+        "test_staging_effect_boundaries.py",
+        "test_approval_provenance.py"
+      ],
+      "perspective": "AS_IS",
+      "minimum_coverage": {
+        "count": 22,
+        "unit": "common_research_paths"
+      },
+      "migration_scope": {
+        "paths": [
+          "research/runs/worker-03/inc-0001/environment.log",
+          "research/runs/worker-03/inc-0001/network-probe.log",
+          "research/runs/worker-03/inc-0001/provision.log",
+          "research/runs/worker-03/inc-0001/provisioning.md",
+          "research/runs/worker-03/inc-0001/toolchain-verify.log",
+          "research/runs/worker-03/inc-0001/uv-offline.log",
+          "research/runs/worker-03/inc-0001/uv-online.log",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+          "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json"
+        ],
+        "count": 22,
+        "lab_only": true
+      }
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-05",
+      "pbi_id": "XPR-PBI-ASIS-Q02",
+      "unit": "Q02",
+      "title": "Reubicar procedencia y reconstrucción histórica",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q02-01",
+        "XPR-TSK-ASIS-Q02-02",
+        "XPR-TSK-ASIS-Q02-03",
+        "XPR-TSK-ASIS-Q02-04"
+      ],
+      "acceptance": [
+        "Conciliar las 12 rutas comunes exactas asignadas: revisar finalidad, hash, blob, modo, revisión, destino por responsabilidad, consumidores históricos y efectivos. Reubicar materialmente todas las rutas admisibles en un laboratorio Git separado del candidato común con renombres exactos y mapa reversible; conservar fuente histórica y consumidores, registrar obstáculos por ruta, proponer resolución de referencias con controles negativos de pérdida, colisión e identidad. No quitar archivos de las referencias originales. Reproducir primero cuatro renombres R100 de registros historical-*; verificar consumidores y conservar manifiestos, cinco identidades SHA-256 y perfiles diagnostic/optimized. Normalizar artifact_search_new.py sin repetir la búsqueda amplia: comprobar la preservación del inventario congelado mediante funciones puras y fixtures sintéticos pequeños de archivos anidados; no ejecutar arneses originales, no descomprimir ejecutables ni regenerar artefactos. Las cinco identidades siguen not_located_in_examined_scope.",
+        "Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0 a módulos sucesores historical_artifact_identity_search.py. Revisar AST, nombres descriptivos en inglés sin dígitos, estilo PEP 8/257, separación de efectos y lógica, trazabilidad a fuentes, contratos, datos y dependencias. No sobrescribir originales ni modificar expectativas. Reportar equivalencia comprobada y limitaciones, no atribuir conformidad funcional o autorización de operación."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-build-install.puml",
+          "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-packages.puml",
+          "preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-dependencies-detail.rst",
+          "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build-engineering.rst",
+          "preimage_sha256": "3239e4fd7624c624718205418b5cc7b34a9d7f70d1652b50fd3769d80d777020",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/managed-build-admission.rst",
+          "preimage_sha256": "cc49a7e1d5de399d20a34c39d220d38658913bb7dffe1c81d8fec4351dac73cd",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/provenance.rst",
+          "preimage_sha256": "e5b5e268f9c74514e936d7bc7d4c1fee923fe16d875e89d23e23d90a773fd2c8",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/rebuild.rst",
+          "preimage_sha256": "241d217d90f76d741daa6383cc98f9f53d4d625e872dd40b6a7566e46b0c4ebf",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/findings.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/findings.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/artifact-search.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/artifact_search.py",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/documentation-impact.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/execution-state.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/findings.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/manifest.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/qualification.rst",
+        "coordination/w03-asis-0002-receipt.json",
+        "reference/recovery-verification.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/artifact-search-new.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/artifact_search_new.py",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/documentation-impact.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/execution-state.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/findings.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/manifest.json",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/patches/doc__engineering__provenance.rst.patch",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/patches/doc__engineering__rebuild.rst.patch",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/patches/doc__quality__qualification-register.rst.patch",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/qualification.rst",
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/verification.json",
+        "coordination/w03-asis-0003-receipt.json",
+        "coordination/research_migration_inventory.json",
+        "coordination/historical_build_relocation.diff",
+        "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+        "reference/xpr-coord-reference-w03-asis-0004.bundle"
+      ],
+      "ready_gate": "Completar la verificación de padre, doce originales anteriores, cuatro originales nuevos, manifiestos, identidades de fuente, autoridad, capacidad y guard antes de iniciar la operación correspondiente; continuar otras operaciones independientes si una queda impedida.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json",
+        "qualification.rst",
+        "migration_inventory.json",
+        "consumer_resolution.json",
+        "relocation_verification.json",
+        "relocation_proposal.diff (when admissible)",
+        "code_quality_review.json",
+        "behavior_preservation.json",
+        "source_traceability.json",
+        "historical_artifact_identity_search.py"
+      ],
+      "perspective": "AS_IS",
+      "minimum_coverage": {
+        "count": 12,
+        "unit": "common_research_paths"
+      },
+      "migration_scope": {
+        "paths": [
+          "research/runs/worker-03/inc-0001/baseline-verification.json",
+          "research/runs/worker-03/inc-0001/check_historical_zip.py",
+          "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+          "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+          "research/runs/worker-03/inc-0001/historical-optimized.err",
+          "research/runs/worker-03/inc-0001/historical-optimized.json",
+          "research/runs/worker-03/inc-0001/recover-build.log",
+          "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+          "research/runs/worker-03/inc-0001/recover-optimized.log",
+          "research/runs/worker-03/inc-0001/recover-red.log",
+          "research/runs/worker-03/inc-0001/recover-tests.log",
+          "research/runs/worker-03/inc-0001/test_recover.py"
+        ],
+        "count": 12,
+        "lab_only": true
+      }
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-05",
+      "pbi_id": "XPR-PBI-ASIS-Q03",
+      "unit": "Q03",
+      "title": "Reubicar evidencia de calidad y conciliación de consumidores",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q03-01",
+        "XPR-TSK-ASIS-Q03-02",
+        "XPR-TSK-ASIS-Q03-03",
+        "XPR-TSK-ASIS-Q03-04"
+      ],
+      "acceptance": [
+        "Conciliar las 8 rutas comunes exactas asignadas: revisar finalidad, hash, blob, modo, revisión, destino por responsabilidad, consumidores históricos y efectivos. Reubicar materialmente todas las rutas admisibles en un laboratorio Git separado del candidato común con renombres exactos y mapa reversible; conservar fuente histórica y consumidores, registrar obstáculos por ruta, proponer resolución de referencias con controles negativos de pérdida, colisión e identidad. No quitar archivos de las referencias originales. Conservar los dos catálogos y cuatro discrepancias históricas, oráculos, clasificación de diferencias y procedencia de líneas. Normalizar catalog_discriminant.py y catalog_line_provenance.py; comprobar preservación de los resultados de los dos JSON sobre revisiones exactas, y controles negativos de igualdad cardinal, desplazamiento y ambigüedad. Conservar cuatro casos del modelo de precedencia legacy, sin ejecutar contratos completos ni regenerar catálogos. Identificar resolución de consumidores compartidos sin modificar el original. Las 33 fuentes UML y 30 originales X02 permanecen en preparación, sin render/adquisición.",
+        "Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0 a módulos sucesores catalog_difference_classification.py, source_line_provenance.py. Revisar AST, nombres descriptivos en inglés sin dígitos, estilo PEP 8/257, separación de efectos y lógica, trazabilidad a fuentes, contratos, datos y dependencias. No sobrescribir originales ni modificar expectativas. Reportar equivalencia comprobada y limitaciones, no atribuir conformidad funcional o autorización de operación."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/structure-detail.rst",
+          "preimage_sha256": "e2cd66529179457c5802fa38a3b6823a9f3b040a228519bfdb7fd20713b9297c",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "preimage_sha256": "e7350336992051af977ad9103d62ed518a52409d2f4b69ed3e372c7af8251325",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/documentation-strategy.rst",
+          "preimage_sha256": "e91fabec1bf6b792ecde204679217bd555e83364a812c806d4064490fffc344e",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/project-management/planning/as-is-documentation.rst",
+          "preimage_sha256": "827c6930d78df5f9da3398c1c08b3ecd7e4e82bc4e25ce850d204ba6831c4fcc",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/quality-detail.rst",
+          "preimage_sha256": "e267795a2ec5cce4ec6b176854d79a97d828b6e6f48ef078655477a1c45f3ece",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "preimage_sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/traceability.rst",
+          "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/rst-representation.rst",
+          "preimage_sha256": "bf24565dcb832ec9844c8b39a236197d05677ec0eb1d53d39ec8dc9bc7e6616d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/standards/verification-and-evidence.rst",
+          "preimage_sha256": "f8e4757e08060bd2164d218022fc8dc08ac4006c27a2d7c8fbc154bd156375fa",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-01/findings.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/findings.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/documentation-impact.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/execution-state.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/findings.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/manifest.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/qualification.rst",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/quality-diff.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/quality_diff.py",
+        "coordination/w03-asis-0002-receipt.json",
+        "reference/recovery-verification.json",
+        "coordination/quality-reproduction.json",
+        "build/toolchain/x02-lots.json",
+        "uv.lock",
+        "doc/architecture/diagrams/as-is-build-install.puml",
+        "doc/architecture/diagrams/as-is-packages.puml",
+        "doc/engineering/diagrams/build.puml",
+        "doc/analysis/diagrams/domain-relations.puml",
+        "doc/analysis/diagrams/system-context.puml",
+        "doc/architecture/diagrams/as-is-components.puml",
+        "doc/architecture/diagrams/as-is-data-flow.puml",
+        "doc/architecture/diagrams/as-is-deployment.puml",
+        "doc/architecture/diagrams/as-is-playback-sequence.puml",
+        "doc/architecture/diagrams/as-is-process-boundaries.puml",
+        "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+        "doc/architecture/diagrams/as-is-vod-selection.puml",
+        "doc/architecture/diagrams/as-is-vod-state.puml",
+        "doc/architecture/diagrams/bridge-flow.puml",
+        "doc/architecture/diagrams/bridge.puml",
+        "doc/architecture/diagrams/channel.puml",
+        "doc/architecture/diagrams/duration.puml",
+        "doc/architecture/diagrams/etag-candidate.puml",
+        "doc/architecture/diagrams/installer-flow.puml",
+        "doc/architecture/diagrams/legacy-admission-candidate.puml",
+        "doc/architecture/diagrams/ownership.puml",
+        "doc/architecture/diagrams/portal-components.puml",
+        "doc/architecture/diagrams/portal-sequence.puml",
+        "doc/architecture/diagrams/portal-session-state.puml",
+        "doc/architecture/diagrams/ts-inventory-candidate.puml",
+        "doc/architecture/diagrams/ts-proxy.puml",
+        "doc/architecture/diagrams/update-admission-candidate.puml",
+        "doc/architecture/diagrams/upstream.puml",
+        "doc/engineering/diagrams/decompilation.puml",
+        "doc/engineering/diagrams/reverse-engineering-workflow.puml",
+        "doc/project-management/diagrams/continuous-execution.puml",
+        "doc/quality/diagrams/desktop-check.puml",
+        "doc/requirements/diagrams/recovered-use-cases.puml",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog-discriminant.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog-line-provenance.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog_discriminant.py",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog_line_provenance.py",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/documentary-readiness.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/documentation-impact.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/execution-state.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/findings.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/manifest.json",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__architecture__structure-detail.rst.patch",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__architecture__transports.rst.patch",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__engineering__documentation-strategy.rst.patch",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/patches/doc__quality__quality-detail.rst.patch",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/qualification.rst",
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/verification.json",
+        "coordination/w03-asis-0003-receipt.json",
+        "coordination/research_migration_inventory.json",
+        "coordination/historical_build_relocation.diff",
+        "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+        "reference/xpr-coord-reference-w03-asis-0004.bundle"
+      ],
+      "ready_gate": "Completar la verificación de padre, doce originales anteriores, cuatro originales nuevos, manifiestos, identidades de fuente, autoridad, capacidad y guard antes de iniciar la operación correspondiente; continuar otras operaciones independientes si una queda impedida.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json",
+        "qualification.rst",
+        "migration_inventory.json",
+        "consumer_resolution.json",
+        "relocation_verification.json",
+        "relocation_proposal.diff (when admissible)",
+        "code_quality_review.json",
+        "behavior_preservation.json",
+        "source_traceability.json",
+        "catalog_difference_classification.py",
+        "source_line_provenance.py"
+      ],
+      "perspective": "AS_IS",
+      "minimum_coverage": {
+        "count": 8,
+        "unit": "common_research_paths"
+      },
+      "migration_scope": {
+        "paths": [
+          "research/runs/worker-03/inc-0001/findings.md",
+          "research/runs/worker-03/inc-0001/git-tests.log",
+          "research/runs/worker-03/inc-0001/isolation.log",
+          "research/runs/worker-03/inc-0001/resources.log",
+          "research/runs/worker-03/inc-0001/structure.log",
+          "research/runs/worker-03/inc-0001/workspace-tests.log",
+          "research/runs/worker-03/inc-0001/workspace.log",
+          "research/runs/worker-03/inc-0001/xml.log"
+        ],
+        "count": 8,
+        "lab_only": true
+      }
+    }
+  ],
+  "prohibitions": [
+    "No Datadog remoto; no servicios reales ni credenciales.",
+    "No modificación de código productivo, protocolo, contratos originales, políticas globales, oráculos históricos ni referencias canónicas.",
+    "No publicación, distribución, OTA real, instalación o pruebas físicas.",
+    "No subagentes nuevos.",
+    "No lock or toolchain changes, activation, real host installation, policy edits, or arbitrary version replacement.",
+    "No execution of proprietary original binaries; no repeated DNS probes without new capability; no external transfer assumed.",
+    "No direct edits to shared RST, PlantUML, indexes, or workspace manifests.",
+    "No eliminación de rutas en referencias privadas, comunes o institucionales. Reubicación material sólo en laboratorios Git separados de la referencia común; propuestas verificables en los prefijos privados autorizados. No incorporación de los 42 privados pendientes ni duplicación de los 507 reubicados."
+  ],
+  "coordination_only": [
+    "doc/product/",
+    "doc/business/",
+    "doc/standards/",
+    "doc/knowledge-base/",
+    "doc/project-management/planning/",
+    "doc/project-management/registers/",
+    "shared documentation integration and UML registration",
+    "global manifests and publication policy"
+  ],
+  "publication": "PRIVATE_CUSTODY_ONLY_IF_BLD07_REJECTS; never overwrite prior candidate or manifest; no institutional advancement W03",
+  "old_tasks": [
+    "XPR-TSK-ASIS-Q01-04",
+    "XPR-TSK-ASIS-Q02-04",
+    "XPR-TSK-ASIS-Q03-04"
+  ],
+  "policy": "BLD07 unchanged; X02 material transfer remains coordination only; no production changes",
+  "context_layers": [
+    "Authority",
+    "Project",
+    "Role",
+    "Task",
+    "Skill",
+    "Evidence",
+    "Execution"
+  ],
+  "previous_dispatch_originals": [
+    {
+      "name": "XPR-COORD-W03-ASIS-0003-context.zip",
+      "size": 3590452,
+      "sha256": "634f0df8ebb9d371cb1eec413d89ab16eb11003d8b1fb31bd96c337bb7a0f24e"
+    },
+    {
+      "name": "XPR-COORD-W03-ASIS-0003-task-contract.json",
+      "size": 53077,
+      "sha256": "c7baca51b9b9d3e42e06318d5ec95f7a09c968aa0c3426f917c1dc59da2d9820"
+    },
+    {
+      "name": "XPR-COORD-W03-ASIS-0003-v1.0.0.md",
+      "size": 9362,
+      "sha256": "ec4d0c7df8967ca803e53b23c9a30b9f92ef2408ce03b4092db3ce572d23298c"
+    },
+    {
+      "name": "checksums.sha256",
+      "size": 311,
+      "sha256": "34b8498a16869f0e4c482a918eb5a950348030c4aee8620ae4def237d83aa447"
+    }
+  ],
+  "previous_dispatch_library": "Library/Roku/workers/worker-03/dispatches/ASIS-0003/",
+  "context_manifest": {
+    "file": "XPR-COORD-W03-ASIS-0004-context.zip",
+    "entries": 349,
+    "sha256": "e3c8070f73abf815c45f3db3ffb5198bec510cce4feef1e476487619f813c092",
+    "size": 7776376
+  },
+  "private_candidate_target": "worker-03-as-is-0004-private-candidate",
+  "receipt_control": "XPR-COORD-RECEIPT-W03-ASIS-0003",
+  "coordination_workflow_control": "XPR-COORD-WORKFLOW-0001",
+  "earlier_dispatch": {
+    "library": "Library/Roku/workers/worker-03/dispatches/ASIS-0001/",
+    "originals": [
+      {
+        "name": "XPR-COORD-W03-ASIS-0001-context.zip",
+        "size": 269582,
+        "sha256": "72b8f3866c0576c2cf356e50efce388321697d6c4df21ad470781cfabb1265f6"
+      },
+      {
+        "name": "XPR-COORD-W03-ASIS-0001-task-contract.json",
+        "size": 54429,
+        "sha256": "5d475dc88b18b0f816c5c0321e8c2fbcdc4518d6aee81607cb7e355aa881701a"
+      },
+      {
+        "name": "XPR-COORD-W03-ASIS-0001-v1.0.0.md",
+        "size": 12772,
+        "sha256": "3a2eac1ef51711656c448dc7bb1598e8d3bcbe42d170b02676924268272daa4d"
+      },
+      {
+        "name": "checksums.sha256",
+        "size": 311,
+        "sha256": "5dd616f49ba22fe947c1ff62e5453ffa6a1cdca83a58906c33bda63072d11a91"
+      }
+    ]
+  },
+  "reference_recovery": {
+    "context_path": "reference/xpr-coord-reference-w03-asis-0004.bundle",
+    "size": 3487448,
+    "sha256": "613eaff07b90ce8d3193a2090e8cb73ed659d98c16cd9ac2d06db5cb59d79916",
+    "requires": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "fetch_ref": "refs/heads/coord-as-is-receipt-w03-asis-0003",
+    "expected_head": "03789bf00507758be0c8cf94eb0709434363c72f",
+    "expected_tree": "de6427403a47be37823abce09a7cc51f0b73e4bb",
+    "files": 3468,
+    "historical_documentary_ref": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+    "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+    "disposition": "Separate authentic coord-0031 repository only; verify before operation. Never merge or fetch into private genealogy."
+  },
+  "workflow_compatibility": {
+    "control": "XPR-COORD-SCHEMA-WORKFLOW-0001",
+    "serialized_state_schema": "0.2.0",
+    "serialized_workflow_version": "0.1.0",
+    "workflow_definition_version": "0.1.1",
+    "disposition": "Validate exact schema, preserve original and record both identities separately in evidence; no silent version conversion, no edits to authority or schema; do not infer complete semantic qualification."
+  },
+  "test_boundary": {
+    "permitted": "Local Git in detached laboratories, read-only identity and dependency scans; pure deterministic tests with Python standard library; bounded replay of previously authorized six guarded staging tests and pure approval model, catalogue discrimination/provenance on exact revisions; tiny synthetic archive fixtures only, no repeat full Q02 historical search. Verify ALL preflight conditions before execution.",
+    "blocked": "No real network, installation, activation, acquisition X02, production or policy change, external consumption, builds, native execution, original historical executable tests, render, unbounded extraction or repeated DNS."
+  },
+  "preceding_dispatches": [
+    {
+      "library": "Library/Roku/workers/worker-03/dispatches/ASIS-0001/",
+      "originals": [
+        {
+          "name": "XPR-COORD-W03-ASIS-0001-context.zip",
+          "size": 269582,
+          "sha256": "72b8f3866c0576c2cf356e50efce388321697d6c4df21ad470781cfabb1265f6"
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0001-task-contract.json",
+          "size": 54429,
+          "sha256": "5d475dc88b18b0f816c5c0321e8c2fbcdc4518d6aee81607cb7e355aa881701a"
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0001-v1.0.0.md",
+          "size": 12772,
+          "sha256": "3a2eac1ef51711656c448dc7bb1598e8d3bcbe42d170b02676924268272daa4d"
+        },
+        {
+          "name": "checksums.sha256",
+          "size": 311,
+          "sha256": "5dd616f49ba22fe947c1ff62e5453ffa6a1cdca83a58906c33bda63072d11a91"
+        }
+      ]
+    },
+    {
+      "library": "Library/Roku/workers/worker-03/dispatches/ASIS-0002/",
+      "originals": [
+        {
+          "name": "XPR-COORD-W03-ASIS-0002-context.zip",
+          "size": 288023,
+          "sha256": "01e709e48572917467f8db51e7e96b05e91a7171c9b34e18dae1367a61114f6a"
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0002-task-contract.json",
+          "size": 40835,
+          "sha256": "ae78b432db0d2d501de3ec065372c8cb8edc7221494fbbed2ed31cab8b2d388a"
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0002-v1.0.0.md",
+          "size": 6048,
+          "sha256": "dcb53458e0ce88ea5810b2e0c9e3890887e63583d70517f953a36ec823e86559"
+        },
+        {
+          "name": "checksums.sha256",
+          "size": 311,
+          "sha256": "a27426293995de5f308bc3f5527951b1e93974ce4804757cb4192c2d20eb9992"
+        }
+      ]
+    },
+    {
+      "library": "Library/Roku/workers/worker-03/dispatches/ASIS-0003/",
+      "originals": [
+        {
+          "name": "XPR-COORD-W03-ASIS-0003-context.zip",
+          "size": 3590452,
+          "sha256": "634f0df8ebb9d371cb1eec413d89ab16eb11003d8b1fb31bd96c337bb7a0f24e"
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0003-task-contract.json",
+          "size": 53077,
+          "sha256": "c7baca51b9b9d3e42e06318d5ec95f7a09c968aa0c3426f917c1dc59da2d9820"
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0003-v1.0.0.md",
+          "size": 9362,
+          "sha256": "ec4d0c7df8967ca803e53b23c9a30b9f92ef2408ce03b4092db3ce572d23298c"
+        },
+        {
+          "name": "checksums.sha256",
+          "size": 311,
+          "sha256": "34b8498a16869f0e4c482a918eb5a950348030c4aee8620ae4def237d83aa447"
+        }
+      ]
+    }
+  ],
+  "code_quality_control": {
+    "id": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md"
+  },
+  "migration_control": {
+    "id": "XPR-COORD-RESEARCH-MIGRATION-0002",
+    "version": "1.0.0",
+    "inventory": "coordination/research_migration_inventory.json",
+    "common_paths": 42,
+    "private_paths": 591,
+    "already_relocated": 507,
+    "private_only": 42,
+    "pilot": "coordination/historical_build_relocation.diff",
+    "scope": "Only exact 42 shared Worker-03 historical paths; 42 private-only require separate admission, no shared removals."
+  }
+}

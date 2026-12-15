@@ -1,0 +1,145 @@
+{
+  "prior_matrix": ".agents/workspace/agent-engineering/runs/coord-as-is-continuation-0001/net-sem-reconciliation.json",
+  "prior_sha256": "2ebb252ee17b61ea586ca1d453c7a43cf9e6bef46060a915e2a1784c5aaabb36",
+  "dimensions": [
+    {
+      "dimension": "SEM-01",
+      "evidence": [
+        {
+          "task": "XPR-TSK-ASIS-R01-05",
+          "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/findings.json",
+          "sha256": "940c63ecfc6d94230ee8619aa7d06e45c2d67733effdad98380a97f9e97c596e",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-R02-05",
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/findings.json",
+          "sha256": "30937a31ad593b3ec3387c4e6377533729a731896a465c6d38093a99d5cd9532",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D02-04",
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/findings.json",
+          "sha256": "608b510c139e76a4d4a1827917986344f02957603ae71fc9878015412173064e",
+          "scope": "received_candidate_model_evidence"
+        }
+      ],
+      "disposition": "DOCUMENTARY_CROSS_AREA_REVIEW_NATIVE_OPEN",
+      "coordination_boundary": "Identidad de instancia, resultado, propietario y generación; modelos discriminantes no acreditan causalidad nativa."
+    },
+    {
+      "dimension": "SEM-02",
+      "evidence": [
+        {
+          "task": "XPR-TSK-ASIS-R02-05",
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/findings.json",
+          "sha256": "30937a31ad593b3ec3387c4e6377533729a731896a465c6d38093a99d5cd9532",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D02-04",
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/findings.json",
+          "sha256": "608b510c139e76a4d4a1827917986344f02957603ae71fc9878015412173064e",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D05-04",
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/findings.json",
+          "sha256": "98b3bda050cb703c58e28a99fe209900469a472a4db597ac5ab7a28dfcb5db60",
+          "scope": "received_candidate_model_evidence"
+        }
+      ],
+      "disposition": "DOCUMENTARY_CROSS_AREA_REVIEW_NATIVE_OPEN",
+      "coordination_boundary": "Procedencia de callback y cola; separar evento observado de campo releído."
+    },
+    {
+      "dimension": "SEM-03",
+      "evidence": [
+        {
+          "task": "XPR-TSK-ASIS-R05-05",
+          "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/findings.json",
+          "sha256": "3908e96b88295d15d57c05551ec436eca3bca9c31e8e64ae551e49c8446e623a",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D03-04",
+          "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/findings.json",
+          "sha256": "c19d17320d15da7cbabc7f775cbd6e4d14e986adc3382e890f3dad6ac85257be",
+          "scope": "received_candidate_model_evidence"
+        }
+      ],
+      "disposition": "DOCUMENTARY_CROSS_AREA_REVIEW_NATIVE_OPEN",
+      "coordination_boundary": "Inventario y preferencia; no se acredita equivalencia audible ni encoder efectivo."
+    },
+    {
+      "dimension": "SEM-04",
+      "evidence": [
+        {
+          "task": "XPR-TSK-ASIS-R02-05",
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/findings.json",
+          "sha256": "30937a31ad593b3ec3387c4e6377533729a731896a465c6d38093a99d5cd9532",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-R03-05",
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/findings.json",
+          "sha256": "522f1c19abfd10449176188bd821bf517d3cba3e31327d086c097cceb9efe3e1",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D02-04",
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/findings.json",
+          "sha256": "608b510c139e76a4d4a1827917986344f02957603ae71fc9878015412173064e",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D04-04",
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/findings.json",
+          "sha256": "06aeee7bb532a6d0946c2fb79cb201390afa79fcc3c5424f5f457e605d1abf2d",
+          "scope": "received_candidate_model_evidence"
+        }
+      ],
+      "disposition": "DOCUMENTARY_CROSS_AREA_REVIEW_NATIVE_OPEN",
+      "coordination_boundary": "Publicación, aceptación, entrega y efecto; modelo de admisión sin autoridad OTA."
+    },
+    {
+      "dimension": "SEM-05",
+      "evidence": [
+        {
+          "task": "XPR-TSK-ASIS-R03-05",
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/findings.json",
+          "sha256": "522f1c19abfd10449176188bd821bf517d3cba3e31327d086c097cceb9efe3e1",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-R04-05",
+          "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/findings.json",
+          "sha256": "6afe0d426282ff55c2b9847bba5cbb8a50c518cb89b83efa7147e8d3a33aeb24",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D02-04",
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/findings.json",
+          "sha256": "608b510c139e76a4d4a1827917986344f02957603ae71fc9878015412173064e",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D04-04",
+          "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/findings.json",
+          "sha256": "06aeee7bb532a6d0946c2fb79cb201390afa79fcc3c5424f5f457e605d1abf2d",
+          "scope": "received_candidate_model_evidence"
+        },
+        {
+          "task": "XPR-TSK-ASIS-D05-04",
+          "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/findings.json",
+          "sha256": "98b3bda050cb703c58e28a99fe209900469a472a4db597ac5ab7a28dfcb5db60",
+          "scope": "received_candidate_model_evidence"
+        }
+      ],
+      "disposition": "DOCUMENTARY_CROSS_AREA_REVIEW_NATIVE_OPEN",
+      "coordination_boundary": "Retiro, STOP, cancelación y finalización física no equivalentes."
+    }
+  ],
+  "authority_changed": false,
+  "native_execution": false
+}

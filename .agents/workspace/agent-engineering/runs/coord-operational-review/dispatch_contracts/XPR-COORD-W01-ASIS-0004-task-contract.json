@@ -1,0 +1,1001 @@
+{
+  "id": "XPR-COORD-W01-ASIS-0004",
+  "version": "1.0.0",
+  "recipient": "XPR-WORKER-01",
+  "assignment": "XPR-W01-A0001",
+  "assignment_sha256": "0b15019584950219676075b26a3c27fac4db784ce10922271594eda174e02767",
+  "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "previous_control": "XPR-COORD-W01-ASIS-0003",
+  "official_checkpoint": "worker-01-inc-0023",
+  "execution_parent": {
+    "reference": "worker-01-inc-0023",
+    "head": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+    "tree": "3f4e5c8227a9ef88008ae13ce96bb4ba7958fff0"
+  },
+  "candidate_reference": {
+    "head": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+    "tree": "e1bbb0472d2f448ca9eff350f16cdecc345079bc"
+  },
+  "as_is_baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "next_checkpoint_conditional": "worker-01-inc-0024",
+  "state": "AUTHORIZED_CONDITIONAL_PREFLIGHT",
+  "scope": "AS_IS_MODEL_REFACTOR_AND_TRACEABILITY_ONLY",
+  "source_identities": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "baseline_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "worker_parent_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "coord_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+      "baseline_sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+      "worker_parent_sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+      "coord_sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_parent_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "coord_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "coord_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "baseline_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "worker_parent_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "coord_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "baseline_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "worker_parent_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "coord_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+      "baseline_sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+      "worker_parent_sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+      "coord_sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+      "baseline_sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87",
+      "worker_parent_sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87",
+      "coord_sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "worker_parent_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "coord_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+      "baseline_sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+      "worker_parent_sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+      "coord_sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+      "baseline_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "worker_parent_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "coord_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "b1ec5d20b6bbc180549813d90116a4250d76140cba3237583202dc847e637fca"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+      "baseline_sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+      "worker_parent_sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+      "coord_sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+      "baseline_sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+      "worker_parent_sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+      "coord_sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "baseline_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "worker_parent_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+      "coord_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "baseline_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "worker_parent_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+      "coord_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "baseline_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "worker_parent_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "coord_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "baseline_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "worker_parent_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "coord_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "baseline_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "coord_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "baseline_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "coord_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-R01-05",
+      "pbi_id": "XPR-PBI-ASIS-R01",
+      "unit": "R01",
+      "title": "Identidad de instancia HLS y procedencia",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02",
+        "XPR-TSK-ASIS-R01-03",
+        "XPR-TSK-ASIS-R01-04"
+      ],
+      "acceptance": [
+        "Crear un sucesor de código con nombre test_hls_instance_identity.py, sin cambiar ni borrar el modelo histórico ni sus fixtures. Separar entrada, lógica y presentación según necesidad. Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Usar nombres de comportamiento específicos, sin dígitos en identificadores propios nuevos, sin test_oracles genérico, importaciones agrupadas, docstrings de propósito, PEP 8/257. No renombrar interfaces ni claves contractuales existentes.",
+        "Reproducir una sola vez los casos originales de la unidad en el módulo sucesor, con fixtures y expectativas históricas exactas (conservar hashes y vincular IDs). Comparar resultados esperados/observados y veredictos de forma semántica. Si aparece diferencia, conservar RED y explicar; no ajustar valores esperados para obtener GREEN. No declarar equivalencia funcional nativa.",
+        "Distinguir igualdad de testigos de procedencia, testigo unilateral y cambio de identidad local con testigos remotos constantes. Documentar explícitamente si la señal existe en fuente autenticada o sólo en el modelo.",
+        "Fijar los nuevos fixtures y expectativas antes de ejecutar; al menos tres nuevos casos específicos y un control negativo que compare el mismo campo semántico. Trazar cada afirmación y caso a fuente/revisión/hash/rango auténtico o a hipótesis explícita no acreditada por fuente. Diferenciar observación histórica, modelo y conducta nativa pendiente.",
+        "Realizar auditoría AST y revisión humana de significado de nombres. Entregar correspondencia de nombres anteriores/nuevos, conteos de hallazgos, excepciones justificadas, comparación del comportamiento, identidad de fixtures y dependencias y Documentation Impact. No ampliar Ownership ni aceptar automáticamente."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/behavior-models.rst",
+          "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+          "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "preimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/experiments/windows-hls.rst",
+          "preimage_sha256": "fc6faaeb845f6ea51c146ade3af264b83f10a3c2496b3ac357685fd4d3667227",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-01/findings.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0001/XPR-TSK-ASIS-R01-02/findings.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/documentation-impact.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/evidence.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/execution-record.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/execution-state.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/findings.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/manifest.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/qualification.rst",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0002/XPR-TSK-ASIS-R01-03/verification.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/documentation-impact.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/evidence.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/execution-record.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/execution-state.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/findings.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/fixtures.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/manifest.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/proposal.diff",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/qualification.rst",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test.log",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test_oracles.py"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json",
+        "test_hls_instance_identity.py",
+        "fixtures.json",
+        "test-results.json",
+        "test.log",
+        "qualification.rst",
+        "code_quality_review.json",
+        "source_traceability.json",
+        "behavior_preservation.json"
+      ],
+      "perspective": "AS_IS",
+      "required_cases": [
+        "matching_provenance_distinct_local_tasks",
+        "one_missing_provenance",
+        "same_instance_changed_window"
+      ],
+      "semantic_refs": [
+        "SEM-01",
+        "SEM-02"
+      ],
+      "predecessor_model": {
+        "task": "XPR-TSK-ASIS-R01-04",
+        "file": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test_oracles.py",
+        "sha256": "a7852837ea507136c5ef4a55138ee12fabebd994a3eba1e651f48b46159b87fa",
+        "fixtures_sha256": "ed541336dd09badd11244b0cc7ed29cf004d5ad8a073383d90b985b3e295272f",
+        "results_sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631"
+      }
+    },
+    {
+      "id": "XPR-TSK-ASIS-R02-05",
+      "pbi_id": "XPR-PBI-ASIS-R02",
+      "unit": "R02",
+      "title": "Correlación de sesión, resultado y eventos",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02",
+        "XPR-TSK-ASIS-R02-03",
+        "XPR-TSK-ASIS-R02-04"
+      ],
+      "acceptance": [
+        "Crear un sucesor de código con nombre test_playback_session_correlation.py, sin cambiar ni borrar el modelo histórico ni sus fixtures. Separar entrada, lógica y presentación según necesidad. Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Usar nombres de comportamiento específicos, sin dígitos en identificadores propios nuevos, sin test_oracles genérico, importaciones agrupadas, docstrings de propósito, PEP 8/257. No renombrar interfaces ni claves contractuales existentes.",
+        "Reproducir una sola vez los casos originales de la unidad en el módulo sucesor, con fixtures y expectativas históricas exactas (conservar hashes y vincular IDs). Comparar resultados esperados/observados y veredictos de forma semántica. Si aparece diferencia, conservar RED y explicar; no ajustar valores esperados para obtener GREEN. No declarar equivalencia funcional nativa.",
+        "Distinguir resultado del propietario vigente con generación correcta de resultado del mismo nodo con generación anterior; separar repetición de callback y consumo de seek de la identidad del resultado. No diseñar protocolo ni enviar HTTP.",
+        "Fijar los nuevos fixtures y expectativas antes de ejecutar; al menos tres nuevos casos específicos y un control negativo que compare el mismo campo semántico. Trazar cada afirmación y caso a fuente/revisión/hash/rango auténtico o a hipótesis explícita no acreditada por fuente. Diferenciar observación histórica, modelo y conducta nativa pendiente.",
+        "Realizar auditoría AST y revisión humana de significado de nombres. Entregar correspondencia de nombres anteriores/nuevos, conteos de hallazgos, excepciones justificadas, comparación del comportamiento, identidad de fixtures y dependencias y Documentation Impact. No ampliar Ownership ni aceptar automáticamente."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/epochs-detail.rst",
+          "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+          "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+          "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/session-race.rst",
+          "preimage_sha256": "383f7fe2dc53b315615a54799f5a887c36929230ed7f13354e0556f0e3415cf1",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/documentation-impact.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/evidence.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/execution-record.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/execution-state.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/manifest.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/qualification.rst",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/verification.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/documentation-impact.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/evidence.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/execution-record.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/execution-state.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/fixtures.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/manifest.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/proposal.diff",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/qualification.rst",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test.log",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test_oracles.py"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json",
+        "test_playback_session_correlation.py",
+        "fixtures.json",
+        "test-results.json",
+        "test.log",
+        "qualification.rst",
+        "code_quality_review.json",
+        "source_traceability.json",
+        "behavior_preservation.json"
+      ],
+      "perspective": "AS_IS",
+      "required_cases": [
+        "current_owner_current_generation",
+        "same_owner_stale_generation",
+        "repeated_foreign_playing_without_pending_seek"
+      ],
+      "semantic_refs": [
+        "SEM-01",
+        "SEM-02",
+        "SEM-04",
+        "SEM-05"
+      ],
+      "predecessor_model": {
+        "task": "XPR-TSK-ASIS-R02-04",
+        "file": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test_oracles.py",
+        "sha256": "0b1d1ce309b1f96f355bbfd7a9f68977bf7a871c3d5a9255a04cc2b8a2224d10",
+        "fixtures_sha256": "b7259d5d6e9ea4b95746318e11473fd39ec67e723f4f4b5e5a94a0479e880283",
+        "results_sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9"
+      }
+    },
+    {
+      "id": "XPR-TSK-ASIS-R03-05",
+      "pbi_id": "XPR-PBI-ASIS-R03",
+      "unit": "R03",
+      "title": "Propiedad de recursos y cierre confirmado",
+      "priority": "P0",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R03-01",
+        "XPR-TSK-ASIS-R03-02",
+        "XPR-TSK-ASIS-R03-03",
+        "XPR-TSK-ASIS-R03-04"
+      ],
+      "acceptance": [
+        "Crear un sucesor de código con nombre test_resource_ownership_and_closure.py, sin cambiar ni borrar el modelo histórico ni sus fixtures. Separar entrada, lógica y presentación según necesidad. Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Usar nombres de comportamiento específicos, sin dígitos en identificadores propios nuevos, sin test_oracles genérico, importaciones agrupadas, docstrings de propósito, PEP 8/257. No renombrar interfaces ni claves contractuales existentes.",
+        "Reproducir una sola vez los casos originales de la unidad en el módulo sucesor, con fixtures y expectativas históricas exactas (conservar hashes y vincular IDs). Comparar resultados esperados/observados y veredictos de forma semántica. Si aparece diferencia, conservar RED y explicar; no ajustar valores esperados para obtener GREEN. No declarar equivalencia funcional nativa.",
+        "Distinguir confirmación tardía del recurso retirado y confirmación del sucesor; comprobar que contadores agregados iguales no prueban identidad de cierre. No asumir que cierre solicitado implica efecto físico.",
+        "Fijar los nuevos fixtures y expectativas antes de ejecutar; al menos tres nuevos casos específicos y un control negativo que compare el mismo campo semántico. Trazar cada afirmación y caso a fuente/revisión/hash/rango auténtico o a hipótesis explícita no acreditada por fuente. Diferenciar observación histórica, modelo y conducta nativa pendiente.",
+        "Realizar auditoría AST y revisión humana de significado de nombres. Entregar correspondencia de nombres anteriores/nuevos, conteos de hallazgos, excepciones justificadas, comparación del comportamiento, identidad de fixtures y dependencias y Documentation Impact. No ampliar Ownership ni aceptar automáticamente."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+          "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+          "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "preimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/ts-proxy.rst",
+          "preimage_sha256": "7b22b9ef4f6f2c8877b9392a9bfeaf9f2de80b47b8c36baa9b51cafad1e9582a",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/engineering/reach.rst",
+          "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/portal-trust.rst",
+          "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-01/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R03-02/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/documentation-impact.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/evidence.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/execution-record.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/execution-state.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/manifest.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/qualification.rst",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R03-03/verification.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/documentation-impact.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/evidence.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/execution-record.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/execution-state.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/fixtures.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/manifest.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/proposal.diff",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/qualification.rst",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test.log",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test_oracles.py"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json",
+        "test_resource_ownership_and_closure.py",
+        "fixtures.json",
+        "test-results.json",
+        "test.log",
+        "qualification.rst",
+        "code_quality_review.json",
+        "source_traceability.json",
+        "behavior_preservation.json"
+      ],
+      "perspective": "AS_IS",
+      "required_cases": [
+        "late_confirmation_for_retired_resource",
+        "successor_identity_preserved",
+        "equal_closure_counts_different_resources"
+      ],
+      "semantic_refs": [
+        "SEM-04",
+        "SEM-05"
+      ],
+      "predecessor_model": {
+        "task": "XPR-TSK-ASIS-R03-04",
+        "file": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test_oracles.py",
+        "sha256": "3ecaffa200dfeb827891e17c67518ffc743ba9cbcd81d9a46ec1a7ff68eff067",
+        "fixtures_sha256": "a5e27e6cb1a8eb1f7bb369eb7bc0ecc1cd8220b86729545107003927ad8ed73a",
+        "results_sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6"
+      }
+    },
+    {
+      "id": "XPR-TSK-ASIS-R04-05",
+      "pbi_id": "XPR-PBI-ASIS-R04",
+      "unit": "R04",
+      "title": "Identidad Range y estimación de duración",
+      "priority": "P1",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R04-01",
+        "XPR-TSK-ASIS-R04-02",
+        "XPR-TSK-ASIS-R04-03",
+        "XPR-TSK-ASIS-R04-04"
+      ],
+      "acceptance": [
+        "Crear un sucesor de código con nombre test_range_identity_and_duration.py, sin cambiar ni borrar el modelo histórico ni sus fixtures. Separar entrada, lógica y presentación según necesidad. Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Usar nombres de comportamiento específicos, sin dígitos en identificadores propios nuevos, sin test_oracles genérico, importaciones agrupadas, docstrings de propósito, PEP 8/257. No renombrar interfaces ni claves contractuales existentes.",
+        "Reproducir una sola vez los casos originales de la unidad en el módulo sucesor, con fixtures y expectativas históricas exactas (conservar hashes y vincular IDs). Comparar resultados esperados/observados y veredictos de forma semántica. Si aparece diferencia, conservar RED y explicar; no ajustar valores esperados para obtener GREEN. No declarar equivalencia funcional nativa.",
+        "Separar testigo fuerte de ETag débil o ausente, diferencia de entidad con tamaño igual y monotonicidad de PTS con extremos idénticos. Verificar qué condiciones son visibles en la rutina y cuáles son hipotéticas; no ejecutar transferencias.",
+        "Fijar los nuevos fixtures y expectativas antes de ejecutar; al menos tres nuevos casos específicos y un control negativo que compare el mismo campo semántico. Trazar cada afirmación y caso a fuente/revisión/hash/rango auténtico o a hipótesis explícita no acreditada por fuente. Diferenciar observación histórica, modelo y conducta nativa pendiente.",
+        "Realizar auditoría AST y revisión humana de significado de nombres. Entregar correspondencia de nombres anteriores/nuevos, conteos de hallazgos, excepciones justificadas, comparación del comportamiento, identidad de fixtures y dependencias y Documentation Impact. No ampliar Ownership ni aceptar automáticamente."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+          "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/duration.rst",
+          "preimage_sha256": "5036881f3dabd9221c4fdf09848e916c9d946a977a80ac729b403e981f641584",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-01/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R04-02/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/documentation-impact.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/evidence.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/execution-record.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/execution-state.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/manifest.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/qualification.rst",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/read-vod-range-historical.diff.txt",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R04-03/verification.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/documentation-impact.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/evidence.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/execution-record.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/execution-state.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/findings.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/fixtures.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/manifest.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/proposal.diff",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/qualification.rst",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/test-results.json",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/test.log",
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/test_oracles.py"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json",
+        "test_range_identity_and_duration.py",
+        "fixtures.json",
+        "test-results.json",
+        "test.log",
+        "qualification.rst",
+        "code_quality_review.json",
+        "source_traceability.json",
+        "behavior_preservation.json"
+      ],
+      "perspective": "AS_IS",
+      "required_cases": [
+        "weak_equal_etag_not_strong_identity",
+        "same_size_distinct_entity",
+        "duplicate_or_backward_pts"
+      ],
+      "semantic_refs": [
+        "SEM-01",
+        "SEM-04",
+        "SEM-05"
+      ],
+      "predecessor_model": {
+        "task": "XPR-TSK-ASIS-R04-04",
+        "file": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/test_oracles.py",
+        "sha256": "357ea152faba488bc5fc3bb437de12bda8580cb4cc12eab297e406f7d18fc5f7",
+        "fixtures_sha256": "711bdea3a011974cbfe7c1739f4d1497cb08c097b5dd257dd98c4b28ccd95bf2",
+        "results_sha256": "7bc87487da0fdc6794e56cc48ecc2b82a3ed7fdb0c0bef7e24c2b0e5231d3b7a"
+      }
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-05",
+      "pbi_id": "XPR-PBI-ASIS-R05",
+      "unit": "R05",
+      "title": "Inventario de pistas y selección solicitada",
+      "priority": "P1",
+      "type": "qualification",
+      "status": "ready_for_preflight",
+      "assignee": "XPR-WORKER-01",
+      "authority": "conditional_dispatch",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R05-01",
+        "XPR-TSK-ASIS-R05-02",
+        "XPR-TSK-ASIS-R05-03",
+        "XPR-TSK-ASIS-R05-04"
+      ],
+      "acceptance": [
+        "Crear un sucesor de código con nombre test_audio_track_selection.py, sin cambiar ni borrar el modelo histórico ni sus fixtures. Separar entrada, lógica y presentación según necesidad. Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Usar nombres de comportamiento específicos, sin dígitos en identificadores propios nuevos, sin test_oracles genérico, importaciones agrupadas, docstrings de propósito, PEP 8/257. No renombrar interfaces ni claves contractuales existentes.",
+        "Reproducir una sola vez los casos originales de la unidad en el módulo sucesor, con fixtures y expectativas históricas exactas (conservar hashes y vincular IDs). Comparar resultados esperados/observados y veredictos de forma semántica. Si aparece diferencia, conservar RED y explicar; no ajustar valores esperados para obtener GREEN. No declarar equivalencia funcional nativa.",
+        "Distinguir evento de inventario perteneciente a productor anterior, inventario vacío frente a no observado y preferencia preservada sin selección acreditada. No convertir identidad PID/ordinal/idioma en identidad universal ni ejecutar FFmpeg/Roku.",
+        "Fijar los nuevos fixtures y expectativas antes de ejecutar; al menos tres nuevos casos específicos y un control negativo que compare el mismo campo semántico. Trazar cada afirmación y caso a fuente/revisión/hash/rango auténtico o a hipótesis explícita no acreditada por fuente. Diferenciar observación histórica, modelo y conducta nativa pendiente.",
+        "Realizar auditoría AST y revisión humana de significado de nombres. Entregar correspondencia de nombres anteriores/nuevos, conteos de hallazgos, excepciones justificadas, comparación del comportamiento, identidad de fixtures y dependencias y Documentation Impact. No ampliar Ownership ni aceptar automáticamente."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/"
+      ],
+      "documentation_impact": [
+        {
+          "path": "doc/analysis/capabilities.rst",
+          "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/audio.rst",
+          "preimage_sha256": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+          "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/architecture/selector.rst",
+          "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+          "mode": "proposal_or_justified_no_change"
+        },
+        {
+          "path": "doc/requirements/audio-selection.rst",
+          "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+          "mode": "proposal_or_justified_no_change"
+        }
+      ],
+      "evidence_refs": [
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/documentation-impact.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/evidence.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/execution-record.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/execution-state.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/manifest.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/qualification.rst",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/verification.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/documentation-impact.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/evidence.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/execution-record.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/execution-state.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/findings.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/fixtures.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/manifest.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/proposal.diff",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/qualification.rst",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test.log",
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test_oracles.py"
+      ],
+      "ready_gate": "Verificar padre privado, originales del contexto, fuente exacta, alcance y capacidad; si falla una operación, continuar las otras.",
+      "products": [
+        "execution-state.json",
+        "evidence.json",
+        "findings.json",
+        "documentation-impact.json",
+        "manifest.json",
+        "test_audio_track_selection.py",
+        "fixtures.json",
+        "test-results.json",
+        "test.log",
+        "qualification.rst",
+        "code_quality_review.json",
+        "source_traceability.json",
+        "behavior_preservation.json"
+      ],
+      "perspective": "AS_IS",
+      "required_cases": [
+        "stale_producer_inventory_event",
+        "observed_empty_vs_unknown",
+        "preference_without_confirmed_selection"
+      ],
+      "semantic_refs": [
+        "SEM-01",
+        "SEM-02",
+        "SEM-03"
+      ],
+      "predecessor_model": {
+        "task": "XPR-TSK-ASIS-R05-04",
+        "file": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test_oracles.py",
+        "sha256": "ee9cbe081cdcfd6c85bf02cc93a0d4d07d7954b002cef2cc24aee44ac66953cf",
+        "fixtures_sha256": "6339a3f54bc6032211431bbf3c875d116c97e4558a4f2024a7164a2a53d33456",
+        "results_sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497"
+      }
+    }
+  ],
+  "prohibitions": [
+    "No Datadog remoto; no servicios reales ni credenciales.",
+    "No modificación de código productivo, protocolo, contratos originales, políticas globales, oráculos históricos ni referencias canónicas.",
+    "No migración de raíces históricas de la rama privada ni merge del candidato de Coordinación.",
+    "No publicación, distribución, OTA real, instalación o pruebas físicas.",
+    "No subagentes nuevos."
+  ],
+  "coordination_only": [
+    "doc/product/",
+    "doc/business/",
+    "doc/standards/",
+    "doc/knowledge-base/",
+    "doc/project-management/planning/",
+    "doc/project-management/registers/",
+    "shared documentation integration and UML registration",
+    "global manifests and publication policy"
+  ],
+  "publication": "PRIVATE_CUSTODY_ONLY; no policy activation or institutional advancement",
+  "old_tasks": "ASIS-0001/0002/0003 remain awaiting_review; immutable evidence and one bounded behavior-preservation replay only",
+  "policy": "BLD07 unchanged; no X02 activation; no product modifications; no reserved Spike",
+  "context_layers": [
+    "Authority",
+    "Project",
+    "Role",
+    "Task",
+    "Skill",
+    "Evidence",
+    "Execution"
+  ],
+  "previous_dispatch_originals": [
+    {
+      "name": "XPR-COORD-W01-ASIS-0003-context.zip",
+      "size": 424249,
+      "sha256": "7bb94482be663da69100791a4e58b54089ee8b40a1e574907849aec3a5195e7e"
+    },
+    {
+      "name": "XPR-COORD-W01-ASIS-0003-task-contract.json",
+      "size": 41937,
+      "sha256": "100280b0731024e432c7ac50ad614ff37b3d76a535338dc89452e2839ed0566c"
+    },
+    {
+      "name": "XPR-COORD-W01-ASIS-0003-v1.0.0.md",
+      "size": 9432,
+      "sha256": "95d772ee8608744cf6b6e357e6ce2622bf73e116f9e3d2b747b4e2e1e34792b2"
+    },
+    {
+      "name": "checksums.sha256",
+      "size": 311,
+      "sha256": "88cdcb971747c22af3ef1a9a9740ffdf3c87c6825e2d946406be747e4a60b17c"
+    }
+  ],
+  "previous_dispatch_library": "Library/Roku/workers/worker-01/dispatches/ASIS-0003/",
+  "context_manifest": {
+    "file": "XPR-COORD-W01-ASIS-0004-context.zip",
+    "entries": 256,
+    "sha256": "34de4cdd32685a213cbe5a3e208ebc6eb8faab2c0d52d658c350bc6deed20a06",
+    "size": 3613743
+  },
+  "earlier_dispatch": {
+    "library": "Library/Roku/workers/worker-01/dispatches/ASIS-0001/",
+    "originals": [
+      {
+        "name": "XPR-COORD-W01-ASIS-0001-context.zip",
+        "size": 161401,
+        "sha256": "25fc27dad0f6b622851662cec083015f977bd3b95e3b81b9532ac04ddcf69dee"
+      },
+      {
+        "name": "XPR-COORD-W01-ASIS-0001-task-contract.json",
+        "size": 55710,
+        "sha256": "cb565022a850986066c04cb876b69f17fd14ce25c72f3198361928849616f007"
+      },
+      {
+        "name": "XPR-COORD-W01-ASIS-0001-v1.0.0.md",
+        "size": 11751,
+        "sha256": "be2c7d81bdd9726c2521f54685b1ea380bf38751a38657cc6761df903d497c02"
+      },
+      {
+        "name": "checksums.sha256",
+        "size": 311,
+        "sha256": "9026a16715498a056e92e55780133f2ebe0b7391ac4502a5fba77099dfb5ca70"
+      }
+    ]
+  },
+  "receipt_control": "XPR-COORD-RECEIPT-W01-0023",
+  "coordination_workflow_control": "XPR-COORD-WORKFLOW-0001",
+  "test_boundary": {
+    "permitted": "Python standard library, deterministic functions and in-memory doubles; original fixture regression and three new cases per task plus a negative control; authenticated source read only.",
+    "blocked": "native Roku/SceneGraph, Windows STA, real sockets, HTTP, FFmpeg execution, external services, physical filesystem effects beyond new task output, reserved Spikes, installs, builds, policy changes.",
+    "classification": "MODEL_ORACLE_ONLY; no functional or native conformance; unchanged previous evidence"
+  },
+  "project_quality_standard": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "reference_bundle": {
+    "path": "reference/xpr-coord-reference-w01-asis-0004.bundle",
+    "sha256": "12f177ac615818ce5988b7836a24e8cf589d245603dff5901493538f3cdbaa15",
+    "size": 3089977,
+    "base": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "head": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+    "use": "separate repository only; no merge or private genealogy substitution"
+  }
+}

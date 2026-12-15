@@ -1,0 +1,1220 @@
+{
+  "id": "XPR-COORD-W03-ASIS-0001",
+  "version": "1.0.0",
+  "recipient": "XPR-WORKER-03",
+  "assignment": "XPR-W03-A0001",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "parent": {
+    "checkpoint": "worker-03-inc-0019",
+    "head": "3b138c220b43179595245573ac555e5371de03c1",
+    "tree": "ea1f99e9ad248e31795f2d965a9140129a49091a",
+    "previous_git": "e4e76cd7dadd772f972000f38165bc5741e66099"
+  },
+  "candidate_reference": {
+    "head": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+    "tree": "9617768f4b70a2fe09a02a402b0d218767e3d31a",
+    "read_only": true
+  },
+  "as_is_baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "next_checkpoint_conditional": "worker-03-inc-0020",
+  "state": "conditional_dispatch_preflight_required",
+  "scope": "AS_IS_DOCUMENTATION_AND_QUALIFICATION_ONLY",
+  "source_identities": [
+    {
+      "path": ".agents/tools/bootstrap.sh",
+      "baseline_sha256": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+      "worker_parent_sha256": null,
+      "coord_sha256": "72152e9f643af40e92a8c6e4e880c357109a32dba51b018bf6640ad29425b508",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": ".agents/tools/structure.py",
+      "baseline_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+      "worker_parent_sha256": null,
+      "coord_sha256": "8b5413be884eb34b0143f46776aae48d0ffbb2efca5f4ac886b4c010fb002a07",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": ".agents/tools/transports.py",
+      "baseline_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+      "worker_parent_sha256": null,
+      "coord_sha256": "d3e2da821a27b1cacaeb42c5169e0fd2075baf2dd9ab059358d2dba16318d849",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": ".agents/tools/verify.py",
+      "baseline_sha256": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+      "worker_parent_sha256": null,
+      "coord_sha256": "798c0e10af16ddbdb17f3aad90b2243d8b093c7837f88cb99af2da015519a668",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": ".agents/tools/workspace.py",
+      "baseline_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "worker_parent_sha256": null,
+      "coord_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": ".python-version",
+      "baseline_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "worker_parent_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "coord_sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+      "coord_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "coord_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "baseline_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "worker_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "coord_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+      "baseline_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "worker_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "coord_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "baseline_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "coord_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "baseline_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "coord_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/candidates.py",
+      "baseline_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "worker_parent_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "coord_sha256": "77ba897118b84c7f930e91e23b5599449aeec6db87c4c5f4e2d29e77a3c4e672",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/contracts.py",
+      "baseline_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "worker_parent_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "coord_sha256": "a68f9a7016e1bbe08eb54c72e70023b08385d52d3793fe0ba1673408ec9eb864",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/env.sh",
+      "baseline_sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+      "worker_parent_sha256": "fb0db2a85191d14061205ac5b13d7b9d0d6a92ded30b4c0cff2a77e293cb5baf",
+      "coord_sha256": "33a42ccac080629fda4ddb5d4149faba6492ebfd43b3a2a97e9e701f3cccd237",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/isolation.py",
+      "baseline_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "worker_parent_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "coord_sha256": "fbe8796dc13a9d1c9151f393f0e21954a54ec7b910e29afc62e659cb7be9954e",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+      "baseline_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "worker_parent_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "coord_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+      "baseline_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "worker_parent_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "coord_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/node-tools.sh",
+      "baseline_sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+      "worker_parent_sha256": "2a33c8962171b5e1e94ff52bdc57b6d1f83f0538a6307ab6769463ff2768fcbc",
+      "coord_sha256": "f2ccb74c5d647191402e265cd82e42789be6f7f90abba19dcdb52f0bd920eb93",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/profile.json",
+      "baseline_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "worker_parent_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "coord_sha256": "8050305957e64aad956653dd52b37ad9252a8a547f7cf61f1ce4aea85fb6e841",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/provision.sh",
+      "baseline_sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+      "worker_parent_sha256": "454e9b9d0b8af3932b18db24c967f96a4478c2f00fa96b19c3cfdc4e7da50c1d",
+      "coord_sha256": "0d6f127a526c907acf0fe2f2abac16ce671c411e84d73d67708b076b2744bf78",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/recover.sh",
+      "baseline_sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+      "worker_parent_sha256": "fbf344a0ab1feecc6a7e52b6af91a8fb8a8aa1fff31da82ec15b838d97cb5103",
+      "coord_sha256": "b77f40d56237f50c304d87cc0d84f437c6ef02698e99e514c5353f23193fcb6f",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/toolchain/acquire_x02.py",
+      "baseline_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+      "worker_parent_sha256": null,
+      "coord_sha256": "68e55663fca2dcea855d87e66b04cfac89c34d3e3d439c0cd0a2d6228596b912",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/toolchain/native_activation.py",
+      "baseline_sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "worker_parent_sha256": null,
+      "coord_sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/toolchain/offline_provision.py",
+      "baseline_sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "worker_parent_sha256": null,
+      "coord_sha256": "1b15c89da1dd443536a41962c976f1e7ea749bab02f1833bef61d52fa18dc8f1",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/toolchain/verify.py",
+      "baseline_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "worker_parent_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "coord_sha256": "cdffc30eb18e3258730d770f7d0c0e80d5a1ab3c65ab7f401c7921053cc1da39",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/toolchain/x02-host.json",
+      "baseline_sha256": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+      "worker_parent_sha256": null,
+      "coord_sha256": "8afe994031c2df1f54f0863233492342b7b0d40a4f609275fec2d06d6d348d66",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "build/toolchain/x02-lots.json",
+      "baseline_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "worker_parent_sha256": null,
+      "coord_sha256": "aad422c0183828d9c55ad0a6907e03717d9eea559ad0a9a0c1b39ba3718f2c2e",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "doc/Makefile",
+      "baseline_sha256": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+      "worker_parent_sha256": null,
+      "coord_sha256": "4260f743ee63697217a042ebb9faf1b0eceedb9e952bedcb398d1a19b39e8d75",
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "doc/conf.py",
+      "baseline_sha256": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+      "worker_parent_sha256": "4cbc21c97957927e51282af616ef47d6056d4fe0d74bae56c4a070eb7376b461",
+      "coord_sha256": "7eed46d98580dd1d84ba52c208381c6ee5c9ee49359b0188d3e2278e208f66aa",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "doc/index.rst",
+      "baseline_sha256": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+      "worker_parent_sha256": "7d683a849d830cf998be5fc6fbcb3e84469467719401c68ccd58329d0b815f92",
+      "coord_sha256": "258ec7db291c657ea083fd58cf6c244112db503d753c907f8d7e84370df4ba1d",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "global.json",
+      "baseline_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "worker_parent_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "coord_sha256": "f877062e85a1ceef0eb6cb2381e31fc3269d3a0bd56cd2e95c705b99f25322fc",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "pyproject.toml",
+      "baseline_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "worker_parent_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "coord_sha256": "b817dc961e7002da34db789ad858d68e8bc5cdd6219e4c26c505bb58c26ebe01",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "research/bootstrap.sh",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "d4d6fd5b831e59f76956653fa6e7f26b1d31259b3e17dae0b735920a1de5be7c",
+      "coord_sha256": null,
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "research/runs/exec05/outcomes.json",
+      "baseline_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "worker_parent_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "coord_sha256": "44d271f0c7b57eca3f51e9b00e855b9794b21b51aa515ff480d5c50a0ce52d22",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "research/verify.py",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "eb4000a9bb9733fcbc95b520e2f05927e0df7b8aac1d714176c2b34c9cafed24",
+      "coord_sha256": null,
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "research/workspace.py",
+      "baseline_sha256": null,
+      "worker_parent_sha256": "bd22454361323be3549eb2a37cc06507ddf912e6ae8650e785844322474dfedb",
+      "coord_sha256": null,
+      "worker_equals_baseline": null,
+      "coord_equals_baseline": null,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    },
+    {
+      "path": "uv.lock",
+      "baseline_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "worker_parent_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "coord_sha256": "a72d00d8859a66907290c5c5fffb10989ad75db4dd9319ec4c566cf2f642b8da",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "absence_means": "not present at this exact path; do not infer equivalence or restore path"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-Q01-01",
+      "pbi_id": "XPR-PBI-ASIS-Q01",
+      "title": "Conciliar aprovisionamiento y autorización por operación",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "XPR-COORD-W03-ASIS-0001",
+      "dependencies": [],
+      "acceptance": [
+        "Trazar lock, inventario, identidad y consumo; no activar ni instalar por una comprobación.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/"
+      ],
+      "evidence_refs": [],
+      "unit": "Q01",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
+        },
+        {
+          "path": "doc/engineering/dependency-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3"
+        },
+        {
+          "path": "doc/engineering/build-dependencies-detail.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "ad686e61ae97ee682b7d4a1b7081778bd878f7c9fc3fe4463c683d072d5e847b"
+        },
+        {
+          "path": "doc/engineering/build-engineering.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "8e63f224401e7665deb4bceb22c522419a1120fa4a60463806081992c7db4c3a"
+        },
+        {
+          "path": "doc/standards/configuration-management.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "65cb4b630d1bac5290fabc7d179afac4779dd49fae001e2aa69c2bf778332767"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        ".agents/tools/bootstrap.sh",
+        ".agents/tools/structure.py",
+        ".agents/tools/transports.py",
+        ".agents/tools/verify.py",
+        ".agents/tools/workspace.py",
+        ".python-version",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "build/candidates.py",
+        "build/contracts.py",
+        "build/env.sh",
+        "build/isolation.py",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+        "build/node-tools.sh",
+        "build/profile.json",
+        "build/provision.sh",
+        "build/recover.sh",
+        "build/toolchain/acquire_x02.py",
+        "build/toolchain/native_activation.py",
+        "build/toolchain/offline_provision.py",
+        "build/toolchain/verify.py",
+        "build/toolchain/x02-host.json",
+        "build/toolchain/x02-lots.json",
+        "doc/Makefile",
+        "doc/conf.py",
+        "doc/index.rst",
+        "global.json",
+        "pyproject.toml",
+        "research/bootstrap.sh",
+        "research/runs/exec05/outcomes.json",
+        "research/verify.py",
+        "research/workspace.py",
+        "uv.lock"
+      ],
+      "perspective": "AS_IS",
+      "qualification_focus": "Conciliar CC34, 250/287 originales, 37 faltantes y seis avisos; separar uso interno, redistribución, host, instalación y activación; no autorizar por comprobación.",
+      "workspace_present_in_worker": false,
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-02",
+      "pbi_id": "XPR-PBI-ASIS-Q01",
+      "title": "Mapear staging, custodia y recuperación",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "XPR-COORD-W03-ASIS-0001",
+      "dependencies": [
+        "XPR-TSK-ASIS-Q01-01"
+      ],
+      "acceptance": [
+        "Identificar consumidores directos/CLI, copias, fallas de etapa y límites de recursos; preservar contratos históricos.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/"
+      ],
+      "evidence_refs": [],
+      "unit": "Q01",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
+        },
+        {
+          "path": "doc/engineering/package-admission.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265"
+        },
+        {
+          "path": "doc/engineering/diagrams/build.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5"
+        },
+        {
+          "path": "doc/standards/workspace-evolution-detail.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "0b1c87277478247abdab7256019539789b91429d8aab06fa036979834b8eb1d4"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        ".agents/tools/bootstrap.sh",
+        ".agents/tools/structure.py",
+        ".agents/tools/transports.py",
+        ".agents/tools/verify.py",
+        ".agents/tools/workspace.py",
+        ".python-version",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "build/candidates.py",
+        "build/contracts.py",
+        "build/env.sh",
+        "build/isolation.py",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+        "build/node-tools.sh",
+        "build/profile.json",
+        "build/provision.sh",
+        "build/recover.sh",
+        "build/toolchain/acquire_x02.py",
+        "build/toolchain/native_activation.py",
+        "build/toolchain/offline_provision.py",
+        "build/toolchain/verify.py",
+        "build/toolchain/x02-host.json",
+        "build/toolchain/x02-lots.json",
+        "doc/Makefile",
+        "doc/conf.py",
+        "doc/index.rst",
+        "global.json",
+        "pyproject.toml",
+        "research/bootstrap.sh",
+        "research/runs/exec05/outcomes.json",
+        "research/verify.py",
+        "research/workspace.py",
+        "uv.lock"
+      ],
+      "perspective": "AS_IS",
+      "qualification_focus": "Conciliar CST01–07, CLI/API/check-only, identidad inventario/copia/consumo, lifetime, falla de destino parcial y costo. Inc-0019 es propuesta pendiente de adjudicación; no activar parches ni prometer rollback/TOCTOU.",
+      "workspace_present_in_worker": false,
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-01",
+      "pbi_id": "XPR-PBI-ASIS-Q02",
+      "title": "Conciliar revisiones y perfiles históricos",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "XPR-COORD-W03-ASIS-0001",
+      "dependencies": [],
+      "acceptance": [
+        "Relacionar exacta 9b99313 y cinco artefactos por perfil con evidencia recuperable.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/"
+      ],
+      "evidence_refs": [],
+      "unit": "Q02",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/rebuild.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "b92741ba90ee7dc0d6419bbcf6d7429ed2e04833ccf9772bd85c3196497b35bc"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
+        },
+        {
+          "path": "doc/engineering/provenance.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "4dc2b04394bf4d0abb141c770c0b52b213ac106fcbd9bf7fa67234c09e123f9a"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-build-install.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "56772a8ca15fa65133f433ed0ec90be72a529cf44f5dc86143e2b4b63516e3c3"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        ".agents/tools/bootstrap.sh",
+        ".agents/tools/structure.py",
+        ".agents/tools/transports.py",
+        ".agents/tools/verify.py",
+        ".agents/tools/workspace.py",
+        ".python-version",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "build/candidates.py",
+        "build/contracts.py",
+        "build/env.sh",
+        "build/isolation.py",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+        "build/node-tools.sh",
+        "build/profile.json",
+        "build/provision.sh",
+        "build/recover.sh",
+        "build/toolchain/acquire_x02.py",
+        "build/toolchain/native_activation.py",
+        "build/toolchain/offline_provision.py",
+        "build/toolchain/verify.py",
+        "build/toolchain/x02-host.json",
+        "build/toolchain/x02-lots.json",
+        "doc/Makefile",
+        "doc/conf.py",
+        "doc/index.rst",
+        "global.json",
+        "pyproject.toml",
+        "research/bootstrap.sh",
+        "research/runs/exec05/outcomes.json",
+        "research/verify.py",
+        "research/workspace.py",
+        "uv.lock"
+      ],
+      "perspective": "AS_IS",
+      "qualification_focus": "Relacionar revisión histórica 9b99313eb59e4a379f64b201be2e922e60f0bf67, perfiles optimized/diagnostic y 5 artefactos por perfil; revisar evidencia existente, repetir sólo hipótesis nueva autorizada.",
+      "workspace_present_in_worker": false,
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-02",
+      "pbi_id": "XPR-PBI-ASIS-Q02",
+      "title": "Delimitar brechas de construcción actual",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "XPR-COORD-W03-ASIS-0001",
+      "dependencies": [
+        "XPR-TSK-ASIS-Q02-01"
+      ],
+      "acceptance": [
+        "Separar build histórico, candidato y ZIP futuro; no afirmar reproducción actual sin evidencia.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/"
+      ],
+      "evidence_refs": [],
+      "unit": "Q02",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/build-engineering.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "8e63f224401e7665deb4bceb22c522419a1120fa4a60463806081992c7db4c3a"
+        },
+        {
+          "path": "doc/engineering/managed-build-admission.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "3c95a5d8773c364097d796268a0253015fd3f5591f7452abf7a45a253ab3cc1c"
+        },
+        {
+          "path": "doc/engineering/build-dependencies-detail.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "ad686e61ae97ee682b7d4a1b7081778bd878f7c9fc3fe4463c683d072d5e847b"
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "bf9f87346749d857921cc7ace7d3d7b5266cfc61eac0bea27add1351aa461c2b"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-packages.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        ".agents/tools/bootstrap.sh",
+        ".agents/tools/structure.py",
+        ".agents/tools/transports.py",
+        ".agents/tools/verify.py",
+        ".agents/tools/workspace.py",
+        ".python-version",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "build/candidates.py",
+        "build/contracts.py",
+        "build/env.sh",
+        "build/isolation.py",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+        "build/node-tools.sh",
+        "build/profile.json",
+        "build/provision.sh",
+        "build/recover.sh",
+        "build/toolchain/acquire_x02.py",
+        "build/toolchain/native_activation.py",
+        "build/toolchain/offline_provision.py",
+        "build/toolchain/verify.py",
+        "build/toolchain/x02-host.json",
+        "build/toolchain/x02-lots.json",
+        "doc/Makefile",
+        "doc/conf.py",
+        "doc/index.rst",
+        "global.json",
+        "pyproject.toml",
+        "research/bootstrap.sh",
+        "research/runs/exec05/outcomes.json",
+        "research/verify.py",
+        "research/workspace.py",
+        "uv.lock"
+      ],
+      "perspective": "AS_IS",
+      "qualification_focus": "Contrastar build histórico, candidato y objetivo ZIP futuro; describir diferencias de fuentes, herramientas, empaquetado y EXE sin ejecutar binarios ni producir distribución.",
+      "workspace_present_in_worker": false,
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-01",
+      "pbi_id": "XPR-PBI-ASIS-Q03",
+      "title": "Conciliar regresiones y discrepancias transversales",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "XPR-COORD-W03-ASIS-0001",
+      "dependencies": [],
+      "acceptance": [
+        "XML, estructura, recursos, transportes, aislamiento y activación legacy; reproducir sólo controles afectados.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-01/"
+      ],
+      "evidence_refs": [],
+      "unit": "Q03",
+      "priority": "P1",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/structure-detail.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "1eb099e357de7c55f534ff9b09cb09b08499a2eeab6a5fe887335ca1bc8df603"
+        },
+        {
+          "path": "doc/architecture/transports.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "342eb15649db83b8adb74617f24559c4563d2847e162b02c3aff0dd90e28bbf8"
+        },
+        {
+          "path": "doc/requirements/traceability.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "9a64fa51540a19d18ab0f9a5b4b8af39fa6bbe3ac27869f2d5ea4683225bf391"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45"
+        },
+        {
+          "path": "doc/standards/verification-and-evidence.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "42c245d079a13484cc8e2ca1e2e189358813894319289cfc351dae0022f31f3b"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        ".agents/tools/bootstrap.sh",
+        ".agents/tools/structure.py",
+        ".agents/tools/transports.py",
+        ".agents/tools/verify.py",
+        ".agents/tools/workspace.py",
+        ".python-version",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "build/candidates.py",
+        "build/contracts.py",
+        "build/env.sh",
+        "build/isolation.py",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+        "build/node-tools.sh",
+        "build/profile.json",
+        "build/provision.sh",
+        "build/recover.sh",
+        "build/toolchain/acquire_x02.py",
+        "build/toolchain/native_activation.py",
+        "build/toolchain/offline_provision.py",
+        "build/toolchain/verify.py",
+        "build/toolchain/x02-host.json",
+        "build/toolchain/x02-lots.json",
+        "doc/Makefile",
+        "doc/conf.py",
+        "doc/index.rst",
+        "global.json",
+        "pyproject.toml",
+        "research/bootstrap.sh",
+        "research/runs/exec05/outcomes.json",
+        "research/verify.py",
+        "research/workspace.py",
+        "uv.lock"
+      ],
+      "perspective": "AS_IS",
+      "qualification_focus": "Conciliar CC08/CC19/CC34, XML, recursos, aislamiento y 4 discrepancias preexistentes (estructura, transportes, 2 activación legacy). No editar oráculos; no calificar N5.",
+      "workspace_present_in_worker": true,
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-02",
+      "pbi_id": "XPR-PBI-ASIS-Q03",
+      "title": "Preparar cualificación de Sphinx y PlantUML",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-03",
+      "authority": "XPR-COORD-W03-ASIS-0001",
+      "dependencies": [
+        "XPR-TSK-ASIS-Q03-01"
+      ],
+      "acceptance": [
+        "Verificar insumos X02 exactos y plan de render; no confundir presencia de fuente con render válido.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0001/XPR-TSK-ASIS-Q03-02/"
+      ],
+      "evidence_refs": [],
+      "unit": "Q03",
+      "priority": "P1",
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/documentation-strategy.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "4994ae707a58056a9e51fae663fcaed99d7d0d141dc177d1bb2bf89c4707cbc3"
+        },
+        {
+          "path": "doc/engineering/toolchain.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "61c2658e8aa3329ae9e1e6e1d0af3debaf7b5eb8d03e5c628da14befe8752e99"
+        },
+        {
+          "path": "doc/standards/rst-representation.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "d8ea70d49026247b59c7b8f4f155bfb0c0e84cd51309397f169f58d1480a30d8"
+        },
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "7e7f552a8832f7d6c8cea73cc4ea461e44f2173819c98d144f3cd5208b7abae5"
+        },
+        {
+          "path": "doc/quality/quality-detail.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "1b44408e2700fecf08029621405d0e62169c69ea567152a5d20dbc10dd756cf5"
+        },
+        {
+          "path": "doc/architecture/as-is-views.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "bf9f87346749d857921cc7ace7d3d7b5266cfc61eac0bea27add1351aa461c2b"
+        },
+        {
+          "path": "doc/project-management/planning/as-is-documentation.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "4c648c4a3bf2a49689db6c70f5e26e4bed793196042f42158efc0cc67f50139a"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        ".agents/tools/bootstrap.sh",
+        ".agents/tools/structure.py",
+        ".agents/tools/transports.py",
+        ".agents/tools/verify.py",
+        ".agents/tools/workspace.py",
+        ".python-version",
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "build/candidates.py",
+        "build/contracts.py",
+        "build/env.sh",
+        "build/isolation.py",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256",
+        "build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256",
+        "build/node-tools.sh",
+        "build/profile.json",
+        "build/provision.sh",
+        "build/recover.sh",
+        "build/toolchain/acquire_x02.py",
+        "build/toolchain/native_activation.py",
+        "build/toolchain/offline_provision.py",
+        "build/toolchain/verify.py",
+        "build/toolchain/x02-host.json",
+        "build/toolchain/x02-lots.json",
+        "doc/Makefile",
+        "doc/conf.py",
+        "doc/index.rst",
+        "global.json",
+        "pyproject.toml",
+        "research/bootstrap.sh",
+        "research/runs/exec05/outcomes.json",
+        "research/verify.py",
+        "research/workspace.py",
+        "uv.lock"
+      ],
+      "perspective": "AS_IS",
+      "qualification_focus": "Comprobar recepción material exacta X02 (29 wheels + JAR PlantUML), licencias, perfiles y autoridades; distinguir 13 fuentes históricas y 33 candidatas (10 AS-IS). Render/construcción privada sólo con medios y autorización específica; de otro modo registrar bloqueo local.",
+      "workspace_present_in_worker": true,
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    }
+  ],
+  "prohibitions": [
+    "No Datadog remoto; no servicios reales ni credenciales.",
+    "No modificación de código productivo, protocolo, contratos originales, políticas globales, oráculos históricos ni referencias canónicas.",
+    "No migración de raíces históricas de la rama privada ni merge del candidato de Coordinación.",
+    "No publicación, distribución, OTA real, instalación o pruebas físicas.",
+    "No subagentes nuevos.",
+    "No lock or toolchain changes, activation, real host installation, policy edits, or arbitrary version replacement.",
+    "No execution of proprietary original binaries; no repeated DNS probes without new capability; no external transfer assumed.",
+    "No direct edits to shared RST, PlantUML, indexes, or workspace manifests."
+  ],
+  "coordination_only": [
+    "doc/product/",
+    "doc/business/",
+    "doc/standards/",
+    "doc/knowledge-base/",
+    "doc/project-management/planning/",
+    "doc/project-management/registers/",
+    "shared documentation integration and UML registration",
+    "global manifests and publication policy"
+  ],
+  "documentation_rule": "For every listed destination submit a grounded RST/PlantUML patch or explicit no-change/blocked rationale. Submit proposals for other affected areas; coordinator adjudicates and integrates. No duplicate formal documentation.",
+  "receipt_files": [
+    {
+      "name": "XPR-COORD-W03-QUALIFICATION-0004-v1.0.0.md",
+      "size_bytes": 10257,
+      "sha256": "12dc99bde4e1ed16d34326f17f9abfda143cc5f2803afd75610ab7bba5116ad5"
+    },
+    {
+      "name": "observe_staging.py",
+      "size_bytes": 2260,
+      "sha256": "2fa52d169dae9b83b1a98c8ab67c17f81333db279fd6c730225d5225a1dce28f"
+    },
+    {
+      "name": "receipt.json",
+      "size_bytes": 5076,
+      "sha256": "602dffa6add481395428fb0976bc4fbbc778105f3e89817f376cef968649b13a"
+    },
+    {
+      "name": "staging-observation.json",
+      "size_bytes": 1081,
+      "sha256": "96f77def1437c115858971269f4a30694cf76323fe321eeb554a74ce852229e6"
+    },
+    {
+      "name": "xpr-worker-03-inc-0019-delta.tar.xz",
+      "size_bytes": 76368,
+      "sha256": "e9dd45b45ba38bb6b377cb38185349070f26941b83877dba23643df5755a0bc8"
+    },
+    {
+      "name": "xpr-worker-03-inc-0019-verification.json",
+      "size_bytes": 883,
+      "sha256": "702c1e6ea7526b449663471bc4dc942beecb8608eeea666ce6d34f27b913a12e"
+    }
+  ],
+  "context_manifest": "context-manifest.json",
+  "manifest_append_only_scope": [],
+  "manifest_scope_conditions": "No shared workspace manifests may be changed by this dispatch. Use per-task manifests only. Two common domain workspaces are absent in the private branch; authorized new output prefixes do not authorize creating global manifests or policy exceptions. Coordination registers only after adjudication; if private gate refuses, keep bytes in authorized private custody outside publication.",
+  "task_context_package": "XPR-COORD-W03-ASIS-0001-context.zip",
+  "receipt_disposition": {
+    "current_recovery": "PASS",
+    "inc_0019": "integrity verified; independent semantic adjudication pending",
+    "previous_adjudication_inc_0018": "RECEIVED_AND_REPRODUCED_CANDIDATE_EVIDENCE",
+    "prior_control": "XPR-COORD-W03-QUALIFICATION-0004",
+    "archive_sha256": "e9dd45b45ba38bb6b377cb38185349070f26941b83877dba23643df5755a0bc8",
+    "postimages": 42,
+    "evidence_manifest_entries": 41,
+    "archive_checksums": 6,
+    "originals_prior_dispatch": 4,
+    "authorities": 5,
+    "reported_regressions": 127,
+    "regressions_replayed_this_dispatch": 0
+  },
+  "prior_evidence_limits": [
+    "Inc-0019 reported 127/127 synthetic regressions, including 14 new; not independently replayed here. No activation.",
+    "Single staging proposal e543d6b51ac5611ae4566b9d9b9f9c7219d9f6a1a1e2b3c51742a2181f47f3e5 is candidate only. No general TOCTOU or rollback; direct API caller dict is not independent authority.",
+    "250/287 historical originals, 37 missing, 30 priority documentary originals and six notices pending according to last authenticated delivery; verify actual new receipt without presumption.",
+    "X01 disabled; X02 open P0; X03 and W03-C5-04 open; no N4 integral or N5."
+  ]
+}

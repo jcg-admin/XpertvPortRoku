@@ -1,0 +1,16 @@
+diff --git a/research/runs/exec01/build.log b/.agents/workspace/workspace-integrity/runs/historical-execution/exec01/build.log
+similarity index 100%
+rename from research/runs/exec01/build.log
+rename to .agents/workspace/workspace-integrity/runs/historical-execution/exec01/build.log
+diff --git a/research/runs/exec01/compare.log b/.agents/workspace/workspace-integrity/runs/historical-execution/exec01/compare.log
+similarity index 100%
+rename from research/runs/exec01/compare.log
+rename to .agents/workspace/workspace-integrity/runs/historical-execution/exec01/compare.log
+diff --git a/research/runs/exec01/outcomes.json b/.agents/workspace/workspace-integrity/runs/historical-execution/exec01/outcomes.json
+similarity index 100%
+rename from research/runs/exec01/outcomes.json
+rename to .agents/workspace/workspace-integrity/runs/historical-execution/exec01/outcomes.json
+diff --git a/research/runs/exec01/status.json b/.agents/workspace/workspace-integrity/runs/historical-execution/exec01/status.json
+similarity index 100%
+rename from research/runs/exec01/status.json
+rename to .agents/workspace/workspace-integrity/runs/historical-execution/exec01/status.json

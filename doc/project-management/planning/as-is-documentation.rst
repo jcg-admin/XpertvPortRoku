@@ -67,3 +67,22 @@ Nota de cualificación XPR-TSK-ASIS-Q03-02
 La preparación documental queda pendiente de transferencia material por Coordinación. No repetir DNS sin capacidad nueva; continuar tareas independientes.
 
 Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Registro operativo y revisión transversal
+-----------------------------------------
+
+El registro de refinamiento conserva sus 32 tareas iniciales. La vista
+operativa ``backlog/execution-register.json`` concilia por separado los
+16 despachos, las 83 tareas de los Workers y las seis de Coordinación.
+Se preservan los 70 estados recibidos en revisión y las trece tareas sin
+recepción; la interrupción de Worker-01 no equivale a un resultado final.
+Las seis proyecciones históricas de estados de Worker-03 no sustituyen
+sus originales. El nuevo verificador comprueba el contrato, la evidencia,
+la identidad, el agente y las dependencias, sin otorgar autoridad.
+
+Control ``XPR-COORD-OPERATIONAL-REVIEW-0001``: 552 disposiciones de
+impacto documental conciliadas por identidad y 274 rutas compartidas
+inventariadas. La migración de cuatro registros de exec01 se ensayó y
+revirtió en un laboratorio Git. No se retiraron orígenes del candidato
+común. C04 conserva la condición de suficiencia pendiente y no habilita
+TO-BE ni el backlog de transición. BLD07 y X02 permanecen abiertos.

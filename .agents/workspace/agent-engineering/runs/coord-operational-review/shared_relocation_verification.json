@@ -1,0 +1,47 @@
+{
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "trial_tree": "5e47a57bede9516cad356c79dbaf80b89061b77b",
+  "restored_tree": "9442a307ed455c1530074fb8423fe372e98290ce",
+  "renames": [
+    {
+      "source": "research/runs/exec01/build.log",
+      "target": ".agents/workspace/workspace-integrity/runs/historical-execution/exec01/build.log",
+      "sha256": "c66e10aaa32815b267bf47a22b47bc723fca3642a2b4eb900bc23cd878e656a6",
+      "size": 129,
+      "mode": "100644",
+      "blob": "0177f1bad1519dd23b32aedd6d80656e47511030"
+    },
+    {
+      "source": "research/runs/exec01/compare.log",
+      "target": ".agents/workspace/workspace-integrity/runs/historical-execution/exec01/compare.log",
+      "sha256": "1c3be234b8ee30662ac60cc3c259c0e36678b5a7b303641436b1001c2a3d3958",
+      "size": 8588,
+      "mode": "100644",
+      "blob": "d0ba7cc4186558b80da7e3c5c556bbc65dc637d8"
+    },
+    {
+      "source": "research/runs/exec01/outcomes.json",
+      "target": ".agents/workspace/workspace-integrity/runs/historical-execution/exec01/outcomes.json",
+      "sha256": "bf5a07a496099ec791248874f886a87e19a7b27ae59dcfb70f65c0fb8ce65f02",
+      "size": 631,
+      "mode": "100644",
+      "blob": "a5f5e37d20ffa2ddf5ce32d22246c9c54c01dbf9"
+    },
+    {
+      "source": "research/runs/exec01/status.json",
+      "target": ".agents/workspace/workspace-integrity/runs/historical-execution/exec01/status.json",
+      "sha256": "a6cd5a528c68ec2e2c59cf3db79e0673fa4e40c0a5d2e86e77bcb31f4f567a52",
+      "size": 446,
+      "mode": "100644",
+      "blob": "4660c9dccefe19e4a90bf332289abd257aba2aa1"
+    }
+  ],
+  "reversal": "PASS",
+  "active_reference_changed": false,
+  "authorization": "not_granted",
+  "pending": [
+    "historical dashboard reference",
+    "dynamic consumer review",
+    "BLD07 approval"
+  ]
+}

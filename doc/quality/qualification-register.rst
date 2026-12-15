@@ -171,3 +171,21 @@ Cualificación discriminante XPR-TSK-ASIS-Q02-04
 Q02-04: los diez registros históricos permanecen sustentados por sus manifiestos, checksums, SBOM y validación, no por recuperación material nueva. Cinco identidades no localizadas en el alcance incremental. Awaiting review.
 
 Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json``. Adjudicación pendiente.
+
+Conciliación transversal de resultados candidatos
+------------------------------------------------
+
+Control ``XPR-COORD-OPERATIONAL-REVIEW-0001``. Las 70 tareas recibidas
+conservan awaiting_review. Las 552 disposiciones de impacto documental
+coinciden con las preimágenes de sus contratos: 133 propuestas y 419
+justificaciones de no cambio. De estas últimas, 113 corresponden a
+postimágenes modificadas después del despacho. Las propuestas previamente
+integradas se preservan sin reaplicación. La igualdad de identidad no
+adjudica por sí misma el alcance semántico, funcional o nativo.
+
+Los modelos de Roku y Desktop, los laboratorios de staging y los
+renombres de investigación mantienen sus fronteras de cualificación.
+La matriz de suficiencia relaciona las nueve vistas arquitectónicas con
+los 19 PBI existentes y sus obligaciones abiertas. No se declara N4
+integral, N5, cierre AS-IS ni admisión institucional. Las cualificaciones
+Sphinx y PlantUML requieren los perfiles exactos y transferencia X02.

@@ -1,0 +1,1132 @@
+{
+  "id": "XPR-COORD-W02-ASIS-0001",
+  "version": "1.0.0",
+  "recipient": "XPR-WORKER-02",
+  "assignment": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "parent": {
+    "checkpoint": "worker-02-inc-0018",
+    "head": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+    "tree": "863c3b519b4291c6e9b38594e0bc93f48f2b49b8",
+    "previous_git": "d2329eae3a33b47d9006e747678cdccde775d0f0"
+  },
+  "candidate_reference": {
+    "head": "fcbd4bb01c686bd209f6e43653d876c0706c866b",
+    "tree": "9617768f4b70a2fe09a02a402b0d218767e3d31a",
+    "read_only": true
+  },
+  "as_is_baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "next_checkpoint_conditional": "worker-02-inc-0019",
+  "state": "conditional_dispatch_preflight_required",
+  "scope": "AS_IS_DOCUMENTATION_AND_QUALIFICATION_ONLY",
+  "source_identities": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+      "coord_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "baseline_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "coord_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+      "baseline_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "worker_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "coord_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+      "baseline_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "worker_parent_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "coord_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "baseline_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "worker_parent_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "coord_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "worker_parent_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+      "coord_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "baseline_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "worker_parent_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "coord_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "baseline_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "worker_parent_sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+      "coord_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+      "baseline_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "worker_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "coord_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+      "baseline_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "worker_parent_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "coord_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+      "baseline_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "worker_parent_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "coord_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+      "baseline_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "coord_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+      "baseline_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "coord_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+      "worker_equals_baseline": true,
+      "coord_equals_baseline": true,
+      "scope": "read_only"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-D01-01",
+      "pbi_id": "XPR-PBI-ASIS-D01",
+      "title": "Reconciliar población histórica de métodos",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [],
+      "acceptance": [
+        "Preservar identificación artefacto/token/firma/CIL, 130 L5 y 34 L6 sin inferir equivalencia por compilación.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/"
+      ],
+      "evidence_refs": [],
+      "unit": "D01",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/desktop-delta.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        },
+        {
+          "path": "doc/engineering/semantic-baseline.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056"
+        },
+        {
+          "path": "doc/engineering/managed-inventory.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "f92563de6e2e425693245b853afd84c842227988959692aa3d1a6c6cee6ec10e"
+        },
+        {
+          "path": "doc/engineering/decompilation-detail.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D01-02",
+      "pbi_id": "XPR-PBI-ASIS-D01",
+      "title": "Clasificar evidencia residual de métodos",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [
+        "XPR-TSK-ASIS-D01-01"
+      ],
+      "acceptance": [
+        "Separar pruebas portables, privadas y nativas; no repetir poblaciones acreditadas ni promover L6 sin evidencia.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/"
+      ],
+      "evidence_refs": [],
+      "unit": "D01",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/engineering/source-reconciliation.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "d2f090e7101b203d07b507c1038ad0ef782aafb85a80eb28096cd6724d234956"
+        },
+        {
+          "path": "doc/engineering/semantic-baseline.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056"
+        },
+        {
+          "path": "doc/quality/desktop-check.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45"
+        },
+        {
+          "path": "doc/requirements/traceability.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "9a64fa51540a19d18ab0f9a5b4b8af39fa6bbe3ac27869f2d5ea4683225bf391"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D02-01",
+      "pbi_id": "XPR-PBI-ASIS-D02",
+      "title": "Mapear contrato Bridge de solicitud y retiro",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [],
+      "acceptance": [
+        "Contrastar HandleSession, SID, generación y STOP con eventos de Roku y resultados retenidos.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/"
+      ],
+      "evidence_refs": [],
+      "unit": "D02",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/bridge-flow.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757"
+        },
+        {
+          "path": "doc/architecture/session-race.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2"
+        },
+        {
+          "path": "doc/architecture/network.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa"
+        },
+        {
+          "path": "doc/analysis/epochs-detail.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d"
+        },
+        {
+          "path": "doc/architecture/diagrams/bridge-flow.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "cc43014c10559e87fc8aab598f5fcb20d23cb91d4afd269076eea3e7a7d6ff5d"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D02-02",
+      "pbi_id": "XPR-PBI-ASIS-D02",
+      "title": "Documentar propietarios, transporte y cierre",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [
+        "XPR-TSK-ASIS-D02-01"
+      ],
+      "acceptance": [
+        "Separar admisión, efecto lógico, finalización y liberación; no modificar protocolo.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/"
+      ],
+      "evidence_refs": [],
+      "unit": "D02",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/bridge.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b"
+        },
+        {
+          "path": "doc/architecture/pipes.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444"
+        },
+        {
+          "path": "doc/architecture/session-race.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "033362f44cf4a394132795e874e3b656d4b9d742e78605d4d774f4c7137fe6f2"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50"
+        },
+        {
+          "path": "doc/requirements/failure-conditions.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "a9252c583fead402c8611d3258a042db5263475c5a348865fae05e549ec4fd54"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D03-01",
+      "pbi_id": "XPR-PBI-ASIS-D03",
+      "title": "Inventariar funciones multimedia de Bridge",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [],
+      "acceptance": [
+        "Localizar selección y mapeo de pistas, FFmpeg, encoders, HLS y recursos; distinguir transcodificación de remuxing.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/"
+      ],
+      "evidence_refs": [],
+      "unit": "D03",
+      "priority": "P1",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/media.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6"
+        },
+        {
+          "path": "doc/architecture/bridge.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "4fbb73a7c5bcc329de853aba256518a172b9f7046ecc14cc3faa783e8982fc3b"
+        },
+        {
+          "path": "doc/architecture/bridge-flow.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "9b55db74ec5baf9361c4c23a5c39c8d6a0d0d4a5cf5ff88ade10cd00614cd757"
+        },
+        {
+          "path": "doc/engineering/dependency-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "383670232446072f97e51d84ee0551451e64cc818d720be29b2b18eeab1e84d3"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "bfcb254368434c1a783a293363393052db2548206f8c0c7fd963eece8a01c370"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D03-02",
+      "pbi_id": "XPR-PBI-ASIS-D03",
+      "title": "Conciliar evidencia de audio y alternativas",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [
+        "XPR-TSK-ASIS-D03-01"
+      ],
+      "acceptance": [
+        "Identificar seis pistas históricas, idiomas, fallback, cancelación y límites nativos; no retirar Bridge.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/"
+      ],
+      "evidence_refs": [],
+      "unit": "D03",
+      "priority": "P1",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/audio.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "ad4b9c9bf24e2238756adec51091c0406acf035e52092a24e876e76ccc68ef97"
+        },
+        {
+          "path": "doc/architecture/groups.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d"
+        },
+        {
+          "path": "doc/architecture/media.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "774ad8000ab6ed996fff6dc91ccf40556b643ad191f4afba4241ce1da87b2fa6"
+        },
+        {
+          "path": "doc/requirements/audio-selection.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "dd31c8d230cb662cad450fab0d93fbaaaeb80e165d9bf2f3b7c69d1eb71398f6"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50"
+        },
+        {
+          "path": "doc/analysis/behavior-models.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D04-01",
+      "pbi_id": "XPR-PBI-ASIS-D04",
+      "title": "Documentar autoridad y admisión del Installer",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [],
+      "acceptance": [
+        "Revisar selección, descargas, ZIP/DEFLATE, identidad, fail-closed y temporales; conservar oráculos 350 y 42 según su revisión.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/"
+      ],
+      "evidence_refs": [],
+      "unit": "D04",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/installer.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d"
+        },
+        {
+          "path": "doc/architecture/installer-flow.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96"
+        },
+        {
+          "path": "doc/requirements/installer-contracts.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "25b240c3592033c2b2c42b88a0cdb5bc41638fb22bef9b8f2ae54d328d04be2e"
+        },
+        {
+          "path": "doc/engineering/package-admission.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "402b26720c845d386ea1d3e24e97dd8c0c43c5ee7d325431d1e36f5e2f589265"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50"
+        },
+        {
+          "path": "doc/architecture/diagrams/installer-flow.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "6ee2311cf507e1b2872445f9a6ff9eb47e125c162b661017bb8f53b1de4523cf"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D04-02",
+      "pbi_id": "XPR-PBI-ASIS-D04",
+      "title": "Documentar instalación y configuración actual",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [
+        "XPR-TSK-ASIS-D04-01"
+      ],
+      "acceptance": [
+        "Separar actualizador ZIP, instalación y OTA de kit; no instalar, no escanear redes ni activar actualización real.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/"
+      ],
+      "evidence_refs": [],
+      "unit": "D04",
+      "priority": "P0",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/ota.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "73be408f2e1eeb8a7338085071d9a57819e5336895e83ed044c56ee7d94df2d7"
+        },
+        {
+          "path": "doc/architecture/portal-api/ota-session.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c5dfcd613181e5ad35c36d3fbd4a6e8e96737787b0657e00ba583a89dbd06664"
+        },
+        {
+          "path": "doc/architecture/installer-flow.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "122029bdf97edc258bc747c7f39b99edcc8fb3765ac848086df3103c9b164a96"
+        },
+        {
+          "path": "doc/requirements/portal-trust.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966"
+        },
+        {
+          "path": "doc/engineering/build.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "1b627ae0bdf1306c0918b406eefb438f92799b9de0f35a183c7aaa49a4355019"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-build-install.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "56772a8ca15fa65133f433ed0ec90be72a529cf44f5dc86143e2b4b63516e3c3"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D05-01",
+      "pbi_id": "XPR-PBI-ASIS-D05",
+      "title": "Mapear propiedad STA y ciclo de formularios",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [],
+      "acceptance": [
+        "Relacionar Main, inicialización, colas, delegados y cierre con las obligaciones nativas.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-01/"
+      ],
+      "evidence_refs": [],
+      "unit": "D05",
+      "priority": "P1",
+      "documentation_impact": [
+        {
+          "path": "doc/architecture/desktop.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "b718698aed9333a02af0831993d9fc9f883c3107cbdd2e8dfe1afb9612037146"
+        },
+        {
+          "path": "doc/architecture/desktop-delta.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "6e9748e6a84d66e605edf013f7a7393d89050444473b0970a1e586547e718ddc"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "45822c7d1a48f431936ed67a0305a6caa689e77e487abaf3b01c2ef079f4da4f"
+        },
+        {
+          "path": "doc/quality/desktop-check.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974"
+        },
+        {
+          "path": "doc/analysis/behavior-models.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c00db03e76d97a3cac83d4d4f60012902424ddf48955838964e004255204f737"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    },
+    {
+      "id": "XPR-TSK-ASIS-D05-02",
+      "pbi_id": "XPR-PBI-ASIS-D05",
+      "title": "Clasificar utilidad de pruebas Desktop",
+      "type": "qualification",
+      "status": "conditional_preflight",
+      "assignee": "XPR-WORKER-02",
+      "authority": "XPR-COORD-W02-ASIS-0001",
+      "dependencies": [
+        "XPR-TSK-ASIS-D05-01"
+      ],
+      "acceptance": [
+        "Conservar arneses nativos mientras se evalúa AS-IS; identificar dependencias y criterios sin ejecutar EXE originales.",
+        "Referencias recuperables, límites explícitos y revisión independiente cuando corresponda."
+      ],
+      "skills": [
+        "artifact-provenance",
+        "source-reconciliation",
+        "findings-preservation",
+        "artifact-qualification",
+        "git-workflow",
+        "workspace-verification"
+      ],
+      "required_gates": [
+        "authority_adjudicated",
+        "ownership_verified",
+        "dependencies_satisfied",
+        "evidence_available",
+        "capacity_available",
+        "ready_adjudicated"
+      ],
+      "write_scope": [
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/"
+      ],
+      "evidence_refs": [],
+      "unit": "D05",
+      "priority": "P1",
+      "documentation_impact": [
+        {
+          "path": "doc/quality/desktop-check.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c802f8d2c9accdd21539f15e06e62aa684c069806ea81e4a40e63574d6f47974"
+        },
+        {
+          "path": "doc/quality/verification-model.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "c6965c5e1db506f0cac651507f39a7b457a41c887794c97f36b89d8b97569b45"
+        },
+        {
+          "path": "doc/quality/qualification-register.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "fb4688dbe6296f17ab2327e2755d4657247e8e621c76caa7e6a54c6ef5481d50"
+        },
+        {
+          "path": "doc/engineering/operational-profiles.rst",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "1c2b9978d49a23b198ce15ddbb2b6e094fe6cc930bb394d07ca9447605c5afc6"
+        },
+        {
+          "path": "doc/quality/diagrams/desktop-check.puml",
+          "mode": "propose_patch_only",
+          "preimage_sha256": "486a228931a9bc39ac40e0e570496fb453e914620c0a4589956645d3925793c5"
+        }
+      ],
+      "shared_records_mode": "proposals_only",
+      "products": [
+        "execution-state.json",
+        "findings.json",
+        "documentation-impact.json",
+        "qualification.rst",
+        "manifest.json"
+      ],
+      "context_source_refs": [
+        "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "XuperTV Roku vmanguangua fixed/source/main.brs"
+      ],
+      "perspective": "AS_IS",
+      "ready_gate": "custody + actual authority + matching sources + resources + scope; dependent tasks require independently verifiable predecessor product; no self-adjudication of PBI"
+    }
+  ],
+  "prohibitions": [
+    "No Datadog remoto; no servicios reales ni credenciales.",
+    "No modificación de código productivo, protocolo, contratos originales, políticas globales, oráculos históricos ni referencias canónicas.",
+    "No migración de raíces históricas de la rama privada ni merge del candidato de Coordinación.",
+    "No publicación, distribución, OTA real, instalación o pruebas físicas.",
+    "No subagentes nuevos."
+  ],
+  "coordination_only": [
+    "doc/product/",
+    "doc/business/",
+    "doc/standards/",
+    "doc/knowledge-base/",
+    "doc/project-management/planning/",
+    "doc/project-management/registers/",
+    "shared documentation integration and UML registration",
+    "global manifests and publication policy"
+  ],
+  "documentation_rule": "For every listed destination submit a grounded RST/PlantUML patch or explicit no-change/blocked rationale. Submit proposals for other affected areas; coordinator adjudicates and integrates. No duplicate formal documentation.",
+  "receipt_files": [
+    {
+      "name": "XPR-COORD-01-worker-02-inc-0018-handoff.md",
+      "size_bytes": 4116,
+      "sha256": "07cf251539b52aeb7698425f5b051b8873f4d1b11f9d03956e9c23c522a13a14"
+    },
+    {
+      "name": "xpr-worker-02-inc-0018-delta-manifest.json",
+      "size_bytes": 30707,
+      "sha256": "470da0d201a5a8d55ae0b50dce020e77ec7208332e97538ef970dc60655c1e3f"
+    },
+    {
+      "name": "xpr-worker-02-inc-0018-private-delta.bundle",
+      "size_bytes": 94804,
+      "sha256": "6bb94b50d37ee220f1a7b3d31160d1f2e94d283e973935e85c7ad6161356ee68"
+    },
+    {
+      "name": "xpr-worker-02-inc-0018-result-contract.json",
+      "size_bytes": 9093,
+      "sha256": "3909da3e1e343019633d01e16cd694273aef11b6ada96522bc5357375bf948d1"
+    },
+    {
+      "name": "xpr-worker-02-inc-0018-verification.json",
+      "size_bytes": 4105,
+      "sha256": "d1f34fddc597f399703014a09ed8fb42d59cc8bd9df89796868037f118dd0868"
+    }
+  ],
+  "context_manifest": "context-manifest.json",
+  "manifest_append_only_scope": [
+    ".agents/workspace/artifact-qualification/manifest.json",
+    ".agents/workspace/audio-equivalence/manifest.json",
+    ".agents/workspace/bridge-decompilation/manifest.json",
+    ".agents/workspace/connection-lifecycle/manifest.json",
+    ".agents/workspace/installer-decompilation/manifest.json"
+  ],
+  "manifest_scope_conditions": "Only new records for own task outputs if permitted by effective private policy; no change of prior records, no exceptions.",
+  "task_context_package": "XPR-COORD-W02-ASIS-0001-context.zip",
+  "private_custody": {
+    "receipt_adjudication": "RECEIVED_AND_REPRODUCED_PRIVATE_CUSTODY",
+    "current_recovery": "PASS",
+    "inc_0015": "separate historical unavailable checkpoint; do not merge or relabel",
+    "held_paths_inc_0018": 43,
+    "path_pass_inc_0018": 20,
+    "native_qualification": "not established",
+    "prior_control": "XPR-COORD-W02-QUALIFICATION-0002",
+    "provider": "D04 fail-closed; no authentic provider"
+  },
+  "prior_evidence_limits": [
+    "164 historical methods: 130 L5, 34 preserved L6, 27 priority L5; no new promotion",
+    "42 synthetic ZIP: 16 accepted, 26 rejected; RED 39/42 GREEN 42/42, no separate REFACTOR",
+    "350 prior cases and 42 new cases retain their own revisions and oracles",
+    "Cooperative lock and conditional commit 11/11 each; stale local check 6/11; no provider or native atomicity",
+    "Illustrative budgets rejected legitimate cases; not approved limits",
+    "CoreCLR execution and net48 reference compilation do not qualify Windows STA"
+  ]
+}

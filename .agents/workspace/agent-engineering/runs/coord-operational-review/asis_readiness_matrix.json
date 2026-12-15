@@ -1,0 +1,743 @@
+{
+  "reference": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "pbi": [
+    {
+      "id": "XPR-PBI-ASIS-R01",
+      "title": "HLS: reinicio frente a atraso",
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-BEHAVIOR"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02",
+        "XPR-TSK-ASIS-R01-03",
+        "XPR-TSK-ASIS-R01-04",
+        "XPR-TSK-ASIS-R01-05",
+        "XPR-TSK-ASIS-R01-06"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 5,
+        "execution_incomplete_reported": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Contrastar señales disponibles; preservar ventanas y producir casos discriminantes o demostrar indistinguibilidad. No introducir umbrales arbitrarios.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-R02",
+      "title": "Cancelación anterior al SID",
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-BEHAVIOR"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02",
+        "XPR-TSK-ASIS-R02-03",
+        "XPR-TSK-ASIS-R02-04",
+        "XPR-TSK-ASIS-R02-05",
+        "XPR-TSK-ASIS-R02-06"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 5,
+        "execution_incomplete_reported": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Reproducir retirada de solicitud pendiente, respuesta tardía, nuevo productor y host cambiado; no emitir una parada global como sustituto de identidad; cualquier cambio de protocolo requiere coordinación con Worker-02.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-R03",
+      "title": "Ciclo de vida del proxy MPEG-TS",
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-SECURITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-R03-01",
+        "XPR-TSK-ASIS-R03-02",
+        "XPR-TSK-ASIS-R03-03",
+        "XPR-TSK-ASIS-R03-04",
+        "XPR-TSK-ASIS-R03-05",
+        "XPR-TSK-ASIS-R03-06"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 5,
+        "execution_incomplete_reported": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Revisar propiedad de listener/cliente/origen, cierre, cancelación, límites, integridad HTTP/TS y redirecciones sin fuga de cabeceras; pruebas con dobles y datos propios, separar límites del runtime Roku.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-R04",
+      "title": "Duración VOD y temporales",
+      "views": [
+        "ASIS-VIEW-DATA",
+        "ASIS-VIEW-BEHAVIOR"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-R04-01",
+        "XPR-TSK-ASIS-R04-02",
+        "XPR-TSK-ASIS-R04-03",
+        "XPR-TSK-ASIS-R04-04",
+        "XPR-TSK-ASIS-R04-05",
+        "XPR-TSK-ASIS-R04-06"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 5,
+        "execution_incomplete_reported": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Caracterizar Range, tamaño, identidad de entidad, PTS, discontinuidades, temporales y cancelación; validar nodo/generación. No afirmar duración exacta de muestras parciales.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-R05",
+      "title": "Selector y transición de reproducción",
+      "views": [
+        "ASIS-VIEW-LOGICAL",
+        "ASIS-VIEW-BEHAVIOR"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-R05-01",
+        "XPR-TSK-ASIS-R05-02",
+        "XPR-TSK-ASIS-R05-03",
+        "XPR-TSK-ASIS-R05-04",
+        "XPR-TSK-ASIS-R05-05",
+        "XPR-TSK-ASIS-R05-06"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 5,
+        "execution_incomplete_reported": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Verificar selección manual, eventos viejos, cambios de variante, pistas tardías, retorno directo, posición y estados; distinguir simulación de audio real.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-D01",
+      "title": "Conciliación y verificación semántica L5→L6",
+      "views": [
+        "ASIS-VIEW-DEVELOPMENT",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-D01-01",
+        "XPR-TSK-ASIS-D01-02",
+        "XPR-TSK-ASIS-D01-03",
+        "XPR-TSK-ASIS-D01-04",
+        "XPR-TSK-ASIS-D01-05",
+        "XPR-TSK-ASIS-D01-06",
+        "XPR-TSK-ASIS-D01-07"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 6,
+        "dispatched_not_received": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Disposición individual de los 130 objetivos, preservación de 34 L6, evidencia discriminante para toda promoción; identificar método histórico por artefacto, token, firma y CIL. No afirmar equivalencia integral por recompilar.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-D02",
+      "title": "Bridge: sesión, HTTP y parada anterior al SID",
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-PHYSICAL"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-D02-01",
+        "XPR-TSK-ASIS-D02-02",
+        "XPR-TSK-ASIS-D02-03",
+        "XPR-TSK-ASIS-D02-04",
+        "XPR-TSK-ASIS-D02-05",
+        "XPR-TSK-ASIS-D02-06",
+        "XPR-TSK-ASIS-D02-07"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 6,
+        "dispatched_not_received": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Caracterizar solicitud aceptada sin SID visible, propiedad de generación y carreras; probar transporte local y retiro de productor sin afectar sucesor; conservar parada global heredada para consumidores autorizados. Proponer contrato coordinado con W01 antes de cambiar protocolo.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-D03",
+      "title": "Audio, FFmpeg, HLS y procesos",
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-PHYSICAL"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-D03-01",
+        "XPR-TSK-ASIS-D03-02",
+        "XPR-TSK-ASIS-D03-03",
+        "XPR-TSK-ASIS-D03-04",
+        "XPR-TSK-ASIS-D03-05",
+        "XPR-TSK-ASIS-D03-06",
+        "XPR-TSK-ASIS-D03-07"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 6,
+        "dispatched_not_received": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Verificar pistas efectivamente emitidas, identidad/nombres/grupos por generación, fallback, cancelación, plazo, diagnósticos, cierre de procesos y archivos; preservar seis pistas y correcciones de idioma; medios propios.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-D04",
+      "title": "Installer: selección, actualización simulada y transporte",
+      "views": [
+        "ASIS-VIEW-DATA",
+        "ASIS-VIEW-SECURITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-D04-01",
+        "XPR-TSK-ASIS-D04-02",
+        "XPR-TSK-ASIS-D04-03",
+        "XPR-TSK-ASIS-D04-04",
+        "XPR-TSK-ASIS-D04-05",
+        "XPR-TSK-ASIS-D04-06",
+        "XPR-TSK-ASIS-D04-07"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 6,
+        "dispatched_not_received": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Verificar recurso/versión, actualización y selección fuera de orden, configuración, errores y cancelación, respuestas cerradas y temporales; servicios locales simulados; no instalar ni OTA real ni escanear redes externas.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-D05",
+      "title": "Windows Forms, flujos y ciclo de vida",
+      "views": [
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-PHYSICAL"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-D05-01",
+        "XPR-TSK-ASIS-D05-02",
+        "XPR-TSK-ASIS-D05-03",
+        "XPR-TSK-ASIS-D05-04",
+        "XPR-TSK-ASIS-D05-05",
+        "XPR-TSK-ASIS-D05-06",
+        "XPR-TSK-ASIS-D05-07"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 6,
+        "dispatched_not_received": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Mapear hilo, cola, propietarios y cierre; probar contratos aislables y regresiones; distinguir sustitutos de ejecución nativa; plan de validación Windows aislada si no disponible. No cambiar firewall, privilegios o configuración del anfitrión.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-Q01",
+      "title": "Aprovisionamiento bloqueado y reproducible",
+      "views": [
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-Q01-01",
+        "XPR-TSK-ASIS-Q01-02",
+        "XPR-TSK-ASIS-Q01-03",
+        "XPR-TSK-ASIS-Q01-04",
+        "XPR-TSK-ASIS-Q01-05",
+        "XPR-TSK-ASIS-Q01-06"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 5,
+        "dispatched_not_received": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Inventario efectivo; adquirir sólo versiones bloqueadas si posible; validar hashes y permisos; si no disponible registrar bloqueo sin cambiar locks.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-Q02",
+      "title": "Recuperar dos perfiles históricos por Git local",
+      "views": [
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-Q02-01",
+        "XPR-TSK-ASIS-Q02-02",
+        "XPR-TSK-ASIS-Q02-03",
+        "XPR-TSK-ASIS-Q02-04",
+        "XPR-TSK-ASIS-Q02-05",
+        "XPR-TSK-ASIS-Q02-06"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 5,
+        "dispatched_not_received": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Recuperar revisión exacta 9b99313eb59e4a379f64b201be2e922e60f0bf67 en árbol limpio local; comparar 5 artefactos por perfil, no ejecutar EXE ni pedir red GitHub.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-Q03",
+      "title": "Regresiones transversales, referencias XML, recursos y aislamiento",
+      "views": [
+        "ASIS-VIEW-DEVELOPMENT",
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-Q03-01",
+        "XPR-TSK-ASIS-Q03-02",
+        "XPR-TSK-ASIS-Q03-03",
+        "XPR-TSK-ASIS-Q03-04",
+        "XPR-TSK-ASIS-Q03-05",
+        "XPR-TSK-ASIS-Q03-06"
+      ],
+      "observed_statuses": {
+        "awaiting_review": 5,
+        "dispatched_not_received": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Registrar códigos, dependencias y diferencias esperadas; ejecutar controles disponibles; no calificar N5 integral.",
+        "Conservar estado observado, revisión, límites y evidencia independiente; ninguna modificación de código o autoridad en esta oleada."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-C01",
+      "title": "Conciliar recepciones y límites de Ownership",
+      "views": [
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-C01-01"
+      ],
+      "observed_statuses": {
+        "partial_execution": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Recuperar originales vigentes, verificar padres, cambios de rutas y adjudicaciones; mantener obligaciones y evidencia privada separadas."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-C02",
+      "title": "Completar Portal y fronteras de confianza",
+      "views": [
+        "ASIS-VIEW-PHYSICAL",
+        "ASIS-VIEW-DATA",
+        "ASIS-VIEW-SECURITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-C02-01"
+      ],
+      "observed_statuses": {
+        "partial_execution": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Conciliar NET-EV01–07 y SEM01–05 con baseline; distinguir simulación de red de ejecución real."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-C03",
+      "title": "Cualificar documentación y modelos AS-IS",
+      "views": [
+        "ASIS-VIEW-DEVELOPMENT",
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-C03-01"
+      ],
+      "observed_statuses": {
+        "partial_execution": 1
+      },
+      "dependencies": [],
+      "acceptance": [
+        "Sphinx y PlantUML con insumos exactos, revisión de renders, referencias y discrepancias; declarar pendientes nativos."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-C04",
+      "title": "Adjudicar suficiencia AS-IS",
+      "views": [
+        "ASIS-VIEW-LOGICAL",
+        "ASIS-VIEW-DEVELOPMENT",
+        "ASIS-VIEW-PROCESS",
+        "ASIS-VIEW-PHYSICAL",
+        "ASIS-VIEW-DATA",
+        "ASIS-VIEW-BEHAVIOR",
+        "ASIS-VIEW-SECURITY",
+        "ASIS-VIEW-BUILD",
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-C04-01"
+      ],
+      "observed_statuses": {
+        "preparation_only": 1
+      },
+      "dependencies": [
+        "XPR-PBI-ASIS-C02",
+        "XPR-PBI-ASIS-C03",
+        "XPR-PBI-ASIS-R01",
+        "XPR-PBI-ASIS-R02",
+        "XPR-PBI-ASIS-R03",
+        "XPR-PBI-ASIS-R04",
+        "XPR-PBI-ASIS-R05",
+        "XPR-PBI-ASIS-D01",
+        "XPR-PBI-ASIS-D02",
+        "XPR-PBI-ASIS-D03",
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-D05",
+        "XPR-PBI-ASIS-Q01",
+        "XPR-PBI-ASIS-Q02",
+        "XPR-PBI-ASIS-Q03"
+      ],
+      "acceptance": [
+        "Revisión independiente de cobertura y brechas; determinar cuáles son límites aceptados y cuáles bloquean el diseño objetivo."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-C05",
+      "title": "Diseñar TO-BE y Gap Analysis",
+      "views": [
+        "ASIS-VIEW-LOGICAL",
+        "ASIS-VIEW-PHYSICAL",
+        "ASIS-VIEW-BUILD"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-C05-01"
+      ],
+      "observed_statuses": {
+        "blocked_by_dependencies": 1
+      },
+      "dependencies": [
+        "XPR-PBI-ASIS-C04"
+      ],
+      "acceptance": [
+        "Sólo tras adjudicación AS-IS: Roku-only, sideloading ZIP, sin Datadog; evaluar sustitución de capacidades antes de retirar componentes."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    },
+    {
+      "id": "XPR-PBI-ASIS-C06",
+      "title": "Conciliar backlog de transición y Assignments",
+      "views": [
+        "ASIS-VIEW-TRACEABILITY"
+      ],
+      "task_ids": [
+        "XPR-TSK-ASIS-C06-01"
+      ],
+      "observed_statuses": {
+        "blocked_by_dependencies": 1
+      },
+      "dependencies": [
+        "XPR-PBI-ASIS-C01",
+        "XPR-PBI-ASIS-C05"
+      ],
+      "acceptance": [
+        "Conciliar 91 entradas preliminares con evidencias y contratos; proponer nuevas autoridades si cambia Ownership; no autorizar por simple selección."
+      ],
+      "decision": "NOT_ADJUDICATED",
+      "authority_unchanged": true
+    }
+  ],
+  "views": [
+    {
+      "id": "ASIS-VIEW-LOGICAL",
+      "title": "Vista lógica",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Completar asociación de eventos, consumidores y responsabilidades de cada campo.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-R05",
+        "XPR-PBI-ASIS-C04",
+        "XPR-PBI-ASIS-C05"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/architecture/current-architecture.rst",
+          "sha256": "10a588b480eb35c60fccf7b7323f69a14070893e2190fbf6dae888c7025edb00"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-components.puml",
+          "sha256": "1b1f77bcdcf0dbf90c3dae05d808f5f210aee791381cb0a2c04f5a0b23c47472"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    },
+    {
+      "id": "ASIS-VIEW-DEVELOPMENT",
+      "title": "Vista de desarrollo",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Resolver dependencias dinámicas, consumidores indirectos y discrepancia de inventario existente.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-D01",
+        "XPR-PBI-ASIS-Q03",
+        "XPR-PBI-ASIS-C03",
+        "XPR-PBI-ASIS-C04"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/architecture/structure-detail.rst",
+          "sha256": "e2cd66529179457c5802fa38a3b6823a9f3b040a228519bfdb7fd20713b9297c"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-packages.puml",
+          "sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    },
+    {
+      "id": "ASIS-VIEW-PROCESS",
+      "title": "Vista de procesos",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Distinguir productor, propietario, intento, observación, retiro y terminación de recursos; cualificación nativa pendiente.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-R01",
+        "XPR-PBI-ASIS-R02",
+        "XPR-PBI-ASIS-R03",
+        "XPR-PBI-ASIS-D02",
+        "XPR-PBI-ASIS-D03",
+        "XPR-PBI-ASIS-D05",
+        "XPR-PBI-ASIS-C04"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/architecture/session-race.rst",
+          "sha256": "2e4ef28dc43dca49866acf87c9d6048038c30f1b79ccd301a56269fb31b5bad6"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+          "sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+          "sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    },
+    {
+      "id": "ASIS-VIEW-PHYSICAL",
+      "title": "Vista física",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Comprobar topología autorizada y capacidades de dispositivos; no conectar servicios reales en esta etapa.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-D02",
+        "XPR-PBI-ASIS-D03",
+        "XPR-PBI-ASIS-D05",
+        "XPR-PBI-ASIS-C02",
+        "XPR-PBI-ASIS-C04",
+        "XPR-PBI-ASIS-C05"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/architecture/network.rst",
+          "sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-deployment.puml",
+          "sha256": "21fa3c17cd41bbc288ab5c2811b4d8376cdc499bd5ccf6cb7a943b66bad6b8f7"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    },
+    {
+      "id": "ASIS-VIEW-DATA",
+      "title": "Vista de datos",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Contrastar coherencia, recuperación de persistencia, identidad de entidad y cambio de sesión.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-R04",
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-C02",
+        "XPR-PBI-ASIS-C04"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/architecture/portal-api/ota-session.rst",
+          "sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+          "sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    },
+    {
+      "id": "ASIS-VIEW-BEHAVIOR",
+      "title": "Vista de comportamiento",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Completar casos de error y continuidad Live/VOD; no afirmar alcanzabilidad física a partir de dobles.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-R01",
+        "XPR-PBI-ASIS-R02",
+        "XPR-PBI-ASIS-R04",
+        "XPR-PBI-ASIS-R05",
+        "XPR-PBI-ASIS-C04"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/architecture/player-integration.rst",
+          "sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+          "sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+          "sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    },
+    {
+      "id": "ASIS-VIEW-SECURITY",
+      "title": "Vista de seguridad",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Verificar propagación de cabeceras, autoridad, TLS, límites y errores sin tráfico real ni datos sensibles.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-R03",
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-C02",
+        "XPR-PBI-ASIS-C04"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/requirements/portal-trust.rst",
+          "sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+          "sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    },
+    {
+      "id": "ASIS-VIEW-BUILD",
+      "title": "Vista de construcción",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Cualificar build histórico y aislamiento de artefactos; separar propósito de futuro ZIP instalable y herramientas de desarrollo.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-Q01",
+        "XPR-PBI-ASIS-Q02",
+        "XPR-PBI-ASIS-Q03",
+        "XPR-PBI-ASIS-C03",
+        "XPR-PBI-ASIS-C04",
+        "XPR-PBI-ASIS-C05"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/engineering/build.rst",
+          "sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b"
+        },
+        {
+          "path": "doc/architecture/diagrams/as-is-build-install.puml",
+          "sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    },
+    {
+      "id": "ASIS-VIEW-TRACEABILITY",
+      "title": "Vista de trazabilidad",
+      "source_status": "documented_static_partial",
+      "open_obligation": "Revisar cobertura semántica, reconciliar recepciones posteriores y cualificar render; no sustituir evidencias por recuentos.",
+      "pbi_refs": [
+        "XPR-PBI-ASIS-D01",
+        "XPR-PBI-ASIS-Q01",
+        "XPR-PBI-ASIS-Q02",
+        "XPR-PBI-ASIS-Q03",
+        "XPR-PBI-ASIS-C01",
+        "XPR-PBI-ASIS-C03",
+        "XPR-PBI-ASIS-C04",
+        "XPR-PBI-ASIS-C06"
+      ],
+      "document_identities": [
+        {
+          "path": "doc/quality/recovery-verification.rst",
+          "sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb"
+        }
+      ],
+      "decision": "STATIC_DOCUMENTARY_CANDIDATE_ONLY"
+    }
+  ],
+  "as_is": "NOT_READY",
+  "to_be": "BLOCKED_BY_C04",
+  "limits": [
+    "BLD07 pending independent authorization",
+    "X02 material transfer pending",
+    "Sphinx and PlantUML not executed",
+    "Native semantic qualifications pending"
+  ]
+}

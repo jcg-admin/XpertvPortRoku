@@ -1,0 +1,509 @@
+{
+  "control": "XPR-COORD-SCHEMA-WORKFLOW-0001",
+  "status": "proposal_only",
+  "source_schema": {
+    "path": ".agents/schemas/execution-state.schema.json",
+    "sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+    "version": "0.2.0"
+  },
+  "workflow": {
+    "path": ".agents/workflows/plan-execute-replan.json",
+    "sha256": "ed453d8419b14b6a096142298b8839b5c0260ab03dc4dfb26e6d66bd59f66ab9",
+    "version": "0.1.1"
+  },
+  "proposal_version": "0.3.0",
+  "tests": [
+    {
+      "task": "XPR-TSK-ASIS-D01-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D01-06",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-06",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-06",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-06",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-06",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q01-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q02-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q03-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q03-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q03-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q03-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-Q03-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-01",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-02",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-03",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-05",
+      "old_accepts_serialized": true,
+      "new_rejects_legacy": true,
+      "new_accepts_hypothetical_instance": true,
+      "old_rejects_hypothetical_instance": true
+    }
+  ],
+  "historical_states_rewritten": 0,
+  "decision_required": "Independent review of new serialization version and execution contract; existing state files stay frozen"
+}
