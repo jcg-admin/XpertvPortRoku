@@ -1,0 +1,17 @@
+--- a/doc/architecture/audio.rst
++++ b/doc/architecture/audio.rst
+@@ -176,3 +176,14 @@
+ Sin FFmpeg nuevo, sin Roku/Windows físicos. El original del fixture Desktop no se encuentra en este contexto: se conserva la referencia y hash de D03-F04, no se declara verificación de sus bytes.
+ 
+ Los resultados son conciliación documental; no constituyen aceptación ni cualificación nativa.
++
++Cualificación sintética residual R05-04
++---------------------------------------
++
++El doble diferencia inventario desconocido, retenido, vacío, no seleccionado y seleccionado. PID reutilizado por B, ordinal reordenado e idiomas iguales no acreditan identidad entre productores. La preferencia manual cambia sin selección confirmada y se conserva al retorno directo, que invalida inventario. El registro Desktop autenticado contiene seis salidas y seis PID distintos, dos con idioma spa; el modelo no observa audio audible.
++
++SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.
++
++El resultado corresponde únicamente al modelo sintético y sus oráculos.
++No constituye aceptación funcional, ejecución nativa ni modificación de
++interfaces o políticas. Los productos están pendientes de revisión.

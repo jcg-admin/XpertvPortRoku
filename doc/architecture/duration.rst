@@ -181,3 +181,14 @@ La diferencia histórica de ReadVodRange está delimitada por rutina y hash. La 
 No se repiten H01–H13 ni se ejecutan transferencias. Se propone validar oráculos de cancelación/borrado en arnés sin efectos externos.
 
 Los resultados son conciliación documental; no constituyen aceptación ni cualificación nativa.
+
+Cualificación sintética residual R04-04
+---------------------------------------
+
+El mapa visible de cabeceras distingue ETag igual, contradictorio, ausente y débil. Dos entidades de igual total sin ETag superan la comparación visible sin ser iguales. Dos secuencias de PTS con extremos iguales estiman 93 s, pero una tiene retroceso intermedio. El temporal permanece tras cancelación y tras borrado simulado fallido. Los controles negativos de extremos y borrado son rechazados.
+
+SEM-02/SEM-05: requiere validadores reales, continuidad temporal y comprobación independiente del recurso; 93 s histórico no es duración exacta.
+
+El resultado corresponde únicamente al modelo sintético y sus oráculos.
+No constituye aceptación funcional, ejecución nativa ni modificación de
+interfaces o políticas. Los productos están pendientes de revisión.

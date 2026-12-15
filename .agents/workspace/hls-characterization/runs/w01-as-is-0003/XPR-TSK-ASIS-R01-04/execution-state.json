@@ -1,0 +1,61 @@
+{
+  "execution_id": "XPR-TSK-ASIS-R01-04",
+  "pbi_id": "XPR-PBI-ASIS-R01",
+  "plan_revision": "4a50422b12a336d53cb94bff63a7deaf290a12cf",
+  "base_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+  "agent_id": "XPR-WORKER-01",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "step_id": "preflight",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/evidence.json"
+      ]
+    },
+    {
+      "step_id": "plan_and_freeze",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/fixtures.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test_oracles.py"
+      ]
+    },
+    {
+      "step_id": "execute",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test.log",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json"
+      ]
+    },
+    {
+      "step_id": "observe",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/findings.json"
+      ]
+    },
+    {
+      "step_id": "verify",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/documentation-impact.json",
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/qualification.rst"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/evidence.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test_oracles.py",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/fixtures.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test.log",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/findings.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/documentation-impact.json",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/qualification.rst",
+    ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/proposal.diff"
+  ],
+  "blocker_refs": []
+}

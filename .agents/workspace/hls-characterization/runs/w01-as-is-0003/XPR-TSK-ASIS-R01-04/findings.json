@@ -1,0 +1,131 @@
+{
+  "task": "XPR-TSK-ASIS-R01-04",
+  "summary": "24 parejas sintéticas de ventana y reloj iguales se mantienen indistinguibles sin testigo de procedencia y se distinguen con testigos hipotéticos distintos. Se varía orden, repetición, vacío, tiempo e identidad local. El clasificador por ventana y el umbral de 25 segundos rechazan incorrectamente al menos una historia. Las seis parejas históricas conservan cinco proyecciones iguales y una diferente; no se repite la suite.",
+  "findings": [
+    {
+      "id": "XPR-TSK-ASIS-R01-04-indistinguishable_pair",
+      "hypothesis": "Ventana, reloj y Task no identifican instancia.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+      "additional_evidence": "SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R01-04-provenance_discriminant",
+      "hypothesis": "Un testigo hipotético distinto permite discriminar.",
+      "expected": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+      "additional_evidence": "SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R01-04-missing_provenance",
+      "hypothesis": "Un testigo unilateral es insuficiente.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+      "additional_evidence": "SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R01-04-same_window_different_instance",
+      "hypothesis": "Variar orden, duplicados, vacío, tiempo y Task preserva el contraejemplo.",
+      "expected": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "observed": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+      "additional_evidence": "SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R01-04-time_threshold_negative",
+      "hypothesis": "La misma instancia puede seguir vigente a 25 s.",
+      "expected": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+      "additional_evidence": "SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R01-04-NEG_time_only",
+      "hypothesis": "El umbral 25 s debe fallar ante la misma instancia.",
+      "expected": {
+        "identity": "same"
+      },
+      "observed": {
+        "identity": "different"
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+      "additional_evidence": "SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R01-04-NEG_window_only",
+      "hypothesis": "Ventana idéntica no garantiza misma instancia.",
+      "expected": {
+        "identity": "different"
+      },
+      "observed": {
+        "identity": "same"
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+      "additional_evidence": "SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    }
+  ],
+  "limitations": "SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo."
+}

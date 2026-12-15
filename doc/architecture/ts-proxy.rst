@@ -212,3 +212,14 @@ La responsabilidad del listener, cliente actual, sucesor y upstream no termina e
 Pruebas nuevas propuestas con dobles, sin red; obligaciones de finalización nativa conservadas como dependencia específica.
 
 Los resultados son conciliación documental; no constituyen aceptación ni cualificación nativa.
+
+Cualificación sintética residual R03-04
+---------------------------------------
+
+El doble de cuatro recursos mantiene consumo, aceptación, publicación, entrega, STOP, cierre solicitado y cierre confirmado por separado. Envío parcial 564/188, publicación antes de rechazo y sucesor no cerrado bajo detención no acreditan entrega ni fuga. Se inyecta cierre fallido y se conserva la discrepancia entre solicitud y confirmación. Los dos controles negativos confunden aceptación o STOP con efectos confirmados.
+
+SEM-05: la vida efectiva del sucesor, causalidad PMT, cierre real y entrega requieren sockets y SceneGraph; las secuencias de operaciones son entradas del modelo, no ejecución de RunTsProxy.
+
+El resultado corresponde únicamente al modelo sintético y sus oráculos.
+No constituye aceptación funcional, ejecución nativa ni modificación de
+interfaces o políticas. Los productos están pendientes de revisión.

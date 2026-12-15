@@ -1,0 +1,63 @@
+{
+  "task": "XPR-TSK-ASIS-R05-04",
+  "scope": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/",
+  "parent": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+  "context_reference": "4a50422b12a336d53cb94bff63a7deaf290a12cf",
+  "entries": [
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/documentation-impact.json",
+      "size_bytes": 2979,
+      "sha256": "5e71dfc6020a8b05a152499998df3747e0b0895ac2bb5237de7e3e898bd5705f"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/evidence.json",
+      "size_bytes": 31713,
+      "sha256": "6d0b0ce1b3fb59aa8fb0595017d419c1669bb4831d8a8e53a4248c3e6637bbeb"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/execution-record.json",
+      "size_bytes": 1852,
+      "sha256": "2890c33f3308c86a252e66e332e802e0447a332ef6e8df08dc5973410fca5e7f"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/execution-state.json",
+      "size_bytes": 2592,
+      "sha256": "fcb286084e105573eaad1ad84316be9d65887a54c5be79bb843c993d1302f4ee"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/findings.json",
+      "size_bytes": 18323,
+      "sha256": "fec225c8437e6e8861b209f3089a206ad9a16ef2c9d409d02a0bd3972b2b1644"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/fixtures.json",
+      "size_bytes": 17613,
+      "sha256": "6339a3f54bc6032211431bbf3c875d116c97e4558a4f2024a7164a2a53d33456"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/proposal.diff",
+      "size_bytes": 1285,
+      "sha256": "8647331ecd38f4c2ed596422f93fce47420b8a178b89cb4471ee2a44e74efbf2"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/qualification.rst",
+      "size_bytes": 1697,
+      "sha256": "7e5af8e7132a728f2de5677e27546d2fb5b4840dc21f076da9f2de251753db0f"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "size_bytes": 14570,
+      "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test.log",
+      "size_bytes": 14570,
+      "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test_oracles.py",
+      "size_bytes": 3625,
+      "sha256": "ee9cbe081cdcfd6c85bf02cc93a0d4d07d7954b002cef2cc24aee44ac66953cf"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "task": "XPR-TSK-ASIS-R04-04",
+  "boundary": "synthetic in-memory; expected fixed before execution",
+  "cases": [
+    {
+      "id": "etag_conflict",
+      "hypothesis": "Contradicciones visibles se rechazan; ausencia o debilidad no son testigo fuerte.",
+      "input": {
+        "kind": "etag",
+        "maps": [
+          [
+            [
+              "ETag",
+              "\"a\""
+            ],
+            [
+              "etag",
+              "\"a\""
+            ]
+          ],
+          [
+            [
+              "ETag",
+              "\"a\""
+            ],
+            [
+              "etag",
+              "\"b\""
+            ]
+          ],
+          [],
+          [
+            [
+              "ETag",
+              "W/\"a\""
+            ]
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "accepted": true,
+          "etag": "\"a\"",
+          "strong_witness": true
+        },
+        {
+          "accepted": false,
+          "etag": null,
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ]
+    },
+    {
+      "id": "same_total_different_entity",
+      "hypothesis": "Total igual y ETag ausente no acreditan misma entidad.",
+      "input": {
+        "kind": "entity",
+        "samples": [
+          {
+            "total": 1000,
+            "etag": "",
+            "entity": "A"
+          },
+          {
+            "total": 1000,
+            "etag": "",
+            "entity": "B"
+          }
+        ]
+      },
+      "expected": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      }
+    },
+    {
+      "id": "same_pts_endpoints",
+      "hypothesis": "Extremos idénticos permiten estimaciones iguales con discontinuidad intermedia.",
+      "input": {
+        "kind": "pts",
+        "sequences": [
+          [
+            90000,
+            180000,
+            8460000
+          ],
+          [
+            90000,
+            4500000,
+            100,
+            8460000
+          ]
+        ]
+      },
+      "expected": {
+        "estimates": [
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cancel_without_delete",
+      "hypothesis": "Cancelar no elimina el recurso.",
+      "input": {
+        "kind": "temp",
+        "operations": [
+          [
+            "cancel",
+            true
+          ]
+        ]
+      },
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 0
+      }
+    },
+    {
+      "id": "delete_failure",
+      "hypothesis": "Borrado fallido no acredita ausencia.",
+      "input": {
+        "kind": "temp",
+        "operations": [
+          [
+            "cancel",
+            true
+          ],
+          [
+            "delete",
+            false
+          ]
+        ]
+      },
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 1
+      }
+    },
+    {
+      "id": "NEG_pts_endpoints",
+      "hypothesis": "Extremos positivos no acreditan continuidad.",
+      "input": {
+        "kind": "pts",
+        "bad": true,
+        "sequences": [
+          [
+            90000,
+            4500000,
+            100,
+            8460000
+          ]
+        ]
+      },
+      "expected": {
+        "continuous": false
+      },
+      "negative": true
+    },
+    {
+      "id": "NEG_delete_attempt",
+      "hypothesis": "Intento de borrado fallido no acredita ausencia.",
+      "input": {
+        "kind": "temp",
+        "bad": true,
+        "operations": [
+          [
+            "delete",
+            false
+          ]
+        ]
+      },
+      "expected": {
+        "exists": true
+      },
+      "negative": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task": "XPR-TSK-ASIS-R01-04",
+  "reference": "4a50422b12a336d53cb94bff63a7deaf290a12cf",
+  "destinations": [
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/quality/experiments/windows-hls.rst.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/quality/experiments/windows-hls.rst.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/quality/experiments/windows-hls.rst.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    },
+    {
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage_sha256": "95164439270f9ebad054dca98625f1cb136a516331e5a8ffbfcc94d9b1f3b286",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "patch": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/proposal.diff",
+      "postimage_sha256": "fc6faaeb845f6ea51c146ade3af264b83f10a3c2496b3ac357685fd4d3667227"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst"
+    }
+  ]
+}

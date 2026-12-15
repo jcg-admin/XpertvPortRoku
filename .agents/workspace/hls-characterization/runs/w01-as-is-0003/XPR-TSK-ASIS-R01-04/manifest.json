@@ -1,0 +1,63 @@
+{
+  "task": "XPR-TSK-ASIS-R01-04",
+  "scope": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/",
+  "parent": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+  "context_reference": "4a50422b12a336d53cb94bff63a7deaf290a12cf",
+  "entries": [
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/documentation-impact.json",
+      "size_bytes": 3111,
+      "sha256": "2acdcb39806eb80e6d0e5d1f27af09219a0d3d05351a98816f99dd52d87b65e2"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/evidence.json",
+      "size_bytes": 26281,
+      "sha256": "3602dcbb8093da58779773f7ed70ab936740563674dd9208a1fbdddabe48176d"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/execution-record.json",
+      "size_bytes": 1834,
+      "sha256": "85e2a110227e5820314b53a143736cd0c3b8ad4bf3dcb76d238fdcd3fafb25c8"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/execution-state.json",
+      "size_bytes": 2643,
+      "sha256": "c8b6a940a100ade44c783c92ac36b7cc87cc2a3ba48891faac74cd7d91f12a02"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/findings.json",
+      "size_bytes": 5811,
+      "sha256": "30a181f2977101072ced9ff174ebe66582cf774ad606fbd02c28ccc485986a3a"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/fixtures.json",
+      "size_bytes": 3825,
+      "sha256": "ed541336dd09badd11244b0cc7ed29cf004d5ad8a073383d90b985b3e295272f"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/proposal.diff",
+      "size_bytes": 1218,
+      "sha256": "e73e7a0ac130117fc0f9cfbd08d863e94bd3be74a98bebb9ac2022f6332379ff"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/qualification.rst",
+      "size_bytes": 1524,
+      "sha256": "99d7905861a262884821501fd5d482020ec5b2de771658f405f826c5f7812da6"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+      "size_bytes": 2592,
+      "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test.log",
+      "size_bytes": 2592,
+      "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test_oracles.py",
+      "size_bytes": 2898,
+      "sha256": "a7852837ea507136c5ef4a55138ee12fabebd994a3eba1e651f48b46159b87fa"
+    }
+  ]
+}

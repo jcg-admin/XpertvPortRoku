@@ -1,0 +1,188 @@
+{
+  "task": "XPR-TSK-ASIS-R01-04",
+  "boundary": "synthetic in-memory; expected fixed before execution",
+  "cases": [
+    {
+      "id": "indistinguishable_pair",
+      "hypothesis": "Ventana, reloj y Task no identifican instancia.",
+      "input": {
+        "left": {
+          "window": [
+            "90",
+            "91"
+          ],
+          "time": 20,
+          "local": "A",
+          "provenance": null
+        },
+        "right": {
+          "window": [
+            "90",
+            "91"
+          ],
+          "time": 20,
+          "local": "B",
+          "provenance": null
+        }
+      },
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      }
+    },
+    {
+      "id": "provenance_discriminant",
+      "hypothesis": "Un testigo hipotético distinto permite discriminar.",
+      "input": {
+        "left": {
+          "window": [
+            "90",
+            "91"
+          ],
+          "time": 20,
+          "provenance": "A"
+        },
+        "right": {
+          "window": [
+            "90",
+            "91"
+          ],
+          "time": 20,
+          "provenance": "B"
+        }
+      },
+      "expected": {
+        "same_projection": true,
+        "identity": "different"
+      }
+    },
+    {
+      "id": "missing_provenance",
+      "hypothesis": "Un testigo unilateral es insuficiente.",
+      "input": {
+        "left": {
+          "window": [],
+          "time": 0,
+          "provenance": "A"
+        },
+        "right": {
+          "window": [],
+          "time": 0,
+          "provenance": null
+        }
+      },
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      }
+    },
+    {
+      "id": "same_window_different_instance",
+      "hypothesis": "Variar orden, duplicados, vacío, tiempo y Task preserva el contraejemplo.",
+      "input": {
+        "property": true,
+        "windows": [
+          [],
+          [
+            "90",
+            "91"
+          ],
+          [
+            "91",
+            "90"
+          ],
+          [
+            "90",
+            "90"
+          ]
+        ],
+        "times": [
+          0,
+          20,
+          25
+        ],
+        "locals": [
+          "task-1",
+          "task-2"
+        ]
+      },
+      "expected": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      }
+    },
+    {
+      "id": "time_threshold_negative",
+      "hypothesis": "La misma instancia puede seguir vigente a 25 s.",
+      "input": {
+        "left": {
+          "window": [
+            "90"
+          ],
+          "time": 0,
+          "provenance": "A"
+        },
+        "right": {
+          "window": [
+            "90",
+            "92"
+          ],
+          "time": 25,
+          "provenance": "A"
+        }
+      },
+      "expected": {
+        "same_projection": false,
+        "identity": "same"
+      }
+    },
+    {
+      "id": "NEG_time_only",
+      "hypothesis": "El umbral 25 s debe fallar ante la misma instancia.",
+      "input": {
+        "bad": "time",
+        "left": {
+          "window": [
+            "90"
+          ],
+          "time": 0
+        },
+        "right": {
+          "window": [
+            "90",
+            "92"
+          ],
+          "time": 25
+        }
+      },
+      "expected": {
+        "identity": "same"
+      },
+      "negative": true
+    },
+    {
+      "id": "NEG_window_only",
+      "hypothesis": "Ventana idéntica no garantiza misma instancia.",
+      "input": {
+        "bad": "window",
+        "left": {
+          "window": [
+            "90"
+          ],
+          "time": 20
+        },
+        "right": {
+          "window": [
+            "90"
+          ],
+          "time": 20
+        }
+      },
+      "expected": {
+        "identity": "different"
+      },
+      "negative": true
+    }
+  ]
+}

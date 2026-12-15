@@ -1,0 +1,56 @@
+{
+  "task": "XPR-TSK-ASIS-R05-04",
+  "reference": "4a50422b12a336d53cb94bff63a7deaf290a12cf",
+  "destinations": [
+    {
+      "path": "doc/analysis/capabilities.rst",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/audio.rst.",
+      "related_proposal": "doc/architecture/audio.rst"
+    },
+    {
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "560c72530bd4e8f0f12afaa14b6026779c2285045674f28449bca6fccda5e541",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/proposal.diff",
+      "postimage_sha256": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/audio.rst"
+    },
+    {
+      "path": "doc/architecture/selector.rst",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/audio.rst.",
+      "related_proposal": "doc/architecture/audio.rst"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el nivel de cualificación del producto ni se repite una suite histórica; el resultado acotado queda en el destino específico.",
+      "related_proposal": "doc/architecture/audio.rst"
+    },
+    {
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/architecture/audio.rst"
+    }
+  ]
+}

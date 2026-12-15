@@ -1,0 +1,47 @@
+{
+  "task": "XPR-TSK-ASIS-R05-04",
+  "authority": "XPR-COORD-W01-ASIS-0003",
+  "version": "1.0.0",
+  "priority": "P1",
+  "preflight": {
+    "required_gates": {
+      "authority_adjudicated": "satisfied_for_conditional_local_execution",
+      "ownership_verified": "satisfied_for_conditional_local_execution",
+      "dependencies_satisfied": "satisfied_for_conditional_local_execution",
+      "evidence_available": "satisfied_for_conditional_local_execution",
+      "capacity_available": "satisfied_for_conditional_local_execution",
+      "ready_adjudicated": "satisfied_for_conditional_local_execution"
+    },
+    "dependency_count": 0,
+    "source_identities": 19,
+    "context_entries": 190,
+    "assignment_verified": true,
+    "parent_verified": true
+  },
+  "plan": "Fijar valores esperados y modelo; ejecutar sin red; preservar discrepancias; conciliar documentación y verificar recuperación.",
+  "execution": {
+    "task": "XPR-TSK-ASIS-R05-04",
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+    "command": "python3 -B test_oracles.py",
+    "python": "3.13.5",
+    "stdlib_only": true
+  },
+  "coverage": {
+    "PASS_MODEL": 7,
+    "NEGATIVE_REJECTED": 1
+  },
+  "replan": "Sin cambios de oráculo; no fallos inesperados. Mantener dependencias nativas y adjudicación reservada.",
+  "schema_validation": "Draft202012Validator del entorno existente; no forma parte de las pruebas sintéticas",
+  "skills_consulted": [
+    "artifact-provenance",
+    "source-reconciliation",
+    "findings-preservation",
+    "artifact-qualification",
+    "git-workflow",
+    "workspace-verification"
+  ],
+  "state": "awaiting_review",
+  "limits": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#."
+}

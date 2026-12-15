@@ -1,0 +1,64 @@
+{
+  "task": "XPR-TSK-ASIS-R03-04",
+  "reference": "4a50422b12a336d53cb94bff63a7deaf290a12cf",
+  "destinations": [
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/ts-proxy.rst.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage_sha256": "980729bd198a1b7bf8353e017fd4defb0cc6f9bd9d943c7d293d7fe07e0a6e53",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/proposal.diff",
+      "postimage_sha256": "7b22b9ef4f6f2c8877b9392a9bfeaf9f2de80b47b8c36baa9b51cafad1e9582a"
+    },
+    {
+      "path": "doc/engineering/reach.rst",
+      "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/ts-proxy.rst.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el nivel de cualificación del producto ni se repite una suite histórica; el resultado acotado queda en el destino específico.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/architecture/ts-proxy.rst"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "task": "XPR-TSK-ASIS-R02-04",
+  "classification": "MODEL_ORACLE_ONLY",
+  "python": "3.13.5",
+  "results": [
+    {
+      "id": "captured_host",
+      "hypothesis": "STOP usa host capturado aunque la configuración cambie.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "missing_host",
+      "hypothesis": "Sin host capturado usa configuración, sin ambos no pide STOP.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "retire_without_sid",
+      "hypothesis": "Retirar sin SID solicita STOP local, no remoto.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "late_result",
+      "hypothesis": "Resultado positivo en cola después del retiro no admite efecto.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "foreign_playing",
+      "hypothesis": "Playing ajeno inyectado consume seek del video actual; hipótesis acotada.",
+      "expected": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "missing_both_hosts",
+      "hypothesis": "Sin destinos no hay solicitud remota pese al SID.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "NEG_sid_only",
+      "hypothesis": "SID idéntico no prueba propietario vigente.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "id": "NEG_http_only",
+      "hypothesis": "HTTP 200 histórico no acredita vigencia.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    }
+  ]
+}

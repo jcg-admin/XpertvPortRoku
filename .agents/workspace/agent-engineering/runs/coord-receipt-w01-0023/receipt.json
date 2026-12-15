@@ -1,0 +1,2198 @@
+{
+  "control": "XPR-COORD-RECEIPT-W01-0023",
+  "assignment": "XPR-W01-A0001",
+  "worker_head": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+  "worker_tree": "3f4e5c8227a9ef88008ae13ce96bb4ba7958fff0",
+  "worker_parent": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+  "coordinator_parent": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+  "postimages": 60,
+  "contexts": [
+    68,
+    139,
+    190
+  ],
+  "task_manifest_entries": 55,
+  "states": 5,
+  "source_identities": 19,
+  "localizers": 66,
+  "historical_refs": 27,
+  "historical_unresolved": [],
+  "routine_hash_discrepancies": [],
+  "dispositions": [
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/quality/experiments/windows-hls.rst.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/quality/experiments/windows-hls.rst.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/quality/experiments/windows-hls.rst.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": false,
+      "coord_disposition": "REVIEW_CHANGED_DESTINATION"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage_sha256": "95164439270f9ebad054dca98625f1cb136a516331e5a8ffbfcc94d9b1f3b286",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "patch": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/proposal.diff",
+      "postimage_sha256": "fc6faaeb845f6ea51c146ade3af264b83f10a3c2496b3ac357685fd4d3667227",
+      "current_preimage_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/quality/experiments/windows-hls.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/session-race.rst.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/session-race.rst.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "51a60824a62b0fde94715e350c1f9c0f15eb3be8a219741d87fed9b9750ce8ee",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/proposal.diff",
+      "postimage_sha256": "db9f034caa91ce3d7ac8be69f0b60f0266b99d78d838bfcac728e2074a6f8d80",
+      "current_preimage_matches": false,
+      "coord_disposition": "INTEGRATED_CANDIDATE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el nivel de cualificación del producto ni se repite una suite histórica; el resultado acotado queda en el destino específico.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": false,
+      "coord_disposition": "DEFERRED_GLOBAL_QUALIFICATION_REGISTER"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/architecture/session-race.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/ts-proxy.rst.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": false,
+      "coord_disposition": "REVIEW_CHANGED_DESTINATION"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage_sha256": "980729bd198a1b7bf8353e017fd4defb0cc6f9bd9d943c7d293d7fe07e0a6e53",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/proposal.diff",
+      "postimage_sha256": "7b22b9ef4f6f2c8877b9392a9bfeaf9f2de80b47b8c36baa9b51cafad1e9582a",
+      "current_preimage_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": "doc/engineering/reach.rst",
+      "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/ts-proxy.rst.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el nivel de cualificación del producto ni se repite una suite histórica; el resultado acotado queda en el destino específico.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": false,
+      "coord_disposition": "DEFERRED_GLOBAL_QUALIFICATION_REGISTER"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/architecture/ts-proxy.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "path": "doc/architecture/duration.rst",
+      "preimage_sha256": "63daafad25cac2e8689c9862b28d9f9a22da7f833b85bbe533e3e07e8ea76c9b",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/proposal.diff",
+      "postimage_sha256": "5036881f3dabd9221c4fdf09848e916c9d946a977a80ac729b403e981f641584",
+      "current_preimage_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/duration.rst.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el nivel de cualificación del producto ni se repite una suite histórica; el resultado acotado queda en el destino específico.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": "doc/analysis/capabilities.rst",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/audio.rst.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "560c72530bd4e8f0f12afaa14b6026779c2285045674f28449bca6fccda5e541",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/proposal.diff",
+      "postimage_sha256": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f",
+      "current_preimage_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE_PENDING_BLD07"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": "doc/architecture/selector.rst",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/audio.rst.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el nivel de cualificación del producto ni se repite una suite histórica; el resultado acotado queda en el destino específico.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": false,
+      "coord_disposition": "DEFERRED_GLOBAL_QUALIFICATION_REGISTER"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/architecture/audio.rst",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    }
+  ],
+  "patches": [
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "patch": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/proposal.diff",
+      "original_postimage": "fc6faaeb845f6ea51c146ade3af264b83f10a3c2496b3ac357685fd4d3667227",
+      "current_preimage_matches": true,
+      "coordinated_postimage": "fc6faaeb845f6ea51c146ade3af264b83f10a3c2496b3ac357685fd4d3667227",
+      "integration": "EXACT_POSTIMAGE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": "doc/architecture/session-race.rst",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/proposal.diff",
+      "original_postimage": "db9f034caa91ce3d7ac8be69f0b60f0266b99d78d838bfcac728e2074a6f8d80",
+      "current_preimage_matches": false,
+      "coordinated_postimage": "383f7fe2dc53b315615a54799f5a887c36929230ed7f13354e0556f0e3415cf1",
+      "integration": "APPEND_PRESERVING_PRIOR_CONTRIBUTIONS"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": "doc/architecture/ts-proxy.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/proposal.diff",
+      "original_postimage": "7b22b9ef4f6f2c8877b9392a9bfeaf9f2de80b47b8c36baa9b51cafad1e9582a",
+      "current_preimage_matches": true,
+      "coordinated_postimage": "7b22b9ef4f6f2c8877b9392a9bfeaf9f2de80b47b8c36baa9b51cafad1e9582a",
+      "integration": "EXACT_POSTIMAGE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "path": "doc/architecture/duration.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/proposal.diff",
+      "original_postimage": "5036881f3dabd9221c4fdf09848e916c9d946a977a80ac729b403e981f641584",
+      "current_preimage_matches": true,
+      "coordinated_postimage": "5036881f3dabd9221c4fdf09848e916c9d946a977a80ac729b403e981f641584",
+      "integration": "EXACT_POSTIMAGE"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": "doc/architecture/audio.rst",
+      "patch": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/proposal.diff",
+      "original_postimage": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f",
+      "current_preimage_matches": true,
+      "coordinated_postimage": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f",
+      "integration": "EXACT_POSTIMAGE"
+    }
+  ],
+  "cases": [
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "id": "indistinguishable_pair",
+      "hypothesis": "Ventana, reloj y Task no identifican instancia.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "id": "provenance_discriminant",
+      "hypothesis": "Un testigo hipotético distinto permite discriminar.",
+      "expected": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "id": "missing_provenance",
+      "hypothesis": "Un testigo unilateral es insuficiente.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "id": "same_window_different_instance",
+      "hypothesis": "Variar orden, duplicados, vacío, tiempo y Task preserva el contraejemplo.",
+      "expected": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "observed": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "id": "time_threshold_negative",
+      "hypothesis": "La misma instancia puede seguir vigente a 25 s.",
+      "expected": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "id": "NEG_time_only",
+      "hypothesis": "El umbral 25 s debe fallar ante la misma instancia.",
+      "expected": {
+        "identity": "same"
+      },
+      "observed": {
+        "identity": "different"
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "id": "NEG_window_only",
+      "hypothesis": "Ventana idéntica no garantiza misma instancia.",
+      "expected": {
+        "identity": "different"
+      },
+      "observed": {
+        "identity": "same"
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "id": "captured_host",
+      "hypothesis": "STOP usa host capturado aunque la configuración cambie.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "id": "missing_host",
+      "hypothesis": "Sin host capturado usa configuración, sin ambos no pide STOP.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "id": "retire_without_sid",
+      "hypothesis": "Retirar sin SID solicita STOP local, no remoto.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "id": "late_result",
+      "hypothesis": "Resultado positivo en cola después del retiro no admite efecto.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "id": "foreign_playing",
+      "hypothesis": "Playing ajeno inyectado consume seek del video actual; hipótesis acotada.",
+      "expected": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "id": "missing_both_hosts",
+      "hypothesis": "Sin destinos no hay solicitud remota pese al SID.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "id": "NEG_sid_only",
+      "hypothesis": "SID idéntico no prueba propietario vigente.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "id": "NEG_http_only",
+      "hypothesis": "HTTP 200 histórico no acredita vigencia.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "id": "partial_send",
+      "hypothesis": "Consumo 564 y aceptación 188 no son entrega confirmada.",
+      "expected": {
+        "consumed": 564,
+        "accepted": 188,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 564,
+        "accepted": 188,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "id": "retained_successor",
+      "hypothesis": "STOP al retornar sucesor: cierre de A y listener sin cierre de B.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop",
+          "close",
+          "close",
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            1,
+            1
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            1
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop",
+          "close",
+          "close",
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            1,
+            1
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            1
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "id": "stop_without_confirmation",
+      "hypothesis": "Solicitud STOP no acredita finalización.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "id": "pmt_before_reject",
+      "hypothesis": "Publicación PMT previa al rechazo no acredita aceptación.",
+      "expected": {
+        "consumed": 188,
+        "accepted": 0,
+        "published": 1,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "publish",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 188,
+        "accepted": 0,
+        "published": 1,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "publish",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "id": "close_failure",
+      "hypothesis": "Cierre solicitado del origen no es cierre confirmado.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            0
+          ]
+        }
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "id": "NEG_accept_delivery",
+      "hypothesis": "Aceptación no equivale a entrega.",
+      "expected": {
+        "delivered": 0
+      },
+      "observed": {
+        "delivered": 188
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "id": "NEG_stop_close",
+      "hypothesis": "STOP no equivale a cierre confirmado.",
+      "expected": {
+        "confirmed": false
+      },
+      "observed": {
+        "confirmed": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "id": "etag_conflict",
+      "hypothesis": "Contradicciones visibles se rechazan; ausencia o debilidad no son testigo fuerte.",
+      "expected": [
+        {
+          "accepted": true,
+          "etag": "\"a\"",
+          "strong_witness": true
+        },
+        {
+          "accepted": false,
+          "etag": null,
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ],
+      "observed": [
+        {
+          "accepted": true,
+          "etag": "\"a\"",
+          "strong_witness": true
+        },
+        {
+          "accepted": false,
+          "etag": null,
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "id": "same_total_different_entity",
+      "hypothesis": "Total igual y ETag ausente no acreditan misma entidad.",
+      "expected": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      },
+      "observed": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "id": "same_pts_endpoints",
+      "hypothesis": "Extremos idénticos permiten estimaciones iguales con discontinuidad intermedia.",
+      "expected": {
+        "estimates": [
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false
+        ]
+      },
+      "observed": {
+        "estimates": [
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false
+        ]
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "id": "cancel_without_delete",
+      "hypothesis": "Cancelar no elimina el recurso.",
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 0
+      },
+      "observed": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 0
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "id": "delete_failure",
+      "hypothesis": "Borrado fallido no acredita ausencia.",
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 1
+      },
+      "observed": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 1
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "id": "NEG_pts_endpoints",
+      "hypothesis": "Extremos positivos no acreditan continuidad.",
+      "expected": {
+        "continuous": false
+      },
+      "observed": {
+        "continuous": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "id": "NEG_delete_attempt",
+      "hypothesis": "Intento de borrado fallido no acredita ausencia.",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "id": "unknown_vs_empty",
+      "hypothesis": "Desconocido, retenido y vacío son estados diferentes.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "id": "reused_pid",
+      "hypothesis": "PID reutilizado por otro propietario no acredita identidad de pista.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "id": "reordered_ordinal",
+      "hypothesis": "Ordinal constante puede apuntar a PID diferente.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "id": "repeated_language",
+      "hypothesis": "Mismo idioma no implica misma selección.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "id": "manual_preference",
+      "hypothesis": "Preferencia manual no es selección confirmada; desaparición y reaparición.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "id": "direct_return",
+      "hypothesis": "Retorno directo invalida inventario conservando preferencia.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "id": "historical_desktop_six",
+      "hypothesis": "El registro histórico muestra seis salidas; no audio Roku.",
+      "expected": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "observed": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "id": "NEG_pid_ordinal_language",
+      "hypothesis": "PID, ordinal e idioma iguales no acreditan identidad entre propietarios.",
+      "expected": {
+        "same_track": false
+      },
+      "observed": {
+        "same_track": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED",
+      "coord_disposition": "REPRODUCED_MODEL_ONLY"
+    }
+  ],
+  "naming_audit": [
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test_oracles.py",
+      "sha256": "a7852837ea507136c5ef4a55138ee12fabebd994a3eba1e651f48b46159b87fa",
+      "imports": [
+        "itertools",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "functions": [
+        "compare",
+        "observe"
+      ],
+      "classes": [],
+      "numeric_identifiers": [],
+      "generic_names": [
+        "a",
+        "b",
+        "compare",
+        "data",
+        "observe",
+        "r"
+      ],
+      "lines_over_79": [
+        18,
+        19,
+        31,
+        41,
+        48,
+        59
+      ],
+      "missing_function_docstrings": [
+        "observe"
+      ],
+      "disposition": "historical_original_preserved; descriptive replacement required in next dispatch"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test_oracles.py",
+      "sha256": "0b1d1ce309b1f96f355bbfd7a9f68977bf7a871c3d5a9255a04cc2b8a2224d10",
+      "imports": [
+        "collections",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "functions": [
+        "observe",
+        "__init__",
+        "retire",
+        "result",
+        "playing"
+      ],
+      "classes": [
+        "BridgeDouble"
+      ],
+      "numeric_identifiers": [],
+      "generic_names": [
+        "data",
+        "model",
+        "observe",
+        "r",
+        "result"
+      ],
+      "lines_over_79": [
+        24,
+        29,
+        33,
+        34,
+        47,
+        58,
+        59,
+        69,
+        76,
+        87
+      ],
+      "missing_function_docstrings": [
+        "observe",
+        "__init__",
+        "retire",
+        "result",
+        "playing"
+      ],
+      "disposition": "historical_original_preserved; descriptive replacement required in next dispatch"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test_oracles.py",
+      "sha256": "3ecaffa200dfeb827891e17c67518ffc743ba9cbcd81d9a46ec1a7ff68eff067",
+      "imports": [
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "functions": [
+        "observe",
+        "__init__",
+        "close"
+      ],
+      "classes": [
+        "ResourceDouble"
+      ],
+      "numeric_identifiers": [],
+      "generic_names": [
+        "data",
+        "observe",
+        "r"
+      ],
+      "lines_over_79": [
+        16,
+        31,
+        40,
+        47,
+        58
+      ],
+      "missing_function_docstrings": [
+        "observe",
+        "__init__",
+        "close"
+      ],
+      "disposition": "historical_original_preserved; descriptive replacement required in next dispatch"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/test_oracles.py",
+      "sha256": "357ea152faba488bc5fc3bb437de12bda8580cb4cc12eab297e406f7d18fc5f7",
+      "imports": [
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "functions": [
+        "visible_etag",
+        "observe",
+        "__init__",
+        "cancel",
+        "delete"
+      ],
+      "classes": [
+        "TempDouble"
+      ],
+      "numeric_identifiers": [],
+      "generic_names": [
+        "a",
+        "b",
+        "data",
+        "observe",
+        "op",
+        "r",
+        "s"
+      ],
+      "lines_over_79": [
+        35,
+        43,
+        59,
+        66,
+        77
+      ],
+      "missing_function_docstrings": [
+        "visible_etag",
+        "observe",
+        "__init__",
+        "cancel",
+        "delete"
+      ],
+      "disposition": "historical_original_preserved; descriptive replacement required in next dispatch"
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test_oracles.py",
+      "sha256": "ee9cbe081cdcfd6c85bf02cc93a0d4d07d7954b002cef2cc24aee44ac66953cf",
+      "imports": [
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "functions": [
+        "observe",
+        "__init__",
+        "snapshot",
+        "apply"
+      ],
+      "classes": [
+        "InventoryDouble"
+      ],
+      "numeric_identifiers": [],
+      "generic_names": [
+        "a",
+        "apply",
+        "b",
+        "data",
+        "inv",
+        "observe",
+        "r"
+      ],
+      "lines_over_79": [
+        23,
+        24,
+        25,
+        51,
+        64,
+        71,
+        82
+      ],
+      "missing_function_docstrings": [
+        "observe",
+        "__init__",
+        "snapshot",
+        "apply"
+      ],
+      "disposition": "historical_original_preserved; descriptive replacement required in next dispatch"
+    }
+  ],
+  "reproduction": [
+    {
+      "task": "XPR-TSK-ASIS-R01-04",
+      "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+      "byte_equal": true,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-04",
+      "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+      "byte_equal": true,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-04",
+      "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+      "byte_equal": true,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-04",
+      "sha256": "7bc87487da0fdc6794e56cc48ecc2b82a3ed7fdb0c0bef7e24c2b0e5231d3b7a",
+      "byte_equal": true,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-04",
+      "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+      "byte_equal": true,
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "MODEL_ORACLE_ONLY; no native product execution",
+    "BLD07 institutional admission not granted"
+  ],
+  "case_counts": {
+    "PASS_MODEL": 28,
+    "NEGATIVE_REJECTED": 9
+  },
+  "classification": "MODEL_ORACLE_ONLY",
+  "adjudication": "REPRODUCED_MODEL_RESULTS_CODE_QUALITY_CORRECTION_REQUIRED",
+  "sem_disposition": {
+    "SEM-01": "R01/R02/R05: distinguish source, operation, owner, and track identity; model only.",
+    "SEM-02": "R01/R02/R05: provenance and event origin not proven native.",
+    "SEM-03": "R05: inventory and selection states differentiated; audible equivalence unproven.",
+    "SEM-04": "R02/R03/R04: distinguish effect admission, delivery and evidence strength.",
+    "SEM-05": "R02/R03/R04: distinguish retirement, stop and confirmed closure/deletion."
+  },
+  "quality_control": {
+    "id": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "disposition": "APPLY_TO_NEW_CODE_AND_TRACEABLE_CORRECTIONS",
+    "historical_originals_preserved": true,
+    "generic_test_modules": 5,
+    "lines_over_79": 33,
+    "missing_function_docstrings": 18
+  }
+}

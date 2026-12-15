@@ -1,0 +1,48 @@
+{
+  "task": "XPR-TSK-ASIS-R04-04",
+  "reference": "4a50422b12a336d53cb94bff63a7deaf290a12cf",
+  "destinations": [
+    {
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica ningún flujo o estado de arquitectura productiva; los testigos son hipótesis del modelo.",
+      "related_proposal": "doc/architecture/duration.rst"
+    },
+    {
+      "path": "doc/architecture/duration.rst",
+      "preimage_sha256": "63daafad25cac2e8689c9862b28d9f9a22da7f833b85bbe533e3e07e8ea76c9b",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "PATCH_PROPOSED",
+      "reason": "Registrar la cualificación del modelo y sus límites junto a las evidencias de esta unidad.",
+      "related_proposal": "doc/architecture/duration.rst",
+      "patch": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R04-04/proposal.diff",
+      "postimage_sha256": "5036881f3dabd9221c4fdf09848e916c9d946a977a80ac729b403e981f641584"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia la implementación o la interacción AS-IS; la precisión experimental se concentra en doc/architecture/duration.rst.",
+      "related_proposal": "doc/architecture/duration.rst"
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambia el nivel de cualificación del producto ni se repite una suite histórica; el resultado acotado queda en el destino específico.",
+      "related_proposal": "doc/architecture/duration.rst"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los oráculos experimentales no aprueban requisitos ni políticas; la propuesta específica conserva la decisión reservada.",
+      "related_proposal": "doc/architecture/duration.rst"
+    }
+  ]
+}

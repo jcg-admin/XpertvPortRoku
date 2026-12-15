@@ -313,3 +313,14 @@ Los cruces D02-F01–06 / BR-01–06 separan intento, generación, admisión, SI
 
 Propuesta de ``XPR-TSK-ASIS-D02-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
 No constituye aceptación ni cualificación nativa.
+
+Cualificación sintética residual R02-04
+---------------------------------------
+
+La cola de eventos del modelo distingue propietario, nodo, generación, operación y efecto. STOP usa H1 capturado frente a H2 vigente, recurre a H2 cuando H1 está vacío y no solicita destino si ambos faltan. Retiro sin SID no solicita operación remota. El resultado positivo retenido tras el retiro no se admite. El playing ajeno inyectado consume seek 31 sobre el video actual del modelo. SID y HTTP 200 por sí solos no discriminan vigencia.
+
+SEM-01/SEM-05: requiere scheduler nativo, procedencia de playing, destino remoto y confirmación efectiva; no se decide restauración de seek.
+
+El resultado corresponde únicamente al modelo sintético y sus oráculos.
+No constituye aceptación funcional, ejecución nativa ni modificación de
+interfaces o políticas. Los productos están pendientes de revisión.

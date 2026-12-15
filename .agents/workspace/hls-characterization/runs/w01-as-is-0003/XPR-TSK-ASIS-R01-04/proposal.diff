@@ -1,0 +1,17 @@
+--- a/doc/quality/experiments/windows-hls.rst
++++ b/doc/quality/experiments/windows-hls.rst
+@@ -177,3 +177,14 @@
+ Sin nuevas ejecuciones: la suite histórica ya contiene las parejas. La evidencia nativa de origen y de entrega permanece pendiente.
+ 
+ Los resultados son conciliación documental; no constituyen aceptación ni cualificación nativa.
++
++Cualificación sintética residual R01-04
++---------------------------------------
++
++24 parejas sintéticas de ventana y reloj iguales se mantienen indistinguibles sin testigo de procedencia y se distinguen con testigos hipotéticos distintos. Se varía orden, repetición, vacío, tiempo e identidad local. El clasificador por ventana y el umbral de 25 segundos rechazan incorrectamente al menos una historia. Las seis parejas históricas conservan cinco proyecciones iguales y una diferente; no se repite la suite.
++
++SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; no se afirma que exista en el protocolo.
++
++El resultado corresponde únicamente al modelo sintético y sus oráculos.
++No constituye aceptación funcional, ejecución nativa ni modificación de
++interfaces o políticas. Los productos están pendientes de revisión.

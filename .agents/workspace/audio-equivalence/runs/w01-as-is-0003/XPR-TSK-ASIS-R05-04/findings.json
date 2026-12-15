@@ -1,0 +1,655 @@
+{
+  "task": "XPR-TSK-ASIS-R05-04",
+  "summary": "El doble diferencia inventario desconocido, retenido, vacío, no seleccionado y seleccionado. PID reutilizado por B, ordinal reordenado e idiomas iguales no acreditan identidad entre productores. La preferencia manual cambia sin selección confirmada y se conserva al retorno directo, que invalida inventario. El registro Desktop autenticado contiene seis salidas y seis PID distintos, dos con idioma spa; el modelo no observa audio audible.",
+  "findings": [
+    {
+      "id": "XPR-TSK-ASIS-R05-04-unknown_vs_empty",
+      "hypothesis": "Desconocido, retenido y vacío son estados diferentes.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "additional_evidence": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-04-reused_pid",
+      "hypothesis": "PID reutilizado por otro propietario no acredita identidad de pista.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "additional_evidence": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-04-reordered_ordinal",
+      "hypothesis": "Ordinal constante puede apuntar a PID diferente.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "additional_evidence": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-04-repeated_language",
+      "hypothesis": "Mismo idioma no implica misma selección.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "additional_evidence": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-04-manual_preference",
+      "hypothesis": "Preferencia manual no es selección confirmada; desaparición y reaparición.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "additional_evidence": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-04-direct_return",
+      "hypothesis": "Retorno directo invalida inventario conservando preferencia.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "additional_evidence": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-04-historical_desktop_six",
+      "hypothesis": "El registro histórico muestra seis salidas; no audio Roku.",
+      "expected": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "observed": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "verdict": "PASS_MODEL",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "additional_evidence": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-04-NEG_pid_ordinal_language",
+      "hypothesis": "PID, ordinal e idioma iguales no acreditan identidad entre propietarios.",
+      "expected": {
+        "same_track": false
+      },
+      "observed": {
+        "same_track": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "scope": "MODEL_ORACLE_ONLY",
+      "evidence": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+      "additional_evidence": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#.",
+      "decision_owner": "XPR-COORD-01",
+      "disposition": "awaiting_review"
+    }
+  ],
+  "limitations": "SEM-03/SEM-04: requiere identidad causal de pista, señalización PMT y salida audible; no se recuperó medio ni se ejecutó FFmpeg o C#."
+}

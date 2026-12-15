@@ -1,0 +1,155 @@
+{
+  "task": "XPR-TSK-ASIS-R04-04",
+  "classification": "MODEL_ORACLE_ONLY",
+  "python": "3.13.5",
+  "results": [
+    {
+      "id": "etag_conflict",
+      "hypothesis": "Contradicciones visibles se rechazan; ausencia o debilidad no son testigo fuerte.",
+      "expected": [
+        {
+          "accepted": true,
+          "etag": "\"a\"",
+          "strong_witness": true
+        },
+        {
+          "accepted": false,
+          "etag": null,
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ],
+      "observed": [
+        {
+          "accepted": true,
+          "etag": "\"a\"",
+          "strong_witness": true
+        },
+        {
+          "accepted": false,
+          "etag": null,
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ],
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "same_total_different_entity",
+      "hypothesis": "Total igual y ETag ausente no acreditan misma entidad.",
+      "expected": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      },
+      "observed": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "same_pts_endpoints",
+      "hypothesis": "Extremos idénticos permiten estimaciones iguales con discontinuidad intermedia.",
+      "expected": {
+        "estimates": [
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false
+        ]
+      },
+      "observed": {
+        "estimates": [
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false
+        ]
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "cancel_without_delete",
+      "hypothesis": "Cancelar no elimina el recurso.",
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 0
+      },
+      "observed": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 0
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "delete_failure",
+      "hypothesis": "Borrado fallido no acredita ausencia.",
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 1
+      },
+      "observed": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 1
+      },
+      "equal": true,
+      "verdict": "PASS_MODEL"
+    },
+    {
+      "id": "NEG_pts_endpoints",
+      "hypothesis": "Extremos positivos no acreditan continuidad.",
+      "expected": {
+        "continuous": false
+      },
+      "observed": {
+        "continuous": true
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "id": "NEG_delete_attempt",
+      "hypothesis": "Intento de borrado fallido no acredita ausencia.",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "equal": false,
+      "verdict": "NEGATIVE_REJECTED"
+    }
+  ]
+}
