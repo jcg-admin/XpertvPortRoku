@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "5772b6aab2b84717be52d4e14e161b82cb63d7ad",
+  "source_revision": "b1178f64c1d68560c2ca9e54f946170e86ed43b7",
   "next_document_id": 179,
-  "next_unit_id": 491,
+  "next_unit_id": 492,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -4541,10 +4541,16 @@
           "first": 176,
           "last": 221,
           "heading": "Separación de ingeniería local y publicación"
+        },
+        {
+          "id": "XPR-KU-00491",
+          "first": 222,
+          "last": 252,
+          "heading": "Ejecución local de contratos del producto"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     }
   ]
 }
