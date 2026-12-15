@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "b1178f64c1d68560c2ca9e54f946170e86ed43b7",
+  "source_revision": "9b23f715fe135cd814faabd688bbb394ac6a5c07",
   "next_document_id": 179,
-  "next_unit_id": 492,
+  "next_unit_id": 493,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -4547,10 +4547,16 @@
           "first": 222,
           "last": 252,
           "heading": "Ejecución local de contratos del producto"
+        },
+        {
+          "id": "XPR-KU-00492",
+          "first": 253,
+          "last": 266,
+          "heading": "Continuidad de caracterización y aprovisionamiento"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     }
   ]
 }
