@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>5</LangVersion>
+    <StartupObject>XpertvPortRoku.Tests.DesktopCharacterization</StartupObject>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="DesktopCharacterization.cs" />
+    <Compile Include="../../XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs" Link="Product/XuperTvBridge.cs" />
+    <Compile Include="../../XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs" Link="Product/XuperTvInstaller.cs" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+</Project>
