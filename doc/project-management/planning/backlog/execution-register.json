@@ -1,7 +1,7 @@
 {
   "control": "XPR-COORD-OPERATIONAL-REVIEW-0001",
   "version": "1.0.0",
-  "reference": "e6cbee586ce62ea975696a439ab9584b175639fd",
+  "reference": "bac21b782497c1abcad1388e3d27883581d91582",
   "scope": "candidate_operational_projection",
   "refinement_registry_unchanged": true,
   "authority_granted": false,
@@ -601,6 +601,37 @@
         "XPR-TSK-ASIS-R03-07",
         "XPR-TSK-ASIS-R04-07",
         "XPR-TSK-ASIS-R05-07"
+      ]
+    },
+    "XPR-COORD-W03-ASIS-0006": {
+      "contract_path": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W03-ASIS-0006-task-contract.json",
+      "contract_sha256": "5d498d6ca7ac5736e5b5c548e0024797135c9cc62c2b155ddfcac687b3705b57",
+      "assignment": "XPR-W03-A0001",
+      "recipient": "XPR-WORKER-03",
+      "version": "1.0.0",
+      "originals": [
+        {
+          "name": "XPR-COORD-W03-ASIS-0006-context.zip",
+          "size": 16217105,
+          "sha256": "4e03764c797e4ccc2888c550b8df1f429780f0d54de56fdca96082014b96cfe8"
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0006-task-contract.json",
+          "size": 261427,
+          "sha256": "5d498d6ca7ac5736e5b5c548e0024797135c9cc62c2b155ddfcac687b3705b57"
+        },
+        {
+          "name": "XPR-COORD-W03-ASIS-0006-v1.0.0.md",
+          "size": 15558,
+          "sha256": "3c0f0de0777ce606bd0a63d84697ab5edd27ded0cfd8e0ce9efe61c2c21f1448"
+        }
+      ],
+      "checksums_sha256": "8acb5d3395cc9e6495de551dffb81dc788228e1518020eef869330f705a53e8b",
+      "library_path": "/Roku/workers/worker-03/dispatches/ASIS-0006/",
+      "task_ids": [
+        "XPR-TSK-ASIS-Q01-07",
+        "XPR-TSK-ASIS-Q02-07",
+        "XPR-TSK-ASIS-Q03-07"
       ]
     }
   },
@@ -8175,6 +8206,99 @@
       "agent_id": "XPR-WORKER-01",
       "assignment": "XPR-W01-A0001",
       "dispatch": "XPR-COORD-W01-ASIS-0006",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-07",
+      "pbi_id": "XPR-PBI-ASIS-Q01",
+      "title": "Disponer obligaciones residuales y localizadores Q01",
+      "agent_id": "XPR-WORKER-03",
+      "assignment": "XPR-W03-A0001",
+      "dispatch": "XPR-COORD-W03-ASIS-0006",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q01-01",
+        "XPR-TSK-ASIS-Q01-02",
+        "XPR-TSK-ASIS-Q01-03",
+        "XPR-TSK-ASIS-Q01-04",
+        "XPR-TSK-ASIS-Q01-05",
+        "XPR-TSK-ASIS-Q01-06"
+      ],
+      "acceptance": [
+        "Disponer las seis obligaciones exactas: inventario de adquisición, procedimiento offline, offline_inventory.py, probe_offline.py, requirements-linux-cp312.txt y test_offline_inventory.py. Preparar expediente por operación reservada con comandos propuestos no ejecutados, entradas, efectos, autorización, criterio de cierre. Normalizar provisioning_at_explicit_root.py y test_offline_inventory_at_explicit_root.py en sucesores de laboratorio: nombres, PEP 8/257 y docstrings; preservar AST semántico y oráculos, con excepciones justificadas, sin ejecutar consumidores ni variantes. X02 y procedimientos de instalación quedan bajo Coordinación.",
+        "Disponer individualmente 115 registros de referencia a manifiestos. Conservar bytes y localizadores congelados por revisión/hash. Para referencias activas, proponer localizador explícito y reversible; distinguir identidad histórica de variante posterior. Registrar si no requiere cambio. No alterar registros ni manifiestos globales. Las 34 rutas preparadas están bajo adjudicación de Coordinación; no repetir sus expedientes.",
+        "Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Registrar obligaciones reservadas con operación, entradas exactas, riesgo, efectos, autoridad requerida y evidencia que cerraría la obligación. No convertir modelos sintéticos en conformidad funcional. No reiterar suites completas.",
+        "Verificar identidades, preimágenes, postimágenes, reversión y custodia de cada producto material; persistir progreso por tarea. Conservar Execution State 0.2.0, documentación, evidencias y manifiestos."
+      ],
+      "write_scope": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-07",
+      "pbi_id": "XPR-PBI-ASIS-Q02",
+      "title": "Disponer obligaciones residuales y localizadores Q02",
+      "agent_id": "XPR-WORKER-03",
+      "assignment": "XPR-W03-A0001",
+      "dispatch": "XPR-COORD-W03-ASIS-0006",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q02-01",
+        "XPR-TSK-ASIS-Q02-02",
+        "XPR-TSK-ASIS-Q02-03",
+        "XPR-TSK-ASIS-Q02-04",
+        "XPR-TSK-ASIS-Q02-05",
+        "XPR-TSK-ASIS-Q02-06"
+      ],
+      "acceptance": [
+        "Disponer las dos obligaciones de check_historical_zip.py y test_recover.py. Separar preflight, identidad, ejecución y build reservado. Normalizar el sucesor test_recovery_at_explicit_root.py sin modificar los dos cuerpos de prueba históricos salvo formato y docstrings; verificar AST semántico y conservar aserciones. No ejecutar arneses, builds ni repetir búsqueda histórica.",
+        "Disponer individualmente 64 registros de referencia a manifiestos. Conservar bytes y localizadores congelados por revisión/hash. Para referencias activas, proponer localizador explícito y reversible; distinguir identidad histórica de variante posterior. Registrar si no requiere cambio. No alterar registros ni manifiestos globales. Las 34 rutas preparadas están bajo adjudicación de Coordinación; no repetir sus expedientes.",
+        "Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Registrar obligaciones reservadas con operación, entradas exactas, riesgo, efectos, autoridad requerida y evidencia que cerraría la obligación. No convertir modelos sintéticos en conformidad funcional. No reiterar suites completas.",
+        "Verificar identidades, preimágenes, postimágenes, reversión y custodia de cada producto material; persistir progreso por tarea. Conservar Execution State 0.2.0, documentación, evidencias y manifiestos."
+      ],
+      "write_scope": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-07",
+      "pbi_id": "XPR-PBI-ASIS-Q03",
+      "title": "Disponer obligaciones residuales y localizadores Q03",
+      "agent_id": "XPR-WORKER-03",
+      "assignment": "XPR-W03-A0001",
+      "dispatch": "XPR-COORD-W03-ASIS-0006",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-Q03-01",
+        "XPR-TSK-ASIS-Q03-02",
+        "XPR-TSK-ASIS-Q03-03",
+        "XPR-TSK-ASIS-Q03-04",
+        "XPR-TSK-ASIS-Q03-05",
+        "XPR-TSK-ASIS-Q03-06"
+      ],
+      "acceptance": [
+        "No hay rutas con obligación específica en esta unidad. Conciliar sus 40 referencias de manifiesto exactas, distinguir congeladas y activas, elaborar propuesta de localizador para las activas, sin editar manifiestos agregados ni reejecutar los ocho lectores. Preparar trazabilidad de las cuatro discrepancias sin regenerar catálogos. No volver a preparar los ocho expedientes de retiro.",
+        "Disponer individualmente 40 registros de referencia a manifiestos. Conservar bytes y localizadores congelados por revisión/hash. Para referencias activas, proponer localizador explícito y reversible; distinguir identidad histórica de variante posterior. Registrar si no requiere cambio. No alterar registros ni manifiestos globales. Las 34 rutas preparadas están bajo adjudicación de Coordinación; no repetir sus expedientes.",
+        "Aplicar XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Registrar obligaciones reservadas con operación, entradas exactas, riesgo, efectos, autoridad requerida y evidencia que cerraría la obligación. No convertir modelos sintéticos en conformidad funcional. No reiterar suites completas.",
+        "Verificar identidades, preimágenes, postimágenes, reversión y custodia de cada producto material; persistir progreso por tarea. Conservar Execution State 0.2.0, documentación, evidencias y manifiestos."
+      ],
+      "write_scope": [
+        ".agents/workspace/workspace-integrity/runs/w03-as-is-0006/XPR-TSK-ASIS-Q03-07/"
+      ],
+      "priority": "P0",
       "authority": "existing_dispatch_conditional_not_new",
       "acceptance_granted": false,
       "observed_status": "dispatched_not_received",

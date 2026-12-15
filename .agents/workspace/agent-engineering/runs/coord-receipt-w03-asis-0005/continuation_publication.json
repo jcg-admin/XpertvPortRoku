@@ -1,0 +1,52 @@
+{
+  "control": "XPR-COORD-W03-ASIS-0006",
+  "status": "PUBLISHED_AND_RECOVERED_BYTE_EQUAL",
+  "folder_url": "https://chatgpt.com/library/d/6b20eb4d98288191b2e64ae4dcfc7c5a",
+  "library_path": "/Roku/workers/worker-03/dispatches/ASIS-0006/",
+  "originals": [
+    {
+      "name": "XPR-COORD-W03-ASIS-0006-context.zip",
+      "size": 16217105,
+      "sha256": "4e03764c797e4ccc2888c550b8df1f429780f0d54de56fdca96082014b96cfe8"
+    },
+    {
+      "name": "XPR-COORD-W03-ASIS-0006-task-contract.json",
+      "size": 261427,
+      "sha256": "5d498d6ca7ac5736e5b5c548e0024797135c9cc62c2b155ddfcac687b3705b57"
+    },
+    {
+      "name": "XPR-COORD-W03-ASIS-0006-v1.0.0.md",
+      "size": 15558,
+      "sha256": "3c0f0de0777ce606bd0a63d84697ab5edd27ded0cfd8e0ce9efe61c2c21f1448"
+    },
+    {
+      "name": "checksums.sha256",
+      "size": 311,
+      "sha256": "8acb5d3395cc9e6495de551dffb81dc788228e1518020eef869330f705a53e8b"
+    }
+  ],
+  "context_entries": 491,
+  "private_custody": {
+    "folder_url": "https://chatgpt.com/library/d/6b20eacf7c3481919d8f4bf73fe6b3d2",
+    "status": "PUBLISHED_AND_RECOVERED_BYTE_EQUAL",
+    "originals": [
+      {
+        "name": "continuity_recovery.json",
+        "size": 952,
+        "sha256": "5d0cf5e8025389e4a2abb08879b2bd6cb1a670d54cfd4b530f3669e0e2617811"
+      },
+      {
+        "name": "xpr-worker-03-asis-0005-full-recovery.bundle",
+        "size": 7531266,
+        "sha256": "4afac4f6c46c054d1b529655baa2e69bfab106e4877018e42d8bc0ed4fb1b1ec"
+      }
+    ]
+  },
+  "handover": "XPR-COORD-HANDOVER-W03-0002",
+  "new_chat": true,
+  "authority_granted": false,
+  "reference": {
+    "head": "bac21b782497c1abcad1388e3d27883581d91582",
+    "tree": "a52847e30dfe67aa3191c1559b28ce6ddc48d1c8"
+  }
+}
