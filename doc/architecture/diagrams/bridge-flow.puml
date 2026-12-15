@@ -69,4 +69,9 @@ note over Task,Owner
 Propuesta privada inc-0018: resultado 200 histórico no acredita dueño vigente.
 STOP sin SID sigue siendo legacy.
 end note
+note over Web,Owner
+CHARACTERIZATION-0003: fronteras controladas de sondeo, lanzamiento,
+lectura y programación de limpieza; pruebas de secuencia compiladas.
+La ventana entre CanStart y 200 permanece abierta.
+end note
 @enduml

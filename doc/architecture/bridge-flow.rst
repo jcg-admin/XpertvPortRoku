@@ -138,3 +138,23 @@ Distinguir generación Roku (BridgeTask y OnBridgeSessionResult), época Bridge 
 Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
 
 Referencia de recepción: ``XPR-TSK-ASIS-D02-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+Candidato CHARACTERIZATION-0003 sobre coord-0034
+------------------------------------------------
+
+HandleSession conserva la admisión y CanStart, pero recibe una frontera
+de sondeo, lanzamiento, raíz temporal y presentación; producción enlaza
+los métodos existentes. El envío usa Stream, que en producción sigue
+siendo NetworkStream. HandleHlsFile permite controlar la lectura de un
+segmento. KillActiveStream permite controlar la programación de la
+limpieza conservando su cuerpo. No cambia procLock ni se toma el cerrojo
+para escribir una respuesta HTTP.
+
+Las seis pruebas nuevas de secuencia están compiladas, no ejecutadas.
+La sustitución de A por B se programa reentrando al coordinador real en
+una frontera controlada; se observa la respuesta en memoria y el SID
+vigente. La prueba de respuesta tardía espera el 200 obsoleto como
+contraejemplo AS-IS, no como contrato aceptado. No se ejecuta el cuerpo
+real de LaunchTranscode ni se reproduce terminación de un proceso.
+Quedan pendientes la cualificación del reloj, las carreras nativas,
+el retiro fallido y la decisión transversal de protocolo.

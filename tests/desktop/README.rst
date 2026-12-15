@@ -169,3 +169,54 @@ El expediente ``worker-desktop-characterization-continuation`` conserva
 los resultados individuales, hashes de pre/postimagen y compilación. Se
 mantiene la evidencia de ingeniería inversa de la oleada precedente, sin
 repetirla ni confundirla con los nuevos hashes de las fuentes.
+
+Oleada CHARACTERIZATION-0003
+---------------------------
+
+Se conservan los 57 casos anteriores. Se añaden nueve secuencias de
+selección, publicación, consumo y retiro de Installer, seis secuencias
+Bridge y una prueba del enlace real GetPackageBytes: 73 casos net48.
+Los casos Bridge invocan HandleSession, HandleHlsFile y KillActiveStream
+con flujo en memoria, raíz temporal propia y fronteras de sondeo,
+lanzamiento y presentación controladas; no construyen una ventana ni
+arrancan FFmpeg. La prueba de respuesta tardía caracteriza una brecha,
+no una solución. LaunchTranscode real, reloj de vencimiento, terminación
+de proceso y planificación concurrente nativa quedan pendientes.
+
+Para ejecutar las fronteras portables del candidato en Linux, usar el
+SDK y los 16 ZIP ya recibidos::
+
+    bash tests/desktop/run_portable_characterization.sh \
+      /mnt/data/w02_wave2/tools/sdk \
+      /mnt/data/w02_wave2/evidence/fixtures \
+      /mnt/data/xpr-portable-run
+
+El script extrae declaraciones C# literales del archivo productivo
+unitario para conservar su compatibilidad con consumidores csc. No
+simula WinForms; recompila únicamente las declaraciones independientes
+con referencias net8.0 y enlaza CaseRunner y los casos ZIP originales.
+En Linux se observaron 22 PASS y tres FAIL (trailing, concatenated,
+truncated-eob); código 1. No extrapolar al ensamblado net48. Los nueve
+casos nuevos de PackageSelection ejercitan archivo, selección y retiro
+reales; las fallas de eliminación se inyectan y no acreditan NTFS.
+
+Para la ejecución nativa, aportar un Windows x64 aislado con .NET
+Framework 4.8, acceso a un directorio temporal escribible y los 16 ZIP
+sintéticos privados. Usar exclusivamente DesktopCharacterization.exe
+compilado desde el candidato (no los EXE de distribución). No requiere
+FFmpeg, OTA, Roku ni acceso a Internet. Verificar SHA-256 del ejecutable
+contra el expediente y cada ZIP contra fixture-identities.sha256. En
+PowerShell desde un directorio de resultados::
+
+    Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full' -Name Release
+    Get-CimInstance Win32_OperatingSystem | Select Caption,Version,OSArchitecture
+    Get-FileHash .\DesktopCharacterization.exe -Algorithm SHA256
+    & .\DesktopCharacterization.exe 'C:\xpr\fixtures' 1>stdout.log 2>stderr.log
+    $LASTEXITCODE | Set-Content exit-code.txt
+
+Registrar la versión y arquitectura de Windows, Release de .NET Framework,
+identidades, salida individual y efectos. Un caso ZIP ausente queda
+NOT_RUN; cualquier FAIL conserva precedencia. No usar el resultado Linux
+como sustituto de esta ejecución. No es preciso adquirir SDK ni net48
+otra vez. El expediente worker-desktop-characterization-wave-three
+contiene los resultados y las obligaciones no ejecutadas.

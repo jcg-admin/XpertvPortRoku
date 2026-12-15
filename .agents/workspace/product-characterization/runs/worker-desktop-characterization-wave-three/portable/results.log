@@ -1,0 +1,37 @@
+PASS Installer sequence stale before write
+PASS Installer sequence stale after write retains predecessor
+PASS Installer sequence replacement of selection during write
+PASS Installer sequence collision preserves existing file
+PASS Installer sequence consume verified snapshot
+PASS Installer sequence absent or replaced authority
+PASS Installer sequence pending retirement and retry
+PASS Installer sequence manual and embedded provenance
+PASS Installer sequence stale provisional retirement retry
+PASS Installer ZIP stored
+PASS Installer ZIP deflated
+PASS Installer ZIP multiple
+PASS Installer ZIP compressed-manifest
+PASS Installer ZIP no-manifest
+PASS Installer ZIP wrong-version
+PASS Installer ZIP ambiguous-version
+PASS Installer ZIP identity-mismatch
+PASS Installer ZIP identity-size
+PASS Installer ZIP crc
+FAIL Installer ZIP trailing: System.InvalidOperationException: Expected InvalidDataException
+   at XpertvPortRoku.Tests.DesktopCharacterization.Reject[T](Action action)
+   at XpertvPortRoku.Tests.DesktopCharacterization.<>c__DisplayClass9_0.<RunPackageCase>b__1(Byte[] bytes)
+   at XpertvPortRoku.Tests.CaseRunner.<>c__DisplayClass8_0.<RunWithFixture>b__0()
+   at XpertvPortRoku.Tests.CaseRunner.Run(String name, Action test)
+FAIL Installer ZIP concatenated: System.InvalidOperationException: Expected InvalidDataException
+   at XpertvPortRoku.Tests.DesktopCharacterization.Reject[T](Action action)
+   at XpertvPortRoku.Tests.DesktopCharacterization.<>c__DisplayClass9_0.<RunPackageCase>b__1(Byte[] bytes)
+   at XpertvPortRoku.Tests.CaseRunner.<>c__DisplayClass8_0.<RunWithFixture>b__0()
+   at XpertvPortRoku.Tests.CaseRunner.Run(String name, Action test)
+PASS Installer ZIP local-name
+FAIL Installer ZIP truncated-eob: System.InvalidOperationException: Expected InvalidDataException
+   at XpertvPortRoku.Tests.DesktopCharacterization.Reject[T](Action action)
+   at XpertvPortRoku.Tests.DesktopCharacterization.<>c__DisplayClass9_0.<RunPackageCase>b__1(Byte[] bytes)
+   at XpertvPortRoku.Tests.CaseRunner.<>c__DisplayClass8_0.<RunWithFixture>b__0()
+   at XpertvPortRoku.Tests.CaseRunner.Run(String name, Action test)
+PASS Installer ZIP duplicate
+PASS Installer ZIP ratio-over

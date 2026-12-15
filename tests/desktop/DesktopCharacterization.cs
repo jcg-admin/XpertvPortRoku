@@ -194,8 +194,11 @@ namespace XpertvPortRoku.Tests
             Run("Installer source syntax", UpdateSourceSyntaxIsRestricted);
             RunAdditionalProductCases();
             RunProvisionalCases();
+            PackageSelectionCharacterization.RunAll(Runner);
+            RunSessionSequenceCases();
             HarnessCharacterization.RunAll(Runner);
             RunPackageCases(args.Length == 1 ? args[0] : null);
+            RunPackageConsumptionCases(args.Length == 1 ? args[0] : null);
             return Runner.ExitCode;
         }
     }

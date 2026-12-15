@@ -1,0 +1,5 @@
+first_exit=0
+second_exit=0
+first_stderr_stdout_bytes=0
+second_stderr_stdout_bytes=0
+binary_cmp=0

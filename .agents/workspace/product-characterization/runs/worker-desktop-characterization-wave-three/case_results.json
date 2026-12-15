@@ -1,0 +1,680 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0003",
+  "net48": {
+    "total": 73,
+    "compiled": 73,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 73
+  },
+  "net8_linux_portable": {
+    "executed": 25,
+    "passed": 22,
+    "failed": 3,
+    "not_run_in_full_suite": 48,
+    "exit_code": 1,
+    "scope": "Literal declarations from current Installer; no Form, no network; 9 new sequence cases + 16 original ZIP cases"
+  },
+  "cases": [
+    {
+      "name": "Bridge language aliases",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge Latin Spanish priority",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge stable audio ordering",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge ambiguous audio",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge missing audio",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge six-track ordering",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer manifest version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer duplicate version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer missing version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer noncanonical version key",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer manifest size",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer download exact limit",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer download excess",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer source syntax",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge owner and cancellation",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge time budget boundary",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge stale admission and SID",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge encoder argument divergence",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge language metadata overrides tag",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge hints classify unknown audio",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge classification priority and identity",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge unknown language remains unknown",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge audio count boundary",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge complete transcode arguments",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge HLS readiness boundaries",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Bridge HLS replaced session identity",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer CRC reference vector",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer product exception is failure",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer stale provisional is discarded",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer current provisional is retained",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer locked stale provisional remains rejected",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer missing provisional cleanup is idempotent",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness missing directory",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness missing file",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness unreadable input",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness wrong size",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness wrong digest",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness valid identity",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness failure precedence",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness failure before unavailable fixture",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Harness consumer access denial is failure",
+      "scope": "harness",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Not exercised in this wave",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP stored",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP deflated",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP multiple",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP compressed-manifest",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP no-manifest",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP wrong-version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP ambiguous-version",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP identity-mismatch",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP identity-size",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP crc",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP trailing",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "FAIL",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false,
+      "observation": "Expected InvalidDataException; actual acceptance"
+    },
+    {
+      "name": "Installer ZIP concatenated",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "FAIL",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false,
+      "observation": "Expected InvalidDataException; actual acceptance"
+    },
+    {
+      "name": "Installer ZIP local-name",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP truncated-eob",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "FAIL",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false,
+      "observation": "Expected InvalidDataException; actual acceptance"
+    },
+    {
+      "name": "Installer ZIP duplicate",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer ZIP ratio-over",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": false
+    },
+    {
+      "name": "Installer sequence stale before write",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Installer sequence stale after write retains predecessor",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Installer sequence replacement of selection during write",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Installer sequence collision preserves existing file",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Installer sequence consume verified snapshot",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Installer sequence absent or replaced authority",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Installer sequence pending retirement and retry",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Installer sequence manual and embedded provenance",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Installer sequence stale provisional retirement retry",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "PASS",
+      "net8_reason": "Literal production declarations, isolated net8.0 boundary; not net48",
+      "introduced": true
+    },
+    {
+      "name": "Bridge sequence cancelled before producer ready",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Native route not executed",
+      "introduced": true
+    },
+    {
+      "name": "Bridge sequence successor before ready preserves owner",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Native route not executed",
+      "introduced": true
+    },
+    {
+      "name": "Bridge sequence observes late response window",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Native route not executed",
+      "introduced": true
+    },
+    {
+      "name": "Bridge sequence cancellation during probe prevents launch",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Native route not executed",
+      "introduced": true
+    },
+    {
+      "name": "Bridge sequence HLS replaced during read",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Native route not executed",
+      "introduced": true
+    },
+    {
+      "name": "Bridge sequence delayed retirement preserves successor",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Native route not executed",
+      "introduced": true
+    },
+    {
+      "name": "Installer native route validates downloaded consumption",
+      "scope": "product",
+      "net48": "NOT_RUN",
+      "net48_reason": "Windows/.NET Framework 4.8 compatible unavailable",
+      "net8_linux": "NOT_RUN",
+      "net8_reason": "Native route not executed",
+      "introduced": true
+    }
+  ]
+}

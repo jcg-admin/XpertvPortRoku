@@ -177,3 +177,30 @@ En fuente privada inc-0018, verificar epochs tras cerrar provisional y antes de 
 Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
 
 Referencia de recepción: ``XPR-TSK-ASIS-D04-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+Candidato CHARACTERIZATION-0003 sobre coord-0034
+------------------------------------------------
+
+Las descripciones R31/R65 anteriores conservan su referencia histórica.
+El candidato local introduce PackageSelection en la fuente unitaria:
+selección manual, selección integrada y descarga con autoridad retenida.
+Publish comprueba vigencia antes y después de escribir un provisional
+propio (CreateNew); sólo entonces sustituye la selección. El retiro
+fallido conserva la ruta en una cola de pendientes en memoria; un retiro
+posterior reintenta sin tocar la ruta seleccionada. El cierre del proceso
+no garantiza recuperación de esa cola.
+
+GetPackageBytes utiliza la procedencia explícita: para una descarga
+comprueba autoridad vigente, lee tamaño acotado, comprueba SHA-256 y
+ValidateUpdatePackage sobre la misma instantánea, y vuelve a comprobar
+selección y autoridad. Si la ruta explícita falta o cambia, rechaza; no
+recurre silenciosamente al integrado. El paquete manual no adquiere
+autoridad OTA. La comparación de rutas normalizadas no demuestra
+identidad de archivo frente a enlaces o reutilización externa de rutas.
+La publicación ocurre en el hilo UI; no se acredita atomicidad con una
+futura mutación concurrente de autoridad ni persistencia tras cierre.
+
+Nueve casos de selección pasaron en Linux sobre declaraciones productivas
+literales recompiladas; la integración MainForm y net48 sigue NOT_RUN.
+La admisión de tres contraejemplos DEFLATE produjo FAIL en esa frontera
+portable. No se incorpora una raíz de confianza ni el prototipo DEFLATE.

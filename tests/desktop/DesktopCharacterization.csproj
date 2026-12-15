@@ -14,6 +14,9 @@
     <Compile Include="CaseRunner.cs" />
     <Compile Include="HarnessCharacterization.cs" />
     <Compile Include="BridgeCharacterization.cs" />
+    <Compile Include="PackageSelectionCharacterization.cs" />
+    <Compile Include="PackageConsumptionCharacterization.cs" />
+    <Compile Include="SessionSequenceCharacterization.cs" />
     <Compile Include="../../XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs" Link="Product/XuperTvBridge.cs" />
     <Compile Include="../../XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs" Link="Product/XuperTvInstaller.cs" />
     <Reference Include="System.Drawing" />

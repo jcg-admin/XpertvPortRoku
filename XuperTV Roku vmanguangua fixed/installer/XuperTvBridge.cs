@@ -478,8 +478,26 @@ namespace XuperTvBridge
             catch { }
         }
 
-        private void HandleSession(NetworkStream ns, string rawJson, string reqHost)
+        // Permite controlar las fronteras de proceso y presentación sin sustituir
+        // la admisión, el propietario ni el orden de los efectos del coordinador.
+        internal sealed class SessionOperations
         {
+            internal Func<string, Dictionary<string, string>, string, long, Stopwatch, string> Probe;
+            internal Func<string, string, string, string, Dictionary<string, string>, string, int, long, Stopwatch, string, bool> Launch;
+            internal Func<string> TempRoot;
+            internal Action<string> Log;
+            internal Action<string> Label;
+        }
+
+        private void HandleSession(Stream ns, string rawJson, string reqHost,
+            SessionOperations operations = null)
+        {
+            if (operations == null)
+                operations = new SessionOperations
+                {
+                    Probe = ProbeAudioTracks, Launch = LaunchTranscode,
+                    TempRoot = GetBridgeTempRoot, Log = Log, Label = SetStreamLabel
+                };
             // La época observada pertenece a esta admisión local. Una operación
             // retenida no puede reemplazar una sesión admitida después de ella.
             long admissionEpoch;
@@ -540,8 +558,8 @@ namespace XuperTvBridge
                 SendJson(ns, 409, "{\"ok\":false,\"error\":\"session_expired\"}");
                 return;
             }
-            Log(string.Format("Solicitud Roku ({0} fuentes)", urls.Count));
-            SetStreamLabel(string.Format("Transmisión activa: preparando {0}...", title));
+            operations.Log(string.Format("Solicitud Roku ({0} fuentes)", urls.Count));
+            operations.Label(string.Format("Transmisión activa: preparando {0}...", title));
             string[] encodersToTry = encoderName == "libx264" ? new[] { "libx264" } : new[] { encoderName, "libx264" };
             int maxUrls = Math.Min(urls.Count, 3);
 
@@ -550,19 +568,19 @@ namespace XuperTvBridge
                 string srcUrl = urls[ui];
                 Dictionary<string, string> hdrs = (ui < headerList.Count && headerList[ui].Count > 0) ? headerList[ui] : defaultHeaders;
 
-                string audioMap = ProbeAudioTracks(srcUrl, hdrs, audioHints, owner, budget);
+                string audioMap = operations.Probe(srcUrl, hdrs, audioHints, owner, budget);
                 foreach (string enc in encodersToTry)
                 {
                     string sid = Guid.NewGuid().ToString("N").Substring(0, 12);
-                    string dir = Path.Combine(GetBridgeTempRoot(), sid);
+                    string dir = Path.Combine(operations.TempRoot(), sid);
                     if (!CanStart(owner, budget)) break;
 
-                    if (LaunchTranscode(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget, audioMap) && CanStart(owner, budget))
+                    if (operations.Launch(sid, dir, title, srcUrl, hdrs, enc, startSec, owner, budget, audioMap) && CanStart(owner, budget))
                     {
                         string hostHeader = !string.IsNullOrWhiteSpace(reqHost) ? reqHost : (localIp + ":" + DefaultPort);
                         string playUrl = "http://" + hostHeader + "/hls/" + sid + "/index.m3u8";
-                        Log(string.Format("Listo [{0}]", enc));
-                        SetStreamLabel(string.Format("Transmitiendo ({0}): {1}", enc, title));
+                        operations.Log(string.Format("Listo [{0}]", enc));
+                        operations.Label(string.Format("Transmitiendo ({0}): {1}", enc, title));
                         string okJson = ser.Serialize(new { ok = true, sid = sid, playUrl = playUrl, encoder = enc });
                         SendJson(ns, 200, okJson);
                         return;
@@ -578,7 +596,7 @@ namespace XuperTvBridge
             {
                 if (owner != sessionEpoch || !running) return;
             }
-            SetStreamLabel("Transmisión activa: error al iniciar fuente");
+            operations.Label("Transmisión activa: error al iniciar fuente");
             SendJson(ns, 502, "{\"ok\":false,\"error\":\"transcode_fallo\"}");
         }
 
@@ -746,7 +764,7 @@ namespace XuperTvBridge
             return currentSid == requestedSid && currentDir == requestedDir;
         }
 
-        private void HandleHlsFile(NetworkStream ns, string path)
+        private void HandleHlsFile(Stream ns, string path, Func<string, byte[]> readBytes = null)
         {
             // /hls/<sid>/<file>
             string[] parts = path.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
@@ -804,7 +822,7 @@ namespace XuperTvBridge
             }
             else
             {
-                data = ReadSharedBytes(full);
+                data = (readBytes ?? new Func<string, byte[]>(ReadSharedBytes))(full);
             }
 
             // A replacement may have completed during disk I/O. Never hold
@@ -832,7 +850,7 @@ namespace XuperTvBridge
         }
 
         private long KillActiveStream(long? owner = null, string expectedSid = null,
-            long? admissionEpoch = null)
+            long? admissionEpoch = null, Action<Action> queueCleanup = null)
         {
             long epoch;
             Process pToKill = null;
@@ -859,11 +877,12 @@ namespace XuperTvBridge
             }
             if (!string.IsNullOrEmpty(dirToClean))
             {
-                ThreadPool.QueueUserWorkItem(_ =>
+                Action cleanup = () =>
                 {
-                    Thread.Sleep(250);
                     try { if (Directory.Exists(dirToClean)) Directory.Delete(dirToClean, true); } catch { }
-                });
+                };
+                if (queueCleanup != null) queueCleanup(cleanup);
+                else ThreadPool.QueueUserWorkItem(_ => { Thread.Sleep(250); cleanup(); });
             }
             return epoch;
         }
@@ -987,17 +1006,17 @@ namespace XuperTvBridge
             return true;
         }
 
-        private static void SendJson(NetworkStream ns, int code, string json)
+        private static void SendJson(Stream ns, int code, string json)
         {
             SendText(ns, code, "application/json; charset=utf-8", json);
         }
 
-        private static void SendText(NetworkStream ns, int code, string contentType, string text, string extraHeaders = "")
+        private static void SendText(Stream ns, int code, string contentType, string text, string extraHeaders = "")
         {
             SendBytes(ns, code, contentType, Encoding.UTF8.GetBytes(text ?? ""), extraHeaders);
         }
 
-        private static void SendBytes(NetworkStream ns, int code, string contentType, byte[] data, string extraHeaders = "")
+        private static void SendBytes(Stream ns, int code, string contentType, byte[] data, string extraHeaders = "")
         {
             string statusText = code == 200 ? "OK" : (code == 404 ? "Not Found" : (code == 503 ? "Service Unavailable" : "Error"));
             string head = string.Format(

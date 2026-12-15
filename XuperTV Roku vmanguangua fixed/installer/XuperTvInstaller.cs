@@ -34,6 +34,143 @@ namespace XuperTvInstaller
         }
     }
 
+    // Estado de selección y propiedad de archivos, sin dependencias de WinForms.
+    // Sus consumidores de producción se serializan en el hilo del formulario.
+    internal sealed class PackageSelection<TAuthority> where TAuthority : class
+    {
+        private readonly List<string> retired = new List<string>();
+        private readonly Action<string> delete;
+        internal string Path { get; private set; }
+        internal TAuthority Authority { get; private set; }
+        internal string[] PendingRetirements { get { return retired.ToArray(); } }
+
+        internal PackageSelection() : this(File.Delete) { }
+
+        internal PackageSelection(Action<string> deleteFile)
+        {
+            delete = deleteFile;
+        }
+
+        private static bool SamePath(string first, string second)
+        {
+            return first != null && second != null && string.Equals(
+                System.IO.Path.GetFullPath(first), System.IO.Path.GetFullPath(second),
+                StringComparison.OrdinalIgnoreCase);
+        }
+
+        internal bool SelectManual(string path, Action<string> log)
+        {
+            // No permitir que una ruta administrada se vuelva manual por selección.
+            if ((Authority != null && SamePath(Path, path)) ||
+                retired.Exists(candidate => SamePath(candidate, path))) return false;
+            Replace(path, null, log);
+            return true;
+        }
+
+        internal void SelectEmbedded(Action<string> log)
+        {
+            Replace(null, null, log);
+        }
+
+        private void Replace(string path, TAuthority authority, Action<string> log)
+        {
+            string previous = Authority == null ? null : Path;
+            Path = path;
+            Authority = authority;
+            if (previous != null && !SamePath(previous, Path)) retired.Add(previous);
+            RetryRetirements(log);
+        }
+
+        internal void RetryRetirements(Action<string> log)
+        {
+            for (int index = retired.Count - 1; index >= 0; index--)
+            {
+                string candidate = retired[index];
+                if (SamePath(candidate, Path)) continue;
+                try { delete(candidate); retired.RemoveAt(index); }
+                catch (IOException error) { log("Retiro pendiente: " + candidate + ": " + error.Message); }
+                catch (UnauthorizedAccessException error) { log("Retiro pendiente: " + candidate + ": " + error.Message); }
+            }
+        }
+
+        internal bool Publish(string path, byte[] bytes, TAuthority authority,
+            Func<bool> isCurrent, Action<string> log)
+        {
+            if (authority == null || !isCurrent()) return false;
+            // No sobrescribir un archivo existente ni retirar un archivo ajeno.
+            bool created = false;
+            bool written = false;
+            try
+            {
+                using (var output = new FileStream(path, FileMode.CreateNew,
+                    FileAccess.Write, FileShare.None))
+                {
+                    created = true;
+                    output.Write(bytes, 0, bytes.Length);
+                }
+                written = true;
+            }
+            catch (IOException error) { log("Publicación rechazada: " + error.Message); }
+            catch (UnauthorizedAccessException error) { log("Publicación rechazada: " + error.Message); }
+            if (written && isCurrent())
+            {
+                Replace(path, authority, log);
+                return true;
+            }
+            if (created)
+            {
+                retired.Add(path);
+                RetryRetirements(log);
+            }
+            return false;
+        }
+
+        internal byte[] ReadSelected(Func<TAuthority> currentAuthority,
+            Func<TAuthority, bool> isAdmitted, Func<string, TAuthority, byte[]> readAuthorized)
+        {
+            if (Path == null) return null;
+            string path = Path;
+            TAuthority authority = Authority;
+            if (authority == null) return File.ReadAllBytes(path);
+            if (!object.ReferenceEquals(currentAuthority(), authority) || !isAdmitted(authority))
+                throw new InvalidDataException("Autoridad del paquete descargado no vigente");
+            byte[] bytes = readAuthorized(path, authority);
+            if (!SamePath(Path, path) || !object.ReferenceEquals(Authority, authority) ||
+                !object.ReferenceEquals(currentAuthority(), authority) || !isAdmitted(authority))
+                throw new InvalidDataException("Selección o autoridad reemplazada durante la lectura");
+            return bytes;
+        }
+
+        internal static void VerifyIdentity(byte[] bytes, int size, string digest)
+        {
+            if (bytes.Length != size) throw new InvalidDataException("Tamaño autorizado incorrecto");
+            using (SHA256 sha = SHA256.Create())
+            {
+                string actual = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+                if (actual != digest) throw new InvalidDataException("SHA-256 autorizado incorrecto");
+            }
+        }
+
+        internal static byte[] ReadAuthorizedBytes(string path, int size, string digest)
+        {
+            byte[] bytes = new byte[size];
+            using (var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                if (input.Length != size) throw new InvalidDataException("Tamaño autorizado incorrecto");
+                int offset = 0;
+                while (offset < bytes.Length)
+                {
+                    int count = input.Read(bytes, offset, bytes.Length - offset);
+                    if (count == 0) throw new InvalidDataException("Paquete truncado");
+                    offset += count;
+                }
+                if (input.ReadByte() != -1) throw new InvalidDataException("Tamaño autorizado incorrecto");
+            }
+            VerifyIdentity(bytes, size, digest);
+            return bytes;
+        }
+    }
+
     public class MainForm : Form
     {
         private ComboBox cmbDevices;
@@ -52,7 +189,8 @@ namespace XuperTvInstaller
         private ProgressBar progressBar;
         private TextBox txtLog;
 
-        private string customZipPath = null;
+        private readonly PackageSelection<UpdateAuthority> packageSelection =
+            new PackageSelection<UpdateAuthority>();
         private const string EmbeddedZipResourceName = "XuperTV-v3-fixed.zip";
         private static readonly int EmbeddedBuildVersion = ReadEmbeddedBuildVersion();
         private static readonly string BuildLabel = EmbeddedBuildVersion > 0
@@ -257,7 +395,7 @@ namespace XuperTvInstaller
             btnUseBuiltIn.Click += (s, e) =>
             {
                 Interlocked.Increment(ref packageEpoch);
-                customZipPath = null;
+                packageSelection.SelectEmbedded(Log);
                 lblZipInfo.Text = "Paquete integrado: " + BuildLabel + " · Manguangua";
                 lblZipInfo.ForeColor = SuccessGreen;
             };
@@ -436,10 +574,17 @@ namespace XuperTvInstaller
 
         private byte[] GetPackageBytes(out string fileName)
         {
-            if (!string.IsNullOrEmpty(customZipPath) && File.Exists(customZipPath))
+            if (packageSelection.Path != null)
             {
-                fileName = Path.GetFileName(customZipPath);
-                return File.ReadAllBytes(customZipPath);
+                fileName = Path.GetFileName(packageSelection.Path);
+                return packageSelection.ReadSelected(() => updateAuthority, HasUpdateAuthority,
+                    (path, authority) =>
+                    {
+                        byte[] bytes = PackageSelection<UpdateAuthority>.ReadAuthorizedBytes(
+                            path, authority.Size, authority.Sha256);
+                        ValidateUpdatePackage(bytes, authority.Version, UpdateLimits);
+                        return bytes;
+                    });
             }
             using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedZipResourceName))
             {
@@ -471,16 +616,19 @@ namespace XuperTvInstaller
                 dlg.Title = "Selecciona el archivo .zip de la aplicación Roku";
                 if (dlg.ShowDialog() == DialogResult.OK)
                 {
+                    if (!packageSelection.SelectManual(dlg.FileName, Log))
+                    {
+                        Log("No se puede convertir un paquete administrado en manual.");
+                        return;
+                    }
                     Interlocked.Increment(ref packageEpoch);
-                    customZipPath = dlg.FileName;
-                    lblZipInfo.Text = "Paquete externo: " + Path.GetFileName(customZipPath);
+                    lblZipInfo.Text = "Paquete externo: " + Path.GetFileName(packageSelection.Path);
                     lblZipInfo.ForeColor = AccentBlue;
                 }
             }
         }
 
         private long packageEpoch;
-        private string downloadedZip;
 
         // La autoridad de actualización debe ser suministrada por un mecanismo
         // independiente y autenticado. No existe una raíz de confianza admitida.
@@ -828,12 +976,7 @@ namespace XuperTvInstaller
 
         private static void VerifyUpdateIdentity(byte[] bytes, UpdateAuthority authority)
         {
-            RequireUpdate(bytes.Length == authority.Size, "Tamaño autorizado incorrecto");
-            using (SHA256 sha = SHA256.Create())
-            {
-                string digest = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
-                RequireUpdate(digest == authority.Sha256, "SHA-256 autorizado incorrecto");
-            }
+            PackageSelection<UpdateAuthority>.VerifyIdentity(bytes, authority.Size, authority.Sha256);
         }
 
         private bool CurrentUpdate(long request, long selection, UpdateAuthority authority)
@@ -846,11 +989,7 @@ namespace XuperTvInstaller
 
         private void RetireDownload()
         {
-            if (downloadedZip == null) return;
-            try { File.Delete(downloadedZip); }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
-            downloadedZip = null;
+            packageSelection.SelectEmbedded(Log);
         }
 
         // Retira exclusivamente el archivo provisional de esta solicitud.
@@ -911,28 +1050,9 @@ namespace XuperTvInstaller
                     {
                         // El callback propietario vuelve a comprobar época y autoridad.
                         string outZip = Path.Combine(Path.GetTempPath(), "XuperTV-GitHub-v" + authority.Version + "-" + Guid.NewGuid().ToString("N") + ".zip");
-                        bool created = false;
-                        try
-                        {
-                            using (var output = new FileStream(outZip, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                            {
-                                created = true;
-                                output.Write(zipBytes, 0, zipBytes.Length);
-                            }
-                        }
-                        catch (Exception error)
-                        {
-                            if (created) DiscardProvisional(outZip, Log);
-                            Log("No se pudo guardar el paquete: " + error.Message);
-                            return;
-                        }
-                        // La escritura pudo tardar mientras cambiaba la solicitud.
-                        // Esta revalidación no equivale a una publicación atómica.
-                        if (!RevalidateProvisional(outZip,
-                            () => CurrentUpdate(request, selection, authority), Log)) return;
-                        RetireDownload();
-                        downloadedZip = outZip;
-                        customZipPath = outZip;
+                        if (!packageSelection.Publish(outZip, zipBytes, authority,
+                            () => CurrentUpdate(request, selection, authority) && HasUpdateAuthority(authority),
+                            Log)) return;
                         Interlocked.Increment(ref packageEpoch);
                         lblZipInfo.Text = string.Format("GitHub OTA listo: v{0} (actualizado desde GitHub)", authority.Version);
                         lblZipInfo.ForeColor = SuccessGreen;
@@ -1228,7 +1348,11 @@ namespace XuperTvInstaller
             }
             Interlocked.Increment(ref packageEpoch);
             string pkgName;
-            byte[] pkgBytes = GetPackageBytes(out pkgName);
+            byte[] pkgBytes;
+            try { pkgBytes = GetPackageBytes(out pkgName); }
+            catch (InvalidDataException error) { Log("Paquete rechazado: " + error.Message); return; }
+            catch (IOException error) { Log("Paquete no disponible: " + error.Message); return; }
+            catch (UnauthorizedAccessException error) { Log("Paquete no disponible: " + error.Message); return; }
             if (pkgBytes == null)
             {
                 MessageBox.Show("No se encontró el archivo ZIP para instalar.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);

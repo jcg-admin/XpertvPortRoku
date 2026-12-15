@@ -65,4 +65,10 @@ note over UI,Disk
 Propuesta privada inc-0018: revalidación tras escritura;
 AUT-01–07 pendientes, proveedor auténtico ausente.
 end note
+note over UI,Disk
+CHARACTERIZATION-0003 (candidato, no net48 ejecutado):
+selección descargada conserva autoridad; Publish revalida antes y después;
+consumo comprueba identidad de la instantánea; retiro fallido queda pendiente.
+No implica atomicidad ni raíz admitida.
+end note
 @enduml
