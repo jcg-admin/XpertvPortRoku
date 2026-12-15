@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-D02-03",
+  "parent": "d5543471f4a00c3492477cdc50159e808310f761",
+  "entries": [
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/documentation-impact.json",
+      "bytes": 5022,
+      "sha256": "77f82ab395e9a836ebec432efaf42ef7a2ed2d6b158a4bc586dfa8df21c84924",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/evidence.json",
+      "bytes": 12570,
+      "sha256": "54925933848d3024fb2a7af1b9748114766b0b772e3ed0f58b1b8b94d3ba01f9",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/execution-state.json",
+      "bytes": 1040,
+      "sha256": "c04f79fe86cbe8f7fdab2397e3ba68da8407fb2434bb7c46532ce832fb3c53ba",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/findings.json",
+      "bytes": 970,
+      "sha256": "0c66ef475087691cc7ecdf2d99c2afbf39b9c19b4c92709a507fef514c648bf9",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/patches/doc__architecture__session-race.rst.patch",
+      "bytes": 1025,
+      "sha256": "95fb4abde87827dc8836df67e820f118d427eda01786a749ede133e5c9bab147",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/qualification.rst",
+      "bytes": 696,
+      "sha256": "d44a6216ad3592826e04399d2bb95bc0b3b32363853f10be634c8dabad3ef37a",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/sem-boundary-matrix.json",
+      "bytes": 35505,
+      "sha256": "5d74744c78af67c911e5b94711bc8b3308d6b97f216f49076fe7afe811e54296",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/verification.json",
+      "bytes": 873,
+      "sha256": "f9bd37942fb8f169a53452b9b62c0ffef323f1c780085ae02963568c0d77d8ef",
+      "revision": null,
+      "locator": "archivo completo"
+    }
+  ]
+}

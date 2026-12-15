@@ -1,0 +1,857 @@
+{
+  "profiles": [
+    {
+      "component": "Bridge",
+      "profile": "diagnostic",
+      "declaration": {
+        "path": "research/worker02/inc-0009/Bridge.diagnostic.csproj",
+        "bytes": 2366,
+        "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+      },
+      "source": {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "bytes": 46108,
+        "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+      },
+      "version_source": "Version.cs generated for exact authorized revision; pending",
+      "resource": "none declared",
+      "binary": null,
+      "native_executed": false,
+      "authorization": "pending for target build and native campaign"
+    },
+    {
+      "component": "Bridge",
+      "profile": "optimized",
+      "declaration": {
+        "path": "research/worker02/inc-0009/Bridge.optimized.csproj",
+        "bytes": 2365,
+        "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+      },
+      "source": {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "bytes": 46108,
+        "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+      },
+      "version_source": "Version.cs generated for exact authorized revision; pending",
+      "resource": "none declared",
+      "binary": null,
+      "native_executed": false,
+      "authorization": "pending for target build and native campaign"
+    },
+    {
+      "component": "Installer",
+      "profile": "diagnostic",
+      "declaration": {
+        "path": "research/worker02/inc-0009/Installer.diagnostic.csproj",
+        "bytes": 2627,
+        "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+      },
+      "source": {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "bytes": 67960,
+        "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+      },
+      "version_source": "Version.cs generated for exact authorized revision; pending",
+      "resource": "Channel.zip exact authorized identity; not generated",
+      "binary": null,
+      "native_executed": false,
+      "authorization": "pending for target build and native campaign"
+    },
+    {
+      "component": "Installer",
+      "profile": "optimized",
+      "declaration": {
+        "path": "research/worker02/inc-0009/Installer.optimized.csproj",
+        "bytes": 2626,
+        "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+      },
+      "source": {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "bytes": 67960,
+        "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+      },
+      "version_source": "Version.cs generated for exact authorized revision; pending",
+      "resource": "Channel.zip exact authorized identity; not generated",
+      "binary": null,
+      "native_executed": false,
+      "authorization": "pending for target build and native campaign"
+    }
+  ],
+  "probes": [
+    {
+      "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+      "bytes": 3005,
+      "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+    },
+    {
+      "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "bytes": 2791,
+      "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984"
+    },
+    {
+      "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+      "bytes": 3474,
+      "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+    },
+    {
+      "path": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+      "bytes": 7194,
+      "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062"
+    },
+    {
+      "path": "research/worker02/inc-0012/NativeEntryProbe.cs",
+      "bytes": 2031,
+      "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed"
+    }
+  ],
+  "references": {
+    "mscorlib": "6b35530467b914b0b195146ca1d1485ddd219afaad6461103f16f54e952f75a9",
+    "System": "2fe343569f794f2ca92ee14a41875571a9f21bf92637b8f8ee86306534209cca",
+    "System.Core": "94a1fc97eb0d36f13acd209bb7207da504c8be10caf7e5096b2c46e671dc6fe2",
+    "System.Drawing": "65a42d3e5bd4508e3c75133cd1967301a84b5dae6698f300cd831ff79c54b611",
+    "System.Windows.Forms": "0b0bc1f2ebfefe0cf827b2e2a0caa3fb8c772d84df26ab8e40abe98e0f2eb300",
+    "System.Web.Extensions": "7512218c4a6a83de0cdbb8a25240b8b5ee542f93ff9b31acfbf9f7399394450e",
+    "System.Xml": "00208e20e3d1d520c233e7ffc10e4e56f9e6b3920bf4a971faee864268c7e5a5",
+    "System.IO.Compression": "c251b0f18d96251db2326f67cba338903d04dbae2838dd72f537576e84007d8c"
+  },
+  "resources": [
+    {
+      "path": "XuperTV-v3-fixed.zip",
+      "bytes": 1473212,
+      "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94"
+    },
+    {
+      "path": "XuperTV-vManguangua-fixed.zip",
+      "bytes": 1480538,
+      "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64"
+    }
+  ],
+  "rows": [
+    {
+      "obligation": {
+        "id": "N01",
+        "component": "Bridge",
+        "prior_probe": "NativeEntryProbe.cs",
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "close during BeginSetup; cancellation/owner/thread exit",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "diagnostic",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.diagnostic.csproj",
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "BridgeForm, UI thread, BeginSetup",
+      "isolable": "modelo de cancelación y ownership",
+      "closure_oracle": "Salida del hilo STA, dueño retirado y no callback tardío",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": false,
+      "probes": [
+        {
+          "path": "research/worker02/inc-0012/NativeEntryProbe.cs",
+          "bytes": 2031,
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed"
+        }
+      ]
+    },
+    {
+      "obligation": {
+        "id": "N01",
+        "component": "Bridge",
+        "prior_probe": "NativeEntryProbe.cs",
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "close during BeginSetup; cancellation/owner/thread exit",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "optimized",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.optimized.csproj",
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "BridgeForm, UI thread, BeginSetup",
+      "isolable": "modelo de cancelación y ownership",
+      "closure_oracle": "Salida del hilo STA, dueño retirado y no callback tardío",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": false,
+      "probes": [
+        {
+          "path": "research/worker02/inc-0012/NativeEntryProbe.cs",
+          "bytes": 2031,
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed"
+        }
+      ]
+    },
+    {
+      "obligation": {
+        "id": "N02",
+        "component": "Bridge",
+        "prior_probe": "NativeLifecycleProbe.cs",
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "callback after close; no handle recreation or late UI mutation",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "diagnostic",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.diagnostic.csproj",
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "BridgeForm, handle, cola de delegados",
+      "isolable": "orden de callbacks y tokens en modelo",
+      "closure_oracle": "Handle no recreado, sin mutación tardía; registrar Dispose y cola",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": false,
+      "probes": [
+        {
+          "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+          "bytes": 3005,
+          "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+        }
+      ]
+    },
+    {
+      "obligation": {
+        "id": "N02",
+        "component": "Bridge",
+        "prior_probe": "NativeLifecycleProbe.cs",
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "callback after close; no handle recreation or late UI mutation",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "optimized",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.optimized.csproj",
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "BridgeForm, handle, cola de delegados",
+      "isolable": "orden de callbacks y tokens en modelo",
+      "closure_oracle": "Handle no recreado, sin mutación tardía; registrar Dispose y cola",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": false,
+      "probes": [
+        {
+          "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+          "bytes": 3005,
+          "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+        }
+      ]
+    },
+    {
+      "obligation": {
+        "id": "N03",
+        "component": "Bridge",
+        "prior_probe": "NativeListenerProbe.cs, NativeCallbackProbe.cs",
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "listener, socket, port and accepted handler retirement",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "diagnostic",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.diagnostic.csproj",
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "listener, TcpClient, handler, puerto",
+      "isolable": "loopback diagnóstico previamente registrado",
+      "closure_oracle": "Puerto liberado, EOF, handlers terminados y conteo de handles basal",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": false,
+      "probes": [
+        {
+          "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+          "bytes": 3474,
+          "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+        },
+        {
+          "path": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+          "bytes": 7194,
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062"
+        }
+      ]
+    },
+    {
+      "obligation": {
+        "id": "N03",
+        "component": "Bridge",
+        "prior_probe": "NativeListenerProbe.cs, NativeCallbackProbe.cs",
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "listener, socket, port and accepted handler retirement",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "optimized",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.optimized.csproj",
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "listener, TcpClient, handler, puerto",
+      "isolable": "loopback diagnóstico previamente registrado",
+      "closure_oracle": "Puerto liberado, EOF, handlers terminados y conteo de handles basal",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": false,
+      "probes": [
+        {
+          "path": "research/worker02/inc-0011/NativeListenerProbe.cs",
+          "bytes": 3474,
+          "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de"
+        },
+        {
+          "path": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+          "bytes": 7194,
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062"
+        }
+      ]
+    },
+    {
+      "obligation": {
+        "id": "N04",
+        "component": "Installer",
+        "prior_probe": null,
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "close during queued download; prior selection and provisional ownership",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Installer",
+        "profile": "diagnostic",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Installer.diagnostic.csproj",
+          "bytes": 2627,
+          "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "bytes": 67960,
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "Channel.zip exact authorized identity; not generated",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "MainForm, solicitud, provisional, selección",
+      "isolable": "modelo de época y autoridad; no descarga real",
+      "closure_oracle": "Cierre durante descarga sintética, selección anterior conservada; retiro o localizador",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": true,
+      "probes": []
+    },
+    {
+      "obligation": {
+        "id": "N04",
+        "component": "Installer",
+        "prior_probe": null,
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "close during queued download; prior selection and provisional ownership",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Installer",
+        "profile": "optimized",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Installer.optimized.csproj",
+          "bytes": 2626,
+          "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "bytes": 67960,
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "Channel.zip exact authorized identity; not generated",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "MainForm, solicitud, provisional, selección",
+      "isolable": "modelo de época y autoridad; no descarga real",
+      "closure_oracle": "Cierre durante descarga sintética, selección anterior conservada; retiro o localizador",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": true,
+      "probes": []
+    },
+    {
+      "obligation": {
+        "id": "N05",
+        "component": "Bridge",
+        "prior_probe": "NativeLifecycleProbe.cs, NativeOwnerProbe.cs",
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "pending operation retirement and owner epoch",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "diagnostic",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.diagnostic.csproj",
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "sesión, epoch, PID, directorio",
+      "isolable": "contratos CoreCLR de dueño",
+      "closure_oracle": "Sin efecto de operación retirada sobre dueño sucesor; joins y recursos",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": false,
+      "probes": [
+        {
+          "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+          "bytes": 3005,
+          "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+        },
+        {
+          "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+          "bytes": 2791,
+          "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984"
+        }
+      ]
+    },
+    {
+      "obligation": {
+        "id": "N05",
+        "component": "Bridge",
+        "prior_probe": "NativeLifecycleProbe.cs, NativeOwnerProbe.cs",
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "pending operation retirement and owner epoch",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "optimized",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.optimized.csproj",
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "sesión, epoch, PID, directorio",
+      "isolable": "contratos CoreCLR de dueño",
+      "closure_oracle": "Sin efecto de operación retirada sobre dueño sucesor; joins y recursos",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": false,
+      "probes": [
+        {
+          "path": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+          "bytes": 3005,
+          "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8"
+        },
+        {
+          "path": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+          "bytes": 2791,
+          "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984"
+        }
+      ]
+    },
+    {
+      "obligation": {
+        "id": "N06",
+        "component": "Installer",
+        "prior_probe": null,
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "exclusive handle, failed delete, localizer, retry and owner reconciliation",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Installer",
+        "profile": "diagnostic",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Installer.diagnostic.csproj",
+          "bytes": 2627,
+          "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "bytes": 67960,
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "Channel.zip exact authorized identity; not generated",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "MainForm, archivo provisional, handle",
+      "isolable": "fallo de delete inducido en modelo",
+      "closure_oracle": "Windows sharing violation, localizador, reintento, mismo dueño; archivo retirado o impedimento explícito",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": true,
+      "probes": []
+    },
+    {
+      "obligation": {
+        "id": "N06",
+        "component": "Installer",
+        "prior_probe": null,
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "exclusive handle, failed delete, localizer, retry and owner reconciliation",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Installer",
+        "profile": "optimized",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Installer.optimized.csproj",
+          "bytes": 2626,
+          "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "bytes": 67960,
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "Channel.zip exact authorized identity; not generated",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "MainForm, archivo provisional, handle",
+      "isolable": "fallo de delete inducido en modelo",
+      "closure_oracle": "Windows sharing violation, localizador, reintento, mismo dueño; archivo retirado o impedimento explícito",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": true,
+      "probes": []
+    },
+    {
+      "obligation": {
+        "id": "N07",
+        "component": "Installer",
+        "prior_probe": null,
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "HTTP 401/503, truncated response and response disposal",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Installer",
+        "profile": "diagnostic",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Installer.diagnostic.csproj",
+          "bytes": 2627,
+          "sha256": "4e1fbfff91aa8b6c49b6b3067d745416be809d5dd51dac7dd17d9e2694aa47da"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "bytes": 67960,
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "Channel.zip exact authorized identity; not generated",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "MainForm, HttpWebResponse, stream",
+      "isolable": "respuestas sintéticas 401/503/truncada en arnés adaptado",
+      "closure_oracle": "Dispose y cierre de stream/handle sin publicación ni cambios de selección",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": true,
+      "probes": []
+    },
+    {
+      "obligation": {
+        "id": "N07",
+        "component": "Installer",
+        "prior_probe": null,
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "HTTP 401/503, truncated response and response disposal",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Installer",
+        "profile": "optimized",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Installer.optimized.csproj",
+          "bytes": 2626,
+          "sha256": "8792471628b87358e354d31e40c34c3c7bc5af58617b9abf252ab3f0c8381d72"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "bytes": 67960,
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "Channel.zip exact authorized identity; not generated",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "MainForm, HttpWebResponse, stream",
+      "isolable": "respuestas sintéticas 401/503/truncada en arnés adaptado",
+      "closure_oracle": "Dispose y cierre de stream/handle sin publicación ni cambios de selección",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": true,
+      "probes": []
+    },
+    {
+      "obligation": {
+        "id": "N08",
+        "component": "Bridge",
+        "prior_probe": null,
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "FFmpeg child PID/directory/handle retirement and baseline count",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "diagnostic",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.diagnostic.csproj",
+          "bytes": 2366,
+          "sha256": "9b05257b2987cc7185f8b322da3e91d831a4da26b3d58d0eb4d2826fa2aa2f2a"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "BridgeForm, FFmpeg PID, directorio y handles",
+      "isolable": "recursos sintéticos CoreCLR previamente caracterizados",
+      "closure_oracle": "PID termina, directorio retirado o impedimento, handles y baseline; no proceso original",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": true,
+      "probes": []
+    },
+    {
+      "obligation": {
+        "id": "N08",
+        "component": "Bridge",
+        "prior_probe": null,
+        "profiles": [
+          "diagnostic",
+          "optimized"
+        ],
+        "expected": "FFmpeg child PID/directory/handle retirement and baseline count",
+        "required_medium": "isolated Windows + .NET Framework 4.8 + STA; synthetic inputs",
+        "current_medium": "Linux CoreCLR; not equivalent",
+        "native_executed": false
+      },
+      "profile": {
+        "component": "Bridge",
+        "profile": "optimized",
+        "declaration": {
+          "path": "research/worker02/inc-0009/Bridge.optimized.csproj",
+          "bytes": 2365,
+          "sha256": "e981771d78d8679d91b7b63838ed860e494f0b40a8da43e04787213e95452de5"
+        },
+        "source": {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "bytes": 46108,
+          "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+        },
+        "version_source": "Version.cs generated for exact authorized revision; pending",
+        "resource": "none declared",
+        "binary": null,
+        "native_executed": false,
+        "authorization": "pending for target build and native campaign"
+      },
+      "owners": "BridgeForm, FFmpeg PID, directorio y handles",
+      "isolable": "recursos sintéticos CoreCLR previamente caracterizados",
+      "closure_oracle": "PID termina, directorio retirado o impedimento, handles y baseline; no proceso original",
+      "native_medium": "Windows aislado + .NET Framework 4.8 + STA; candidato exacto y autorización específica",
+      "status": "native_pending",
+      "missing_probe": true,
+      "probes": []
+    }
+  ],
+  "pending_native": 8,
+  "executed": false
+}

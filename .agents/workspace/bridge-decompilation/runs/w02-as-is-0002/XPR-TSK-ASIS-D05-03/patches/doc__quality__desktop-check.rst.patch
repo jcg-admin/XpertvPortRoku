@@ -1,0 +1,14 @@
+--- a/doc/quality/desktop-check.rst
++++ b/doc/quality/desktop-check.rst
+@@ -68,3 +68,11 @@
+ Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+ 
+ Referencia de recepción: ``XPR-TSK-ASIS-D05-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
++
++Criterios residuales de cierre Windows STA
++------------------------------------------
++
++N01–N08 se cruzaron con cuatro perfiles y cinco arneses, produciendo 16 obligaciones por perfil aplicable. Se distinguen observaciones aislables y cierre nativo: salida de STA, cola y handle, socket, PID, provisional, respuesta HTTP y directorios. N04, N06, N07 y N08 requieren arnés nativo específico; compilación net48 y CoreCLR no constituyen ejecución Windows STA. No se ejecutaron originales.
++
++Propuesta de ``XPR-TSK-ASIS-D05-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
++No constituye aceptación ni cualificación nativa.

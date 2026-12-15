@@ -1,0 +1,716 @@
+{
+  "rows": [
+    {
+      "desktop": {
+        "id": "D02-F01",
+        "classification": "hecho estático",
+        "statement": "BridgeTask captura generation y devuelve resultado correlacionado; OnBridgeSessionResult descarta nodos distintos y generaciones antiguas. TryStartVodViaBridge borra SID antes de que llegue el resultado: una admisión puede existir sin SID conocido en Roku.",
+        "evidence": [
+          {
+            "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+            "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "6, 88–124"
+          },
+          {
+            "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+            "sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "787–844"
+          },
+          {
+            "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+            "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "481–580"
+          }
+        ],
+        "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+          "bytes": 4278,
+          "sha256": "cefb80db2e6b61dfdd28ccb04205d8a49bb7e58dfa0a16b4541b0bb24cfca56d",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "D02-F01"
+        }
+      },
+      "roku": {
+        "id": "BR-01",
+        "claim": "TryStartVodViaBridge retira selección, captura host y asigna nodo, generation, action=session y payload. RunBridgeTask captura generation, normaliza host y publica resultado terminal con SID/URL si se admite respuesta. OnBridgeSessionResult contrasta identidad del nodo vigente y generation del resultado; no compara una identidad individual de operación.",
+        "kind": "static",
+        "evidence_refs": [
+          "BR-B1",
+          "BR-B2",
+          "BR-B3",
+          "SEM-MODEL"
+        ],
+        "limit": "Resultado positivo y efecto registrado no son prueba de HTTP ni reproducción efectiva.",
+        "next": "Conciliar identidad de operación y resultado con Desktop sin adoptar SID, URL o generation universales.",
+        "source_refs": [
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+          "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask"
+        ],
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+          "bytes": 12812,
+          "sha256": "7a5b82a76602b7d2dce610c87114e0dc70f7e99dc33eba4b5917e766131f3924",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "BR-01"
+        }
+      },
+      "hypothesis": "Admisión anterior al SID conocido; retener respuesta y correlacionar nodo, generación, solicitud, SID, época; no equiparar admisión y entrega.",
+      "oracle": "Secuencia de observaciones con identificadores de intento, generación, SID, época, dueño y estado físico; aceptar sólo si cada efecto se atribuye al dueño vigente según el contrato adjudicado.",
+      "status": "proposal_not_executed",
+      "cross_relation": "analogía de frontera; no equivalencia de implementación",
+      "dimensions": [
+        {
+          "id": "SEM-01",
+          "concept": "Operation, result and owner identity",
+          "evidence": [
+            "F12",
+            "F13",
+            "DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP",
+            "F17",
+            "F19",
+            "E01–E05",
+            "E11–E13",
+            "M05–M07"
+          ],
+          "obligation": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+          "open": "Native event multiplicity; policy for repeated effects.",
+          "additional_candidate_relation": "NET-RQ-01/04; local provider and delayed result distinct",
+          "state": "open",
+          "portal_evolution": "Contexto y revisión de solicitud, propietario y resultado; no identidad universal."
+        },
+        {
+          "id": "SEM-04",
+          "concept": "Producer publication and consumer idempotence",
+          "evidence": [
+            "F12",
+            "F15",
+            "F16",
+            "F19",
+            "E06/E07",
+            "E13",
+            "E32–E35",
+            "M08/M09"
+          ],
+          "obligation": "Keep publication suppression, observation occurrence and effect admission separate.",
+          "open": "Identity of observation and admissible repetition; do not deduplicate globally by value.",
+          "additional_candidate_relation": "NET-RQ-02/08; distinguish transport and admitted result",
+          "state": "open",
+          "portal_evolution": "Admisión, repetición y persistencia diferenciadas; ocurrencia solo hipotética."
+        }
+      ],
+      "oracle_by_dimension": {
+        "SEM-01": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+        "SEM-04": "Keep publication suppression, observation occurrence and effect admission separate."
+      }
+    },
+    {
+      "desktop": {
+        "id": "D02-F02",
+        "classification": "hecho estático",
+        "statement": "STOP con SID distinto devuelve 409; sin SID el encabezado es omitido y KillActiveStream puede retirar al propietario vigente. No interpretar ausencia de SID como identificación del dueño.",
+        "evidence": [
+          {
+            "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+            "sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "848–860"
+          },
+          {
+            "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+            "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "53–84"
+          },
+          {
+            "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+            "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "440–455, 790–827"
+          }
+        ],
+        "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+          "bytes": 4278,
+          "sha256": "cefb80db2e6b61dfdd28ccb04205d8a49bb7e58dfa0a16b4541b0bb24cfca56d",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "D02-F02"
+        }
+      },
+      "roku": {
+        "id": "BR-03",
+        "claim": "StopPcBridge captura bridgeSessionHost y SID antes de limpiar referencias; si el host está vacío lee configuración vigente. RetireVodSelection llama sólo si SID no vacío. La ruta stop de BridgeTask añade cabecera SID si se conoce; una operación sin SID no está dirigida al propietario.",
+        "kind": "static",
+        "evidence_refs": [
+          "BR-B2",
+          "BR-B3"
+        ],
+        "limit": "No se infiere cancelación de productor remoto, ni se extrapola a C# de otra revisión.",
+        "next": "Conciliar host cambiado y confirmación de cierre con Worker-02.",
+        "source_refs": [
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+          "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs::RunBridgeTask"
+        ],
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+          "bytes": 12812,
+          "sha256": "7a5b82a76602b7d2dce610c87114e0dc70f7e99dc33eba4b5917e766131f3924",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "BR-03"
+        }
+      },
+      "hypothesis": "Comparar STOP con SID histórico, SID vigente y ausencia de SID mediante modelo sin red; registrar intención, host y dueño antes/después. No STOP real.",
+      "oracle": "Secuencia de observaciones con identificadores de intento, generación, SID, época, dueño y estado físico; aceptar sólo si cada efecto se atribuye al dueño vigente según el contrato adjudicado.",
+      "status": "proposal_not_executed",
+      "cross_relation": "analogía de frontera; no equivalencia de implementación",
+      "dimensions": [
+        {
+          "id": "SEM-01",
+          "concept": "Operation, result and owner identity",
+          "evidence": [
+            "F12",
+            "F13",
+            "DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP",
+            "F17",
+            "F19",
+            "E01–E05",
+            "E11–E13",
+            "M05–M07"
+          ],
+          "obligation": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+          "open": "Native event multiplicity; policy for repeated effects.",
+          "additional_candidate_relation": "NET-RQ-01/04; local provider and delayed result distinct",
+          "state": "open",
+          "portal_evolution": "Contexto y revisión de solicitud, propietario y resultado; no identidad universal."
+        },
+        {
+          "id": "SEM-05",
+          "concept": "Resource responsibility and finalization",
+          "evidence": [
+            "F09",
+            "F10",
+            "F13",
+            "F17",
+            "F19",
+            "AUT-01–AUT-07",
+            "E14–E31",
+            "M10–M16"
+          ],
+          "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+          "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+          "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+          "state": "open",
+          "portal_evolution": "Renovación, guarda, persistencia, publicación lógica y finalización; proveedor real pendiente."
+        }
+      ],
+      "oracle_by_dimension": {
+        "SEM-01": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+        "SEM-05": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization."
+      }
+    },
+    {
+      "desktop": {
+        "id": "D02-F03",
+        "classification": "resultado previo adjudicado",
+        "statement": "El resultado histórico 200 puede llegar tras dos sucesores o después de detener al sucesor; no acredita propietario vigente.",
+        "evidence": [
+          {
+            "path": "research/worker02/inc-0017/bridge-boundaries.json",
+            "sha256": "29b99308b11e998638bbcc089aac16f5c07063fcc1c09f304646f0bb9990582a",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "archivo completo"
+          },
+          {
+            "path": "research/worker02/inc-0016/README.rst",
+            "sha256": "01a70c0627f6282d29439e8f459a0a1741f5ffcd3aaa4f7745189d9a13cdbf40",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "archivo completo"
+          }
+        ],
+        "limit": "Fixture FFmpeg reproducido funcionalmente por Coordinación, no igualdad binaria completa; no nueva prueba.",
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/findings.json",
+          "bytes": 4278,
+          "sha256": "cefb80db2e6b61dfdd28ccb04205d8a49bb7e58dfa0a16b4541b0bb24cfca56d",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "D02-F03"
+        }
+      },
+      "roku": {
+        "id": "BR-02",
+        "claim": "Un error vigente establece FAILED, pero no retira el Task ni SID. B2 conserva RUN y admite otro positivo; tras RetireVodSelection se rechaza el evento retirado y se admite contenido igual desde propietario nuevo. B1 cerca nodo y generación; F12 de Coordinación distingue positivos iguales/diferentes.",
+        "kind": "historical_observation",
+        "evidence_refs": [
+          "BR-B1",
+          "BR-B2"
+        ],
+        "limit": "Dobles de PlayUrl; F12 se reconoce por la comunicación de adjudicación, no se reclama como nueva ejecución local.",
+        "next": "Adjudicar idempotencia por identidad y vigencia sin rechazar universalmente resultados nuevos.",
+        "source_refs": [
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection"
+        ],
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/findings.json",
+          "bytes": 12812,
+          "sha256": "7a5b82a76602b7d2dce610c87114e0dc70f7e99dc33eba4b5917e766131f3924",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "BR-02"
+        }
+      },
+      "hypothesis": "Dos respuestas positivas con mismo contenido y distinto intento, y fallo previo: observar si el resultado es histórico, si Task sigue vigente y si se admite efecto.",
+      "oracle": "Secuencia de observaciones con identificadores de intento, generación, SID, época, dueño y estado físico; aceptar sólo si cada efecto se atribuye al dueño vigente según el contrato adjudicado.",
+      "status": "proposal_not_executed",
+      "cross_relation": "analogía de frontera; no equivalencia de implementación",
+      "dimensions": [
+        {
+          "id": "SEM-01",
+          "concept": "Operation, result and owner identity",
+          "evidence": [
+            "F12",
+            "F13",
+            "DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP",
+            "F17",
+            "F19",
+            "E01–E05",
+            "E11–E13",
+            "M05–M07"
+          ],
+          "obligation": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+          "open": "Native event multiplicity; policy for repeated effects.",
+          "additional_candidate_relation": "NET-RQ-01/04; local provider and delayed result distinct",
+          "state": "open",
+          "portal_evolution": "Contexto y revisión de solicitud, propietario y resultado; no identidad universal."
+        },
+        {
+          "id": "SEM-04",
+          "concept": "Producer publication and consumer idempotence",
+          "evidence": [
+            "F12",
+            "F15",
+            "F16",
+            "F19",
+            "E06/E07",
+            "E13",
+            "E32–E35",
+            "M08/M09"
+          ],
+          "obligation": "Keep publication suppression, observation occurrence and effect admission separate.",
+          "open": "Identity of observation and admissible repetition; do not deduplicate globally by value.",
+          "additional_candidate_relation": "NET-RQ-02/08; distinguish transport and admitted result",
+          "state": "open",
+          "portal_evolution": "Admisión, repetición y persistencia diferenciadas; ocurrencia solo hipotética."
+        }
+      ],
+      "oracle_by_dimension": {
+        "SEM-01": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+        "SEM-04": "Keep publication suppression, observation occurrence and effect admission separate."
+      }
+    },
+    {
+      "desktop": {
+        "id": "D02-F04",
+        "classification": "hecho estático",
+        "statement": "KillActiveStream cambia época y desvincula proceso/SID/directorio bajo procLock; Kill/Wait/Dispose ocurren fuera del lock; eliminación de directorio se encola después de 250 ms. Un efecto lógico no acredita fin físico.",
+        "evidence": [
+          {
+            "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+            "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "790–827"
+          }
+        ],
+        "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json",
+          "bytes": 3058,
+          "sha256": "95122e491b00300a1da4700fe0217f22476036dbef28031057f8d5e905ec8d27",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "D02-F04"
+        }
+      },
+      "roku": {
+        "id": "BR-06",
+        "claim": "OnControlChanged(stop) incrementa vodGen/liveGen, limpia seek, solicita STOP, descarta referencias y detiene Video. RetireVodSelection puede retirar propietario sin cambiar generation.",
+        "kind": "static",
+        "evidence_refs": [
+          "BR-B3",
+          "SEM-MODEL"
+        ],
+        "limit": "STOP solicitado, retiro y finalización no son equivalentes; no se acredita cierre remoto.",
+        "next": "Confirmar estado nativo de Task y consumidor sucesor.",
+        "source_refs": [
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnControlChanged",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::RetireVodSelection",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::StopPcBridge"
+        ],
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json",
+          "bytes": 15127,
+          "sha256": "893f8f6f8494f9db8416b259975d93f020e23655ebb3030b27e32b234800f2d3",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "BR-06"
+        }
+      },
+      "hypothesis": "Retiro sin cambio de generation y cancelación con cambio: registrar desvinculación, cierre físico y eventos tardíos como estados distintos.",
+      "oracle": "Secuencia de observaciones con identificadores de intento, generación, SID, época, dueño y estado físico; aceptar sólo si cada efecto se atribuye al dueño vigente según el contrato adjudicado.",
+      "status": "proposal_not_executed",
+      "cross_relation": "analogía de frontera; no equivalencia de implementación",
+      "dimensions": [
+        {
+          "id": "SEM-05",
+          "concept": "Resource responsibility and finalization",
+          "evidence": [
+            "F09",
+            "F10",
+            "F13",
+            "F17",
+            "F19",
+            "AUT-01–AUT-07",
+            "E14–E31",
+            "M10–M16"
+          ],
+          "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+          "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+          "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+          "state": "open",
+          "portal_evolution": "Renovación, guarda, persistencia, publicación lógica y finalización; proveedor real pendiente."
+        },
+        {
+          "id": "SEM-01",
+          "concept": "Operation, result and owner identity",
+          "evidence": [
+            "F12",
+            "F13",
+            "DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP",
+            "F17",
+            "F19",
+            "E01–E05",
+            "E11–E13",
+            "M05–M07"
+          ],
+          "obligation": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+          "open": "Native event multiplicity; policy for repeated effects.",
+          "additional_candidate_relation": "NET-RQ-01/04; local provider and delayed result distinct",
+          "state": "open",
+          "portal_evolution": "Contexto y revisión de solicitud, propietario y resultado; no identidad universal."
+        }
+      ],
+      "oracle_by_dimension": {
+        "SEM-05": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+        "SEM-01": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure."
+      }
+    },
+    {
+      "desktop": {
+        "id": "D02-F05",
+        "classification": "hecho estático",
+        "statement": "HandleHlsFile comprueba SID/directorio antes y después de lectura, evita lock durante escritura de red; el resultado ya admitido puede continuar en transporte sin conceder dueño actual.",
+        "evidence": [
+          {
+            "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+            "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "705–789, 947–967"
+          }
+        ],
+        "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json",
+          "bytes": 3058,
+          "sha256": "95122e491b00300a1da4700fe0217f22476036dbef28031057f8d5e905ec8d27",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "D02-F05"
+        }
+      },
+      "roku": {
+        "id": "BR-04",
+        "claim": "TryStartVodViaBridge transfiere pendingVodSeek a startSec y lo pone en cero antes del resultado. El error vigente no restaura ese valor. SwitchVodVariantByIndex guarda CurPos si mayor que 3; OnVideoState consume un pendiente positivo al observar playing en VOD.",
+        "kind": "static",
+        "evidence_refs": [
+          "SEEK-S",
+          "BR-B3"
+        ],
+        "limit": "Consumo de intención no acredita seek efectivamente aplicado por Video.",
+        "next": "Adjudicar política de conservar, transferir, descartar o restaurar.",
+        "source_refs": [
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryStartVodViaBridge",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnBridgeSessionResult",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::SwitchVodVariantByIndex",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVideoState"
+        ],
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json",
+          "bytes": 15127,
+          "sha256": "893f8f6f8494f9db8416b259975d93f020e23655ebb3030b27e32b234800f2d3",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "BR-04"
+        }
+      },
+      "hypothesis": "Seek consumido antes de respuesta: distinguir intención transferida, resultado y aplicación real; una respuesta admitida antes de retiro no autoriza efecto sobre sucesor.",
+      "oracle": "Secuencia de observaciones con identificadores de intento, generación, SID, época, dueño y estado físico; aceptar sólo si cada efecto se atribuye al dueño vigente según el contrato adjudicado.",
+      "status": "proposal_not_executed",
+      "cross_relation": "analogía de frontera; no equivalencia de implementación",
+      "dimensions": [
+        {
+          "id": "SEM-04",
+          "concept": "Producer publication and consumer idempotence",
+          "evidence": [
+            "F12",
+            "F15",
+            "F16",
+            "F19",
+            "E06/E07",
+            "E13",
+            "E32–E35",
+            "M08/M09"
+          ],
+          "obligation": "Keep publication suppression, observation occurrence and effect admission separate.",
+          "open": "Identity of observation and admissible repetition; do not deduplicate globally by value.",
+          "additional_candidate_relation": "NET-RQ-02/08; distinguish transport and admitted result",
+          "state": "open",
+          "portal_evolution": "Admisión, repetición y persistencia diferenciadas; ocurrencia solo hipotética."
+        },
+        {
+          "id": "SEM-05",
+          "concept": "Resource responsibility and finalization",
+          "evidence": [
+            "F09",
+            "F10",
+            "F13",
+            "F17",
+            "F19",
+            "AUT-01–AUT-07",
+            "E14–E31",
+            "M10–M16"
+          ],
+          "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+          "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+          "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+          "state": "open",
+          "portal_evolution": "Renovación, guarda, persistencia, publicación lógica y finalización; proveedor real pendiente."
+        }
+      ],
+      "oracle_by_dimension": {
+        "SEM-04": "Keep publication suppression, observation occurrence and effect admission separate.",
+        "SEM-05": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization."
+      }
+    },
+    {
+      "desktop": {
+        "id": "D02-F06",
+        "classification": "hecho estático",
+        "statement": "ShutdownAll detiene listener y retira sesión; AcceptLoop entrega clientes a ThreadPool. No hay demostración aquí de join de todos los handlers ni retiro de handles nativos.",
+        "evidence": [
+          {
+            "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+            "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "239–274"
+          },
+          {
+            "path": "research/worker02/inc-0017/native-obligations.json",
+            "sha256": "d9580ec6f8db868bbeb4d85dba2870851b5ea5cc472fd02a9e96a4c8c289c531",
+            "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+            "locator": "N01–N03, N05, N08"
+          }
+        ],
+        "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-02/findings.json",
+          "bytes": 3058,
+          "sha256": "95122e491b00300a1da4700fe0217f22476036dbef28031057f8d5e905ec8d27",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "D02-F06"
+        }
+      },
+      "roku": {
+        "id": "BR-05",
+        "claim": "S1 registra consumo antes del disparo del fallback; S2 cerca el Timer retirado. B3 rechaza un positivo del Bridge retirado, pero un playing de nodo ajeno inyectado escribe seek 31 sobre el Video actual.",
+        "kind": "historical_observation",
+        "evidence_refs": [
+          "SEEK-S",
+          "BR-B3"
+        ],
+        "limit": "B3 inyecta seek y llama LaunchVodStream explícitamente; no ejecuta Timer ni acredita evento ajeno nativo.",
+        "next": "Cualificar procedencia de playing y confirmación de seek con SceneGraph.",
+        "source_refs": [
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::TryNextVodVariant",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVodFallbackTimer",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::LaunchVodStream",
+          "XuperTV Roku vmanguangua fixed/components/5ac93.brs::OnVideoState"
+        ],
+        "record": {
+          "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-02/findings.json",
+          "bytes": 15127,
+          "sha256": "893f8f6f8494f9db8416b259975d93f020e23655ebb3030b27e32b234800f2d3",
+          "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+          "locator": "BR-05"
+        }
+      },
+      "hypothesis": "Inyectar evento ajeno en modelo, distinguir callback encolado, efecto admitido y finalización de handler; reservar SceneGraph/STA nativos.",
+      "oracle": "Secuencia de observaciones con identificadores de intento, generación, SID, época, dueño y estado físico; aceptar sólo si cada efecto se atribuye al dueño vigente según el contrato adjudicado.",
+      "status": "proposal_not_executed",
+      "cross_relation": "analogía de frontera; no equivalencia de implementación",
+      "dimensions": [
+        {
+          "id": "SEM-05",
+          "concept": "Resource responsibility and finalization",
+          "evidence": [
+            "F09",
+            "F10",
+            "F13",
+            "F17",
+            "F19",
+            "AUT-01–AUT-07",
+            "E14–E31",
+            "M10–M16"
+          ],
+          "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+          "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+          "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+          "state": "open",
+          "portal_evolution": "Renovación, guarda, persistencia, publicación lógica y finalización; proveedor real pendiente."
+        },
+        {
+          "id": "SEM-02",
+          "concept": "Observation coherence",
+          "evidence": [
+            "F14",
+            "F18",
+            "F19",
+            "E02",
+            "E12",
+            "E27",
+            "M04"
+          ],
+          "obligation": "Identify provenance of event payload and separately read fields before admitting an effect.",
+          "open": "Native scheduling and observation consistency; no assumption that rereading ready alone repairs the contract.",
+          "additional_candidate_relation": "NET-RQ-01/02; hypothetical observation coherence",
+          "state": "open",
+          "portal_evolution": "Coherencia de campos, revisión, procedencia e instantánea."
+        }
+      ],
+      "oracle_by_dimension": {
+        "SEM-05": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+        "SEM-02": "Identify provenance of event payload and separately read fields before admitting an effect."
+      }
+    }
+  ],
+  "dimensions": {
+    "SEM-01": {
+      "id": "SEM-01",
+      "concept": "Operation, result and owner identity",
+      "evidence": [
+        "F12",
+        "F13",
+        "DSK03-RETAINED-RESULT-AFTER-SUCCESSOR-STOP",
+        "F17",
+        "F19",
+        "E01–E05",
+        "E11–E13",
+        "M05–M07"
+      ],
+      "obligation": "Distinguish result identity from current ownership; characterize explicit retirement independently of failure.",
+      "open": "Native event multiplicity; policy for repeated effects.",
+      "additional_candidate_relation": "NET-RQ-01/04; local provider and delayed result distinct",
+      "state": "open",
+      "portal_evolution": "Contexto y revisión de solicitud, propietario y resultado; no identidad universal."
+    },
+    "SEM-04": {
+      "id": "SEM-04",
+      "concept": "Producer publication and consumer idempotence",
+      "evidence": [
+        "F12",
+        "F15",
+        "F16",
+        "F19",
+        "E06/E07",
+        "E13",
+        "E32–E35",
+        "M08/M09"
+      ],
+      "obligation": "Keep publication suppression, observation occurrence and effect admission separate.",
+      "open": "Identity of observation and admissible repetition; do not deduplicate globally by value.",
+      "additional_candidate_relation": "NET-RQ-02/08; distinguish transport and admitted result",
+      "state": "open",
+      "portal_evolution": "Admisión, repetición y persistencia diferenciadas; ocurrencia solo hipotética."
+    },
+    "SEM-05": {
+      "id": "SEM-05",
+      "concept": "Resource responsibility and finalization",
+      "evidence": [
+        "F09",
+        "F10",
+        "F13",
+        "F17",
+        "F19",
+        "AUT-01–AUT-07",
+        "E14–E31",
+        "M10–M16"
+      ],
+      "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+      "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+      "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+      "state": "open",
+      "portal_evolution": "Renovación, guarda, persistencia, publicación lógica y finalización; proveedor real pendiente."
+    },
+    "SEM-02": {
+      "id": "SEM-02",
+      "concept": "Observation coherence",
+      "evidence": [
+        "F14",
+        "F18",
+        "F19",
+        "E02",
+        "E12",
+        "E27",
+        "M04"
+      ],
+      "obligation": "Identify provenance of event payload and separately read fields before admitting an effect.",
+      "open": "Native scheduling and observation consistency; no assumption that rereading ready alone repairs the contract.",
+      "additional_candidate_relation": "NET-RQ-01/02; hypothetical observation coherence",
+      "state": "open",
+      "portal_evolution": "Coherencia de campos, revisión, procedencia e instantánea."
+    }
+  },
+  "local_source_differences": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+      "coord_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "baseline_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "worker_parent_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+      "coord_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "baseline_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "worker_parent_sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+      "coord_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "worker_equals_baseline": false,
+      "coord_equals_baseline": true,
+      "scope": "read_only",
+      "execution_parent_sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+    }
+  ],
+  "executed": false
+}

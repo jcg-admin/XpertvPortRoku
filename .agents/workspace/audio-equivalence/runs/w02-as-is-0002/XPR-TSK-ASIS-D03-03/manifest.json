@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-D03-03",
+  "parent": "d5543471f4a00c3492477cdc50159e808310f761",
+  "entries": [
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/documentation-impact.json",
+      "bytes": 4905,
+      "sha256": "3e526f604a49fb1ee1c8b7a6c5c148a722b0552de44dc39993a4396207cb2c74",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/encoder-spike-design.json",
+      "bytes": 4210,
+      "sha256": "ed0ee30842de690fedb69d84f45f80df36bccc23256669d3a424d47def7d427c",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/evidence.json",
+      "bytes": 11990,
+      "sha256": "e6377b42df5435cc0740b4c27a5799d424907155e08994190f64d15794b72e02",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/execution-state.json",
+      "bytes": 1042,
+      "sha256": "1432c03643decc7ccb48651d9c2c4dca50b579eefae7d05558bf4bf66e72a837",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/findings.json",
+      "bytes": 929,
+      "sha256": "3f247f4f7a60d22ef9a9193eac6273c46c10270d2a3240981027cec5a04f00c0",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/patches/doc__architecture__bridge.rst.patch",
+      "bytes": 1116,
+      "sha256": "dfe42582ebabcc0b5add7717d4921265c0d0f89df91508cc6d738144d21117f6",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/qualification.rst",
+      "bytes": 644,
+      "sha256": "c9fa78094927e77385883e457b22b3b198950bdbfeb366caaba8c7463e1538d4",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/verification.json",
+      "bytes": 873,
+      "sha256": "a36d245b8f440a1113cb789a653da2b650e29c36e97e2869859a98d37c2283b1",
+      "revision": null,
+      "locator": "archivo completo"
+    }
+  ]
+}

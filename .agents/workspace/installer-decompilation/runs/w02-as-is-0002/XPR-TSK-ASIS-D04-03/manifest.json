@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-D04-03",
+  "parent": "d5543471f4a00c3492477cdc50159e808310f761",
+  "entries": [
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/documentation-impact.json",
+      "bytes": 5519,
+      "sha256": "a354a85ca9083cb4d6df42da18841886cdd849e24d355f485e38268f64c5d688",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/evidence.json",
+      "bytes": 12416,
+      "sha256": "bd3d81808f2ff489ed7e481ae8ae0bf57ecfa0b924a1014803ef8ef5f72f89bb",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/execution-state.json",
+      "bytes": 1044,
+      "sha256": "d455998e5978fc4cac92879756f9d9ac5f2f7ba59ac9ea5c9758e2513c1ad7bf",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/findings.json",
+      "bytes": 1002,
+      "sha256": "3ece5371f425effe51ed0391a965d611a24dc54819f45ec52f65a54c5c655c60",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/package-effect-matrix.json",
+      "bytes": 12994,
+      "sha256": "10a9421bd3cb915cf86cf35ceb383635e844a656df21b245e76a6f4139eb0024",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/patches/doc__requirements__installer-contracts.rst.patch",
+      "bytes": 1183,
+      "sha256": "f9c123ed4952034195c88ae1714bb18c5f89598e290d8a2c44b5bf9b359f98b6",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/qualification.rst",
+      "bytes": 686,
+      "sha256": "668fe3bf848b446e51798214ea8fd6e82cec131bd176fd0cb61d75171b19f930",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/verification.json",
+      "bytes": 873,
+      "sha256": "c7a3c3706116d361c402e359ac07e9c66b606663709053329dd0b338d20802e7",
+      "revision": null,
+      "locator": "archivo completo"
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "control": "XPR-COORD-RECEIPT-W02-0020",
+  "assignment": "XPR-W02-A0001",
+  "version": "1.0.0",
+  "worker_head": "7f91c893857f45ecf82f10f22a9db559d679d57a",
+  "worker_tree": "185d31941baa848a08c1884fd14bca82756c8b5d",
+  "worker_parent": "d5543471f4a00c3492477cdc50159e808310f761",
+  "worker_commits": 81,
+  "worker_files": 1061,
+  "bundle_chain_verified": 5,
+  "originals": [
+    {
+      "name": "XPR-COORD-01-worker-02-inc-0020-handoff.md",
+      "bytes": 3728,
+      "sha256": "f4a0fd0e65b33d3da29ef22fcddfadf17f5620b5a1f419f18f8e2d25c729cfca"
+    },
+    {
+      "name": "xpr-worker-02-inc-0020-delta-manifest.json",
+      "bytes": 22538,
+      "sha256": "a2ef21c5f7c7be0097d3931307f349a53fce27636742843dd83ab42b7d0530cf"
+    },
+    {
+      "name": "xpr-worker-02-inc-0020-private-delta.bundle",
+      "bytes": 59126,
+      "sha256": "5ded9a83153db2235550143ef91db3ba8a1645d340dd780841c63cd5d892ae0f"
+    },
+    {
+      "name": "xpr-worker-02-inc-0020-result-contract.json",
+      "bytes": 4396,
+      "sha256": "d1622b4b551143cf26a0fdd6e852295241313d503e43ac07e00a3829549ca501"
+    },
+    {
+      "name": "xpr-worker-02-inc-0020-verification.json",
+      "bytes": 3962,
+      "sha256": "cf650836ea7651978505c48069d5f352edd39d9720a607b486307652eeffe9f1"
+    }
+  ],
+  "dispatch_context_entries": [
+    86,
+    160
+  ],
+  "source_identities": 13,
+  "postimages": 45,
+  "manifest_entries": 40,
+  "states": 5,
+  "evidence_refs_verified": 33,
+  "evidence_refs_unresolved": [],
+  "document_preimages": 49,
+  "dispositions": [
+    {
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/engineering/decompilation-detail.rst.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/decompilation-detail.rst",
+      "preimage_sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/patches/doc__engineering__decompilation-detail.rst.patch",
+      "patch_sha256": "cba6864dbbadd05fcda649a9173a3643e6b816e3c9dc82c177ceeb144dc8d3c9",
+      "postimage_sha256": "421da498058bee8e829220399309d40f495da3ca612436ef1259a3c085d6e2a7",
+      "reason": "Añade el resultado residual focal sin modificar documento común.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/engineering/managed-inventory.rst",
+      "preimage_sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/engineering/decompilation-detail.rst.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/engineering/decompilation-detail.rst.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/source-reconciliation.rst",
+      "preimage_sha256": "647d442ed92de597528fb173e4867076b4782519c91c8b250cde612aa4d3a840",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/engineering/decompilation-detail.rst.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/engineering/decompilation-detail.rst.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/engineering/decompilation-detail.rst.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/engineering/decompilation-detail.rst.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el requisito, política ni contrato aprobado; el oráculo residual se delimita en doc/engineering/decompilation-detail.rst.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/bridge.rst",
+      "preimage_sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage_sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/network.rst",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/pipes.rst",
+      "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/patches/doc__architecture__session-race.rst.patch",
+      "patch_sha256": "95fb4abde87827dc8836df67e820f118d427eda01786a749ede133e5c9bab147",
+      "postimage_sha256": "6f0d3548cc32150bceb0fa258b8f77888a356dc65bd37f9fccbdedb0b758fcd5",
+      "reason": "Añade el resultado residual focal sin modificar documento común.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": false,
+      "coord_disposition": "APPEND_EXACT_PROPOSAL_PRESERVING_PRIOR_WORKER"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el requisito, política ni contrato aprobado; el oráculo residual se delimita en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "f692e89f4bd1b9f7aa08d5948cea5c01aca2896305eec9fee7090a11aa9ac9f9",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": false,
+      "coord_disposition": "REVIEW_CHANGED_TARGET"
+    },
+    {
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/bridge.rst",
+      "preimage_sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/patches/doc__architecture__bridge.rst.patch",
+      "patch_sha256": "dfe42582ebabcc0b5add7717d4921265c0d0f89df91508cc6d738144d21117f6",
+      "postimage_sha256": "06b7823dcb5ed80287f34afc4b5130267eddeb60fcae9f5428ed798673a4179d",
+      "reason": "Añade el resultado residual focal sin modificar documento común.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/groups.rst",
+      "preimage_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/media.rst",
+      "preimage_sha256": "b1f4a4e329e195d0cf441ee3fa44333e6c8b7181463d909d982b1f8fc83e1a00",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el requisito, política ni contrato aprobado; el oráculo residual se delimita en doc/architecture/bridge.rst.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "preimage_sha256": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage_sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/installer.rst",
+      "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/ota.rst",
+      "preimage_sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "preimage_sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "path": "doc/requirements/installer-contracts.rst",
+      "preimage_sha256": "463f40b3ad6b589f626381fc5572e2b143273b9ba53971ba602ede5ae88307d6",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/patches/doc__requirements__installer-contracts.rst.patch",
+      "patch_sha256": "f9c123ed4952034195c88ae1714bb18c5f89598e290d8a2c44b5bf9b359f98b6",
+      "postimage_sha256": "801fe8d24726116b617668d736d52b1e22b3b72f16def79b2cb22c3e03a4480a",
+      "reason": "Añade el resultado residual focal sin modificar documento común.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el requisito, política ni contrato aprobado; el oráculo residual se delimita en doc/requirements/installer-contracts.rst.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/quality/desktop-check.rst.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/quality/desktop-check.rst.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/desktop.rst",
+      "preimage_sha256": "fb389bfeed26b958f9a446ba6eb1e102fba8c1897435b56db23f649b4069b915",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/quality/desktop-check.rst.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/quality/desktop-check.rst.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/quality/desktop-check.rst.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/patches/doc__quality__desktop-check.rst.patch",
+      "patch_sha256": "5ffe68fbc81faf13fbf69b73127702d033d3eaa9b78e215dfa78bf7adbb5a30d",
+      "postimage_sha256": "bf0b152fc8b0560fcf1046389824580b0fd5e79ddfed9e0d0815ea5f7357c8c1",
+      "reason": "Añade el resultado residual focal sin modificar documento común.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "APPLIED_EXACT_POSTIMAGE"
+    },
+    {
+      "path": "doc/quality/diagrams/desktop-check.puml",
+      "preimage_sha256": "7ad1850653e89d761d05e57874b56582d4d450e6fbeabf617058a72d487a9eac",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/quality/desktop-check.rst.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/quality/desktop-check.rst.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "DEFER_GLOBAL_REGISTER"
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/quality/desktop-check.rst.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "current_preimage_matches": true,
+      "coord_disposition": "NO_CHANGE_FOR_DOCUMENTARY_SCOPE"
+    }
+  ],
+  "patches": [
+    {
+      "task": "XPR-TSK-ASIS-D01-03",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "original_preimage": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+      "worker_postimage": "421da498058bee8e829220399309d40f495da3ca612436ef1259a3c085d6e2a7",
+      "current_preimage": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+      "merged_postimage": "421da498058bee8e829220399309d40f495da3ca612436ef1259a3c085d6e2a7",
+      "parallel_append": false,
+      "patch": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/patches/doc__engineering__decompilation-detail.rst.patch"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D02-03",
+      "path": "doc/architecture/session-race.rst",
+      "original_preimage": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+      "worker_postimage": "6f0d3548cc32150bceb0fa258b8f77888a356dc65bd37f9fccbdedb0b758fcd5",
+      "current_preimage": "51a60824a62b0fde94715e350c1f9c0f15eb3be8a219741d87fed9b9750ce8ee",
+      "merged_postimage": "cb88a14032dd2416eadc73f04a3cf08d6b5066a35c31049ef073bf637c453306",
+      "parallel_append": true,
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/patches/doc__architecture__session-race.rst.patch"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D03-03",
+      "path": "doc/architecture/bridge.rst",
+      "original_preimage": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249",
+      "worker_postimage": "06b7823dcb5ed80287f34afc4b5130267eddeb60fcae9f5428ed798673a4179d",
+      "current_preimage": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249",
+      "merged_postimage": "06b7823dcb5ed80287f34afc4b5130267eddeb60fcae9f5428ed798673a4179d",
+      "parallel_append": false,
+      "patch": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/patches/doc__architecture__bridge.rst.patch"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D04-03",
+      "path": "doc/requirements/installer-contracts.rst",
+      "original_preimage": "463f40b3ad6b589f626381fc5572e2b143273b9ba53971ba602ede5ae88307d6",
+      "worker_postimage": "801fe8d24726116b617668d736d52b1e22b3b72f16def79b2cb22c3e03a4480a",
+      "current_preimage": "463f40b3ad6b589f626381fc5572e2b143273b9ba53971ba602ede5ae88307d6",
+      "merged_postimage": "801fe8d24726116b617668d736d52b1e22b3b72f16def79b2cb22c3e03a4480a",
+      "parallel_append": false,
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/patches/doc__requirements__installer-contracts.rst.patch"
+    },
+    {
+      "task": "XPR-TSK-ASIS-D05-03",
+      "path": "doc/quality/desktop-check.rst",
+      "original_preimage": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+      "worker_postimage": "bf0b152fc8b0560fcf1046389824580b0fd5e79ddfed9e0d0815ea5f7357c8c1",
+      "current_preimage": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+      "merged_postimage": "bf0b152fc8b0560fcf1046389824580b0fd5e79ddfed9e0d0815ea5f7357c8c1",
+      "parallel_append": false,
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/patches/doc__quality__desktop-check.rst.patch"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D01-RESIDUAL-01",
+      "statement": "Se conciliaron 164 identidades contra XPR-W02-A0001: 130 L5 y 34 L6. Para las 27 prioridades L5 se documentaron hipótesis, arneses, evidencia por token y condiciones de adjudicación. Los 103 L5 restantes no se reclasifican. La preparación histórica no acredita ejecución ni equivalencia; los miembros generados requieren relación de responsabilidad y no igualdad de nombre.",
+      "classification": "documentary_reconciliation",
+      "evidence_refs": [
+        "evidence.json",
+        "residual-priority-matrix.json"
+      ],
+      "limits": "No nueva cualificación funcional, nativa ni aceptación institucional.",
+      "task": "XPR-TSK-ASIS-D01-03",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS"
+    },
+    {
+      "id": "D02-RESIDUAL-01",
+      "statement": "Los cruces D02-F01–06 / BR-01–06 separan intento, generación, admisión, SID, época, dueño, resultado HTTP, efecto, retiro y finalización. La conciliación propone observaciones discriminantes de correlación, no cambios de protocolo. STOP sin SID no se identifica con retiro de un propietario. La transferencia de seek, el resultado y la aplicación de efecto requieren oráculos separados; se mantienen las diferencias de revisión Roku.",
+      "classification": "documentary_reconciliation",
+      "evidence_refs": [
+        "evidence.json",
+        "sem-boundary-matrix.json"
+      ],
+      "limits": "No nueva cualificación funcional, nativa ni aceptación institucional.",
+      "task": "XPR-TSK-ASIS-D02-03",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS"
+    },
+    {
+      "id": "D03-RESIDUAL-01",
+      "statement": "En la fuente Bridge coincidente con el baseline contractual, DetectEncoder sondea QSV, NVENC y AMF; LaunchTranscode selecciona h264_qsv, h264_nvenc o libx264. AMF reportado como intento exitoso puede corresponder a -c:v libx264. El Spike propuesto registra argumentos de cada intento, SID y respuesta HTTP; ping informa capacidad detectada y no el encoder efectivo de la sesión. El Spike no fue ejecutado.",
+      "classification": "documentary_reconciliation",
+      "evidence_refs": [
+        "evidence.json",
+        "encoder-spike-design.json"
+      ],
+      "limits": "No nueva cualificación funcional, nativa ni aceptación institucional.",
+      "task": "XPR-TSK-ASIS-D03-03",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS"
+    },
+    {
+      "id": "D04-RESIDUAL-01",
+      "statement": "D04-F01–06 y AUT-01–07 distinguen autoridad, identidad ZIP, selección manual, manifest, confirmación y limpieza. Un ZIP válido no confiere autoridad. El actualizador fail-closed no autoriza extender sus reglas a GetPackageBytes. La revalidación previa no acredita atomicidad con proveedor externo; SEM-05 requiere distinguir efecto confirmado y limpieza física. Se conservan los límites vigentes; los presupuestos experimentales no se adoptan.",
+      "classification": "documentary_reconciliation",
+      "evidence_refs": [
+        "evidence.json",
+        "package-effect-matrix.json"
+      ],
+      "limits": "No nueva cualificación funcional, nativa ni aceptación institucional.",
+      "task": "XPR-TSK-ASIS-D04-03",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS"
+    },
+    {
+      "id": "D05-RESIDUAL-01",
+      "statement": "N01–N08 se cruzaron con cuatro perfiles y cinco arneses, produciendo 16 obligaciones por perfil aplicable. Se distinguen observaciones aislables y cierre nativo: salida de STA, cola y handle, socket, PID, provisional, respuesta HTTP y directorios. N04, N06, N07 y N08 requieren arnés nativo específico; compilación net48 y CoreCLR no constituyen ejecución Windows STA. No se ejecutaron originales.",
+      "classification": "documentary_reconciliation",
+      "evidence_refs": [
+        "evidence.json",
+        "sta-qualification-matrix.json"
+      ],
+      "limits": "No nueva cualificación funcional, nativa ni aceptación institucional.",
+      "task": "XPR-TSK-ASIS-D05-03",
+      "coord_disposition": "ADMISSIBLE_DOCUMENTARY_CANDIDATE_WITH_LIMITS"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-D01-03",
+      "status": "awaiting_review",
+      "files": 9
+    },
+    {
+      "id": "XPR-TSK-ASIS-D02-03",
+      "status": "awaiting_review",
+      "files": 9
+    },
+    {
+      "id": "XPR-TSK-ASIS-D03-03",
+      "status": "awaiting_review",
+      "files": 9
+    },
+    {
+      "id": "XPR-TSK-ASIS-D04-03",
+      "status": "awaiting_review",
+      "files": 9
+    },
+    {
+      "id": "XPR-TSK-ASIS-D05-03",
+      "status": "awaiting_review",
+      "files": 9
+    }
+  ],
+  "D01": {
+    "identity_population": 164,
+    "levels": {
+      "L5": 130,
+      "L6": 34
+    },
+    "priority_harness_hashes": 27,
+    "native_execution": false,
+    "promotion": 0
+  },
+  "D02": {
+    "cross_relations": 6,
+    "record_hashes": 12,
+    "SEM02": "candidate relation only",
+    "native_qualification": false
+  },
+  "D03": {
+    "rows": [
+      {
+        "detected": "h264_qsv",
+        "first_attempt": "h264_qsv",
+        "actual_c_v": "h264_qsv",
+        "on_success_session_encoder": "h264_qsv",
+        "fallback_attempt": "libx264",
+        "fallback_c_v": "libx264",
+        "ping_encoder": "h264_qsv",
+        "static_match": true
+      },
+      {
+        "detected": "h264_nvenc",
+        "first_attempt": "h264_nvenc",
+        "actual_c_v": "h264_nvenc",
+        "on_success_session_encoder": "h264_nvenc",
+        "fallback_attempt": "libx264",
+        "fallback_c_v": "libx264",
+        "ping_encoder": "h264_nvenc",
+        "static_match": true
+      },
+      {
+        "detected": "h264_amf",
+        "first_attempt": "h264_amf",
+        "actual_c_v": "libx264",
+        "on_success_session_encoder": "h264_amf",
+        "fallback_attempt": "libx264",
+        "fallback_c_v": "libx264",
+        "ping_encoder": "h264_amf",
+        "static_match": false
+      },
+      {
+        "detected": "libx264",
+        "first_attempt": "libx264",
+        "actual_c_v": "libx264",
+        "on_success_session_encoder": "libx264",
+        "fallback_attempt": null,
+        "fallback_c_v": null,
+        "ping_encoder": "libx264",
+        "static_match": true
+      }
+    ],
+    "spike": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
+    "static_source_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+  },
+  "D04": {
+    "rows": 8,
+    "disposition": "documentary_only"
+  },
+  "D05": {
+    "rows": 16,
+    "disposition": "documentary_only"
+  },
+  "limitations": [
+    "No native or reserved Spike execution",
+    "No BLD07 admission; no changes to global policy",
+    "No Sphinx or PlantUML qualification",
+    "Preserve previous candidate and awaiting_review; no L5/L6 promotion",
+    "Reference and fixture claims are documentary only"
+  ]
+}

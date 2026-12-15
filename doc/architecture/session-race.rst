@@ -305,3 +305,11 @@ Las guardas de nodo/generación no cubren por sí solas identidad de operación,
 Experimentos nuevos sólo propuestos, no ejecutados: host/retirada sin SID con dobles sin red, cola causal de resultados; B3 ya caracteriza la inyección playing.
 
 Los resultados son conciliación documental; no constituyen aceptación ni cualificación nativa.
+
+Contratos residuales de correlación Desktop y Roku
+--------------------------------------------------
+
+Los cruces D02-F01–06 / BR-01–06 separan intento, generación, admisión, SID, época, dueño, resultado HTTP, efecto, retiro y finalización. La conciliación propone observaciones discriminantes de correlación, no cambios de protocolo. STOP sin SID no se identifica con retiro de un propietario. La transferencia de seek, el resultado y la aplicación de efecto requieren oráculos separados; se mantienen las diferencias de revisión Roku.
+
+Propuesta de ``XPR-TSK-ASIS-D02-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
+No constituye aceptación ni cualificación nativa.

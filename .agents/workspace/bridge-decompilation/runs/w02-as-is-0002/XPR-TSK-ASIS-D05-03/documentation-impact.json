@@ -1,0 +1,73 @@
+{
+  "task": "XPR-TSK-ASIS-D05-03",
+  "dispositions": [
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/quality/desktop-check.rst."
+    },
+    {
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/quality/desktop-check.rst."
+    },
+    {
+      "path": "doc/architecture/desktop.rst",
+      "preimage_sha256": "fb389bfeed26b958f9a446ba6eb1e102fba8c1897435b56db23f649b4069b915",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/quality/desktop-check.rst."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/quality/desktop-check.rst."
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/quality/desktop-check.rst."
+    },
+    {
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/patches/doc__quality__desktop-check.rst.patch",
+      "patch_sha256": "5ffe68fbc81faf13fbf69b73127702d033d3eaa9b78e215dfa78bf7adbb5a30d",
+      "postimage_sha256": "bf0b152fc8b0560fcf1046389824580b0fd5e79ddfed9e0d0815ea5f7357c8c1",
+      "reason": "Añade el resultado residual focal sin modificar documento común."
+    },
+    {
+      "path": "doc/quality/diagrams/desktop-check.puml",
+      "preimage_sha256": "7ad1850653e89d761d05e57874b56582d4d450e6fbeabf617058a72d487a9eac",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/quality/desktop-check.rst."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/quality/desktop-check.rst."
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/quality/desktop-check.rst."
+    }
+  ],
+  "patch_validation": "git apply --check against exact candidate context; no common document edited",
+  "sphinx_plantuml_render": "not_run"
+}

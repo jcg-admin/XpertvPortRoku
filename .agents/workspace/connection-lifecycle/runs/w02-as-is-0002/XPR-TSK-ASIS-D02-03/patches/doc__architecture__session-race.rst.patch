@@ -1,0 +1,14 @@
+--- a/doc/architecture/session-race.rst
++++ b/doc/architecture/session-race.rst
+@@ -268,3 +268,11 @@
+ contra sus revisiones respectivas. Esta conciliación es documental;
+ la decisión sobre protocolo, restauración de seek, admisión de efectos
+ y finalización queda pendiente de adjudicación transversal C02.
++
++Contratos residuales de correlación Desktop y Roku
++--------------------------------------------------
++
++Los cruces D02-F01–06 / BR-01–06 separan intento, generación, admisión, SID, época, dueño, resultado HTTP, efecto, retiro y finalización. La conciliación propone observaciones discriminantes de correlación, no cambios de protocolo. STOP sin SID no se identifica con retiro de un propietario. La transferencia de seek, el resultado y la aplicación de efecto requieren oráculos separados; se mantienen las diferencias de revisión Roku.
++
++Propuesta de ``XPR-TSK-ASIS-D02-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
++No constituye aceptación ni cualificación nativa.

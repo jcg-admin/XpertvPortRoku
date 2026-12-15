@@ -1,0 +1,18 @@
+{
+  "task": "XPR-TSK-ASIS-D02-03",
+  "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+  "status": "awaiting_review",
+  "findings": [
+    {
+      "id": "D02-RESIDUAL-01",
+      "statement": "Los cruces D02-F01–06 / BR-01–06 separan intento, generación, admisión, SID, época, dueño, resultado HTTP, efecto, retiro y finalización. La conciliación propone observaciones discriminantes de correlación, no cambios de protocolo. STOP sin SID no se identifica con retiro de un propietario. La transferencia de seek, el resultado y la aplicación de efecto requieren oráculos separados; se mantienen las diferencias de revisión Roku.",
+      "classification": "documentary_reconciliation",
+      "evidence_refs": [
+        "evidence.json",
+        "sem-boundary-matrix.json"
+      ],
+      "limits": "No nueva cualificación funcional, nativa ni aceptación institucional."
+    }
+  ],
+  "open_obligations": "Conciliación SEM transversal y eventos nativos"
+}

@@ -1,0 +1,16 @@
+{
+  "candidate_schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+  "candidate_schema": "PASS",
+  "previous_dispatch_schema_errors": [
+    "'XPR-PBI-ASIS-D05' does not match '^XPR-PLN-PBI-[0-9]{4}$'"
+  ],
+  "private_schema_present": false,
+  "preimages_verified": 9,
+  "patches_checked": 1,
+  "prior_evidence_verified": 5,
+  "status": "local_documentary_verified; independent recovery follows commit",
+  "reserved": true,
+  "legacy_schema_origin": "ASIS-0001 context.zip: candidate/.agents/schemas/execution-state.schema.json",
+  "previous_schema_sha256": "05fe36d9785c1a08ef68a1e94e0c24500b15ca1f3115e909ec407ba9f6c9abbf",
+  "local_preparation_incident": "Primera generación D01 falló al buscar esquema en padre privado ausente; la comparación se corrigió usando el original ASIS-0001. El estado nuevo usa sólo esquema ASIS-0002."
+}

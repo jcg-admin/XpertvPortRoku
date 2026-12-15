@@ -1,0 +1,18 @@
+{
+  "task": "XPR-TSK-ASIS-D03-03",
+  "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+  "status": "awaiting_review",
+  "findings": [
+    {
+      "id": "D03-RESIDUAL-01",
+      "statement": "En la fuente Bridge coincidente con el baseline contractual, DetectEncoder sondea QSV, NVENC y AMF; LaunchTranscode selecciona h264_qsv, h264_nvenc o libx264. AMF reportado como intento exitoso puede corresponder a -c:v libx264. El Spike propuesto registra argumentos de cada intento, SID y respuesta HTTP; ping informa capacidad detectada y no el encoder efectivo de la sesión. El Spike no fue ejecutado.",
+      "classification": "documentary_reconciliation",
+      "evidence_refs": [
+        "evidence.json",
+        "encoder-spike-design.json"
+      ],
+      "limits": "No nueva cualificación funcional, nativa ni aceptación institucional."
+    }
+  ],
+  "open_obligations": "Autorización y ejecución de Spike reservadas"
+}

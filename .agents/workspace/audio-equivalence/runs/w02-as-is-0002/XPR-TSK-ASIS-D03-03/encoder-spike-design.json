@@ -1,0 +1,118 @@
+{
+  "id": "D03-F01-SPIKE",
+  "state": "PREPARED_NOT_AUTHORIZED_NOT_EXECUTED",
+  "source": {
+    "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+    "bytes": 46108,
+    "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+    "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+    "locator": "DetectEncoder 1059–1095; HandleSession 545–574; LaunchTranscode 593–642; ping 439"
+  },
+  "revision_comparison": {
+    "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+    "baseline_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+    "worker_parent_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+    "coord_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+    "worker_equals_baseline": true,
+    "coord_equals_baseline": true,
+    "scope": "read_only",
+    "execution_parent_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+  },
+  "selection_order": [
+    "h264_qsv",
+    "h264_nvenc",
+    "h264_amf",
+    "libx264"
+  ],
+  "rows": [
+    {
+      "detected": "h264_qsv",
+      "first_attempt": "h264_qsv",
+      "actual_c_v": "h264_qsv",
+      "on_success_session_encoder": "h264_qsv",
+      "fallback_attempt": "libx264",
+      "fallback_c_v": "libx264",
+      "ping_encoder": "h264_qsv",
+      "static_match": true
+    },
+    {
+      "detected": "h264_nvenc",
+      "first_attempt": "h264_nvenc",
+      "actual_c_v": "h264_nvenc",
+      "on_success_session_encoder": "h264_nvenc",
+      "fallback_attempt": "libx264",
+      "fallback_c_v": "libx264",
+      "ping_encoder": "h264_nvenc",
+      "static_match": true
+    },
+    {
+      "detected": "h264_amf",
+      "first_attempt": "h264_amf",
+      "actual_c_v": "libx264",
+      "on_success_session_encoder": "h264_amf",
+      "fallback_attempt": "libx264",
+      "fallback_c_v": "libx264",
+      "ping_encoder": "h264_amf",
+      "static_match": false
+    },
+    {
+      "detected": "libx264",
+      "first_attempt": "libx264",
+      "actual_c_v": "libx264",
+      "on_success_session_encoder": "libx264",
+      "fallback_attempt": null,
+      "fallback_c_v": null,
+      "ping_encoder": "libx264",
+      "static_match": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "ENC-01",
+      "simulated_detected": "h264_qsv",
+      "expected_first_video_encoder": "h264_qsv",
+      "expected_response_if_success": "h264_qsv",
+      "expected_ping": "h264_qsv",
+      "expected_fallback_if_first_fails": "libx264"
+    },
+    {
+      "id": "ENC-02",
+      "simulated_detected": "h264_nvenc",
+      "expected_first_video_encoder": "h264_nvenc",
+      "expected_response_if_success": "h264_nvenc",
+      "expected_ping": "h264_nvenc",
+      "expected_fallback_if_first_fails": "libx264"
+    },
+    {
+      "id": "ENC-03",
+      "simulated_detected": "h264_amf",
+      "expected_first_video_encoder": "libx264",
+      "expected_response_if_success": "h264_amf",
+      "expected_ping": "h264_amf",
+      "expected_fallback_if_first_fails": "libx264"
+    },
+    {
+      "id": "ENC-04",
+      "simulated_detected": "libx264",
+      "expected_first_video_encoder": "libx264",
+      "expected_response_if_success": "libx264",
+      "expected_ping": "libx264",
+      "expected_fallback_if_first_fails": null
+    }
+  ],
+  "oracle": {
+    "capture": [
+      "exact source hash",
+      "attempt ordinal",
+      "ProcessStartInfo.FileName",
+      "ProcessStartInfo.Arguments tokenized, exactly one -c:v",
+      "SID/owner/epoch",
+      "HTTP session encoder",
+      "ping encoder",
+      "success/failure of simulated launch"
+    ],
+    "rule": "Compare token immediately after -c:v with reported encoder on successful session; do not treat /ping as current attempt. Observe failure and fallback separately; negative control amf mismatch; QSV/NVENC/libx264 positive controls.",
+    "medium": "future authorized isolated stub of FFmpeg/process boundary with synthetic data, no real hardware/network; separate native campaign if approved",
+    "limits": "Do not execute this Spike, modify product, invoke FFmpeg or invent success evidence. No claim of codec capability or actual encoded media."
+  }
+}

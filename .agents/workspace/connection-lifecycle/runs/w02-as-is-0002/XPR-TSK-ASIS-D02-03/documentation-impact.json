@@ -1,0 +1,80 @@
+{
+  "task": "XPR-TSK-ASIS-D02-03",
+  "dispositions": [
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/bridge.rst",
+      "preimage_sha256": "aa76b08db31a6194ae65ab4197c284ab4d3c34948ce0c034b5c9b5a103e4e249",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage_sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/network.rst",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/pipes.rst",
+      "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "12a376110d2d9b7e89e08766bd6b8ef9a3440051da97b284dca853a121a5c539",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0002/XPR-TSK-ASIS-D02-03/patches/doc__architecture__session-race.rst.patch",
+      "patch_sha256": "95fb4abde87827dc8836df67e820f118d427eda01786a749ede133e5c9bab147",
+      "postimage_sha256": "6f0d3548cc32150bceb0fa258b8f77888a356dc65bd37f9fccbdedb0b758fcd5",
+      "reason": "Añade el resultado residual focal sin modificar documento común."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el requisito, política ni contrato aprobado; el oráculo residual se delimita en doc/architecture/session-race.rst."
+    }
+  ],
+  "patch_validation": "git apply --check against exact candidate context; no common document edited",
+  "sphinx_plantuml_render": "not_run"
+}

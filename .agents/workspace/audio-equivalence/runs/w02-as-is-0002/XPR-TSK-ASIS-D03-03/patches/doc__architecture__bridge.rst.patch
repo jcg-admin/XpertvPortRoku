@@ -1,0 +1,14 @@
+--- a/doc/architecture/bridge.rst
++++ b/doc/architecture/bridge.rst
+@@ -37,3 +37,11 @@
+ Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
+ 
+ Referencia de recepción: ``XPR-TSK-ASIS-D02-02``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
++
++Identidad del encoder: oráculo de argumentos
++--------------------------------------------
++
++En la fuente Bridge coincidente con el baseline contractual, DetectEncoder sondea QSV, NVENC y AMF; LaunchTranscode selecciona h264_qsv, h264_nvenc o libx264. AMF reportado como intento exitoso puede corresponder a -c:v libx264. El Spike propuesto registra argumentos de cada intento, SID y respuesta HTTP; ping informa capacidad detectada y no el encoder efectivo de la sesión. El Spike no fue ejecutado.
++
++Propuesta de ``XPR-TSK-ASIS-D03-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
++No constituye aceptación ni cualificación nativa.

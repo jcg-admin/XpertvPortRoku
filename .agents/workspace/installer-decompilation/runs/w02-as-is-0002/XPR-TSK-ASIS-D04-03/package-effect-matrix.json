@@ -1,0 +1,293 @@
+{
+  "boundaries": [
+    {
+      "boundary": "Autoridad actualización",
+      "finding": "D04-F01",
+      "locator": "HasUpdateAuthority / CheckGitHubUpdate",
+      "existing": "Revisión, identidad y URLs; null retorna",
+      "missing_oracle": "Proveedor auténtico y orden de revocación",
+      "disposition": "No habilitar OTA"
+    },
+    {
+      "boundary": "Admisión ZIP e identidad",
+      "finding": "D04-F02",
+      "locator": "VerifyUpdateIdentity / ReadZipDirectory / ValidateUpdatePackage",
+      "existing": "Tamaño, SHA-256, rangos, CRC, manifest",
+      "missing_oracle": "Final lógico productivo y cualificación net48; los 350/42 son experimentales",
+      "disposition": "No sustituir lector"
+    },
+    {
+      "boundary": "Evidencia experimental",
+      "finding": "D04-F03",
+      "locator": "inc-0017 / inc-0018",
+      "existing": "350/350 y 42/42; presupuestos rechazaron 7 y 1 válidos",
+      "missing_oracle": "Costos adversariales, equivalencia nativa; no presupuestos aprobados",
+      "disposition": "No promoción"
+    },
+    {
+      "boundary": "Selección manual",
+      "finding": "D04-F04",
+      "locator": "GetPackageBytes / BtnInstall_Click",
+      "existing": "Externo, embebido o local; distinto de actualizador",
+      "missing_oracle": "Oráculo de selección y admisión propia; no extrapolar OTA",
+      "disposition": "No instalación"
+    },
+    {
+      "boundary": "Configuración y kit",
+      "finding": "D04-F05",
+      "locator": "ConfigPath / SaveConfig / publicar_ota.py",
+      "existing": "IP y usuario; no contraseña; flujo separado",
+      "missing_oracle": "Cualificación por revisión y recurso; no configuración real",
+      "disposition": "No build"
+    },
+    {
+      "boundary": "Distribución futura",
+      "finding": "D04-F06",
+      "locator": "Installer histórico",
+      "existing": "Meta de ZIP navegador no es AS-IS",
+      "missing_oracle": "Adjudicación Dirección y construcción por revisión",
+      "disposition": "No retiro"
+    },
+    {
+      "boundary": "Publicación provisional",
+      "finding": "D04-F02",
+      "locator": "CurrentUpdate / RetireDownload",
+      "existing": "Revalida antes de publicación; no atomicidad externa",
+      "missing_oracle": "AUT-01–07, orden, dueño, selección; SEM-05",
+      "disposition": "No raíz nueva"
+    },
+    {
+      "boundary": "Limpieza diferida",
+      "finding": "D04-F02",
+      "locator": "DiscardProvisional / RetireDownload",
+      "existing": "Registrar fallo de eliminación",
+      "missing_oracle": "Handles, localizador, reintento y reconciliación N06",
+      "disposition": "No equiparar limpieza a efecto"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D04-F01",
+      "classification": "hecho estático",
+      "statement": "HasUpdateAuthority requiere identidad, revisión, tamaño y URLs admitidas; updateAuthority se inicializa null y no existe proveedor auténtico. CheckGitHubUpdate retorna antes de descargar si no hay autoridad.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "521–550, 877–892"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "record": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+        "bytes": 3793,
+        "sha256": "22fa41c187d0a7b1405a0202c47eb19d395b00aacddd783d2f26dcbed8c2bb47",
+        "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+        "locator": "D04-F01"
+      }
+    },
+    {
+      "id": "D04-F02",
+      "classification": "hecho estático",
+      "statement": "Descarga manifest, verifica versión, descarga bytes, verifica SHA/tamaño, valida ZIP/CRC/manifest, comprueba epochs, escribe provisional CreateNew y revalida antes de RetireDownload. CurrentUpdate no es confirmación atómica con proveedor externo.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "589–615, 660–829, 839–945"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "record": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+        "bytes": 3793,
+        "sha256": "22fa41c187d0a7b1405a0202c47eb19d395b00aacddd783d2f26dcbed8c2bb47",
+        "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+        "locator": "D04-F02"
+      }
+    },
+    {
+      "id": "D04-F03",
+      "classification": "resultado previo adjudicado",
+      "statement": "Inc-0017: 350 escenarios, RED 232/350 y GREEN 350/350. Inc-0018: 42 ZIP, RED 39/42 y GREEN 42/42; dos presupuestos rechazaron 7 y 1 legítimos. AUT cooperativo 11/11 vs 6/11; no proveedor auténtico, no REFACTOR independiente.",
+      "evidence": [
+        {
+          "path": "research/worker02/inc-0017/results.json",
+          "sha256": "d6540a86adea245478f9fb21c09c219e02614911080644ef39ee9fdb6cf48467",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0018/zip-results.json",
+          "sha256": "4408824a81de5b837658f2f166b035093b129cee0a8ef3c0894ccdc6ee8061c1",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0018/authority-results.json",
+          "sha256": "f56140f39ca88e9d2c7d1e668597e7b383492ac4a256c1bf0d0066f5c367f03e",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        },
+        {
+          "path": "research/worker02/inc-0017/installer-boundaries.json",
+          "sha256": "eb541cd70546a23a29cdaa4fa00f64f8f1065bbc7f50448d40ba0ef8645c2d7c",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "archivo completo"
+        }
+      ],
+      "limit": "Modelo Python con Lock; composición diagnóstica, no productiva ni net48 nativa.",
+      "record": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json",
+        "bytes": 3793,
+        "sha256": "22fa41c187d0a7b1405a0202c47eb19d395b00aacddd783d2f26dcbed8c2bb47",
+        "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+        "locator": "D04-F03"
+      }
+    },
+    {
+      "id": "D04-F04",
+      "classification": "hecho estático",
+      "statement": "GetPackageBytes selecciona ruta externa existente, recurso embebido o ZIP local. BtnInstall_Click captura bytes y configuración, encola consulta del dispositivo, desafío Digest y subida; esta ruta no es CheckGitHubUpdate. No extender validación OTA a toda selección manual por inferencia.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "432–466, 1207–1303"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "record": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json",
+        "bytes": 3147,
+        "sha256": "21be8e898aeaf32e8154d4b8415c02368e040063260404cd1867e0c0c0bc1c5c",
+        "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+        "locator": "D04-F04"
+      }
+    },
+    {
+      "id": "D04-F05",
+      "classification": "hecho estático",
+      "statement": "ConfigPath/LoadSavedConfig/SaveConfig persisten IP y usuario, no contraseña en installer.cfg. publicar_ota.py contiene flujo de kit/build separado del actualizador ZIP; no fue ejecutado ni se leyó configuración real.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "374–405"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+          "sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "20–48 y build_all"
+        }
+      ],
+      "limit": "No acredita ejecución nativa ni adjudicación institucional.",
+      "record": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json",
+        "bytes": 3147,
+        "sha256": "21be8e898aeaf32e8154d4b8415c02368e040063260404cd1867e0c0c0bc1c5c",
+        "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+        "locator": "D04-F05"
+      }
+    },
+    {
+      "id": "D04-F06",
+      "classification": "límite de alcance",
+      "statement": "La meta de distribución futura es ZIP por Developer Mode y navegador; no es descripción de la implementación histórica ni autorización de retirar Installer.",
+      "evidence": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+          "revision": "d20d0d95cf3c0859026b6e542bcc14a6ad467123",
+          "locator": "1207–1303"
+        }
+      ],
+      "limit": "No se ejecutó instalación, escaneo, OTA ni build.",
+      "record": {
+        "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json",
+        "bytes": 3147,
+        "sha256": "21be8e898aeaf32e8154d4b8415c02368e040063260404cd1867e0c0c0bc1c5c",
+        "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+        "locator": "D04-F06"
+      }
+    }
+  ],
+  "authority_obligations": [
+    {
+      "id": "AUT-01",
+      "obligation": "Identidad inequívoca de revisión",
+      "finding": "D04-F01",
+      "missing_oracle": "Hash, revisión, autoridad ausente o sustituida; falta proveedor auténtico y prevención ABA."
+    },
+    {
+      "id": "AUT-02",
+      "obligation": "Orden observable",
+      "finding": "D04-F02",
+      "missing_oracle": "Revocación, sustitución, publicación; falta contrato del proveedor y reloj/orden común."
+    },
+    {
+      "id": "AUT-03",
+      "obligation": "Revocación anterior al punto de confirmación",
+      "finding": "D04-F02",
+      "missing_oracle": "Dos RED previos; falta punto de linealización cooperativo real."
+    },
+    {
+      "id": "AUT-04",
+      "obligation": "Preservar selección anterior ante rechazo",
+      "finding": "D04-F02",
+      "missing_oracle": "Oráculo de ruta, época, bytes y dueño antes/después; pendiente STA."
+    },
+    {
+      "id": "AUT-05",
+      "obligation": "Vincular propiedad y provisional",
+      "finding": "D04-F02",
+      "missing_oracle": "Identidad de provisional, dueño y selección; falta recuperación de propiedad persistente."
+    },
+    {
+      "id": "AUT-06",
+      "obligation": "Separar efecto y limpieza física",
+      "finding": "D04-F02",
+      "missing_oracle": "Falla delete/handle abierto y reintento; pendiente Windows y política de conciliación."
+    },
+    {
+      "id": "AUT-07",
+      "obligation": "Mantener fail-closed",
+      "finding": "D04-F01",
+      "missing_oracle": "Autoridad nula o no vigente no habilita OTA; falta fuente autorizada."
+    }
+  ],
+  "sem05": {
+    "id": "SEM-05",
+    "concept": "Resource responsibility and finalization",
+    "evidence": [
+      "F09",
+      "F10",
+      "F13",
+      "F17",
+      "F19",
+      "AUT-01–AUT-07",
+      "E14–E31",
+      "M10–M16"
+    ],
+    "obligation": "Distinguish failure, retirement request, transfer of responsibility and confirmed finalization.",
+    "open": "SceneGraph and native sockets; STOP completion not demonstrated.",
+    "additional_candidate_relation": "NET-RQ-05/06; cooperative provider, finalization still open",
+    "state": "open",
+    "portal_evolution": "Renovación, guarda, persistencia, publicación lógica y finalización; proveedor real pendiente."
+  },
+  "fail_closed": true,
+  "limits_unchanged": true,
+  "source": {
+    "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+    "bytes": 67960,
+    "sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+    "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+    "locator": "archivo completo"
+  },
+  "no_ota": true
+}

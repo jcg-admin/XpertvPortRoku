@@ -1,0 +1,18 @@
+{
+  "task": "XPR-TSK-ASIS-D04-03",
+  "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+  "status": "awaiting_review",
+  "findings": [
+    {
+      "id": "D04-RESIDUAL-01",
+      "statement": "D04-F01–06 y AUT-01–07 distinguen autoridad, identidad ZIP, selección manual, manifest, confirmación y limpieza. Un ZIP válido no confiere autoridad. El actualizador fail-closed no autoriza extender sus reglas a GetPackageBytes. La revalidación previa no acredita atomicidad con proveedor externo; SEM-05 requiere distinguir efecto confirmado y limpieza física. Se conservan los límites vigentes; los presupuestos experimentales no se adoptan.",
+      "classification": "documentary_reconciliation",
+      "evidence_refs": [
+        "evidence.json",
+        "package-effect-matrix.json"
+      ],
+      "limits": "No nueva cualificación funcional, nativa ni aceptación institucional."
+    }
+  ],
+  "open_obligations": "Proveedor autorizado, oráculos de atomicidad, final lógico y limpieza"
+}

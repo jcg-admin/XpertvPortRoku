@@ -1,0 +1,73 @@
+{
+  "task": "XPR-TSK-ASIS-D01-03",
+  "dispositions": [
+    {
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/engineering/decompilation-detail.rst."
+    },
+    {
+      "path": "doc/engineering/decompilation-detail.rst",
+      "preimage_sha256": "b675ae0ce9f6c404967a93d013c3c4cd7daddeddb793d71cb60d04abf7049a85",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/patches/doc__engineering__decompilation-detail.rst.patch",
+      "patch_sha256": "cba6864dbbadd05fcda649a9173a3643e6b816e3c9dc82c177ceeb144dc8d3c9",
+      "postimage_sha256": "421da498058bee8e829220399309d40f495da3ca612436ef1259a3c085d6e2a7",
+      "reason": "Añade el resultado residual focal sin modificar documento común."
+    },
+    {
+      "path": "doc/engineering/managed-inventory.rst",
+      "preimage_sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/engineering/decompilation-detail.rst."
+    },
+    {
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/engineering/decompilation-detail.rst."
+    },
+    {
+      "path": "doc/engineering/source-reconciliation.rst",
+      "preimage_sha256": "647d442ed92de597528fb173e4867076b4782519c91c8b250cde612aa4d3a840",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/engineering/decompilation-detail.rst."
+    },
+    {
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "a12159f70604498c04ffe56271ed69ecc4212d64b258848b1e15e7a5db8439c2",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/engineering/decompilation-detail.rst."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/engineering/decompilation-detail.rst."
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/engineering/decompilation-detail.rst."
+    },
+    {
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el requisito, política ni contrato aprobado; el oráculo residual se delimita en doc/engineering/decompilation-detail.rst."
+    }
+  ],
+  "patch_validation": "git apply --check against exact candidate context; no common document edited",
+  "sphinx_plantuml_render": "not_run"
+}

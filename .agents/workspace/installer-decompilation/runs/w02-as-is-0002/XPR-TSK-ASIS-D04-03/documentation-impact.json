@@ -1,0 +1,87 @@
+{
+  "task": "XPR-TSK-ASIS-D04-03",
+  "dispositions": [
+    {
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "preimage_sha256": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La oleada no cambia flujo, interfaces, participantes ni topología; el diagrama candidato se mantiene. La obligación residual se documenta en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage_sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/architecture/installer.rst",
+      "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/architecture/ota.rst",
+      "preimage_sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "preimage_sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica comportamiento productivo ni frontera AS-IS ya documentada; se evita duplicar la caracterización residual focal en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica inventario, fuente, perfil, construcción ni dependencia aprobada; detalle residual en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No existe nueva adjudicación, ejecución funcional ni promoción de nivel para actualizar el registro; propuesta de cualificación en doc/requirements/installer-contracts.rst."
+    },
+    {
+      "path": "doc/requirements/installer-contracts.rst",
+      "preimage_sha256": "463f40b3ad6b589f626381fc5572e2b143273b9ba53971ba602ede5ae88307d6",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/patches/doc__requirements__installer-contracts.rst.patch",
+      "patch_sha256": "f9c123ed4952034195c88ae1714bb18c5f89598e290d8a2c44b5bf9b359f98b6",
+      "postimage_sha256": "801fe8d24726116b617668d736d52b1e22b3b72f16def79b2cb22c3e03a4480a",
+      "reason": "Añade el resultado residual focal sin modificar documento común."
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "candidate_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se modifica el requisito, política ni contrato aprobado; el oráculo residual se delimita en doc/requirements/installer-contracts.rst."
+    }
+  ],
+  "patch_validation": "git apply --check against exact candidate context; no common document edited",
+  "sphinx_plantuml_render": "not_run"
+}

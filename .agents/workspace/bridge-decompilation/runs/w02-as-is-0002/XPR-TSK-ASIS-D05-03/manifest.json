@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-D05-03",
+  "parent": "d5543471f4a00c3492477cdc50159e808310f761",
+  "entries": [
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/documentation-impact.json",
+      "bytes": 4549,
+      "sha256": "500633f68be1bf42267c08a1c45b10c724e3f6fad56df0318d736b6fa63c0946",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/evidence.json",
+      "bytes": 11584,
+      "sha256": "4276ee9ff805e9beb7a573ec73dfaa3f048310151103905d69d1b56527dec130",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/execution-state.json",
+      "bytes": 1050,
+      "sha256": "439224d68b8ca3493593faa68bf51f73b38198cb1a52b770cccb9335e418dd7b",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/findings.json",
+      "bytes": 949,
+      "sha256": "480c51fb8510f483c4a74a21b6f57de0746a378ca4efe496d5e5cb27909bd912",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/patches/doc__quality__desktop-check.rst.patch",
+      "bytes": 1112,
+      "sha256": "5ffe68fbc81faf13fbf69b73127702d033d3eaa9b78e215dfa78bf7adbb5a30d",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/qualification.rst",
+      "bytes": 640,
+      "sha256": "41eda70f1672507a2a7d53438304d2a24f7b260cf788bf6e1bbb3d065a7bbc88",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+      "bytes": 35191,
+      "sha256": "9f3b2173c7b3a8d84b3ed658e67b62109342e3c26743ee39a6a8f3ebb0cc3809",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/verification.json",
+      "bytes": 872,
+      "sha256": "b24ebb495360b1f5ae110fd39239e493edb98ee3a53519914578f75e5940fa86",
+      "revision": null,
+      "locator": "archivo completo"
+    }
+  ]
+}

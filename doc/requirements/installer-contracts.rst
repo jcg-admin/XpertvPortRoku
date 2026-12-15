@@ -91,3 +91,11 @@ CST05/SEM05: distinguir admisión estructural ZIP, identidad y autorización, ef
 Revisión privada: ``d20d0d95cf3c0859026b6e542bcc14a6ad467123``.
 
 Referencia de recepción: ``XPR-TSK-ASIS-D04-01``, incremento ``d5543471f4a00c3492477cdc50159e808310f761``. El registro ``.agents/workspace/agent-engineering/runs/coord-as-is-receipt/receipt.json`` identifica la propuesta, su preimagen, evidencia y límites. No constituye cierre funcional ni nativo.
+
+Fronteras residuales de admisión y efecto
+-----------------------------------------
+
+D04-F01–06 y AUT-01–07 distinguen autoridad, identidad ZIP, selección manual, manifest, confirmación y limpieza. Un ZIP válido no confiere autoridad. El actualizador fail-closed no autoriza extender sus reglas a GetPackageBytes. La revalidación previa no acredita atomicidad con proveedor externo; SEM-05 requiere distinguir efecto confirmado y limpieza física. Se conservan los límites vigentes; los presupuestos experimentales no se adoptan.
+
+Propuesta de ``XPR-TSK-ASIS-D04-03``, padre privado ``d5543471f4a00c3492477cdc50159e808310f761``.
+No constituye aceptación ni cualificación nativa.

@@ -1,0 +1,233 @@
+{
+  "preflight": {
+    "control": "XPR-COORD-W02-ASIS-0002",
+    "parent": "d5543471f4a00c3492477cdc50159e808310f761",
+    "tree": "71d51d42a9f9bcf1fbaa2d69340b731284a09493",
+    "candidate_context": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+    "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+    "context_entries_verified": 160,
+    "previous_dispatch_originals_verified": 4,
+    "new_dispatch_originals": [
+      {
+        "path": "XPR-COORD-W02-ASIS-0002-context.zip",
+        "bytes": 340309,
+        "sha256": "ef4cf1bcf8e05de30c4f40ff7892196d20d77e0b812f23b994cd0ee6fd58a285",
+        "revision": null,
+        "locator": "archivo completo"
+      },
+      {
+        "path": "XPR-COORD-W02-ASIS-0002-task-contract.json",
+        "bytes": 32392,
+        "sha256": "74b36ee7d405729e18c9c2c1a5b528fe50a1a8e3b9fa2a3b54eea350b80b58f1",
+        "revision": null,
+        "locator": "archivo completo"
+      },
+      {
+        "path": "XPR-COORD-W02-ASIS-0002-v1.0.0.md",
+        "bytes": 6639,
+        "sha256": "3a6a57e0e7ca7c5eb0ab99a0d123359d1d6348bf20450ba7dd4d81b355a6321b",
+        "revision": null,
+        "locator": "archivo completo"
+      },
+      {
+        "path": "checksums.sha256",
+        "bytes": 311,
+        "sha256": "5ad23117e185768318825c2e1138604bb79034dcbd8ff785a62ea86c1aaa21cf",
+        "revision": null,
+        "locator": "archivo completo"
+      }
+    ],
+    "source_identities": [
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+        "baseline_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+        "worker_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+        "coord_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+        "worker_equals_baseline": false,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+        "baseline_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+        "worker_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+        "coord_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+        "baseline_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+        "worker_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+        "coord_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+        "baseline_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+        "worker_parent_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+        "coord_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+        "baseline_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+        "worker_parent_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+        "coord_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+        "baseline_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+        "worker_parent_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+        "coord_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+        "worker_equals_baseline": false,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+        "baseline_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+        "worker_parent_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+        "coord_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+        "baseline_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+        "worker_parent_sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2",
+        "coord_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+        "worker_equals_baseline": false,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "c337ef4920b4884876687c54d36072ac4e1cc8e925f79e39cc430a2bc28452b2"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+        "baseline_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+        "worker_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+        "coord_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+        "baseline_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+        "worker_parent_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+        "coord_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+        "baseline_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+        "worker_parent_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+        "coord_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+        "baseline_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+        "worker_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+        "coord_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54"
+      },
+      {
+        "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+        "baseline_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+        "worker_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+        "coord_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+        "worker_equals_baseline": true,
+        "coord_equals_baseline": true,
+        "scope": "read_only",
+        "execution_parent_sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871"
+      }
+    ],
+    "authority_reference": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "policy_sha256": "0a0f45476d125641de0b3cc5de937b4576235b776f2c42d3ec62a77b7d36f853",
+    "no_merge": true,
+    "native_execution": false,
+    "spike_execution": false
+  },
+  "task": "XPR-TSK-ASIS-D03-03",
+  "gates": {
+    "authority_adjudicated": "verified_for_documentary_scope",
+    "ownership_verified": "verified_for_documentary_scope",
+    "dependencies_satisfied": "verified_for_documentary_scope",
+    "evidence_available": "verified_for_documentary_scope",
+    "capacity_available": "verified_for_documentary_scope",
+    "ready_adjudicated": "verified_for_documentary_scope"
+  },
+  "evidence": [
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json",
+      "bytes": 2801,
+      "sha256": "d99b6ec6eb27845ef2be10697e7fa2a741eba4158612e3a794aa13da2bf8f3ee",
+      "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "locator": "hallazgos recuperados; no reejecutados"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json",
+      "bytes": 2112,
+      "sha256": "f9cb2514f0a974e683875406fe837aa2613dee019123360275b5e9ed49d15e84",
+      "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "locator": "hallazgos recuperados; no reejecutados"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json",
+      "bytes": 15547,
+      "sha256": "8dc287a6819f8721971b1314fd7161a69655e7dd40ad6e6b9a7dff6598fafead",
+      "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "locator": "hallazgos recuperados; no reejecutados"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json",
+      "bytes": 17146,
+      "sha256": "fc550aea4a376d0dfff88d269106b913792cf6af270653bf8b25378e0a1686c4",
+      "revision": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "locator": "hallazgos recuperados; no reejecutados"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "bytes": 30322,
+      "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+      "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+      "locator": "fuente privada verificada"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "bytes": 46108,
+      "sha256": "6a9b4b19db2e5960cd32cb2a60c73c68027770dd347c69410a2beab26c43f2a6",
+      "revision": "d5543471f4a00c3492477cdc50159e808310f761",
+      "locator": "fuente privada verificada"
+    }
+  ],
+  "reserved": "No ejecución nativa, Spike, STOP, OTA, modificación productiva ni build."
+}

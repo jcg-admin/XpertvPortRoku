@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-D01-03",
+  "parent": "d5543471f4a00c3492477cdc50159e808310f761",
+  "entries": [
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/documentation-impact.json",
+      "bytes": 4528,
+      "sha256": "63badadd7bdea465d7b5daaa79846768296d3f8ca317ce7dd8aea2dad426bb30",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/evidence.json",
+      "bytes": 11984,
+      "sha256": "8e784919e1c47b7ac09092e38a52a828ce2330ec5b1056b2499d93818f8b5698",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/execution-state.json",
+      "bytes": 1050,
+      "sha256": "8182b40dc5f27313cbf78f5ade4a72bfd05308491d18852dce23c5931d277fa7",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/findings.json",
+      "bytes": 900,
+      "sha256": "f00abe2c8ca8da2d53bf048210e0928d54eff430802de4098cc563dc30d70e50",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/patches/doc__engineering__decompilation-detail.rst.patch",
+      "bytes": 827,
+      "sha256": "cba6864dbbadd05fcda649a9173a3643e6b816e3c9dc82c177ceeb144dc8d3c9",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/qualification.rst",
+      "bytes": 614,
+      "sha256": "da114a5a27a0869f91736e2ed9ce940ebe9ec0e0dd0a09531c9053e5b7e661b9",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+      "bytes": 196270,
+      "sha256": "5bad4c18b7d7ca57092a97c81bf10556c222cce78c63626fc03e941b9c602d09",
+      "revision": null,
+      "locator": "archivo completo"
+    },
+    {
+      "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/verification.json",
+      "bytes": 872,
+      "sha256": "2371bb3ecb0f6194f3bbab32942d1a3e0261cdfed4b53d7add6fecc6b8a2e0e4",
+      "revision": null,
+      "locator": "archivo completo"
+    }
+  ]
+}
