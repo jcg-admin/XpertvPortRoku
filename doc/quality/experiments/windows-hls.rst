@@ -188,3 +188,17 @@ SEM-01/SEM-02: falta vincular el testigo de procedencia a la respuesta nativa; n
 El resultado corresponde únicamente al modelo sintético y sus oráculos.
 No constituye aceptación funcional, ejecución nativa ni modificación de
 interfaces o políticas. Los productos están pendientes de revisión.
+
+
+Normalización y trazabilidad del modelo aislado
+------------------------------------------------------
+
+El sucesor distingue testigos de procedencia hipotéticos iguales, ausentes y cambios de ventana. Un Task local diferente no prueba otra instancia remota. El clasificador por identidad local falla en el modelo.
+
+La regresión de casos históricos conserva sus expectativas, observaciones y
+veredictos. Los nuevos casos corresponden a MODEL_ORACLE_ONLY. No acreditan
+conformidad funcional, causalidad nativa ni una política aprobada.
+
+Evidencia candidata: ``XPR-TSK-ASIS-R01-05`` (ASIS-0004),
+``behavior_preservation.json`` y ``source_traceability.json`` en su
+prefijo contractual.

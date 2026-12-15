@@ -1,0 +1,49 @@
+{
+  "already_relocated_verified": 60,
+  "assignment": "XPR-W02-A0001",
+  "behavior": {
+    "green": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+      "passed": 18,
+      "return_code": 0,
+      "successor_sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+      "total": 18
+    },
+    "red": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+      "passed": 11,
+      "return_code": 1,
+      "successor_sha256": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+      "total": 18
+    }
+  },
+  "context_entries": 352,
+  "controls": {
+    "negative": {
+      "missing target": true,
+      "stale source path": true,
+      "target collision": true,
+      "target digest mismatch": true
+    },
+    "positive": 59
+  },
+  "history_retained": 43,
+  "inventory": {
+    "assigned": 68,
+    "executable_references": 82,
+    "moved": 59,
+    "references": 492,
+    "retained": 9
+  },
+  "parent": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+  "pilot_verified": false,
+  "preflight": "PASS",
+  "private_only_not_imported": 132,
+  "private_sources_verified": 13,
+  "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1",
+  "task": "XPR-TSK-ASIS-D04-05"
+}

@@ -1,0 +1,322 @@
+{
+  "control": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "task": "XPR-TSK-ASIS-R05-05",
+  "historical": {
+    "filename": "test_oracles.py",
+    "sha256": "ee9cbe081cdcfd6c85bf02cc93a0d4d07d7954b002cef2cc24aee44ac66953cf",
+    "functions": 4,
+    "classes": 1,
+    "definitions": [
+      {
+        "name": "InventoryDouble",
+        "line": 3,
+        "end_line": 41,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "observe",
+        "line": 44,
+        "end_line": 55,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "__init__",
+        "line": 5,
+        "end_line": 10,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "snapshot",
+        "line": 12,
+        "end_line": 26,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "apply",
+        "line": 28,
+        "end_line": 41,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [
+      {
+        "line": 23,
+        "length": 106
+      },
+      {
+        "line": 24,
+        "length": 93
+      },
+      {
+        "line": 25,
+        "length": 89
+      },
+      {
+        "line": 51,
+        "length": 102
+      },
+      {
+        "line": 64,
+        "length": 96
+      },
+      {
+        "line": 71,
+        "length": 135
+      },
+      {
+        "line": 82,
+        "length": 96
+      }
+    ],
+    "functions_without_docstrings": [
+      "observe",
+      "__init__",
+      "snapshot",
+      "apply"
+    ],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "Exception",
+      "InventoryDouble",
+      "Path",
+      "__file__",
+      "__init__",
+      "__name__",
+      "a",
+      "any",
+      "append",
+      "apply",
+      "b",
+      "count",
+      "data",
+      "dumps",
+      "equal",
+      "event",
+      "exc",
+      "exit",
+      "fixtures",
+      "get",
+      "index",
+      "int",
+      "inv",
+      "inventory_owner",
+      "json",
+      "kind",
+      "len",
+      "loads",
+      "negative",
+      "observe",
+      "observed",
+      "owner",
+      "preference",
+      "print",
+      "r",
+      "read_text",
+      "record",
+      "report",
+      "repr",
+      "results",
+      "selected",
+      "self",
+      "set",
+      "snapshot",
+      "split",
+      "state",
+      "sys",
+      "test",
+      "tracks",
+      "verdict",
+      "version",
+      "with_name"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [],
+    "tabs": [],
+    "compound_inline_statements": [],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "successor": {
+    "filename": "test_audio_track_selection.py",
+    "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+    "functions": 7,
+    "classes": 1,
+    "definitions": [
+      {
+        "name": "AudioInventoryDouble",
+        "line": 8,
+        "end_line": 53,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "summarize_desktop_record",
+        "line": 56,
+        "end_line": 61,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_audio_scenario",
+        "line": 64,
+        "end_line": 83,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_case",
+        "line": 86,
+        "end_line": 101,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "main",
+        "line": 104,
+        "end_line": 114,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "__init__",
+        "line": 11,
+        "end_line": 17,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "snapshot",
+        "line": 19,
+        "end_line": 37,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "apply_inventory_event",
+        "line": 39,
+        "end_line": 53,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [],
+    "functions_without_docstrings": [],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "AudioInventoryDouble",
+      "Exception",
+      "Path",
+      "__file__",
+      "__init__",
+      "__name__",
+      "accepted_verdicts",
+      "any",
+      "apply_inventory_event",
+      "bool",
+      "classifier",
+      "count",
+      "dumps",
+      "equal",
+      "error",
+      "evaluate_audio_scenario",
+      "evaluate_case",
+      "event",
+      "exit",
+      "fixture_path",
+      "fixtures",
+      "get",
+      "index",
+      "int",
+      "inventory",
+      "inventory_owner",
+      "json",
+      "kind",
+      "left",
+      "left_identity",
+      "len",
+      "loads",
+      "main",
+      "observed",
+      "owner",
+      "preference",
+      "print",
+      "read_text",
+      "record",
+      "report",
+      "repr",
+      "result",
+      "results",
+      "right",
+      "right_identity",
+      "scenario",
+      "selected",
+      "self",
+      "set",
+      "snapshot",
+      "snapshots",
+      "split",
+      "state",
+      "summarize_desktop_record",
+      "sys",
+      "tracks",
+      "verdict",
+      "version",
+      "with_name"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [
+      {
+        "line": 3,
+        "module": "import json"
+      },
+      {
+        "line": 4,
+        "module": "import sys"
+      },
+      {
+        "line": 5,
+        "module": "from pathlib import Path"
+      }
+    ],
+    "tabs": [],
+    "compound_inline_statements": [],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "name_correspondence": {
+    "test_oracles.py": "test_audio_track_selection.py",
+    "InventoryDouble": "AudioInventoryDouble",
+    "apply": "apply_inventory_event",
+    "snapshot": "snapshot (responsabilidad contextual conservada)",
+    "observe": "evaluate_audio_scenario; summarize_desktop_record",
+    "a, b": "left, right",
+    "inv": "inventory",
+    "data": "scenario",
+    "fixtures / results (bloque principal)": "main; evaluate_case (entrada, evaluación y presentación separadas)"
+  },
+  "semantic_review": {
+    "reviewer": "XPR-WORKER-01 (inspección semántica del agente, no humana)",
+    "responsibilities": "AudioInventoryDouble separa transición y proyección; summarize_desktop_record no forma parte del ciclo de selección. La preferencia no se confunde con evidencia audible.",
+    "clean_code_solid": "Revisión acotada de cohesión, nombres, efectos y separación; no certificación general. No se introducen interfaces ni herencia sin necesidad.",
+    "dry_kiss_yagni": "La pequeña duplicación del ejecutor evita una dependencia compartida fuera del alcance. Se preservan claves históricas y formatos.",
+    "exceptions": [
+      "main y nombres especiales de Python son convenciones; snapshot y ResourceDouble son descriptivos en su contexto.",
+      "Claves externas bad, owner, generation, IDs y valores numéricos históricos conservados.",
+      "No se certifica revisión humana; pendiente de Coordinación.",
+      "La rama de proyección selection del modelo permite inspección adicional; el caso positivo comprueba el inventario completo, no se acredita cobertura de todas las ramas."
+    ]
+  },
+  "automated_review": "PASS_SCOPED",
+  "architecture": "Modular Monolith candidato; no aprobación por estructura del arnés"
+}

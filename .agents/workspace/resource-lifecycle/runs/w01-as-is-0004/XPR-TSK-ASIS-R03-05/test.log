@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout_sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+  "preexecution": {
+    "task": "XPR-TSK-ASIS-R03-05",
+    "prefix": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/",
+    "module": "test_resource_ownership_and_closure.py",
+    "code_sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+    "fixtures_sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+    "historical_count": 7,
+    "new_count": 4,
+    "historical_cases_exact": true
+  }
+}

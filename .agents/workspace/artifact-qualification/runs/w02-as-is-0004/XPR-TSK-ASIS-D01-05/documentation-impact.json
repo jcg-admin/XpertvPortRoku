@@ -1,0 +1,60 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "reason": "Concentrar propuesta en doc/engineering/decompilation-detail.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "postimage_sha256": "84abb92751a8f31dc448850afedb3db70b2d616cca1340e06b8c918f0a92140d",
+      "preimage_sha256": "6f576b620fcf809cd75b75b0a6adc81085ff9af8bd6164038303351c340a3155",
+      "reason": "Registrar migración aislada y límites."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/managed-inventory.rst",
+      "preimage_sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1",
+      "reason": "Concentrar propuesta en doc/engineering/decompilation-detail.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "reason": "Concentrar propuesta en doc/engineering/decompilation-detail.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/source-reconciliation.rst",
+      "preimage_sha256": "647d442ed92de597528fb173e4867076b4782519c91c8b250cde612aa4d3a840",
+      "reason": "Concentrar propuesta en doc/engineering/decompilation-detail.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "7023ed8e7f78558b65a10518c637a6e86883968607fdd373d0c4a86c6c94fb07",
+      "reason": "Concentrar propuesta en doc/engineering/decompilation-detail.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "reason": "Concentrar propuesta en doc/engineering/decompilation-detail.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "reason": "Concentrar propuesta en doc/engineering/decompilation-detail.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "reason": "Concentrar propuesta en doc/engineering/decompilation-detail.rst; sin nueva evidencia funcional para este destino."
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D01-05"
+}

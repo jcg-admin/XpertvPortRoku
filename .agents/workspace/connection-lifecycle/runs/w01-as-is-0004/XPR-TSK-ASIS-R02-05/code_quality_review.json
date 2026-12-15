@@ -1,0 +1,351 @@
+{
+  "control": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "task": "XPR-TSK-ASIS-R02-05",
+  "historical": {
+    "filename": "test_oracles.py",
+    "sha256": "0b1d1ce309b1f96f355bbfd7a9f68977bf7a871c3d5a9255a04cc2b8a2224d10",
+    "functions": 5,
+    "classes": 1,
+    "definitions": [
+      {
+        "name": "BridgeDouble",
+        "line": 6,
+        "end_line": 41,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "observe",
+        "line": 44,
+        "end_line": 60,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "__init__",
+        "line": 8,
+        "end_line": 16,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "retire",
+        "line": 18,
+        "end_line": 26,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "result",
+        "line": 28,
+        "end_line": 35,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "playing",
+        "line": 37,
+        "end_line": 41,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [
+      {
+        "line": 24,
+        "length": 87
+      },
+      {
+        "line": 29,
+        "length": 116
+      },
+      {
+        "line": 33,
+        "length": 82
+      },
+      {
+        "line": 34,
+        "length": 82
+      },
+      {
+        "line": 47,
+        "length": 108
+      },
+      {
+        "line": 58,
+        "length": 87
+      },
+      {
+        "line": 59,
+        "length": 82
+      },
+      {
+        "line": 69,
+        "length": 96
+      },
+      {
+        "line": 76,
+        "length": 135
+      },
+      {
+        "line": 87,
+        "length": 96
+      }
+    ],
+    "functions_without_docstrings": [
+      "observe",
+      "__init__",
+      "retire",
+      "result",
+      "playing"
+    ],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "BridgeDouble",
+      "Exception",
+      "Path",
+      "__file__",
+      "__init__",
+      "__name__",
+      "admitted",
+      "any",
+      "append",
+      "captured",
+      "config",
+      "data",
+      "deque",
+      "dumps",
+      "effects",
+      "equal",
+      "event",
+      "exc",
+      "exit",
+      "fixtures",
+      "generation",
+      "get",
+      "host",
+      "int",
+      "json",
+      "loads",
+      "model",
+      "negative",
+      "observe",
+      "observed",
+      "owner",
+      "pending",
+      "playing",
+      "popleft",
+      "print",
+      "queue",
+      "r",
+      "read_text",
+      "report",
+      "repr",
+      "requests",
+      "result",
+      "results",
+      "retire",
+      "self",
+      "sid",
+      "split",
+      "stop_requested",
+      "sys",
+      "test",
+      "trace",
+      "verdict",
+      "version",
+      "with_name"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [
+      {
+        "line": 3,
+        "module": "from collections import deque"
+      }
+    ],
+    "tabs": [],
+    "compound_inline_statements": [],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "successor": {
+    "filename": "test_playback_session_correlation.py",
+    "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+    "functions": 7,
+    "classes": 1,
+    "definitions": [
+      {
+        "name": "PlaybackSessionDouble",
+        "line": 9,
+        "end_line": 54,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_session_scenario",
+        "line": 57,
+        "end_line": 83,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_case",
+        "line": 86,
+        "end_line": 101,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "main",
+        "line": 104,
+        "end_line": 114,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "__init__",
+        "line": 12,
+        "end_line": 21,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "retire_owner",
+        "line": 23,
+        "end_line": 33,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "admit_session_result",
+        "line": 35,
+        "end_line": 48,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "consume_playing_event",
+        "line": 50,
+        "end_line": 54,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [],
+    "functions_without_docstrings": [],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "Exception",
+      "Path",
+      "PlaybackSessionDouble",
+      "__file__",
+      "__init__",
+      "__name__",
+      "accepted_verdicts",
+      "admit_session_result",
+      "admitted",
+      "any",
+      "append",
+      "captured_host",
+      "classifier",
+      "configured_host",
+      "consume_playing_event",
+      "deque",
+      "dumps",
+      "effects",
+      "equal",
+      "error",
+      "evaluate_case",
+      "evaluate_session_scenario",
+      "event",
+      "exit",
+      "fixture_path",
+      "fixtures",
+      "generation",
+      "get",
+      "host",
+      "int",
+      "json",
+      "loads",
+      "main",
+      "observed",
+      "owner",
+      "pending_seek",
+      "popleft",
+      "print",
+      "queue",
+      "read_text",
+      "report",
+      "repr",
+      "requests",
+      "result",
+      "results",
+      "retire_owner",
+      "scenario",
+      "self",
+      "session",
+      "sid",
+      "split",
+      "stop_requested",
+      "sys",
+      "trace",
+      "verdict",
+      "version",
+      "with_name"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [
+      {
+        "line": 3,
+        "module": "import json"
+      },
+      {
+        "line": 4,
+        "module": "import sys"
+      },
+      {
+        "line": 5,
+        "module": "from collections import deque"
+      },
+      {
+        "line": 6,
+        "module": "from pathlib import Path"
+      }
+    ],
+    "tabs": [],
+    "compound_inline_statements": [],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "name_correspondence": {
+    "test_oracles.py": "test_playback_session_correlation.py",
+    "BridgeDouble": "PlaybackSessionDouble",
+    "retire": "retire_owner",
+    "result": "admit_session_result",
+    "playing": "consume_playing_event",
+    "observe": "evaluate_session_scenario",
+    "captured, config, pending": "captured_host, configured_host, pending_seek",
+    "data": "scenario",
+    "model": "session",
+    "fixtures / results (bloque principal)": "main; evaluate_case (entrada, evaluación y presentación separadas)"
+  },
+  "semantic_review": {
+    "reviewer": "XPR-WORKER-01 (inspección semántica del agente, no humana)",
+    "responsibilities": "PlaybackSessionDouble concentra la transición del modelo; retire_owner, admit_session_result y consume_playing_event expresan efectos distintos. El orquestador sólo procesa eventos en orden.",
+    "clean_code_solid": "Revisión acotada de cohesión, nombres, efectos y separación; no certificación general. No se introducen interfaces ni herencia sin necesidad.",
+    "dry_kiss_yagni": "La pequeña duplicación del ejecutor evita una dependencia compartida fuera del alcance. Se preservan claves históricas y formatos.",
+    "exceptions": [
+      "main y nombres especiales de Python son convenciones; snapshot y ResourceDouble son descriptivos en su contexto.",
+      "Claves externas bad, owner, generation, IDs y valores numéricos históricos conservados.",
+      "No se certifica revisión humana; pendiente de Coordinación."
+    ]
+  },
+  "automated_review": "PASS_SCOPED",
+  "architecture": "Modular Monolith candidato; no aprobación por estructura del arnés"
+}

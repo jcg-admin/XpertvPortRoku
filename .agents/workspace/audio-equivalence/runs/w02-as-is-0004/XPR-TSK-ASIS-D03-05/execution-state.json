@@ -1,0 +1,67 @@
+{
+  "agent_id": "XPR-WORKER-02",
+  "base_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+  "blocker_refs": [
+    "consumer_resolution.json"
+  ],
+  "evidence_refs": [
+    "evidence.json",
+    "migration_inventory.json",
+    "consumer_resolution.json",
+    "relocation_verification.json",
+    "code_quality_review.json",
+    "behavior_preservation.json",
+    "source_traceability.json",
+    "documentation-impact.json",
+    "manifest_relocation_proposal.json"
+  ],
+  "execution_id": "XPR-TSK-ASIS-D03-05",
+  "pbi_id": "XPR-PBI-ASIS-D03",
+  "plan_revision": "8ef477989cdf43bfbc4036cc171821905def22f1",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "evidence_refs": [
+        "evidence.json"
+      ],
+      "status": "completed",
+      "step_id": "preflight"
+    },
+    {
+      "evidence_refs": [
+        "relocation_verification.json"
+      ],
+      "status": "completed",
+      "step_id": "migration"
+    },
+    {
+      "evidence_refs": [
+        "consumer_resolution.json"
+      ],
+      "status": "completed",
+      "step_id": "consumer-evaluation"
+    },
+    {
+      "evidence_refs": [
+        "behavior_preservation.json"
+      ],
+      "status": "completed",
+      "step_id": "replay"
+    },
+    {
+      "evidence_refs": [
+        "code_quality_review.json"
+      ],
+      "status": "completed",
+      "step_id": "quality"
+    },
+    {
+      "evidence_refs": [
+        "documentation-impact.json"
+      ],
+      "status": "completed",
+      "step_id": "documentation"
+    }
+  ],
+  "workflow_version": "0.1.0"
+}

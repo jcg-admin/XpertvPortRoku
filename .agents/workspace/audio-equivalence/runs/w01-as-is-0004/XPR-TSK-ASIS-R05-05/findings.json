@@ -1,0 +1,879 @@
+{
+  "task": "XPR-TSK-ASIS-R05-05",
+  "findings": [
+    {
+      "id": "unknown_vs_empty",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Desconocido, retenido y vacío son estados diferentes.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "reused_pid",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "PID reutilizado por otro propietario no acredita identidad de pista.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "reordered_ordinal",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Ordinal constante puede apuntar a PID diferente.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "repeated_language",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Mismo idioma no implica misma selección.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "manual_preference",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Preferencia manual no es selección confirmada; desaparición y reaparición.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "direct_return",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Retorno directo invalida inventario conservando preferencia.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "historical_desktop_six",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "El registro histórico muestra seis salidas; no audio Roku.",
+      "expected": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "observed": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_pid_ordinal_language",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "PID, ordinal e idioma iguales no acreditan identidad entre propietarios.",
+      "expected": {
+        "same_track": false
+      },
+      "observed": {
+        "same_track": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "stale_producer_inventory_event",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "El evento de A retirado no modifica el inventario retenido bajo B.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "observed_empty_vs_unknown",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Inventario desconocido y observado vacío no equivalen.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "preference_without_confirmed_selection",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Preferencia solicitada puede cambiar sin selección observada.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 2,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 2,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_preference_as_selection",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Una preferencia no negativa no acredita selección confirmada.",
+      "expected": {
+        "selection_confirmed": false
+      },
+      "observed": {
+        "selection_confirmed": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    }
+  ],
+  "semantic_refs": [
+    "SEM-01",
+    "SEM-02",
+    "SEM-03"
+  ],
+  "state": "awaiting_review"
+}

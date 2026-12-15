@@ -1,0 +1,66 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/bridge.rst",
+      "preimage_sha256": "be5e5dba412151342bfb5516f190c466148d36f73c5f5d591a0adcc79eb1156f",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage_sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/network.rst",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/pipes.rst",
+      "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "path": "doc/architecture/session-race.rst",
+      "postimage_sha256": "bfcffd4b0f7d6a6c69a73aa82dfb064ebdf259c7b81aaa045661741fb3450ca4",
+      "preimage_sha256": "24d64f9d5b5b6f6de622c620e7209e35a794fffbec405aea8f83b1bf22df6d9b",
+      "reason": "Registrar migración aislada y límites."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "reason": "Concentrar propuesta en doc/architecture/session-race.rst; sin nueva evidencia funcional para este destino."
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D02-05"
+}

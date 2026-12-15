@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout_sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+  "preexecution": {
+    "task": "XPR-TSK-ASIS-R01-05",
+    "prefix": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/",
+    "module": "test_hls_instance_identity.py",
+    "code_sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+    "fixtures_sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+    "historical_count": 7,
+    "new_count": 4,
+    "historical_cases_exact": true
+  }
+}

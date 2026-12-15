@@ -1,0 +1,80 @@
+{
+  "task": "XPR-TSK-ASIS-R02-05",
+  "predecessor": {
+    "task": "XPR-TSK-ASIS-R02-04",
+    "file": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test_oracles.py",
+    "sha256": "0b1d1ce309b1f96f355bbfd7a9f68977bf7a871c3d5a9255a04cc2b8a2224d10",
+    "fixtures_sha256": "b7259d5d6e9ea4b95746318e11473fd39ec67e723f4f4b5e5a94a0479e880283",
+    "results_sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9"
+  },
+  "source_revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+  "old_fixture_sha256": "b7259d5d6e9ea4b95746318e11473fd39ec67e723f4f4b5e5a94a0479e880283",
+  "old_results_sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+  "new_fixture_sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+  "new_results_sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+  "historical_cases_exact": true,
+  "comparison": [
+    {
+      "id": "captured_host",
+      "expected_equal": true,
+      "observed_equal": true,
+      "verdict_equal": true,
+      "whole_row_equal": true
+    },
+    {
+      "id": "missing_host",
+      "expected_equal": true,
+      "observed_equal": true,
+      "verdict_equal": true,
+      "whole_row_equal": true
+    },
+    {
+      "id": "retire_without_sid",
+      "expected_equal": true,
+      "observed_equal": true,
+      "verdict_equal": true,
+      "whole_row_equal": true
+    },
+    {
+      "id": "late_result",
+      "expected_equal": true,
+      "observed_equal": true,
+      "verdict_equal": true,
+      "whole_row_equal": true
+    },
+    {
+      "id": "foreign_playing",
+      "expected_equal": true,
+      "observed_equal": true,
+      "verdict_equal": true,
+      "whole_row_equal": true
+    },
+    {
+      "id": "missing_both_hosts",
+      "expected_equal": true,
+      "observed_equal": true,
+      "verdict_equal": true,
+      "whole_row_equal": true
+    },
+    {
+      "id": "NEG_sid_only",
+      "expected_equal": true,
+      "observed_equal": true,
+      "verdict_equal": true,
+      "whole_row_equal": true
+    },
+    {
+      "id": "NEG_http_only",
+      "expected_equal": true,
+      "observed_equal": true,
+      "verdict_equal": true,
+      "whole_row_equal": true
+    }
+  ],
+  "scope": "Equivalencia semántica de las filas de los 37 casos, no igualdad binaria del archivo ampliado ni equivalencia funcional nativa.",
+  "runtime": "3.13.5",
+  "dependencies": "Biblioteca estándar de Python; no dependencia entre tareas.",
+  "regression_count": 8,
+  "additional_count": 4,
+  "preserved": true
+}

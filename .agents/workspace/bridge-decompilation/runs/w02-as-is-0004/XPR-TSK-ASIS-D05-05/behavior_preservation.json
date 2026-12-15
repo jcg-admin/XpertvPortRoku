@@ -1,0 +1,55 @@
+{
+  "commands": [
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/tests/replay_callback_queue_and_resource_closure.py",
+      ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/fixtures.json",
+      "red"
+    ],
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/tests/replay_callback_queue_and_resource_closure.py",
+      ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/fixtures.json",
+      "green"
+    ]
+  ],
+  "control_results": {
+    "negative": {
+      "missing target": true,
+      "stale source path": true,
+      "target collision": true,
+      "target digest mismatch": true
+    },
+    "positive": 17
+  },
+  "expectations_modified": false,
+  "fixture_sha256": "081ffee982518b048664c800ca223cf50666cf39e60d3c41692f32fb41543d3a",
+  "historical_model_sha256": "b416408115f666d0f28ee09d56eac2877e62e713c5798eeb1c71d075b94e148e",
+  "historical_runner_sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+  "python": "3.13.5",
+  "results": {
+    "green": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "9eedf1e7a596551d42bce006b21d0fa0484b2e4b07d97fd1eaeb90d8193c360b",
+      "passed": 8,
+      "return_code": 0,
+      "successor_sha256": "9eedf1e7a596551d42bce006b21d0fa0484b2e4b07d97fd1eaeb90d8193c360b",
+      "total": 8
+    },
+    "red": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "7f76855a8f537e7b7c746c6f04ddb1262c311cfa49f1d70f2b99418a79a412a7",
+      "passed": 3,
+      "return_code": 1,
+      "successor_sha256": "7f76855a8f537e7b7c746c6f04ddb1262c311cfa49f1d70f2b99418a79a412a7",
+      "total": 8
+    }
+  },
+  "source_task": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04",
+  "successor_function": "evaluate_callback_queue",
+  "successor_model": "callback_queue_and_resource_closure"
+}

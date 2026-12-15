@@ -1,0 +1,26 @@
+{
+  "finding": "Se materializaron 35 renombres exactos R100 en laboratorio y se conservaron 1 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 83 casos por modo sin alterar expectativas. Se mantienen 164 métodos, 130 L5, 34 L6, 27 prioridades, nueve arneses insuficientes y 17 reservas nativas.",
+  "held_paths": [
+    {
+      "consumer_count": 16,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "4d804041764be2355c1d2f67c3cf55f6316e0d45",
+        "sha256": "5f8a7b85bedbdc2e64e9bb6ddf2cab1f18221b92dfabb320f3f0dcbb3117c8b8",
+        "size": 3005
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Equivalencia, arneses y perfiles históricos",
+      "reason": "material no publicable .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/NativeLifecycleProbe.cs",
+      "source": "research/worker02/inc-0006/NativeLifecycleProbe.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    }
+  ],
+  "limits": [
+    "No se modifica código productivo ni consumidores históricos.",
+    "El filtro no adjudica publicación.",
+    "No se acredita cierre dinámico ni equivalencia funcional."
+  ],
+  "task": "XPR-TSK-ASIS-D01-05"
+}

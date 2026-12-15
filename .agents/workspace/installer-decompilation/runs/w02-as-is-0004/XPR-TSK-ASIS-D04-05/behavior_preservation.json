@@ -1,0 +1,55 @@
+{
+  "commands": [
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/replay_package_authority_and_effects.py",
+      ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/fixtures.json",
+      "red"
+    ],
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/replay_package_authority_and_effects.py",
+      ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/fixtures.json",
+      "green"
+    ]
+  ],
+  "control_results": {
+    "negative": {
+      "missing target": true,
+      "stale source path": true,
+      "target collision": true,
+      "target digest mismatch": true
+    },
+    "positive": 59
+  },
+  "expectations_modified": false,
+  "fixture_sha256": "70e9db0cc116e4c8105b6d8a81b3de99be9f09c3f775b8ae2a8720cc43ffc453",
+  "historical_model_sha256": "7105ec83b08bb2a399997ef6f659374eb12c3acfa92d52c8ae629a13d629c3e9",
+  "historical_runner_sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+  "python": "3.13.5",
+  "results": {
+    "green": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+      "passed": 18,
+      "return_code": 0,
+      "successor_sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+      "total": 18
+    },
+    "red": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+      "passed": 11,
+      "return_code": 1,
+      "successor_sha256": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+      "total": 18
+    }
+  },
+  "source_task": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04",
+  "successor_function": "evaluate_package_effect",
+  "successor_model": "package_authority_and_effects"
+}

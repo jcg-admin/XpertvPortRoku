@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout_sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+  "preexecution": {
+    "task": "XPR-TSK-ASIS-R02-05",
+    "prefix": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/",
+    "module": "test_playback_session_correlation.py",
+    "code_sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+    "fixtures_sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+    "historical_count": 8,
+    "new_count": 4,
+    "historical_cases_exact": true
+  }
+}

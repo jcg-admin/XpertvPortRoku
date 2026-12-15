@@ -1,0 +1,9 @@
+{
+  "negative": {
+    "missing target": true,
+    "stale source path": true,
+    "target collision": true,
+    "target digest mismatch": true
+  },
+  "positive": 59
+}

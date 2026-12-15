@@ -1,0 +1,471 @@
+{
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "historical_files_preserved": [
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/documentation-impact.json",
+      "sha256": "bfc03b727c2534541992238b95429a4174c09e5abd052ce610a34c7199b16865"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/evidence.json",
+      "sha256": "987385bec0ba439be93d51c4dec4ae74474e150a70e39e0bf4cda5ee1a960249"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/execution-state.json",
+      "sha256": "82be898a7497e1375266c6059aafd90c7691996fc988fabfa316340dae655aad"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/findings.json",
+      "sha256": "98b3bda050cb703c58e28a99fe209900469a472a4db597ac5ab7a28dfcb5db60"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/fixtures.json",
+      "sha256": "081ffee982518b048664c800ca223cf50666cf39e60d3c41692f32fb41543d3a"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/manifest.json",
+      "sha256": "fce72f237728c0fb02080ea70a02291d5699606616b215513146222be6731b44"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/proposal.diff",
+      "sha256": "6f86a74da7b608cd7cf2917f0e5372a1afd897d33e817cc804aea05bb16403e0"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/qualification.rst",
+      "sha256": "b531bd5f25db740a205444b056986590167038545f7dbfaecc9a048d48d379fc"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/synthetic-cases.json",
+      "sha256": "75b9262184a56d13d8e4a55f1aca75e34cc0b9ab6d1351b174468c974f5a9dab"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/green.json",
+      "sha256": "9eedf1e7a596551d42bce006b21d0fa0484b2e4b07d97fd1eaeb90d8193c360b"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/iteration1-fixtures.json",
+      "sha256": "bddfe9ce3ddcb9dbf5056ea71dbb77111753a06c77d6b16dfa4609604cc2b2b9"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/iteration1-green.json",
+      "sha256": "1a9a7e1643e77cb020c146e5229b798a640f0e772ce55688fc166e2e2970489d"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/iteration1-models.py",
+      "sha256": "483a7d9e662bcbab810776acf0e23eee0965e50dd76810a18b24f3fcdf652285"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/iteration1-red.json",
+      "sha256": "99de2724eac42e70049dd62a34fc509c3b5d51c5b02712986b37e4025f0a7227"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/models.py",
+      "sha256": "b416408115f666d0f28ee09d56eac2877e62e713c5798eeb1c71d075b94e148e"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/red.json",
+      "sha256": "7f76855a8f537e7b7c746c6f04ddb1262c311cfa49f1d70f2b99418a79a412a7"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/run_cases.py",
+      "sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/verification.json",
+      "sha256": "2301e507decb07cc416280ba9a9496f03ca7836b6aa7b8d1a0be32e5d7f44fe5"
+    }
+  ],
+  "new_migration_scope": [
+    {
+      "consumer_count": 16,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/audit.py",
+      "destination_identity": {
+        "git_blob": "e01e98a6f2b956626d0e098e476480389c5833d5",
+        "sha256": "39d814a5cc53d20ec37afeddf2ab39ebedee53adb36f29b5381612efc0a3a134",
+        "size": 6186
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e01e98a6f2b956626d0e098e476480389c5833d5",
+        "sha256": "39d814a5cc53d20ec37afeddf2ab39ebedee53adb36f29b5381612efc0a3a134",
+        "size": 6186
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/audit.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 16,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/desktop_lifecycle.puml",
+      "destination_identity": {
+        "git_blob": "5ee578b29efb3024a8f7983501ea76dd92b3fa69",
+        "sha256": "6d65fa2140c945e5a236e85f1d6db2ce07b8e2faf3acc1e1011514f2a2922405",
+        "size": 863
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "5ee578b29efb3024a8f7983501ea76dd92b3fa69",
+        "sha256": "6d65fa2140c945e5a236e85f1d6db2ce07b8e2faf3acc1e1011514f2a2922405",
+        "size": 863
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/desktop_lifecycle.puml",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 23,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+        "size": 3474
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": "material no publicable .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/NativeListenerProbe.cs",
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 11,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/build-continuity.json",
+      "destination_identity": {
+        "git_blob": "57f5a8f0049fc157708a2fb182b2d924aa2f606e",
+        "sha256": "05839f142bea3f57206f62ff5f7cba7fb33db82e790b5533016b9a0738206617",
+        "size": 1232
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "57f5a8f0049fc157708a2fb182b2d924aa2f606e",
+        "sha256": "05839f142bea3f57206f62ff5f7cba7fb33db82e790b5533016b9a0738206617",
+        "size": 1232
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/build-continuity.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 11,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/final-tests.log",
+      "destination_identity": {
+        "git_blob": "e2e8bcc9808386e24a91a0f9c1869355af1b5323",
+        "sha256": "d91b8948b3a0ae96e454205cb79031060b4bda5fd92ee7abf707057f4f0df031",
+        "size": 809
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e2e8bcc9808386e24a91a0f9c1869355af1b5323",
+        "sha256": "d91b8948b3a0ae96e454205cb79031060b4bda5fd92ee7abf707057f4f0df031",
+        "size": 809
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/final-tests.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 12,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/green.log",
+      "destination_identity": {
+        "git_blob": "ae325f38692cd20be7e828c3a44606f0ba782fd7",
+        "sha256": "17dbd0ca8ec99fbe554ebafa5f74c671be252be1f8496e3659c5663f6049843a",
+        "size": 727
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "ae325f38692cd20be7e828c3a44606f0ba782fd7",
+        "sha256": "17dbd0ca8ec99fbe554ebafa5f74c671be252be1f8496e3659c5663f6049843a",
+        "size": 727
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/green.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 11,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/integrated-recovery.json",
+      "destination_identity": {
+        "git_blob": "98b6e80269f0ec3777b7f7e7fa70b4a3e48e53d2",
+        "sha256": "838af840ea6e7dd0582d5f96d61ace918389676b297d64e4874b98e661035ff3",
+        "size": 477
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "98b6e80269f0ec3777b7f7e7fa70b4a3e48e53d2",
+        "sha256": "838af840ea6e7dd0582d5f96d61ace918389676b297d64e4874b98e661035ff3",
+        "size": 477
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/integrated-recovery.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 11,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/listener-generation.json",
+      "destination_identity": {
+        "git_blob": "bfa20bc52c6ad66a43a8fa079d81d586ad3a4798",
+        "sha256": "1eaeace6a66dda7494d4638c86457edea9ef5bab87e7b2d816936dd01ec51968",
+        "size": 649
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "bfa20bc52c6ad66a43a8fa079d81d586ad3a4798",
+        "sha256": "1eaeace6a66dda7494d4638c86457edea9ef5bab87e7b2d816936dd01ec51968",
+        "size": 649
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/listener-generation.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 17,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json",
+      "destination_identity": {
+        "git_blob": "794178d693b4579b6f5afc429f39d8f435e02571",
+        "sha256": "23f0d27aa9832a23ee61c44129404e378377a2f774891dd5cc39b68b6304a107",
+        "size": 7997
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "794178d693b4579b6f5afc429f39d8f435e02571",
+        "sha256": "23f0d27aa9832a23ee61c44129404e378377a2f774891dd5cc39b68b6304a107",
+        "size": 7997
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/method-gap-addendum.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 20,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+      "destination_identity": {
+        "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+        "size": 3198
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+        "size": 3198
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 11,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+      "destination_identity": {
+        "git_blob": "a93be7a766d96665854a7ed004cf43eb4a397589",
+        "sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+        "size": 1587
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "a93be7a766d96665854a7ed004cf43eb4a397589",
+        "sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+        "size": 1587
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/prepare_listener.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 12,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/red.log",
+      "destination_identity": {
+        "git_blob": "de4c274b4f7d8fe342ea1835171d9f82b9552291",
+        "sha256": "b96cc7ee5014173c2a777539e7df40e847965fe882e1857b2a802da26ca386f4",
+        "size": 5697
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "de4c274b4f7d8fe342ea1835171d9f82b9552291",
+        "sha256": "b96cc7ee5014173c2a777539e7df40e847965fe882e1857b2a802da26ca386f4",
+        "size": 5697
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/red.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 12,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "destination_identity": {
+        "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+        "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+        "size": 4256
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+        "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+        "size": 4256
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/test_output_contract.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 11,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/workspace-proposal.json",
+      "destination_identity": {
+        "git_blob": "6653a4b3de2a14080f2c4bae6a9e1bfc2d21ce15",
+        "sha256": "dfee3af4dd67e47f8b37eccd8c168a1a025f54cdf39b2899b414d612743de992",
+        "size": 838
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "6653a4b3de2a14080f2c4bae6a9e1bfc2d21ce15",
+        "sha256": "dfee3af4dd67e47f8b37eccd8c168a1a025f54cdf39b2899b414d612743de992",
+        "size": 838
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inc-0011/workspace-proposal.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 15,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+      "destination_identity": {
+        "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+        "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+        "size": 4413
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+        "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+        "size": 4413
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/inspect_pe.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 18,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/pending_sid.puml",
+      "destination_identity": {
+        "git_blob": "6a67437f8c052830f8f0b920be3cdf4fef60246f",
+        "sha256": "13440b6df7337a5a72ed5c326f3be3af3cae639f357dbe407b35b750398cf11b",
+        "size": 786
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "6a67437f8c052830f8f0b920be3cdf4fef60246f",
+        "sha256": "13440b6df7337a5a72ed5c326f3be3af3cae639f357dbe407b35b750398cf11b",
+        "size": 786
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/pending_sid.puml",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 17,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/test_contracts.py",
+      "destination_identity": {
+        "git_blob": "4687e214187bc0fd1106fa076684a2615de2731e",
+        "sha256": "41fa6620a8c10b76c72e321c7efba781419c78cd6c81a0b93c6b392313af54d1",
+        "size": 12969
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "4687e214187bc0fd1106fa076684a2615de2731e",
+        "sha256": "41fa6620a8c10b76c72e321c7efba781419c78cd6c81a0b93c6b392313af54d1",
+        "size": 12969
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/test_contracts.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 18,
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/windows-native.rst",
+      "destination_identity": {
+        "git_blob": "da38a413bad1bfa6e0b34f273f244163652e4795",
+        "sha256": "0165734d3e00a32760bc0998650a12ba5de6723f945b905cfdb22941c48f0dae",
+        "size": 3090
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "da38a413bad1bfa6e0b34f273f244163652e4795",
+        "sha256": "0165734d3e00a32760bc0998650a12ba5de6723f945b905cfdb22941c48f0dae",
+        "size": 3090
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de recursos y cualificación STA",
+      "reason": null,
+      "source": "research/worker02/windows-native.rst",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    }
+  ],
+  "references_preserved": [
+    {
+      "identity": {
+        "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+        "size": 3198
+      },
+      "resolution": "Propuesta de localizador exacto; no ejecuta consumidor ni cambia su fuente.",
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "target": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py"
+    },
+    {
+      "identity": {
+        "git_blob": "794178d693b4579b6f5afc429f39d8f435e02571",
+        "sha256": "23f0d27aa9832a23ee61c44129404e378377a2f774891dd5cc39b68b6304a107",
+        "size": 7997
+      },
+      "resolution": "Propuesta de localizador exacto; no ejecuta consumidor ni cambia su fuente.",
+      "source": "research/worker02/inc-0011/method-gap-addendum.json",
+      "target": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json"
+    }
+  ],
+  "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1",
+  "source_to_successor": [
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/models.py",
+      "sha256": "e1db4a3c31135b5183c956e2ba34d73b75a738fb1626714c508c2a3102163062",
+      "successor": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/tests/callback_queue_and_resource_closure.py"
+    },
+    {
+      "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/tests/run_cases.py",
+      "sha256": "185fb3e9ab184144b6da0f3e84db43face3a958fa43b00a1dfabe6db5b5e7881",
+      "successor": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/tests/replay_callback_queue_and_resource_closure.py"
+    }
+  ],
+  "worker_parent": "59300fc3608cd3dd48c30d25609aaf7dc248ff73"
+}

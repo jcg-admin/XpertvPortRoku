@@ -1,0 +1,1052 @@
+{
+  "task": "XPR-TSK-ASIS-R02-05",
+  "source_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+  "authenticated_sources": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "TryStartVodViaBridge",
+      "lines": [
+        790,
+        826
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "745906e7620b79334bdbccba7724486ffac3a03f2c1ed6c09a308386306f085f",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnBridgeSessionResult",
+      "lines": [
+        827,
+        850
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7248d7dd5eebdd01bc1cbb4fd912cd4d237ea0cb2c2ffa3218b8cbc124ecb870",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+      "symbol": "RunBridgeTask",
+      "lines": [
+        5,
+        130
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+      "source_sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+      "routine_sha256": "f6a6cac81b920d30587c996b312104d3f1564b194b026b6a4a4ac58121214aca",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "RetireVodSelection",
+      "lines": [
+        772,
+        789
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "1ad9744918e2b764fe8205548234a764219a90827926983376582b8c5d5674dd",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopPcBridge",
+      "lines": [
+        851,
+        865
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "f0118741b53e8f6f187fb314260f17ff7dce62cc3bdcd25a4c593fa9f31bc3fd",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "SwitchVodVariantByIndex",
+      "lines": [
+        2557,
+        2580
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7475b19e7f8af56bbf736f4ae2cd6e8b6f3e9a7be815c1f2f24dcfa6a4ee11c8",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnVideoState",
+      "lines": [
+        1851,
+        1947
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "bcc78fa5bd987d3685d7653684f22a13dead47117bc15d224dd0a69d1edfe69d",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "TryNextVodVariant",
+      "lines": [
+        1079,
+        1103
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "514a583178b17f7961598000fbcf0e57afa0aacf9e47aa9b481e471e00ea4883",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnVodFallbackTimer",
+      "lines": [
+        1104,
+        1110
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "87778d12a2d3ae8ad6bee4b136557470c683e104392ca45df60e899169ab85eb",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "LaunchVodStream",
+      "lines": [
+        935,
+        972
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "17fcd2b7c56743df093664dc9db344e8bd29139cebdc675364305ade2cf12758",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnControlChanged",
+      "lines": [
+        2017,
+        2058
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "ee5e66b029b64483060ca5f379bdee188020f0012539821ee4984e2ec4bdad21",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    }
+  ],
+  "historical_evidence": [
+    {
+      "id": "BR-B1",
+      "path": "research/worker01/inc-0018/p5-p7/result.json",
+      "selector": "RKU-01-B1",
+      "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+      "bytes": 3757,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        161
+      ]
+    },
+    {
+      "id": "BR-B2",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "RKU-01-B2; F13",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        173
+      ]
+    },
+    {
+      "id": "BR-B3",
+      "path": "research/worker01/inc-0020/result.json",
+      "selector": "B3, F17",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+      "bytes": 4885,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        209
+      ]
+    },
+    {
+      "id": "SEM-MODEL",
+      "path": "research/worker01/inc-0020/model-result.json",
+      "selector": "efecto admitido frente a finalizado",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "02f6cb0cf082ef6da91873a4eb865eee6a9bec12eb7e0492a83aae454094aa10",
+      "bytes": 1806,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        85
+      ]
+    },
+    {
+      "id": "SEEK-S",
+      "path": "research/worker01/inc-0017/qualification-results.json",
+      "selector": "S1–S4, F01/F02",
+      "revision": "cca24c246f7980c19be9d64c715532a2c3b07893",
+      "sha256": "2ac7d4a4023c05cb1690b8cf5d91bccda405e903949c27855038cd3f38d5a319",
+      "bytes": 17924,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        735
+      ]
+    }
+  ],
+  "case_trace": [
+    {
+      "case": "captured_host",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "STOP usa host capturado aunque la configuración cambie.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          6,
+          33
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          6,
+          39
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult",
+        "RetireVodSelection",
+        "StopPcBridge",
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        "lines": [
+          6,
+          39
+        ]
+      }
+    },
+    {
+      "case": "missing_host",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Sin host capturado usa configuración, sin ambos no pide STOP.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          34,
+          61
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          40,
+          73
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult",
+        "RetireVodSelection",
+        "StopPcBridge",
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        "lines": [
+          40,
+          73
+        ]
+      }
+    },
+    {
+      "case": "retire_without_sid",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Retirar sin SID solicita STOP local, no remoto.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          62,
+          81
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          74,
+          95
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult",
+        "RetireVodSelection",
+        "StopPcBridge",
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        "lines": [
+          74,
+          95
+        ]
+      }
+    },
+    {
+      "case": "late_result",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Resultado positivo en cola después del retiro no admite efecto.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          82,
+          125
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          96,
+          145
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult",
+        "RetireVodSelection",
+        "StopPcBridge",
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        "lines": [
+          96,
+          145
+        ]
+      }
+    },
+    {
+      "case": "foreign_playing",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Playing ajeno inyectado consume seek del video actual; hipótesis acotada.",
+      "expected": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          126,
+          152
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          146,
+          175
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult",
+        "RetireVodSelection",
+        "StopPcBridge",
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        "lines": [
+          146,
+          175
+        ]
+      }
+    },
+    {
+      "case": "missing_both_hosts",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Sin destinos no hay solicitud remota pese al SID.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          153,
+          174
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          176,
+          197
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult",
+        "RetireVodSelection",
+        "StopPcBridge",
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        "lines": [
+          176,
+          197
+        ]
+      }
+    },
+    {
+      "case": "NEG_sid_only",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "SID idéntico no prueba propietario vigente.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          175,
+          199
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          198,
+          209
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult",
+        "RetireVodSelection",
+        "StopPcBridge",
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        "lines": [
+          198,
+          209
+        ]
+      }
+    },
+    {
+      "case": "NEG_http_only",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "HTTP 200 histórico no acredita vigencia.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          200,
+          224
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          210,
+          221
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult",
+        "RetireVodSelection",
+        "StopPcBridge",
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R02-04/test-results.json",
+        "sha256": "efd6b06f842bfca92d4babb3ef060c14c010a313b9352efdb87634acd07cd2e9",
+        "lines": [
+          210,
+          221
+        ]
+      }
+    },
+    {
+      "case": "current_owner_current_generation",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Nodo y generación vigentes admiten el resultado del modelo.",
+      "expected": {
+        "requests": [],
+        "effects": [
+          "synthetic-B"
+        ],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 8,
+            "owner": "A",
+            "admitted": true
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [
+          "synthetic-B"
+        ],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 8,
+            "owner": "A",
+            "admitted": true
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          225,
+          262
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          222,
+          263
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "same_owner_stale_generation",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Mismo nodo con generación retirada no admite el resultado.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 7,
+            "owner": "A",
+            "admitted": false
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 7,
+            "owner": "A",
+            "admitted": false
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          263,
+          298
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          264,
+          301
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "repeated_foreign_playing_without_pending_seek",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Dos eventos ajenos sin seek pendiente no escriben seek en el modelo.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          299,
+          326
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          302,
+          323
+        ]
+      },
+      "source_locators": [
+        "OnVideoState"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "NEG_owner_without_generation",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Sólo el nodo no garantiza vigencia de la generación.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+        "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5",
+        "lines": [
+          327,
+          351
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39",
+        "lines": [
+          324,
+          335
+        ]
+      },
+      "source_locators": [
+        "OnBridgeSessionResult"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    }
+  ],
+  "negative_semantic_comparison": {
+    "case": "NEG_owner_without_generation",
+    "field": "admitted",
+    "positive_case": "same_owner_stale_generation",
+    "correct_projection": false,
+    "expected": false,
+    "observed": true,
+    "same_semantic_field": true,
+    "note": "La proyección correcta se obtiene de un caso positivo ya ejecutado; el control negativo compara exactamente la misma propiedad, sin atribuir ejecución nativa."
+  },
+  "limits": "Las nuevas confirmaciones, testigos, entidades y eventos son entradas hipotéticas. Los rangos de código autentican las fronteras inspeccionadas; no validan causalidad o finalización real."
+}

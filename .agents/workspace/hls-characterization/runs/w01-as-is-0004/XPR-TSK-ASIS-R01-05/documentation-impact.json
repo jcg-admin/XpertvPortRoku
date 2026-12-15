@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-R01-05",
+  "destinations": [
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/quality/experiments/windows-hls.rst."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba."
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/quality/experiments/windows-hls.rst."
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/quality/experiments/windows-hls.rst."
+    },
+    {
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage_sha256": "fc6faaeb845f6ea51c146ade3af264b83f10a3c2496b3ac357685fd4d3667227",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "PATCH_PROPOSED",
+      "proposal": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/proposal.diff",
+      "postimage_sha256": "3fbca0e1c62062af36c256030c74dc2ff70de07507004a915e43042c79573e54",
+      "reason": "Registra resultados nuevos y preservación del comportamiento sin modificar fuente ni política."
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/quality/experiments/windows-hls.rst."
+    }
+  ],
+  "shared_documents_modified": false
+}

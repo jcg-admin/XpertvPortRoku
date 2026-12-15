@@ -1,0 +1,21 @@
+diff --git a/doc/architecture/duration.rst b/doc/architecture/duration.rst
+--- a/doc/architecture/duration.rst
++++ b/doc/architecture/duration.rst
+@@ -192,3 +192,17 @@
+ El resultado corresponde únicamente al modelo sintético y sus oráculos.
+ No constituye aceptación funcional, ejecución nativa ni modificación de
+ interfaces o políticas. Los productos están pendientes de revisión.
++
++
++Normalización y trazabilidad del modelo aislado
++------------------------------------------------------
++
++Valores ETag débiles iguales y tamaño igual no prueban identidad. Tres secuencias con los mismos extremos estiman 93 segundos; una es estrictamente monótona y las otras no. El modelo no valida HTTP ni continuidad PTS completa.
++
++La regresión de casos históricos conserva sus expectativas, observaciones y
++veredictos. Los nuevos casos corresponden a MODEL_ORACLE_ONLY. No acreditan
++conformidad funcional, causalidad nativa ni una política aprobada.
++
++Evidencia candidata: ``XPR-TSK-ASIS-R04-05`` (ASIS-0004),
++``behavior_preservation.json`` y ``source_traceability.json`` en su
++prefijo contractual.

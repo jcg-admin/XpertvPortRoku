@@ -1,0 +1,41 @@
+{
+  "finding": "Se materializaron 40 renombres exactos R100 en laboratorio y se conservaron 2 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 18 casos por modo sin alterar expectativas. Se reprodujo el piloto de 21 rutas; reconcile.py y test_callback_preparation.py conservan impedimentos concretos de topología.",
+  "held_paths": [
+    {
+      "consumer_count": 19,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+        "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+        "size": 7194
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de sesión y callbacks",
+      "reason": "material no publicable .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/NativeCallbackProbe.cs",
+      "source": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 19,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+        "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+        "size": 2031
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de sesión y callbacks",
+      "reason": "material no publicable .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/NativeEntryProbe.cs",
+      "source": "research/worker02/inc-0012/NativeEntryProbe.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    }
+  ],
+  "limits": [
+    "No se modifica código productivo ni consumidores históricos.",
+    "El filtro no adjudica publicación.",
+    "No se acredita cierre dinámico ni equivalencia funcional."
+  ],
+  "task": "XPR-TSK-ASIS-D02-05"
+}

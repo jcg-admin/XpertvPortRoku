@@ -1,0 +1,256 @@
+diff --git a/research/worker02/inc-0010/resource-conformance.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-conformance.json
+similarity index 100%
+rename from research/worker02/inc-0010/resource-conformance.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-conformance.json
+diff --git a/research/worker02/inc-0010/resource-tests.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-tests.log
+similarity index 100%
+rename from research/worker02/inc-0010/resource-tests.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-tests.log
+diff --git a/research/worker02/inc-0010/resource_contract.py b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py
+similarity index 100%
+rename from research/worker02/inc-0010/resource_contract.py
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py
+diff --git a/research/worker02/inc-0010/test_resource_contract.py b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/test_resource_contract.py
+similarity index 100%
+rename from research/worker02/inc-0010/test_resource_contract.py
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/test_resource_contract.py
+diff --git a/research/worker02/inc-0010/w01-intake.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/w01-intake.json
+similarity index 100%
+rename from research/worker02/inc-0010/w01-intake.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/w01-intake.json
+diff --git a/research/worker02/inc-0013/Bridge-diagnostic-1-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-diagnostic-1-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-csc.log
+diff --git a/research/worker02/inc-0013/Bridge-diagnostic-1-evaluation.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-evaluation.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-diagnostic-1-evaluation.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-evaluation.log
+diff --git a/research/worker02/inc-0013/Bridge-diagnostic-1-restore.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-restore.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-diagnostic-1-restore.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-restore.log
+diff --git a/research/worker02/inc-0013/Bridge-diagnostic-2-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-diagnostic-2-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-csc.log
+diff --git a/research/worker02/inc-0013/Bridge-diagnostic-2-restore.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-restore.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-diagnostic-2-restore.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-restore.log
+diff --git a/research/worker02/inc-0013/Bridge-optimized-1-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-optimized-1-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-csc.log
+diff --git a/research/worker02/inc-0013/Bridge-optimized-1-evaluation.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-evaluation.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-optimized-1-evaluation.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-evaluation.log
+diff --git a/research/worker02/inc-0013/Bridge-optimized-1-restore.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-restore.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-optimized-1-restore.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-restore.log
+diff --git a/research/worker02/inc-0013/Bridge-optimized-2-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-optimized-2-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-csc.log
+diff --git a/research/worker02/inc-0013/Bridge-optimized-2-restore.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-restore.log
+similarity index 100%
+rename from research/worker02/inc-0013/Bridge-optimized-2-restore.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-restore.log
+diff --git a/research/worker02/inc-0013/Installer-diagnostic-1-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-diagnostic-1-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-csc.log
+diff --git a/research/worker02/inc-0013/Installer-diagnostic-1-evaluation.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-evaluation.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-diagnostic-1-evaluation.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-evaluation.log
+diff --git a/research/worker02/inc-0013/Installer-diagnostic-1-restore.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-restore.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-diagnostic-1-restore.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-restore.log
+diff --git a/research/worker02/inc-0013/Installer-diagnostic-2-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-diagnostic-2-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-csc.log
+diff --git a/research/worker02/inc-0013/Installer-diagnostic-2-restore.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-restore.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-diagnostic-2-restore.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-restore.log
+diff --git a/research/worker02/inc-0013/Installer-optimized-1-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-optimized-1-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-csc.log
+diff --git a/research/worker02/inc-0013/Installer-optimized-1-evaluation.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-evaluation.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-optimized-1-evaluation.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-evaluation.log
+diff --git a/research/worker02/inc-0013/Installer-optimized-1-restore.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-restore.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-optimized-1-restore.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-restore.log
+diff --git a/research/worker02/inc-0013/Installer-optimized-2-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-optimized-2-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-csc.log
+diff --git a/research/worker02/inc-0013/Installer-optimized-2-restore.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-restore.log
+similarity index 100%
+rename from research/worker02/inc-0013/Installer-optimized-2-restore.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-restore.log
+diff --git a/research/worker02/inc-0013/NativeCallbackProbe-compile.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeCallbackProbe-compile.log
+similarity index 100%
+rename from research/worker02/inc-0013/NativeCallbackProbe-compile.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeCallbackProbe-compile.log
+diff --git a/research/worker02/inc-0013/NativeEntryProbe-compile.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeEntryProbe-compile.log
+similarity index 100%
+rename from research/worker02/inc-0013/NativeEntryProbe-compile.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeEntryProbe-compile.log
+diff --git a/research/worker02/inc-0013/NativeLifecycleProbe-compile.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeLifecycleProbe-compile.log
+similarity index 100%
+rename from research/worker02/inc-0013/NativeLifecycleProbe-compile.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeLifecycleProbe-compile.log
+diff --git a/research/worker02/inc-0013/NativeListenerProbe-compile.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeListenerProbe-compile.log
+similarity index 100%
+rename from research/worker02/inc-0013/NativeListenerProbe-compile.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeListenerProbe-compile.log
+diff --git a/research/worker02/inc-0013/NativeOwnerProbe-compile.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeOwnerProbe-compile.log
+similarity index 100%
+rename from research/worker02/inc-0013/NativeOwnerProbe-compile.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeOwnerProbe-compile.log
+diff --git a/research/worker02/inc-0013/abi.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/abi.log
+similarity index 100%
+rename from research/worker02/inc-0013/abi.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/abi.log
+diff --git a/research/worker02/inc-0013/assembly-attributes.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/assembly-attributes.json
+similarity index 100%
+rename from research/worker02/inc-0013/assembly-attributes.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/assembly-attributes.json
+diff --git a/research/worker02/inc-0013/attributes-compile.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/attributes-compile.log
+similarity index 100%
+rename from research/worker02/inc-0013/attributes-compile.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/attributes-compile.log
+diff --git a/research/worker02/inc-0013/bld07.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/bld07.log
+similarity index 100%
+rename from research/worker02/inc-0013/bld07.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/bld07.log
+diff --git a/research/worker02/inc-0013/build-reproduction.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-reproduction.json
+similarity index 100%
+rename from research/worker02/inc-0013/build-reproduction.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-reproduction.json
+diff --git a/research/worker02/inc-0013/build-results.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-results.json
+similarity index 100%
+rename from research/worker02/inc-0013/build-results.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-results.json
+diff --git a/research/worker02/inc-0013/build-run.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-run.log
+similarity index 100%
+rename from research/worker02/inc-0013/build-run.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-run.log
+diff --git a/research/worker02/inc-0013/cil-inventory.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/cil-inventory.json
+similarity index 100%
+rename from research/worker02/inc-0013/cil-inventory.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/cil-inventory.json
+diff --git a/research/worker02/inc-0013/compiler-checksums.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/compiler-checksums.log
+similarity index 100%
+rename from research/worker02/inc-0013/compiler-checksums.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/compiler-checksums.log
+diff --git a/research/worker02/inc-0013/consumer-results.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/consumer-results.json
+similarity index 100%
+rename from research/worker02/inc-0013/consumer-results.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/consumer-results.json
+diff --git a/research/worker02/inc-0013/coord-dotnet-receipt.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/coord-dotnet-receipt.json
+similarity index 100%
+rename from research/worker02/inc-0013/coord-dotnet-receipt.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/coord-dotnet-receipt.json
+diff --git a/research/worker02/inc-0013/directed.exit b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.exit
+similarity index 100%
+rename from research/worker02/inc-0013/directed.exit
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.exit
+diff --git a/research/worker02/inc-0013/directed.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.log
+similarity index 100%
+rename from research/worker02/inc-0013/directed.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.log
+diff --git a/research/worker02/inc-0013/dotnet-info.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/dotnet-info.log
+similarity index 100%
+rename from research/worker02/inc-0013/dotnet-info.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/dotnet-info.log
+diff --git a/research/worker02/inc-0013/evidence-normalization.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/evidence-normalization.json
+similarity index 100%
+rename from research/worker02/inc-0013/evidence-normalization.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/evidence-normalization.json
+diff --git a/research/worker02/inc-0013/execution-scope.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/execution-scope.json
+similarity index 100%
+rename from research/worker02/inc-0013/execution-scope.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/execution-scope.json
+diff --git a/research/worker02/inc-0013/extended.exit b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.exit
+similarity index 100%
+rename from research/worker02/inc-0013/extended.exit
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.exit
+diff --git a/research/worker02/inc-0013/extended.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.log
+similarity index 100%
+rename from research/worker02/inc-0013/extended.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.log
+diff --git a/research/worker02/inc-0013/integrated-recovery.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/integrated-recovery.json
+similarity index 100%
+rename from research/worker02/inc-0013/integrated-recovery.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/integrated-recovery.json
+diff --git a/research/worker02/inc-0013/native-callback-generation.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-callback-generation.json
+similarity index 100%
+rename from research/worker02/inc-0013/native-callback-generation.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-callback-generation.json
+diff --git a/research/worker02/inc-0013/native-compile.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-compile.json
+similarity index 100%
+rename from research/worker02/inc-0013/native-compile.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-compile.json
+diff --git a/research/worker02/inc-0013/native-listener-generation.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-listener-generation.json
+similarity index 100%
+rename from research/worker02/inc-0013/native-listener-generation.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-listener-generation.json
+diff --git a/research/worker02/inc-0013/policy-authority.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/policy-authority.json
+similarity index 100%
+rename from research/worker02/inc-0013/policy-authority.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/policy-authority.json
+diff --git a/research/worker02/inc-0013/private-admission.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/private-admission.json
+similarity index 100%
+rename from research/worker02/inc-0013/private-admission.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/private-admission.json
+diff --git a/research/worker02/inc-0013/probe-build-replay.py b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/probe-build-replay.py
+similarity index 100%
+rename from research/worker02/inc-0013/probe-build-replay.py
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/probe-build-replay.py
+diff --git a/research/worker02/inc-0013/update-csc.exit b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.exit
+similarity index 100%
+rename from research/worker02/inc-0013/update-csc.exit
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.exit
+diff --git a/research/worker02/inc-0013/update-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/update-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.log
+diff --git a/research/worker02/inc-0013/update-generation.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json
+similarity index 100%
+rename from research/worker02/inc-0013/update-generation.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json
+diff --git a/research/worker02/inc-0013/update-initial-csc.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-initial-csc.log
+similarity index 100%
+rename from research/worker02/inc-0013/update-initial-csc.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-initial-csc.log
+diff --git a/research/worker02/inc-0013/update-invocation-incident.txt b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-invocation-incident.txt
+similarity index 100%
+rename from research/worker02/inc-0013/update-invocation-incident.txt
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-invocation-incident.txt
+diff --git a/research/worker02/inc-0013/update-results.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-results.json
+similarity index 100%
+rename from research/worker02/inc-0013/update-results.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-results.json
+diff --git a/research/worker02/inc-0013/update-stderr.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-stderr.log
+similarity index 100%
+rename from research/worker02/inc-0013/update-stderr.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-stderr.log
+diff --git a/research/worker02/inc-0013/update.exit b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update.exit
+similarity index 100%
+rename from research/worker02/inc-0013/update.exit
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update.exit
+diff --git a/research/worker02/inc-0013/workspace-proposal.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/workspace-proposal.json
+similarity index 100%
+rename from research/worker02/inc-0013/workspace-proposal.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/workspace-proposal.json

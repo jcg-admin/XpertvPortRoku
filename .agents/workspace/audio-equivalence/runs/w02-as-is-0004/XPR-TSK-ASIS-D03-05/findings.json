@@ -1,0 +1,26 @@
+{
+  "finding": "Se materializaron 64 renombres exactos R100 en laboratorio y se conservaron 1 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 9 casos por modo sin alterar expectativas. bridge_audio_resources.json conserva identidad del piloto D02. El campo JSON encoder y las variables C# siguen diferenciados. Spike reservado.",
+  "held_paths": [
+    {
+      "consumer_count": 9,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "28a5acb4db346c427c5bdac47dac777d59a919cd",
+        "sha256": "73e1d876b90c7574effcd58595ffd81bdfd316eabebcaeeaba8ef5ff57ac20d3",
+        "size": 2745
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": "material no publicable .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/inspect_attributes.cs",
+      "source": "research/worker02/inc-0013/inspect_attributes.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    }
+  ],
+  "limits": [
+    "No se modifica código productivo ni consumidores históricos.",
+    "El filtro no adjudica publicación.",
+    "No se acredita cierre dinámico ni equivalencia funcional."
+  ],
+  "task": "XPR-TSK-ASIS-D03-05"
+}

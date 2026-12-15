@@ -1,0 +1,21 @@
+diff --git a/doc/architecture/session-race.rst b/doc/architecture/session-race.rst
+--- a/doc/architecture/session-race.rst
++++ b/doc/architecture/session-race.rst
+@@ -324,3 +324,17 @@
+ El resultado corresponde únicamente al modelo sintético y sus oráculos.
+ No constituye aceptación funcional, ejecución nativa ni modificación de
+ interfaces o políticas. Los productos están pendientes de revisión.
++
++
++Normalización y trazabilidad del modelo aislado
++------------------------------------------------------
++
++El sucesor distingue nodo vigente con generación vigente de nodo igual con generación anterior. Dos eventos playing ajenos sin seek pendiente no registran escritura. El clasificador por nodo sin generación falla en el modelo.
++
++La regresión de casos históricos conserva sus expectativas, observaciones y
++veredictos. Los nuevos casos corresponden a MODEL_ORACLE_ONLY. No acreditan
++conformidad funcional, causalidad nativa ni una política aprobada.
++
++Evidencia candidata: ``XPR-TSK-ASIS-R02-05`` (ASIS-0004),
++``behavior_preservation.json`` y ``source_traceability.json`` en su
++prefijo contractual.

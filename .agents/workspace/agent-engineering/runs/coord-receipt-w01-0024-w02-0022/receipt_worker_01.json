@@ -1,0 +1,519 @@
+{
+  "worker": "01",
+  "head": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+  "tree": "338605183ca3241de721289bdf3019bc07749e01",
+  "parent": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+  "commits": 88,
+  "files": 1463,
+  "context_entries": 256,
+  "postimages": 70,
+  "manifest_entries": 65,
+  "states": 5,
+  "sources": 19,
+  "tests": [
+    {
+      "task": "XPR-TSK-ASIS-R01-05",
+      "historical": 7,
+      "total": 11,
+      "verdicts": {
+        "PASS_MODEL": 8,
+        "NEGATIVE_REJECTED": 3
+      },
+      "exact_output": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R02-05",
+      "historical": 8,
+      "total": 12,
+      "verdicts": {
+        "PASS_MODEL": 9,
+        "NEGATIVE_REJECTED": 3
+      },
+      "exact_output": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R03-05",
+      "historical": 7,
+      "total": 11,
+      "verdicts": {
+        "PASS_MODEL": 8,
+        "NEGATIVE_REJECTED": 3
+      },
+      "exact_output": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R04-05",
+      "historical": 7,
+      "total": 11,
+      "verdicts": {
+        "PASS_MODEL": 8,
+        "NEGATIVE_REJECTED": 3
+      },
+      "exact_output": true
+    },
+    {
+      "task": "XPR-TSK-ASIS-R05-05",
+      "historical": 8,
+      "total": 12,
+      "verdicts": {
+        "PASS_MODEL": 10,
+        "NEGATIVE_REJECTED": 2
+      },
+      "exact_output": true
+    }
+  ],
+  "quality": [
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+      "long_lines": 0,
+      "missing_docstrings": [],
+      "digits": [],
+      "module_docstring": true
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+      "long_lines": 0,
+      "missing_docstrings": [],
+      "digits": [],
+      "module_docstring": true
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+      "long_lines": 0,
+      "missing_docstrings": [],
+      "digits": [],
+      "module_docstring": true
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/test_range_identity_and_duration.py",
+      "long_lines": 0,
+      "missing_docstrings": [],
+      "digits": [],
+      "module_docstring": true
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+      "long_lines": 0,
+      "missing_docstrings": [],
+      "digits": [],
+      "module_docstring": true
+    }
+  ],
+  "dispositions": [
+    {
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/quality/experiments/windows-hls.rst.",
+      "task": "XPR-TSK-ASIS-R01-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-selection.puml",
+      "preimage_sha256": "a2e985ed96d6c55601be2cdf0a95858f296fecb2d960dff0efd53a72f1b65061",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba.",
+      "task": "XPR-TSK-ASIS-R01-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/quality/experiments/windows-hls.rst.",
+      "task": "XPR-TSK-ASIS-R01-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/quality/experiments/windows-hls.rst.",
+      "task": "XPR-TSK-ASIS-R01-05",
+      "current_matches": false,
+      "coord_disposition": "REVIEW_CHANGED_TARGET"
+    },
+    {
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "preimage_sha256": "fc6faaeb845f6ea51c146ade3af264b83f10a3c2496b3ac357685fd4d3667227",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "PATCH_PROPOSED",
+      "proposal": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/proposal.diff",
+      "postimage_sha256": "3fbca0e1c62062af36c256030c74dc2ff70de07507004a915e43042c79573e54",
+      "reason": "Registra resultados nuevos y preservación del comportamiento sin modificar fuente ni política.",
+      "task": "XPR-TSK-ASIS-R01-05",
+      "current_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/quality/experiments/windows-hls.rst.",
+      "task": "XPR-TSK-ASIS-R01-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-R02-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba.",
+      "task": "XPR-TSK-ASIS-R02-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba.",
+      "task": "XPR-TSK-ASIS-R02-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-R02-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "383f7fe2dc53b315615a54799f5a887c36929230ed7f13354e0556f0e3415cf1",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "PATCH_PROPOSED",
+      "proposal": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/proposal.diff",
+      "postimage_sha256": "7943ae6aeabab5feeffeae1505c60802d5af1c22d18dc61149b77bdbb074ceb9",
+      "reason": "Registra resultados nuevos y preservación del comportamiento sin modificar fuente ni política.",
+      "task": "XPR-TSK-ASIS-R02-05",
+      "current_matches": false,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-R02-05",
+      "current_matches": false,
+      "coord_disposition": "GLOBAL_REGISTER_PENDING"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/session-race.rst.",
+      "task": "XPR-TSK-ASIS-R02-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba.",
+      "task": "XPR-TSK-ASIS-R03-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba.",
+      "task": "XPR-TSK-ASIS-R03-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/ts-proxy.rst.",
+      "task": "XPR-TSK-ASIS-R03-05",
+      "current_matches": false,
+      "coord_disposition": "REVIEW_CHANGED_TARGET"
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage_sha256": "7b22b9ef4f6f2c8877b9392a9bfeaf9f2de80b47b8c36baa9b51cafad1e9582a",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "PATCH_PROPOSED",
+      "proposal": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/proposal.diff",
+      "postimage_sha256": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e",
+      "reason": "Registra resultados nuevos y preservación del comportamiento sin modificar fuente ni política.",
+      "task": "XPR-TSK-ASIS-R03-05",
+      "current_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "path": "doc/engineering/reach.rst",
+      "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/ts-proxy.rst.",
+      "task": "XPR-TSK-ASIS-R03-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/ts-proxy.rst.",
+      "task": "XPR-TSK-ASIS-R03-05",
+      "current_matches": false,
+      "coord_disposition": "GLOBAL_REGISTER_PENDING"
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/ts-proxy.rst.",
+      "task": "XPR-TSK-ASIS-R03-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-data-flow.puml",
+      "preimage_sha256": "caaa4a1373917d1d6a4b5dbd3b074ee8977ebd80685e64b6c3909972369863a5",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba.",
+      "task": "XPR-TSK-ASIS-R04-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/duration.rst",
+      "preimage_sha256": "5036881f3dabd9221c4fdf09848e916c9d946a977a80ac729b403e981f641584",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "PATCH_PROPOSED",
+      "proposal": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/proposal.diff",
+      "postimage_sha256": "72c471c11de7769b4070b236f9c778dae580aee03180bf7fcd96410518fa0d89",
+      "reason": "Registra resultados nuevos y preservación del comportamiento sin modificar fuente ni política.",
+      "task": "XPR-TSK-ASIS-R04-05",
+      "current_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/duration.rst.",
+      "task": "XPR-TSK-ASIS-R04-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/duration.rst.",
+      "task": "XPR-TSK-ASIS-R04-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/duration.rst.",
+      "task": "XPR-TSK-ASIS-R04-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/analysis/capabilities.rst",
+      "preimage_sha256": "e08f442d8fa818b4cc55618b7c56c1fc11a8b5c6cd968fe859a82d8c3847f87d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/audio.rst.",
+      "task": "XPR-TSK-ASIS-R05-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "PATCH_PROPOSED",
+      "proposal": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/proposal.diff",
+      "postimage_sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+      "reason": "Registra resultados nuevos y preservación del comportamiento sin modificar fuente ni política.",
+      "task": "XPR-TSK-ASIS-R05-05",
+      "current_matches": true,
+      "coord_disposition": "INTEGRATED_CANDIDATE"
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba.",
+      "task": "XPR-TSK-ASIS-R05-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/architecture/selector.rst",
+      "preimage_sha256": "17a2ccc6a7cb808cddbf5544522618c837bdcefb362cf64124249c22102b8f79",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/audio.rst.",
+      "task": "XPR-TSK-ASIS-R05-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/audio.rst.",
+      "task": "XPR-TSK-ASIS-R05-05",
+      "current_matches": false,
+      "coord_disposition": "GLOBAL_REGISTER_PENDING"
+    },
+    {
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/audio.rst.",
+      "task": "XPR-TSK-ASIS-R05-05",
+      "current_matches": true,
+      "coord_disposition": "NO_CHANGE_DOCUMENTARY_SCOPE"
+    }
+  ],
+  "patches": [
+    {
+      "path": "doc/quality/experiments/windows-hls.rst",
+      "worker_postimage": "3fbca0e1c62062af36c256030c74dc2ff70de07507004a915e43042c79573e54",
+      "combined_postimage": "3fbca0e1c62062af36c256030c74dc2ff70de07507004a915e43042c79573e54",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "worker_postimage": "7943ae6aeabab5feeffeae1505c60802d5af1c22d18dc61149b77bdbb074ceb9",
+      "combined_postimage": "2216cd7bc05a9bda9d10502a1e5df1f8c54b56c59b3e7bea623c3de023a6625e",
+      "parallel_append": true
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "worker_postimage": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e",
+      "combined_postimage": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/architecture/duration.rst",
+      "worker_postimage": "72c471c11de7769b4070b236f9c778dae580aee03180bf7fcd96410518fa0d89",
+      "combined_postimage": "72c471c11de7769b4070b236f9c778dae580aee03180bf7fcd96410518fa0d89",
+      "parallel_append": false
+    },
+    {
+      "path": "doc/architecture/audio.rst",
+      "worker_postimage": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+      "combined_postimage": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+      "parallel_append": false
+    }
+  ],
+  "relocations": []
+}

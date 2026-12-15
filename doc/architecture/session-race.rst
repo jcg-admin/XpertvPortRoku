@@ -337,3 +337,23 @@ conservan las diferencias de revisión e inventario.
 
 Campaña sintética: control defectuoso 5/18; modelo 18/18. Evidencias pendientes de adjudicación
 en ``XPR-TSK-ASIS-D02-04``. No se atribuye equivalencia productiva ni nativa.
+
+
+Normalización y trazabilidad del modelo aislado
+------------------------------------------------------
+
+El sucesor distingue nodo vigente con generación vigente de nodo igual con generación anterior. Dos eventos playing ajenos sin seek pendiente no registran escritura. El clasificador por nodo sin generación falla en el modelo.
+
+La regresión de casos históricos conserva sus expectativas, observaciones y
+veredictos. Los nuevos casos corresponden a MODEL_ORACLE_ONLY. No acreditan
+conformidad funcional, causalidad nativa ni una política aprobada.
+
+Evidencia candidata: ``XPR-TSK-ASIS-R02-05`` (ASIS-0004),
+``behavior_preservation.json`` y ``source_traceability.json`` en su
+prefijo contractual.
+
+
+Migración aislada Desktop D02
+-----------------------------
+
+Se materializaron 40 renombres exactos R100 en laboratorio y se conservaron 2 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 18 casos por modo sin alterar expectativas. Se reprodujo el piloto de 21 rutas; reconcile.py y test_callback_preparation.py conservan impedimentos concretos de topología.

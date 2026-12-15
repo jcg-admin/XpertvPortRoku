@@ -1,0 +1,75 @@
+{
+  "changes": [
+    "R100\tresearch/worker02/inc-0006/check_package_layout.py\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py",
+    "R100\tresearch/worker02/inc-0006/continuity.rst\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/continuity.rst",
+    "R100\tresearch/worker02/inc-0006/extend_directed.py\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+    "R100\tresearch/worker02/inc-0006/extended-generation.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extended-generation.json",
+    "R100\tresearch/worker02/inc-0006/generation-check.log\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/generation-check.log",
+    "R100\tresearch/worker02/inc-0006/independent-initial.log\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/independent-initial.log",
+    "R100\tresearch/worker02/inc-0006/intake.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/intake.json",
+    "R100\tresearch/worker02/inc-0006/integrated-recovery.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/integrated-recovery.json",
+    "R100\tresearch/worker02/inc-0006/lease-server-observations.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/lease-server-observations.json",
+    "R100\tresearch/worker02/inc-0006/method-coverage.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/method-coverage.json",
+    "R100\tresearch/worker02/inc-0006/native-lifecycle.rst\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/native-lifecycle.rst",
+    "R100\tresearch/worker02/inc-0006/package-layout.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/package-layout.json",
+    "R100\tresearch/worker02/inc-0006/preconditions.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/preconditions.json",
+    "R100\tresearch/worker02/inc-0006/raw_cases.cs.txt\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/raw_cases.cs.txt",
+    "R100\tresearch/worker02/inc-0006/run_extended.py\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/run_extended.py",
+    "R100\tresearch/worker02/inc-0006/runtime-precondition.log\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/runtime-precondition.log",
+    "R100\tresearch/worker02/inc-0006/test_independent_gaps.py\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/test_independent_gaps.py",
+    "R100\tresearch/worker02/inc-0009/Bridge.diagnostic.csproj\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/Bridge.diagnostic.csproj",
+    "R100\tresearch/worker02/inc-0009/Bridge.optimized.csproj\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/Bridge.optimized.csproj",
+    "R100\tresearch/worker02/inc-0009/Installer.diagnostic.csproj\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/Installer.diagnostic.csproj",
+    "R100\tresearch/worker02/inc-0009/Installer.optimized.csproj\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/Installer.optimized.csproj",
+    "R100\tresearch/worker02/inc-0009/build-tool-disposition.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build-tool-disposition.json",
+    "R100\tresearch/worker02/inc-0009/build_recipe.py\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+    "R100\tresearch/worker02/inc-0009/coord-doc-proposal.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/coord-doc-proposal.json",
+    "R100\tresearch/worker02/inc-0009/documentation-check.log\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/documentation-check.log",
+    "R100\tresearch/worker02/inc-0009/findings/build.md\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/findings/build.md",
+    "R100\tresearch/worker02/inc-0009/git-tests.log\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/git-tests.log",
+    "R100\tresearch/worker02/inc-0009/intake.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/intake.json",
+    "R100\tresearch/worker02/inc-0009/integrated-recovery.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/integrated-recovery.json",
+    "R100\tresearch/worker02/inc-0009/project-shapes.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/project-shapes.json",
+    "R100\tresearch/worker02/inc-0009/qualification-plan.rst\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/qualification-plan.rst",
+    "R100\tresearch/worker02/inc-0009/recipe.json\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/recipe.json",
+    "R100\tresearch/worker02/inc-0009/stage_sdk.py\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+    "R100\tresearch/worker02/inc-0009/static-tests.log\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/static-tests.log",
+    "R100\tresearch/worker02/inc-0009/test_build_contract.py\t.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/test_build_contract.py"
+  ],
+  "combined_cross_domain_identity_verified": true,
+  "combined_exact_renames": 215,
+  "combined_git_pairing_ambiguities": [
+    {
+      "contractual_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+      "git_paired_destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json",
+      "source": "research/worker02/inc-0008/update-generation.json"
+    },
+    {
+      "contractual_destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json",
+      "git_paired_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+      "source": "research/worker02/inc-0013/update-generation.json"
+    }
+  ],
+  "combined_lab_tree": "7887b912af0b054d91fc2ef80d3a55c814bbc7ea",
+  "combined_provenance": "Pairing of equal blobs is ambiguous in combined diff; per-unit R100 and explicit inverse map govern provenance.",
+  "consumer_closure": "NOT_ADJUDICATED",
+  "fsck_strict": true,
+  "independent_replay": true,
+  "lab_tree": "1eab57fe70940152dccdb86e8f37af91696b2647",
+  "patch_sha256": "bb9b11795fe444fbc09fecd2c81f22901c2d8d0c40d655ed09279c2873e0d472",
+  "pilot_reproduction": null,
+  "pure_resolution_controls": {
+    "negative": {
+      "missing target": true,
+      "stale source path": true,
+      "target collision": true,
+      "target digest mismatch": true
+    },
+    "positive": 35
+  },
+  "r100": 35,
+  "reference": "8ef477989cdf43bfbc4036cc171821905def22f1",
+  "replay_tree": "1eab57fe70940152dccdb86e8f37af91696b2647",
+  "retained": 1,
+  "source_absent_after_move_in_lab_only": true
+}

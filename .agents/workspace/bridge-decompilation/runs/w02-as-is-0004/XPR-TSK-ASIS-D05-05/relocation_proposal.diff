@@ -1,0 +1,68 @@
+diff --git a/research/worker02/inc-0011/build-continuity.json b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/build-continuity.json
+similarity index 100%
+rename from research/worker02/inc-0011/build-continuity.json
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/build-continuity.json
+diff --git a/research/worker02/inc-0011/final-tests.log b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/final-tests.log
+similarity index 100%
+rename from research/worker02/inc-0011/final-tests.log
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/final-tests.log
+diff --git a/research/worker02/inc-0011/green.log b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/green.log
+similarity index 100%
+rename from research/worker02/inc-0011/green.log
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/green.log
+diff --git a/research/worker02/inc-0011/integrated-recovery.json b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/integrated-recovery.json
+similarity index 100%
+rename from research/worker02/inc-0011/integrated-recovery.json
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/integrated-recovery.json
+diff --git a/research/worker02/inc-0011/listener-generation.json b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/listener-generation.json
+similarity index 100%
+rename from research/worker02/inc-0011/listener-generation.json
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/listener-generation.json
+diff --git a/research/worker02/inc-0011/method-gap-addendum.json b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json
+similarity index 100%
+rename from research/worker02/inc-0011/method-gap-addendum.json
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json
+diff --git a/research/worker02/inc-0011/output_contract.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py
+similarity index 100%
+rename from research/worker02/inc-0011/output_contract.py
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py
+diff --git a/research/worker02/inc-0011/prepare_listener.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py
+similarity index 100%
+rename from research/worker02/inc-0011/prepare_listener.py
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py
+diff --git a/research/worker02/inc-0011/red.log b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/red.log
+similarity index 100%
+rename from research/worker02/inc-0011/red.log
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/red.log
+diff --git a/research/worker02/inc-0011/test_output_contract.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py
+similarity index 100%
+rename from research/worker02/inc-0011/test_output_contract.py
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py
+diff --git a/research/worker02/inc-0011/workspace-proposal.json b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/workspace-proposal.json
+similarity index 100%
+rename from research/worker02/inc-0011/workspace-proposal.json
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/workspace-proposal.json
+diff --git a/research/worker02/audit.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-root/audit.py
+similarity index 100%
+rename from research/worker02/audit.py
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-root/audit.py
+diff --git a/research/worker02/desktop_lifecycle.puml b/.agents/workspace/bridge-decompilation/runs/desktop-historical-root/desktop_lifecycle.puml
+similarity index 100%
+rename from research/worker02/desktop_lifecycle.puml
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-root/desktop_lifecycle.puml
+diff --git a/research/worker02/inspect_pe.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py
+similarity index 100%
+rename from research/worker02/inspect_pe.py
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py
+diff --git a/research/worker02/pending_sid.puml b/.agents/workspace/bridge-decompilation/runs/desktop-historical-root/pending_sid.puml
+similarity index 100%
+rename from research/worker02/pending_sid.puml
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-root/pending_sid.puml
+diff --git a/research/worker02/test_contracts.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-root/test_contracts.py
+similarity index 100%
+rename from research/worker02/test_contracts.py
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-root/test_contracts.py
+diff --git a/research/worker02/windows-native.rst b/.agents/workspace/bridge-decompilation/runs/desktop-historical-root/windows-native.rst
+similarity index 100%
+rename from research/worker02/windows-native.rst
+rename to .agents/workspace/bridge-decompilation/runs/desktop-historical-root/windows-native.rst

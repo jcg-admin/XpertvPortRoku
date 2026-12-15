@@ -1,0 +1,146 @@
+{
+  "finding": "Se materializaron 59 renombres exactos R100 en laboratorio y se conservaron 9 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 18 casos por modo sin alterar expectativas. Se conservan AUT-01–07, 350/42 históricos y fail-closed; no se cambian presupuestos.",
+  "held_paths": [
+    {
+      "consumer_count": 16,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "d97fa6c634bd01661484f09f06ce39602f341894",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984",
+        "size": 2791
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/NativeOwnerProbe.cs",
+      "source": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 7,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.cs",
+      "source": "research/worker02/inc-0014/InstallerDirected.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 7,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.cs",
+      "source": "research/worker02/inc-0014/MutexProbe.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 9,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.cs",
+      "source": "research/worker02/inc-0014/green/BridgeDirected.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 10,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.cs",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 9,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.cs",
+      "source": "research/worker02/inc-0014/red/BridgeDirected.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 10,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.cs",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 9,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.cs",
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 10,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de contratos de Installer y admisión",
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.cs",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    }
+  ],
+  "limits": [
+    "No se modifica código productivo ni consumidores históricos.",
+    "El filtro no adjudica publicación.",
+    "No se acredita cierre dinámico ni equivalencia funcional."
+  ],
+  "task": "XPR-TSK-ASIS-D04-05"
+}

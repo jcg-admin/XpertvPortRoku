@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout_sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+  "preexecution": {
+    "task": "XPR-TSK-ASIS-R05-05",
+    "prefix": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/",
+    "module": "test_audio_track_selection.py",
+    "code_sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+    "fixtures_sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+    "historical_count": 8,
+    "new_count": 4,
+    "historical_cases_exact": true
+  }
+}

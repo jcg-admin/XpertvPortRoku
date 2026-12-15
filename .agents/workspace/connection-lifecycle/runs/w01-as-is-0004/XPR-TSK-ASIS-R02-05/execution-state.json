@@ -1,0 +1,66 @@
+{
+  "execution_id": "XPR-TSK-ASIS-R02-05",
+  "pbi_id": "XPR-PBI-ASIS-R02",
+  "plan_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+  "base_revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+  "agent_id": "XPR-WORKER-01",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "step_id": "preflight",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/evidence.json"
+      ]
+    },
+    {
+      "step_id": "plan_and_freeze",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py"
+      ]
+    },
+    {
+      "step_id": "execute",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test.log"
+      ]
+    },
+    {
+      "step_id": "observe",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/findings.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/behavior_preservation.json"
+      ]
+    },
+    {
+      "step_id": "verify",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/code_quality_review.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/documentation-impact.json"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/behavior_preservation.json",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/code_quality_review.json",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/documentation-impact.json",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/evidence.json",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/findings.json",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/proposal.diff",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/qualification.rst",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test.log",
+    ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py"
+  ],
+  "blocker_refs": []
+}

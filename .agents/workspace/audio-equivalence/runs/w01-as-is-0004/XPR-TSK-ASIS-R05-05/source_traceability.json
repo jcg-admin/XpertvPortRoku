@@ -1,0 +1,1666 @@
+{
+  "task": "XPR-TSK-ASIS-R05-05",
+  "source_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+  "authenticated_sources": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "GetAudioChoices",
+      "lines": [
+        2248,
+        2347
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "25b491e8b378f9c477fb13bab3a2d592fbbdf7af62b16e66ca2d57251575c2e3",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "AutoSelectSpanishAudio",
+      "lines": [
+        1954,
+        1995
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "ab4c72713575f734bb454a4baee28331478923ea029098dbca8ca2012959aaae",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "GetActiveAudioTrackId",
+      "lines": [
+        2176,
+        2194
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "80f98d509d85ad539762105ca072db1cada65b64a9e5e6393220d6f7dfca2cbb",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnTsProxyTracks",
+      "lines": [
+        1058,
+        1078
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "b7fdb0eac7ba02409a9494de253cf3b0ce18f6d9a4209e937fa3caea1ca93223",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StartTsAudioProxy",
+      "lines": [
+        1006,
+        1024
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "2551c413a3eac67551a80231a2f9bd5b82009b9494b412864eb6cb0f1c6f52f4",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopTsProxy",
+      "lines": [
+        1025,
+        1034
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "134d94b29dc3fafb91c5ffa8ecdbdc8d772d4aafea337c6ca651ee6fb230bf5a",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "PatchPmtPacket",
+      "lines": [
+        639,
+        760
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "1beba4de02a105bd420bda0226506bf357da0310b4e279024af2ac1ab0388109",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ProxyAudioPenalty",
+      "lines": [
+        804,
+        813
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "4e71624e8a763152af711956001deea277e6355cceacc1ac82f3576fd86010fa",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ParseAudioInfoTokens",
+      "lines": [
+        815,
+        825
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "7c4de45c9d1c2e68d6c2ca1046e3b6b09bfa7617ae5d03969957a2d111ffc660",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "ApplyAudioChoice",
+      "lines": [
+        2582,
+        2603
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "accb1263a8fb380b69ae52392f3e36f61a733018a51b9e601b8f1eb9974f8c6f",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "SwitchVodVariantByIndex",
+      "lines": [
+        2557,
+        2580
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7475b19e7f8af56bbf736f4ae2cd6e8b6f3e9a7be815c1f2f24dcfa6a4ee11c8",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "CurPos",
+      "lines": [
+        1670,
+        1674
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "8d58f4d408b3a2430a1e124c25294f0d33292db044d06b9bd3f694957ad7fb76",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnVideoState",
+      "lines": [
+        1851,
+        1947
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "bcc78fa5bd987d3685d7653684f22a13dead47117bc15d224dd0a69d1edfe69d",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "LaunchVodStream",
+      "lines": [
+        935,
+        972
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "17fcd2b7c56743df093664dc9db344e8bd29139cebdc675364305ade2cf12758",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnTsProxyError",
+      "lines": [
+        1045,
+        1057
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7d83e050ad1832749bbb1f299f42f3892471697feb3dd1e74fb2a74a6cba14f0",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    }
+  ],
+  "historical_evidence": [
+    {
+      "id": "AUD-AS",
+      "path": "research/worker01/inc-0016/qualification-results.json",
+      "selector": "AS01/AS02/AS03/AS04",
+      "revision": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+      "sha256": "088ae79a55171284a49348b27954846fbfd4ae12df038b29cdd9e64f73e08dd9",
+      "bytes": 61100,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        3088
+      ]
+    },
+    {
+      "id": "AUD-PMT",
+      "path": "research/worker01/inc-0015/qualification.rst",
+      "selector": "primera PMT cero/una pista y CRC",
+      "revision": "c6dd83cfda8fc5003c63d71f910fa448dbb8cd66",
+      "sha256": "7892b12b52eb1a8c2fe384638343815a7506103a2c1d6f1d1cb9ac0d72706ca0",
+      "bytes": 4281,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        74
+      ]
+    },
+    {
+      "id": "AUD-T6",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T6/A2; F15",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        173
+      ]
+    },
+    {
+      "id": "AUD-T7",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T7; F16",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        173
+      ]
+    },
+    {
+      "id": "AUD-A3",
+      "path": "research/worker01/inc-0020/result.json",
+      "selector": "A3 y B3",
+      "revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "sha256": "646a3f9cec704a53430bd6d524bdbc35a2b4f95298fbbb089e568bd6a853313d",
+      "bytes": 4885,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        209
+      ]
+    },
+    {
+      "id": "AUD-SEEK",
+      "path": "research/worker01/inc-0017/qualification-results.json",
+      "selector": "S1–S4",
+      "revision": "cca24c246f7980c19be9d64c715532a2c3b07893",
+      "sha256": "2ac7d4a4023c05cb1690b8cf5d91bccda405e903949c27855038cd3f38d5a319",
+      "bytes": 17924,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        735
+      ]
+    },
+    {
+      "id": "AUD-P6",
+      "path": "research/worker01/inc-0018/p5-p7/result.json",
+      "selector": "P6",
+      "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+      "bytes": 3757,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        161
+      ]
+    }
+  ],
+  "case_trace": [
+    {
+      "case": "unknown_vs_empty",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Desconocido, retenido y vacío son estados diferentes.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          6,
+          91
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          6,
+          103
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy",
+        "ApplyAudioChoice",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+        "lines": [
+          6,
+          103
+        ]
+      }
+    },
+    {
+      "case": "reused_pid",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "PID reutilizado por otro propietario no acredita identidad de pista.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "B",
+          "inventory_owner": "B",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "replacement"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          92,
+          192
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          104,
+          209
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy",
+        "ApplyAudioChoice",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+        "lines": [
+          104,
+          209
+        ]
+      }
+    },
+    {
+      "case": "reordered_ordinal",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Ordinal constante puede apuntar a PID diferente.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          193,
+          276
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          210,
+          289
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy",
+        "ApplyAudioChoice",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+        "lines": [
+          210,
+          289
+        ]
+      }
+    },
+    {
+      "case": "repeated_language",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Mismo idioma no implica misma selección.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          277,
+          360
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          290,
+          369
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy",
+        "ApplyAudioChoice",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+        "lines": [
+          290,
+          369
+        ]
+      }
+    },
+    {
+      "case": "manual_preference",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Preferencia manual no es selección confirmada; desaparición y reaparición.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 0,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 0,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          361,
+          498
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          370,
+          503
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy",
+        "ApplyAudioChoice",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+        "lines": [
+          370,
+          503
+        ]
+      }
+    },
+    {
+      "case": "direct_return",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Retorno directo invalida inventario conservando preferencia.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 258,
+            "language": "spa",
+            "label": "other"
+          },
+          "index": 1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unknown",
+          "owner": null,
+          "inventory_owner": null,
+          "selected": null,
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          499,
+          564
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          504,
+          575
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy",
+        "ApplyAudioChoice",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+        "lines": [
+          504,
+          575
+        ]
+      }
+    },
+    {
+      "case": "historical_desktop_six",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "El registro histórico muestra seis salidas; no audio Roku.",
+      "expected": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "observed": {
+        "outputs": 6,
+        "distinct_pids": 6,
+        "spanish": 2,
+        "audible": null,
+        "mapping": [
+          2,
+          4,
+          1,
+          3,
+          5,
+          0
+        ]
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          565,
+          683
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          576,
+          609
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy",
+        "ApplyAudioChoice",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+        "lines": [
+          576,
+          609
+        ]
+      }
+    },
+    {
+      "case": "NEG_pid_ordinal_language",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "PID, ordinal e idioma iguales no acreditan identidad entre propietarios.",
+      "expected": {
+        "same_track": false
+      },
+      "observed": {
+        "same_track": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          684,
+          710
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          610,
+          621
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy",
+        "ApplyAudioChoice",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0003/XPR-TSK-ASIS-R05-04/test-results.json",
+        "sha256": "a529523c9e01acd91bca88efedf1c41562362a855e95b45eb8b0f331eb392497",
+        "lines": [
+          610,
+          621
+        ]
+      }
+    },
+    {
+      "case": "stale_producer_inventory_event",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "El evento de A retirado no modifica el inventario retenido bajo B.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "selected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "retained",
+          "owner": "B",
+          "inventory_owner": "A",
+          "selected": {
+            "pid": 257,
+            "language": "spa",
+            "label": "original"
+          },
+          "index": 0,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          711,
+          801
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          622,
+          727
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "StartTsAudioProxy"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "observed_empty_vs_unknown",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Inventario desconocido y observado vacío no equivalen.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "empty",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          802,
+          840
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          728,
+          773
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "LaunchVodStream"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "preference_without_confirmed_selection",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Preferencia solicitada puede cambiar sin selección observada.",
+      "expected": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 2,
+          "audible": null
+        }
+      ],
+      "observed": [
+        {
+          "state": "unknown",
+          "owner": "A",
+          "inventory_owner": null,
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 1,
+          "audible": null
+        },
+        {
+          "state": "unselected",
+          "owner": "A",
+          "inventory_owner": "A",
+          "selected": null,
+          "index": -1,
+          "preference": 2,
+          "audible": null
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          841,
+          898
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          774,
+          837
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "ApplyAudioChoice"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "NEG_preference_as_selection",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Una preferencia no negativa no acredita selección confirmada.",
+      "expected": {
+        "selection_confirmed": false
+      },
+      "observed": {
+        "selection_confirmed": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+        "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          118
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+        "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c",
+        "lines": [
+          899,
+          932
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+        "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98",
+        "lines": [
+          838,
+          849
+        ]
+      },
+      "source_locators": [
+        "OnTsProxyTracks",
+        "ApplyAudioChoice"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    }
+  ],
+  "negative_semantic_comparison": {
+    "case": "NEG_preference_as_selection",
+    "field": "selection_confirmed",
+    "positive_case": "preference_without_confirmed_selection",
+    "correct_projection": false,
+    "expected": false,
+    "observed": true,
+    "same_semantic_field": true,
+    "note": "La proyección correcta se obtiene de un caso positivo ya ejecutado; el control negativo compara exactamente la misma propiedad, sin atribuir ejecución nativa."
+  },
+  "limits": "Las nuevas confirmaciones, testigos, entidades y eventos son entradas hipotéticas. Los rangos de código autentican las fronteras inspeccionadas; no validan causalidad o finalización real."
+}

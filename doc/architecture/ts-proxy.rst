@@ -223,3 +223,17 @@ SEM-05: la vida efectiva del sucesor, causalidad PMT, cierre real y entrega requ
 El resultado corresponde únicamente al modelo sintético y sus oráculos.
 No constituye aceptación funcional, ejecución nativa ni modificación de
 interfaces o políticas. Los productos están pendientes de revisión.
+
+
+Normalización y trazabilidad del modelo aislado
+------------------------------------------------------
+
+Una confirmación tardía de A no confirma el cierre de B. Dos secuencias con el mismo total de confirmaciones identifican recursos diferentes. Se trata de confirmaciones hipotéticas, no de una API productiva ni de cierre físico.
+
+La regresión de casos históricos conserva sus expectativas, observaciones y
+veredictos. Los nuevos casos corresponden a MODEL_ORACLE_ONLY. No acreditan
+conformidad funcional, causalidad nativa ni una política aprobada.
+
+Evidencia candidata: ``XPR-TSK-ASIS-R03-05`` (ASIS-0004),
+``behavior_preservation.json`` y ``source_traceability.json`` en su
+prefijo contractual.

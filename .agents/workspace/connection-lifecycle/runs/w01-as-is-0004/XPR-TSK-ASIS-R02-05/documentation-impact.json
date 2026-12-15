@@ -1,0 +1,71 @@
+{
+  "task": "XPR-TSK-ASIS-R02-05",
+  "destinations": [
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba."
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "383f7fe2dc53b315615a54799f5a887c36929230ed7f13354e0556f0e3415cf1",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "PATCH_PROPOSED",
+      "proposal": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/proposal.diff",
+      "postimage_sha256": "7943ae6aeabab5feeffeae1505c60802d5af1c22d18dc61149b77bdbb074ceb9",
+      "reason": "Registra resultados nuevos y preservación del comportamiento sin modificar fuente ni política."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/session-race.rst."
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/session-race.rst."
+    }
+  ],
+  "shared_documents_modified": false
+}

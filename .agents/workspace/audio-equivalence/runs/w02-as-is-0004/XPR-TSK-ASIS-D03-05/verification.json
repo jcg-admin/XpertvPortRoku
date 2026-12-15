@@ -1,0 +1,17 @@
+{
+  "behavior_semantically_equal": true,
+  "documentation_preimages": 10,
+  "documentation_proposal_apply_check": true,
+  "execution_state_valid": true,
+  "historical_paths_preserved_in_worker": true,
+  "independent_patch_replay": true,
+  "moved_r100": 64,
+  "negative_controls": {
+    "missing target": true,
+    "stale source path": true,
+    "target collision": true,
+    "target digest mismatch": true
+  },
+  "quality_scope": "AST checks and manual review; no full linter",
+  "retained": 1
+}

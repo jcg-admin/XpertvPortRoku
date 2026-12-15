@@ -1,0 +1,546 @@
+{
+  "mode": "green",
+  "model": "encoder",
+  "passed": 9,
+  "python": "3.13.5",
+  "results": [
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_qsv"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_qsv",
+            "sid": "SYN-1",
+            "token": "h264_qsv"
+          }
+        ],
+        "detected": "h264_qsv",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_qsv",
+        "response": {
+          "encoder": "h264_qsv",
+          "sid": "SYN-1",
+          "status": 200
+        }
+      },
+      "family": "QSV",
+      "id": "ENC-01",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_qsv"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_qsv",
+            "sid": "SYN-1",
+            "token": "h264_qsv"
+          }
+        ],
+        "detected": "h264_qsv",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_qsv",
+        "response": {
+          "encoder": "h264_qsv",
+          "sid": "SYN-1",
+          "status": 200
+        }
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_nvenc"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_nvenc",
+            "sid": "SYN-1",
+            "token": "h264_nvenc"
+          }
+        ],
+        "detected": "h264_nvenc",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_nvenc",
+        "response": {
+          "encoder": "h264_nvenc",
+          "sid": "SYN-1",
+          "status": 200
+        }
+      },
+      "family": "NVENC",
+      "id": "ENC-02",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_nvenc"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_nvenc",
+            "sid": "SYN-1",
+            "token": "h264_nvenc"
+          }
+        ],
+        "detected": "h264_nvenc",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_nvenc",
+        "response": {
+          "encoder": "h264_nvenc",
+          "sid": "SYN-1",
+          "status": 200
+        }
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_amf",
+            "sid": "SYN-1",
+            "token": "libx264"
+          }
+        ],
+        "detected": "h264_amf",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_amf",
+        "response": {
+          "encoder": "h264_amf",
+          "sid": "SYN-1",
+          "status": 200
+        }
+      },
+      "family": "AMF",
+      "id": "ENC-03",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_amf",
+            "sid": "SYN-1",
+            "token": "libx264"
+          }
+        ],
+        "detected": "h264_amf",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_amf",
+        "response": {
+          "encoder": "h264_amf",
+          "sid": "SYN-1",
+          "status": 200
+        }
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-1",
+            "token": "libx264"
+          }
+        ],
+        "detected": "libx264",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "libx264",
+        "response": {
+          "encoder": "libx264",
+          "sid": "SYN-1",
+          "status": 200
+        }
+      },
+      "family": "libx264",
+      "id": "ENC-04",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-1",
+            "token": "libx264"
+          }
+        ],
+        "detected": "libx264",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "libx264",
+        "response": {
+          "encoder": "libx264",
+          "sid": "SYN-1",
+          "status": 200
+        }
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_qsv"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_qsv",
+            "sid": "SYN-1",
+            "token": "h264_qsv"
+          },
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 2,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-2",
+            "token": "libx264"
+          }
+        ],
+        "detected": "h264_qsv",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_qsv",
+        "response": {
+          "encoder": "libx264",
+          "sid": "SYN-2",
+          "status": 200
+        }
+      },
+      "family": "fallback",
+      "id": "ENC-05",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_qsv"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_qsv",
+            "sid": "SYN-1",
+            "token": "h264_qsv"
+          },
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 2,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-2",
+            "token": "libx264"
+          }
+        ],
+        "detected": "h264_qsv",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_qsv",
+        "response": {
+          "encoder": "libx264",
+          "sid": "SYN-2",
+          "status": 200
+        }
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_nvenc"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_nvenc",
+            "sid": "SYN-1",
+            "token": "h264_nvenc"
+          },
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 2,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-2",
+            "token": "libx264"
+          }
+        ],
+        "detected": "h264_nvenc",
+        "effect_owner": null,
+        "ping_encoder": "h264_nvenc",
+        "response": {
+          "error": "transcode_fallo",
+          "status": 502
+        }
+      },
+      "family": "failure",
+      "id": "ENC-06",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_nvenc"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_nvenc",
+            "sid": "SYN-1",
+            "token": "h264_nvenc"
+          },
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 2,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-2",
+            "token": "libx264"
+          }
+        ],
+        "detected": "h264_nvenc",
+        "effect_owner": null,
+        "ping_encoder": "h264_nvenc",
+        "response": {
+          "error": "transcode_fallo",
+          "status": 502
+        }
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_amf",
+            "sid": "SYN-1",
+            "token": "libx264"
+          },
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 2,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-2",
+            "token": "libx264"
+          }
+        ],
+        "detected": "h264_amf",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_amf",
+        "response": {
+          "encoder": "libx264",
+          "sid": "SYN-2",
+          "status": 200
+        }
+      },
+      "family": "fallback",
+      "id": "ENC-07",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_amf",
+            "sid": "SYN-1",
+            "token": "libx264"
+          },
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 2,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-2",
+            "token": "libx264"
+          }
+        ],
+        "detected": "h264_amf",
+        "effect_owner": "OWN-7",
+        "ping_encoder": "h264_amf",
+        "response": {
+          "encoder": "libx264",
+          "sid": "SYN-2",
+          "status": 200
+        }
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_qsv"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_qsv",
+            "sid": "SYN-1",
+            "token": "h264_qsv"
+          }
+        ],
+        "detected": "h264_qsv",
+        "effect_owner": null,
+        "ping_encoder": "h264_qsv",
+        "response": null
+      },
+      "family": "owner_revoked",
+      "id": "ENC-08",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "h264_qsv"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "h264_qsv",
+            "sid": "SYN-1",
+            "token": "h264_qsv"
+          }
+        ],
+        "detected": "h264_qsv",
+        "effect_owner": null,
+        "ping_encoder": "h264_qsv",
+        "response": null
+      },
+      "pass": true
+    },
+    {
+      "expected": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-1",
+            "token": "libx264"
+          }
+        ],
+        "detected": "libx264",
+        "effect_owner": null,
+        "ping_encoder": "libx264",
+        "response": {
+          "error": "transcode_fallo",
+          "status": 502
+        }
+      },
+      "family": "failure",
+      "id": "ENC-09",
+      "observed": {
+        "attempts": [
+          {
+            "arguments": [
+              "-c:v",
+              "libx264"
+            ],
+            "epoch": 7,
+            "ordinal": 1,
+            "owner": "OWN-7",
+            "requested": "libx264",
+            "sid": "SYN-1",
+            "token": "libx264"
+          }
+        ],
+        "detected": "libx264",
+        "effect_owner": null,
+        "ping_encoder": "libx264",
+        "response": {
+          "error": "transcode_fallo",
+          "status": 502
+        }
+      },
+      "pass": true
+    }
+  ],
+  "total": 9
+}

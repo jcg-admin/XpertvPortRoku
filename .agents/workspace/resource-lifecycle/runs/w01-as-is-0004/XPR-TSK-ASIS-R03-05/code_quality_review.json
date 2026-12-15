@@ -1,0 +1,315 @@
+{
+  "control": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "task": "XPR-TSK-ASIS-R03-05",
+  "historical": {
+    "filename": "test_oracles.py",
+    "sha256": "3ecaffa200dfeb827891e17c67518ffc743ba9cbcd81d9a46ec1a7ff68eff067",
+    "functions": 3,
+    "classes": 1,
+    "definitions": [
+      {
+        "name": "ResourceDouble",
+        "line": 3,
+        "end_line": 12,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "observe",
+        "line": 15,
+        "end_line": 31,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "__init__",
+        "line": 5,
+        "end_line": 8,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "close",
+        "line": 10,
+        "end_line": 12,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [
+      {
+        "line": 16,
+        "length": 109
+      },
+      {
+        "line": 31,
+        "length": 88
+      },
+      {
+        "line": 40,
+        "length": 96
+      },
+      {
+        "line": 47,
+        "length": 135
+      },
+      {
+        "line": 58,
+        "length": 96
+      }
+    ],
+    "functions_without_docstrings": [
+      "observe",
+      "__init__",
+      "close"
+    ],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "Exception",
+      "Path",
+      "ResourceDouble",
+      "__file__",
+      "__init__",
+      "__name__",
+      "accepted",
+      "any",
+      "append",
+      "bool",
+      "close",
+      "confirm",
+      "confirmed",
+      "consumed",
+      "data",
+      "delivered",
+      "dumps",
+      "equal",
+      "exc",
+      "exit",
+      "fixtures",
+      "get",
+      "identity",
+      "int",
+      "items",
+      "json",
+      "key",
+      "kind",
+      "loads",
+      "negative",
+      "observe",
+      "observed",
+      "order",
+      "print",
+      "published",
+      "r",
+      "read_text",
+      "report",
+      "repr",
+      "requested",
+      "resources",
+      "results",
+      "self",
+      "split",
+      "stops",
+      "sys",
+      "test",
+      "value",
+      "verdict",
+      "version",
+      "with_name"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [],
+    "tabs": [],
+    "compound_inline_statements": [
+      27,
+      28,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "successor": {
+    "filename": "test_resource_ownership_and_closure.py",
+    "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+    "functions": 6,
+    "classes": 1,
+    "definitions": [
+      {
+        "name": "ResourceDouble",
+        "line": 8,
+        "end_line": 25,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_resource_scenario",
+        "line": 28,
+        "end_line": 75,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_case",
+        "line": 78,
+        "end_line": 93,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "main",
+        "line": 96,
+        "end_line": 106,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "__init__",
+        "line": 11,
+        "end_line": 15,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "request_closure",
+        "line": 17,
+        "end_line": 20,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "confirm_closure",
+        "line": 22,
+        "end_line": 25,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [],
+    "functions_without_docstrings": [],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "Exception",
+      "Path",
+      "ResourceDouble",
+      "__file__",
+      "__init__",
+      "__name__",
+      "accepted",
+      "accepted_verdicts",
+      "any",
+      "append",
+      "bool",
+      "classifier",
+      "closures",
+      "confirm",
+      "confirm_closure",
+      "confirmed",
+      "consumed",
+      "counts",
+      "delivered",
+      "dumps",
+      "equal",
+      "error",
+      "evaluate_case",
+      "evaluate_resource_scenario",
+      "exit",
+      "fixture_path",
+      "fixtures",
+      "get",
+      "identities",
+      "identity",
+      "int",
+      "items",
+      "json",
+      "key",
+      "left",
+      "left_closures",
+      "left_total",
+      "loads",
+      "main",
+      "observed",
+      "operation",
+      "order",
+      "print",
+      "published",
+      "read_text",
+      "report",
+      "repr",
+      "request_closure",
+      "requested",
+      "resource",
+      "resources",
+      "result",
+      "results",
+      "right",
+      "right_closures",
+      "right_total",
+      "scenario",
+      "self",
+      "split",
+      "steps",
+      "stops",
+      "sum",
+      "sys",
+      "value",
+      "values",
+      "verdict",
+      "version",
+      "with_name"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [
+      {
+        "line": 3,
+        "module": "import json"
+      },
+      {
+        "line": 4,
+        "module": "import sys"
+      },
+      {
+        "line": 5,
+        "module": "from pathlib import Path"
+      }
+    ],
+    "tabs": [],
+    "compound_inline_statements": [],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "name_correspondence": {
+    "test_oracles.py": "test_resource_ownership_and_closure.py",
+    "ResourceDouble": "ResourceDouble (descriptivo conservado)",
+    "close": "request_closure; confirm_closure (nueva confirmación diferida)",
+    "observe": "evaluate_resource_scenario",
+    "kind": "operation",
+    "r": "resource",
+    "data": "scenario",
+    "fixtures / results (bloque principal)": "main; evaluate_case (entrada, evaluación y presentación separadas)"
+  },
+  "semantic_review": {
+    "reviewer": "XPR-WORKER-01 (inspección semántica del agente, no humana)",
+    "responsibilities": "ResourceDouble separa confirmación de solicitud. El evaluador conserva el mapa por identidad y calcula el contraste agregado. La confirmación diferida es nueva hipótesis, no API productiva.",
+    "clean_code_solid": "Revisión acotada de cohesión, nombres, efectos y separación; no certificación general. No se introducen interfaces ni herencia sin necesidad.",
+    "dry_kiss_yagni": "La pequeña duplicación del ejecutor evita una dependencia compartida fuera del alcance. Se preservan claves históricas y formatos.",
+    "exceptions": [
+      "main y nombres especiales de Python son convenciones; snapshot y ResourceDouble son descriptivos en su contexto.",
+      "Claves externas bad, owner, generation, IDs y valores numéricos históricos conservados.",
+      "No se certifica revisión humana; pendiente de Coordinación.",
+      "La rama de proyección específica de sucesor existe como auxiliar del contramodelo; el caso positivo comprueba el mapa completo, no se acredita cobertura de todas las ramas."
+    ]
+  },
+  "automated_review": "PASS_SCOPED",
+  "architecture": "Modular Monolith candidato; no aprobación por estructura del arnés"
+}

@@ -1,0 +1,12 @@
+--- a/doc/architecture/session-race.rst
++++ b/doc/architecture/session-race.rst
+@@ -337,3 +337,9 @@
+ 
+ Campaña sintética: control defectuoso 5/18; modelo 18/18. Evidencias pendientes de adjudicación
+ en ``XPR-TSK-ASIS-D02-04``. No se atribuye equivalencia productiva ni nativa.
++
++
++Migración aislada Desktop D02
++-----------------------------
++
++Se materializaron 40 renombres exactos R100 en laboratorio y se conservaron 2 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 18 casos por modo sin alterar expectativas. Se reprodujo el piloto de 21 rutas; reconcile.py y test_callback_preparation.py conservan impedimentos concretos de topología.

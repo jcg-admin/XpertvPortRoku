@@ -1,0 +1,55 @@
+{
+  "commands": [
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/tests/replay_session_event_correlation.py",
+      ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/fixtures.json",
+      "red"
+    ],
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/tests/replay_session_event_correlation.py",
+      ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04/fixtures.json",
+      "green"
+    ]
+  ],
+  "control_results": {
+    "negative": {
+      "missing target": true,
+      "stale source path": true,
+      "target collision": true,
+      "target digest mismatch": true
+    },
+    "positive": 40
+  },
+  "expectations_modified": false,
+  "fixture_sha256": "65b1e3fd9d11cb2a268d0c30c1c0394e897c966f43df10da2864a1c9e03f2c20",
+  "historical_model_sha256": "835816ce3ad3acd112e27fa8e98084419fa4f209ac000a73789ec76cc11fae9c",
+  "historical_runner_sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+  "python": "3.13.5",
+  "results": {
+    "green": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "36e04a5be32e31140a6051a02c764c3e750a70aa7023f6aeaf9a4fdfe401d69c",
+      "passed": 18,
+      "return_code": 0,
+      "successor_sha256": "36e04a5be32e31140a6051a02c764c3e750a70aa7023f6aeaf9a4fdfe401d69c",
+      "total": 18
+    },
+    "red": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "d677bb9b50819d3ae8e024e67d4141ccc3d9ac735e654b0fb1fc3ecd88fdd332",
+      "passed": 5,
+      "return_code": 1,
+      "successor_sha256": "d677bb9b50819d3ae8e024e67d4141ccc3d9ac735e654b0fb1fc3ecd88fdd332",
+      "total": 18
+    }
+  },
+  "source_task": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0003/XPR-TSK-ASIS-D02-04",
+  "successor_function": "correlate_session_event",
+  "successor_model": "session_event_correlation"
+}

@@ -1,0 +1,57 @@
+{
+  "changes": [
+    "R100\tresearch/worker02/inc-0011/build-continuity.json\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/build-continuity.json",
+    "R100\tresearch/worker02/inc-0011/final-tests.log\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/final-tests.log",
+    "R100\tresearch/worker02/inc-0011/green.log\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/green.log",
+    "R100\tresearch/worker02/inc-0011/integrated-recovery.json\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/integrated-recovery.json",
+    "R100\tresearch/worker02/inc-0011/listener-generation.json\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/listener-generation.json",
+    "R100\tresearch/worker02/inc-0011/method-gap-addendum.json\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json",
+    "R100\tresearch/worker02/inc-0011/output_contract.py\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+    "R100\tresearch/worker02/inc-0011/prepare_listener.py\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+    "R100\tresearch/worker02/inc-0011/red.log\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/red.log",
+    "R100\tresearch/worker02/inc-0011/test_output_contract.py\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+    "R100\tresearch/worker02/inc-0011/workspace-proposal.json\t.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/workspace-proposal.json",
+    "R100\tresearch/worker02/audit.py\t.agents/workspace/bridge-decompilation/runs/desktop-historical-root/audit.py",
+    "R100\tresearch/worker02/desktop_lifecycle.puml\t.agents/workspace/bridge-decompilation/runs/desktop-historical-root/desktop_lifecycle.puml",
+    "R100\tresearch/worker02/inspect_pe.py\t.agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+    "R100\tresearch/worker02/pending_sid.puml\t.agents/workspace/bridge-decompilation/runs/desktop-historical-root/pending_sid.puml",
+    "R100\tresearch/worker02/test_contracts.py\t.agents/workspace/bridge-decompilation/runs/desktop-historical-root/test_contracts.py",
+    "R100\tresearch/worker02/windows-native.rst\t.agents/workspace/bridge-decompilation/runs/desktop-historical-root/windows-native.rst"
+  ],
+  "combined_cross_domain_identity_verified": true,
+  "combined_exact_renames": 215,
+  "combined_git_pairing_ambiguities": [
+    {
+      "contractual_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+      "git_paired_destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json",
+      "source": "research/worker02/inc-0008/update-generation.json"
+    },
+    {
+      "contractual_destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json",
+      "git_paired_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+      "source": "research/worker02/inc-0013/update-generation.json"
+    }
+  ],
+  "combined_lab_tree": "7887b912af0b054d91fc2ef80d3a55c814bbc7ea",
+  "combined_provenance": "Pairing of equal blobs is ambiguous in combined diff; per-unit R100 and explicit inverse map govern provenance.",
+  "consumer_closure": "NOT_ADJUDICATED",
+  "fsck_strict": true,
+  "independent_replay": true,
+  "lab_tree": "532ac5cbf6a08f24bfb0ea92455b2573245cd1a2",
+  "patch_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+  "pilot_reproduction": null,
+  "pure_resolution_controls": {
+    "negative": {
+      "missing target": true,
+      "stale source path": true,
+      "target collision": true,
+      "target digest mismatch": true
+    },
+    "positive": 17
+  },
+  "r100": 17,
+  "reference": "8ef477989cdf43bfbc4036cc171821905def22f1",
+  "replay_tree": "532ac5cbf6a08f24bfb0ea92455b2573245cd1a2",
+  "retained": 1,
+  "source_absent_after_move_in_lab_only": true
+}

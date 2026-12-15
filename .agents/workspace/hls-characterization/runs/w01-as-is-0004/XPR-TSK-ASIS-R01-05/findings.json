@@ -1,0 +1,182 @@
+{
+  "task": "XPR-TSK-ASIS-R01-05",
+  "findings": [
+    {
+      "id": "indistinguishable_pair",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Ventana, reloj y Task no identifican instancia.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "provenance_discriminant",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Un testigo hipotético distinto permite discriminar.",
+      "expected": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "missing_provenance",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Un testigo unilateral es insuficiente.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "same_window_different_instance",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Variar orden, duplicados, vacío, tiempo y Task preserva el contraejemplo.",
+      "expected": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "observed": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "time_threshold_negative",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "La misma instancia puede seguir vigente a 25 s.",
+      "expected": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_time_only",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "El umbral 25 s debe fallar ante la misma instancia.",
+      "expected": {
+        "identity": "same"
+      },
+      "observed": {
+        "identity": "different"
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_window_only",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Ventana idéntica no garantiza misma instancia.",
+      "expected": {
+        "identity": "different"
+      },
+      "observed": {
+        "identity": "same"
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "matching_provenance_distinct_local_tasks",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Testigos remotos iguales distinguen identidad de Task local.",
+      "expected": {
+        "same_projection": true,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "same"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "one_missing_provenance",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Un testigo ausente impide afirmar identidad.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "same_instance_changed_window",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Cambio de ventana y tiempo con testigo constante no implica cambio de instancia.",
+      "expected": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_local_task_identity",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Clasificar por Task local pierde la identidad remota hipotética.",
+      "expected": {
+        "identity": "same"
+      },
+      "observed": {
+        "identity": "different"
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    }
+  ],
+  "semantic_refs": [
+    "SEM-01",
+    "SEM-02"
+  ],
+  "state": "awaiting_review"
+}

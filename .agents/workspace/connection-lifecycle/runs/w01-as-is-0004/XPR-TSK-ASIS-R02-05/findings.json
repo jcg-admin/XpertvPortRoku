@@ -1,0 +1,366 @@
+{
+  "task": "XPR-TSK-ASIS-R02-05",
+  "findings": [
+    {
+      "id": "captured_host",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "STOP usa host capturado aunque la configuración cambie.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "missing_host",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Sin host capturado usa configuración, sin ambos no pide STOP.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "retire_without_sid",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Retirar sin SID solicita STOP local, no remoto.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "late_result",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Resultado positivo en cola después del retiro no admite efecto.",
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "foreign_playing",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Playing ajeno inyectado consume seek del video actual; hipótesis acotada.",
+      "expected": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "missing_both_hosts",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Sin destinos no hay solicitud remota pese al SID.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_sid_only",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "SID idéntico no prueba propietario vigente.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_http_only",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "HTTP 200 histórico no acredita vigencia.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "current_owner_current_generation",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Nodo y generación vigentes admiten el resultado del modelo.",
+      "expected": {
+        "requests": [],
+        "effects": [
+          "synthetic-B"
+        ],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 8,
+            "owner": "A",
+            "admitted": true
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [
+          "synthetic-B"
+        ],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 8,
+            "owner": "A",
+            "admitted": true
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "same_owner_stale_generation",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Mismo nodo con generación retirada no admite el resultado.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 7,
+            "owner": "A",
+            "admitted": false
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 7,
+            "owner": "A",
+            "admitted": false
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "repeated_foreign_playing_without_pending_seek",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Dos eventos ajenos sin seek pendiente no escriben seek en el modelo.",
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "observed": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_owner_without_generation",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Sólo el nodo no garantiza vigencia de la generación.",
+      "expected": {
+        "admitted": false
+      },
+      "observed": {
+        "admitted": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    }
+  ],
+  "semantic_refs": [
+    "SEM-01",
+    "SEM-02",
+    "SEM-04",
+    "SEM-05"
+  ],
+  "state": "awaiting_review"
+}

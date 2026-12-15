@@ -1,0 +1,1303 @@
+{
+  "task": "XPR-TSK-ASIS-R03-05",
+  "source_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+  "authenticated_sources": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "RunTsProxy",
+      "lines": [
+        5,
+        87
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "6c59a16195e18cd8c2d9d48c5ddd083141248b2f978a88f4e972f289932bcb80",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ValidProxyRequest",
+      "lines": [
+        99,
+        106
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "ec8a85593c1365b08cead82aa56944bf55c45502630c5e767108f68c82652f8f",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "PendingProxyClient",
+      "lines": [
+        109,
+        122
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "dd3fc048b6bb83aa76514bfa5093c7a259b2886abee3dd447b43841349f73874",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ServeClient",
+      "lines": [
+        124,
+        258
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "11907a9edb5ace292419db3e77a7dcdc6dd836c7c669dcce7db17d066d533eab",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "StreamAndPatch",
+      "lines": [
+        454,
+        531
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "c20bf4603a371de84e5bff80b567fd463bf8ec4be50572fb03b4a3eecae02d38",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "SendBytesNonBlocking",
+      "lines": [
+        533,
+        562
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "471354e2e9629223b120c7e93f5d3e9224ca92e65f825157f3dcb6238254e864",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StopTsProxy",
+      "lines": [
+        1025,
+        1034
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "134d94b29dc3fafb91c5ffa8ecdbdc8d772d4aafea337c6ca651ee6fb230bf5a",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnTsProxyError",
+      "lines": [
+        1045,
+        1057
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7d83e050ad1832749bbb1f299f42f3892471697feb3dd1e74fb2a74a6cba14f0",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnTsProxyReady",
+      "lines": [
+        1035,
+        1044
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "7cc41520ddc797f4ba7798ed3ee782b44f3b9409640706f5992a76055bc0a97c",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ReadUpstreamHeaders",
+      "lines": [
+        313,
+        406
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "2ac29c2fc47d3a30993976283179f7fff70682eb8e5a81c0fdb0b34abeb08f03",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "BuildClientResponseHeaders",
+      "lines": [
+        408,
+        452
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "efd1026ddfd648b9f03004650e1b56a8d6781ad5da528401972ac65aab51eb69",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ParseHttpUrl",
+      "lines": [
+        864,
+        885
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "aaa39123ccc8a2d11bc8363d40223fc780f5e9b8d4f4a7e0695e57401a393797",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ScanAndPatchChunk",
+      "lines": [
+        588,
+        609
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "1bc9dda734fe42a7be667e18f0de2aeacf7d17ea50bd2da427a291a039c3803b",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ParsePatPmtPid",
+      "lines": [
+        611,
+        637
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "34b2dd6b90c4cc35cb6ebfe6b7ca72c435b9e52410477c0456c1ce6ded748ef8",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "PatchPmtPacket",
+      "lines": [
+        639,
+        760
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "1beba4de02a105bd420bda0226506bf357da0310b4e279024af2ac1ab0388109",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+      "symbol": "ComputeMpeg2Crc32",
+      "lines": [
+        848,
+        862
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "source_sha256": "67497383bc087431638c84d004105da3fc6bef0d0ed24ee91ab6195aa7aa27e4",
+      "routine_sha256": "ed80cd941aadeae85fd5ac4689eed82e00a8e6269dd114f9fe6ea60a42b516b8",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "ca409b7a218bba85e977da7348cbc5926b017160",
+      "candidate_bytes_equal": true
+    }
+  ],
+  "historical_evidence": [
+    {
+      "id": "TS-P4",
+      "path": "research/worker01/inc-0018/p4/result.json",
+      "selector": "P4",
+      "revision": "d5c8cd5ab2c7a86a16d461466690dcbac5860406",
+      "sha256": "25b9d161682e17e6c035829274850298c6a0ccbab07321f12e029cce8e61a22a",
+      "bytes": 983,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        40
+      ]
+    },
+    {
+      "id": "TS-P5",
+      "path": "research/worker01/inc-0018/p5-p7/result.json",
+      "selector": "P5; F09",
+      "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+      "bytes": 3757,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        161
+      ]
+    },
+    {
+      "id": "TS-P6",
+      "path": "research/worker01/inc-0018/p5-p7/result.json",
+      "selector": "P6; F10",
+      "revision": "9eceb88be161890665d47d53319ee991c1ee71dd",
+      "sha256": "5323f326120c33137166da1b4e0b2282202ff9ed14008e15e2f762d9ba937e62",
+      "bytes": 3757,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        161
+      ]
+    },
+    {
+      "id": "TS-OLD",
+      "path": "research/worker01/inc-0017/qualification-results.json",
+      "selector": "P1/P2",
+      "revision": "cca24c246f7980c19be9d64c715532a2c3b07893",
+      "sha256": "2ac7d4a4023c05cb1690b8cf5d91bccda405e903949c27855038cd3f38d5a319",
+      "bytes": 17924,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        735
+      ]
+    },
+    {
+      "id": "TS-F15",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T6/A2; inventario retenido",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        173
+      ]
+    },
+    {
+      "id": "TS-BASE",
+      "path": "research/worker01/inc-0016/qualification-results.json",
+      "selector": "AS/AT y CRC, transporte simulado",
+      "revision": "879f411af34c5d1b4499fae82e9bdba234f2c174",
+      "sha256": "088ae79a55171284a49348b27954846fbfd4ae12df038b29cdd9e64f73e08dd9",
+      "bytes": 61100,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        3088
+      ]
+    },
+    {
+      "id": "TS-F16",
+      "path": "research/worker01/inc-0019/result.json",
+      "selector": "T7, publicación PMT",
+      "revision": "2263602b81c4afe70f02f4d38214cc0bbae24234",
+      "sha256": "5aed2e97465d75e2f4becb82345e6564790b4992f27e5523e0394af36bedcd14",
+      "bytes": 3656,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        173
+      ]
+    }
+  ],
+  "case_trace": [
+    {
+      "case": "partial_send",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Consumo 564 y aceptación 188 no son entrega confirmada.",
+      "expected": {
+        "consumed": 564,
+        "accepted": 188,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 564,
+        "accepted": 188,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          6,
+          50
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          6,
+          69
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient",
+        "StopTsProxy",
+        "OnTsProxyError"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        "lines": [
+          6,
+          69
+        ]
+      }
+    },
+    {
+      "case": "retained_successor",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "STOP al retornar sucesor: cierre de A y listener sin cierre de B.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop",
+          "close",
+          "close",
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            1,
+            1
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            1
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop",
+          "close",
+          "close",
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            1,
+            1
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            1
+          ]
+        }
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          51,
+          114
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          70,
+          137
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient",
+        "StopTsProxy",
+        "OnTsProxyError"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        "lines": [
+          70,
+          137
+        ]
+      }
+    },
+    {
+      "case": "stop_without_confirmation",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Solicitud STOP no acredita finalización.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          115,
+          154
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          138,
+          199
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient",
+        "StopTsProxy",
+        "OnTsProxyError"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        "lines": [
+          138,
+          199
+        ]
+      }
+    },
+    {
+      "case": "pmt_before_reject",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Publicación PMT previa al rechazo no acredita aceptación.",
+      "expected": {
+        "consumed": 188,
+        "accepted": 0,
+        "published": 1,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "publish",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 188,
+        "accepted": 0,
+        "published": 1,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "publish",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          155,
+          204
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          200,
+          265
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient",
+        "StopTsProxy",
+        "OnTsProxyError"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        "lines": [
+          200,
+          265
+        ]
+      }
+    },
+    {
+      "case": "close_failure",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Cierre solicitado del origen no es cierre confirmado.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            0
+          ]
+        }
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          205,
+          247
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          266,
+          327
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient",
+        "StopTsProxy",
+        "OnTsProxyError"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        "lines": [
+          266,
+          327
+        ]
+      }
+    },
+    {
+      "case": "NEG_accept_delivery",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Aceptación no equivale a entrega.",
+      "expected": {
+        "delivered": 0
+      },
+      "observed": {
+        "delivered": 188
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          248,
+          268
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          328,
+          339
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient",
+        "StopTsProxy",
+        "OnTsProxyError"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        "lines": [
+          328,
+          339
+        ]
+      }
+    },
+    {
+      "case": "NEG_stop_close",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "STOP no equivale a cierre confirmado.",
+      "expected": {
+        "confirmed": false
+      },
+      "observed": {
+        "confirmed": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          269,
+          285
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          340,
+          351
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient",
+        "StopTsProxy",
+        "OnTsProxyError"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0003/XPR-TSK-ASIS-R03-04/test-results.json",
+        "sha256": "c2cd4531f43c5588cf7aaa6ace3060c6141852c53b511c338aed5190901f95d6",
+        "lines": [
+          340,
+          351
+        ]
+      }
+    },
+    {
+      "case": "late_confirmation_for_retired_resource",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "La confirmación tardía de A no confirma B.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close",
+          "close",
+          "confirm"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            1,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close",
+          "close",
+          "confirm"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            1,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          286,
+          341
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          352,
+          417
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "successor_identity_preserved",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Confirmar B conserva la solicitud no confirmada de A.",
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close",
+          "close",
+          "confirm"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            1,
+            0
+          ],
+          "successor-B": [
+            1,
+            1
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "observed": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close",
+          "close",
+          "confirm"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            1,
+            0
+          ],
+          "successor-B": [
+            1,
+            1
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          342,
+          397
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          418,
+          483
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "equal_closure_counts_different_resources",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Contadores agregados iguales pueden ocultar recursos distintos.",
+      "expected": {
+        "equal_totals": true,
+        "same_resources": false
+      },
+      "observed": {
+        "equal_totals": true,
+        "same_resources": false
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          398,
+          449
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          484,
+          497
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "ServeClient",
+        "StopTsProxy"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "NEG_aggregate_closure",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "El total de confirmaciones no acredita cierre del sucesor.",
+      "expected": {
+        "successor_confirmed": false
+      },
+      "observed": {
+        "successor_confirmed": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test_resource_ownership_and_closure.py",
+        "sha256": "a07bd6cc99a0a13bda53aeabd85bad1dd7d1b3887f31357323a1a3e77a74b23c",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          110
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/fixtures.json",
+        "sha256": "f6d3b0f09abfa4ef5c2f094a6b1d70e94d909cd0df9808fb6fa7d9f0a1621aa1",
+        "lines": [
+          450,
+          480
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/test-results.json",
+        "sha256": "59d3370aca91863da5f305d9746556f789bc6223f23d25e9869ae2700bdb254a",
+        "lines": [
+          498,
+          509
+        ]
+      },
+      "source_locators": [
+        "RunTsProxy",
+        "StopTsProxy"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    }
+  ],
+  "negative_semantic_comparison": {
+    "case": "NEG_aggregate_closure",
+    "field": "successor_confirmed",
+    "positive_case": "late_confirmation_for_retired_resource",
+    "correct_projection": false,
+    "expected": false,
+    "observed": true,
+    "same_semantic_field": true,
+    "note": "La proyección correcta se obtiene de un caso positivo ya ejecutado; el control negativo compara exactamente la misma propiedad, sin atribuir ejecución nativa."
+  },
+  "limits": "Las nuevas confirmaciones, testigos, entidades y eventos son entradas hipotéticas. Los rangos de código autentican las fronteras inspeccionadas; no validan causalidad o finalización real."
+}

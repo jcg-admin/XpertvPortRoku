@@ -1,0 +1,160 @@
+diff --git a/research/runs/worker02/inc-0001/baseline-verification.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/baseline-verification.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/baseline-verification.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/baseline-verification.json
+diff --git a/research/runs/worker02/inc-0001/bootstrap.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bootstrap.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/bootstrap.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bootstrap.log
+diff --git a/research/runs/worker02/inc-0001/bridge_audio_resources.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_audio_resources.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/bridge_audio_resources.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_audio_resources.json
+diff --git a/research/runs/worker02/inc-0001/bridge_session.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/bridge_session.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json
+diff --git a/research/runs/worker02/inc-0001/capabilities.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/capabilities.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json
+diff --git a/research/runs/worker02/inc-0001/contract-tests-red.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests-red.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/contract-tests-red.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests-red.log
+diff --git a/research/runs/worker02/inc-0001/contract-tests.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/contract-tests.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests.log
+diff --git a/research/runs/worker02/inc-0001/desktop_lifecycle.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/desktop_lifecycle.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/desktop_lifecycle.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/desktop_lifecycle.json
+diff --git a/research/runs/worker02/inc-0001/dotnet.exit b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.exit
+similarity index 100%
+rename from research/runs/worker02/inc-0001/dotnet.exit
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.exit
+diff --git a/research/runs/worker02/inc-0001/dotnet.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/dotnet.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.log
+diff --git a/research/runs/worker02/inc-0001/ffmpeg-child.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/ffmpeg-child.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/ffmpeg-child.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/ffmpeg-child.json
+diff --git a/research/runs/worker02/inc-0001/flow_inventory.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/flow_inventory.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/flow_inventory.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/flow_inventory.json
+diff --git a/research/runs/worker02/inc-0001/git-tests.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/git-tests.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/git-tests.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/git-tests.log
+diff --git a/research/runs/worker02/inc-0001/installer_contracts.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/installer_contracts.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/installer_contracts.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/installer_contracts.json
+diff --git a/research/runs/worker02/inc-0001/method_contracts.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/method_contracts.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json
+diff --git a/research/runs/worker02/inc-0001/pip.exit b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.exit
+similarity index 100%
+rename from research/runs/worker02/inc-0001/pip.exit
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.exit
+diff --git a/research/runs/worker02/inc-0001/pip.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/pip.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.log
+diff --git a/research/runs/worker02/inc-0001/resource_ownership.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/resource_ownership.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/resource_ownership.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/resource_ownership.json
+diff --git a/research/runs/worker02/inc-0001/uv.exit b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.exit
+similarity index 100%
+rename from research/runs/worker02/inc-0001/uv.exit
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.exit
+diff --git a/research/runs/worker02/inc-0001/uv.log b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.log
+similarity index 100%
+rename from research/runs/worker02/inc-0001/uv.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.log
+diff --git a/research/runs/worker02/inc-0001/verification-results.json b/.agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json
+similarity index 100%
+rename from research/runs/worker02/inc-0001/verification-results.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json
+diff --git a/research/worker02/inc-0012/build-continuity.json b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/build-continuity.json
+similarity index 100%
+rename from research/worker02/inc-0012/build-continuity.json
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/build-continuity.json
+diff --git a/research/worker02/inc-0012/callback-generation.json b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/callback-generation.json
+similarity index 100%
+rename from research/worker02/inc-0012/callback-generation.json
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/callback-generation.json
+diff --git a/research/worker02/inc-0012/f02-replay.json b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/f02-replay.json
+similarity index 100%
+rename from research/worker02/inc-0012/f02-replay.json
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/f02-replay.json
+diff --git a/research/worker02/inc-0012/green.log b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/green.log
+similarity index 100%
+rename from research/worker02/inc-0012/green.log
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/green.log
+diff --git a/research/worker02/inc-0012/integrated-recovery.json b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/integrated-recovery.json
+similarity index 100%
+rename from research/worker02/inc-0012/integrated-recovery.json
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/integrated-recovery.json
+diff --git a/research/worker02/inc-0012/metadata_bounds.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/metadata_bounds.py
+similarity index 100%
+rename from research/worker02/inc-0012/metadata_bounds.py
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/metadata_bounds.py
+diff --git a/research/worker02/inc-0012/method-gap-resolution.json b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/method-gap-resolution.json
+similarity index 100%
+rename from research/worker02/inc-0012/method-gap-resolution.json
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/method-gap-resolution.json
+diff --git a/research/worker02/inc-0012/native-contracts.rst b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/native-contracts.rst
+similarity index 100%
+rename from research/worker02/inc-0012/native-contracts.rst
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/native-contracts.rst
+diff --git a/research/worker02/inc-0012/optimized.log b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/optimized.log
+similarity index 100%
+rename from research/worker02/inc-0012/optimized.log
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/optimized.log
+diff --git a/research/worker02/inc-0012/output_contract_v2.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py
+similarity index 100%
+rename from research/worker02/inc-0012/output_contract_v2.py
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py
+diff --git a/research/worker02/inc-0012/preparation-incidents.json b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/preparation-incidents.json
+similarity index 100%
+rename from research/worker02/inc-0012/preparation-incidents.json
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/preparation-incidents.json
+diff --git a/research/worker02/inc-0012/preparation-tests.log b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/preparation-tests.log
+similarity index 100%
+rename from research/worker02/inc-0012/preparation-tests.log
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/preparation-tests.log
+diff --git a/research/worker02/inc-0012/prepare_callbacks.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py
+similarity index 100%
+rename from research/worker02/inc-0012/prepare_callbacks.py
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py
+diff --git a/research/worker02/inc-0012/red.log b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/red.log
+similarity index 100%
+rename from research/worker02/inc-0012/red.log
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/red.log
+diff --git a/research/worker02/inc-0012/regression.log b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/regression.log
+similarity index 100%
+rename from research/worker02/inc-0012/regression.log
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/regression.log
+diff --git a/research/worker02/inc-0012/test_callback_preparation.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py
+similarity index 100%
+rename from research/worker02/inc-0012/test_callback_preparation.py
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py
+diff --git a/research/worker02/inc-0012/test_metadata_contract.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_metadata_contract.py
+similarity index 100%
+rename from research/worker02/inc-0012/test_metadata_contract.py
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_metadata_contract.py
+diff --git a/research/worker02/inc-0012/test_resource_regression.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_resource_regression.py
+similarity index 100%
+rename from research/worker02/inc-0012/test_resource_regression.py
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_resource_regression.py
+diff --git a/research/worker02/inc-0012/workspace-proposal.json b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/workspace-proposal.json
+similarity index 100%
+rename from research/worker02/inc-0012/workspace-proposal.json
+rename to .agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/workspace-proposal.json

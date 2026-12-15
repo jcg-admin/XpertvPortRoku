@@ -1,0 +1,66 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "f322dc10599d49d8e303818a9b062769e88fb0683bbc128a008b3c8892b5f57f",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "path": "doc/architecture/bridge.rst",
+      "postimage_sha256": "85c90a49e04984ea1c7096625e463e84495ce2994bd61f33c72a5fa2d0481cbc",
+      "preimage_sha256": "be5e5dba412151342bfb5516f190c466148d36f73c5f5d591a0adcc79eb1156f",
+      "reason": "Registrar migración aislada y límites."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/groups.rst",
+      "preimage_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/media.rst",
+      "preimage_sha256": "b1f4a4e329e195d0cf441ee3fa44333e6c8b7181463d909d982b1f8fc83e1a00",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "reason": "Concentrar propuesta en doc/architecture/bridge.rst; sin nueva evidencia funcional para este destino."
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D03-05"
+}

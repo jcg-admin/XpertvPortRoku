@@ -1,0 +1,360 @@
+{
+  "control": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "task": "XPR-TSK-ASIS-R04-05",
+  "historical": {
+    "filename": "test_oracles.py",
+    "sha256": "357ea152faba488bc5fc3bb437de12bda8580cb4cc12eab297e406f7d18fc5f7",
+    "functions": 5,
+    "classes": 1,
+    "definitions": [
+      {
+        "name": "visible_etag",
+        "line": 3,
+        "end_line": 9,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "TempDouble",
+        "line": 12,
+        "end_line": 24,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "observe",
+        "line": 27,
+        "end_line": 50,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "__init__",
+        "line": 13,
+        "end_line": 16,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "cancel",
+        "line": 18,
+        "end_line": 19,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "delete",
+        "line": 21,
+        "end_line": 24,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [
+      {
+        "line": 35,
+        "length": 112
+      },
+      {
+        "line": 43,
+        "length": 87
+      },
+      {
+        "line": 59,
+        "length": 96
+      },
+      {
+        "line": 66,
+        "length": 135
+      },
+      {
+        "line": 77,
+        "length": 96
+      }
+    ],
+    "functions_without_docstrings": [
+      "visible_etag",
+      "observe",
+      "__init__",
+      "cancel",
+      "delete"
+    ],
+    "classes_without_docstrings": [
+      "TempDouble"
+    ],
+    "identifiers": [
+      "Exception",
+      "Path",
+      "TempDouble",
+      "__file__",
+      "__init__",
+      "__name__",
+      "a",
+      "all",
+      "any",
+      "append",
+      "b",
+      "bool",
+      "cancel",
+      "cancel_requested",
+      "comparable",
+      "data",
+      "delete",
+      "delete_requested",
+      "dumps",
+      "equal",
+      "estimates",
+      "exc",
+      "exists",
+      "exit",
+      "fixtures",
+      "get",
+      "headers",
+      "int",
+      "json",
+      "key",
+      "kind",
+      "len",
+      "loads",
+      "lower",
+      "negative",
+      "observe",
+      "observed",
+      "op",
+      "print",
+      "r",
+      "read_text",
+      "report",
+      "repr",
+      "results",
+      "s",
+      "self",
+      "sequences",
+      "set",
+      "split",
+      "startswith",
+      "success",
+      "sys",
+      "temporary",
+      "test",
+      "value",
+      "values",
+      "vars",
+      "verdict",
+      "version",
+      "visible_etag",
+      "with_name",
+      "zip"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [],
+    "tabs": [],
+    "compound_inline_statements": [
+      46
+    ],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "successor": {
+    "filename": "test_range_identity_and_duration.py",
+    "sha256": "50a4d1306f61d7c804d9f1e19f16768b4bbe1fb32745ffd03170241cb3086864",
+    "functions": 9,
+    "classes": 1,
+    "definitions": [
+      {
+        "name": "classify_visible_etag",
+        "line": 8,
+        "end_line": 15,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "TemporaryResourceDouble",
+        "line": 18,
+        "end_line": 35,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "compare_entity_samples",
+        "line": 38,
+        "end_line": 47,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_pts_sequences",
+        "line": 50,
+        "end_line": 58,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_range_scenario",
+        "line": 61,
+        "end_line": 82,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_case",
+        "line": 85,
+        "end_line": 100,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "main",
+        "line": 103,
+        "end_line": 113,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "__init__",
+        "line": 21,
+        "end_line": 25,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "request_cancellation",
+        "line": 27,
+        "end_line": 29,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "request_deletion",
+        "line": 31,
+        "end_line": 35,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [],
+    "functions_without_docstrings": [],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "Exception",
+      "Path",
+      "TemporaryResourceDouble",
+      "__file__",
+      "__init__",
+      "__name__",
+      "accepted_verdicts",
+      "all",
+      "any",
+      "bool",
+      "cancel_requested",
+      "classifier",
+      "classify_visible_etag",
+      "comparable",
+      "compare_entity_samples",
+      "delete_requested",
+      "dumps",
+      "equal",
+      "error",
+      "estimates",
+      "evaluate_case",
+      "evaluate_pts_sequences",
+      "evaluate_range_scenario",
+      "exists",
+      "exit",
+      "fixture_path",
+      "fixtures",
+      "get",
+      "headers",
+      "int",
+      "json",
+      "key",
+      "kind",
+      "left",
+      "len",
+      "loads",
+      "lower",
+      "main",
+      "monotonic",
+      "observed",
+      "operation",
+      "passes_guard",
+      "print",
+      "read_text",
+      "report",
+      "repr",
+      "request_cancellation",
+      "request_deletion",
+      "result",
+      "results",
+      "right",
+      "samples",
+      "scenario",
+      "self",
+      "sequence",
+      "sequences",
+      "set",
+      "split",
+      "startswith",
+      "success",
+      "sys",
+      "temporary",
+      "total_equal",
+      "value",
+      "values",
+      "vars",
+      "verdict",
+      "version",
+      "with_name",
+      "zip"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [
+      {
+        "line": 3,
+        "module": "import json"
+      },
+      {
+        "line": 4,
+        "module": "import sys"
+      },
+      {
+        "line": 5,
+        "module": "from pathlib import Path"
+      }
+    ],
+    "tabs": [],
+    "compound_inline_statements": [],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "name_correspondence": {
+    "test_oracles.py": "test_range_identity_and_duration.py",
+    "visible_etag": "classify_visible_etag",
+    "TempDouble": "TemporaryResourceDouble",
+    "cancel": "request_cancellation",
+    "delete": "request_deletion",
+    "observe": "evaluate_range_scenario; compare_entity_samples; evaluate_pts_sequences",
+    "a, b, s": "left, right, sequence",
+    "data": "scenario",
+    "fixtures / results (bloque principal)": "main; evaluate_case (entrada, evaluación y presentación separadas)"
+  },
+  "semantic_review": {
+    "reviewer": "XPR-WORKER-01 (inspección semántica del agente, no humana)",
+    "responsibilities": "La clasificación ETag, comparación de muestras, cálculo PTS y temporal se separan. El modelo no es validador RFC ni extractor TS; evita abstraer un protocolo que no ejecuta.",
+    "clean_code_solid": "Revisión acotada de cohesión, nombres, efectos y separación; no certificación general. No se introducen interfaces ni herencia sin necesidad.",
+    "dry_kiss_yagni": "La pequeña duplicación del ejecutor evita una dependencia compartida fuera del alcance. Se preservan claves históricas y formatos.",
+    "exceptions": [
+      "main y nombres especiales de Python son convenciones; snapshot y ResourceDouble son descriptivos en su contexto.",
+      "Claves externas bad, owner, generation, IDs y valores numéricos históricos conservados.",
+      "No se certifica revisión humana; pendiente de Coordinación."
+    ]
+  },
+  "automated_review": "PASS_SCOPED",
+  "architecture": "Modular Monolith candidato; no aprobación por estructura del arnés"
+}

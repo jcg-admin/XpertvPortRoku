@@ -1,0 +1,236 @@
+diff --git a/research/worker02/inc-0008/continuity.rst b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst
+similarity index 100%
+rename from research/worker02/inc-0008/continuity.rst
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst
+diff --git a/research/worker02/inc-0008/independent-tests.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log
+similarity index 100%
+rename from research/worker02/inc-0008/independent-tests.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log
+diff --git a/research/worker02/inc-0008/installer_update_cases.cs.txt b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt
+similarity index 100%
+rename from research/worker02/inc-0008/installer_update_cases.cs.txt
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt
+diff --git a/research/worker02/inc-0008/intake.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json
+similarity index 100%
+rename from research/worker02/inc-0008/intake.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json
+diff --git a/research/worker02/inc-0008/integrated-recovery.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json
+similarity index 100%
+rename from research/worker02/inc-0008/integrated-recovery.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json
+diff --git a/research/worker02/inc-0008/method-coverage-addendum.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json
+similarity index 100%
+rename from research/worker02/inc-0008/method-coverage-addendum.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json
+diff --git a/research/worker02/inc-0008/package-fixtures.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json
+similarity index 100%
+rename from research/worker02/inc-0008/package-fixtures.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json
+diff --git a/research/worker02/inc-0008/package_contract.py b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py
+similarity index 100%
+rename from research/worker02/inc-0008/package_contract.py
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py
+diff --git a/research/worker02/inc-0008/prepare_update.py b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py
+similarity index 100%
+rename from research/worker02/inc-0008/prepare_update.py
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py
+diff --git a/research/worker02/inc-0008/profile-reconciliation.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json
+similarity index 100%
+rename from research/worker02/inc-0008/profile-reconciliation.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json
+diff --git a/research/worker02/inc-0008/run_update.py b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py
+similarity index 100%
+rename from research/worker02/inc-0008/run_update.py
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py
+diff --git a/research/worker02/inc-0008/runtime-precondition.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log
+similarity index 100%
+rename from research/worker02/inc-0008/runtime-precondition.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log
+diff --git a/research/worker02/inc-0008/runtime-zip-reference.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json
+similarity index 100%
+rename from research/worker02/inc-0008/runtime-zip-reference.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json
+diff --git a/research/worker02/inc-0008/test_new_contracts.py b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py
+similarity index 100%
+rename from research/worker02/inc-0008/test_new_contracts.py
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py
+diff --git a/research/worker02/inc-0008/update-contract.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json
+similarity index 100%
+rename from research/worker02/inc-0008/update-contract.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json
+diff --git a/research/worker02/inc-0008/update-generation.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json
+similarity index 100%
+rename from research/worker02/inc-0008/update-generation.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json
+diff --git a/research/worker02/inc-0014/Bridge-net48-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/Bridge-net48-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log
+diff --git a/research/worker02/inc-0014/Installer-net48-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/Installer-net48-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log
+diff --git a/research/worker02/inc-0014/InstallerDirected-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/InstallerDirected-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log
+diff --git a/research/worker02/inc-0014/InstallerDirected.runtimeconfig.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json
+similarity index 100%
+rename from research/worker02/inc-0014/InstallerDirected.runtimeconfig.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json
+diff --git a/research/worker02/inc-0014/MutexProbe-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/MutexProbe-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log
+diff --git a/research/worker02/inc-0014/MutexProbe.runtimeconfig.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json
+similarity index 100%
+rename from research/worker02/inc-0014/MutexProbe.runtimeconfig.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json
+diff --git a/research/worker02/inc-0014/assembly-attributes.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json
+similarity index 100%
+rename from research/worker02/inc-0014/assembly-attributes.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json
+diff --git a/research/worker02/inc-0014/attributes-comparison.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json
+similarity index 100%
+rename from research/worker02/inc-0014/attributes-comparison.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json
+diff --git a/research/worker02/inc-0014/bld07.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log
+similarity index 100%
+rename from research/worker02/inc-0014/bld07.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log
+diff --git a/research/worker02/inc-0014/build-run.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log
+similarity index 100%
+rename from research/worker02/inc-0014/build-run.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log
+diff --git a/research/worker02/inc-0014/cil-inventory.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json
+similarity index 100%
+rename from research/worker02/inc-0014/cil-inventory.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json
+diff --git a/research/worker02/inc-0014/comparison.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json
+similarity index 100%
+rename from research/worker02/inc-0014/comparison.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json
+diff --git a/research/worker02/inc-0014/coord-disposition.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json
+similarity index 100%
+rename from research/worker02/inc-0014/coord-disposition.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json
+diff --git a/research/worker02/inc-0014/coord-installer-admission-policy.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json
+similarity index 100%
+rename from research/worker02/inc-0014/coord-installer-admission-policy.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json
+diff --git a/research/worker02/inc-0014/coord-mutex-disposition.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json
+similarity index 100%
+rename from research/worker02/inc-0014/coord-mutex-disposition.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json
+diff --git a/research/worker02/inc-0014/coord-zip-envelope-observations.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json
+similarity index 100%
+rename from research/worker02/inc-0014/coord-zip-envelope-observations.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json
+diff --git a/research/worker02/inc-0014/effective-msbuild.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json
+similarity index 100%
+rename from research/worker02/inc-0014/effective-msbuild.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json
+diff --git a/research/worker02/inc-0014/execution-scope.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json
+similarity index 100%
+rename from research/worker02/inc-0014/execution-scope.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json
+diff --git a/research/worker02/inc-0014/final-checks.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json
+similarity index 100%
+rename from research/worker02/inc-0014/final-checks.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json
+diff --git a/research/worker02/inc-0014/fixture-measurements.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json
+similarity index 100%
+rename from research/worker02/inc-0014/fixture-measurements.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json
+diff --git a/research/worker02/inc-0014/green/BridgeDirected-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/green/BridgeDirected-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log
+diff --git a/research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json
+similarity index 100%
+rename from research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json
+diff --git a/research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log
+diff --git a/research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json
+similarity index 100%
+rename from research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json
+diff --git a/research/worker02/inc-0014/green/results.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json
+similarity index 100%
+rename from research/worker02/inc-0014/green/results.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json
+diff --git a/research/worker02/inc-0014/msbuild-results.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json
+similarity index 100%
+rename from research/worker02/inc-0014/msbuild-results.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json
+diff --git a/research/worker02/inc-0014/msbuild-version.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log
+similarity index 100%
+rename from research/worker02/inc-0014/msbuild-version.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log
+diff --git a/research/worker02/inc-0014/pe-differences.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json
+similarity index 100%
+rename from research/worker02/inc-0014/pe-differences.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json
+diff --git a/research/worker02/inc-0014/policy-authority.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json
+similarity index 100%
+rename from research/worker02/inc-0014/policy-authority.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json
+diff --git a/research/worker02/inc-0014/recovery.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json
+similarity index 100%
+rename from research/worker02/inc-0014/recovery.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json
+diff --git a/research/worker02/inc-0014/red/BridgeDirected-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/red/BridgeDirected-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log
+diff --git a/research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json
+similarity index 100%
+rename from research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json
+diff --git a/research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log
+diff --git a/research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json
+similarity index 100%
+rename from research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json
+diff --git a/research/worker02/inc-0014/red/results.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json
+similarity index 100%
+rename from research/worker02/inc-0014/red/results.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json
+diff --git a/research/worker02/inc-0014/refactor/BridgeDirected-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/refactor/BridgeDirected-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log
+diff --git a/research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json
+similarity index 100%
+rename from research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json
+diff --git a/research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log
+similarity index 100%
+rename from research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log
+diff --git a/research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json
+similarity index 100%
+rename from research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json
+diff --git a/research/worker02/inc-0014/refactor/results.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json
+similarity index 100%
+rename from research/worker02/inc-0014/refactor/results.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json
+diff --git a/research/worker02/inc-0014/replay_msbuild.py b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py
+similarity index 100%
+rename from research/worker02/inc-0014/replay_msbuild.py
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py
+diff --git a/research/worker02/inc-0014/run_corrections.py b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py
+similarity index 100%
+rename from research/worker02/inc-0014/run_corrections.py
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py
+diff --git a/research/worker02/inc-0014/workspace-proposal.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json
+similarity index 100%
+rename from research/worker02/inc-0014/workspace-proposal.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json

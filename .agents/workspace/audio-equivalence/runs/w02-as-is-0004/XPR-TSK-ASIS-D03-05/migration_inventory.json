@@ -1,0 +1,1303 @@
+{
+  "already_relocated_reference_count": 60,
+  "private_only_not_imported": 132,
+  "reference": "8ef477989cdf43bfbc4036cc171821905def22f1",
+  "routes": [
+    {
+      "consumer_count": 5,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-conformance.json",
+      "destination_identity": {
+        "git_blob": "08375561c282e6ea49cd23ecc476e173a4068505",
+        "sha256": "dc59bf1d677e3c4866c763bf208efce24f3982bf5351178bb32974058192339c",
+        "size": 2011
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "08375561c282e6ea49cd23ecc476e173a4068505",
+        "sha256": "dc59bf1d677e3c4866c763bf208efce24f3982bf5351178bb32974058192339c",
+        "size": 2011
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0010/resource-conformance.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 5,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-tests.log",
+      "destination_identity": {
+        "git_blob": "a150dbfe787d3e6c777233edd1b6084cde6d7ad9",
+        "sha256": "785fc84920e0d6b08d5e7ab8434068ec10ec7c49b6bac82f29b38fb912b0c193",
+        "size": 478
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "a150dbfe787d3e6c777233edd1b6084cde6d7ad9",
+        "sha256": "785fc84920e0d6b08d5e7ab8434068ec10ec7c49b6bac82f29b38fb912b0c193",
+        "size": 478
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0010/resource-tests.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+      "destination_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 5,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/test_resource_contract.py",
+      "destination_identity": {
+        "git_blob": "906b1770b60b385fcede407f476d09eaa999f0ec",
+        "sha256": "46baa6c05c1089cda54ae178c49f24f65a47ceb9ca21f1610879e12169e91b03",
+        "size": 2048
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "906b1770b60b385fcede407f476d09eaa999f0ec",
+        "sha256": "46baa6c05c1089cda54ae178c49f24f65a47ceb9ca21f1610879e12169e91b03",
+        "size": 2048
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0010/test_resource_contract.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 5,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/w01-intake.json",
+      "destination_identity": {
+        "git_blob": "49eae8bf7d1b8078856b675d718a63e542fe39e9",
+        "sha256": "de803e744f1facf4dca8872e859aa3dcb1193fa76a8e59f05418bf3ce0c4dbc1",
+        "size": 1267
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "49eae8bf7d1b8078856b675d718a63e542fe39e9",
+        "sha256": "de803e744f1facf4dca8872e859aa3dcb1193fa76a8e59f05418bf3ce0c4dbc1",
+        "size": 1267
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0010/w01-intake.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-csc.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-diagnostic-1-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-evaluation.log",
+      "destination_identity": {
+        "git_blob": "279b21ceb1e5653f6d2a981dfd91ddfb5c76d0cd",
+        "sha256": "0ca1e957aab67226c31b239289f453244f4df1daac8518a11a90c1bba3b38ab5",
+        "size": 7325
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "279b21ceb1e5653f6d2a981dfd91ddfb5c76d0cd",
+        "sha256": "0ca1e957aab67226c31b239289f453244f4df1daac8518a11a90c1bba3b38ab5",
+        "size": 7325
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-diagnostic-1-evaluation.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-restore.log",
+      "destination_identity": {
+        "git_blob": "ba8917d650f5d56d07410ce696340185ef000972",
+        "sha256": "560376d6dfcd67a811349e2acf7caccf8fafdaaf3cb4ec0e3e2657dc85a11c4b",
+        "size": 2103
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "ba8917d650f5d56d07410ce696340185ef000972",
+        "sha256": "560376d6dfcd67a811349e2acf7caccf8fafdaaf3cb4ec0e3e2657dc85a11c4b",
+        "size": 2103
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-diagnostic-1-restore.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-csc.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-diagnostic-2-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-restore.log",
+      "destination_identity": {
+        "git_blob": "a0531e0270a15cfbe89cd9b9100c290ed0dc5045",
+        "sha256": "19a183aef501d35e3937d8e87dbaf68c9a27f9ac5a0409e6c9c981c8a2df1f37",
+        "size": 2103
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "a0531e0270a15cfbe89cd9b9100c290ed0dc5045",
+        "sha256": "19a183aef501d35e3937d8e87dbaf68c9a27f9ac5a0409e6c9c981c8a2df1f37",
+        "size": 2103
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-diagnostic-2-restore.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-csc.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-optimized-1-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-evaluation.log",
+      "destination_identity": {
+        "git_blob": "30a092f93116f1613728f8d475f891462f61bdd4",
+        "sha256": "b6e59d2ee7d52c03d6ab6b40f9e6a9406f1db8b4a568e48147829b55b09dc640",
+        "size": 7292
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "30a092f93116f1613728f8d475f891462f61bdd4",
+        "sha256": "b6e59d2ee7d52c03d6ab6b40f9e6a9406f1db8b4a568e48147829b55b09dc640",
+        "size": 7292
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-optimized-1-evaluation.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-restore.log",
+      "destination_identity": {
+        "git_blob": "fb3fd0aa5c08f1fde48e17f1e9c29c4e27957a10",
+        "sha256": "655839cfd359d750e289cad60b9720e1ea85ad7f89e3881ea1e0df8aa9e0fc74",
+        "size": 2095
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "fb3fd0aa5c08f1fde48e17f1e9c29c4e27957a10",
+        "sha256": "655839cfd359d750e289cad60b9720e1ea85ad7f89e3881ea1e0df8aa9e0fc74",
+        "size": 2095
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-optimized-1-restore.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-csc.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-optimized-2-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-restore.log",
+      "destination_identity": {
+        "git_blob": "34fff3c9e7b1588274f4ac3688a792a97b15c88d",
+        "sha256": "59c552949c80672259113936192f840d2fe038a0c098311cc765fe8455763a47",
+        "size": 2095
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "34fff3c9e7b1588274f4ac3688a792a97b15c88d",
+        "sha256": "59c552949c80672259113936192f840d2fe038a0c098311cc765fe8455763a47",
+        "size": 2095
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Bridge-optimized-2-restore.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-csc.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-diagnostic-1-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-evaluation.log",
+      "destination_identity": {
+        "git_blob": "5cfc46abd7adc336338ab9f6f8558c32ed830d3a",
+        "sha256": "ddd9856a1c46c0df642aa7a2d4cf525e97ce09869033108911fd58f54a2319af",
+        "size": 9394
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "5cfc46abd7adc336338ab9f6f8558c32ed830d3a",
+        "sha256": "ddd9856a1c46c0df642aa7a2d4cf525e97ce09869033108911fd58f54a2319af",
+        "size": 9394
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-diagnostic-1-evaluation.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-restore.log",
+      "destination_identity": {
+        "git_blob": "cb30d53953cccffc2786e32cc31b657f52626286",
+        "sha256": "0c16fbd2a45e585a12db6c687707007d06bfb138d5e36cd83de8065947f43839",
+        "size": 2175
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "cb30d53953cccffc2786e32cc31b657f52626286",
+        "sha256": "0c16fbd2a45e585a12db6c687707007d06bfb138d5e36cd83de8065947f43839",
+        "size": 2175
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-diagnostic-1-restore.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-csc.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-diagnostic-2-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-restore.log",
+      "destination_identity": {
+        "git_blob": "316b757f399a4d7cda954ccc49731ce1e86549e2",
+        "sha256": "a356d6571e77395adefdc43f6c172d614e21c776119cf7d3c07dadae1f22c153",
+        "size": 2175
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "316b757f399a4d7cda954ccc49731ce1e86549e2",
+        "sha256": "a356d6571e77395adefdc43f6c172d614e21c776119cf7d3c07dadae1f22c153",
+        "size": 2175
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-diagnostic-2-restore.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-csc.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-optimized-1-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-evaluation.log",
+      "destination_identity": {
+        "git_blob": "0d4fd5159fd4957862c19e99cba533c080546fd5",
+        "sha256": "363f0f004510f514355499500a7fc7f4ee5f7429252b1b917f1b1a695de171d5",
+        "size": 9353
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "0d4fd5159fd4957862c19e99cba533c080546fd5",
+        "sha256": "363f0f004510f514355499500a7fc7f4ee5f7429252b1b917f1b1a695de171d5",
+        "size": 9353
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-optimized-1-evaluation.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-restore.log",
+      "destination_identity": {
+        "git_blob": "68939e4cda14ab1f1c7c7c95b7678d4e7aa4ec5d",
+        "sha256": "23aad6bda21cfd42da7135eb47cb536a1521f6028e71cc2622f1b9bd4859d04b",
+        "size": 2167
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "68939e4cda14ab1f1c7c7c95b7678d4e7aa4ec5d",
+        "sha256": "23aad6bda21cfd42da7135eb47cb536a1521f6028e71cc2622f1b9bd4859d04b",
+        "size": 2167
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-optimized-1-restore.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-csc.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-optimized-2-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-restore.log",
+      "destination_identity": {
+        "git_blob": "3b59963e78d6208a794657484784d1a6aa75c41a",
+        "sha256": "d4beca2ae768f62ef86e4a41b3231f5e3774995131ddcb09394e4ef56c2d34b3",
+        "size": 2167
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "3b59963e78d6208a794657484784d1a6aa75c41a",
+        "sha256": "d4beca2ae768f62ef86e4a41b3231f5e3774995131ddcb09394e4ef56c2d34b3",
+        "size": 2167
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/Installer-optimized-2-restore.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeCallbackProbe-compile.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/NativeCallbackProbe-compile.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeEntryProbe-compile.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/NativeEntryProbe-compile.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeLifecycleProbe-compile.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/NativeLifecycleProbe-compile.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeListenerProbe-compile.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/NativeListenerProbe-compile.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeOwnerProbe-compile.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/NativeOwnerProbe-compile.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/abi.log",
+      "destination_identity": {
+        "git_blob": "08acc54488b339dc904e2a942cf807e99e0995bb",
+        "sha256": "483cbc4992937a175d0cb355f5af0f6982c792fc2bd5557873f9bd7a750d149a",
+        "size": 1363
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "08acc54488b339dc904e2a942cf807e99e0995bb",
+        "sha256": "483cbc4992937a175d0cb355f5af0f6982c792fc2bd5557873f9bd7a750d149a",
+        "size": 1363
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/abi.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/assembly-attributes.json",
+      "destination_identity": {
+        "git_blob": "c4ed8e38aa6848e9b79b635a62b8ef04939f9cd1",
+        "sha256": "1c8c8a302ec77ab3c910c3cf945d8eb023b9a76067a61fd4c9310fc4fddff188",
+        "size": 7271
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "c4ed8e38aa6848e9b79b635a62b8ef04939f9cd1",
+        "sha256": "1c8c8a302ec77ab3c910c3cf945d8eb023b9a76067a61fd4c9310fc4fddff188",
+        "size": 7271
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/assembly-attributes.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/attributes-compile.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/attributes-compile.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/bld07.log",
+      "destination_identity": {
+        "git_blob": "cf58bbc39a0f291fd2f01a90a9a9721ea6d0a9d4",
+        "sha256": "1caba1c9eaecab5d8be316ff9240c48ebfbab41a8d3acedb2de075b0a62b94c5",
+        "size": 126
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "cf58bbc39a0f291fd2f01a90a9a9721ea6d0a9d4",
+        "sha256": "1caba1c9eaecab5d8be316ff9240c48ebfbab41a8d3acedb2de075b0a62b94c5",
+        "size": 126
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/bld07.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-reproduction.json",
+      "destination_identity": {
+        "git_blob": "5ebef05651d7ef4c9e16359c8a45ac88b1a2be32",
+        "sha256": "f7e58a2c5318d81e0ac5867ce681b333ddbb99b78e66423a2a2c6e1ce9136ed7",
+        "size": 2170
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "5ebef05651d7ef4c9e16359c8a45ac88b1a2be32",
+        "sha256": "f7e58a2c5318d81e0ac5867ce681b333ddbb99b78e66423a2a2c6e1ce9136ed7",
+        "size": 2170
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/build-reproduction.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 10,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-results.json",
+      "destination_identity": {
+        "git_blob": "3da460a2539687a67486ef4289ece00f089cba45",
+        "sha256": "6c31bdceb76915d487ba354404bfd0b07685a2c253ad1d36107ece70deeded4c",
+        "size": 48473
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "3da460a2539687a67486ef4289ece00f089cba45",
+        "sha256": "6c31bdceb76915d487ba354404bfd0b07685a2c253ad1d36107ece70deeded4c",
+        "size": 48473
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/build-results.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-run.log",
+      "destination_identity": {
+        "git_blob": "e963fc977bcb7ecc0e0854346439273b5d134595",
+        "sha256": "9dfe3469d72b1798dd6fabfc19a7a4d138ad8cc88092b46094d20c8f84c016c0",
+        "size": 280
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e963fc977bcb7ecc0e0854346439273b5d134595",
+        "sha256": "9dfe3469d72b1798dd6fabfc19a7a4d138ad8cc88092b46094d20c8f84c016c0",
+        "size": 280
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/build-run.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/cil-inventory.json",
+      "destination_identity": {
+        "git_blob": "d39c407d3a6dd978045e381fc9dfaf74b3306c60",
+        "sha256": "dc3c841ae0c912251ea849affc2124d22ef41da1229e7f37bcd493a4f1f777bf",
+        "size": 148115
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "d39c407d3a6dd978045e381fc9dfaf74b3306c60",
+        "sha256": "dc3c841ae0c912251ea849affc2124d22ef41da1229e7f37bcd493a4f1f777bf",
+        "size": 148115
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/cil-inventory.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/compiler-checksums.log",
+      "destination_identity": {
+        "git_blob": "6e75fea1b433c68e807d605c59f12acf2a1c2d0d",
+        "sha256": "bfcad5844aec341f245730e5492835413824a6e28f59e28eb28b1678594a2682",
+        "size": 104
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "6e75fea1b433c68e807d605c59f12acf2a1c2d0d",
+        "sha256": "bfcad5844aec341f245730e5492835413824a6e28f59e28eb28b1678594a2682",
+        "size": 104
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/compiler-checksums.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 9,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/consumer-results.json",
+      "destination_identity": {
+        "git_blob": "3a6576991892c64808aca167f8c07ea013a83467",
+        "sha256": "2c9d51c4ad7a3a59e5f37121980f322ef59381aa339e41370a541af96b7b3b22",
+        "size": 4328
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "3a6576991892c64808aca167f8c07ea013a83467",
+        "sha256": "2c9d51c4ad7a3a59e5f37121980f322ef59381aa339e41370a541af96b7b3b22",
+        "size": 4328
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/consumer-results.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/coord-dotnet-receipt.json",
+      "destination_identity": {
+        "git_blob": "c89d3bd5750758e13145c37af22b314bdbca805b",
+        "sha256": "9fd0f3a588de97f1349649126fb496e32bca47b01d24464275614bd31e1e5e8b",
+        "size": 1034
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "c89d3bd5750758e13145c37af22b314bdbca805b",
+        "sha256": "9fd0f3a588de97f1349649126fb496e32bca47b01d24464275614bd31e1e5e8b",
+        "size": 1034
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/coord-dotnet-receipt.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.exit",
+      "destination_identity": {
+        "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size": 2
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size": 2
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/directed.exit",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.log",
+      "destination_identity": {
+        "git_blob": "30087b9d09640e616a5d19231a267fb284ccc28a",
+        "sha256": "70b444c1d9e8fdf9df07b9bcdbbe6a2832b5add28591c0bbfda701496392d338",
+        "size": 1914
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "30087b9d09640e616a5d19231a267fb284ccc28a",
+        "sha256": "70b444c1d9e8fdf9df07b9bcdbbe6a2832b5add28591c0bbfda701496392d338",
+        "size": 1914
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/directed.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/dotnet-info.log",
+      "destination_identity": {
+        "git_blob": "1882838bf0dc6f045cc8a45dc07cd24bb3482314",
+        "sha256": "55f7d56d4f314b1315f04c8c7bd2d0ead261f91bd024a490c69d19c8dc94a42a",
+        "size": 1082
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "1882838bf0dc6f045cc8a45dc07cd24bb3482314",
+        "sha256": "55f7d56d4f314b1315f04c8c7bd2d0ead261f91bd024a490c69d19c8dc94a42a",
+        "size": 1082
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/dotnet-info.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/evidence-normalization.json",
+      "destination_identity": {
+        "git_blob": "a2a1af138739c81b7010ba846cdb1afcd7124585",
+        "sha256": "0fd0cfa5ba2f489b93194d586913583ae1881ed1e054358d7856ce7643904e70",
+        "size": 1131
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "a2a1af138739c81b7010ba846cdb1afcd7124585",
+        "sha256": "0fd0cfa5ba2f489b93194d586913583ae1881ed1e054358d7856ce7643904e70",
+        "size": 1131
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/evidence-normalization.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/execution-scope.json",
+      "destination_identity": {
+        "git_blob": "53b2b0d511c2404ecdc4e234afd18bc9ec7eff12",
+        "sha256": "389e5f27eb5c48a90ba484b483a862ed5ee24870dbeca63405226fa998eaeeac",
+        "size": 816
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "53b2b0d511c2404ecdc4e234afd18bc9ec7eff12",
+        "sha256": "389e5f27eb5c48a90ba484b483a862ed5ee24870dbeca63405226fa998eaeeac",
+        "size": 816
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/execution-scope.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.exit",
+      "destination_identity": {
+        "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size": 2
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size": 2
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/extended.exit",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.log",
+      "destination_identity": {
+        "git_blob": "6a57ee1d46c318d220efffa0b254259fc456449b",
+        "sha256": "b9d46199fcbb2e0c8aa8af28b4ef6c1584e68f5d201e075c8e13f91b79daf45e",
+        "size": 2131
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "6a57ee1d46c318d220efffa0b254259fc456449b",
+        "sha256": "b9d46199fcbb2e0c8aa8af28b4ef6c1584e68f5d201e075c8e13f91b79daf45e",
+        "size": 2131
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/extended.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 9,
+      "destination": null,
+      "disposition": "RETAINED_WITH_REASON",
+      "identity": {
+        "git_blob": "28a5acb4db346c427c5bdac47dac777d59a919cd",
+        "sha256": "73e1d876b90c7574effcd58595ffd81bdfd316eabebcaeeaba8ef5ff57ac20d3",
+        "size": 2745
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": "material no publicable .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/inspect_attributes.cs",
+      "source": "research/worker02/inc-0013/inspect_attributes.cs",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/integrated-recovery.json",
+      "destination_identity": {
+        "git_blob": "5e92eecc07c56648e803e894d81c54e8b22c20e9",
+        "sha256": "faec12de0d9e69224924c206ecedde64666f985e88bf7c4327731ffe304440f6",
+        "size": 478
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "5e92eecc07c56648e803e894d81c54e8b22c20e9",
+        "sha256": "faec12de0d9e69224924c206ecedde64666f985e88bf7c4327731ffe304440f6",
+        "size": 478
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/integrated-recovery.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-callback-generation.json",
+      "destination_identity": {
+        "git_blob": "96307d7a304cb1849bb80c0e5b8f3c0a0cdc5664",
+        "sha256": "7ea3949e04fd09e58a80a98730ebc7a3bdcd7d9dad603da98786b580d428577c",
+        "size": 2225
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "96307d7a304cb1849bb80c0e5b8f3c0a0cdc5664",
+        "sha256": "7ea3949e04fd09e58a80a98730ebc7a3bdcd7d9dad603da98786b580d428577c",
+        "size": 2225
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/native-callback-generation.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 9,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-compile.json",
+      "destination_identity": {
+        "git_blob": "024ad048e661f053e6c6710897e669891c107e47",
+        "sha256": "38ef3a6f7943ae987af43b076b0f3e066cfee2257a4b922aa4122c2b61f2c58a",
+        "size": 10815
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "024ad048e661f053e6c6710897e669891c107e47",
+        "sha256": "38ef3a6f7943ae987af43b076b0f3e066cfee2257a4b922aa4122c2b61f2c58a",
+        "size": 10815
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/native-compile.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-listener-generation.json",
+      "destination_identity": {
+        "git_blob": "6205246d11facd954b60fdfc2c217f7c66255ade",
+        "sha256": "0fba112da5da3578615c375c3c8cb45342c8212545559b55bc15d4424a829101",
+        "size": 649
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "6205246d11facd954b60fdfc2c217f7c66255ade",
+        "sha256": "0fba112da5da3578615c375c3c8cb45342c8212545559b55bc15d4424a829101",
+        "size": 649
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/native-listener-generation.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/policy-authority.json",
+      "destination_identity": {
+        "git_blob": "812fc4e0d108b58ddbf127f6eda8959fc49a3cb7",
+        "sha256": "6c6e949da735d313af1fe6de7bd3352bc0f23ed42593f034b5dc96a7956ade40",
+        "size": 367
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "812fc4e0d108b58ddbf127f6eda8959fc49a3cb7",
+        "sha256": "6c6e949da735d313af1fe6de7bd3352bc0f23ed42593f034b5dc96a7956ade40",
+        "size": 367
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/policy-authority.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/private-admission.json",
+      "destination_identity": {
+        "git_blob": "51b137f9ce21936507085497341f204786048db7",
+        "sha256": "421fda4f97d47899a9989d1f1d8868a74d804c14e6530733116ab3247e43c9cf",
+        "size": 27538
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "51b137f9ce21936507085497341f204786048db7",
+        "sha256": "421fda4f97d47899a9989d1f1d8868a74d804c14e6530733116ab3247e43c9cf",
+        "size": 27538
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/private-admission.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/probe-build-replay.py",
+      "destination_identity": {
+        "git_blob": "c7acb065d0e61b3270b2698a66fccbecdefa5d64",
+        "sha256": "f62a02246d1e0cecc2c36a2448f02177ab727e066f8e5d439535c22636dc739f",
+        "size": 3755
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "c7acb065d0e61b3270b2698a66fccbecdefa5d64",
+        "sha256": "f62a02246d1e0cecc2c36a2448f02177ab727e066f8e5d439535c22636dc739f",
+        "size": 3755
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/probe-build-replay.py",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.exit",
+      "destination_identity": {
+        "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size": 2
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "size": 2
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/update-csc.exit",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.log",
+      "destination_identity": {
+        "git_blob": "f5e0de6a1f310bb02a96fce86e0a9ed911f4bede",
+        "sha256": "411da7dbdf9864702aca59e02f92e1b336e2f333ba5f2f2e1c80ba4036b7fb57",
+        "size": 549
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "f5e0de6a1f310bb02a96fce86e0a9ed911f4bede",
+        "sha256": "411da7dbdf9864702aca59e02f92e1b336e2f333ba5f2f2e1c80ba4036b7fb57",
+        "size": 549
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/update-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json",
+      "destination_identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/update-generation.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-initial-csc.log",
+      "destination_identity": {
+        "git_blob": "dba704cff64d460247ec149e62a40c887ac6cfcb",
+        "sha256": "03c7cf8de2affd64eb5ce212555d505aa2de7a80b0b593beed87f459655b3d19",
+        "size": 114
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "dba704cff64d460247ec149e62a40c887ac6cfcb",
+        "sha256": "03c7cf8de2affd64eb5ce212555d505aa2de7a80b0b593beed87f459655b3d19",
+        "size": 114
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/update-initial-csc.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-invocation-incident.txt",
+      "destination_identity": {
+        "git_blob": "dc831837157fe2963a5e881c6aacfbed80268e7f",
+        "sha256": "679f213682a553f17de53a79d7d0b60e69dd3ec0005911d44843a705055eda32",
+        "size": 127
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "dc831837157fe2963a5e881c6aacfbed80268e7f",
+        "sha256": "679f213682a553f17de53a79d7d0b60e69dd3ec0005911d44843a705055eda32",
+        "size": 127
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/update-invocation-incident.txt",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-results.json",
+      "destination_identity": {
+        "git_blob": "4f469fd4add44260932004996acb005709166dab",
+        "sha256": "12559f425c6d5a0e21bd02a289d2a8e40f2d9343c13c5cc0d45a3458f9c565fe",
+        "size": 6075
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "4f469fd4add44260932004996acb005709166dab",
+        "sha256": "12559f425c6d5a0e21bd02a289d2a8e40f2d9343c13c5cc0d45a3458f9c565fe",
+        "size": 6075
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/update-results.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-stderr.log",
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/update-stderr.log",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update.exit",
+      "destination_identity": {
+        "git_blob": "b8626c4cff2849624fb67f87cd0ad72b163671ad",
+        "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+        "size": 2
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "b8626c4cff2849624fb67f87cd0ad72b163671ad",
+        "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+        "size": 2
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/update.exit",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    },
+    {
+      "consumer_count": 8,
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/workspace-proposal.json",
+      "destination_identity": {
+        "git_blob": "958d15e9e9ea60ec8c007bb14c3a97456482ecb8",
+        "sha256": "c8e294b3bbba2d77f5f06298290dedd3888742cba3f27567ca227a426696b78b",
+        "size": 1017
+      },
+      "disposition": "MOVED_IN_ISOLATED_LAB",
+      "identity": {
+        "git_blob": "958d15e9e9ea60ec8c007bb14c3a97456482ecb8",
+        "sha256": "c8e294b3bbba2d77f5f06298290dedd3888742cba3f27567ca227a426696b78b",
+        "size": 1017
+      },
+      "private_revision": "59300fc3608cd3dd48c30d25609aaf7dc248ff73",
+      "purpose": "Reubicación de evidencia de audio, encoder y métodos asociados",
+      "reason": null,
+      "source": "research/worker02/inc-0013/workspace-proposal.json",
+      "source_revision": "8ef477989cdf43bfbc4036cc171821905def22f1"
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D03-05"
+}

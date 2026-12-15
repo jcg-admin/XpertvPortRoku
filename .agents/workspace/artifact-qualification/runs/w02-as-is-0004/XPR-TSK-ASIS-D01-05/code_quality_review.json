@@ -1,0 +1,149 @@
+{
+  "authority": {
+    "id": "XPR-PROJECT-CODE-QUALITY-0001",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "version": "1.0.0"
+  },
+  "files": [
+    {
+      "ast_valid": true,
+      "digit_identifier_violations": [],
+      "identifiers": [
+        "all",
+        "defective_control",
+        "discriminates",
+        "evaluate_method_identity",
+        "field",
+        "fixture",
+        "identity_fields",
+        "observed",
+        "reference",
+        "same_identity"
+      ],
+      "indentation_tabs": false,
+      "long_lines": [],
+      "missing_docstrings": [],
+      "module_docstring": true,
+      "path": "tests/method_identity_and_harness_coverage.py",
+      "review": "Modelos puros; ejecutor separa evaluación y presentación; verificador de rutas sin E/S en la lógica. Revisión acotada, no certificación universal PEP/SOLID.",
+      "sha256": "d76be3094247730a9b533148ab85e9e2808b657a43ae44d45d0fa29415cc4bec"
+    },
+    {
+      "ast_valid": true,
+      "digit_identifier_violations": [],
+      "identifiers": [
+        "Path",
+        "SystemExit",
+        "__doc__",
+        "__name__",
+        "argparse",
+        "arguments",
+        "defective_control",
+        "evaluate_method_identity",
+        "evaluate_population",
+        "fixture",
+        "int",
+        "json",
+        "len",
+        "main",
+        "observed",
+        "output",
+        "parser",
+        "platform",
+        "population",
+        "print",
+        "result",
+        "results",
+        "sum"
+      ],
+      "indentation_tabs": false,
+      "long_lines": [],
+      "missing_docstrings": [],
+      "module_docstring": true,
+      "path": "tests/replay_method_identity_and_harness_coverage.py",
+      "review": "Modelos puros; ejecutor separa evaluación y presentación; verificador de rutas sin E/S en la lógica. Revisión acotada, no certificación universal PEP/SOLID.",
+      "sha256": "5fcca27d38f567fbe3ca07e18185599a348186955dde2a0991564b788c5e8ca4"
+    },
+    {
+      "ast_valid": true,
+      "digit_identifier_violations": [],
+      "identifiers": [
+        "ValueError",
+        "expected_digest",
+        "list",
+        "observed",
+        "relocation_map",
+        "resolve_relocation",
+        "source",
+        "target"
+      ],
+      "indentation_tabs": false,
+      "long_lines": [],
+      "missing_docstrings": [],
+      "module_docstring": true,
+      "path": "tests/relocation_identity_resolution.py",
+      "review": "Modelos puros; ejecutor separa evaluación y presentación; verificador de rutas sin E/S en la lógica. Revisión acotada, no certificación universal PEP/SOLID.",
+      "sha256": "2c3a8f29aaf120fbbebea821c5569ce5b649379516883145efb90004c0f86320"
+    },
+    {
+      "ast_valid": true,
+      "digit_identifier_violations": [],
+      "identifiers": [
+        "Path",
+        "ValueError",
+        "__doc__",
+        "__name__",
+        "all",
+        "argparse",
+        "arguments",
+        "candidate_map",
+        "candidate_observed",
+        "cases",
+        "dict",
+        "digest",
+        "error",
+        "expected",
+        "first",
+        "inventory",
+        "json",
+        "len",
+        "main",
+        "moved",
+        "observed",
+        "parser",
+        "print",
+        "relocation_map",
+        "resolve_relocation",
+        "results",
+        "row",
+        "source",
+        "str",
+        "target",
+        "verify_cases"
+      ],
+      "indentation_tabs": false,
+      "long_lines": [],
+      "missing_docstrings": [],
+      "module_docstring": true,
+      "path": "tests/check_relocation_identity.py",
+      "review": "Modelos puros; ejecutor separa evaluación y presentación; verificador de rutas sin E/S en la lógica. Revisión acotada, no certificación universal PEP/SOLID.",
+      "sha256": "68b3e3b77020717a4da6956b4a8e0d0b5e3c9f9e30007340e545a2cb57ecfcf5"
+    }
+  ],
+  "length_replan": [
+    {
+      "after_sha256": "68b3e3b77020717a4da6956b4a8e0d0b5e3c9f9e30007340e545a2cb57ecfcf5",
+      "before_sha256": "d74e6ecb06dc55c6073c87c7ca1b6bb10f666891aa68518b491861d27e9f5b92",
+      "path": "tests/check_relocation_identity.py",
+      "reason": "Dividir línea de más de 79 caracteres sin alterar comportamiento."
+    },
+    {
+      "after_sha256": "5fcca27d38f567fbe3ca07e18185599a348186955dde2a0991564b788c5e8ca4",
+      "before_sha256": "8f5afe3a37107016393fbb72156a37745ccc484a0a9255f07c83a53413253526",
+      "path": "tests/replay_method_identity_and_harness_coverage.py",
+      "reason": "Dividir línea de más de 79 caracteres sin alterar comportamiento."
+    }
+  ],
+  "original_preserved": true,
+  "scope": "AST, identificadores, docstrings, indentación, longitud, revisión de responsabilidades; no linter PEP completo disponible"
+}

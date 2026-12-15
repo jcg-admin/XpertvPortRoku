@@ -1,0 +1,482 @@
+{
+  "task": "XPR-TSK-ASIS-R03-05",
+  "boundary": "synthetic in-memory; expected fixed before execution",
+  "predecessor_fixture_sha256": "a5e27e6cb1a8eb1f7bb369eb7bc0ecc1cd8220b86729545107003927ad8ed73a",
+  "cases": [
+    {
+      "id": "partial_send",
+      "hypothesis": "Consumo 564 y aceptación 188 no son entrega confirmada.",
+      "input": {
+        "operations": [
+          [
+            "consume",
+            564
+          ],
+          [
+            "accept",
+            188
+          ]
+        ]
+      },
+      "expected": {
+        "consumed": 564,
+        "accepted": 188,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "retained_successor",
+      "hypothesis": "STOP al retornar sucesor: cierre de A y listener sin cierre de B.",
+      "input": {
+        "operations": [
+          [
+            "stop",
+            1
+          ],
+          [
+            "close",
+            [
+              "upstream-U",
+              true
+            ]
+          ],
+          [
+            "close",
+            [
+              "client-A",
+              true
+            ]
+          ],
+          [
+            "close",
+            [
+              "listener-L",
+              true
+            ]
+          ]
+        ]
+      },
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop",
+          "close",
+          "close",
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            1,
+            1
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "stop_without_confirmation",
+      "hypothesis": "Solicitud STOP no acredita finalización.",
+      "input": {
+        "operations": [
+          [
+            "stop",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 1,
+        "order": [
+          "stop"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "pmt_before_reject",
+      "hypothesis": "Publicación PMT previa al rechazo no acredita aceptación.",
+      "input": {
+        "operations": [
+          [
+            "consume",
+            188
+          ],
+          [
+            "publish",
+            1
+          ],
+          [
+            "accept",
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "consumed": 188,
+        "accepted": 0,
+        "published": 1,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "consume",
+          "publish",
+          "accept"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "close_failure",
+      "hypothesis": "Cierre solicitado del origen no es cierre confirmado.",
+      "input": {
+        "operations": [
+          [
+            "close",
+            [
+              "upstream-U",
+              false
+            ]
+          ]
+        ]
+      },
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            0,
+            0
+          ],
+          "successor-B": [
+            0,
+            0
+          ],
+          "upstream-U": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "NEG_accept_delivery",
+      "hypothesis": "Aceptación no equivale a entrega.",
+      "input": {
+        "bad": "delivery",
+        "operations": [
+          [
+            "consume",
+            564
+          ],
+          [
+            "accept",
+            188
+          ]
+        ]
+      },
+      "expected": {
+        "delivered": 0
+      },
+      "negative": true
+    },
+    {
+      "id": "NEG_stop_close",
+      "hypothesis": "STOP no equivale a cierre confirmado.",
+      "input": {
+        "bad": "stop",
+        "operations": [
+          [
+            "stop",
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "confirmed": false
+      },
+      "negative": true
+    },
+    {
+      "id": "late_confirmation_for_retired_resource",
+      "hypothesis": "La confirmación tardía de A no confirma B.",
+      "input": {
+        "operations": [
+          [
+            "close",
+            [
+              "client-A",
+              false
+            ]
+          ],
+          [
+            "close",
+            [
+              "successor-B",
+              false
+            ]
+          ],
+          [
+            "confirm",
+            "client-A"
+          ]
+        ]
+      },
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close",
+          "close",
+          "confirm"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            1,
+            1
+          ],
+          "successor-B": [
+            1,
+            0
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "successor_identity_preserved",
+      "hypothesis": "Confirmar B conserva la solicitud no confirmada de A.",
+      "input": {
+        "operations": [
+          [
+            "close",
+            [
+              "client-A",
+              false
+            ]
+          ],
+          [
+            "close",
+            [
+              "successor-B",
+              false
+            ]
+          ],
+          [
+            "confirm",
+            "successor-B"
+          ]
+        ]
+      },
+      "expected": {
+        "consumed": 0,
+        "accepted": 0,
+        "published": 0,
+        "delivered": 0,
+        "stop_requests": 0,
+        "order": [
+          "close",
+          "close",
+          "confirm"
+        ],
+        "closes": {
+          "listener-L": [
+            0,
+            0
+          ],
+          "client-A": [
+            1,
+            0
+          ],
+          "successor-B": [
+            1,
+            1
+          ],
+          "upstream-U": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "equal_closure_counts_different_resources",
+      "hypothesis": "Contadores agregados iguales pueden ocultar recursos distintos.",
+      "input": {
+        "paired_operations": [
+          [
+            [
+              "close",
+              [
+                "client-A",
+                false
+              ]
+            ],
+            [
+              "close",
+              [
+                "successor-B",
+                false
+              ]
+            ],
+            [
+              "confirm",
+              "client-A"
+            ]
+          ],
+          [
+            [
+              "close",
+              [
+                "client-A",
+                false
+              ]
+            ],
+            [
+              "close",
+              [
+                "successor-B",
+                false
+              ]
+            ],
+            [
+              "confirm",
+              "successor-B"
+            ]
+          ]
+        ]
+      },
+      "expected": {
+        "equal_totals": true,
+        "same_resources": false
+      }
+    },
+    {
+      "id": "NEG_aggregate_closure",
+      "hypothesis": "El total de confirmaciones no acredita cierre del sucesor.",
+      "input": {
+        "operations": [
+          [
+            "close",
+            [
+              "client-A",
+              false
+            ]
+          ],
+          [
+            "close",
+            [
+              "successor-B",
+              false
+            ]
+          ],
+          [
+            "confirm",
+            "client-A"
+          ]
+        ],
+        "bad": "aggregate_closure"
+      },
+      "expected": {
+        "successor_confirmed": false
+      },
+      "negative": true
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "task": "XPR-TSK-ASIS-R04-05",
+  "boundary": "synthetic in-memory; expected fixed before execution",
+  "predecessor_fixture_sha256": "711bdea3a011974cbfe7c1739f4d1497cb08c097b5dd257dd98c4b28ccd95bf2",
+  "cases": [
+    {
+      "id": "etag_conflict",
+      "hypothesis": "Contradicciones visibles se rechazan; ausencia o debilidad no son testigo fuerte.",
+      "input": {
+        "kind": "etag",
+        "maps": [
+          [
+            [
+              "ETag",
+              "\"a\""
+            ],
+            [
+              "etag",
+              "\"a\""
+            ]
+          ],
+          [
+            [
+              "ETag",
+              "\"a\""
+            ],
+            [
+              "etag",
+              "\"b\""
+            ]
+          ],
+          [],
+          [
+            [
+              "ETag",
+              "W/\"a\""
+            ]
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "accepted": true,
+          "etag": "\"a\"",
+          "strong_witness": true
+        },
+        {
+          "accepted": false,
+          "etag": null,
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ]
+    },
+    {
+      "id": "same_total_different_entity",
+      "hypothesis": "Total igual y ETag ausente no acreditan misma entidad.",
+      "input": {
+        "kind": "entity",
+        "samples": [
+          {
+            "total": 1000,
+            "etag": "",
+            "entity": "A"
+          },
+          {
+            "total": 1000,
+            "etag": "",
+            "entity": "B"
+          }
+        ]
+      },
+      "expected": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      }
+    },
+    {
+      "id": "same_pts_endpoints",
+      "hypothesis": "Extremos idénticos permiten estimaciones iguales con discontinuidad intermedia.",
+      "input": {
+        "kind": "pts",
+        "sequences": [
+          [
+            90000,
+            180000,
+            8460000
+          ],
+          [
+            90000,
+            4500000,
+            100,
+            8460000
+          ]
+        ]
+      },
+      "expected": {
+        "estimates": [
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "cancel_without_delete",
+      "hypothesis": "Cancelar no elimina el recurso.",
+      "input": {
+        "kind": "temp",
+        "operations": [
+          [
+            "cancel",
+            true
+          ]
+        ]
+      },
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 0
+      }
+    },
+    {
+      "id": "delete_failure",
+      "hypothesis": "Borrado fallido no acredita ausencia.",
+      "input": {
+        "kind": "temp",
+        "operations": [
+          [
+            "cancel",
+            true
+          ],
+          [
+            "delete",
+            false
+          ]
+        ]
+      },
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 1
+      }
+    },
+    {
+      "id": "NEG_pts_endpoints",
+      "hypothesis": "Extremos positivos no acreditan continuidad.",
+      "input": {
+        "kind": "pts",
+        "bad": true,
+        "sequences": [
+          [
+            90000,
+            4500000,
+            100,
+            8460000
+          ]
+        ]
+      },
+      "expected": {
+        "continuous": false
+      },
+      "negative": true
+    },
+    {
+      "id": "NEG_delete_attempt",
+      "hypothesis": "Intento de borrado fallido no acredita ausencia.",
+      "input": {
+        "kind": "temp",
+        "bad": true,
+        "operations": [
+          [
+            "delete",
+            false
+          ]
+        ]
+      },
+      "expected": {
+        "exists": true
+      },
+      "negative": true
+    },
+    {
+      "id": "weak_equal_etag_not_strong_identity",
+      "hypothesis": "Dos valores débiles iguales no constituyen testigo fuerte.",
+      "input": {
+        "kind": "etag",
+        "maps": [
+          [
+            [
+              "ETag",
+              "W/\"a\""
+            ]
+          ],
+          [
+            [
+              "etag",
+              "W/\"a\""
+            ]
+          ]
+        ]
+      },
+      "expected": [
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ]
+    },
+    {
+      "id": "same_size_distinct_entity",
+      "hypothesis": "Tamaño igual y ETag ausente admiten guarda pero no identidad.",
+      "input": {
+        "kind": "entity",
+        "samples": [
+          {
+            "total": 1000,
+            "etag": "",
+            "entity": "A"
+          },
+          {
+            "total": 1000,
+            "etag": "",
+            "entity": "B"
+          }
+        ]
+      },
+      "expected": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      }
+    },
+    {
+      "id": "duplicate_or_backward_pts",
+      "hypothesis": "PTS duplicado o regresivo incumple monotonía estricta con extremos iguales.",
+      "input": {
+        "kind": "pts",
+        "sequences": [
+          [
+            90000,
+            180000,
+            8460000
+          ],
+          [
+            90000,
+            90000,
+            8460000
+          ],
+          [
+            90000,
+            180000,
+            90000,
+            8460000
+          ]
+        ]
+      },
+      "expected": {
+        "estimates": [
+          93,
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "NEG_size_only_entity",
+      "hypothesis": "Igualdad de tamaño no prueba identidad de entidad.",
+      "input": {
+        "kind": "entity",
+        "samples": [
+          {
+            "total": 1000,
+            "etag": "",
+            "entity": "A"
+          },
+          {
+            "total": 1000,
+            "etag": "",
+            "entity": "B"
+          }
+        ],
+        "bad": "size"
+      },
+      "expected": {
+        "entity_equal": false
+      },
+      "negative": true
+    }
+  ]
+}

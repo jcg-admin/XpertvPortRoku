@@ -1,0 +1,55 @@
+{
+  "commands": [
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/artifact-qualification/runs/w02-as-is-0004/XPR-TSK-ASIS-D01-05/tests/replay_method_identity_and_harness_coverage.py",
+      ".agents/workspace/artifact-qualification/runs/w02-as-is-0003/XPR-TSK-ASIS-D01-04/fixtures.json",
+      "red"
+    ],
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/artifact-qualification/runs/w02-as-is-0004/XPR-TSK-ASIS-D01-05/tests/replay_method_identity_and_harness_coverage.py",
+      ".agents/workspace/artifact-qualification/runs/w02-as-is-0003/XPR-TSK-ASIS-D01-04/fixtures.json",
+      "green"
+    ]
+  ],
+  "control_results": {
+    "negative": {
+      "missing target": true,
+      "stale source path": true,
+      "target collision": true,
+      "target digest mismatch": true
+    },
+    "positive": 35
+  },
+  "expectations_modified": false,
+  "fixture_sha256": "085a60393fe0be08494bbb9275054e397b6d08eb1ea9ea038d5e052667e9c242",
+  "historical_model_sha256": "b64ad44be9c11ada5094f6ddb193cd4a837cf7f47037e3c18471ceb83706b4d2",
+  "historical_runner_sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+  "python": "3.13.5",
+  "results": {
+    "green": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "6606c0079fc741f17b82d006d994a88d4458caa6a9b441e74f0947bf7f134a28",
+      "passed": 83,
+      "return_code": 0,
+      "successor_sha256": "6606c0079fc741f17b82d006d994a88d4458caa6a9b441e74f0947bf7f134a28",
+      "total": 83
+    },
+    "red": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "74070bd4a08e737b473b1b6f52a3067120d75a1075fb9b0bf344d9831decfc44",
+      "passed": 28,
+      "return_code": 1,
+      "successor_sha256": "74070bd4a08e737b473b1b6f52a3067120d75a1075fb9b0bf344d9831decfc44",
+      "total": 83
+    }
+  },
+  "source_task": ".agents/workspace/artifact-qualification/runs/w02-as-is-0003/XPR-TSK-ASIS-D01-04",
+  "successor_function": "evaluate_method_identity",
+  "successor_model": "method_identity_and_harness_coverage"
+}

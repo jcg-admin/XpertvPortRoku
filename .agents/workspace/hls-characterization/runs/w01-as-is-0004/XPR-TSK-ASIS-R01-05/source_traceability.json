@@ -1,0 +1,857 @@
+{
+  "task": "XPR-TSK-ASIS-R01-05",
+  "source_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+  "authenticated_sources": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "RunProxy",
+      "lines": [
+        4,
+        68
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "3718527500c0eed700d80e8afad58ad0b1897b2cc84faeebd0b07bee5d3a1c6c",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "AccumulateAndBuild",
+      "lines": [
+        90,
+        141
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "d3d1213d3dbdbfed36f857ad1984c525f98d2ad830144c0acd5ee97a52ee8e8f",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "IngestManifest",
+      "lines": [
+        142,
+        197
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "ec705d067d54d9c53891bcbe34dd019d8a0377f424d0e1e1db3eff77117a2dae",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "FetchManifest",
+      "lines": [
+        254,
+        270
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "a2d82f617dcde98a10c9b81134149619c686df1b7701b8d5b61f8bcc75500d71",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "AddSeg",
+      "lines": [
+        210,
+        238
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "a84462d9b6f67e1f60fc421e85d65e0e4adc90ddc761da064fe215a93de22b39",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+      "symbol": "SegKey",
+      "lines": [
+        239,
+        253
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "source_sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+      "routine_sha256": "3e329f5b020fbadcac3cfe28c0de8ad0791985714df2a80720ea0c92a892323a",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "StartLive",
+      "lines": [
+        1307,
+        1320
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "65e0f419cb74318d52e2bf62bcfbe2e7fa51e836491c9e3d22330cd277a90f4f",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnProxyReady",
+      "lines": [
+        1321,
+        1330
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "49f8d07228fff2d52c52ce75c37019949a0cfc644f101752b139a805b3631972",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+      "symbol": "OnProxyError",
+      "lines": [
+        1331,
+        1340
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "source_sha256": "180f4228ffb8190744896faa44159e8efca1fa8dfbcc7c8a0c52b60847db57e7",
+      "routine_sha256": "b75a7580e40ac9c49d1765c43f93c57e77c046316dc61ec9decb97cd2c4c5470",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "742f56c1c1ff0662ed0c967eba95b20461464d03",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "RecoveryWatch",
+      "lines": [
+        3645,
+        3657
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "2528e291b94d432c464bea2dc297697fd413f5b5545d6f3a0d8184ed859853f4",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "OnRecoveryWatch",
+      "lines": [
+        3658,
+        3666
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "90d5b78f7428989f10450d31e3f545445ed92b36e24258f897431a576c5343b5",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "RecoveryQueue",
+      "lines": [
+        3682,
+        3701
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "7b3297fa61c4cdd5dd112a3105ef9db0ac7ca7151aff55b08bda040b54d7f657",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "OnRecoveryTransition",
+      "lines": [
+        3702,
+        3730
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "b7a20107146b74d817c7e1079a526169a5aa5368daaf35f3b8bbe51da82738fe",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "candidate_bytes_equal": true
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+      "symbol": "OnPlayerState",
+      "lines": [
+        3731,
+        3781
+      ],
+      "source_revision": "4e320ca76ca1aaa03631b5d0a742602ac78e27e5",
+      "blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "source_sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+      "routine_sha256": "f15bda277c1c8c82d70fd982eb4ca374d03c18c33c95656e75c2eda8171bf63c",
+      "baseline_match_declared": true,
+      "previous_localizer_revision": "0de014eb977eca7fcc2247b6db1b49a40754af93",
+      "candidate_revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "candidate_blob": "a9c478cd1093cee408fed2d8954f083227f22fa0",
+      "candidate_bytes_equal": true
+    }
+  ],
+  "historical_evidence": [
+    {
+      "id": "HLS-W31",
+      "path": "research/worker01/inc-0013/logs/windows-hls.log",
+      "selector": "31 ventanas correctas",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "92479402e0a0b7668d4a34037f019cc4dfe25d1c77ebbfdb03fa7c7c879a457a",
+      "bytes": 1741,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        34
+      ]
+    },
+    {
+      "id": "HLS-EPOCH",
+      "path": "research/worker01/inc-0013/logs/epochs.log",
+      "selector": "atraso/reinicio, recuperación y 15 callbacks actuales",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "bfe39aa920f165a35da181b4ca407b37c8bb30acdb7b1f4623dbb956ca87b95f",
+      "bytes": 2019,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        50
+      ]
+    },
+    {
+      "id": "HLS-RESTART",
+      "path": "research/worker01/inc-0013/logs/restart.log",
+      "selector": "nueve casos actuales OK",
+      "revision": "2b77ce710ce570a540cf97df360bb3c8887fda1b",
+      "sha256": "1dbaef707f102545c064fd152669b66de777e8c774025ba2d0f73e8ff50bef43",
+      "bytes": 1498,
+      "disposition": "preserved_evidence_not_rerun",
+      "verified": true,
+      "lines": [
+        1,
+        20
+      ]
+    }
+  ],
+  "case_trace": [
+    {
+      "case": "indistinguishable_pair",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Ventana, reloj y Task no identifican instancia.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          6,
+          33
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          6,
+          19
+        ]
+      },
+      "source_locators": [
+        "RunProxy",
+        "AccumulateAndBuild",
+        "IngestManifest",
+        "FetchManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        "lines": [
+          6,
+          19
+        ]
+      }
+    },
+    {
+      "case": "provenance_discriminant",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Un testigo hipotético distinto permite discriminar.",
+      "expected": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "different"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          34,
+          59
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          20,
+          33
+        ]
+      },
+      "source_locators": [
+        "RunProxy",
+        "AccumulateAndBuild",
+        "IngestManifest",
+        "FetchManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        "lines": [
+          20,
+          33
+        ]
+      }
+    },
+    {
+      "case": "missing_provenance",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Un testigo unilateral es insuficiente.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          60,
+          79
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          34,
+          47
+        ]
+      },
+      "source_locators": [
+        "RunProxy",
+        "AccumulateAndBuild",
+        "IngestManifest",
+        "FetchManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        "lines": [
+          34,
+          47
+        ]
+      }
+    },
+    {
+      "case": "same_window_different_instance",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Variar orden, duplicados, vacío, tiempo y Task preserva el contraejemplo.",
+      "expected": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "observed": {
+        "pairs": 24,
+        "equal_without_provenance": 24,
+        "different_with_provenance": 24
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          80,
+          115
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          48,
+          63
+        ]
+      },
+      "source_locators": [
+        "RunProxy",
+        "AccumulateAndBuild",
+        "IngestManifest",
+        "FetchManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        "lines": [
+          48,
+          63
+        ]
+      }
+    },
+    {
+      "case": "time_threshold_negative",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "La misma instancia puede seguir vigente a 25 s.",
+      "expected": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          116,
+          140
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          64,
+          77
+        ]
+      },
+      "source_locators": [
+        "RunProxy",
+        "AccumulateAndBuild",
+        "IngestManifest",
+        "FetchManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        "lines": [
+          64,
+          77
+        ]
+      }
+    },
+    {
+      "case": "NEG_time_only",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "El umbral 25 s debe fallar ante la misma instancia.",
+      "expected": {
+        "identity": "same"
+      },
+      "observed": {
+        "identity": "different"
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          141,
+          164
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          78,
+          89
+        ]
+      },
+      "source_locators": [
+        "RunProxy",
+        "AccumulateAndBuild",
+        "IngestManifest",
+        "FetchManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        "lines": [
+          78,
+          89
+        ]
+      }
+    },
+    {
+      "case": "NEG_window_only",
+      "classification": "HISTORICAL_MODEL_REPLAY",
+      "assertion": "Ventana idéntica no garantiza misma instancia.",
+      "expected": {
+        "identity": "different"
+      },
+      "observed": {
+        "identity": "same"
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          165,
+          187
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          90,
+          101
+        ]
+      },
+      "source_locators": [
+        "RunProxy",
+        "AccumulateAndBuild",
+        "IngestManifest",
+        "FetchManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente.",
+      "historical_result": {
+        "revision": "6cb0ed46713ab288cb7ea87ada3344b4664eac48",
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0003/XPR-TSK-ASIS-R01-04/test-results.json",
+        "sha256": "2e5f7d62cd5b2eee6f873fd722e62cc0a5aa16ce97186cd2826188b9b0e4c631",
+        "lines": [
+          90,
+          101
+        ]
+      }
+    },
+    {
+      "case": "matching_provenance_distinct_local_tasks",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Testigos remotos iguales distinguen identidad de Task local.",
+      "expected": {
+        "same_projection": true,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "same"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          188,
+          215
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          102,
+          115
+        ]
+      },
+      "source_locators": [
+        "RunProxy",
+        "AccumulateAndBuild"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "one_missing_provenance",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Un testigo ausente impide afirmar identidad.",
+      "expected": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "observed": {
+        "same_projection": true,
+        "identity": "unknown"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          216,
+          243
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          116,
+          129
+        ]
+      },
+      "source_locators": [
+        "IngestManifest",
+        "FetchManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "same_instance_changed_window",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Cambio de ventana y tiempo con testigo constante no implica cambio de instancia.",
+      "expected": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "observed": {
+        "same_projection": false,
+        "identity": "same"
+      },
+      "verdict": "PASS_MODEL",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          244,
+          271
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          130,
+          143
+        ]
+      },
+      "source_locators": [
+        "AccumulateAndBuild",
+        "IngestManifest"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    },
+    {
+      "case": "NEG_local_task_identity",
+      "classification": "SYNTHETIC_HYPOTHESIS_NOT_NATIVE_SOURCE_PROOF",
+      "assertion": "Clasificar por Task local pierde la identidad remota hipotética.",
+      "expected": {
+        "identity": "same"
+      },
+      "observed": {
+        "identity": "different"
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "model_code": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+        "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+        "revision": "current_increment_postimage",
+        "lines": [
+          1,
+          95
+        ]
+      },
+      "fixture": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+        "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9",
+        "lines": [
+          272,
+          300
+        ]
+      },
+      "result": {
+        "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+        "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b",
+        "lines": [
+          144,
+          155
+        ]
+      },
+      "source_locators": [
+        "RunProxy"
+      ],
+      "source_scope": "Contexto estático pertinente, no afirmación de que la hipótesis esté implementada ni sea alcanzable nativamente."
+    }
+  ],
+  "negative_semantic_comparison": {
+    "case": "NEG_local_task_identity",
+    "field": "identity",
+    "positive_case": "matching_provenance_distinct_local_tasks",
+    "correct_projection": "same",
+    "expected": "same",
+    "observed": "different",
+    "same_semantic_field": true,
+    "note": "La proyección correcta se obtiene de un caso positivo ya ejecutado; el control negativo compara exactamente la misma propiedad, sin atribuir ejecución nativa."
+  },
+  "limits": "Las nuevas confirmaciones, testigos, entidades y eventos son entradas hipotéticas. Los rangos de código autentican las fronteras inspeccionadas; no validan causalidad o finalización real."
+}

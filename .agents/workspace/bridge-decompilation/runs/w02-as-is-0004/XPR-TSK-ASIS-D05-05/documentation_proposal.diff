@@ -1,0 +1,12 @@
+--- a/doc/quality/desktop-check.rst
++++ b/doc/quality/desktop-check.rst
+@@ -89,3 +89,9 @@
+ 
+ Campaña sintética: control defectuoso 3/8; modelo 8/8. Evidencias pendientes de adjudicación en
+ ``XPR-TSK-ASIS-D05-04``. No se atribuye equivalencia productiva ni nativa.
++
++
++Migración aislada Desktop D05
++-----------------------------
++
++Se materializaron 17 renombres exactos R100 en laboratorio y se conservaron 1 rutas por el filtro auténtico. Los consumidores históricos se preservan por revisión; los cambios de localizador y de manifiesto son propuestas, no cierre funcional. Se reprodujeron 8 casos por modo sin alterar expectativas. Se mantienen N01–N08, 16 obligaciones y cinco arneses; no se acredita cierre nativo.

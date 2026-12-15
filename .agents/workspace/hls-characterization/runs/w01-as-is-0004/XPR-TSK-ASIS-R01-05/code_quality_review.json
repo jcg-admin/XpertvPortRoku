@@ -1,0 +1,264 @@
+{
+  "control": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "task": "XPR-TSK-ASIS-R01-05",
+  "historical": {
+    "filename": "test_oracles.py",
+    "sha256": "a7852837ea507136c5ef4a55138ee12fabebd994a3eba1e651f48b46159b87fa",
+    "functions": 2,
+    "classes": 0,
+    "definitions": [
+      {
+        "name": "compare",
+        "line": 6,
+        "end_line": 12,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "observe",
+        "line": 15,
+        "end_line": 32,
+        "has_docstring": false,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [
+      {
+        "line": 18,
+        "length": 91
+      },
+      {
+        "line": 19,
+        "length": 87
+      },
+      {
+        "line": 31,
+        "length": 89
+      },
+      {
+        "line": 41,
+        "length": 96
+      },
+      {
+        "line": 48,
+        "length": 135
+      },
+      {
+        "line": 59,
+        "length": 96
+      }
+    ],
+    "functions_without_docstrings": [
+      "observe"
+    ],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "Exception",
+      "Path",
+      "__file__",
+      "__name__",
+      "a",
+      "any",
+      "append",
+      "b",
+      "compare",
+      "correct",
+      "data",
+      "dict",
+      "dumps",
+      "equal",
+      "exc",
+      "exit",
+      "fixtures",
+      "get",
+      "indistinguishable",
+      "int",
+      "json",
+      "left",
+      "loads",
+      "local",
+      "negative",
+      "observe",
+      "observed",
+      "print",
+      "product",
+      "r",
+      "read_text",
+      "report",
+      "repr",
+      "results",
+      "right",
+      "split",
+      "sys",
+      "test",
+      "time",
+      "total",
+      "verdict",
+      "version",
+      "window",
+      "with_name"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [
+      {
+        "line": 3,
+        "module": "from itertools import product"
+      }
+    ],
+    "tabs": [],
+    "compound_inline_statements": [],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "successor": {
+    "filename": "test_hls_instance_identity.py",
+    "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2",
+    "functions": 5,
+    "classes": 0,
+    "definitions": [
+      {
+        "name": "compare_instance_witnesses",
+        "line": 9,
+        "end_line": 23,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "count_instance_pairs",
+        "line": 26,
+        "end_line": 43,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_instance_scenario",
+        "line": 46,
+        "end_line": 60,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "evaluate_case",
+        "line": 63,
+        "end_line": 78,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      },
+      {
+        "name": "main",
+        "line": 81,
+        "end_line": 91,
+        "has_docstring": true,
+        "docstring_content_longer_than_seventy_two": false
+      }
+    ],
+    "long_code_lines": [],
+    "functions_without_docstrings": [],
+    "classes_without_docstrings": [],
+    "identifiers": [
+      "Exception",
+      "Path",
+      "__file__",
+      "__name__",
+      "accepted_verdicts",
+      "any",
+      "classifier",
+      "compare_instance_witnesses",
+      "comparison",
+      "configurations",
+      "correct",
+      "count_instance_pairs",
+      "dict",
+      "dumps",
+      "equal",
+      "error",
+      "evaluate_case",
+      "evaluate_instance_scenario",
+      "exit",
+      "fixture_path",
+      "fixtures",
+      "get",
+      "identity",
+      "indistinguishable",
+      "int",
+      "json",
+      "left",
+      "left_witness",
+      "loads",
+      "local",
+      "main",
+      "observed",
+      "print",
+      "product",
+      "read_text",
+      "report",
+      "repr",
+      "result",
+      "results",
+      "right",
+      "right_witness",
+      "same_task",
+      "same_window",
+      "scenario",
+      "split",
+      "sys",
+      "time",
+      "total",
+      "verdict",
+      "version",
+      "window",
+      "with_name"
+    ],
+    "identifiers_with_digits": [],
+    "imports": [
+      {
+        "line": 3,
+        "module": "import json"
+      },
+      {
+        "line": 4,
+        "module": "import sys"
+      },
+      {
+        "line": 5,
+        "module": "from itertools import product"
+      },
+      {
+        "line": 6,
+        "module": "from pathlib import Path"
+      }
+    ],
+    "tabs": [],
+    "compound_inline_statements": [],
+    "comment_text_over_seventy_two": [],
+    "module_docstring": true
+  },
+  "name_correspondence": {
+    "test_oracles.py": "test_hls_instance_identity.py",
+    "compare": "compare_instance_witnesses",
+    "observe": "evaluate_instance_scenario; count_instance_pairs",
+    "a, b": "left_witness, right_witness",
+    "data": "scenario",
+    "bad": "classifier (clave externa bad intacta)",
+    "fixtures / results (bloque principal)": "main; evaluate_case (entrada, evaluación y presentación separadas)"
+  },
+  "semantic_review": {
+    "reviewer": "XPR-WORKER-01 (inspección semántica del agente, no humana)",
+    "responsibilities": "Compare_instance_witnesses sólo clasifica testigos y proyección; count_instance_pairs separa el producto cartesiano del caso individual. La identidad local no sustituye la remota.",
+    "clean_code_solid": "Revisión acotada de cohesión, nombres, efectos y separación; no certificación general. No se introducen interfaces ni herencia sin necesidad.",
+    "dry_kiss_yagni": "La pequeña duplicación del ejecutor evita una dependencia compartida fuera del alcance. Se preservan claves históricas y formatos.",
+    "exceptions": [
+      "main y nombres especiales de Python son convenciones; snapshot y ResourceDouble son descriptivos en su contexto.",
+      "Claves externas bad, owner, generation, IDs y valores numéricos históricos conservados.",
+      "No se certifica revisión humana; pendiente de Coordinación."
+    ]
+  },
+  "automated_review": "PASS_SCOPED",
+  "architecture": "Modular Monolith candidato; no aprobación por estructura del arnés"
+}

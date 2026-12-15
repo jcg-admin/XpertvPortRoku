@@ -1,0 +1,353 @@
+{
+  "task": "XPR-TSK-ASIS-R02-05",
+  "boundary": "synthetic in-memory; expected fixed before execution",
+  "predecessor_fixture_sha256": "b7259d5d6e9ea4b95746318e11473fd39ec67e723f4f4b5e5a94a0479e880283",
+  "cases": [
+    {
+      "id": "captured_host",
+      "hypothesis": "STOP usa host capturado aunque la configuración cambie.",
+      "input": {
+        "captured": "H1",
+        "config": "H2",
+        "sid": "s1",
+        "events": [
+          {
+            "kind": "retire"
+          }
+        ]
+      },
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      }
+    },
+    {
+      "id": "missing_host",
+      "hypothesis": "Sin host capturado usa configuración, sin ambos no pide STOP.",
+      "input": {
+        "captured": "",
+        "config": "H2",
+        "sid": "s1",
+        "events": [
+          {
+            "kind": "retire"
+          }
+        ]
+      },
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H2",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      }
+    },
+    {
+      "id": "retire_without_sid",
+      "hypothesis": "Retirar sin SID solicita STOP local, no remoto.",
+      "input": {
+        "sid": "",
+        "events": [
+          {
+            "kind": "retire"
+          }
+        ]
+      },
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      }
+    },
+    {
+      "id": "late_result",
+      "hypothesis": "Resultado positivo en cola después del retiro no admite efecto.",
+      "input": {
+        "sid": "s1",
+        "events": [
+          {
+            "kind": "retire"
+          },
+          {
+            "kind": "result",
+            "node": "A",
+            "generation": 8,
+            "operation": "session-1",
+            "sid": "s1",
+            "url": "synthetic-A",
+            "ok": true,
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "requests": [
+          {
+            "action": "stop",
+            "host": "H1",
+            "sid": "s1"
+          }
+        ],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-1",
+            "node": "A",
+            "generation": 8,
+            "owner": null,
+            "admitted": false
+          }
+        ],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      }
+    },
+    {
+      "id": "foreign_playing",
+      "hypothesis": "Playing ajeno inyectado consume seek del video actual; hipótesis acotada.",
+      "input": {
+        "owner": "B",
+        "seek": 31,
+        "events": [
+          {
+            "kind": "playing",
+            "node": "A",
+            "state": "playing"
+          }
+        ]
+      },
+      "expected": {
+        "requests": [],
+        "effects": [
+          {
+            "seek_current_video": 31
+          }
+        ],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      }
+    },
+    {
+      "id": "missing_both_hosts",
+      "hypothesis": "Sin destinos no hay solicitud remota pese al SID.",
+      "input": {
+        "captured": "",
+        "config": "",
+        "sid": "s1",
+        "events": [
+          {
+            "kind": "retire"
+          }
+        ]
+      },
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": true,
+        "pending_seek": 0,
+        "owner": null
+      }
+    },
+    {
+      "id": "NEG_sid_only",
+      "hypothesis": "SID idéntico no prueba propietario vigente.",
+      "input": {
+        "bad": "sid",
+        "sid": "s1",
+        "owner": "B",
+        "events": [
+          {
+            "kind": "result",
+            "node": "A",
+            "generation": 8,
+            "operation": "session-1",
+            "sid": "s1",
+            "url": "synthetic-A",
+            "ok": true,
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "admitted": false
+      },
+      "negative": true
+    },
+    {
+      "id": "NEG_http_only",
+      "hypothesis": "HTTP 200 histórico no acredita vigencia.",
+      "input": {
+        "bad": "http",
+        "sid": "s1",
+        "owner": "B",
+        "events": [
+          {
+            "kind": "result",
+            "node": "A",
+            "generation": 8,
+            "operation": "session-1",
+            "sid": "s1",
+            "url": "synthetic-A",
+            "ok": true,
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "admitted": false
+      },
+      "negative": true
+    },
+    {
+      "id": "current_owner_current_generation",
+      "hypothesis": "Nodo y generación vigentes admiten el resultado del modelo.",
+      "input": {
+        "owner": "A",
+        "generation": 8,
+        "events": [
+          {
+            "kind": "result",
+            "node": "A",
+            "generation": 8,
+            "operation": "session-new",
+            "sid": "sid-new",
+            "url": "synthetic-B",
+            "ok": true,
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "requests": [],
+        "effects": [
+          "synthetic-B"
+        ],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 8,
+            "owner": "A",
+            "admitted": true
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      }
+    },
+    {
+      "id": "same_owner_stale_generation",
+      "hypothesis": "Mismo nodo con generación retirada no admite el resultado.",
+      "input": {
+        "owner": "A",
+        "generation": 8,
+        "events": [
+          {
+            "kind": "result",
+            "node": "A",
+            "generation": 7,
+            "operation": "session-new",
+            "sid": "sid-new",
+            "url": "synthetic-B",
+            "ok": true,
+            "status": 200
+          }
+        ]
+      },
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [
+          {
+            "operation": "session-new",
+            "node": "A",
+            "generation": 7,
+            "owner": "A",
+            "admitted": false
+          }
+        ],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "A"
+      }
+    },
+    {
+      "id": "repeated_foreign_playing_without_pending_seek",
+      "hypothesis": "Dos eventos ajenos sin seek pendiente no escriben seek en el modelo.",
+      "input": {
+        "owner": "B",
+        "seek": 0,
+        "events": [
+          {
+            "kind": "playing",
+            "node": "A",
+            "state": "playing"
+          },
+          {
+            "kind": "playing",
+            "node": "A",
+            "state": "playing"
+          }
+        ]
+      },
+      "expected": {
+        "requests": [],
+        "effects": [],
+        "trace": [],
+        "stop_requested": false,
+        "pending_seek": 0,
+        "owner": "B"
+      }
+    },
+    {
+      "id": "NEG_owner_without_generation",
+      "hypothesis": "Sólo el nodo no garantiza vigencia de la generación.",
+      "input": {
+        "owner": "A",
+        "generation": 8,
+        "events": [
+          {
+            "kind": "result",
+            "node": "A",
+            "generation": 7,
+            "operation": "session-new",
+            "sid": "sid-new",
+            "url": "synthetic-B",
+            "ok": true,
+            "status": 200
+          }
+        ],
+        "bad": "owner"
+      },
+      "expected": {
+        "admitted": false
+      },
+      "negative": true
+    }
+  ]
+}

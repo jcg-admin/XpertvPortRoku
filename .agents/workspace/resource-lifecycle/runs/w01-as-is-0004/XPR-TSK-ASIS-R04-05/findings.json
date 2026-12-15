@@ -1,0 +1,269 @@
+{
+  "task": "XPR-TSK-ASIS-R04-05",
+  "findings": [
+    {
+      "id": "etag_conflict",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Contradicciones visibles se rechazan; ausencia o debilidad no son testigo fuerte.",
+      "expected": [
+        {
+          "accepted": true,
+          "etag": "\"a\"",
+          "strong_witness": true
+        },
+        {
+          "accepted": false,
+          "etag": null,
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ],
+      "observed": [
+        {
+          "accepted": true,
+          "etag": "\"a\"",
+          "strong_witness": true
+        },
+        {
+          "accepted": false,
+          "etag": null,
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "same_total_different_entity",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Total igual y ETag ausente no acreditan misma entidad.",
+      "expected": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      },
+      "observed": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "same_pts_endpoints",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Extremos idénticos permiten estimaciones iguales con discontinuidad intermedia.",
+      "expected": {
+        "estimates": [
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false
+        ]
+      },
+      "observed": {
+        "estimates": [
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false
+        ]
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "cancel_without_delete",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Cancelar no elimina el recurso.",
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 0
+      },
+      "observed": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 0
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "delete_failure",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Borrado fallido no acredita ausencia.",
+      "expected": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 1
+      },
+      "observed": {
+        "exists": true,
+        "cancel_requested": 1,
+        "delete_requested": 1
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_pts_endpoints",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Extremos positivos no acreditan continuidad.",
+      "expected": {
+        "continuous": false
+      },
+      "observed": {
+        "continuous": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_delete_attempt",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Intento de borrado fallido no acredita ausencia.",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "weak_equal_etag_not_strong_identity",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Dos valores débiles iguales no constituyen testigo fuerte.",
+      "expected": [
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ],
+      "observed": [
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        },
+        {
+          "accepted": true,
+          "etag": "W/\"a\"",
+          "strong_witness": false
+        }
+      ],
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "same_size_distinct_entity",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Tamaño igual y ETag ausente admiten guarda pero no identidad.",
+      "expected": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      },
+      "observed": {
+        "total_equal": true,
+        "passes_visible_guard": true,
+        "entity_equal": false
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "duplicate_or_backward_pts",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "PTS duplicado o regresivo incumple monotonía estricta con extremos iguales.",
+      "expected": {
+        "estimates": [
+          93,
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false,
+          false
+        ]
+      },
+      "observed": {
+        "estimates": [
+          93,
+          93,
+          93
+        ],
+        "monotonic": [
+          true,
+          false,
+          false
+        ]
+      },
+      "verdict": "PASS_MODEL",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    },
+    {
+      "id": "NEG_size_only_entity",
+      "classification": "MODEL_ORACLE_ONLY",
+      "assertion": "Igualdad de tamaño no prueba identidad de entidad.",
+      "expected": {
+        "entity_equal": false
+      },
+      "observed": {
+        "entity_equal": true
+      },
+      "verdict": "NEGATIVE_REJECTED",
+      "trace": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R04-05/source_traceability.json",
+      "limit": "Modelo sintético; no acreditación de comportamiento nativo."
+    }
+  ],
+  "semantic_refs": [
+    "SEM-01",
+    "SEM-04",
+    "SEM-05"
+  ],
+  "state": "awaiting_review"
+}

@@ -1,0 +1,71 @@
+{
+  "task": "XPR-TSK-ASIS-R03-05",
+  "destinations": [
+    {
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-trust-boundaries.puml",
+      "preimage_sha256": "82dfae02408258934c21d1d70d0ef41c1be28c773a53f1b23f5a7659a4b2f179",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se introducen interacciones ni estados arquitectónicos productivos; el diagrama permanece como estaba."
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/ts-proxy.rst."
+    },
+    {
+      "path": "doc/architecture/ts-proxy.rst",
+      "preimage_sha256": "7b22b9ef4f6f2c8877b9392a9bfeaf9f2de80b47b8c36baa9b51cafad1e9582a",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "PATCH_PROPOSED",
+      "proposal": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R03-05/proposal.diff",
+      "postimage_sha256": "5943c7d8196484d4c3ab5a8bc6c202a32a66d99bc15b549f55d3c0e8f0878e7e",
+      "reason": "Registra resultados nuevos y preservación del comportamiento sin modificar fuente ni política."
+    },
+    {
+      "path": "doc/engineering/reach.rst",
+      "preimage_sha256": "b39b3579c5467c3f8d02ec6b03457e7f37f9e40b749938051b3a47cb5561c022",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/ts-proxy.rst."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/ts-proxy.rst."
+    },
+    {
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "3dbd963ff808bfca63a10f1f17c8df93b079cec3",
+      "preimage_verified": true,
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se establece un requisito ni cambia el contrato institucional; el resultado experimental específico se propone en doc/architecture/ts-proxy.rst."
+    }
+  ],
+  "shared_documents_modified": false
+}

@@ -1,0 +1,55 @@
+{
+  "commands": [
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/replay_encoder_selection_and_reporting.py",
+      ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/fixtures.json",
+      "red"
+    ],
+    [
+      "python3",
+      "-B",
+      ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/replay_encoder_selection_and_reporting.py",
+      ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/fixtures.json",
+      "green"
+    ]
+  ],
+  "control_results": {
+    "negative": {
+      "missing target": true,
+      "stale source path": true,
+      "target collision": true,
+      "target digest mismatch": true
+    },
+    "positive": 64
+  },
+  "expectations_modified": false,
+  "fixture_sha256": "43686e03430d4fc4de5cf9a018448395bd90fdff6c3d3068c568f19b39ed8bb4",
+  "historical_model_sha256": "f0c4cd1184e673ad3085fe48676b421ef9f700a5cfa3d9a8b9936b21d71cc40f",
+  "historical_runner_sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+  "python": "3.13.5",
+  "results": {
+    "green": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "d4f3fa12707b739e4cc2e4db9b6b80dfc6447c8b06414b41b4a05df167c2f4a0",
+      "passed": 9,
+      "return_code": 0,
+      "successor_sha256": "d4f3fa12707b739e4cc2e4db9b6b80dfc6447c8b06414b41b4a05df167c2f4a0",
+      "total": 9
+    },
+    "red": {
+      "equal_bytes": true,
+      "equal_semantically": true,
+      "original_sha256": "28bc5a2387d238bf7d31d33090b2172104cda86ff37821cda231def0a392ec39",
+      "passed": 7,
+      "return_code": 1,
+      "successor_sha256": "28bc5a2387d238bf7d31d33090b2172104cda86ff37821cda231def0a392ec39",
+      "total": 9
+    }
+  },
+  "source_task": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04",
+  "successor_function": "evaluate_encoder_selection",
+  "successor_model": "encoder_selection_and_reporting"
+}

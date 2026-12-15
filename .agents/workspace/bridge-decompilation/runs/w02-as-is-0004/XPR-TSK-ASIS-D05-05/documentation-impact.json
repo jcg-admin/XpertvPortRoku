@@ -1,0 +1,60 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "reason": "Concentrar propuesta en doc/quality/desktop-check.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "reason": "Concentrar propuesta en doc/quality/desktop-check.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/desktop.rst",
+      "preimage_sha256": "fb389bfeed26b958f9a446ba6eb1e102fba8c1897435b56db23f649b4069b915",
+      "reason": "Concentrar propuesta en doc/quality/desktop-check.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "reason": "Concentrar propuesta en doc/quality/desktop-check.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "reason": "Concentrar propuesta en doc/quality/desktop-check.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "path": "doc/quality/desktop-check.rst",
+      "postimage_sha256": "b38ac9ccc301a1e24c17e9fbbf03cfd3e9eccc5a4dd5a68052fe82015d33956a",
+      "preimage_sha256": "7023ed8e7f78558b65a10518c637a6e86883968607fdd373d0c4a86c6c94fb07",
+      "reason": "Registrar migración aislada y límites."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/diagrams/desktop-check.puml",
+      "preimage_sha256": "7ad1850653e89d761d05e57874b56582d4d450e6fbeabf617058a72d487a9eac",
+      "reason": "Concentrar propuesta en doc/quality/desktop-check.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "reason": "Concentrar propuesta en doc/quality/desktop-check.rst; sin nueva evidencia funcional para este destino."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "reason": "Concentrar propuesta en doc/quality/desktop-check.rst; sin nueva evidencia funcional para este destino."
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D05-05"
+}
