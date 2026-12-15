@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "7bab22ebc918333250796b3dfda74a00286ab4d0",
-  "next_document_id": 178,
-  "next_unit_id": 480,
+  "source_revision": "9cc90a2a219c1dc3f6c86795ad23e99cb54d2a15",
+  "next_document_id": 179,
+  "next_unit_id": 488,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -2672,10 +2672,16 @@
           "first": 1,
           "last": 32,
           "heading": "Registro efectivo de ejecución"
+        },
+        {
+          "id": "XPR-KU-00480",
+          "first": 33,
+          "last": 41,
+          "heading": "Control operativo de caracterización"
         }
       ],
       "management_id": null,
-      "version": "1.0.1"
+      "version": "1.0.2"
     },
     {
       "id": "XPR-DOC-0094",
@@ -3545,10 +3551,16 @@
           "first": 174,
           "last": 191,
           "heading": "Conciliación transversal de resultados candidatos"
+        },
+        {
+          "id": "XPR-KU-00481",
+          "first": 192,
+          "last": 201,
+          "heading": "Caracterización directa del producto"
         }
       ],
       "management_id": null,
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "id": "XPR-DOC-0133",
@@ -4215,12 +4227,12 @@
         {
           "id": "XPR-KU-00325",
           "first": 1,
-          "last": 29,
+          "last": 30,
           "heading": "Planificación Agile"
         }
       ],
       "management_id": null,
-      "version": "0.3.1"
+      "version": "0.3.2"
     },
     {
       "id": "XPR-DOC-0173",
@@ -4466,6 +4478,51 @@
           "first": 136,
           "last": 146,
           "heading": "Entrega mínima"
+        }
+      ],
+      "management_id": null,
+      "version": "1.0.0"
+    },
+    {
+      "id": "XPR-DOC-0178",
+      "path": "doc/project-management/planning/product-characterization.rst",
+      "title": "Caracterización directa del producto",
+      "units": [
+        {
+          "id": "XPR-KU-00482",
+          "first": 1,
+          "last": 10,
+          "heading": "Caracterización directa del producto"
+        },
+        {
+          "id": "XPR-KU-00483",
+          "first": 11,
+          "last": 32,
+          "heading": "Propósito y autoridad"
+        },
+        {
+          "id": "XPR-KU-00484",
+          "first": 33,
+          "last": 50,
+          "heading": "Referencias metodológicas congeladas"
+        },
+        {
+          "id": "XPR-KU-00485",
+          "first": 51,
+          "last": 71,
+          "heading": "Línea base de pruebas del producto"
+        },
+        {
+          "id": "XPR-KU-00486",
+          "first": 72,
+          "last": 110,
+          "heading": "Alcance operativo de los Workers"
+        },
+        {
+          "id": "XPR-KU-00487",
+          "first": 111,
+          "last": 126,
+          "heading": "Coordinación y suficiencia"
         }
       ],
       "management_id": null,
