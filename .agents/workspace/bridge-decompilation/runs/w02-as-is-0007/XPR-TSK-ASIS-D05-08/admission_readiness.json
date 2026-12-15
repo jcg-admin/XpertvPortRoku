@@ -1,0 +1,23 @@
+{
+  "assigned_paths_preserved": 18,
+  "candidate_dossiers_recreated": 0,
+  "coordination_only": true,
+  "decision_dossiers": 16,
+  "global_disposition_preserved": {
+    "already_relocated": 60,
+    "assigned": 229,
+    "blocked": 182,
+    "candidate": 33,
+    "historical_retained": 43,
+    "private_only": 132,
+    "retained": 14
+  },
+  "previous_identity": {
+    "git_blob": "1eca68b5e3583aa6e0ad4b56ecb493eff3c0c5fb",
+    "sha256": "e9c8e67e5bc9b5e32b8b315885629f6cec56fe884d1b5807c7c5e2e698bb704b",
+    "size": 45929
+  },
+  "previous_product": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D05-07/admission_readiness.json",
+  "retirement_authorized": false,
+  "unit": "D05"
+}

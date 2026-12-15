@@ -1,0 +1,11 @@
+{
+  "admission_required": true,
+  "aggregate_modified": false,
+  "forward": [],
+  "inverse": [],
+  "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+  "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+  "overlay_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "representation": "Separate active-locator overlay; original artifact records and hashes unchanged.",
+  "reversible": true
+}

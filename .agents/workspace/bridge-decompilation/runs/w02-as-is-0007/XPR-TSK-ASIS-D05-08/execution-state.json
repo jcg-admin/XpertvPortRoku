@@ -1,0 +1,55 @@
+{
+  "agent_id": "XPR-WORKER-02",
+  "base_revision": "a9ed9d56b14d9db5d7f7a7c616934b6ddee3a7df",
+  "blocker_refs": [
+    "admission_readiness.json"
+  ],
+  "evidence_refs": [
+    "evidence.json",
+    "residual_consumer_dispositions.json",
+    "admission_readiness.json",
+    "documentation-impact.json"
+  ],
+  "execution_id": "XPR-TSK-ASIS-D05-08",
+  "pbi_id": "XPR-PBI-ASIS-D05",
+  "plan_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "evidence_refs": [
+        "evidence.json"
+      ],
+      "status": "completed",
+      "step_id": "preflight"
+    },
+    {
+      "evidence_refs": [
+        "residual_consumer_dispositions.json"
+      ],
+      "status": "completed",
+      "step_id": "classify"
+    },
+    {
+      "evidence_refs": [
+        "manifest_locator_proposal.json"
+      ],
+      "status": "completed",
+      "step_id": "manifest"
+    },
+    {
+      "evidence_refs": [
+        "admission_readiness.json"
+      ],
+      "status": "completed",
+      "step_id": "admission"
+    },
+    {
+      "evidence_refs": [
+        "documentation-impact.json"
+      ],
+      "status": "completed",
+      "step_id": "documentation"
+    }
+  ],
+  "workflow_version": "0.1.0"
+}

@@ -1,0 +1,23 @@
+{
+  "assigned_paths_preserved": 65,
+  "candidate_dossiers_recreated": 0,
+  "coordination_only": true,
+  "decision_dossiers": 8,
+  "global_disposition_preserved": {
+    "already_relocated": 60,
+    "assigned": 229,
+    "blocked": 182,
+    "candidate": 33,
+    "historical_retained": 43,
+    "private_only": 132,
+    "retained": 14
+  },
+  "previous_identity": {
+    "git_blob": "e5e4c3d30c420aad1916690f653bbbd9b5554d6e",
+    "sha256": "560cbd683d9bc48f0fac8822da01eabee68eb9bf06443bab81731da0abca9cf6",
+    "size": 127273
+  },
+  "previous_product": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/admission_readiness.json",
+  "retirement_authorized": false,
+  "unit": "D03"
+}

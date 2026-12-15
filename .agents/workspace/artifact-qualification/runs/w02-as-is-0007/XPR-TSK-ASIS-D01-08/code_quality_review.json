@@ -1,0 +1,15 @@
+{
+  "ast_valid": null,
+  "consumer_variant": null,
+  "control": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "historical_style_not_rewritten": true,
+  "new_executable_modules": 0,
+  "new_prefix_max_line_length": null,
+  "reason_no_new_campaign": "No se modifican los modelos ni el contrato de la guarda ya cualificada; la aplicación al consumidor concreto permanece reservada.",
+  "replanning": [],
+  "standard_identity": {
+    "git_blob": "014c3032a10841c6d787b4d4e9d4b9bcbe4864b4",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "size": 5444
+  }
+}

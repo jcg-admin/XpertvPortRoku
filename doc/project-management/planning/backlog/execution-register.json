@@ -1370,8 +1370,54 @@
       "priority": "P0",
       "authority": "existing_dispatch_conditional_not_new",
       "acceptance_granted": false,
-      "observed_status": "dispatched_not_received",
-      "state_evidence": null
+      "observed_status": "awaiting_review",
+      "state_evidence": {
+        "original_path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/execution-state.json",
+        "original_identity": {
+          "size": 1230,
+          "sha256": "5a5b1151c66e6b0b71432c53f4bc57f41f60d3547a9b03c7c6af287baef6daf5"
+        },
+        "original_schema_valid": true,
+        "original_errors": [],
+        "projection_path": null,
+        "validated_identity": {
+          "size": 1230,
+          "sha256": "5a5b1151c66e6b0b71432c53f4bc57f41f60d3547a9b03c7c6af287baef6daf5"
+        },
+        "serialized_workflow_version": "0.1.0",
+        "evidence": [
+          {
+            "reference": "admission_readiness.json",
+            "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/admission_readiness.json",
+            "size": 710,
+            "sha256": "fd21f41be5dade7b19a14e2a1657ee5c162eed2c6fc823eccb1b8b43d62b534c"
+          },
+          {
+            "reference": "documentation-impact.json",
+            "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/documentation-impact.json",
+            "size": 3669,
+            "sha256": "a6c9e1d65330408d4a8e710dd3e5c30863b95d382fd0bc6e0c0f4d41d8de442a"
+          },
+          {
+            "reference": "evidence.json",
+            "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/evidence.json",
+            "size": 523,
+            "sha256": "d6c56cc58362b03f26a4f63ee0812e932460abb966b9347790441977a55c160c"
+          },
+          {
+            "reference": "manifest_locator_proposal.json",
+            "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/manifest_locator_proposal.json",
+            "size": 487,
+            "sha256": "ebfa9fd7ea7a0a9a7b7acac23427e1ce6bcb001bcf3913f60526b54cff1971e8"
+          },
+          {
+            "reference": "residual_consumer_dispositions.json",
+            "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/residual_consumer_dispositions.json",
+            "size": 99398,
+            "sha256": "848fe30974ac21a8f570018be3bb5f0d42de442f3336ee58c88cebf561a9061b"
+          }
+        ]
+      }
     },
     {
       "id": "XPR-TSK-ASIS-D02-01",
@@ -1954,8 +2000,54 @@
       "priority": "P0",
       "authority": "existing_dispatch_conditional_not_new",
       "acceptance_granted": false,
-      "observed_status": "dispatched_not_received",
-      "state_evidence": null
+      "observed_status": "awaiting_review",
+      "state_evidence": {
+        "original_path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/execution-state.json",
+        "original_identity": {
+          "size": 1230,
+          "sha256": "bfebb9cfca6fbcbe57e595a952baa6e99f1a4d16ec0d6448368d5be9ce99e869"
+        },
+        "original_schema_valid": true,
+        "original_errors": [],
+        "projection_path": null,
+        "validated_identity": {
+          "size": 1230,
+          "sha256": "bfebb9cfca6fbcbe57e595a952baa6e99f1a4d16ec0d6448368d5be9ce99e869"
+        },
+        "serialized_workflow_version": "0.1.0",
+        "evidence": [
+          {
+            "reference": "admission_readiness.json",
+            "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/admission_readiness.json",
+            "size": 707,
+            "sha256": "b56d44dd96bd2ed969351e7d1ec439db415fa00cf2ceb201218122df1d9c367b"
+          },
+          {
+            "reference": "documentation-impact.json",
+            "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/documentation-impact.json",
+            "size": 4038,
+            "sha256": "5e5a098f5117fdbc53120cbf29e3f5c13028f4bdc04c72b7280f785c64aaa509"
+          },
+          {
+            "reference": "evidence.json",
+            "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/evidence.json",
+            "size": 525,
+            "sha256": "23cc5ae890b8f2f62e1801e44d79200ffd7f5e99a87f10a4192be72f5d1c5359"
+          },
+          {
+            "reference": "manifest_locator_proposal.json",
+            "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/manifest_locator_proposal.json",
+            "size": 56253,
+            "sha256": "fd4dcac45e9f46a616d1fed6519dd322fec08edf505bfa3e5e24c6dd2b369554"
+          },
+          {
+            "reference": "residual_consumer_dispositions.json",
+            "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/residual_consumer_dispositions.json",
+            "size": 153456,
+            "sha256": "764822ca00bbb554d16695a78ae53949c6a397da4ced5d6a79f09c83f4abc8e1"
+          }
+        ]
+      }
     },
     {
       "id": "XPR-TSK-ASIS-D03-01",
@@ -2538,8 +2630,54 @@
       "priority": "P0",
       "authority": "existing_dispatch_conditional_not_new",
       "acceptance_granted": false,
-      "observed_status": "dispatched_not_received",
-      "state_evidence": null
+      "observed_status": "awaiting_review",
+      "state_evidence": {
+        "original_path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0007/XPR-TSK-ASIS-D03-08/execution-state.json",
+        "original_identity": {
+          "size": 1230,
+          "sha256": "5400064e8abb0f60669e7651aae3ddda4a93bae7aa5742d2d12ed1cde83c042e"
+        },
+        "original_schema_valid": true,
+        "original_errors": [],
+        "projection_path": null,
+        "validated_identity": {
+          "size": 1230,
+          "sha256": "5400064e8abb0f60669e7651aae3ddda4a93bae7aa5742d2d12ed1cde83c042e"
+        },
+        "serialized_workflow_version": "0.1.0",
+        "evidence": [
+          {
+            "reference": "admission_readiness.json",
+            "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0007/XPR-TSK-ASIS-D03-08/admission_readiness.json",
+            "size": 704,
+            "sha256": "9451b77b0b573f995869f5e3fd5c1c06484b582dcf099448570bf6e5297c6db7"
+          },
+          {
+            "reference": "documentation-impact.json",
+            "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0007/XPR-TSK-ASIS-D03-08/documentation-impact.json",
+            "size": 4019,
+            "sha256": "fc4a23b25dade15b3852712b065ac0435222b2e9e284437393b47ea3e45f12e3"
+          },
+          {
+            "reference": "evidence.json",
+            "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0007/XPR-TSK-ASIS-D03-08/evidence.json",
+            "size": 4249,
+            "sha256": "b5860aa15452fb23ffaafe0fc6b3c17b0dfdd653a134903f4e253b8c0103da5a"
+          },
+          {
+            "reference": "manifest_locator_proposal.json",
+            "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0007/XPR-TSK-ASIS-D03-08/manifest_locator_proposal.json",
+            "size": 163773,
+            "sha256": "dfe700704f06a592db9c68a0446e491c66b3be109068b7c79e9658e378b6fd84"
+          },
+          {
+            "reference": "residual_consumer_dispositions.json",
+            "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0007/XPR-TSK-ASIS-D03-08/residual_consumer_dispositions.json",
+            "size": 53534,
+            "sha256": "fde09b1387d7ae367045bc60586efa0d962dc2206611f6a10502c5ae7811a3ea"
+          }
+        ]
+      }
     },
     {
       "id": "XPR-TSK-ASIS-D04-01",
@@ -3122,8 +3260,54 @@
       "priority": "P0",
       "authority": "existing_dispatch_conditional_not_new",
       "acceptance_granted": false,
-      "observed_status": "dispatched_not_received",
-      "state_evidence": null
+      "observed_status": "awaiting_review",
+      "state_evidence": {
+        "original_path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/execution-state.json",
+        "original_identity": {
+          "size": 1230,
+          "sha256": "3d0fdaa5a2f34749f190b047e5ad97c7e617728927a67cf0531f6516bc2f835b"
+        },
+        "original_schema_valid": true,
+        "original_errors": [],
+        "projection_path": null,
+        "validated_identity": {
+          "size": 1230,
+          "sha256": "3d0fdaa5a2f34749f190b047e5ad97c7e617728927a67cf0531f6516bc2f835b"
+        },
+        "serialized_workflow_version": "0.1.0",
+        "evidence": [
+          {
+            "reference": "admission_readiness.json",
+            "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/admission_readiness.json",
+            "size": 711,
+            "sha256": "3bd40db7b50f06dd890ec496e75555e7460a46bcc7a2d6705ffb6c75a9d19dab"
+          },
+          {
+            "reference": "documentation-impact.json",
+            "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/documentation-impact.json",
+            "size": 4438,
+            "sha256": "f29565abf46f00a00eef936f46675adea19017a6d7dd1f4f7b04929f35c8d614"
+          },
+          {
+            "reference": "evidence.json",
+            "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/evidence.json",
+            "size": 525,
+            "sha256": "d0bc745771a6477dc0be6249e3db85b34eafb5458dec61e531e5f0803190a2cf"
+          },
+          {
+            "reference": "manifest_locator_proposal.json",
+            "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/manifest_locator_proposal.json",
+            "size": 137383,
+            "sha256": "8e1cb18e038f050823b7513f089c95b0fd6ee8ec0a2bd89f5a51122e464a264a"
+          },
+          {
+            "reference": "residual_consumer_dispositions.json",
+            "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/residual_consumer_dispositions.json",
+            "size": 109664,
+            "sha256": "2c26e45c7bc3367f85e39d517e7da6562a51676f08383aae2533705ce2090ec3"
+          }
+        ]
+      }
     },
     {
       "id": "XPR-TSK-ASIS-D05-01",
@@ -3706,8 +3890,54 @@
       "priority": "P0",
       "authority": "existing_dispatch_conditional_not_new",
       "acceptance_granted": false,
-      "observed_status": "dispatched_not_received",
-      "state_evidence": null
+      "observed_status": "awaiting_review",
+      "state_evidence": {
+        "original_path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D05-08/execution-state.json",
+        "original_identity": {
+          "size": 1230,
+          "sha256": "b6dd27d7c37e0373b80b53badfdc184c0f3f6a2b60bdaa9ca995a3d0481b2fbe"
+        },
+        "original_schema_valid": true,
+        "original_errors": [],
+        "projection_path": null,
+        "validated_identity": {
+          "size": 1230,
+          "sha256": "b6dd27d7c37e0373b80b53badfdc184c0f3f6a2b60bdaa9ca995a3d0481b2fbe"
+        },
+        "serialized_workflow_version": "0.1.0",
+        "evidence": [
+          {
+            "reference": "admission_readiness.json",
+            "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D05-08/admission_readiness.json",
+            "size": 707,
+            "sha256": "61603d5c03fcb4abffab2a71fa9706432911408da3893f3679d40750ed0e785f"
+          },
+          {
+            "reference": "documentation-impact.json",
+            "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D05-08/documentation-impact.json",
+            "size": 3633,
+            "sha256": "b235e65cc4a77444da0c37f4287906388bc8fcec52119a08e582313f0ead2b60"
+          },
+          {
+            "reference": "evidence.json",
+            "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D05-08/evidence.json",
+            "size": 524,
+            "sha256": "6c957dad8ecdc045d4cf98dd3cec9aab502f11b4d624ab9032ee8438ecc7b301"
+          },
+          {
+            "reference": "manifest_locator_proposal.json",
+            "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D05-08/manifest_locator_proposal.json",
+            "size": 32301,
+            "sha256": "e493f5da5ad1e18db6b38db15fe5c18d9e572b79c7972d4c01c538c9c0734eb0"
+          },
+          {
+            "reference": "residual_consumer_dispositions.json",
+            "path": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D05-08/residual_consumer_dispositions.json",
+            "size": 157539,
+            "sha256": "355d6d6814f62327854b577392124a04fa43155d1af749d0b6585fdd7905a6ea"
+          }
+        ]
+      }
     },
     {
       "id": "XPR-TSK-ASIS-Q01-01",

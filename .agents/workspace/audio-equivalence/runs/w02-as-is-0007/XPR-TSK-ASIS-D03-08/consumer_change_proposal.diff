@@ -1,0 +1,67 @@
+diff --git a/.agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py b/.agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py
+index 7c1753b..01bd6b2 100644
+--- a/.agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py
++++ b/.agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py
+@@ -1,8 +1,58 @@
+-import json,struct,sys
++"""Conserva el sondeo histórico; resuelve sus imports por procedencia."""
++import importlib.util
++import json
+ from pathlib import Path
+-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'worker02/inc-0011'))
+-from output_contract import check_bridge,managed
+-from resource_contract import blob,BASE,identity
++import struct
++import sys
++
++ROOT = next(
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
++)
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
++
++
++def require_module_origin(module_name, expected_path, allow_missing=False):
++    """Reject a cached or discoverable module from an unexpected origin."""
++    expected_path = Path(expected_path).resolve()
++    if module_name in sys.modules:
++        cached_module = sys.modules[module_name]
++        cached_file = getattr(cached_module, '__file__', None)
++        if not cached_file or Path(cached_file).resolve() != expected_path:
++            raise ImportError(f'Unexpected cached module: {module_name}')
++    try:
++        module_spec = importlib.util.find_spec(module_name)
++    except (ImportError, ValueError, AttributeError) as error:
++        raise ImportError(f'Invalid module spec: {module_name}') from error
++    if module_spec is None and allow_missing and not expected_path.exists():
++        return
++    origin = getattr(module_spec, 'origin', None)
++    if not expected_path.is_file() or not origin:
++        raise ImportError(f'Missing expected module: {module_name}')
++    if Path(origin).resolve() != expected_path:
++        raise ImportError(f'Unexpected module origin: {module_name}')
++
++
++output_directory = ROOT / (
++    '.agents/workspace/bridge-decompilation/runs/'
++    'desktop-historical-inc-0011'
++)
++resource_directory = ROOT / (
++    '.agents/workspace/audio-equivalence/runs/'
++    'desktop-historical-inc-0010'
++)
++sys.path.insert(0, str(resource_directory))
++sys.path.insert(0, str(output_directory))
++require_module_origin(
++    'output_contract', output_directory / 'output_contract.py'
++)
++require_module_origin(
++    'resource_contract', resource_directory / 'resource_contract.py'
++)
++from output_contract import check_bridge, managed
++from resource_contract import blob, BASE, identity
+ b=blob(BASE,'XuperTV-Puente-PC.exe'); im=managed(b)
+ clr=im.offset(im.u32(im.pe+24+96+14*8)); meta=im.offset(im.u32(clr+8)); pos=meta+16+im.u32(meta+12)+4
+ while True:

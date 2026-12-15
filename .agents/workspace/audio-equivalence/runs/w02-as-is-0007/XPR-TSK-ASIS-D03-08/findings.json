@@ -1,0 +1,106 @@
+{
+  "consumer_change": {
+    "dependencies": [
+      {
+        "destination_identity": {
+          "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+          "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+          "size": 4737
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+          "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+          "size": 3198
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0011/output_contract.py",
+        "variant": true
+      },
+      {
+        "destination_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+          "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+          "size": 8823
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0010/resource_contract.py",
+        "variant": true
+      }
+    ],
+    "guard_ast_equal": true,
+    "historical_body_preserved": true,
+    "path": ".agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py",
+    "postimage": {
+      "git_blob": "01bd6b242a79055eaa27e92460282d8c7a66eb99",
+      "sha256": "7c2bc418a2fb0008f96744bf58ba07a4d8bf695b37b4fe739406a8f9bb3198cb",
+      "size": 2702
+    },
+    "precondition": "Adjudicar y materializar la topología previa con sus variantes antes de ejecutar. La referencia congelada no contiene esos destinos activos.",
+    "preimage": {
+      "git_blob": "7c1753b6459d93deaddc1d295e5bb25469dd4889",
+      "sha256": "e6f1caf6d451a4a3b57a7bff109cf78193696f1cabc91f0cb6055d8fa614239f",
+      "size": 886
+    },
+    "previous_guard_source": {
+      "destination_identity": {
+        "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+        "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+        "size": 4737
+      },
+      "destination_mode": "100644",
+      "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+      "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "original_identity": {
+        "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+        "size": 3198
+      },
+      "original_mode": "100644",
+      "proposed_destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+      "retained": false,
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "variant": true
+    },
+    "proposal_tree": "053c5f60ff91191f59b8c0abfd941cefd923454b",
+    "reversal_verified": true,
+    "runtime_executed": false
+  },
+  "consumer_identity_drift": [],
+  "limitations": [
+    "Static classification does not establish runtime closure.",
+    "No new admission, retirement, historical execution or native qualification."
+  ],
+  "manifest_counts": {
+    "EXACT_RELOCATED_IDENTITY_PROPOSED": 59,
+    "RETAINED_ORIGINAL_LOCATION": 1
+  },
+  "relation_counts": {
+    "ACTIVE_DOCUMENT_LOCATOR_PROPOSED": 1,
+    "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 1,
+    "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 1,
+    "EXPLICIT_IMPORT_LOCATOR_PROPOSED_RUNTIME_RESERVED": 1,
+    "FROZEN_REFERENCE_PRESERVED": 1,
+    "OUTPUT_EFFECT_RESERVED": 1,
+    "QUALIFIED_GUARD_RUNTIME_RESERVED": 3,
+    "RETAINED_POLICY_REFERENCE_VERIFIED": 1
+  },
+  "unit": "D03"
+}

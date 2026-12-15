@@ -1,0 +1,73 @@
+{
+  "entries": [
+    {
+      "disposition": "PATCH_PROPOSED",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "documentation_proposal.diff",
+      "path": "doc/architecture/desktop-delta.rst",
+      "postimage_sha256": "c27fa5ed44bf2d507acb8ef8e10d95565b7d42739944be27fe5b48c28158a330",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "reversal_verified": true
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/decompilation-detail.rst",
+      "preimage_sha256": "d50d2ba6c54dd7854a5ffca2ef7d5c2bbe7a3479fa9924d2d26c636efe29ea8a",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/managed-inventory.rst",
+      "preimage_sha256": "306171ee327409321944876986421117480c13fa18aadf76587bd1661df290b1",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/semantic-baseline.rst",
+      "preimage_sha256": "773bbf91c8db762e85c99026face59a407e2a7467404ec38736b3ba4a9c5b056",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/source-reconciliation.rst",
+      "preimage_sha256": "647d442ed92de597528fb173e4867076b4782519c91c8b250cde612aa4d3a840",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/desktop-check.rst",
+      "preimage_sha256": "bcfd079853601db81f7f218d47d848450fee5719330688b6e8b978879f7343f1",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    }
+  ],
+  "focal": "doc/architecture/desktop-delta.rst",
+  "precondition_tree": "b11861ad1097d02dc63f66d93e38e644ee389a8a",
+  "proposal_tree": "c91a93a58996f1f7591474984652df2155b38991",
+  "unit": "D01"
+}

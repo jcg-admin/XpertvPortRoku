@@ -1,0 +1,1075 @@
+{
+  "context_evidence": [
+    {
+      "identity": {
+        "git_blob": "fb639778425637e626b211624ec8f1883318f3d4",
+        "sha256": "d99b6ec6eb27845ef2be10697e7fa2a741eba4158612e3a794aa13da2bf8f3ee",
+        "size": 2801
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-01/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "cc919615ba6a6935845a16465f48c4127f011740",
+        "sha256": "f9cb2514f0a974e683875406fe837aa2613dee019123360275b5e9ed49d15e84",
+        "size": 2112
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a4f2b07e1571dd65a79b768db1e1392be915d8e4",
+        "sha256": "8dc287a6819f8721971b1314fd7161a69655e7dd40ad6e6b9a7dff6598fafead",
+        "size": 15547
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-01/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "14dbdeb330c34a0e80d85ddb46afa9b9751971be",
+        "sha256": "fc550aea4a376d0dfff88d269106b913792cf6af270653bf8b25378e0a1686c4",
+        "size": 17146
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0001/XPR-TSK-ASIS-R05-02/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "e5a6e0aca1330e8f1f21e508013a01fabbee46f4",
+        "sha256": "3e526f604a49fb1ee1c8b7a6c5c148a722b0552de44dc39993a4396207cb2c74",
+        "size": 4905
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7ce49c7fdfef715b831aed0005c3fa15ccfd0d55",
+        "sha256": "ed0ee30842de690fedb69d84f45f80df36bccc23256669d3a424d47def7d427c",
+        "size": 4210
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/encoder-spike-design.json"
+    },
+    {
+      "identity": {
+        "git_blob": "22a7b7eaebe6d770392a6cef3e0314e118fb82ba",
+        "sha256": "e6377b42df5435cc0740b4c27a5799d424907155e08994190f64d15794b72e02",
+        "size": 11990
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3eea6ff69238f62e071be237f00d9f81f8688ce8",
+        "sha256": "1432c03643decc7ccb48651d9c2c4dca50b579eefae7d05558bf4bf66e72a837",
+        "size": 1042
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "700d2ac08e465353b729cc43f1291fc2d69e0829",
+        "sha256": "3f247f4f7a60d22ef9a9193eac6273c46c10270d2a3240981027cec5a04f00c0",
+        "size": 929
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "1dbe79687dce8e5971c0ce7c6d58e37ec310c8cb",
+        "sha256": "801f6a452a66e3b65f91f172ee484e1d6648d0a692461e5176db644a2cd9e522",
+        "size": 2458
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "c0c44ad52d1bc331f646f4522d29312b2ca48ab2",
+        "sha256": "c9fa78094927e77385883e457b22b3b198950bdbfeb366caaba8c7463e1538d4",
+        "size": 644
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "9291a93dee8b7cbcab954c54a650e08127158907",
+        "sha256": "a36d245b8f440a1113cb789a653da2b650e29c36e97e2869859a98d37c2283b1",
+        "size": 873
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0002/XPR-TSK-ASIS-D03-03/verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "985b93f9163a39636b5844b96aced26500be2837",
+        "sha256": "d1fff6163d716e9dd215d6141176dbe9e40c7209debbc199dbce4d3f58627980",
+        "size": 43647
+      },
+      "path": "coordination/w02-inc-0020-receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "f02fa42df80ce3b31b2836194feb84a9100c37d6",
+        "sha256": "38cf49676d4428fa7051e4cdbf3da9b8e1ff75aaeb2eb15654414c1416212b38",
+        "size": 26591
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "435c42cc2750b64e181ffbbf20699479e6d00782",
+        "sha256": "3b7a7e035187bf1378799a932266e2a1bd09495decdcdf99d5a3211845ce0b43",
+        "size": 4847
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0002/XPR-TSK-ASIS-R05-03/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7c6f26a4d2623d13c4187f1dc313670bfab0b83a",
+        "sha256": "9f6da4ed0b989353d45b6cc8e37e0071bb62a46cd2f662be5623141c5e62e42f",
+        "size": 22393
+      },
+      "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3a59e2de4dcfdea5cc9a78db91492abaa2ddae5c",
+        "sha256": "7e8e0f7594a1b202cbff7def58c9540503b72e0ef4439270e574f7be563c7cc7",
+        "size": 4869
+      },
+      "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0002/XPR-TSK-ASIS-R02-03/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "8221fc07019065b28e49d40d2e809b3a1194ce9e",
+        "sha256": "061e45a10c4b8e903b43740fb9c8ee53f1ae5521e99a20050ced81fdeb849e8b",
+        "size": 5075
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "db3577cf2a39e83485f687d9ee4f28f57685142f",
+        "sha256": "d5f1b6e755adac7f9bed77c71a164314c442b7f0e4bd47e667cb06974a87c521",
+        "size": 14514
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "43a2fffd0eeae38eabfa99998c413e1b0fe24ac7",
+        "sha256": "a723e2f4645b36174e2ec202858b39601290a92bdeb73cf094521a6051cf1da4",
+        "size": 1531
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "095c2f8b2d8b9c9c13842d68c8ecd36095d3f796",
+        "sha256": "c19d17320d15da7cbabc7f775cbd6e4d14e986adc3382e890f3dad6ac85257be",
+        "size": 1191
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "adc4c420c8cdda6052c1b0aae22392c054737dd4",
+        "sha256": "43686e03430d4fc4de5cf9a018448395bd90fdff6c3d3068c568f19b39ed8bb4",
+        "size": 8412
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/fixtures.json"
+    },
+    {
+      "identity": {
+        "git_blob": "47772d3e80d081176a6fdb200fd8a8ae3b092792",
+        "sha256": "33762828574be8596de769fe2edfc3873b762c2a8e41908e9e32f491f404a22d",
+        "size": 2076
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "9ace64b3f1cadd1e7b2165960e5a19d65b3498dc",
+        "sha256": "33cea71ceafc90a0564e1fb56cacbe1789bcaf28a7b7c1b1a4d1011927e599d3",
+        "size": 972
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "e76936de9c8d6efa1c09cf1ad26268ce0ddf546a",
+        "sha256": "e2378d65ad62fcec039394882788f91c0c564fb3ded1236aabdb20f1533ed7b3",
+        "size": 723
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "1e330e2531a8aeb2d40ba147ca3969a1f5e2e5ed",
+        "sha256": "8c6b6ff9a76af40bf0d40ee696b281e3e27228424801a47520ab60f3875a6f17",
+        "size": 13946
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/synthetic-cases.json"
+    },
+    {
+      "identity": {
+        "git_blob": "85c3ab309dfd374cffd5ffdb1910f9827a5b15f3",
+        "sha256": "d4f3fa12707b739e4cc2e4db9b6b80dfc6447c8b06414b41b4a05df167c2f4a0",
+        "size": 12521
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/tests/green.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b206f01aa2a9ec9c35d4c87570b292f1c3b14282",
+        "sha256": "f0c4cd1184e673ad3085fe48676b421ef9f700a5cfa3d9a8b9936b21d71cc40f",
+        "size": 1463
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/tests/models.py"
+    },
+    {
+      "identity": {
+        "git_blob": "337985d2bc1752f45a0e5b1deb3ea819ed59f2b8",
+        "sha256": "28bc5a2387d238bf7d31d33090b2172104cda86ff37821cda231def0a392ec39",
+        "size": 12525
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/tests/red.json"
+    },
+    {
+      "identity": {
+        "git_blob": "d455c8bea7e289495d38b7c477c424f499cbf352",
+        "sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+        "size": 1090
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/tests/run_cases.py"
+    },
+    {
+      "identity": {
+        "git_blob": "56cbe17f380918509e05afe3b8fd7cf52c543cf2",
+        "sha256": "b120199182e29ece7221ba2bc0c3bf8d71b6e9e51cf32157ac897cc2721f2998",
+        "size": 1331
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0003/XPR-TSK-ASIS-D03-04/verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "d821aad34b4de7f5ab2ab03e1f200c4b652859bf",
+        "sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+        "size": 285141
+      },
+      "path": "coordination/research_migration_inventory.json"
+    },
+    {
+      "identity": {
+        "git_blob": "83d60810d5099a1929feedd355584ed918d9a44c",
+        "sha256": "99f8295683e45d91190601518b89c40b2ae25abaedb2934ff55f6f4390536398",
+        "size": 69648
+      },
+      "path": "coordination/w02-inc-0021-receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "014c3032a10841c6d787b4d4e9d4b9bcbe4864b4",
+        "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+        "size": 5444
+      },
+      "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md"
+    },
+    {
+      "identity": {
+        "git_blob": "a04b68f8c92a3e015d2e023c4e63cc79f0eb837d",
+        "sha256": "b2140545302a31c8cf654738bf3ac1ea85300583766096a4fd9e7c72466e96c1",
+        "size": 2023
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/behavior_preservation.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3ac634ef96defc60aa58798053870c918a344338",
+        "sha256": "e542304e45425d5164e669d902e9a6746f4b1ae8667629d6e1d5a2c969081575",
+        "size": 4816
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/code_quality_review.json"
+    },
+    {
+      "identity": {
+        "git_blob": "6e8cff51b4a0965f26d8b12b854ff848c193f0bf",
+        "sha256": "1ae8e603cb04d84013683df9aa1a35b329ebc06f5d164080d1af4efa223fec02",
+        "size": 375332
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/consumer_resolution.json"
+    },
+    {
+      "identity": {
+        "git_blob": "5d10130fe21a13fe85fa2cf3dbc02ba14d5851d8",
+        "sha256": "4fab99b498d3512b1cad07a758e596fbcecabe0f12fcda95d4cc77ce8c6bc2ec",
+        "size": 3300
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "ae8e0f049d8e086c51b4f99657c92594b13a8a49",
+        "sha256": "14cc1b6de8fe75991da632ce216cda4e82540521bb56903b073a53c5c74dcc42",
+        "size": 783
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/documentation_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "e6909598a3ebbc4785321ad633ff41610f650f07",
+        "sha256": "3c226f0f7eb1ea29c1a852fbd129de784af4449a63ba9d08c5a193bfdc0b2924",
+        "size": 1407
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "97a9f100d2a57e7e42681475c77773dc88d88f4f",
+        "sha256": "fec364ffdf49663f45a6945a57693f47a3f5983a023c0b80e1649cf934dca643",
+        "size": 1530
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "128f2efd81c884752f475b30c615a1c23628d59c",
+        "sha256": "516199cd13c1c0e55cae311ddbc4f013ab9050a2531f275d16fb87160d940b6e",
+        "size": 1456
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "4c636920b9bce842d60e28e0de63953e4e75ae50",
+        "sha256": "64fdc4a0bdaf59cf2d5697611a6f6e9cae34d66d7bd8da3ed5b839d8c6235d12",
+        "size": 3629
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "86cfeb41be80b2086e72711ffac5c9b67752bb10",
+        "sha256": "6d46312de58986e56fd913361f70331ea0a999c147475d579b3f54a3e7a28916",
+        "size": 35264
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/manifest_relocation_proposal.json"
+    },
+    {
+      "identity": {
+        "git_blob": "0f6fa730f7080d57c2bf16686c3dba28c515dbe7",
+        "sha256": "3248989f7152f114a3e4dbbc940f9498d2e7776ecd4fee9aadd338fb38d3012c",
+        "size": 60437
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/migration_inventory.json"
+    },
+    {
+      "identity": {
+        "git_blob": "aa9c67fc50f026771f5b3efd58efd7c8a2ca7fca",
+        "sha256": "4f00de79593744d5c0c65e63a3d798c7f79d3a10f928f5539648c1df046891ee",
+        "size": 511
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "8a31dda239679a5743d04ce89de81ee3a9a2f3ef",
+        "sha256": "4cb2be48dca4e3b41d9ffe0b9cb40b52bb08d5a5f8ad3384bef66eb31b460afa",
+        "size": 22436
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/relocation_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "93773f51e0038df267d214291ee789c6dc4d216a",
+        "sha256": "e752e2654458975dd8995d6fdd1ed677b6ffabcbc72b8e24ef02d78af3982292",
+        "size": 11947
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/relocation_verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "dff3181ffd3ffe4e0b7a7534fb5dc907f22d917e",
+        "sha256": "cc6456f8001930cf3efe6117003dddbc4403bdf2d3d74df652a379b34afb6bf0",
+        "size": 65275
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/source_traceability.json"
+    },
+    {
+      "identity": {
+        "git_blob": "4d6142680ad650d9822531de342d2078b9905e01",
+        "sha256": "68b3e3b77020717a4da6956b4a8e0d0b5e3c9f9e30007340e545a2cb57ecfcf5",
+        "size": 2104
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/check_relocation_identity.py"
+    },
+    {
+      "identity": {
+        "git_blob": "b2ad1688266b2fe1d89df696cabfea8626204c71",
+        "sha256": "6ef3e15d42a3cddbc16351e1dfe35a82720ca66a04d9b47e38bddd239efd50d4",
+        "size": 1772
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/encoder_selection_and_reporting.py"
+    },
+    {
+      "identity": {
+        "git_blob": "85c3ab309dfd374cffd5ffdb1910f9827a5b15f3",
+        "sha256": "d4f3fa12707b739e4cc2e4db9b6b80dfc6447c8b06414b41b4a05df167c2f4a0",
+        "size": 12521
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/green.json"
+    },
+    {
+      "identity": {
+        "git_blob": "337985d2bc1752f45a0e5b1deb3ea819ed59f2b8",
+        "sha256": "28bc5a2387d238bf7d31d33090b2172104cda86ff37821cda231def0a392ec39",
+        "size": 12525
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/red.json"
+    },
+    {
+      "identity": {
+        "git_blob": "650b93d512c21860220d110204781955b8219066",
+        "sha256": "f7b9d9e23f3a0f55ad567768a8aec85b6e39a5eeb6cdbcdd269980a899f1081b",
+        "size": 166
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/relocation_controls.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3b5b054a238e09e09771fcb4fa1c9c08177c304e",
+        "sha256": "2c3a8f29aaf120fbbebea821c5569ce5b649379516883145efb90004c0f86320",
+        "size": 697
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/relocation_identity_resolution.py"
+    },
+    {
+      "identity": {
+        "git_blob": "e9680c56879417730d1aea5c7e03382f0b9972d4",
+        "sha256": "38ccbc8fa1c5653299dcfa61c59951cf10599f415043619621a92d4a555f8f68",
+        "size": 1603
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/tests/replay_encoder_selection_and_reporting.py"
+    },
+    {
+      "identity": {
+        "git_blob": "94a749a4a9d1515b58efafa4c86f98c4c1075df8",
+        "sha256": "7b006fdf7684e24734adbe7fe017343b5c047ccc0d60eb38734a2d2d54fed354",
+        "size": 496
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0004/XPR-TSK-ASIS-D03-05/verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "cad07c9f879c9b0ff16546ffb31f69750189392d",
+        "sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+        "size": 240446
+      },
+      "path": "coordination/receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "e243a7768fcfad28632cbea7f4f98bfeecbdf9b4",
+        "sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+        "size": 208320
+      },
+      "path": "coordination/desktop_migration_map.json"
+    },
+    {
+      "identity": {
+        "git_blob": "be8b6cb891c6fd07dff346d7ee75538f0a8180ed",
+        "sha256": "707d417a2d7e808ecf9968bd34d08cb539f7401065ea3a4401e33ac97e6cd262",
+        "size": 48329
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/admission_readiness.json"
+    },
+    {
+      "identity": {
+        "git_blob": "632a394d2dff92fb672d7a5a4440174527223a65",
+        "sha256": "7322097ada491767d04d6dec3dccc309800d70a1ddba6fad2e44c7aad3a5e1f5",
+        "size": 283
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/behavior_preservation.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a1ff7fd6e20be5cb125040fb329a7d4586d5b8a5",
+        "sha256": "528ce6d39713431c1d06435e4e5d1f2a6f8ac9368c5b676b7e05440c8b6a5b8b",
+        "size": 1219
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/check_consumer_resolution.py"
+    },
+    {
+      "identity": {
+        "git_blob": "4d8a18cc3379d49411ae0314d948e35bd8e2fa9d",
+        "sha256": "03391618e20d73bfcf19282675ee343b9efb2e9582e00b46f651f2202f4acdf4",
+        "size": 945
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/code_quality_review.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3ecfad669f1006de96802f40bcb01291e4906497",
+        "sha256": "1b80f5fd6259618f63fa69c7d977f3e698c15948ca110205113983fb284a92c3",
+        "size": 1819
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/consumer_change_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "6729157fcfd31b682e6d90bcb966013b11e1129a",
+        "sha256": "e28035aa39b3768cd21d7f6bda24fbd4ce524657aa8e05d1ce12a79922d2e90f",
+        "size": 22258
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/consumer_controls.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3fc4fb071e919f21df14767031633332c509a3f4",
+        "sha256": "13af9e761649934bc9e2d6a4d91b3ada1f06a3002f954a9e5450ebf3bf75445a",
+        "size": 67706
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/consumer_fixtures.json"
+    },
+    {
+      "identity": {
+        "git_blob": "0692ec6bc0ad04168f0207639c8819c61445fe84",
+        "sha256": "292305a792b673424fba577254f0f393e8910ccb30dbdfb47b166741ac4f7aab",
+        "size": 1056
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/consumer_identity_resolution.py"
+    },
+    {
+      "identity": {
+        "git_blob": "992bf9bd55376376567ca91b5da1dd0643c5dd87",
+        "sha256": "4807397447783c7b723740d9e585011ad0764b424255f71c32055382cb73b411",
+        "size": 4827
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/consumer_qualification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "f92496787d5e1a417d91a4284f7c4dd5b3861ab3",
+        "sha256": "20499af9218c64783f2d81b28803aec7adda389a436ac9073e8c118df218f428",
+        "size": 380629
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/consumer_resolution.json"
+    },
+    {
+      "identity": {
+        "git_blob": "24cb50e755fc91fb880bcd66c7e398d6625b7d83",
+        "sha256": "3b729feb5057c1312dcc6ad9b1dedad732aa119e9f299df6ba0f9e300da7bc9e",
+        "size": 3145
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "c67539dc2e51e014a691d19b6d8f72ef53b2f9b0",
+        "sha256": "d75f510448366d98fbc56a6172099252f1533961218ac607390523ece9a2a332",
+        "size": 799
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/documentation_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "26be444819b1b353b44ae3cb302c546b2799dd02",
+        "sha256": "617db21b884da6fca90009b47c3584f36a99a4ac27933825a0feb834ec69b259",
+        "size": 1267
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "bb7aaf756b716c91b908be7a22bf7dc425c01512",
+        "sha256": "01443bf64ac565d21b3667d99059b5d67534fbb71b32ee08cc19953fd77b2b21",
+        "size": 1499
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a30b679d13793452ea42d4e2c427442584fb0723",
+        "sha256": "fb6ffee068943d23c63acfd3df1089e58fb34166d9277fc992de115d8a608236",
+        "size": 1060
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "4ffa59ac459355f9840ed75ee699ec16bd099cb6",
+        "sha256": "a1ff8e6e8d0c363048ab555e0c2408a01b0b4fcc327958d7ac3442234a8b5b3f",
+        "size": 3282
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "210f940253cba78f9f8978c6276f3466eedf7724",
+        "sha256": "a2381d2cf9aeac11e1f4dd58699c01206c0db3521d6d09143591c48a029ec295",
+        "size": 50245
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/manifest_relocation_proposal.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3b47b10c14f9b813862c08b80a4cfd2f45614f00",
+        "sha256": "7eb4d5b44533f1ef404c419ebb31c814be0772ce02c0246dc2e7c087ffa7e532",
+        "size": 80244
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/migration_inventory.json"
+    },
+    {
+      "identity": {
+        "git_blob": "dc46a22d4d02f679c22857182a7f6a1426bb60f8",
+        "sha256": "c923e588a4beca54e1c161a282e5655f56ec35dd25c409ebcb20e5fd8b90fb97",
+        "size": 223
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "f8cdd596835b29dce3677c594bd3cf720e56e406",
+        "sha256": "6ae3d01c93e3d87ed7be314e8daac76785b20bc93b5f96cf88ba7399a021cf0a",
+        "size": 430
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/relocation_verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3f006cd15fbdf6c267da439c4fbfed2aaa7cb239",
+        "sha256": "6f1020bb70f9fff763f4b1c06b394f92b1528239f094b90861a59a13a3e7941a",
+        "size": 10798
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0005/XPR-TSK-ASIS-D03-06/source_traceability.json"
+    },
+    {
+      "identity": {
+        "git_blob": "642d21e5013111fc627554d1ce04fd81374f3dfe",
+        "sha256": "84f9489a74f43c91be7ae4bf665a14a9a55c7ff2ae8aa8765da09b73985b3772",
+        "size": 407039
+      },
+      "path": "coordination/current_receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "e1476b3662f686b7d88f6a954f7cdc0535293454",
+        "sha256": "47ce6eb18fe97ec07dc9cdf81edbdb221a3d9db9a5708d143d3738ffde41a534",
+        "size": 37564
+      },
+      "path": "coordination/joint_relocation_review.json"
+    },
+    {
+      "identity": {
+        "git_blob": "8c2727c56a32d8e4b7064aa05516d5972b002e38",
+        "sha256": "531478cba51c951c1fc7b52ca7dc8e220fb4526aa89f8e9a605b945df5caa61e",
+        "size": 26557
+      },
+      "path": "coordination/joint_relocation_review.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "e5e4c3d30c420aad1916690f653bbbd9b5554d6e",
+        "sha256": "560cbd683d9bc48f0fac8822da01eabee68eb9bf06443bab81731da0abca9cf6",
+        "size": 127273
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/admission_readiness.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3e15fde1fc01b050778a724be8cde1ea2715afc1",
+        "sha256": "464d3a10153b1b83af29c363efc1866e83e0843b95ff71253ab5f9913f9402b4",
+        "size": 369
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/behavior_preservation.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b581b3ed3d18439124112281079ccbfaa7483861",
+        "sha256": "46466545ae22bce21a67d3ac19d3537391dbc6fe199768b09951e4c0b4728d6e",
+        "size": 5135
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/check_import_resolution.py"
+    },
+    {
+      "identity": {
+        "git_blob": "d606cd189010f9619c07f73691e0f9b19554f49b",
+        "sha256": "22992dc3bca7a533d8bdb9fd336185095b44077cbc7730d56644b116ead96583",
+        "size": 626
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/code_quality_review.json"
+    },
+    {
+      "identity": {
+        "git_blob": "1f7dc12f7a72e08b0099d78a24cd6e6889247c2d",
+        "sha256": "d19fba816e007c70eefdd7da2afb0c39251827924ad9598b05ff4e6181156e9a",
+        "size": 5198
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/consumer_change_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "a8d044c6bce7dba258fea212bc516124f5c50ab9",
+        "sha256": "ff0c939f2c3ed9b89a996b66e5ff2173fccad755404d4f69277c70a8bf0e3ec5",
+        "size": 1607
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/consumer_import_origin.py"
+    },
+    {
+      "identity": {
+        "git_blob": "2e0c45bef4c5ffdc045ff54ff7403bfc313a3d19",
+        "sha256": "193045195109a42c1643f4e1532704ba74ce68eecf7b1e5298d5989f37f3e0c5",
+        "size": 10485
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/consumer_qualification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "71534cf89c338db2e4e65619b58a3b0c28f25d27",
+        "sha256": "83380542b688b3d048588a114797e975b9c451b2c283269e9c209c0483b35b7e",
+        "size": 62740
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/consumer_resolution.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7504d6cf2aa96991c9b4b86731f04b5f8fccf6ea",
+        "sha256": "567808b60902e64c1c2ec0e2fb358799123d87ab0ba2d936de9e43c6ec88847e",
+        "size": 2938
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "f7d028cc82a486075609a6e52b91240f789c3c69",
+        "sha256": "d9c119ab55e4a85e9a28fb453b8ca7ebf9082c90a7a3f08c8ed25c99b2ac6988",
+        "size": 863
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/documentation_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "9b146c73ac58f367ab6a05e02a46e1fc09ccbf26",
+        "sha256": "70d507c1e8be0fd388104b6e9b2550bafb374c9c9544681c68649cd53c69cff0",
+        "size": 843
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "2e4ba676f283731949d02f6e16d45b6d516f2057",
+        "sha256": "dc7366851ab77686c271cfc18441b72887ba3aca004f3875c96c1a0af826181f",
+        "size": 1211
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "5b29dd7b90ce51a3e0d2fa2dec6f248202aa8b9d",
+        "sha256": "7e4519f6e359d7396ab03a99246518e6d7eb72597e2fc60abdff08d38cae8383",
+        "size": 396
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3388292b3ab1e6d1827ef7e4891289447479ea8b",
+        "sha256": "2693a97afb4bf097b1e24a452b4edfd02041c6b4f8e399de4a537ecfc575571f",
+        "size": 2979
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/import_fixtures.json"
+    },
+    {
+      "identity": {
+        "git_blob": "eb8bc0c27b10765c894f875f6d0a5b0034b573a5",
+        "sha256": "a2b2325ec8155e5cebbc65293f8afc553030a0d7ea3956c5cfb9f87e510c54e3",
+        "size": 4516
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/import_results.json"
+    },
+    {
+      "identity": {
+        "git_blob": "78fbe63bad967404fe014a656a74784c3e9f16c4",
+        "sha256": "c999541f4af1d4fe1403749f20c645612c7518f4f36b89c21f4c7bc7e0319244",
+        "size": 3267
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "30541a02ba7f12641fb2098aab03f75cdf3b0f1d",
+        "sha256": "65bd7700083766479d4473d873b0ad3aa8933d3bc4d88c4988674b334bf6ad3b",
+        "size": 194500
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/manifest_relocation_proposal.json"
+    },
+    {
+      "identity": {
+        "git_blob": "53e8e628e77101fe15eff2f683179da9921e6839",
+        "sha256": "d4356629d0ede30ff2bb62dfb299f36f7e2d6d9315b4a908ccbc2d45b3998b23",
+        "size": 80339
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/migration_inventory.json"
+    },
+    {
+      "identity": {
+        "git_blob": "c3176f2a01c0a0cac25ebf570e9937732d607dd6",
+        "sha256": "1e6c88505f820a170eb1c60451b217048640ef9927bcf311a382eb9c5bdcb7b4",
+        "size": 604
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "8b83e17a734a8ff8fdf5ed5e8b58c98362ec1317",
+        "sha256": "8471776af8e11770202c7f56909ba3e6af8b833015e383d08e1754401b549699",
+        "size": 526
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/relocation_verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7c620876965b8893eb19b9d709a29843fb4f12ce",
+        "sha256": "d7b5ed0e9a3b89a4582f3967fee0d6df54fba519ec46abf039ec24974ea14c0b",
+        "size": 12765
+      },
+      "path": ".agents/workspace/audio-equivalence/runs/w02-as-is-0006/XPR-TSK-ASIS-D03-07/source_traceability.json"
+    },
+    {
+      "identity": {
+        "git_blob": "989d4ee35a81d50458cd795154e90d72f99afb64",
+        "sha256": "4b69a1ebf87d55d1f1bfa98fe6a8931ed5061752b60c5adcac4ed31b2325bdd2",
+        "size": 4400649
+      },
+      "path": "reference/xpr-coord-reference-w02-asis-0007.bundle"
+    },
+    {
+      "identity": {
+        "git_blob": "bd8daf15720eba88a9e89e3f097f9b017dce2da0",
+        "sha256": "03a330d0aa65bb53006e0e194f70a09aa71bf2fba256d797a61e4ca14295df80",
+        "size": 767181
+      },
+      "path": "coordination/desktop_admission_receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "24befbcf75f121250d6e2f074710c92608f14c91",
+        "sha256": "12f9a808615aa3ad1688b6407465f53985bb39f2179f86b130fcf05f0fb682e2",
+        "size": 11375
+      },
+      "path": "coordination/desktop_admission_trial.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "e01e8ddf0030f9026868a1d9925234358fdd2a76",
+        "sha256": "2213709446ce083d4ad8dd883de5e5516083dbc872a08fd066dc4bfa671c0c86",
+        "size": 373326
+      },
+      "path": "coordination/execution_register_snapshot.json"
+    }
+  ],
+  "parent": "a9ed9d56b14d9db5d7f7a7c616934b6ddee3a7df",
+  "previous_candidate_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+  "reference": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+  "relations": [
+    {
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0009/units/BLD07.patch",
+      "consumer_identity": {
+        "git_blob": "e55af0e7b28254ffae6aff5e33dda5a550ba6046",
+        "sha256": "15a8bf84cd2cf76abfa490b36ab2b5b425703cf70b75a4478af9291c2f28d49f",
+        "size": 34572
+      },
+      "destination_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      }
+    },
+    {
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py",
+      "consumer_identity": {
+        "git_blob": "7c1753b6459d93deaddc1d295e5bb25469dd4889",
+        "sha256": "e6f1caf6d451a4a3b57a7bff109cf78193696f1cabc91f0cb6055d8fa614239f",
+        "size": 886
+      },
+      "destination_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "disposition": "EXPLICIT_IMPORT_LOCATOR_PROPOSED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      }
+    },
+    {
+      "consumer": "doc/architecture/desktop-delta.rst",
+      "consumer_identity": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "destination_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "disposition": "ACTIVE_DOCUMENT_LOCATOR_PROPOSED",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0010/test_resource_contract.py",
+      "consumer_identity": {
+        "git_blob": "906b1770b60b385fcede407f476d09eaa999f0ec",
+        "sha256": "46baa6c05c1089cda54ae178c49f24f65a47ceb9ca21f1610879e12169e91b03",
+        "size": 2048
+      },
+      "destination_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0011/output_contract.py",
+      "consumer_identity": {
+        "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+        "size": 3198
+      },
+      "destination_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "disposition": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0011/test_output_contract.py",
+      "consumer_identity": {
+        "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+        "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+        "size": 4256
+      },
+      "destination_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "disposition": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "consumer_identity": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "destination_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "disposition": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0012/test_metadata_contract.py",
+      "consumer_identity": {
+        "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+        "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+        "size": 3857
+      },
+      "destination_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "disposition": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "source_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0013/probe-build-replay.py",
+      "consumer_identity": {
+        "git_blob": "c7acb065d0e61b3270b2698a66fccbecdefa5d64",
+        "sha256": "f62a02246d1e0cecc2c36a2448f02177ab727e066f8e5d439535c22636dc739f",
+        "size": 3755
+      },
+      "destination_identity": {
+        "git_blob": "3da460a2539687a67486ef4289ece00f089cba45",
+        "sha256": "6c31bdceb76915d487ba354404bfd0b07685a2c253ad1d36107ece70deeded4c",
+        "size": 48473
+      },
+      "disposition": "OUTPUT_EFFECT_RESERVED",
+      "source": "research/worker02/inc-0013/build-results.json",
+      "source_identity": {
+        "git_blob": "3da460a2539687a67486ef4289ece00f089cba45",
+        "sha256": "6c31bdceb76915d487ba354404bfd0b07685a2c253ad1d36107ece70deeded4c",
+        "size": 48473
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "28a5acb4db346c427c5bdac47dac777d59a919cd",
+        "sha256": "73e1d876b90c7574effcd58595ffd81bdfd316eabebcaeeaba8ef5ff57ac20d3",
+        "size": 2745
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0013/inspect_attributes.cs",
+      "source_identity": {
+        "git_blob": "28a5acb4db346c427c5bdac47dac777d59a919cd",
+        "sha256": "73e1d876b90c7574effcd58595ffd81bdfd316eabebcaeeaba8ef5ff57ac20d3",
+        "size": 2745
+      }
+    }
+  ],
+  "tree": "b11861ad1097d02dc63f66d93e38e644ee389a8a",
+  "unit": "D03"
+}

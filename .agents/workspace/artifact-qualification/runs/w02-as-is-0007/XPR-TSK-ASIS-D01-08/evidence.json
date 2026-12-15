@@ -1,0 +1,19 @@
+{
+  "document_patch_reversal": true,
+  "document_preimages": 9,
+  "explicit_dependencies": 0,
+  "historical_consumers_executed": 0,
+  "historical_tests_reexecuted": 0,
+  "manifest_overlay_reversal": true,
+  "manifest_records": 0,
+  "new_consumer_patch": null,
+  "preflight": {
+    "context_entries": 930,
+    "parent": "a9ed9d56b14d9db5d7f7a7c616934b6ddee3a7df",
+    "reference": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+    "reference_files": 3955,
+    "source_identities": 13
+  },
+  "relations": 19,
+  "unit": "D01"
+}

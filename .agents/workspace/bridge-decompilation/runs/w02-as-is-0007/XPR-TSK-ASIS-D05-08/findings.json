@@ -1,0 +1,51 @@
+{
+  "consumer_change": null,
+  "consumer_identity_drift": [
+    {
+      "consumer": "doc/architecture/session-race.rst",
+      "current": {
+        "git_blob": "471561dbd6ac6107ce2813e79eb2fe9f536a0dc3",
+        "sha256": "1c22aabd0f79de35dea9059d9050b491b19f895e5c65639f65135561722af3c2",
+        "size": 21945
+      },
+      "previous": {
+        "git_blob": "394371962b53894ef399aca8020692b195f27bbf",
+        "sha256": "2e4ef28dc43dca49866acf87c9d6048038c30f1b79ccd301a56269fb31b5bad6",
+        "size": 21329
+      }
+    },
+    {
+      "consumer": "doc/requirements/installer-contracts.rst",
+      "current": {
+        "git_blob": "9a5b0b36a691f81ee4a81ffb558cc381f6d8a906",
+        "sha256": "bee7984bf0ca5e1b2dec34ce79fb9ff1de131610021968fdeecd3d4ec02dc931",
+        "size": 8060
+      },
+      "previous": {
+        "git_blob": "1271bd67169b3b417070a730209aad7a8fac2b1a",
+        "sha256": "f3bd3d324022eddb5f34381e8d1bd0bdd089bbaf29913105236e112946e6472a",
+        "size": 7513
+      }
+    }
+  ],
+  "limitations": [
+    "Static classification does not establish runtime closure.",
+    "No new admission, retirement, historical execution or native qualification."
+  ],
+  "manifest_counts": {
+    "EXACT_RELOCATED_IDENTITY_PROPOSED": 8,
+    "RETAINED_ORIGINAL_LOCATION": 1,
+    "VARIANT_SEPARATE_FROM_HISTORICAL": 3
+  },
+  "relation_counts": {
+    "ACTIVE_DOCUMENT_LOCATOR_PROPOSED": 3,
+    "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 4,
+    "CROSS_OWNERSHIP_CONSUMER_RESERVED": 2,
+    "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 3,
+    "EXPLICIT_IMPORT_LOCATOR_PROPOSED_RUNTIME_RESERVED": 1,
+    "FROZEN_REFERENCE_PRESERVED": 14,
+    "QUALIFIED_GUARD_RUNTIME_RESERVED": 5,
+    "RETAINED_POLICY_REFERENCE_VERIFIED": 1
+  },
+  "unit": "D05"
+}

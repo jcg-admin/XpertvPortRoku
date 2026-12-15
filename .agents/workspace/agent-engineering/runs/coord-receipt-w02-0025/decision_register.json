@@ -1,0 +1,5034 @@
+{
+  "control": "XPR-COORD-RECEIPT-W02-0025",
+  "authority_granted": false,
+  "decisions": [
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0006/extend_directed.py",
+      "consumer": "research/worker02/inc-0006/run_extended.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea9dd82192685bc0411d05e4787eb074274b3115",
+          "sha256": "ca208f0ab00056dfea611e597b274d376ac5d5ec95ccd70336e82eadac1b61d8",
+          "size": 579
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "784fbebdb1c959b6c539e909cf77da9003b92602",
+          "sha256": "ca584e869d930903ee0935e4bed8b246bb3ca09cb53b51a5a65240c59228f607",
+          "size": 3313
+        },
+        "evidence_sites": [
+          {
+            "line": 5,
+            "text": "from extend_directed import generate"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0006/run_extended.py -> research/worker02/inc-0006/extend_directed.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "run_directed.run",
+            "line": 17
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0006/raw_cases.cs.txt",
+      "consumer": "research/worker02/inc-0006/extend_directed.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "63c1a8bddc8ca008346dd40d247740d3aa86e41e",
+          "sha256": "2f0a28a1f767c510f0fd2b95aa9176e387492bd3f1ea60dbb4a852ce0eecdcc0",
+          "size": 2890
+        },
+        "consumer_variant_identity": {
+          "git_blob": "784fbebdb1c959b6c539e909cf77da9003b92602",
+          "sha256": "ca584e869d930903ee0935e4bed8b246bb3ca09cb53b51a5a65240c59228f607",
+          "size": 3313
+        },
+        "dependency_identity": {
+          "git_blob": "0128f3595a0ae6ed1cb1ea65d14cca4846df0ec3",
+          "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1",
+          "size": 2911
+        },
+        "evidence_sites": [
+          {
+            "line": 46,
+            "text": "    extension = (HERE/'raw_cases.cs.txt').read_text()+'\\n    void DirectRaw() {\\n'+calls+'\\n    }\\n'"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/raw_cases.cs.txt",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0006/extend_directed.py -> research/worker02/inc-0006/raw_cases.cs.txt; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "corpus.read_bytes",
+            "line": 18
+          },
+          {
+            "call": "importlib.util.spec_from_file_location",
+            "line": 21
+          },
+          {
+            "call": "importlib.util.module_from_spec",
+            "line": 22
+          },
+          {
+            "call": "spec.loader.exec_module",
+            "line": 23
+          },
+          {
+            "call": "json.loads",
+            "line": 25
+          },
+          {
+            "call": "json.loads",
+            "line": 26
+          },
+          {
+            "call": "(HERE.parent / 'inc-0005/lexical-vectors.json').read_text",
+            "line": 26
+          },
+          {
+            "call": "p.read_text",
+            "line": 42
+          },
+          {
+            "call": "(HERE / 'raw_cases.cs.txt').read_text",
+            "line": 46
+          },
+          {
+            "call": "p.write_text",
+            "line": 49
+          },
+          {
+            "call": "p.read_bytes",
+            "line": 50
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0006/raw_cases.cs.txt",
+      "consumer": "research/worker02/inc-0014/run_corrections.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+          "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+          "size": 22022
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "0128f3595a0ae6ed1cb1ea65d14cca4846df0ec3",
+          "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1",
+          "size": 2911
+        },
+        "evidence_sites": [
+          {
+            "line": 108,
+            "text": "    extension = (PREVIOUS/'inc-0006/raw_cases.cs.txt').read_text()+'\\n    void DirectRaw() {\\n'"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/raw_cases.cs.txt",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0014/run_corrections.py -> research/worker02/inc-0006/raw_cases.cs.txt; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "importlib.util.spec_from_file_location",
+            "line": 34
+          },
+          {
+            "call": "importlib.util.module_from_spec",
+            "line": 35
+          },
+          {
+            "call": "spec.loader.exec_module",
+            "line": 36
+          },
+          {
+            "call": "subprocess.check_output(['git', '-C', str(ROOT), 'show', PARENT + ':' + path.as_posix()]).decode",
+            "line": 42
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 42
+          },
+          {
+            "call": "load",
+            "line": 58
+          },
+          {
+            "call": "(SOURCE / 'XuperTvBridge.cs').read_text",
+            "line": 60
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0003/bridge_cases.cs.txt').read_text",
+            "line": 67
+          },
+          {
+            "call": "corpus.read_bytes",
+            "line": 96
+          },
+          {
+            "call": "json.loads",
+            "line": 99
+          },
+          {
+            "call": "json.loads",
+            "line": 101
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0005/lexical-vectors.json').read_text",
+            "line": 101
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0006/raw_cases.cs.txt').read_text",
+            "line": 108
+          },
+          {
+            "call": "path.write_text",
+            "line": 114
+          },
+          {
+            "call": "(SOURCE / 'XuperTvInstaller.cs').read_text",
+            "line": 120
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0008/installer_update_cases.cs.txt').read_text",
+            "line": 124
+          },
+          {
+            "call": "(root / 'InstallerUpdateDirected.cs').write_text",
+            "line": 154
+          },
+          {
+            "call": "z.writestr",
+            "line": 166
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 238
+          },
+          {
+            "call": "f'build_version={version}\\n'.encode",
+            "line": 238
+          },
+          {
+            "call": "subprocess.run",
+            "line": 247
+          },
+          {
+            "call": "(root / (name + '-compile.log')).write_bytes",
+            "line": 248
+          },
+          {
+            "call": "RuntimeError",
+            "line": 249
+          },
+          {
+            "call": "(root / (name + '.runtimeconfig.json')).write_text",
+            "line": 250
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 251
+          },
+          {
+            "call": "(root / (name + '.runtimeconfig.json')).read_bytes",
+            "line": 251
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 262
+          },
+          {
+            "call": "threading.Thread",
+            "line": 263
+          },
+          {
+            "call": "subprocess.run",
+            "line": 266
+          },
+          {
+            "call": "self.wfile.write",
+            "line": 285
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 288
+          },
+          {
+            "call": "threading.Thread",
+            "line": 289
+          },
+          {
+            "call": "subprocess.run",
+            "line": 294
+          },
+          {
+            "call": "root.mkdir",
+            "line": 303
+          },
+          {
+            "call": "(root / 'results.json').write_text",
+            "line": 305
+          },
+          {
+            "call": "compile_probe",
+            "line": 308
+          },
+          {
+            "call": "args.media.mkdir",
+            "line": 310
+          },
+          {
+            "call": "load(PREVIOUS / 'inc-0003/run_directed.py', 'old_run').fixture",
+            "line": 310
+          },
+          {
+            "call": "(args.media / 'fixture.json').write_text",
+            "line": 310
+          },
+          {
+            "call": "load",
+            "line": 310
+          },
+          {
+            "call": "run_bridge",
+            "line": 311
+          },
+          {
+            "call": "compile_probe",
+            "line": 314
+          },
+          {
+            "call": "load",
+            "line": 315
+          },
+          {
+            "call": "old.fixtures().items",
+            "line": 316
+          },
+          {
+            "call": "old.fixtures",
+            "line": 316
+          },
+          {
+            "call": "old.fixtures",
+            "line": 317
+          },
+          {
+            "call": "run_update",
+            "line": 325
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0009/build_recipe.py",
+      "consumer": "research/worker02/inc-0009/stage_sdk.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "e5537742a4734c9e06e4d167ae39b1687676707f",
+          "sha256": "331cbd70a5d07f04df12ace3b267e990aa4627e250cdaf8e33e673ccc362191d",
+          "size": 8577
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "8f625a2740ecd8f8bf44eefb413be928d9b5cebc",
+          "sha256": "1d6de0ebb5bb855942429b55d5373c383dee6a3ff7774e75b1c6020c85bfafe8",
+          "size": 8793
+        },
+        "evidence_sites": [
+          {
+            "line": 10,
+            "text": "from build_recipe import ROOT, CHANNEL, blob, identity, sha"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0009/stage_sdk.py -> research/worker02/inc-0009/build_recipe.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 37
+          },
+          {
+            "call": "json.loads",
+            "line": 105
+          },
+          {
+            "call": "blob",
+            "line": 105
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 113
+          },
+          {
+            "call": "zf.read('manifest').decode().splitlines",
+            "line": 120
+          },
+          {
+            "call": "zf.read('manifest').decode",
+            "line": 120
+          },
+          {
+            "call": "zf.read",
+            "line": 120
+          },
+          {
+            "call": "output.mkdir",
+            "line": 126
+          },
+          {
+            "call": "(output / 'NuGet.Config').write_bytes",
+            "line": 136
+          },
+          {
+            "call": "folder.mkdir",
+            "line": 140
+          },
+          {
+            "call": "(folder / name).write_bytes",
+            "line": 148
+          },
+          {
+            "call": "(output / 'inputs.json').write_text",
+            "line": 151
+          },
+          {
+            "call": "stage",
+            "line": 163
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0009/build_recipe.py",
+      "consumer": "research/worker02/inc-0009/test_build_contract.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "29d8f304b60ed4549df2c7ed5249ca56e9cf6aee",
+          "sha256": "868b4177577ebf18b7ae4bad348526ea5c6b05152ce2bd495465177c35ae936c",
+          "size": 7029
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "8f625a2740ecd8f8bf44eefb413be928d9b5cebc",
+          "sha256": "1d6de0ebb5bb855942429b55d5373c383dee6a3ff7774e75b1c6020c85bfafe8",
+          "size": 8793
+        },
+        "evidence_sites": [
+          {
+            "line": 11,
+            "text": "from build_recipe import ROOT, BASE, blob, inspect, sha, ManagedImage, CHANNEL"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0009/test_build_contract.py -> research/worker02/inc-0009/build_recipe.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 15
+          },
+          {
+            "call": "blob",
+            "line": 15
+          },
+          {
+            "call": "json.loads",
+            "line": 20
+          },
+          {
+            "call": "blob",
+            "line": 20
+          },
+          {
+            "call": "blob",
+            "line": 23
+          },
+          {
+            "call": "blob(REV, 'build/candidates.py').decode",
+            "line": 38
+          },
+          {
+            "call": "blob",
+            "line": 38
+          },
+          {
+            "call": "exec",
+            "line": 46
+          },
+          {
+            "call": "compile",
+            "line": 46
+          },
+          {
+            "call": "scope['stage']",
+            "line": 50
+          },
+          {
+            "call": "zf.writestr",
+            "line": 54
+          },
+          {
+            "call": "stage",
+            "line": 55
+          },
+          {
+            "call": "fixture.read_bytes",
+            "line": 55
+          },
+          {
+            "call": "stage",
+            "line": 56
+          },
+          {
+            "call": "fixture.read_bytes",
+            "line": 56
+          },
+          {
+            "call": "(old / 'installer' / name).read_bytes",
+            "line": 62
+          },
+          {
+            "call": "(root / 'sdk-a' / key / name).read_bytes",
+            "line": 62
+          },
+          {
+            "call": "compile",
+            "line": 69
+          },
+          {
+            "call": "(root / 'sdk-a' / key / 'Version.cs').read_bytes",
+            "line": 72
+          },
+          {
+            "call": "(root / 'sdk-a' / 'Installer' / 'Channel.zip').read_bytes",
+            "line": 73
+          },
+          {
+            "call": "fixture.read_bytes",
+            "line": 73
+          },
+          {
+            "call": "stage",
+            "line": 109
+          },
+          {
+            "call": "path.write_bytes",
+            "line": 113
+          },
+          {
+            "call": "ManagedImage(blob(BASE, 'XuperTV-Instalador.exe')).single_resource",
+            "line": 113
+          },
+          {
+            "call": "blob",
+            "line": 113
+          },
+          {
+            "call": "stage",
+            "line": 115
+          },
+          {
+            "call": "stage",
+            "line": 117
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 117
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0009/build_recipe.py",
+      "consumer": "research/worker02/inc-0010/resource_contract.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+          "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+          "size": 8823
+        },
+        "consumer_variant_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "dependency_identity": {
+          "git_blob": "8f625a2740ecd8f8bf44eefb413be928d9b5cebc",
+          "sha256": "1d6de0ebb5bb855942429b55d5373c383dee6a3ff7774e75b1c6020c85bfafe8",
+          "size": 8793
+        },
+        "evidence_sites": [
+          {
+            "line": 17,
+            "text": "from build_recipe import BASE, CHANNEL, ManagedImage, blob, identity, sha"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0010/resource_contract.py -> research/worker02/inc-0009/build_recipe.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "blob(revision, 'build/candidates.py', root).decode",
+            "line": 92
+          },
+          {
+            "call": "blob",
+            "line": 92
+          },
+          {
+            "call": "json.loads",
+            "line": 97
+          },
+          {
+            "call": "blob",
+            "line": 97
+          },
+          {
+            "call": "exec",
+            "line": 100
+          },
+          {
+            "call": "compile",
+            "line": 100
+          },
+          {
+            "call": "scope['stage']",
+            "line": 102
+          },
+          {
+            "call": "blob(revision, 'research/packages.py', root).decode",
+            "line": 103
+          },
+          {
+            "call": "blob",
+            "line": 103
+          },
+          {
+            "call": "exec",
+            "line": 108
+          },
+          {
+            "call": "compile",
+            "line": 108
+          },
+          {
+            "call": "pack['build']",
+            "line": 109
+          },
+          {
+            "call": "json.loads",
+            "line": 114
+          },
+          {
+            "call": "report_path.read_text",
+            "line": 114
+          },
+          {
+            "call": "blob",
+            "line": 119
+          },
+          {
+            "call": "blob",
+            "line": 120
+          },
+          {
+            "call": "check_output",
+            "line": 121
+          },
+          {
+            "call": "build_channel",
+            "line": 130
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 131
+          },
+          {
+            "call": "blob",
+            "line": 137
+          },
+          {
+            "call": "stage_sdk.stage",
+            "line": 140
+          },
+          {
+            "call": "(out / 'Installer' / item.attrib['Include']).read_bytes",
+            "line": 145
+          },
+          {
+            "call": "(out / 'Installer' / 'Installer.csproj').read_bytes",
+            "line": 150
+          },
+          {
+            "call": "wrong.write_bytes",
+            "line": 154
+          },
+          {
+            "call": "stage_sdk.stage",
+            "line": 156
+          },
+          {
+            "call": "report_path.read_bytes",
+            "line": 163
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0009/build_recipe.py",
+      "consumer": "research/worker02/inc-0013/probe-build-replay.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "c7acb065d0e61b3270b2698a66fccbecdefa5d64",
+          "sha256": "f62a02246d1e0cecc2c36a2448f02177ab727e066f8e5d439535c22636dc739f",
+          "size": 3755
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "8f625a2740ecd8f8bf44eefb413be928d9b5cebc",
+          "sha256": "1d6de0ebb5bb855942429b55d5373c383dee6a3ff7774e75b1c6020c85bfafe8",
+          "size": 8793
+        },
+        "evidence_sites": [
+          {
+            "line": 3,
+            "text": "import build_recipe as recipe"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0013/probe-build-replay.py -> research/worker02/inc-0009/build_recipe.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 4
+          },
+          {
+            "call": "recipe.blob",
+            "line": 4
+          },
+          {
+            "call": "subprocess.run",
+            "line": 6
+          },
+          {
+            "call": "log.write_bytes",
+            "line": 6
+          },
+          {
+            "call": "hashlib.sha256(auth.read_bytes()).hexdigest",
+            "line": 12
+          },
+          {
+            "call": "folder.mkdir",
+            "line": 12
+          },
+          {
+            "call": "auth.read_bytes",
+            "line": 12
+          },
+          {
+            "call": "run",
+            "line": 16
+          },
+          {
+            "call": "(folder / (lib + '.dll')).read_bytes",
+            "line": 16
+          },
+          {
+            "call": "(work / (prog + '.exe')).read_bytes",
+            "line": 18
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 18
+          },
+          {
+            "call": "run",
+            "line": 22
+          },
+          {
+            "call": "run",
+            "line": 24
+          },
+          {
+            "call": "candidates[0].read_bytes",
+            "line": 27
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 27
+          },
+          {
+            "call": "(D / 'build-results.json').write_text",
+            "line": 28
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0009/build_recipe.py",
+      "consumer": "research/worker02/inc-0014/replay_msbuild.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+          "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+          "size": 3584
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "8f625a2740ecd8f8bf44eefb413be928d9b5cebc",
+          "sha256": "1d6de0ebb5bb855942429b55d5373c383dee6a3ff7774e75b1c6020c85bfafe8",
+          "size": 8793
+        },
+        "evidence_sites": [
+          {
+            "line": 2,
+            "text": "import build_recipe as recipe"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0014/replay_msbuild.py -> research/worker02/inc-0009/build_recipe.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 3
+          },
+          {
+            "call": "json.loads",
+            "line": 3
+          },
+          {
+            "call": "recipe.blob",
+            "line": 3
+          },
+          {
+            "call": "(R / 'research/runs/coord-0028/build-results.json').read_bytes",
+            "line": 3
+          },
+          {
+            "call": "(E / 'msbuild-results.json').exists",
+            "line": 3
+          },
+          {
+            "call": "json.loads",
+            "line": 3
+          },
+          {
+            "call": "(E / 'msbuild-results.json').read_text",
+            "line": 3
+          },
+          {
+            "call": "root.mkdir",
+            "line": 4
+          },
+          {
+            "call": "stage.exists",
+            "line": 11
+          },
+          {
+            "call": "hashlib.sha256(auth.read_bytes()).hexdigest",
+            "line": 12
+          },
+          {
+            "call": "folder.mkdir",
+            "line": 12
+          },
+          {
+            "call": "auth.read_bytes",
+            "line": 12
+          },
+          {
+            "call": "subprocess.run",
+            "line": 17
+          },
+          {
+            "call": "(E / (label + '-' + name + '.log')).write_bytes",
+            "line": 17
+          },
+          {
+            "call": "run",
+            "line": 18
+          },
+          {
+            "call": "run",
+            "line": 20
+          },
+          {
+            "call": "asset.read_bytes",
+            "line": 20
+          },
+          {
+            "call": "candidates[0].read_bytes",
+            "line": 22
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 22
+          },
+          {
+            "call": "(E / 'msbuild-results.json').write_text",
+            "line": 23
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0009/stage_sdk.py",
+      "consumer": "research/worker02/inc-0009/test_build_contract.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "29d8f304b60ed4549df2c7ed5249ca56e9cf6aee",
+          "sha256": "868b4177577ebf18b7ae4bad348526ea5c6b05152ce2bd495465177c35ae936c",
+          "size": 7029
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "e5537742a4734c9e06e4d167ae39b1687676707f",
+          "sha256": "331cbd70a5d07f04df12ace3b267e990aa4627e250cdaf8e33e673ccc362191d",
+          "size": 8577
+        },
+        "evidence_sites": [
+          {
+            "line": 12,
+            "text": "from stage_sdk import project, stage, validate_project"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0009/test_build_contract.py -> research/worker02/inc-0009/stage_sdk.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 15
+          },
+          {
+            "call": "blob",
+            "line": 15
+          },
+          {
+            "call": "json.loads",
+            "line": 20
+          },
+          {
+            "call": "blob",
+            "line": 20
+          },
+          {
+            "call": "blob",
+            "line": 23
+          },
+          {
+            "call": "blob(REV, 'build/candidates.py').decode",
+            "line": 38
+          },
+          {
+            "call": "blob",
+            "line": 38
+          },
+          {
+            "call": "exec",
+            "line": 46
+          },
+          {
+            "call": "compile",
+            "line": 46
+          },
+          {
+            "call": "scope['stage']",
+            "line": 50
+          },
+          {
+            "call": "zf.writestr",
+            "line": 54
+          },
+          {
+            "call": "stage",
+            "line": 55
+          },
+          {
+            "call": "fixture.read_bytes",
+            "line": 55
+          },
+          {
+            "call": "stage",
+            "line": 56
+          },
+          {
+            "call": "fixture.read_bytes",
+            "line": 56
+          },
+          {
+            "call": "(old / 'installer' / name).read_bytes",
+            "line": 62
+          },
+          {
+            "call": "(root / 'sdk-a' / key / name).read_bytes",
+            "line": 62
+          },
+          {
+            "call": "compile",
+            "line": 69
+          },
+          {
+            "call": "(root / 'sdk-a' / key / 'Version.cs').read_bytes",
+            "line": 72
+          },
+          {
+            "call": "(root / 'sdk-a' / 'Installer' / 'Channel.zip').read_bytes",
+            "line": 73
+          },
+          {
+            "call": "fixture.read_bytes",
+            "line": 73
+          },
+          {
+            "call": "stage",
+            "line": 109
+          },
+          {
+            "call": "path.write_bytes",
+            "line": 113
+          },
+          {
+            "call": "ManagedImage(blob(BASE, 'XuperTV-Instalador.exe')).single_resource",
+            "line": 113
+          },
+          {
+            "call": "blob",
+            "line": 113
+          },
+          {
+            "call": "stage",
+            "line": 115
+          },
+          {
+            "call": "stage",
+            "line": 117
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 117
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D01",
+      "source": "research/worker02/inc-0009/stage_sdk.py",
+      "consumer": "research/worker02/inc-0010/resource_contract.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+          "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+          "size": 8823
+        },
+        "consumer_variant_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "dependency_identity": {
+          "git_blob": "e5537742a4734c9e06e4d167ae39b1687676707f",
+          "sha256": "331cbd70a5d07f04df12ace3b267e990aa4627e250cdaf8e33e673ccc362191d",
+          "size": 8577
+        },
+        "evidence_sites": [
+          {
+            "line": 18,
+            "text": "import stage_sdk"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0010/resource_contract.py -> research/worker02/inc-0009/stage_sdk.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "blob(revision, 'build/candidates.py', root).decode",
+            "line": 92
+          },
+          {
+            "call": "blob",
+            "line": 92
+          },
+          {
+            "call": "json.loads",
+            "line": 97
+          },
+          {
+            "call": "blob",
+            "line": 97
+          },
+          {
+            "call": "exec",
+            "line": 100
+          },
+          {
+            "call": "compile",
+            "line": 100
+          },
+          {
+            "call": "scope['stage']",
+            "line": 102
+          },
+          {
+            "call": "blob(revision, 'research/packages.py', root).decode",
+            "line": 103
+          },
+          {
+            "call": "blob",
+            "line": 103
+          },
+          {
+            "call": "exec",
+            "line": 108
+          },
+          {
+            "call": "compile",
+            "line": 108
+          },
+          {
+            "call": "pack['build']",
+            "line": 109
+          },
+          {
+            "call": "json.loads",
+            "line": 114
+          },
+          {
+            "call": "report_path.read_text",
+            "line": 114
+          },
+          {
+            "call": "blob",
+            "line": 119
+          },
+          {
+            "call": "blob",
+            "line": 120
+          },
+          {
+            "call": "check_output",
+            "line": 121
+          },
+          {
+            "call": "build_channel",
+            "line": 130
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 131
+          },
+          {
+            "call": "blob",
+            "line": 137
+          },
+          {
+            "call": "stage_sdk.stage",
+            "line": 140
+          },
+          {
+            "call": "(out / 'Installer' / item.attrib['Include']).read_bytes",
+            "line": 145
+          },
+          {
+            "call": "(out / 'Installer' / 'Installer.csproj').read_bytes",
+            "line": 150
+          },
+          {
+            "call": "wrong.write_bytes",
+            "line": 154
+          },
+          {
+            "call": "stage_sdk.stage",
+            "line": 156
+          },
+          {
+            "call": "report_path.read_bytes",
+            "line": 163
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/runs/worker02/inc-0001/method_contracts.json",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "932a76bb665c6f49ef9840508c0176a830908a7a",
+          "sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+          "size": 6813
+        },
+        "consumer_variant_identity": {
+          "git_blob": "cffcdbd9edc7043af936158d9a65c375f9308b11",
+          "sha256": "e18b579e658db5bb4d0081b91d53d42c42955861ac8d2ead3e3c2a2d2ebe4a7d",
+          "size": 7033
+        },
+        "dependency_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "evidence_sites": [
+          {
+            "line": 55,
+            "text": "    p = json.loads((ROOT/'research/runs/worker02/inc-0001/method_contracts.json').read_bytes())"
+          },
+          {
+            "line": 73,
+            "text": "                    parent_evidence='research/runs/worker02/inc-0001/method_contracts.json',"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "operation": "Verificar en un medio autorizado el vínculo .agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py -> research/runs/worker02/inc-0001/method_contracts.json; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "hashlib.sha256(p.read_bytes()).hexdigest",
+            "line": 45
+          },
+          {
+            "call": "p.read_bytes",
+            "line": 45
+          },
+          {
+            "call": "json.loads",
+            "line": 53
+          },
+          {
+            "call": "args.assignment.read_bytes",
+            "line": 53
+          },
+          {
+            "call": "json.loads",
+            "line": 54
+          },
+          {
+            "call": "args.disposition.read_bytes",
+            "line": 54
+          },
+          {
+            "call": "json.loads",
+            "line": 55
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_bytes",
+            "line": 55
+          },
+          {
+            "call": "(HERE / 'method-priority-results.json').write_text",
+            "line": 95
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/runs/worker02/inc-0001/method_contracts.json",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "evidence_sites": [
+          {
+            "line": 21,
+            "text": "        rows = json.loads((ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text())['rows']"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/runs/worker02/inc-0001/method_contracts.json; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "localizer": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+      "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "consumer_variant_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "dependency_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "evidence_sites": [
+          {
+            "line": 36,
+            "text": "        ('XuperTvBridge.cs', SOURCE, [(OLD,NEW),(QUEUE,OBSERVE)], 'NativeCallbackProbe.cs'),"
+          }
+        ],
+        "localizer": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/prepare_callbacks.py -> research/worker02/inc-0012/NativeCallbackProbe.cs; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "'/* fixture: no lectura de configuración local */'.encode",
+            "line": 21
+          },
+          {
+            "call": "dest.mkdir",
+            "line": 29
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 38
+          },
+          {
+            "call": "(dest / filename).write_bytes",
+            "line": 44
+          },
+          {
+            "call": "(HERE / harness).read_bytes",
+            "line": 45
+          },
+          {
+            "call": "(dest / harness).write_bytes",
+            "line": 46
+          },
+          {
+            "call": "archive.writestr",
+            "line": 53
+          },
+          {
+            "call": "resource.read_bytes",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/NativeEntryProbe.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "localizer": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/NativeEntryProbe.cs",
+      "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "consumer_variant_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "dependency_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "evidence_sites": [
+          {
+            "line": 37,
+            "text": "        ('XuperTvInstaller.cs', INSTALLER, [(LOAD,SKIP_LOAD),(SHOWN,CONTROL)], 'NativeEntryProbe.cs')]:"
+          }
+        ],
+        "localizer": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/prepare_callbacks.py -> research/worker02/inc-0012/NativeEntryProbe.cs; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "'/* fixture: no lectura de configuración local */'.encode",
+            "line": 21
+          },
+          {
+            "call": "dest.mkdir",
+            "line": 29
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 38
+          },
+          {
+            "call": "(dest / filename).write_bytes",
+            "line": 44
+          },
+          {
+            "call": "(HERE / harness).read_bytes",
+            "line": 45
+          },
+          {
+            "call": "(dest / harness).write_bytes",
+            "line": 46
+          },
+          {
+            "call": "archive.writestr",
+            "line": 53
+          },
+          {
+            "call": "resource.read_bytes",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/callback-generation.json",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "b01a0a456c2a40a2da42e58fe0134fe50624feea",
+          "sha256": "ccf56902d7b4ca622b50d24b92430d0b68f5eaaa72cc5309d8c62cf76b54f6a6",
+          "size": 2225
+        },
+        "evidence_sites": [
+          {
+            "line": 44,
+            "text": "            expected = json.loads((HERE/'callback-generation.json').read_text())"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/callback-generation.json",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/worker02/inc-0012/callback-generation.json; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/metadata_bounds.py",
+      "consumer": "research/worker02/inc-0012/output_contract_v2.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "773258f1b63a548c3e334203d8973f122f9b4755",
+          "sha256": "4512acf6fb745f3169e67b16682f428923ebe2bab76c8b282f0c43364d3d8105",
+          "size": 7894
+        },
+        "evidence_sites": [
+          {
+            "line": 9,
+            "text": "from metadata_bounds import validate, require"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/metadata_bounds.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/output_contract_v2.py -> research/worker02/inc-0012/metadata_bounds.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "previous.check_output",
+            "line": 22
+          },
+          {
+            "call": "args.installer.read_bytes",
+            "line": 43
+          },
+          {
+            "call": "args.bridge.read_bytes",
+            "line": 43
+          },
+          {
+            "call": "args.channel.read_bytes",
+            "line": 44
+          },
+          {
+            "call": "json.loads",
+            "line": 45
+          },
+          {
+            "call": "args.authorization.read_text",
+            "line": 45
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/output_contract_v2.py",
+      "consumer": "research/worker02/inc-0012/test_metadata_contract.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+          "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+          "size": 3857
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "evidence_sites": [
+          {
+            "line": 16,
+            "text": "import output_contract_v2 as candidate"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_metadata_contract.py -> research/worker02/inc-0012/output_contract_v2.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "blob",
+            "line": 29
+          },
+          {
+            "call": "blob",
+            "line": 30
+          },
+          {
+            "call": "candidate.check_output",
+            "line": 48
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/output_contract_v2.py",
+      "consumer": "research/worker02/inc-0012/test_resource_regression.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "13334e09ed1304cd7d91ea8f7ce603049f56ceed",
+          "sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+          "size": 627
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "evidence_sites": [
+          {
+            "line": 8,
+            "text": "import output_contract_v2 as candidate"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_resource_regression.py -> research/worker02/inc-0012/output_contract_v2.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "unittest.TextTestRunner(verbosity=2).run",
+            "line": 15
+          },
+          {
+            "call": "unittest.TextTestRunner",
+            "line": 15
+          },
+          {
+            "call": "unittest.defaultTestLoader.loadTestsFromTestCase",
+            "line": 16
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D02",
+      "source": "research/worker02/inc-0012/prepare_callbacks.py",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "evidence_sites": [
+          {
+            "line": 13,
+            "text": "from prepare_callbacks import prepare"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/worker02/inc-0012/prepare_callbacks.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D03",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py",
+      "classification": "EXPLICIT_IMPORT_LOCATOR_PROPOSED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "7c1753b6459d93deaddc1d295e5bb25469dd4889",
+          "sha256": "e6f1caf6d451a4a3b57a7bff109cf78193696f1cabc91f0cb6055d8fa614239f",
+          "size": 886
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "evidence_sites": [
+          {
+            "line": 5,
+            "text": "from resource_contract import blob,BASE,identity"
+          }
+        ],
+        "localizer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo .agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py -> research/worker02/inc-0010/resource_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 6
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D03",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "consumer": "research/worker02/inc-0010/test_resource_contract.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "906b1770b60b385fcede407f476d09eaa999f0ec",
+          "sha256": "46baa6c05c1089cda54ae178c49f24f65a47ceb9ca21f1610879e12169e91b03",
+          "size": 2048
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "evidence_sites": [
+          {
+            "line": 4,
+            "text": "from resource_contract import BASE, blob, check_output, resource_row"
+          }
+        ],
+        "localizer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0010/test_resource_contract.py -> research/worker02/inc-0010/resource_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 9
+          },
+          {
+            "call": "blob",
+            "line": 10
+          },
+          {
+            "call": "check_output",
+            "line": 11
+          },
+          {
+            "call": "check_output",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 22
+          },
+          {
+            "call": "check_output",
+            "line": 26
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D03",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "consumer": "research/worker02/inc-0011/output_contract.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+          "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+          "size": 3198
+        },
+        "consumer_variant_identity": {
+          "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+          "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+          "size": 4737
+        },
+        "dependency_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "evidence_sites": [
+          {
+            "line": 9,
+            "text": "from resource_contract import ManagedImage, check_output as read_output, identity"
+          }
+        ],
+        "localizer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0011/output_contract.py -> research/worker02/inc-0010/resource_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "read_output",
+            "line": 35
+          },
+          {
+            "call": "check_output",
+            "line": 61
+          },
+          {
+            "call": "args.installer.read_bytes",
+            "line": 71
+          },
+          {
+            "call": "args.bridge.read_bytes",
+            "line": 71
+          },
+          {
+            "call": "args.channel.read_bytes",
+            "line": 72
+          },
+          {
+            "call": "json.loads",
+            "line": 73
+          },
+          {
+            "call": "args.authorization.read_text",
+            "line": 73
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D03",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "consumer": "research/worker02/inc-0011/test_output_contract.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+          "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+          "size": 4256
+        },
+        "consumer_variant_identity": {
+          "git_blob": "8530abf58c654061f58a724083b231bba7e532a8",
+          "sha256": "01bff3e465438c26290cac65a06c94969fd643a4be3adf3c671f2368782d447e",
+          "size": 6000
+        },
+        "dependency_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "evidence_sites": [
+          {
+            "line": 8,
+            "text": "from resource_contract import BASE, ManagedImage, blob, check_output as historical_check"
+          },
+          {
+            "line": 84,
+            "text": "from resource_contract import identity"
+          }
+        ],
+        "localizer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0011/test_output_contract.py -> research/worker02/inc-0010/resource_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 23
+          },
+          {
+            "call": "blob",
+            "line": 24
+          },
+          {
+            "call": "blob",
+            "line": 25
+          },
+          {
+            "call": "check_output",
+            "line": 37
+          },
+          {
+            "call": "check_output",
+            "line": 41
+          },
+          {
+            "call": "check_output",
+            "line": 47
+          },
+          {
+            "call": "check_output",
+            "line": 51
+          },
+          {
+            "call": "check_output",
+            "line": 55
+          },
+          {
+            "call": "check_output",
+            "line": 61
+          },
+          {
+            "call": "check_output",
+            "line": 67
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D03",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "evidence_sites": [
+          {
+            "line": 12,
+            "text": "from resource_contract import BASE, blob, ManagedImage"
+          }
+        ],
+        "localizer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/worker02/inc-0010/resource_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D03",
+      "source": "research/worker02/inc-0010/resource_contract.py",
+      "consumer": "research/worker02/inc-0012/test_metadata_contract.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+          "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+          "size": 3857
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+          "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+          "size": 10559
+        },
+        "evidence_sites": [
+          {
+            "line": 11,
+            "text": "from resource_contract import BASE, blob, identity, ManagedImage"
+          }
+        ],
+        "localizer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_metadata_contract.py -> research/worker02/inc-0010/resource_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "blob",
+            "line": 29
+          },
+          {
+            "call": "blob",
+            "line": 30
+          },
+          {
+            "call": "candidate.check_output",
+            "line": 48
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D03",
+      "source": "research/worker02/inc-0013/build-results.json",
+      "consumer": "research/worker02/inc-0013/probe-build-replay.py",
+      "classification": "OUTPUT_EFFECT_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "c7acb065d0e61b3270b2698a66fccbecdefa5d64",
+          "sha256": "f62a02246d1e0cecc2c36a2448f02177ab727e066f8e5d439535c22636dc739f",
+          "size": 3755
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "3da460a2539687a67486ef4289ece00f089cba45",
+          "sha256": "6c31bdceb76915d487ba354404bfd0b07685a2c253ad1d36107ece70deeded4c",
+          "size": 48473
+        },
+        "evidence_sites": [
+          {
+            "line": 28,
+            "text": "   results.append(rec);(D/'build-results.json').write_text(json.dumps(results,indent=2,default=str)+'\\n');print(label,exit,restore,rec.get('msbuild_exit'),rec.get('same_csc_msbuild'),flush=True)"
+          }
+        ],
+        "localizer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-results.json",
+        "operation": "Ejecutar únicamente una réplica aislada del productor histórico, con directorio de salida nuevo, para verificar la escritura de build-results.json.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 4
+          },
+          {
+            "call": "recipe.blob",
+            "line": 4
+          },
+          {
+            "call": "subprocess.run",
+            "line": 6
+          },
+          {
+            "call": "log.write_bytes",
+            "line": 6
+          },
+          {
+            "call": "hashlib.sha256(auth.read_bytes()).hexdigest",
+            "line": 12
+          },
+          {
+            "call": "folder.mkdir",
+            "line": 12
+          },
+          {
+            "call": "auth.read_bytes",
+            "line": 12
+          },
+          {
+            "call": "run",
+            "line": 16
+          },
+          {
+            "call": "(folder / (lib + '.dll')).read_bytes",
+            "line": 16
+          },
+          {
+            "call": "(work / (prog + '.exe')).read_bytes",
+            "line": 18
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 18
+          },
+          {
+            "call": "run",
+            "line": 22
+          },
+          {
+            "call": "run",
+            "line": 24
+          },
+          {
+            "call": "candidates[0].read_bytes",
+            "line": 27
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 27
+          },
+          {
+            "call": "(D / 'build-results.json').write_text",
+            "line": 28
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D03",
+      "source": "research/worker02/inc-0013/inspect_attributes.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "28a5acb4db346c427c5bdac47dac777d59a919cd",
+          "sha256": "73e1d876b90c7574effcd58595ffd81bdfd316eabebcaeeaba8ef5ff57ac20d3",
+          "size": 2745
+        },
+        "localizer": "research/worker02/inc-0013/inspect_attributes.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "consumer": "research/worker02/inc-0008/prepare_update.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+          "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+          "size": 2066
+        },
+        "consumer_variant_identity": {
+          "git_blob": "e6eb3fe862753cedd8234ca162ead0cc2956005d",
+          "sha256": "e58d7fe06781dd69fcd715dcc936199b1a47150b214beb10c7955945502c5845",
+          "size": 2391
+        },
+        "dependency_identity": {
+          "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+          "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+          "size": 2725
+        },
+        "evidence_sites": [
+          {
+            "line": 36,
+            "text": "            (HERE / 'installer_update_cases.cs.txt').read_text())"
+          }
+        ],
+        "localizer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0008/prepare_update.py -> research/worker02/inc-0008/installer_update_cases.cs.txt; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "importlib.util.spec_from_file_location",
+            "line": 19
+          },
+          {
+            "call": "importlib.util.module_from_spec",
+            "line": 20
+          },
+          {
+            "call": "spec.loader.exec_module",
+            "line": 21
+          },
+          {
+            "call": "SOURCE.read_text",
+            "line": 23
+          },
+          {
+            "call": "(HERE / 'installer_update_cases.cs.txt').read_text",
+            "line": 36
+          },
+          {
+            "call": "(out / 'InstallerUpdateDirected.cs').write_text",
+            "line": 37
+          },
+          {
+            "call": "SOURCE.read_bytes",
+            "line": 39
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "consumer": "research/worker02/inc-0014/run_corrections.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+          "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+          "size": 22022
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+          "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+          "size": 2725
+        },
+        "evidence_sites": [
+          {
+            "line": 124,
+            "text": "    cases = (PREVIOUS/'inc-0008/installer_update_cases.cs.txt').read_text()"
+          }
+        ],
+        "localizer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0014/run_corrections.py -> research/worker02/inc-0008/installer_update_cases.cs.txt; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "importlib.util.spec_from_file_location",
+            "line": 34
+          },
+          {
+            "call": "importlib.util.module_from_spec",
+            "line": 35
+          },
+          {
+            "call": "spec.loader.exec_module",
+            "line": 36
+          },
+          {
+            "call": "subprocess.check_output(['git', '-C', str(ROOT), 'show', PARENT + ':' + path.as_posix()]).decode",
+            "line": 42
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 42
+          },
+          {
+            "call": "load",
+            "line": 58
+          },
+          {
+            "call": "(SOURCE / 'XuperTvBridge.cs').read_text",
+            "line": 60
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0003/bridge_cases.cs.txt').read_text",
+            "line": 67
+          },
+          {
+            "call": "corpus.read_bytes",
+            "line": 96
+          },
+          {
+            "call": "json.loads",
+            "line": 99
+          },
+          {
+            "call": "json.loads",
+            "line": 101
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0005/lexical-vectors.json').read_text",
+            "line": 101
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0006/raw_cases.cs.txt').read_text",
+            "line": 108
+          },
+          {
+            "call": "path.write_text",
+            "line": 114
+          },
+          {
+            "call": "(SOURCE / 'XuperTvInstaller.cs').read_text",
+            "line": 120
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0008/installer_update_cases.cs.txt').read_text",
+            "line": 124
+          },
+          {
+            "call": "(root / 'InstallerUpdateDirected.cs').write_text",
+            "line": 154
+          },
+          {
+            "call": "z.writestr",
+            "line": 166
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 238
+          },
+          {
+            "call": "f'build_version={version}\\n'.encode",
+            "line": 238
+          },
+          {
+            "call": "subprocess.run",
+            "line": 247
+          },
+          {
+            "call": "(root / (name + '-compile.log')).write_bytes",
+            "line": 248
+          },
+          {
+            "call": "RuntimeError",
+            "line": 249
+          },
+          {
+            "call": "(root / (name + '.runtimeconfig.json')).write_text",
+            "line": 250
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 251
+          },
+          {
+            "call": "(root / (name + '.runtimeconfig.json')).read_bytes",
+            "line": 251
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 262
+          },
+          {
+            "call": "threading.Thread",
+            "line": 263
+          },
+          {
+            "call": "subprocess.run",
+            "line": 266
+          },
+          {
+            "call": "self.wfile.write",
+            "line": 285
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 288
+          },
+          {
+            "call": "threading.Thread",
+            "line": 289
+          },
+          {
+            "call": "subprocess.run",
+            "line": 294
+          },
+          {
+            "call": "root.mkdir",
+            "line": 303
+          },
+          {
+            "call": "(root / 'results.json').write_text",
+            "line": 305
+          },
+          {
+            "call": "compile_probe",
+            "line": 308
+          },
+          {
+            "call": "args.media.mkdir",
+            "line": 310
+          },
+          {
+            "call": "load(PREVIOUS / 'inc-0003/run_directed.py', 'old_run').fixture",
+            "line": 310
+          },
+          {
+            "call": "(args.media / 'fixture.json').write_text",
+            "line": 310
+          },
+          {
+            "call": "load",
+            "line": 310
+          },
+          {
+            "call": "run_bridge",
+            "line": 311
+          },
+          {
+            "call": "compile_probe",
+            "line": 314
+          },
+          {
+            "call": "load",
+            "line": 315
+          },
+          {
+            "call": "old.fixtures().items",
+            "line": 316
+          },
+          {
+            "call": "old.fixtures",
+            "line": 316
+          },
+          {
+            "call": "old.fixtures",
+            "line": 317
+          },
+          {
+            "call": "run_update",
+            "line": 325
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "consumer": "research/worker02/inc-0008/run_update.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+          "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+          "size": 3647
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+          "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+          "size": 4895
+        },
+        "evidence_sites": [
+          {
+            "line": 10,
+            "text": "from package_contract import fixtures"
+          }
+        ],
+        "localizer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0008/run_update.py -> research/worker02/inc-0008/package_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "path.open",
+            "line": 14
+          },
+          {
+            "call": "self.wfile.write",
+            "line": 27
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 30
+          },
+          {
+            "call": "threading.Thread",
+            "line": 32
+          },
+          {
+            "call": "thread.start",
+            "line": 33
+          },
+          {
+            "call": "subprocess.run",
+            "line": 36
+          },
+          {
+            "call": "thread.join",
+            "line": 52
+          },
+          {
+            "call": "fixtures().items",
+            "line": 72
+          },
+          {
+            "call": "fixtures",
+            "line": 72
+          },
+          {
+            "call": "run_case",
+            "line": 73
+          },
+          {
+            "call": "fixtures",
+            "line": 74
+          },
+          {
+            "call": "run_case",
+            "line": 75
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "consumer": "research/worker02/inc-0008/test_new_contracts.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+          "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+          "size": 5787
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+          "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+          "size": 4895
+        },
+        "evidence_sites": [
+          {
+            "line": 12,
+            "text": "from package_contract import fixtures, accept, materialize"
+          }
+        ],
+        "localizer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0008/test_new_contracts.py -> research/worker02/inc-0008/package_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "fixtures",
+            "line": 18
+          },
+          {
+            "call": "fixtures",
+            "line": 18
+          },
+          {
+            "call": "fixtures",
+            "line": 27
+          },
+          {
+            "call": "self.wfile.write",
+            "line": 39
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 41
+          },
+          {
+            "call": "threading.Thread",
+            "line": 42
+          },
+          {
+            "call": "thread.start",
+            "line": 43
+          },
+          {
+            "call": "response.read",
+            "line": 51
+          },
+          {
+            "call": "thread.join",
+            "line": 56
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 63
+          },
+          {
+            "call": "(Path(b) / path.name).read_bytes",
+            "line": 63
+          },
+          {
+            "call": "(Path(a) / 'InstallerUpdateDirected.cs').read_text",
+            "line": 64
+          },
+          {
+            "call": "subprocess.Popen",
+            "line": 79
+          },
+          {
+            "call": "playlist.read_text",
+            "line": 85
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 92
+          },
+          {
+            "call": "subprocess.run",
+            "line": 96
+          },
+          {
+            "call": "child.stderr.read().decode",
+            "line": 101
+          },
+          {
+            "call": "child.stderr.read",
+            "line": 101
+          },
+          {
+            "call": "hashlib.sha256((root / name).read_bytes()).hexdigest",
+            "line": 105
+          },
+          {
+            "call": "(root / name).read_bytes",
+            "line": 105
+          },
+          {
+            "call": "playlist.read_text",
+            "line": 106
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "consumer": "research/worker02/inc-0014/run_corrections.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+          "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+          "size": 22022
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+          "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+          "size": 4895
+        },
+        "evidence_sites": [
+          {
+            "line": 315,
+            "text": "        old=load(PREVIOUS/'inc-0008/package_contract.py','old_packages')"
+          }
+        ],
+        "localizer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0014/run_corrections.py -> research/worker02/inc-0008/package_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "importlib.util.spec_from_file_location",
+            "line": 34
+          },
+          {
+            "call": "importlib.util.module_from_spec",
+            "line": 35
+          },
+          {
+            "call": "spec.loader.exec_module",
+            "line": 36
+          },
+          {
+            "call": "subprocess.check_output(['git', '-C', str(ROOT), 'show', PARENT + ':' + path.as_posix()]).decode",
+            "line": 42
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 42
+          },
+          {
+            "call": "load",
+            "line": 58
+          },
+          {
+            "call": "(SOURCE / 'XuperTvBridge.cs').read_text",
+            "line": 60
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0003/bridge_cases.cs.txt').read_text",
+            "line": 67
+          },
+          {
+            "call": "corpus.read_bytes",
+            "line": 96
+          },
+          {
+            "call": "json.loads",
+            "line": 99
+          },
+          {
+            "call": "json.loads",
+            "line": 101
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0005/lexical-vectors.json').read_text",
+            "line": 101
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0006/raw_cases.cs.txt').read_text",
+            "line": 108
+          },
+          {
+            "call": "path.write_text",
+            "line": 114
+          },
+          {
+            "call": "(SOURCE / 'XuperTvInstaller.cs').read_text",
+            "line": 120
+          },
+          {
+            "call": "(PREVIOUS / 'inc-0008/installer_update_cases.cs.txt').read_text",
+            "line": 124
+          },
+          {
+            "call": "(root / 'InstallerUpdateDirected.cs').write_text",
+            "line": 154
+          },
+          {
+            "call": "z.writestr",
+            "line": 166
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 238
+          },
+          {
+            "call": "f'build_version={version}\\n'.encode",
+            "line": 238
+          },
+          {
+            "call": "subprocess.run",
+            "line": 247
+          },
+          {
+            "call": "(root / (name + '-compile.log')).write_bytes",
+            "line": 248
+          },
+          {
+            "call": "RuntimeError",
+            "line": 249
+          },
+          {
+            "call": "(root / (name + '.runtimeconfig.json')).write_text",
+            "line": 250
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 251
+          },
+          {
+            "call": "(root / (name + '.runtimeconfig.json')).read_bytes",
+            "line": 251
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 262
+          },
+          {
+            "call": "threading.Thread",
+            "line": 263
+          },
+          {
+            "call": "subprocess.run",
+            "line": 266
+          },
+          {
+            "call": "self.wfile.write",
+            "line": 285
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 288
+          },
+          {
+            "call": "threading.Thread",
+            "line": 289
+          },
+          {
+            "call": "subprocess.run",
+            "line": 294
+          },
+          {
+            "call": "root.mkdir",
+            "line": 303
+          },
+          {
+            "call": "(root / 'results.json').write_text",
+            "line": 305
+          },
+          {
+            "call": "compile_probe",
+            "line": 308
+          },
+          {
+            "call": "args.media.mkdir",
+            "line": 310
+          },
+          {
+            "call": "load(PREVIOUS / 'inc-0003/run_directed.py', 'old_run').fixture",
+            "line": 310
+          },
+          {
+            "call": "(args.media / 'fixture.json').write_text",
+            "line": 310
+          },
+          {
+            "call": "load",
+            "line": 310
+          },
+          {
+            "call": "run_bridge",
+            "line": 311
+          },
+          {
+            "call": "compile_probe",
+            "line": 314
+          },
+          {
+            "call": "load",
+            "line": 315
+          },
+          {
+            "call": "old.fixtures().items",
+            "line": 316
+          },
+          {
+            "call": "old.fixtures",
+            "line": 316
+          },
+          {
+            "call": "old.fixtures",
+            "line": 317
+          },
+          {
+            "call": "run_update",
+            "line": 325
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0008/prepare_update.py",
+      "consumer": "research/worker02/inc-0008/test_new_contracts.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+          "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+          "size": 5787
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "e6eb3fe862753cedd8234ca162ead0cc2956005d",
+          "sha256": "e58d7fe06781dd69fcd715dcc936199b1a47150b214beb10c7955945502c5845",
+          "size": 2391
+        },
+        "evidence_sites": [
+          {
+            "line": 13,
+            "text": "from prepare_update import generate"
+          }
+        ],
+        "localizer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0008/test_new_contracts.py -> research/worker02/inc-0008/prepare_update.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "fixtures",
+            "line": 18
+          },
+          {
+            "call": "fixtures",
+            "line": 18
+          },
+          {
+            "call": "fixtures",
+            "line": 27
+          },
+          {
+            "call": "self.wfile.write",
+            "line": 39
+          },
+          {
+            "call": "ThreadingHTTPServer",
+            "line": 41
+          },
+          {
+            "call": "threading.Thread",
+            "line": 42
+          },
+          {
+            "call": "thread.start",
+            "line": 43
+          },
+          {
+            "call": "response.read",
+            "line": 51
+          },
+          {
+            "call": "thread.join",
+            "line": 56
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 63
+          },
+          {
+            "call": "(Path(b) / path.name).read_bytes",
+            "line": 63
+          },
+          {
+            "call": "(Path(a) / 'InstallerUpdateDirected.cs').read_text",
+            "line": 64
+          },
+          {
+            "call": "subprocess.Popen",
+            "line": 79
+          },
+          {
+            "call": "playlist.read_text",
+            "line": 85
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 92
+          },
+          {
+            "call": "subprocess.run",
+            "line": 96
+          },
+          {
+            "call": "child.stderr.read().decode",
+            "line": 101
+          },
+          {
+            "call": "child.stderr.read",
+            "line": 101
+          },
+          {
+            "call": "hashlib.sha256((root / name).read_bytes()).hexdigest",
+            "line": 105
+          },
+          {
+            "call": "(root / name).read_bytes",
+            "line": 105
+          },
+          {
+            "call": "playlist.read_text",
+            "line": 106
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/InstallerDirected.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+          "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+          "size": 5569
+        },
+        "localizer": "research/worker02/inc-0014/InstallerDirected.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/MutexProbe.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+          "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+          "size": 401
+        },
+        "localizer": "research/worker02/inc-0014/MutexProbe.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/green/BridgeDirected.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+          "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+          "size": 49358
+        },
+        "localizer": "research/worker02/inc-0014/green/BridgeDirected.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+          "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+          "size": 26564
+        },
+        "localizer": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/msbuild-results.json",
+      "consumer": "research/worker02/inc-0014/replay_msbuild.py",
+      "classification": "OUTPUT_EFFECT_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+          "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+          "size": 3584
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+          "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+          "size": 41303
+        },
+        "evidence_sites": [
+          {
+            "line": 3,
+            "text": "rev='74992ee0e19e53abe13d359ea3be6316f422666b';profile=json.loads(recipe.blob(rev,'build/profile.json'));co=json.loads((R/'research/runs/coord-0028/build-results.json').read_bytes());by={r['label']:r for r in co};out=json.loads((E/'msbuild-results.json').read_text()) if (E/'msbuild-results.json').exists() else []"
+          },
+          {
+            "line": 23,
+            "text": "   out.append(row);(E/'msbuild-results.json').write_text(json.dumps(out,indent=2)+'\\n')"
+          }
+        ],
+        "localizer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+        "operation": "Cualificar lectura previa y escritura de msbuild-results.json en una réplica aislada, sin reemplazar el registro histórico ni ejecutar MSBuild sin autorización.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 3
+          },
+          {
+            "call": "json.loads",
+            "line": 3
+          },
+          {
+            "call": "recipe.blob",
+            "line": 3
+          },
+          {
+            "call": "(R / 'research/runs/coord-0028/build-results.json').read_bytes",
+            "line": 3
+          },
+          {
+            "call": "(E / 'msbuild-results.json').exists",
+            "line": 3
+          },
+          {
+            "call": "json.loads",
+            "line": 3
+          },
+          {
+            "call": "(E / 'msbuild-results.json').read_text",
+            "line": 3
+          },
+          {
+            "call": "root.mkdir",
+            "line": 4
+          },
+          {
+            "call": "stage.exists",
+            "line": 11
+          },
+          {
+            "call": "hashlib.sha256(auth.read_bytes()).hexdigest",
+            "line": 12
+          },
+          {
+            "call": "folder.mkdir",
+            "line": 12
+          },
+          {
+            "call": "auth.read_bytes",
+            "line": 12
+          },
+          {
+            "call": "subprocess.run",
+            "line": 17
+          },
+          {
+            "call": "(E / (label + '-' + name + '.log')).write_bytes",
+            "line": 17
+          },
+          {
+            "call": "run",
+            "line": 18
+          },
+          {
+            "call": "run",
+            "line": 20
+          },
+          {
+            "call": "asset.read_bytes",
+            "line": 20
+          },
+          {
+            "call": "candidates[0].read_bytes",
+            "line": 22
+          },
+          {
+            "call": "channel.read_bytes",
+            "line": 22
+          },
+          {
+            "call": "(E / 'msbuild-results.json').write_text",
+            "line": 23
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/red/BridgeDirected.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+          "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+          "size": 48655
+        },
+        "localizer": "research/worker02/inc-0014/red/BridgeDirected.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+          "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+          "size": 9109
+        },
+        "localizer": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+          "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+          "size": 49358
+        },
+        "localizer": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D04",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+          "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+          "size": 26915
+        },
+        "localizer": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/audit.py",
+      "consumer": "research/worker02/test_contracts.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "4687e214187bc0fd1106fa076684a2615de2731e",
+          "sha256": "41fa6620a8c10b76c72e321c7efba781419c78cd6c81a0b93c6b392313af54d1",
+          "size": 12969
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "e01e98a6f2b956626d0e098e476480389c5833d5",
+          "sha256": "39d814a5cc53d20ec37afeddf2ab39ebedee53adb36f29b5381612efc0a3a134",
+          "size": 6186
+        },
+        "evidence_sites": [
+          {
+            "line": 17,
+            "text": "from audit import ROOT, OUT, write"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/audit.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/test_contracts.py -> research/worker02/audit.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "archive.read('manifest').decode",
+            "line": 55
+          },
+          {
+            "call": "archive.read",
+            "line": 55
+          },
+          {
+            "call": "archive.writestr",
+            "line": 65
+          },
+          {
+            "call": "(ROOT / 'XuperTV-Puente-PC.exe').read_bytes",
+            "line": 71
+          },
+          {
+            "call": "threading.Event",
+            "line": 98
+          },
+          {
+            "call": "threading.Event",
+            "line": 98
+          },
+          {
+            "call": "threading.Thread",
+            "line": 122
+          },
+          {
+            "call": "thread.start",
+            "line": 122
+          },
+          {
+            "call": "thread.join",
+            "line": 130
+          },
+          {
+            "call": "thread.is_alive",
+            "line": 131
+          },
+          {
+            "call": "write",
+            "line": 137
+          },
+          {
+            "call": "(ROOT / 'XuperTV-Instalador.exe').read_bytes",
+            "line": 144
+          },
+          {
+            "call": "json.loads",
+            "line": 148
+          },
+          {
+            "call": "(ROOT / 'research/runs/managed.json').read_bytes",
+            "line": 148
+          },
+          {
+            "call": "p.read_bytes",
+            "line": 151
+          },
+          {
+            "call": "read_version",
+            "line": 153
+          },
+          {
+            "call": "read_version",
+            "line": 155
+          },
+          {
+            "call": "p.read_bytes",
+            "line": 155
+          },
+          {
+            "call": "write",
+            "line": 157
+          },
+          {
+            "call": "read_version",
+            "line": 167
+          },
+          {
+            "call": "fixture_zip",
+            "line": 167
+          },
+          {
+            "call": "read_version",
+            "line": 168
+          },
+          {
+            "call": "groups.fixture",
+            "line": 174
+          },
+          {
+            "call": "audio.run",
+            "line": 182
+          },
+          {
+            "call": "(tmp / 'index.m3u8').read_text",
+            "line": 189
+          },
+          {
+            "call": "target.mkdir",
+            "line": 197
+          },
+          {
+            "call": "audio.run",
+            "line": 202
+          },
+          {
+            "call": "(target / 'master.m3u8').read_text",
+            "line": 206
+          },
+          {
+            "call": "write",
+            "line": 213
+          },
+          {
+            "call": "subprocess.Popen",
+            "line": 222
+          },
+          {
+            "call": "write",
+            "line": 230
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs",
+      "consumer": ".agents/tools/workspace.py",
+      "classification": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "coord_disposition": "POLICY_AUTHORITY_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+          "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+          "size": 3474
+        },
+        "localizer": "research/worker02/inc-0011/NativeListenerProbe.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs",
+      "consumer": "research/worker02/inc-0011/prepare_listener.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "a93be7a766d96665854a7ed004cf43eb4a397589",
+          "sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+          "size": 1587
+        },
+        "consumer_variant_identity": {
+          "git_blob": "aabfce072da0da090c99f17496b2955afefa17a5",
+          "sha256": "718b8a941c4794b117f961f6d5be704426dcceec1607bb03d36014293d8e4560",
+          "size": 1814
+        },
+        "dependency_identity": {
+          "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+          "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+          "size": 3474
+        },
+        "evidence_sites": [
+          {
+            "line": 22,
+            "text": "    harness = (HERE/'NativeListenerProbe.cs').read_bytes()"
+          },
+          {
+            "line": 23,
+            "text": "    (dest/'NativeListenerProbe.cs').write_bytes(harness)"
+          }
+        ],
+        "localizer": "research/worker02/inc-0011/NativeListenerProbe.cs",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0011/prepare_listener.py -> research/worker02/inc-0011/NativeListenerProbe.cs; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "subprocess.check_output",
+            "line": 16
+          },
+          {
+            "call": "dest.mkdir",
+            "line": 19
+          },
+          {
+            "call": "(dest / 'XuperTvBridge.cs').write_bytes",
+            "line": 21
+          },
+          {
+            "call": "(HERE / 'NativeListenerProbe.cs').read_bytes",
+            "line": 22
+          },
+          {
+            "call": "(dest / 'NativeListenerProbe.cs').write_bytes",
+            "line": 23
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/method-gap-addendum.json",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "794178d693b4579b6f5afc429f39d8f435e02571",
+          "sha256": "23f0d27aa9832a23ee61c44129404e378377a2f774891dd5cc39b68b6304a107",
+          "size": 7997
+        },
+        "evidence_sites": [
+          {
+            "line": 22,
+            "text": "        gaps = json.loads((HERE.parent/'inc-0011/method-gap-addendum.json').read_text())"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/worker02/inc-0011/method-gap-addendum.json; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/make_units.py",
+      "classification": "CROSS_OWNERSHIP_CONSUMER_RESERVED",
+      "coord_disposition": "CROSS_OWNERSHIP_ADJUDICATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "6a4d54222c214177fc21c9c9bda1132c049d425e",
+          "sha256": "0c79805ebd8e121cf0a70107cd97b8aaafd1988e658fb8461360616b8d0cdd7a",
+          "size": 5268
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+          "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+          "size": 4737
+        },
+        "evidence_sites": [
+          {
+            "line": 43,
+            "text": "rel='research/worker02/inc-0011/output_contract.py';record=registered[rel]"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo .agents/workspace/build-engineering/runs/provisioning-inc-0010/make_units.py -> research/worker02/inc-0011/output_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "U.mkdir",
+            "line": 8
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 9
+          },
+          {
+            "call": "path.write_text",
+            "line": 11
+          },
+          {
+            "call": "json.loads",
+            "line": 19
+          },
+          {
+            "call": "p.read_text",
+            "line": 19
+          },
+          {
+            "call": "(U / (id + '.patch')).write_bytes",
+            "line": 28
+          },
+          {
+            "call": "(U / (id + '.json')).read_bytes",
+            "line": 30
+          },
+          {
+            "call": "(REF / policy_path).read_bytes",
+            "line": 32
+          },
+          {
+            "call": "json.loads",
+            "line": 33
+          },
+          {
+            "call": "(BASE / 'ap/build/node-tools.sh').read_bytes",
+            "line": 37
+          },
+          {
+            "call": "(BASE / 'pe' / rel).read_bytes",
+            "line": 46
+          },
+          {
+            "call": "(U / (name + '.json')).write_bytes",
+            "line": 53
+          },
+          {
+            "call": "(U / (name + '.patch')).write_text",
+            "line": 56
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py",
+      "classification": "EXPLICIT_IMPORT_LOCATOR_PROPOSED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "7c1753b6459d93deaddc1d295e5bb25469dd4889",
+          "sha256": "e6f1caf6d451a4a3b57a7bff109cf78193696f1cabc91f0cb6055d8fa614239f",
+          "size": 886
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+          "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+          "size": 4737
+        },
+        "evidence_sites": [
+          {
+            "line": 4,
+            "text": "from output_contract import check_bridge,managed"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo .agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py -> research/worker02/inc-0011/output_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 6
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "consumer": "research/worker02/inc-0011/test_output_contract.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+          "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+          "size": 4256
+        },
+        "consumer_variant_identity": {
+          "git_blob": "8530abf58c654061f58a724083b231bba7e532a8",
+          "sha256": "01bff3e465438c26290cac65a06c94969fd643a4be3adf3c671f2368782d447e",
+          "size": 6000
+        },
+        "dependency_identity": {
+          "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+          "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+          "size": 4737
+        },
+        "evidence_sites": [
+          {
+            "line": 11,
+            "text": "from output_contract import check_output, check_bridge, check_pair"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0011/test_output_contract.py -> research/worker02/inc-0011/output_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 23
+          },
+          {
+            "call": "blob",
+            "line": 24
+          },
+          {
+            "call": "blob",
+            "line": 25
+          },
+          {
+            "call": "check_output",
+            "line": 37
+          },
+          {
+            "call": "check_output",
+            "line": 41
+          },
+          {
+            "call": "check_output",
+            "line": 47
+          },
+          {
+            "call": "check_output",
+            "line": 51
+          },
+          {
+            "call": "check_output",
+            "line": 55
+          },
+          {
+            "call": "check_output",
+            "line": 61
+          },
+          {
+            "call": "check_output",
+            "line": 67
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "consumer": "research/worker02/inc-0012/output_contract_v2.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+          "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+          "size": 4737
+        },
+        "evidence_sites": [
+          {
+            "line": 8,
+            "text": "import output_contract as previous"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/output_contract_v2.py -> research/worker02/inc-0011/output_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "previous.check_output",
+            "line": 22
+          },
+          {
+            "call": "args.installer.read_bytes",
+            "line": 43
+          },
+          {
+            "call": "args.bridge.read_bytes",
+            "line": 43
+          },
+          {
+            "call": "args.channel.read_bytes",
+            "line": 44
+          },
+          {
+            "call": "json.loads",
+            "line": 45
+          },
+          {
+            "call": "args.authorization.read_text",
+            "line": 45
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+          "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+          "size": 4737
+        },
+        "evidence_sites": [
+          {
+            "line": 11,
+            "text": "import output_contract"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/worker02/inc-0011/output_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/output_contract.py",
+      "consumer": "research/worker02/inc-0012/test_metadata_contract.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+          "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+          "size": 3857
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "16c0b0ec807927697b40e792c593798a639c97cc",
+          "sha256": "80fd1e6bad798e26083179110635e78afa74a1f249275b5c625213d0048ff5fd",
+          "size": 4737
+        },
+        "evidence_sites": [
+          {
+            "line": 10,
+            "text": "import output_contract as legacy"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_metadata_contract.py -> research/worker02/inc-0011/output_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "blob",
+            "line": 29
+          },
+          {
+            "call": "blob",
+            "line": 30
+          },
+          {
+            "call": "candidate.check_output",
+            "line": 48
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/prepare_listener.py",
+      "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "consumer_variant_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "dependency_identity": {
+          "git_blob": "aabfce072da0da090c99f17496b2955afefa17a5",
+          "sha256": "718b8a941c4794b117f961f6d5be704426dcceec1607bb03d36014293d8e4560",
+          "size": 1814
+        },
+        "evidence_sites": [
+          {
+            "line": 13,
+            "text": "from prepare_listener import SOURCE, OLD, NEW"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/prepare_callbacks.py -> research/worker02/inc-0011/prepare_listener.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "'/* fixture: no lectura de configuración local */'.encode",
+            "line": 21
+          },
+          {
+            "call": "dest.mkdir",
+            "line": 29
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 38
+          },
+          {
+            "call": "(dest / filename).write_bytes",
+            "line": 44
+          },
+          {
+            "call": "(HERE / harness).read_bytes",
+            "line": 45
+          },
+          {
+            "call": "(dest / harness).write_bytes",
+            "line": 46
+          },
+          {
+            "call": "archive.writestr",
+            "line": 53
+          },
+          {
+            "call": "resource.read_bytes",
+            "line": 55
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/test_output_contract.py",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/verify_units.py",
+      "classification": "CROSS_OWNERSHIP_CONSUMER_RESERVED",
+      "coord_disposition": "CROSS_OWNERSHIP_ADJUDICATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "cf4bb79724ee22cc7a9c01852793733eb2642f47",
+          "sha256": "d154b4d427ecdedb1600d828dedd05f47b67c251fa3f75e11376e2f0d5c7562b",
+          "size": 5542
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "8530abf58c654061f58a724083b231bba7e532a8",
+          "sha256": "01bff3e465438c26290cac65a06c94969fd643a4be3adf3c671f2368782d447e",
+          "size": 6000
+        },
+        "evidence_sites": [
+          {
+            "line": 32,
+            "text": "        run([sys.executable,'-B','research/worker02/inc-0011/test_output_contract.py'],ENV,'managed-regression')"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo .agents/workspace/build-engineering/runs/provisioning-inc-0010/verify_units.py -> research/worker02/inc-0011/test_output_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "subprocess.check_output",
+            "line": 10
+          },
+          {
+            "call": "subprocess.run",
+            "line": 14
+          },
+          {
+            "call": "(BASE / (label + '.log')).write_text",
+            "line": 15
+          },
+          {
+            "call": "subprocess.run",
+            "line": 23
+          },
+          {
+            "call": "(BASE / (label + '-' + key + '.log')).write_text",
+            "line": 23
+          },
+          {
+            "call": "run",
+            "line": 25
+          },
+          {
+            "call": "run",
+            "line": 28
+          },
+          {
+            "call": "run",
+            "line": 29
+          },
+          {
+            "call": "run",
+            "line": 31
+          },
+          {
+            "call": "run",
+            "line": 32
+          },
+          {
+            "call": "json.loads",
+            "line": 39
+          },
+          {
+            "call": "(U / (id + '.json')).read_text",
+            "line": 39
+          },
+          {
+            "call": "patch.read_bytes",
+            "line": 39
+          },
+          {
+            "call": "p.read_bytes",
+            "line": 41
+          },
+          {
+            "call": "(root / c['path']).read_bytes",
+            "line": 43
+          },
+          {
+            "call": "(root / 'research/workspace-evolution.json').read_bytes",
+            "line": 57
+          },
+          {
+            "call": "(BASE / 'unit-verification.json').write_text",
+            "line": 69
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inc-0011/test_output_contract.py",
+      "consumer": "research/worker02/inc-0012/test_resource_regression.py",
+      "classification": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "13334e09ed1304cd7d91ea8f7ce603049f56ceed",
+          "sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+          "size": 627
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "8530abf58c654061f58a724083b231bba7e532a8",
+          "sha256": "01bff3e465438c26290cac65a06c94969fd643a4be3adf3c671f2368782d447e",
+          "size": 6000
+        },
+        "evidence_sites": [
+          {
+            "line": 7,
+            "text": "import test_output_contract as prior"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_resource_regression.py -> research/worker02/inc-0011/test_output_contract.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "unittest.TextTestRunner(verbosity=2).run",
+            "line": 15
+          },
+          {
+            "call": "unittest.TextTestRunner",
+            "line": 15
+          },
+          {
+            "call": "unittest.defaultTestLoader.loadTestsFromTestCase",
+            "line": 16
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inspect_pe.py",
+      "consumer": "research/worker02/audit.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "e01e98a6f2b956626d0e098e476480389c5833d5",
+          "sha256": "39d814a5cc53d20ec37afeddf2ab39ebedee53adb36f29b5381612efc0a3a134",
+          "size": 6186
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+          "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+          "size": 4413
+        },
+        "evidence_sites": [
+          {
+            "line": 8,
+            "text": "from inspect_pe import ManagedImage, digest"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/audit.py -> research/worker02/inspect_pe.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "subprocess.check_output",
+            "line": 18
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(ROOT / path).read_bytes",
+            "line": 22
+          },
+          {
+            "call": "(OUT / name).write_text",
+            "line": 26
+          },
+          {
+            "call": "json.loads",
+            "line": 32
+          },
+          {
+            "call": "assignment_path.read_bytes",
+            "line": 32
+          },
+          {
+            "call": "json.loads",
+            "line": 33
+          },
+          {
+            "call": "authority_path.read_bytes",
+            "line": 33
+          },
+          {
+            "call": "assignment_path.read_bytes",
+            "line": 34
+          },
+          {
+            "call": "authority_path.read_bytes",
+            "line": 35
+          },
+          {
+            "call": "(inputs / 'XpertvPortRoku.7z').read_bytes",
+            "line": 36
+          },
+          {
+            "call": "(inputs / Path(ref['library_path']).name).read_bytes",
+            "line": 55
+          },
+          {
+            "call": "write",
+            "line": 57
+          },
+          {
+            "call": "assignment_path.read_bytes",
+            "line": 59
+          },
+          {
+            "call": "authority_path.read_bytes",
+            "line": 59
+          },
+          {
+            "call": "read",
+            "line": 62
+          },
+          {
+            "call": "read",
+            "line": 63
+          },
+          {
+            "call": "read",
+            "line": 64
+          },
+          {
+            "call": "(ROOT / f).read_bytes",
+            "line": 65
+          },
+          {
+            "call": "write",
+            "line": 95
+          },
+          {
+            "call": "write",
+            "line": 98
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inspect_pe.py",
+      "consumer": "research/worker02/inc-0009/build_recipe.py",
+      "classification": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "84f547e05f6b42d024fc83c1b841d05501398fa8",
+          "sha256": "774065b77e3c88f8f7e650087d7161523f96c40868422809ac947cfd8c41c13a",
+          "size": 7300
+        },
+        "consumer_variant_identity": {
+          "git_blob": "8f625a2740ecd8f8bf44eefb413be928d9b5cebc",
+          "sha256": "1d6de0ebb5bb855942429b55d5373c383dee6a3ff7774e75b1c6020c85bfafe8",
+          "size": 8793
+        },
+        "dependency_identity": {
+          "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+          "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+          "size": 4413
+        },
+        "evidence_sites": [
+          {
+            "line": 14,
+            "text": "from inspect_pe import ManagedImage"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0009/build_recipe.py -> research/worker02/inspect_pe.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "subprocess.check_output",
+            "line": 27
+          },
+          {
+            "call": "json.loads",
+            "line": 75
+          },
+          {
+            "call": "blob",
+            "line": 75
+          },
+          {
+            "call": "json.loads",
+            "line": 76
+          },
+          {
+            "call": "blob",
+            "line": 76
+          },
+          {
+            "call": "json.loads",
+            "line": 77
+          },
+          {
+            "call": "blob",
+            "line": 77
+          },
+          {
+            "call": "blob",
+            "line": 89
+          },
+          {
+            "call": "blob",
+            "line": 90
+          },
+          {
+            "call": "blob",
+            "line": 94
+          },
+          {
+            "call": "blob",
+            "line": 113
+          },
+          {
+            "call": "zf.read('manifest').decode().splitlines",
+            "line": 118
+          },
+          {
+            "call": "zf.read('manifest').decode",
+            "line": 118
+          },
+          {
+            "call": "zf.read",
+            "line": 118
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    },
+    {
+      "unit": "D05",
+      "source": "research/worker02/inspect_pe.py",
+      "consumer": "research/worker02/test_contracts.py",
+      "classification": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "coord_disposition": "EXECUTION_AUTHORIZATION_PENDING",
+      "authorized": false,
+      "dossier": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "4687e214187bc0fd1106fa076684a2615de2731e",
+          "sha256": "41fa6620a8c10b76c72e321c7efba781419c78cd6c81a0b93c6b392313af54d1",
+          "size": 12969
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+          "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+          "size": 4413
+        },
+        "evidence_sites": [
+          {
+            "line": 16,
+            "text": "from inspect_pe import ManagedImage, digest"
+          }
+        ],
+        "localizer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/test_contracts.py -> research/worker02/inspect_pe.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "archive.read('manifest').decode",
+            "line": 55
+          },
+          {
+            "call": "archive.read",
+            "line": 55
+          },
+          {
+            "call": "archive.writestr",
+            "line": 65
+          },
+          {
+            "call": "(ROOT / 'XuperTV-Puente-PC.exe').read_bytes",
+            "line": 71
+          },
+          {
+            "call": "threading.Event",
+            "line": 98
+          },
+          {
+            "call": "threading.Event",
+            "line": 98
+          },
+          {
+            "call": "threading.Thread",
+            "line": 122
+          },
+          {
+            "call": "thread.start",
+            "line": 122
+          },
+          {
+            "call": "thread.join",
+            "line": 130
+          },
+          {
+            "call": "thread.is_alive",
+            "line": 131
+          },
+          {
+            "call": "write",
+            "line": 137
+          },
+          {
+            "call": "(ROOT / 'XuperTV-Instalador.exe').read_bytes",
+            "line": 144
+          },
+          {
+            "call": "json.loads",
+            "line": 148
+          },
+          {
+            "call": "(ROOT / 'research/runs/managed.json').read_bytes",
+            "line": 148
+          },
+          {
+            "call": "p.read_bytes",
+            "line": 151
+          },
+          {
+            "call": "read_version",
+            "line": 153
+          },
+          {
+            "call": "read_version",
+            "line": 155
+          },
+          {
+            "call": "p.read_bytes",
+            "line": 155
+          },
+          {
+            "call": "write",
+            "line": 157
+          },
+          {
+            "call": "read_version",
+            "line": 167
+          },
+          {
+            "call": "fixture_zip",
+            "line": 167
+          },
+          {
+            "call": "read_version",
+            "line": 168
+          },
+          {
+            "call": "groups.fixture",
+            "line": 174
+          },
+          {
+            "call": "audio.run",
+            "line": 182
+          },
+          {
+            "call": "(tmp / 'index.m3u8').read_text",
+            "line": 189
+          },
+          {
+            "call": "target.mkdir",
+            "line": 197
+          },
+          {
+            "call": "audio.run",
+            "line": 202
+          },
+          {
+            "call": "(target / 'master.m3u8').read_text",
+            "line": 206
+          },
+          {
+            "call": "write",
+            "line": 213
+          },
+          {
+            "call": "subprocess.Popen",
+            "line": 222
+          },
+          {
+            "call": "write",
+            "line": 230
+          }
+        ]
+      },
+      "owner": "XPR-COORD-01 / XPR-DIR-01 as applicable",
+      "retirement_authorized": false
+    }
+  ]
+}

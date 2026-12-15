@@ -1,0 +1,3073 @@
+{
+  "admission_required": true,
+  "aggregate_modified": false,
+  "forward": [
+    {
+      "key": "artifact:129",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/Bridge-net48-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/129",
+        "historical_record_sha256": "98f7cc81a2079a474b8db05758f1d402d972e0f51410fe4be84568d058253193"
+      }
+    },
+    {
+      "key": "artifact:130",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/Installer-net48-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/130",
+        "historical_record_sha256": "1863cd15ed9213851e097cd60af3a8e8824352c18a95894e425c7b912c9d887a"
+      }
+    },
+    {
+      "key": "artifact:131",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+            "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+            "size": 275
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+            "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+            "size": 275
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/InstallerDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/131",
+        "historical_record_sha256": "fcc25c538c0036a93821058fedee1b645406ab46c0d691054739992d93cba2d3"
+      }
+    },
+    {
+      "key": "artifact:132",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+            "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+            "size": 5569
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+            "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+            "size": 5569
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/InstallerDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/InstallerDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/132",
+        "historical_record_sha256": "11bdadc1b016e500ae415aac53999087c8f1ca3ea286157240cc3f4f2cdc975c"
+      }
+    },
+    {
+      "key": "artifact:133",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/133",
+        "historical_record_sha256": "ce3f7bf4d1257f28598553f11ba5d9bb7d78e34446f16f0ea4bdc70cd482fe82"
+      }
+    },
+    {
+      "key": "artifact:134",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/MutexProbe-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/134",
+        "historical_record_sha256": "c0458f0eab25a53296e76d83e83e501631028c33d6dc283b648d371bde5bcbd4"
+      }
+    },
+    {
+      "key": "artifact:135",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+            "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+            "size": 401
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+            "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+            "size": 401
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/MutexProbe.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/MutexProbe.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/135",
+        "historical_record_sha256": "49e4a88937eaa163db588d2d2a109410535b37bd42eaa213520526643ca74375"
+      }
+    },
+    {
+      "key": "artifact:136",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/136",
+        "historical_record_sha256": "5cdccda90438cdacded2bc070d507f0e9f0e2954efaa19d2e20cacf4f17a3096"
+      }
+    },
+    {
+      "key": "artifact:137",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+            "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+            "size": 14779
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+            "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+            "size": 14779
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/assembly-attributes.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/137",
+        "historical_record_sha256": "e32e56aa194a00f4f50d8883de08711ab22dc42bbd0eebcaad7a0eec053a0664"
+      }
+    },
+    {
+      "key": "artifact:138",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+            "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+            "size": 6811
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+            "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+            "size": 6811
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/attributes-comparison.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/138",
+        "historical_record_sha256": "7e6af851e12abac0a4370a2c48b2c39f2f1b955a5201cba6d2457e5949d0a721"
+      }
+    },
+    {
+      "key": "artifact:139",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+            "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+            "size": 126
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+            "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+            "size": 126
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/bld07.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/139",
+        "historical_record_sha256": "b812c1035b348b9d8841afcb6ffa2dd2f2753470d26e243a55707ea08c78bca0"
+      }
+    },
+    {
+      "key": "artifact:140",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+            "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+            "size": 792
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+            "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+            "size": 792
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/build-run.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/140",
+        "historical_record_sha256": "bebc7032e8a255cc0ec968f198af775a086ad8212d609b3993953cab1dcb2925"
+      }
+    },
+    {
+      "key": "artifact:141",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+            "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+            "size": 148115
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+            "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+            "size": 148115
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/cil-inventory.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/141",
+        "historical_record_sha256": "617520e15f74599ad17d05b75c3a58e8a20f284d900f700aa2aba1937e87d18b"
+      }
+    },
+    {
+      "key": "artifact:142",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+            "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+            "size": 35353
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+            "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+            "size": 35353
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/comparison.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/142",
+        "historical_record_sha256": "64af76c87b77dee1ee966058654bf1227eb7f8d772e5e16c4e60deaf76236294"
+      }
+    },
+    {
+      "key": "artifact:143",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+            "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+            "size": 1831
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+            "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+            "size": 1831
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/coord-disposition.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/143",
+        "historical_record_sha256": "30c2895323c7355eb422548c7c9a5ec17bbae3ed5dcc7d6159ad035ecfef648c"
+      }
+    },
+    {
+      "key": "artifact:144",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+            "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+            "size": 3347
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+            "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+            "size": 3347
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/coord-installer-admission-policy.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/144",
+        "historical_record_sha256": "e29b999d41df49671254c2f987f06e4fc173a6fcbd2bb40c04e289ade7e1a35e"
+      }
+    },
+    {
+      "key": "artifact:145",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+            "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+            "size": 1532
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+            "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+            "size": 1532
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/coord-mutex-disposition.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/145",
+        "historical_record_sha256": "9acd3685cf9d116374afd0846733967b03c0c1b994940146d73678fbb173f26b"
+      }
+    },
+    {
+      "key": "artifact:146",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+            "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+            "size": 2504
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+            "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+            "size": 2504
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/coord-zip-envelope-observations.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/146",
+        "historical_record_sha256": "74a998faced4c2be3e735951cec4b01eebc35d1bb11f5ccd1657d46d58b9ea9c"
+      }
+    },
+    {
+      "key": "artifact:147",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+            "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+            "size": 22093
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+            "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+            "size": 22093
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/effective-msbuild.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/147",
+        "historical_record_sha256": "a8cfea72c3130ac243fbcd9d7c4d4268b14977a4771b92c470eccfd94e14581a"
+      }
+    },
+    {
+      "key": "artifact:148",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+            "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+            "size": 2964
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+            "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+            "size": 2964
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/execution-scope.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/148",
+        "historical_record_sha256": "2a5443ea504319ceed6dc02dbd4c94682082e20a2330363182d89fb68cde622f"
+      }
+    },
+    {
+      "key": "artifact:149",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+            "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+            "size": 47626
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+            "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+            "size": 47626
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/final-checks.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/149",
+        "historical_record_sha256": "6742573a01f4ace95ffd14eb1fc806015be83928d8dc79ccca7379b67d223ed5"
+      }
+    },
+    {
+      "key": "artifact:150",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+            "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+            "size": 24365
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+            "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+            "size": 24365
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/fixture-measurements.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/150",
+        "historical_record_sha256": "5957239c2d389f8943f87c9e1fc471d42db1eda64154d92711f29705652e39ee"
+      }
+    },
+    {
+      "key": "artifact:151",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/BridgeDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/151",
+        "historical_record_sha256": "0a3c2e01fdbc8c16f64135f0fcf2e50f00780daec4d7a59db4cf66526b0b3763"
+      }
+    },
+    {
+      "key": "artifact:152",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+            "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+            "size": 49358
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+            "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+            "size": 49358
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/green/BridgeDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/BridgeDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/152",
+        "historical_record_sha256": "b98e1f085a4a798e86fc1806869d3b75ebbb754eaf7b65f8d24e922add67870c"
+      }
+    },
+    {
+      "key": "artifact:153",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/153",
+        "historical_record_sha256": "301c4bdcdee7ac7e190b729d7159bef7107b7ddb16da9fc8cbfd29a3bbf20b7b"
+      }
+    },
+    {
+      "key": "artifact:154",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+            "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+            "size": 274
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+            "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+            "size": 274
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/154",
+        "historical_record_sha256": "92ac1901da5628466c5c655d7bb50eaa3ec794cdf81a49cbd23661b882e8325f"
+      }
+    },
+    {
+      "key": "artifact:155",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+            "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+            "size": 26564
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+            "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+            "size": 26564
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/155",
+        "historical_record_sha256": "cf15d33269f7a1d5ef7cbf442ec41b808a72caff03f6e082fff2b4643ef72cf1"
+      }
+    },
+    {
+      "key": "artifact:156",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/156",
+        "historical_record_sha256": "5802b683ccd2d70f3c86eb13289cca59670fcc23932df54003d0c0148ae5ec92"
+      }
+    },
+    {
+      "key": "artifact:157",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+            "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+            "size": 72584
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+            "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+            "size": 72584
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/results.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/157",
+        "historical_record_sha256": "666d63d09528307a96023222ec17752d110ee835406771dc3ff5c03ec19d627f"
+      }
+    },
+    {
+      "key": "artifact:158",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+            "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+            "size": 41303
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+            "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+            "size": 41303
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/msbuild-results.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/158",
+        "historical_record_sha256": "7c38db19a2cf3167686881a3b8df9cab32395a6c468dd5feb199c77bc69d5359"
+      }
+    },
+    {
+      "key": "artifact:159",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+            "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+            "size": 59
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+            "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+            "size": 59
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/msbuild-version.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/159",
+        "historical_record_sha256": "17102002e79f384f2ef447e59e3cb3ac19b629d5b27453593debbd02d174cb8e"
+      }
+    },
+    {
+      "key": "artifact:160",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+            "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+            "size": 4342
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+            "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+            "size": 4342
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/pe-differences.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/160",
+        "historical_record_sha256": "40126967b26a02ccfb51b5580ca836d101b9503e6a0f7fd9602a3e5e0c2083b1"
+      }
+    },
+    {
+      "key": "artifact:161",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+            "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+            "size": 367
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+            "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+            "size": 367
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/policy-authority.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/161",
+        "historical_record_sha256": "9fad1db66e09b548a601b942068a99863b207d85e8d4d4fcfe4e621719cec83e"
+      }
+    },
+    {
+      "key": "artifact:162",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+            "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+            "size": 478
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+            "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+            "size": 478
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/recovery.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/162",
+        "historical_record_sha256": "68ad4728cb4b1cffabbd38bf6ff6e00da1e8325c434ef50c85d4028db9aa01d7"
+      }
+    },
+    {
+      "key": "artifact:163",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/BridgeDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/163",
+        "historical_record_sha256": "4705c921663fc4b8130c1956e77af988437afcea56da1e9ff6b5638f6da21782"
+      }
+    },
+    {
+      "key": "artifact:164",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+            "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+            "size": 48655
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+            "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+            "size": 48655
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/red/BridgeDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/BridgeDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/164",
+        "historical_record_sha256": "bba9e6c84b8ddbb9583c38501a61a991a4e8811ec8ed5428d80331d5158050f4"
+      }
+    },
+    {
+      "key": "artifact:165",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/165",
+        "historical_record_sha256": "a64e77bdc9cd1ac682ae4c16306b8ad1e0611d45f293dd9bd510db6d8b6fda40"
+      }
+    },
+    {
+      "key": "artifact:166",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+            "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+            "size": 657
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+            "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+            "size": 657
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/166",
+        "historical_record_sha256": "77cad46eac7e0a6f512e580e4dbe9dbb8a58d08cbbca498035ad6be8ce77694e"
+      }
+    },
+    {
+      "key": "artifact:167",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+            "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+            "size": 9109
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+            "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+            "size": 9109
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/167",
+        "historical_record_sha256": "3c2122bd024ca540729fcc0094c36e46b5bfb33e78a4e92a184350165f6b3b70"
+      }
+    },
+    {
+      "key": "artifact:168",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/168",
+        "historical_record_sha256": "26a9351fdb21da3062b8ef945767317a2d91b6e0e7d319da5ce6edba2b61247d"
+      }
+    },
+    {
+      "key": "artifact:169",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+            "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+            "size": 49592
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+            "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+            "size": 49592
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/results.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/169",
+        "historical_record_sha256": "eee022faa53cc5aaf8844de848c7c809887968c097b2acb3c3b1412a2cc7c5e0"
+      }
+    },
+    {
+      "key": "artifact:170",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/170",
+        "historical_record_sha256": "f610cd62f6124ae654d9de5c18b837a46d5d9014730e66cc3708161e49baa35f"
+      }
+    },
+    {
+      "key": "artifact:171",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+            "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+            "size": 49358
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+            "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+            "size": 49358
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/171",
+        "historical_record_sha256": "a19727eab0ad49b43a53f9db5a6c2b95710406bb9b590f5a5f6c277084f157aa"
+      }
+    },
+    {
+      "key": "artifact:172",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/172",
+        "historical_record_sha256": "ba2bdfedb0902446af7454e0baed3e2125a8eb299ecc25a436aa5c8732361b9c"
+      }
+    },
+    {
+      "key": "artifact:173",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+            "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+            "size": 277
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+            "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+            "size": 277
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/173",
+        "historical_record_sha256": "dda8b9ba6fc9bbfadb85d49e7c30661037edf8b82335661fff382f792363fa1b"
+      }
+    },
+    {
+      "key": "artifact:174",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+            "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+            "size": 26915
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+            "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+            "size": 26915
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/174",
+        "historical_record_sha256": "7ec4934d0292c02a7e8f5297ccf56c482703dd1c64af381d0031c7777a42f3c1"
+      }
+    },
+    {
+      "key": "artifact:175",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/175",
+        "historical_record_sha256": "49382293d0da6f297b00013ed2d69fbf782ff756bb01fb9e7f9faac288d0e3c4"
+      }
+    },
+    {
+      "key": "artifact:176",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+            "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+            "size": 76006
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+            "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+            "size": 76006
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/results.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/176",
+        "historical_record_sha256": "aba0f1571193b343c05920b8888c5064d2be0eab541eecaa48eb0839f0ee401b"
+      }
+    },
+    {
+      "key": "artifact:177",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+            "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+            "size": 3584
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+            "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+            "size": 3584
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/replay_msbuild.py",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/177",
+        "historical_record_sha256": "05d2eac7c6df1caa083d2a476a38c99bae511714966c60b6233e3faf89122e26"
+      }
+    },
+    {
+      "key": "artifact:178",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+            "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+            "size": 22022
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+            "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+            "size": 22022
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/run_corrections.py",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/178",
+        "historical_record_sha256": "4a532b033a267bc40edd1117b8cf2a3aaa2f18055a4d2adc3dea00889e07b598"
+      }
+    },
+    {
+      "key": "artifact:179",
+      "operation": "add",
+      "value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+            "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+            "size": 2954
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+            "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+            "size": 2954
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/workspace-proposal.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/179",
+        "historical_record_sha256": "98f49b60f9bc719794a74fbead7d0eff1f4937e0d6ade666d864b271d3121ef4"
+      }
+    }
+  ],
+  "inverse": [
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+            "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+            "size": 2954
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+            "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+            "size": 2954
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/workspace-proposal.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/179",
+        "historical_record_sha256": "98f49b60f9bc719794a74fbead7d0eff1f4937e0d6ade666d864b271d3121ef4"
+      },
+      "key": "artifact:179",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+            "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+            "size": 22022
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+            "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+            "size": 22022
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/run_corrections.py",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/178",
+        "historical_record_sha256": "4a532b033a267bc40edd1117b8cf2a3aaa2f18055a4d2adc3dea00889e07b598"
+      },
+      "key": "artifact:178",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+            "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+            "size": 3584
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+            "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+            "size": 3584
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/replay_msbuild.py",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/177",
+        "historical_record_sha256": "05d2eac7c6df1caa083d2a476a38c99bae511714966c60b6233e3faf89122e26"
+      },
+      "key": "artifact:177",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+            "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+            "size": 76006
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+            "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+            "size": 76006
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/results.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/176",
+        "historical_record_sha256": "aba0f1571193b343c05920b8888c5064d2be0eab541eecaa48eb0839f0ee401b"
+      },
+      "key": "artifact:176",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/175",
+        "historical_record_sha256": "49382293d0da6f297b00013ed2d69fbf782ff756bb01fb9e7f9faac288d0e3c4"
+      },
+      "key": "artifact:175",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+            "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+            "size": 26915
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+            "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+            "size": 26915
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/174",
+        "historical_record_sha256": "7ec4934d0292c02a7e8f5297ccf56c482703dd1c64af381d0031c7777a42f3c1"
+      },
+      "key": "artifact:174",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+            "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+            "size": 277
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+            "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+            "size": 277
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/173",
+        "historical_record_sha256": "dda8b9ba6fc9bbfadb85d49e7c30661037edf8b82335661fff382f792363fa1b"
+      },
+      "key": "artifact:173",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/172",
+        "historical_record_sha256": "ba2bdfedb0902446af7454e0baed3e2125a8eb299ecc25a436aa5c8732361b9c"
+      },
+      "key": "artifact:172",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+            "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+            "size": 49358
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+            "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+            "size": 49358
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/171",
+        "historical_record_sha256": "a19727eab0ad49b43a53f9db5a6c2b95710406bb9b590f5a5f6c277084f157aa"
+      },
+      "key": "artifact:171",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/170",
+        "historical_record_sha256": "f610cd62f6124ae654d9de5c18b837a46d5d9014730e66cc3708161e49baa35f"
+      },
+      "key": "artifact:170",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+            "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+            "size": 49592
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+            "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+            "size": 49592
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/results.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/169",
+        "historical_record_sha256": "eee022faa53cc5aaf8844de848c7c809887968c097b2acb3c3b1412a2cc7c5e0"
+      },
+      "key": "artifact:169",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/168",
+        "historical_record_sha256": "26a9351fdb21da3062b8ef945767317a2d91b6e0e7d319da5ce6edba2b61247d"
+      },
+      "key": "artifact:168",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+            "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+            "size": 9109
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+            "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+            "size": 9109
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/167",
+        "historical_record_sha256": "3c2122bd024ca540729fcc0094c36e46b5bfb33e78a4e92a184350165f6b3b70"
+      },
+      "key": "artifact:167",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+            "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+            "size": 657
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+            "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+            "size": 657
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/166",
+        "historical_record_sha256": "77cad46eac7e0a6f512e580e4dbe9dbb8a58d08cbbca498035ad6be8ce77694e"
+      },
+      "key": "artifact:166",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/165",
+        "historical_record_sha256": "a64e77bdc9cd1ac682ae4c16306b8ad1e0611d45f293dd9bd510db6d8b6fda40"
+      },
+      "key": "artifact:165",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+            "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+            "size": 48655
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+            "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+            "size": 48655
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/red/BridgeDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/BridgeDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/164",
+        "historical_record_sha256": "bba9e6c84b8ddbb9583c38501a61a991a4e8811ec8ed5428d80331d5158050f4"
+      },
+      "key": "artifact:164",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/red/BridgeDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/163",
+        "historical_record_sha256": "4705c921663fc4b8130c1956e77af988437afcea56da1e9ff6b5638f6da21782"
+      },
+      "key": "artifact:163",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+            "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+            "size": 478
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+            "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+            "size": 478
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/recovery.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/162",
+        "historical_record_sha256": "68ad4728cb4b1cffabbd38bf6ff6e00da1e8325c434ef50c85d4028db9aa01d7"
+      },
+      "key": "artifact:162",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+            "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+            "size": 367
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+            "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+            "size": 367
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/policy-authority.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/161",
+        "historical_record_sha256": "9fad1db66e09b548a601b942068a99863b207d85e8d4d4fcfe4e621719cec83e"
+      },
+      "key": "artifact:161",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+            "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+            "size": 4342
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+            "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+            "size": 4342
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/pe-differences.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/160",
+        "historical_record_sha256": "40126967b26a02ccfb51b5580ca836d101b9503e6a0f7fd9602a3e5e0c2083b1"
+      },
+      "key": "artifact:160",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+            "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+            "size": 59
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+            "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+            "size": 59
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/msbuild-version.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/159",
+        "historical_record_sha256": "17102002e79f384f2ef447e59e3cb3ac19b629d5b27453593debbd02d174cb8e"
+      },
+      "key": "artifact:159",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+            "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+            "size": 41303
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+            "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+            "size": 41303
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/msbuild-results.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/158",
+        "historical_record_sha256": "7c38db19a2cf3167686881a3b8df9cab32395a6c468dd5feb199c77bc69d5359"
+      },
+      "key": "artifact:158",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+            "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+            "size": 72584
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+            "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+            "size": 72584
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/results.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/157",
+        "historical_record_sha256": "666d63d09528307a96023222ec17752d110ee835406771dc3ff5c03ec19d627f"
+      },
+      "key": "artifact:157",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/156",
+        "historical_record_sha256": "5802b683ccd2d70f3c86eb13289cca59670fcc23932df54003d0c0148ae5ec92"
+      },
+      "key": "artifact:156",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+            "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+            "size": 26564
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+            "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+            "size": 26564
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/155",
+        "historical_record_sha256": "cf15d33269f7a1d5ef7cbf442ec41b808a72caff03f6e082fff2b4643ef72cf1"
+      },
+      "key": "artifact:155",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+            "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+            "size": 274
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+            "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+            "size": 274
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/154",
+        "historical_record_sha256": "92ac1901da5628466c5c655d7bb50eaa3ec794cdf81a49cbd23661b882e8325f"
+      },
+      "key": "artifact:154",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/153",
+        "historical_record_sha256": "301c4bdcdee7ac7e190b729d7159bef7107b7ddb16da9fc8cbfd29a3bbf20b7b"
+      },
+      "key": "artifact:153",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+            "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+            "size": 49358
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+            "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+            "size": 49358
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/green/BridgeDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/BridgeDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/152",
+        "historical_record_sha256": "b98e1f085a4a798e86fc1806869d3b75ebbb754eaf7b65f8d24e922add67870c"
+      },
+      "key": "artifact:152",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/green/BridgeDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/151",
+        "historical_record_sha256": "0a3c2e01fdbc8c16f64135f0fcf2e50f00780daec4d7a59db4cf66526b0b3763"
+      },
+      "key": "artifact:151",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+            "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+            "size": 24365
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+            "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+            "size": 24365
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/fixture-measurements.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/150",
+        "historical_record_sha256": "5957239c2d389f8943f87c9e1fc471d42db1eda64154d92711f29705652e39ee"
+      },
+      "key": "artifact:150",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+            "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+            "size": 47626
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+            "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+            "size": 47626
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/final-checks.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/149",
+        "historical_record_sha256": "6742573a01f4ace95ffd14eb1fc806015be83928d8dc79ccca7379b67d223ed5"
+      },
+      "key": "artifact:149",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+            "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+            "size": 2964
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+            "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+            "size": 2964
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/execution-scope.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/148",
+        "historical_record_sha256": "2a5443ea504319ceed6dc02dbd4c94682082e20a2330363182d89fb68cde622f"
+      },
+      "key": "artifact:148",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+            "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+            "size": 22093
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+            "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+            "size": 22093
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/effective-msbuild.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/147",
+        "historical_record_sha256": "a8cfea72c3130ac243fbcd9d7c4d4268b14977a4771b92c470eccfd94e14581a"
+      },
+      "key": "artifact:147",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+            "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+            "size": 2504
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+            "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+            "size": 2504
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/coord-zip-envelope-observations.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/146",
+        "historical_record_sha256": "74a998faced4c2be3e735951cec4b01eebc35d1bb11f5ccd1657d46d58b9ea9c"
+      },
+      "key": "artifact:146",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+            "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+            "size": 1532
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+            "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+            "size": 1532
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/coord-mutex-disposition.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/145",
+        "historical_record_sha256": "9acd3685cf9d116374afd0846733967b03c0c1b994940146d73678fbb173f26b"
+      },
+      "key": "artifact:145",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+            "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+            "size": 3347
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+            "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+            "size": 3347
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/coord-installer-admission-policy.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/144",
+        "historical_record_sha256": "e29b999d41df49671254c2f987f06e4fc173a6fcbd2bb40c04e289ade7e1a35e"
+      },
+      "key": "artifact:144",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+            "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+            "size": 1831
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+            "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+            "size": 1831
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/coord-disposition.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/143",
+        "historical_record_sha256": "30c2895323c7355eb422548c7c9a5ec17bbae3ed5dcc7d6159ad035ecfef648c"
+      },
+      "key": "artifact:143",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+            "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+            "size": 35353
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+            "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+            "size": 35353
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/comparison.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/142",
+        "historical_record_sha256": "64af76c87b77dee1ee966058654bf1227eb7f8d772e5e16c4e60deaf76236294"
+      },
+      "key": "artifact:142",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+            "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+            "size": 148115
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+            "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+            "size": 148115
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/cil-inventory.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/141",
+        "historical_record_sha256": "617520e15f74599ad17d05b75c3a58e8a20f284d900f700aa2aba1937e87d18b"
+      },
+      "key": "artifact:141",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+            "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+            "size": 792
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+            "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+            "size": 792
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/build-run.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/140",
+        "historical_record_sha256": "bebc7032e8a255cc0ec968f198af775a086ad8212d609b3993953cab1dcb2925"
+      },
+      "key": "artifact:140",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+            "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+            "size": 126
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+            "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+            "size": 126
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/bld07.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/139",
+        "historical_record_sha256": "b812c1035b348b9d8841afcb6ffa2dd2f2753470d26e243a55707ea08c78bca0"
+      },
+      "key": "artifact:139",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+            "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+            "size": 6811
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+            "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+            "size": 6811
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/attributes-comparison.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/138",
+        "historical_record_sha256": "7e6af851e12abac0a4370a2c48b2c39f2f1b955a5201cba6d2457e5949d0a721"
+      },
+      "key": "artifact:138",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+            "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+            "size": 14779
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+            "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+            "size": 14779
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/assembly-attributes.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/137",
+        "historical_record_sha256": "e32e56aa194a00f4f50d8883de08711ab22dc42bbd0eebcaad7a0eec053a0664"
+      },
+      "key": "artifact:137",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/136",
+        "historical_record_sha256": "5cdccda90438cdacded2bc070d507f0e9f0e2954efaa19d2e20cacf4f17a3096"
+      },
+      "key": "artifact:136",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+            "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+            "size": 401
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+            "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+            "size": 401
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/MutexProbe.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/MutexProbe.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/135",
+        "historical_record_sha256": "49e4a88937eaa163db588d2d2a109410535b37bd42eaa213520526643ca74375"
+      },
+      "key": "artifact:135",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/MutexProbe-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/134",
+        "historical_record_sha256": "c0458f0eab25a53296e76d83e83e501631028c33d6dc283b648d371bde5bcbd4"
+      },
+      "key": "artifact:134",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+            "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+            "size": 105
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/133",
+        "historical_record_sha256": "ce3f7bf4d1257f28598553f11ba5d9bb7d78e34446f16f0ea4bdc70cd482fe82"
+      },
+      "key": "artifact:133",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+            "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+            "size": 5569
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+            "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+            "size": 5569
+          },
+          "original_mode": "100644",
+          "proposed_destination": "research/worker02/inc-0014/InstallerDirected.cs",
+          "retained": true,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/InstallerDirected.cs",
+          "variant": false
+        },
+        "disposition": "RETAINED_ORIGINAL_LOCATION",
+        "historical_pointer": "/artifacts/132",
+        "historical_record_sha256": "11bdadc1b016e500ae415aac53999087c8f1ca3ea286157240cc3f4f2cdc975c"
+      },
+      "key": "artifact:132",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+            "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+            "size": 275
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+            "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+            "size": 275
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/InstallerDirected-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/131",
+        "historical_record_sha256": "fcc25c538c0036a93821058fedee1b645406ab46c0d691054739992d93cba2d3"
+      },
+      "key": "artifact:131",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/Installer-net48-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/130",
+        "historical_record_sha256": "1863cd15ed9213851e097cd60af3a8e8824352c18a95894e425c7b912c9d887a"
+      },
+      "key": "artifact:130",
+      "operation": "remove"
+    },
+    {
+      "expected_value": {
+        "active_candidate": {
+          "destination_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "destination_mode": "100644",
+          "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+          "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+          "original_identity": {
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size": 0
+          },
+          "original_mode": "100644",
+          "proposed_destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log",
+          "retained": false,
+          "retirement_authorized": false,
+          "source": "research/worker02/inc-0014/Bridge-net48-compile.log",
+          "variant": false
+        },
+        "disposition": "EXACT_RELOCATED_IDENTITY_PROPOSED",
+        "historical_pointer": "/artifacts/129",
+        "historical_record_sha256": "98f7cc81a2079a474b8db05758f1d402d972e0f51410fe4be84568d058253193"
+      },
+      "key": "artifact:129",
+      "operation": "remove"
+    }
+  ],
+  "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+  "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+  "overlay_sha256": "d12da05b3a927b890c6199ae9ddbda34ef2d8a8602aabc22bae8796617be5c0c",
+  "representation": "Separate active-locator overlay; original artifact records and hashes unchanged.",
+  "reversible": true
+}

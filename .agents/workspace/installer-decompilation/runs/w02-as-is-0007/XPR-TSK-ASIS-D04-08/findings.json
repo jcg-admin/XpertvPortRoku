@@ -1,0 +1,21 @@
+{
+  "consumer_change": null,
+  "consumer_identity_drift": [],
+  "limitations": [
+    "Static classification does not establish runtime closure.",
+    "No new admission, retirement, historical execution or native qualification."
+  ],
+  "manifest_counts": {
+    "EXACT_RELOCATED_IDENTITY_PROPOSED": 43,
+    "RETAINED_ORIGINAL_LOCATION": 8
+  },
+  "relation_counts": {
+    "ACTIVE_DOCUMENT_LOCATOR_PROPOSED": 1,
+    "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 4,
+    "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 2,
+    "FROZEN_REFERENCE_PRESERVED": 6,
+    "OUTPUT_EFFECT_RESERVED": 1,
+    "RETAINED_POLICY_REFERENCE_VERIFIED": 8
+  },
+  "unit": "D04"
+}

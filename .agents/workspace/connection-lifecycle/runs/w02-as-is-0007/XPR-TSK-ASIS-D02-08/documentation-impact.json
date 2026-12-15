@@ -1,0 +1,80 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/bridge.rst",
+      "preimage_sha256": "691d8cda98e206b40ee307be40c12aa6986063d9f70e757825b3b10cb992d72c",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage_sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/network.rst",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/pipes.rst",
+      "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "documentation_proposal.diff",
+      "path": "doc/architecture/session-race.rst",
+      "postimage_sha256": "6faa019260ea97981e4af60d66595be7a2fae36d30caf2fc56b8f2c215459bd7",
+      "preimage_sha256": "1c22aabd0f79de35dea9059d9050b491b19f895e5c65639f65135561722af3c2",
+      "reversal_verified": true
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    }
+  ],
+  "focal": "doc/architecture/session-race.rst",
+  "precondition_tree": "b11861ad1097d02dc63f66d93e38e644ee389a8a",
+  "proposal_tree": "072282b220b05a92123dc2e85870508105c78c43",
+  "unit": "D02"
+}

@@ -1,0 +1,66 @@
+{
+  "base_revision": "a9ed9d56b14d9db5d7f7a7c616934b6ddee3a7df",
+  "entries": [
+    {
+      "path": "admission_readiness.json",
+      "sha256": "fd21f41be5dade7b19a14e2a1657ee5c162eed2c6fc823eccb1b8b43d62b534c",
+      "size": 710
+    },
+    {
+      "path": "code_quality_review.json",
+      "sha256": "f4ac7570861527b77e5e37d416c0adc51288a0498dabc18d79c4fef8bb96679f",
+      "size": 587
+    },
+    {
+      "path": "documentation-impact.json",
+      "sha256": "a6c9e1d65330408d4a8e710dd3e5c30863b95d382fd0bc6e0c0f4d41d8de442a",
+      "size": 3669
+    },
+    {
+      "path": "documentation_proposal.diff",
+      "sha256": "22969a8aee7e3f89eb5157966e1ede6fd8320360253e3711b6821797d38ce919",
+      "size": 2672
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "d6c56cc58362b03f26a4f63ee0812e932460abb966b9347790441977a55c160c",
+      "size": 523
+    },
+    {
+      "path": "execution-state.json",
+      "sha256": "5a5b1151c66e6b0b71432c53f4bc57f41f60d3547a9b03c7c6af287baef6daf5",
+      "size": 1230
+    },
+    {
+      "path": "findings.json",
+      "sha256": "33d31c74e6603c2ba06b56d63d46769381e5c46769af0b7abb37f6065af57b04",
+      "size": 559
+    },
+    {
+      "path": "manifest_locator_dispositions.json",
+      "sha256": "42d20f03a4b36e9c7d330cb4c815d885f8f027843597ad34bd9860e739b4d786",
+      "size": 77
+    },
+    {
+      "path": "manifest_locator_proposal.json",
+      "sha256": "ebfa9fd7ea7a0a9a7b7acac23427e1ce6bcb001bcf3913f60526b54cff1971e8",
+      "size": 487
+    },
+    {
+      "path": "qualification.rst",
+      "sha256": "f2f065bd01f1f1188ca23cf4b1e9cbd5d826ceb9105ddd1acf46f009d58ff61f",
+      "size": 1967
+    },
+    {
+      "path": "residual_consumer_dispositions.json",
+      "sha256": "848fe30974ac21a8f570018be3bb5f0d42de442f3336ee58c88cebf561a9061b",
+      "size": 99398
+    },
+    {
+      "path": "source_traceability.json",
+      "sha256": "fb0c9a52b4ce81896595b12ec80fd0f936a739024dc77299229eb55592b126c1",
+      "size": 51182
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D01-08"
+}

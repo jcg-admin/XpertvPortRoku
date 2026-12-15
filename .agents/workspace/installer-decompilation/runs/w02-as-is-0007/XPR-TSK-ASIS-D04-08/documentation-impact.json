@@ -1,0 +1,87 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "preimage_sha256": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage_sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/installer.rst",
+      "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/ota.rst",
+      "preimage_sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "preimage_sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "2ab1191152959b44285b5ce359e3290885bb3867447b9a64d3022977c80ed66d",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "mode": "proposal_or_justified_no_change",
+      "patch": "documentation_proposal.diff",
+      "path": "doc/requirements/installer-contracts.rst",
+      "postimage_sha256": "57a4dd6bdd280dc6b3bbea0ab51a0c3e3f0189d72e9af81af6dda73dccfab526",
+      "preimage_sha256": "bee7984bf0ca5e1b2dec34ce79fb9ff1de131610021968fdeecd3d4ec02dc931",
+      "reversal_verified": true
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "mode": "proposal_or_justified_no_change",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "reason": "Evidencia específica concentrada en documento focal; no se alteran obligaciones ni se duplican resultados."
+    }
+  ],
+  "focal": "doc/requirements/installer-contracts.rst",
+  "precondition_tree": "b11861ad1097d02dc63f66d93e38e644ee389a8a",
+  "proposal_tree": "9078858cf739b70870932687ca10ce3e2b308ddc",
+  "unit": "D04"
+}

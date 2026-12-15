@@ -1,0 +1,1299 @@
+{
+  "context_evidence": [
+    {
+      "identity": {
+        "git_blob": "c608d54a3fb5078510146c5bd73caa8f5637c3a3",
+        "sha256": "22fa41c187d0a7b1405a0202c47eb19d395b00aacddd783d2f26dcbed8c2bb47",
+        "size": 3793
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "34731f203818034025fd5d9ab2d79ab4693e3ecc",
+        "sha256": "21be8e898aeaf32e8154d4b8415c02368e040063260404cd1867e0c0c0bc1c5c",
+        "size": 3147
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-02/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7b2ac17da5b0e8887a9cfdc8be2ccd2ceff40f7a",
+        "sha256": "a354a85ca9083cb4d6df42da18841886cdd849e24d355f485e38268f64c5d688",
+        "size": 5519
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a37feef7c93c165953737e2f88aa82756268b0db",
+        "sha256": "bd3d81808f2ff489ed7e481ae8ae0bf57ecfa0b924a1014803ef8ef5f72f89bb",
+        "size": 12416
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "88b68e4e3c02755886fca71306c73ffe53850bbb",
+        "sha256": "d455998e5978fc4cac92879756f9d9ac5f2f7ba59ac9ea5c9758e2513c1ad7bf",
+        "size": 1044
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "efe036260ab15b81e650f690357612d12049fbf9",
+        "sha256": "3ece5371f425effe51ed0391a965d611a24dc54819f45ec52f65a54c5c655c60",
+        "size": 1002
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b2d0e5b4dede5c8fbe38e5ab99412a1035bc4025",
+        "sha256": "e2443e6d6f6732baf68b1218d89614c3db0c9ff19ae93654ec386c52f2f837fe",
+        "size": 2522
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "179e08f631da0c3f9f76562b999d64049807b138",
+        "sha256": "10a9421bd3cb915cf86cf35ceb383635e844a656df21b245e76a6f4139eb0024",
+        "size": 12994
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/package-effect-matrix.json"
+    },
+    {
+      "identity": {
+        "git_blob": "c6190e61ed6e3acbe69a2a44cd4c4f14d6af1f86",
+        "sha256": "668fe3bf848b446e51798214ea8fd6e82cec131bd176fd0cb61d75171b19f930",
+        "size": 686
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "5d244ee04609cd5a72b0f2fe9593a3ab5c263518",
+        "sha256": "c7a3c3706116d361c402e359ac07e9c66b606663709053329dd0b338d20802e7",
+        "size": 873
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D04-03/verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "985b93f9163a39636b5844b96aced26500be2837",
+        "sha256": "d1fff6163d716e9dd215d6141176dbe9e40c7209debbc199dbce4d3f58627980",
+        "size": 43647
+      },
+      "path": "coordination/w02-inc-0020-receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "9bd7560d4b928636be20d6b444fcdc70e08ec903",
+        "sha256": "ae7eaaa35dfd905d0d8143ae09707a3398c38289bf60dc42da058c11ac32b7e5",
+        "size": 5714
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "02993262b24aa0e072cdbb2550ed0979378d6c05",
+        "sha256": "233ab35bbae850756bdb3fe3a7fadb62352d996751390f3ad3e75da38bcdd050",
+        "size": 14946
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a9efdbf0e709d8529c1e05b5967eee1f64a77263",
+        "sha256": "24edebb999bab183120e1c441b27579c8cd1cc38638b9fdb540daca2ac671de7",
+        "size": 1531
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "0e5214e52df00bf467c011ad52da7b80ff6b3864",
+        "sha256": "06aeee7bb532a6d0946c2fb79cb201390afa79fcc3c5424f5f457e605d1abf2d",
+        "size": 898
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "bc7111816d0908c9c37d5851d0b43c5ed3107342",
+        "sha256": "70e9db0cc116e4c8105b6d8a81b3de99be9f09c3f775b8ae2a8720cc43ffc453",
+        "size": 6993
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/fixtures.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b2cc7f75e439f919bf461b5e3d13b25d3844bdac",
+        "sha256": "66ce5eab4b3560ffcfb6c0141b1f7f7a80b7fec68218d232821166daa9401c3e",
+        "size": 2717
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "27186241e3c2b7d6dc917a2b2fa07427ebd3d55c",
+        "sha256": "c33c97f12c640982097f0c6516a61356673d5623b8ea0cb21847bd6f53b0c8c4",
+        "size": 1014
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "d9f28260fbf4c86408176c2bee469de6a13fc9cc",
+        "sha256": "130cdf014d3185c67e9f124e73cf8b20f102a04756e71435e8ea0e0192a4df71",
+        "size": 714
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "6211de568e4a5fb7abaa89dc1ff68f308a0449bb",
+        "sha256": "cf64206cd930a2ef87129bfd0e7b8fe4b3e96f10efeca0b1cfcd2ca70d48c062",
+        "size": 7828
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/synthetic-cases.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b7cff2a6e1c84c268cb2fde18d249a9cffe2962d",
+        "sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+        "size": 6237
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/green.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a810defe9cb50581073b32ff9075f79e42f41cd2",
+        "sha256": "56019586c4f480d4960d31f23fa8a19c1fbe640148039c4613fb8e841c3b9078",
+        "size": 6447
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-fixtures.json"
+    },
+    {
+      "identity": {
+        "git_blob": "bbf36fe667a60f7ab5659acbe14499bd6ccea526",
+        "sha256": "5a2a503ac787277ac80eb2e746cb557cd55d5a5ab5fd1cdb995c9acdd592dd0f",
+        "size": 5807
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-green.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b2d498a7799c0684d86794e934086e9fefb38f41",
+        "sha256": "7c024bd4274507e52dcdd6913887570a8c246198805716a0e8655db0d3fae845",
+        "size": 1927
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-models.py"
+    },
+    {
+      "identity": {
+        "git_blob": "c193a3b79813874ba6de3317384d899a9278daa9",
+        "sha256": "92aa24bf3be1cf7ce556ecfb0484b3acd1b09f4c2e00cd651b06d3f7afc423c6",
+        "size": 5802
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/iteration1-red.json"
+    },
+    {
+      "identity": {
+        "git_blob": "89c8bfda1fcdf26a383ff1b406101815d3d50b53",
+        "sha256": "7105ec83b08bb2a399997ef6f659374eb12c3acfa92d52c8ae629a13d629c3e9",
+        "size": 1987
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/models.py"
+    },
+    {
+      "identity": {
+        "git_blob": "663ad219de5cdb26d78bde8846c2e9f801e62492",
+        "sha256": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+        "size": 6227
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/red.json"
+    },
+    {
+      "identity": {
+        "git_blob": "d455c8bea7e289495d38b7c477c424f499cbf352",
+        "sha256": "ac947b2b2453f3ff554ff686528e4cc608662b70501cb6c084e7105a941fbb8a",
+        "size": 1090
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/tests/run_cases.py"
+    },
+    {
+      "identity": {
+        "git_blob": "8b98d2235dfb2e5dea94a41b8db1bd936e914e05",
+        "sha256": "80d5f99c2e4c2624e628e975b415413fe8473b95492f8bc9eb86c56479ae8c2f",
+        "size": 1343
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D04-04/verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "d821aad34b4de7f5ab2ab03e1f200c4b652859bf",
+        "sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+        "size": 285141
+      },
+      "path": "coordination/research_migration_inventory.json"
+    },
+    {
+      "identity": {
+        "git_blob": "83d60810d5099a1929feedd355584ed918d9a44c",
+        "sha256": "99f8295683e45d91190601518b89c40b2ae25abaedb2934ff55f6f4390536398",
+        "size": 69648
+      },
+      "path": "coordination/w02-inc-0021-receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "014c3032a10841c6d787b4d4e9d4b9bcbe4864b4",
+        "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+        "size": 5444
+      },
+      "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md"
+    },
+    {
+      "identity": {
+        "git_blob": "cdab59e08bc5d13f23f8e4cdd79da4e3234f548d",
+        "sha256": "e47e621a7cc84fd3b12c6f5677a72e85bce7fff51a210c76a01be0b71ffe0bd5",
+        "size": 2048
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/behavior_preservation.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3ebf768cf4664bb49df57639f1c387036e87a6c8",
+        "sha256": "6bcb81f32a7f0cb5ebc0906967d4eeeadbcb0ff9330efbc173b285f8beabc6bf",
+        "size": 4368
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/code_quality_review.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a9d23bd144b12e2f59592cbe4cfa724225a53778",
+        "sha256": "de5db4b594eaca289c824acd5a1e4d68fde89b5b77f7d99a3ad3ae1cefb35c38",
+        "size": 362268
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/consumer_resolution.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3b2f7387b339196357e7a0af9488bc6c0a3b40d8",
+        "sha256": "e49b8e0def8bde29680f760f409b10350355011248dde49d618e627e8cc1a98f",
+        "size": 3781
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "830bc21eaaf1fc11d45b7f41bd39bc65600cc6ba",
+        "sha256": "6a9b671b9aeda80bedf6adb99958bc8278d5ec17718473b870d67f12008b2619",
+        "size": 761
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/documentation_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "144465a87f832e8af9f6c442ace38f6f62bde50d",
+        "sha256": "4c12bcbd55bedf802eb6f719e398773f9df2953f5ff2a9a5a4a76bdf13db4328",
+        "size": 1410
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "15b2e6f699ab99b8c8da81eecf30866f6b287003",
+        "sha256": "41e80a61c0a7d8b37a8491b9d0d209b54e6a869603e161ea3073d2d6304a7905",
+        "size": 1530
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "6d6b425dcdc9ffa9629c4abdf27d46a6e1cd13f7",
+        "sha256": "69f3f9628a6e2789bc7e58e9a257df1f06505c351f82b3699ad2b1fe58384d48",
+        "size": 7286
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b8ab5e24eb606a185f44dbc887bb1810855f6ffa",
+        "sha256": "a983fdf583d84f88dcc05a9c9459187f27f20e7a2aa470eee341a794d401a376",
+        "size": 3623
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "ce67a0ff88a1faf9ae2cc9b55d6b81bce9014541",
+        "sha256": "50d6a4323c667b09c522ff59bcb9a40f17b66c54185f5d3e3ec2c97447f1d12f",
+        "size": 33092
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/manifest_relocation_proposal.json"
+    },
+    {
+      "identity": {
+        "git_blob": "fe01f256fb272d288dc9bef8fbfcf528c3ddf630",
+        "sha256": "8361f2ebff245cf7fa0f54bc4b06dee2e1cb297cce6f638039311661d24b6bb7",
+        "size": 61456
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/migration_inventory.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3e4d47329053f0b169b6dafb39495c88483cf02f",
+        "sha256": "9d4a62e17a904f068f47ce35ff71bbb1ca1b30cf3b1153a30f7cb16173ce1415",
+        "size": 457
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "14e86df9a620bdfbec9bc24b115b85901636b866",
+        "sha256": "8290720134a70ee56e7bc007693732c9f0a7baabfba00ceee33f665e9044d91f",
+        "size": 21777
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/relocation_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "a5260aebf6a76dbd7d5afb0bbdc4266728f82377",
+        "sha256": "80d5f6903d735b8b4e17c807d1541caf86e1495b77d22b2beb92056e8abfaa44",
+        "size": 11695
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/relocation_verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "2d199d8b6a24a0dfaea2f50a9462e7505182deb1",
+        "sha256": "e63f0ba1d413924822950a0bfe2fb064b6b1a4187ff15068e084a40cbee39ff3",
+        "size": 66292
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/source_traceability.json"
+    },
+    {
+      "identity": {
+        "git_blob": "4d6142680ad650d9822531de342d2078b9905e01",
+        "sha256": "68b3e3b77020717a4da6956b4a8e0d0b5e3c9f9e30007340e545a2cb57ecfcf5",
+        "size": 2104
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/check_relocation_identity.py"
+    },
+    {
+      "identity": {
+        "git_blob": "b7cff2a6e1c84c268cb2fde18d249a9cffe2962d",
+        "sha256": "a2ea5e84173155ce5fc222ef2ebaa3961f4b289263660477c39b5b49c9ec7207",
+        "size": 6237
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/green.json"
+    },
+    {
+      "identity": {
+        "git_blob": "36bf369ebc316c4e12932d130fc9a09f1b393985",
+        "sha256": "ef6f9ad3388c5fcc80961b7cbeabe090d08d3e109357739930d33a0ade5a5a0a",
+        "size": 2393
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/package_authority_and_effects.py"
+    },
+    {
+      "identity": {
+        "git_blob": "663ad219de5cdb26d78bde8846c2e9f801e62492",
+        "sha256": "3f958e07ae1abfa909e0246716f5def615675bbf97bbcf0eb8f094f385664fd5",
+        "size": 6227
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/red.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7b7ddbccd46a3fa6058105114e2cf7bee4a2c239",
+        "sha256": "a94a08c5826324de208c91a5f0453a90fee5bc0d788a7395deed89a1a09903a8",
+        "size": 166
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/relocation_controls.json"
+    },
+    {
+      "identity": {
+        "git_blob": "3b5b054a238e09e09771fcb4fa1c9c08177c304e",
+        "sha256": "2c3a8f29aaf120fbbebea821c5569ce5b649379516883145efb90004c0f86320",
+        "size": 697
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/relocation_identity_resolution.py"
+    },
+    {
+      "identity": {
+        "git_blob": "3bb3455fbb1c0bc3b2da5ed43b154bf851dc47df",
+        "sha256": "de9c6018c1bb81f729f88088388a541e6187de5fb805bb2da8291db03a855eb9",
+        "size": 1573
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/tests/replay_package_authority_and_effects.py"
+    },
+    {
+      "identity": {
+        "git_blob": "a5b7b4f9dc54a096039485946ce1e4763c42c438",
+        "sha256": "d6ceba60d6f498bb00fbc024d699f867bcbbcb653f299190aec33012e8e24acb",
+        "size": 496
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D04-05/verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "cad07c9f879c9b0ff16546ffb31f69750189392d",
+        "sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+        "size": 240446
+      },
+      "path": "coordination/receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "e243a7768fcfad28632cbea7f4f98bfeecbdf9b4",
+        "sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+        "size": 208320
+      },
+      "path": "coordination/desktop_migration_map.json"
+    },
+    {
+      "identity": {
+        "git_blob": "95d8b9f9b61063285a88adae2238846f6c755175",
+        "sha256": "a41b960ba95e15603c535ad19062e9c9af80146b45a13c3a16528a66533b4619",
+        "size": 50366
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/admission_readiness.json"
+    },
+    {
+      "identity": {
+        "git_blob": "88ca806479792bd454df93e9c1d22ab00319ea6a",
+        "sha256": "937d9d18e55978b65c3ec446458168a8ea5dd1f07da249ed60075c09e9794b0e",
+        "size": 283
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/behavior_preservation.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a1ff7fd6e20be5cb125040fb329a7d4586d5b8a5",
+        "sha256": "528ce6d39713431c1d06435e4e5d1f2a6f8ac9368c5b676b7e05440c8b6a5b8b",
+        "size": 1219
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/check_consumer_resolution.py"
+    },
+    {
+      "identity": {
+        "git_blob": "fb69e6c73f08d92730c5ee217f6e9ce51b5d89ff",
+        "sha256": "0876d37e7957192759bd3119339b6cc7bd68b58a0bb0a4d388642d9e3354a473",
+        "size": 945
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/code_quality_review.json"
+    },
+    {
+      "identity": {
+        "git_blob": "ccccd591f651a6a5125424964699f9181a12740f",
+        "sha256": "02b354e888f0a9f4e19a97cbf37e94d19caa13b6827901ecd9fd3059cfaf955f",
+        "size": 1165
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/consumer_change_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "003d52da891b9bb84c10eb837870d794f3a46791",
+        "sha256": "62b6cea5bbff64d227df94e7cf4f600672a40d639c07469232fb04c2a0e52b9e",
+        "size": 21041
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/consumer_controls.json"
+    },
+    {
+      "identity": {
+        "git_blob": "9b09e837373d336bab0ef6a220bec7efdcf32bba",
+        "sha256": "db816270b5afed6ca03cb1d487e50938b8f9832205fe08aeed8c4cc4de296edf",
+        "size": 63183
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/consumer_fixtures.json"
+    },
+    {
+      "identity": {
+        "git_blob": "0692ec6bc0ad04168f0207639c8819c61445fe84",
+        "sha256": "292305a792b673424fba577254f0f393e8910ccb30dbdfb47b166741ac4f7aab",
+        "size": 1056
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/consumer_identity_resolution.py"
+    },
+    {
+      "identity": {
+        "git_blob": "a162b0c5fcb8c9b0f71ae0c3ce420ac3e0179283",
+        "sha256": "17f5f3e8691d8dddb3ea9a1953a3e25cae12d00b688678dba54f283952c92b53",
+        "size": 2388
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/consumer_qualification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "82168243325ebba0d4ed742402060ab382372fc7",
+        "sha256": "b75092cbe34de135915ccad61a12119cdfa25e76e841f4ff386500c47157a225",
+        "size": 396047
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/consumer_resolution.json"
+    },
+    {
+      "identity": {
+        "git_blob": "447e9c3493655b8ad155f29c25a3949bd6c1c732",
+        "sha256": "2e03f2cf419f2711875805047cf0973c81c717b82541740bfeb9e4226a0c7d38",
+        "size": 3611
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "49890eb99cd0c996db5057fbb43fc3a52725333e",
+        "sha256": "9fa5b76e05bdddf55483c7ae07742693e47833d8f11657c5cfba464cbd02e218",
+        "size": 773
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/documentation_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "b3317e1fd4f141a9fd4b33088bc99f79ab01f488",
+        "sha256": "dbb19a415b44f7b24b9b0c2986b965f1e60ed5db34ea5592b43c6fd0bc93e6b4",
+        "size": 1268
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7f71306c268f8ce76c72f25222f62adeb66e50d1",
+        "sha256": "a224888a9c35acf765b6e9e73663ebec727484e457f8d3119c3f988842e8e282",
+        "size": 1499
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "a5d7d0f64e9278e8534d9df342921dfa9d4639ce",
+        "sha256": "f2dffc0ddf8b57814a55eb37332204de7565b22ad012de9376be3e1dabd441ea",
+        "size": 978
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "f2f3ae2369ea4f5e068a482279776de4c79568f6",
+        "sha256": "05514c9a8fd9ab26d0888f369eb10ff47fdbdc7cfbf83560a04027d487920bd0",
+        "size": 3280
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7cd3be86742eedf8f8114e39c57402bda3458cad",
+        "sha256": "689cea8a36795f53f40c1cbb322d2956fe99bd94810015b661aadb1fe101352d",
+        "size": 52457
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/manifest_relocation_proposal.json"
+    },
+    {
+      "identity": {
+        "git_blob": "5ca91e91f02dee82791d8b9248fa8f99bd1d448f",
+        "sha256": "ba73d1c30336a50819dbbef260b1f9d86e24c8d06707bb0d292157e2c69d58c8",
+        "size": 80799
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/migration_inventory.json"
+    },
+    {
+      "identity": {
+        "git_blob": "6457190897d464229dbc3196451eb46a8e019462",
+        "sha256": "74bde62d9f5536d0454b7632f142e03529b8df0a42cb066a48787cee7cb22447",
+        "size": 223
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "1e3493de8c61e650f8e003bea8c7edd6976b9612",
+        "sha256": "507097b84d4eb641e46b80f22cbc364c25f11c6d77b399ece7adb76fc9080272",
+        "size": 430
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/relocation_verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b58c76394abdeadcb5bd76ec7b2437a28c91b460",
+        "sha256": "0f9cae5bb69631d61d827eb80391850f8e2b2b3a61f276b702229f9b02b42287",
+        "size": 9022
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0005/XPR-TSK-ASIS-D04-06/source_traceability.json"
+    },
+    {
+      "identity": {
+        "git_blob": "642d21e5013111fc627554d1ce04fd81374f3dfe",
+        "sha256": "84f9489a74f43c91be7ae4bf665a14a9a55c7ff2ae8aa8765da09b73985b3772",
+        "size": 407039
+      },
+      "path": "coordination/current_receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "e1476b3662f686b7d88f6a954f7cdc0535293454",
+        "sha256": "47ce6eb18fe97ec07dc9cdf81edbdb221a3d9db9a5708d143d3738ffde41a534",
+        "size": 37564
+      },
+      "path": "coordination/joint_relocation_review.json"
+    },
+    {
+      "identity": {
+        "git_blob": "8c2727c56a32d8e4b7064aa05516d5972b002e38",
+        "sha256": "531478cba51c951c1fc7b52ca7dc8e220fb4526aa89f8e9a605b945df5caa61e",
+        "size": 26557
+      },
+      "path": "coordination/joint_relocation_review.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "ae3c6b8047c29cbf6a3bd333c9bd2bed9b6ac7bb",
+        "sha256": "3c67b668b8b15da119c51897837cdaac9349e2247dbe07ad0a12d2e6da29cf2f",
+        "size": 148484
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/admission_readiness.json"
+    },
+    {
+      "identity": {
+        "git_blob": "08c3d2be77a3aee0f02bf10951e75ab4658bac18",
+        "sha256": "1a7fb65f094d9e2e3f6d150ec96607f9ff87208492932caa5f5b0468dcf777d2",
+        "size": 369
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/behavior_preservation.json"
+    },
+    {
+      "identity": {
+        "git_blob": "b581b3ed3d18439124112281079ccbfaa7483861",
+        "sha256": "46466545ae22bce21a67d3ac19d3537391dbc6fe199768b09951e4c0b4728d6e",
+        "size": 5135
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/check_import_resolution.py"
+    },
+    {
+      "identity": {
+        "git_blob": "9d4aa7bdcdc0d2ca34fefc4dc821e18c141e3b09",
+        "sha256": "bf3fbddb93c5ab4ae13cfd271cca7d39a5bb1117a9b8da35c097f9f888ce64be",
+        "size": 626
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/code_quality_review.json"
+    },
+    {
+      "identity": {
+        "git_blob": "aab6551385ba424b77e1b370b19982b77499daf5",
+        "sha256": "6e0b3925386849995c7a76b56dba292e9ddc26de965df87569c7b35c182aaac4",
+        "size": 1346
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/consumer_change_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "a8d044c6bce7dba258fea212bc516124f5c50ab9",
+        "sha256": "ff0c939f2c3ed9b89a996b66e5ff2173fccad755404d4f69277c70a8bf0e3ec5",
+        "size": 1607
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/consumer_import_origin.py"
+    },
+    {
+      "identity": {
+        "git_blob": "62fe72446733fe882ef5f6d2fab3f99c04eb7a66",
+        "sha256": "18193de5102eb8872a296dc4d7dc68f33bfc9359e643b38ea5dbf609eb04388e",
+        "size": 3837
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/consumer_qualification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "55f3ec1840a1bbc701637967b2dcebe4b26d9df5",
+        "sha256": "ff9d9134bb006709fd2c77775a9a473f843679ac277e5a452ee19936221dc519",
+        "size": 62604
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/consumer_resolution.json"
+    },
+    {
+      "identity": {
+        "git_blob": "0a6f4fcc4e6ae2b29f09e317ac3677500c8dc3d9",
+        "sha256": "d84c9cc8352204505152265ded317958b68ac5b3878947c4e2dbddba4898cca4",
+        "size": 3250
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/documentation-impact.json"
+    },
+    {
+      "identity": {
+        "git_blob": "d1f01b28c9936d0919b2e7183748a958ef8cc715",
+        "sha256": "2160340ea394c1d2c72ed4e49d1f748706aee9894cb66e479936a95bad5d7959",
+        "size": 832
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/documentation_proposal.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "56ab0687cd423d9299b4a6368519b55abac26b68",
+        "sha256": "97469b61b35706622438c8bf054fbf195ee53e9d728fa2499358aab182cec116",
+        "size": 843
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/evidence.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7510c9f30a4262b811ab07a4493e7963798dfc69",
+        "sha256": "927324f7bb5669101955f172f46b1d4e4f0437afbbbf0cfc066f4c5013520174",
+        "size": 1211
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/execution-state.json"
+    },
+    {
+      "identity": {
+        "git_blob": "6550cc842895da8932a85b09484f1884cfdf23a1",
+        "sha256": "31b9c58506eab33d5f87ab2161ab2897e44862b27f5d23bb1f80f89817c7b46d",
+        "size": 397
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/findings.json"
+    },
+    {
+      "identity": {
+        "git_blob": "f87df0fa827836b85c6cf557bcfd2a7d4783cde9",
+        "sha256": "5d3ccc01c62775e650e351768414f5925fdacffaa51cde486533de1603f93a39",
+        "size": 2191
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/import_fixtures.json"
+    },
+    {
+      "identity": {
+        "git_blob": "fc8a50cb415d9ed42a4fd1b0bfe188fbb600e576",
+        "sha256": "fb0db9bff6de57bb93dc4817606500c9cff8e7474670709088c2391abdd813ed",
+        "size": 3349
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/import_results.json"
+    },
+    {
+      "identity": {
+        "git_blob": "dca712cf4f2f56537fbb8944b5e07a28a5f97f78",
+        "sha256": "acc3ff75dcbfb58dfa227e21a2ce61a9c2f19cc314ef7611050154ee9a0fa95f",
+        "size": 3266
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/manifest.json"
+    },
+    {
+      "identity": {
+        "git_blob": "afe41a2a4717851450e3f247177395e12df11e6f",
+        "sha256": "15c78ce182c130e0d7640206b59b592cd80b38b02ec7a326316329de6694fce4",
+        "size": 179059
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/manifest_relocation_proposal.json"
+    },
+    {
+      "identity": {
+        "git_blob": "2d01475ff4a98ff2fb66846d9b8f73356f523c26",
+        "sha256": "2962489c82a87e5feca96de1b98ced70ba77231d0ae189fe7b3d35666bab743e",
+        "size": 80894
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/migration_inventory.json"
+    },
+    {
+      "identity": {
+        "git_blob": "7e706d09495b57661929b53d90501994921539f6",
+        "sha256": "0321acad319fabcb793317cbde0d558ac630bf4de2a55b8e848cbfda0fdbc071",
+        "size": 546
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/qualification.rst"
+    },
+    {
+      "identity": {
+        "git_blob": "021d8c4abeee45dd5f3bb79343cde7a44dd82a71",
+        "sha256": "b53d0b632035a84de5b6769242614aa4ef8555519053c692c5220e3ff10d637d",
+        "size": 526
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/relocation_verification.json"
+    },
+    {
+      "identity": {
+        "git_blob": "2e6d1b62d172b709068b90c6ad8bd102d4abe080",
+        "sha256": "b7f05f27984ea2badb6a574e725cd00d961af8a3b10619f91aa102fae3946700",
+        "size": 12891
+      },
+      "path": ".agents/workspace/installer-decompilation/runs/w02-as-is-0006/XPR-TSK-ASIS-D04-07/source_traceability.json"
+    },
+    {
+      "identity": {
+        "git_blob": "989d4ee35a81d50458cd795154e90d72f99afb64",
+        "sha256": "4b69a1ebf87d55d1f1bfa98fe6a8931ed5061752b60c5adcac4ed31b2325bdd2",
+        "size": 4400649
+      },
+      "path": "reference/xpr-coord-reference-w02-asis-0007.bundle"
+    },
+    {
+      "identity": {
+        "git_blob": "bd8daf15720eba88a9e89e3f097f9b017dce2da0",
+        "sha256": "03a330d0aa65bb53006e0e194f70a09aa71bf2fba256d797a61e4ca14295df80",
+        "size": 767181
+      },
+      "path": "coordination/desktop_admission_receipt.json"
+    },
+    {
+      "identity": {
+        "git_blob": "24befbcf75f121250d6e2f074710c92608f14c91",
+        "sha256": "12f9a808615aa3ad1688b6407465f53985bb39f2179f86b130fcf05f0fb682e2",
+        "size": 11375
+      },
+      "path": "coordination/desktop_admission_trial.diff"
+    },
+    {
+      "identity": {
+        "git_blob": "e01e8ddf0030f9026868a1d9925234358fdd2a76",
+        "sha256": "2213709446ce083d4ad8dd883de5e5516083dbc872a08fd066dc4bfa671c0c86",
+        "size": 373326
+      },
+      "path": "coordination/execution_register_snapshot.json"
+    }
+  ],
+  "parent": "a9ed9d56b14d9db5d7f7a7c616934b6ddee3a7df",
+  "previous_candidate_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+  "reference": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+  "relations": [
+    {
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+      "consumer_identity": {
+        "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+        "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "size": 1404
+      },
+      "destination_identity": {
+        "git_blob": "d97fa6c634bd01661484f09f06ce39602f341894",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984",
+        "size": 2791
+      },
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "source": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "source_identity": {
+        "git_blob": "d97fa6c634bd01661484f09f06ce39602f341894",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984",
+        "size": 2791
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0008/prepare_update.py",
+      "consumer_identity": {
+        "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+        "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+        "size": 2066
+      },
+      "destination_identity": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "source_identity": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0014/run_corrections.py",
+      "consumer_identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "destination_identity": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      },
+      "disposition": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "source_identity": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      }
+    },
+    {
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+      "consumer_identity": {
+        "git_blob": "5c784634611f311412daabb922a65f0bf8e0e3f0",
+        "sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb",
+        "size": 1315
+      },
+      "destination_identity": {
+        "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+        "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+        "size": 11234
+      },
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "source": "research/worker02/inc-0008/method-coverage-addendum.json",
+      "source_identity": {
+        "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+        "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+        "size": 11234
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0008/run_update.py",
+      "consumer_identity": {
+        "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+        "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+        "size": 3647
+      },
+      "destination_identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "source_identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0008/test_new_contracts.py",
+      "consumer_identity": {
+        "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+        "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+        "size": 5787
+      },
+      "destination_identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "source_identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0014/run_corrections.py",
+      "consumer_identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "destination_identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      },
+      "disposition": "EXECUTABLE_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "source_identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0008/test_new_contracts.py",
+      "consumer_identity": {
+        "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+        "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+        "size": 5787
+      },
+      "destination_identity": {
+        "git_blob": "e6eb3fe862753cedd8234ca162ead0cc2956005d",
+        "sha256": "e58d7fe06781dd69fcd715dcc936199b1a47150b214beb10c7955945502c5845",
+        "size": 2391
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "source": "research/worker02/inc-0008/prepare_update.py",
+      "source_identity": {
+        "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+        "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+        "size": 2066
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0014/InstallerDirected.cs",
+      "source_identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0014/InstallerDirected-compile.log",
+      "consumer_identity": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "destination_identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      },
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "source": "research/worker02/inc-0014/InstallerDirected.cs",
+      "source_identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0014/MutexProbe.cs",
+      "source_identity": {
+        "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401
+      }
+    },
+    {
+      "consumer": "doc/architecture/desktop-delta.rst",
+      "consumer_identity": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "destination_identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "disposition": "ACTIVE_DOCUMENT_LOCATOR_PROPOSED",
+      "source": "research/worker02/inc-0014/fixture-measurements.json",
+      "source_identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0014/green/BridgeDirected.cs",
+      "source_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "source_identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+      "consumer_identity": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "destination_identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      },
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "source_identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0014/replay_msbuild.py",
+      "consumer_identity": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "destination_identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "disposition": "OUTPUT_EFFECT_RESERVED",
+      "source": "research/worker02/inc-0014/msbuild-results.json",
+      "source_identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0014/red/BridgeDirected.cs",
+      "source_identity": {
+        "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "source_identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+      "consumer_identity": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "destination_identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      },
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "source_identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "source_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      }
+    },
+    {
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "destination_identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "source_identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      }
+    },
+    {
+      "consumer": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "consumer_identity": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "destination_identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      },
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "source_identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      }
+    }
+  ],
+  "tree": "b11861ad1097d02dc63f66d93e38e644ee389a8a",
+  "unit": "D04"
+}

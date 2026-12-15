@@ -1,0 +1,71 @@
+{
+  "base_revision": "a9ed9d56b14d9db5d7f7a7c616934b6ddee3a7df",
+  "entries": [
+    {
+      "path": "admission_readiness.json",
+      "sha256": "9451b77b0b573f995869f5e3fd5c1c06484b582dcf099448570bf6e5297c6db7",
+      "size": 704
+    },
+    {
+      "path": "code_quality_review.json",
+      "sha256": "bed75b3538232bdb64a3f95562bae1aa2f299d026842bc1d5efd6bbd8552a2ff",
+      "size": 4557
+    },
+    {
+      "path": "consumer_change_proposal.diff",
+      "sha256": "432b240c891be444f0e3256d8daa3281ac0e61a0b867da1253ad5e2cc75c668f",
+      "size": 2873
+    },
+    {
+      "path": "documentation-impact.json",
+      "sha256": "fc4a23b25dade15b3852712b065ac0435222b2e9e284437393b47ea3e45f12e3",
+      "size": 4019
+    },
+    {
+      "path": "documentation_proposal.diff",
+      "sha256": "db59310d7be61a06fbdaf9e80b107d5a5cff9e63608c857808239779ba0c7650",
+      "size": 1281
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "b5860aa15452fb23ffaafe0fc6b3c17b0dfdd653a134903f4e253b8c0103da5a",
+      "size": 4249
+    },
+    {
+      "path": "execution-state.json",
+      "sha256": "5400064e8abb0f60669e7651aae3ddda4a93bae7aa5742d2d12ed1cde83c042e",
+      "size": 1230
+    },
+    {
+      "path": "findings.json",
+      "sha256": "68155fe0ca6f4ac32fe00b809c2ca6e3a9fd9b0e20f6ed11311ccc69b7d330f4",
+      "size": 4505
+    },
+    {
+      "path": "manifest_locator_dispositions.json",
+      "sha256": "93aff9785f1669b09b8a0339354b294e10753b452ee193513f213023730e33ed",
+      "size": 151897
+    },
+    {
+      "path": "manifest_locator_proposal.json",
+      "sha256": "dfe700704f06a592db9c68a0446e491c66b3be109068b7c79e9658e378b6fd84",
+      "size": 163773
+    },
+    {
+      "path": "qualification.rst",
+      "sha256": "5c641a3688f9a936682aa88f4c96a69b6d7c804d45dd1a26d7da0cc5660195b2",
+      "size": 817
+    },
+    {
+      "path": "residual_consumer_dispositions.json",
+      "sha256": "fde09b1387d7ae367045bc60586efa0d962dc2206611f6a10502c5ae7811a3ea",
+      "size": 53534
+    },
+    {
+      "path": "source_traceability.json",
+      "sha256": "78642bfe42c311895d50c3abcfabd38418a337d3aa55a5bc4ec71bed77bd7830",
+      "size": 43403
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D03-08"
+}

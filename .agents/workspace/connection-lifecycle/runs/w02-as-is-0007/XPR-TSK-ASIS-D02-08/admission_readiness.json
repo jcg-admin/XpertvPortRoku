@@ -1,0 +1,23 @@
+{
+  "assigned_paths_preserved": 42,
+  "candidate_dossiers_recreated": 0,
+  "coordination_only": true,
+  "decision_dossiers": 11,
+  "global_disposition_preserved": {
+    "already_relocated": 60,
+    "assigned": 229,
+    "blocked": 182,
+    "candidate": 33,
+    "historical_retained": 43,
+    "private_only": 132,
+    "retained": 14
+  },
+  "previous_identity": {
+    "git_blob": "e1125dc84fb5d1db55cc69a99d6e256ff58371cd",
+    "sha256": "def708675f325409092460409e90b6ed15686fdc319a02b8f1a6720815b7d30a",
+    "size": 91111
+  },
+  "previous_product": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0006/XPR-TSK-ASIS-D02-07/admission_readiness.json",
+  "retirement_authorized": false,
+  "unit": "D02"
+}

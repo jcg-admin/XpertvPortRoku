@@ -1,0 +1,3414 @@
+{
+  "counts": {
+    "ACTIVE_DOCUMENT_LOCATOR_PROPOSED": 4,
+    "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED": 4,
+    "FROZEN_PROVENANCE_COMMENT_PRESERVED": 1,
+    "FROZEN_REFERENCE_PRESERVED": 22,
+    "QUALIFIED_GUARD_RUNTIME_RESERVED": 5,
+    "RETAINED_POLICY_REFERENCE_VERIFIED": 2
+  },
+  "decision_dossiers": 11,
+  "new_dynamic_closure_claims": 0,
+  "relations": [
+    {
+      "consumer_current_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 53,
+          "text": "    \"global\": \"bootstrap.log (missing strace)\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+        "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "current_consumer_identity": {
+          "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+          "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+          "size": 1498
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/bootstrap.log"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "ba55fb6101f8ee5b8d15679d55254480a3356098",
+          "sha256": "a331ef3923565f0f00b428fe8d7bba4a13f55b25a233b054540cde8678683432",
+          "size": 13
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "ba55fb6101f8ee5b8d15679d55254480a3356098",
+          "sha256": "a331ef3923565f0f00b428fe8d7bba4a13f55b25a233b054540cde8678683432",
+          "size": 13
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bootstrap.log",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/bootstrap.log",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "2fe6cc28207b3397f34e02cb31e44a3ffd5eb40b",
+        "sha256": "b88b6c21cc818881ca6e5f34d0e38fa090f31fb1e4f4d447b73fea864dce2ec5",
+        "size": 1538
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "2fe6cc28207b3397f34e02cb31e44a3ffd5eb40b",
+        "sha256": "b88b6c21cc818881ca6e5f34d0e38fa090f31fb1e4f4d447b73fea864dce2ec5",
+        "size": 1538
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/qualification.rst",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 12,
+          "text": "Evidencia: ``research/runs/worker02/inc-0001/bridge_audio_resources.json`` (archivo completo)"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/qualification.rst",
+        "consumer_sha256": "b88b6c21cc818881ca6e5f34d0e38fa090f31fb1e4f4d447b73fea864dce2ec5",
+        "current_consumer_identity": {
+          "git_blob": "2fe6cc28207b3397f34e02cb31e44a3ffd5eb40b",
+          "sha256": "b88b6c21cc818881ca6e5f34d0e38fa090f31fb1e4f4d447b73fea864dce2ec5",
+          "size": 1538
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          12
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/bridge_audio_resources.json"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "6d0ca32d6390909b281be7056b1c2ac3b04bebcf",
+          "sha256": "b53c4104685cfb4268152c61cd4f8d7e5f8d4feef41c42860e583fbf5f4c602e",
+          "size": 2728
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "6d0ca32d6390909b281be7056b1c2ac3b04bebcf",
+          "sha256": "b53c4104685cfb4268152c61cd4f8d7e5f8d4feef41c42860e583fbf5f4c602e",
+          "size": 2728
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_audio_resources.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/bridge_audio_resources.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "baf9efd49f7b6dbb147dd5c931e71e3e712e9b09",
+        "sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+        "size": 681
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "baf9efd49f7b6dbb147dd5c931e71e3e712e9b09",
+        "sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+        "size": 681
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 6,
+          "text": " ``research/runs/worker02/inc-0001/bridge_session.json``."
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+        "consumer_sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+        "current_consumer_identity": {
+          "git_blob": "baf9efd49f7b6dbb147dd5c931e71e3e712e9b09",
+          "sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+          "size": 681
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          6
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/bridge_session.json"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "f01d01b6302c5c8562c4cc797958bbc4dca7df1d",
+          "sha256": "9d6cb4c740534c8d399cdf04b6102bf4e9ab8a58d039d36ed688f2e187f6edd3",
+          "size": 655
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "f01d01b6302c5c8562c4cc797958bbc4dca7df1d",
+          "sha256": "9d6cb4c740534c8d399cdf04b6102bf4e9ab8a58d039d36ed688f2e187f6edd3",
+          "size": 655
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/bridge_session.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "471561dbd6ac6107ce2813e79eb2fe9f536a0dc3",
+        "sha256": "1c22aabd0f79de35dea9059d9050b491b19f895e5c65639f65135561722af3c2",
+        "size": 21945
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": true,
+      "consumer_previous_identity_verified": {
+        "git_blob": "394371962b53894ef399aca8020692b195f27bbf",
+        "sha256": "2e4ef28dc43dca49866acf87c9d6048038c30f1b79ccd301a56269fb31b5bad6",
+        "size": 21329
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": "doc/architecture/session-race.rst",
+      "decision_required": null,
+      "disposition": "ACTIVE_DOCUMENT_LOCATOR_PROPOSED",
+      "evidence_sites": [
+        {
+          "line": 221,
+          "text": "``research/runs/worker02/inc-0001/bridge_session.json``."
+        }
+      ],
+      "execution_performed": false,
+      "material_proposal": {
+        "owner_unit": "D02",
+        "path": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/documentation_proposal.diff",
+        "sha256": "e8c997f9dbe27e7b044f626dee1374b45ce2488f727342554f5a6156cd7428da"
+      },
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "doc/architecture/session-race.rst",
+        "consumer_sha256": "e1e254fb22e009399ffabfbdab862790cb5b310ade36af062d1bcb52f2e17af1",
+        "current_consumer_identity": {
+          "git_blob": "394371962b53894ef399aca8020692b195f27bbf",
+          "sha256": "2e4ef28dc43dca49866acf87c9d6048038c30f1b79ccd301a56269fb31b5bad6",
+          "size": 21329
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          221
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/bridge_session.json"
+      },
+      "reason": "Referencia explícita en documentación común; conservar texto histórico y añadir localizador de candidato separado.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "f01d01b6302c5c8562c4cc797958bbc4dca7df1d",
+          "sha256": "9d6cb4c740534c8d399cdf04b6102bf4e9ab8a58d039d36ed688f2e187f6edd3",
+          "size": 655
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "f01d01b6302c5c8562c4cc797958bbc4dca7df1d",
+          "sha256": "9d6cb4c740534c8d399cdf04b6102bf4e9ab8a58d039d36ed688f2e187f6edd3",
+          "size": 655
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/bridge_session.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 13,
+          "text": "      \"log\": \"contract-tests-red.log\""
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/verification-results.json",
+        "consumer_sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "current_consumer_identity": {
+          "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+          "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+          "size": 1378
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/contract-tests-red.log"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "86c642baa62c7a46e824f66329fa8e033b53a8d3",
+          "sha256": "3eb4ad29c8624d382b73bd9044b001e61ff71923c1f20a5924d5e2a9fc7e922f",
+          "size": 1735
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "86c642baa62c7a46e824f66329fa8e033b53a8d3",
+          "sha256": "3eb4ad29c8624d382b73bd9044b001e61ff71923c1f20a5924d5e2a9fc7e922f",
+          "size": 1735
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests-red.log",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/contract-tests-red.log",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 19,
+          "text": "      \"log\": \"contract-tests.log\""
+        },
+        {
+          "line": 25,
+          "text": "      \"log\": \"contract-tests.log\""
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/verification-results.json",
+        "consumer_sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "current_consumer_identity": {
+          "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+          "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+          "size": 1378
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/contract-tests.log"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "a7fb37f131b39090c3bc49dd7637c5343f5eeda2",
+          "sha256": "47029e71baae748f4c42078a95c13fb4572b7c002a87dce9a5dd5424337e898d",
+          "size": 1172
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "a7fb37f131b39090c3bc49dd7637c5343f5eeda2",
+          "sha256": "47029e71baae748f4c42078a95c13fb4572b7c002a87dce9a5dd5424337e898d",
+          "size": 1172
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests.log",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/contract-tests.log",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 55,
+          "text": "    \"dotnet\": \"dotnet.log / dotnet.exit (DNS)\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+        "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "current_consumer_identity": {
+          "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+          "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+          "size": 1498
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/dotnet.exit"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "1e8b314962144c26d5e0e50fd29d2ca327864913",
+          "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+          "size": 2
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "1e8b314962144c26d5e0e50fd29d2ca327864913",
+          "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+          "size": 2
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.exit",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/dotnet.exit",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 55,
+          "text": "    \"dotnet\": \"dotnet.log / dotnet.exit (DNS)\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+        "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "current_consumer_identity": {
+          "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+          "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+          "size": 1498
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/dotnet.log"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "cfa55e4140f005efdc039d6750ecba88ae5445d1",
+          "sha256": "bd379782f9c986d40c4de419c3b087ffeb0657bdd31787b399693b0b2e001ca7",
+          "size": 299
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "cfa55e4140f005efdc039d6750ecba88ae5445d1",
+          "sha256": "bd379782f9c986d40c4de419c3b087ffeb0657bdd31787b399693b0b2e001ca7",
+          "size": 299
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.log",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/dotnet.log",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "7ca90368d307cfacc9629049ab4f1c2210ed7619",
+        "sha256": "a5d99f4a7329aef48b93b3b09c5d1e3e9d09a7a535d63d361b6d0ad3a1cc8845",
+        "size": 1887
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "7ca90368d307cfacc9629049ab4f1c2210ed7619",
+        "sha256": "a5d99f4a7329aef48b93b3b09c5d1e3e9d09a7a535d63d361b6d0ad3a1cc8845",
+        "size": 1887
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/resource_ownership.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 53,
+          "text": "  \"evidence_class\": \"source inspection and historical references; actual Linux child check separately in ffmpeg-child.json\""
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/resource_ownership.json",
+        "consumer_sha256": "a5d99f4a7329aef48b93b3b09c5d1e3e9d09a7a535d63d361b6d0ad3a1cc8845",
+        "current_consumer_identity": {
+          "git_blob": "7ca90368d307cfacc9629049ab4f1c2210ed7619",
+          "sha256": "a5d99f4a7329aef48b93b3b09c5d1e3e9d09a7a535d63d361b6d0ad3a1cc8845",
+          "size": 1887
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/ffmpeg-child.json"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "617a1a2af061d35e88a9f675867e82892ecbef43",
+          "sha256": "cb420f28bff62d0745f8c6b4996123758f408332be44a441bb40eea03da93888",
+          "size": 141
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "617a1a2af061d35e88a9f675867e82892ecbef43",
+          "sha256": "cb420f28bff62d0745f8c6b4996123758f408332be44a441bb40eea03da93888",
+          "size": 141
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/ffmpeg-child.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/ffmpeg-child.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 30,
+          "text": "      \"log\": \"git-tests.log\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/verification-results.json",
+        "consumer_sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "current_consumer_identity": {
+          "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+          "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+          "size": 1378
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/git-tests.log"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "fe3582e068313a414a0068ef9ac5dc231d2805de",
+          "sha256": "d71b0d065275014423615518914070d08d8e4987f23a5ce2f13b61a4978a39e2",
+          "size": 357
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "fe3582e068313a414a0068ef9ac5dc231d2805de",
+          "sha256": "d71b0d065275014423615518914070d08d8e4987f23a5ce2f13b61a4978a39e2",
+          "size": 357
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/git-tests.log",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/git-tests.log",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "368db97698d4e8f9f705991363650bed76e979c4",
+        "sha256": "f18aaea41a0122a5dc79be821f15ab08508ecb5ed4ca2ba3e3c32c8357172087",
+        "size": 1228
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "368db97698d4e8f9f705991363650bed76e979c4",
+        "sha256": "f18aaea41a0122a5dc79be821f15ab08508ecb5ed4ca2ba3e3c32c8357172087",
+        "size": 1228
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/qualification.rst",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 12,
+          "text": "Evidencia: ``research/runs/exec04/semantics.json`` (archivo completo), ``research/runs/exec05/desktop.json`` (archivo completo), ``research/runs/worker02/inc-0001/method_contracts.json`` (archivo completo), ``research/worker02/inc-0006/method-coverage.json`` (archivo completo)"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/qualification.rst",
+        "consumer_sha256": "f18aaea41a0122a5dc79be821f15ab08508ecb5ed4ca2ba3e3c32c8357172087",
+        "current_consumer_identity": {
+          "git_blob": "368db97698d4e8f9f705991363650bed76e979c4",
+          "sha256": "f18aaea41a0122a5dc79be821f15ab08508ecb5ed4ca2ba3e3c32c8357172087",
+          "size": 1228
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          12
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/method_contracts.json"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/method_contracts.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "932a76bb665c6f49ef9840508c0176a830908a7a",
+        "sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+        "size": 6813
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "932a76bb665c6f49ef9840508c0176a830908a7a",
+        "sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+        "size": 6813
+      },
+      "consumer_prior_variant_identity": {
+        "git_blob": "cffcdbd9edc7043af936158d9a65c375f9308b11",
+        "sha256": "e18b579e658db5bb4d0081b91d53d42c42955861ac8d2ead3e3c2a2d2ebe4a7d",
+        "size": 7033
+      },
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "932a76bb665c6f49ef9840508c0176a830908a7a",
+          "sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+          "size": 6813
+        },
+        "consumer_variant_identity": {
+          "git_blob": "cffcdbd9edc7043af936158d9a65c375f9308b11",
+          "sha256": "e18b579e658db5bb4d0081b91d53d42c42955861ac8d2ead3e3c2a2d2ebe4a7d",
+          "size": 7033
+        },
+        "dependency_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "evidence_sites": [
+          {
+            "line": 55,
+            "text": "    p = json.loads((ROOT/'research/runs/worker02/inc-0001/method_contracts.json').read_bytes())"
+          },
+          {
+            "line": 73,
+            "text": "                    parent_evidence='research/runs/worker02/inc-0001/method_contracts.json',"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "operation": "Verificar en un medio autorizado el vínculo .agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py -> research/runs/worker02/inc-0001/method_contracts.json; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "hashlib.sha256(p.read_bytes()).hexdigest",
+            "line": 45
+          },
+          {
+            "call": "p.read_bytes",
+            "line": 45
+          },
+          {
+            "call": "json.loads",
+            "line": 53
+          },
+          {
+            "call": "args.assignment.read_bytes",
+            "line": 53
+          },
+          {
+            "call": "json.loads",
+            "line": 54
+          },
+          {
+            "call": "args.disposition.read_bytes",
+            "line": 54
+          },
+          {
+            "call": "json.loads",
+            "line": 55
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_bytes",
+            "line": 55
+          },
+          {
+            "call": "(HERE / 'method-priority-results.json').write_text",
+            "line": 95
+          }
+        ]
+      },
+      "disposition": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 55,
+          "text": "    p = json.loads((ROOT/'research/runs/worker02/inc-0001/method_contracts.json').read_bytes())"
+        },
+        {
+          "line": 73,
+          "text": "                    parent_evidence='research/runs/worker02/inc-0001/method_contracts.json',"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+        "consumer": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+        "consumer_sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+        "current_consumer_identity": {
+          "git_blob": "932a76bb665c6f49ef9840508c0176a830908a7a",
+          "sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+          "size": 6813
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          55,
+          73
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path",
+          "explicit_dependency"
+        ],
+        "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+        "source": "research/runs/worker02/inc-0001/method_contracts.json"
+      },
+      "reason": "Variante anterior materializada y adjudicada; identidad del localizador verificada. No se repite su campaña ni se carga el consumidor.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/method_contracts.json",
+        "variant": false
+      },
+      "variant_evidence_sites": [
+        {
+          "line": 63,
+          "text": "        'desktop-baseline-inc-0001/method_contracts.json'"
+        },
+        {
+          "line": 82,
+          "text": "                    parent_evidence='research/runs/worker02/inc-0001/method_contracts.json',"
+        }
+      ]
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": "doc/architecture/desktop-delta.rst",
+      "decision_required": null,
+      "disposition": "ACTIVE_DOCUMENT_LOCATOR_PROPOSED",
+      "evidence_sites": [
+        {
+          "line": 114,
+          "text": "preservan en ``research/runs/worker02/inc-0001/method_contracts.json``."
+        }
+      ],
+      "execution_performed": false,
+      "material_proposal": {
+        "owner_unit": "D01",
+        "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/documentation_proposal.diff",
+        "sha256": "22969a8aee7e3f89eb5157966e1ede6fd8320360253e3711b6821797d38ce919"
+      },
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "doc/architecture/desktop-delta.rst",
+        "consumer_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "current_consumer_identity": {
+          "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+          "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+          "size": 26517
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          114
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/method_contracts.json"
+      },
+      "reason": "Referencia explícita en documentación común; conservar texto histórico y añadir localizador de candidato separado.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/method_contracts.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "119f0ea0f3f706c2f7b42367bc7cc9220d27e2e9",
+        "sha256": "674566e98e925f8ac91ee6c262d534fe8b35155a5e85129369ad910a24fef268",
+        "size": 4361
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "119f0ea0f3f706c2f7b42367bc7cc9220d27e2e9",
+        "sha256": "674566e98e925f8ac91ee6c262d534fe8b35155a5e85129369ad910a24fef268",
+        "size": 4361
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/flow_inventory.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 238,
+          "text": "  \"method_graph\": \"method_contracts.json: callers, calls, fields, exceptions, conditions\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/flow_inventory.json",
+        "consumer_sha256": "674566e98e925f8ac91ee6c262d534fe8b35155a5e85129369ad910a24fef268",
+        "current_consumer_identity": {
+          "git_blob": "119f0ea0f3f706c2f7b42367bc7cc9220d27e2e9",
+          "sha256": "674566e98e925f8ac91ee6c262d534fe8b35155a5e85129369ad910a24fef268",
+          "size": 4361
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/method_contracts.json"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/method_contracts.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "consumer_prior_variant_identity": {
+        "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+        "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+        "size": 5277
+      },
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "evidence_sites": [
+          {
+            "line": 21,
+            "text": "        rows = json.loads((ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text())['rows']"
+          }
+        ],
+        "localizer": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/runs/worker02/inc-0001/method_contracts.json; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "disposition": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 21,
+          "text": "        rows = json.loads((ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text())['rows']"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+        "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+        "consumer_sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "current_consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          21
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path",
+          "explicit_dependency",
+          "relative_path"
+        ],
+        "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+        "source": "research/runs/worker02/inc-0001/method_contracts.json"
+      },
+      "reason": "Variante anterior materializada y adjudicada; identidad del localizador verificada. No se repite su campaña ni se carga el consumidor.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+          "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+          "size": 473595
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/method_contracts.json",
+        "variant": false
+      },
+      "variant_evidence_sites": [
+        {
+          "line": 81,
+          "text": "        'desktop-baseline-inc-0001/method_contracts.json'"
+        }
+      ]
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 56,
+          "text": "    \"analysis\": \"pip.log / pip.exit (packages unavailable)\""
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+        "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "current_consumer_identity": {
+          "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+          "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+          "size": 1498
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/pip.exit"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "size": 2
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+          "size": 2
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.exit",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/pip.exit",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 56,
+          "text": "    \"analysis\": \"pip.log / pip.exit (packages unavailable)\""
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+        "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "current_consumer_identity": {
+          "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+          "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+          "size": 1498
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/pip.log"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "39c3c6433b479103a7d8fcfaf72009899e36f99a",
+          "sha256": "782509d7c1b52107a0e713b32d099e9b37f1c12097cf81d82b7899696ec902e1",
+          "size": 419
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "39c3c6433b479103a7d8fcfaf72009899e36f99a",
+          "sha256": "782509d7c1b52107a0e713b32d099e9b37f1c12097cf81d82b7899696ec902e1",
+          "size": 419
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.log",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/pip.log",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 54,
+          "text": "    \"uv\": \"uv.log / uv.exit (DNS, Python 3.12)\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+        "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "current_consumer_identity": {
+          "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+          "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+          "size": 1498
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/uv.exit"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+          "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+          "size": 2
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+          "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+          "size": 2
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.exit",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/uv.exit",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 54,
+          "text": "    \"uv\": \"uv.log / uv.exit (DNS, Python 3.12)\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+        "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "current_consumer_identity": {
+          "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+          "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+          "size": 1498
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/runs/worker02/inc-0001/uv.log"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "16a4acbd44ca79d92c3923dd9acc977db6dee338",
+          "sha256": "ab79380c6b33aa6bc0224385c8655d57c9618212608a27ecb464de9c2d09025a",
+          "size": 584
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "16a4acbd44ca79d92c3923dd9acc977db6dee338",
+          "sha256": "ab79380c6b33aa6bc0224385c8655d57c9618212608a27ecb464de9c2d09025a",
+          "size": 584
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.log",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/runs/worker02/inc-0001/uv.log",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/tools/workspace.py",
+      "decision_required": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "localizer": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "evidence_sites": [
+        {
+          "line": 31,
+          "text": "    \"research/worker02/inc-0012/NativeCallbackProbe.cs\": \"256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+        "consumer": ".agents/tools/workspace.py",
+        "consumer_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "current_consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          31
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+        "source": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+      },
+      "reason": "Clave exacta y SHA-256 de la tabla REVIEWED. No es permiso de migración ni requiere ejecutar la política candidata. No modificar política.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "original_mode": "100644",
+        "proposed_destination": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "retained": true,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+        "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "size": 1404
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+        "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "size": 1404
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 12,
+          "text": "Evidencia: ``research/worker02/inc-0017/native-obligations.json`` (archivo completo), ``research/worker02/inc-0006/NativeLifecycleProbe.cs`` (archivo completo), ``research/worker02/inc-0008/NativeOwnerProbe.cs`` (archivo completo), ``research/worker02/inc-0011/NativeListenerProbe.cs`` (archivo completo), ``research/worker02/inc-0012/NativeCallbackProbe.cs`` (archivo completo), ``research/worker02/inc-0012/NativeEntryProbe.cs`` (archivo completo)"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+        "consumer_sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "current_consumer_identity": {
+          "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+          "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+          "size": 1404
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          12
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "original_mode": "100644",
+        "proposed_destination": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "retained": true,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+        "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "size": 3175
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+        "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "size": 3175
+      },
+      "consumer_prior_variant_identity": {
+        "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+        "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+        "size": 4755
+      },
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "consumer_variant_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "dependency_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "evidence_sites": [
+          {
+            "line": 36,
+            "text": "        ('XuperTvBridge.cs', SOURCE, [(OLD,NEW),(QUEUE,OBSERVE)], 'NativeCallbackProbe.cs'),"
+          }
+        ],
+        "localizer": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/prepare_callbacks.py -> research/worker02/inc-0012/NativeCallbackProbe.cs; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "'/* fixture: no lectura de configuración local */'.encode",
+            "line": 21
+          },
+          {
+            "call": "dest.mkdir",
+            "line": 29
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 38
+          },
+          {
+            "call": "(dest / filename).write_bytes",
+            "line": 44
+          },
+          {
+            "call": "(HERE / harness).read_bytes",
+            "line": 45
+          },
+          {
+            "call": "(dest / harness).write_bytes",
+            "line": 46
+          },
+          {
+            "call": "archive.writestr",
+            "line": 53
+          },
+          {
+            "call": "resource.read_bytes",
+            "line": 55
+          }
+        ]
+      },
+      "disposition": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 36,
+          "text": "        ('XuperTvBridge.cs', SOURCE, [(OLD,NEW),(QUEUE,OBSERVE)], 'NativeCallbackProbe.cs'),"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+        "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+        "consumer_sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "current_consumer_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "explicit_dependency",
+          "relative_path"
+        ],
+        "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+        "source": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+      },
+      "reason": "Variante anterior materializada y adjudicada; identidad del localizador verificada. No se repite su campaña ni se carga el consumidor.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "original_mode": "100644",
+        "proposed_destination": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "retained": true,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "variant": false
+      },
+      "variant_evidence_sites": [
+        {
+          "line": 75,
+          "text": "        ('XuperTvBridge.cs', SOURCE, [(OLD,NEW),(QUEUE,OBSERVE)], 'NativeCallbackProbe.cs'),"
+        }
+      ]
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/tools/workspace.py",
+      "decision_required": {
+        "authorization": "Dirección/Coordinación: autorización específica BLD07.",
+        "closure_evidence": "Política activa adjudicada, identidad de origen y destino y verificación independiente.",
+        "consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "dependency_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "localizer": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "operation": "Adjudicar por identidad el eventual cambio de ruta de la excepción BLD07.",
+        "risk": "Cambio de alcance de política de publicación."
+      },
+      "disposition": "RETAINED_POLICY_REFERENCE_VERIFIED",
+      "evidence_sites": [
+        {
+          "line": 32,
+          "text": "    \"research/worker02/inc-0012/NativeEntryProbe.cs\": \"e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed\","
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+        "consumer": ".agents/tools/workspace.py",
+        "consumer_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "current_consumer_identity": {
+          "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+          "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+          "size": 18653
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          32
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+        "source": "research/worker02/inc-0012/NativeEntryProbe.cs"
+      },
+      "reason": "Clave exacta y SHA-256 de la tabla REVIEWED. No es permiso de migración ni requiere ejecutar la política candidata. No modificar política.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "original_mode": "100644",
+        "proposed_destination": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "retained": true,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+        "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "size": 1404
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+        "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "size": 1404
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 12,
+          "text": "Evidencia: ``research/worker02/inc-0017/native-obligations.json`` (archivo completo), ``research/worker02/inc-0006/NativeLifecycleProbe.cs`` (archivo completo), ``research/worker02/inc-0008/NativeOwnerProbe.cs`` (archivo completo), ``research/worker02/inc-0011/NativeListenerProbe.cs`` (archivo completo), ``research/worker02/inc-0012/NativeCallbackProbe.cs`` (archivo completo), ``research/worker02/inc-0012/NativeEntryProbe.cs`` (archivo completo)"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+        "consumer_sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "current_consumer_identity": {
+          "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+          "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+          "size": 1404
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          12
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/NativeEntryProbe.cs"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "original_mode": "100644",
+        "proposed_destination": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "retained": true,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+        "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "size": 3175
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+        "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "size": 3175
+      },
+      "consumer_prior_variant_identity": {
+        "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+        "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+        "size": 4755
+      },
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "consumer_variant_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "dependency_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "evidence_sites": [
+          {
+            "line": 37,
+            "text": "        ('XuperTvInstaller.cs', INSTALLER, [(LOAD,SKIP_LOAD),(SHOWN,CONTROL)], 'NativeEntryProbe.cs')]:"
+          }
+        ],
+        "localizer": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/prepare_callbacks.py -> research/worker02/inc-0012/NativeEntryProbe.cs; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "'/* fixture: no lectura de configuración local */'.encode",
+            "line": 21
+          },
+          {
+            "call": "dest.mkdir",
+            "line": 29
+          },
+          {
+            "call": "subprocess.check_output",
+            "line": 38
+          },
+          {
+            "call": "(dest / filename).write_bytes",
+            "line": 44
+          },
+          {
+            "call": "(HERE / harness).read_bytes",
+            "line": 45
+          },
+          {
+            "call": "(dest / harness).write_bytes",
+            "line": 46
+          },
+          {
+            "call": "archive.writestr",
+            "line": 53
+          },
+          {
+            "call": "resource.read_bytes",
+            "line": 55
+          }
+        ]
+      },
+      "disposition": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 37,
+          "text": "        ('XuperTvInstaller.cs', INSTALLER, [(LOAD,SKIP_LOAD),(SHOWN,CONTROL)], 'NativeEntryProbe.cs')]:"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+        "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+        "consumer_sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "current_consumer_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "explicit_dependency",
+          "relative_path"
+        ],
+        "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+        "source": "research/worker02/inc-0012/NativeEntryProbe.cs"
+      },
+      "reason": "Variante anterior materializada y adjudicada; identidad del localizador verificada. No se repite su campaña ni se carga el consumidor.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+          "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+          "size": 2031
+        },
+        "original_mode": "100644",
+        "proposed_destination": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "retained": true,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/NativeEntryProbe.cs",
+        "variant": false
+      },
+      "variant_evidence_sites": [
+        {
+          "line": 76,
+          "text": "        ('XuperTvInstaller.cs', INSTALLER, [(LOAD,SKIP_LOAD),(SHOWN,CONTROL)], 'NativeEntryProbe.cs')]:"
+        }
+      ]
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/native-contracts.rst",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 11,
+          "text": "``callback-generation.json``. Registrar identidades de entradas, SDK,"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/worker02/inc-0012/native-contracts.rst",
+        "consumer_sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "current_consumer_identity": {
+          "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+          "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+          "size": 3645
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/callback-generation.json"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "b01a0a456c2a40a2da42e58fe0134fe50624feea",
+          "sha256": "ccf56902d7b4ca622b50d24b92430d0b68f5eaaa72cc5309d8c62cf76b54f6a6",
+          "size": 2225
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "b01a0a456c2a40a2da42e58fe0134fe50624feea",
+          "sha256": "ccf56902d7b4ca622b50d24b92430d0b68f5eaaa72cc5309d8c62cf76b54f6a6",
+          "size": 2225
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/callback-generation.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/callback-generation.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "consumer_prior_variant_identity": {
+        "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+        "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+        "size": 5277
+      },
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "b01a0a456c2a40a2da42e58fe0134fe50624feea",
+          "sha256": "ccf56902d7b4ca622b50d24b92430d0b68f5eaaa72cc5309d8c62cf76b54f6a6",
+          "size": 2225
+        },
+        "evidence_sites": [
+          {
+            "line": 44,
+            "text": "            expected = json.loads((HERE/'callback-generation.json').read_text())"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/callback-generation.json",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/worker02/inc-0012/callback-generation.json; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 44,
+          "text": "            expected = json.loads((HERE/'callback-generation.json').read_text())"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+        "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+        "consumer_sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "current_consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+        "source": "research/worker02/inc-0012/callback-generation.json"
+      },
+      "reason": "La topología propuesta conserva el directorio relativo de la dependencia; sus bytes y modo se verifican. Falta ejecutar el consumidor en medio autorizado.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "b01a0a456c2a40a2da42e58fe0134fe50624feea",
+          "sha256": "ccf56902d7b4ca622b50d24b92430d0b68f5eaaa72cc5309d8c62cf76b54f6a6",
+          "size": 2225
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "b01a0a456c2a40a2da42e58fe0134fe50624feea",
+          "sha256": "ccf56902d7b4ca622b50d24b92430d0b68f5eaaa72cc5309d8c62cf76b54f6a6",
+          "size": 2225
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/callback-generation.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/callback-generation.json",
+        "variant": false
+      },
+      "variant_evidence_sites": [
+        {
+          "line": 109,
+          "text": "            expected = json.loads((HERE/'callback-generation.json').read_text())"
+        }
+      ]
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+        "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+        "size": 1617
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+        "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+        "size": 1617
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "773258f1b63a548c3e334203d8973f122f9b4755",
+          "sha256": "4512acf6fb745f3169e67b16682f428923ebe2bab76c8b282f0c43364d3d8105",
+          "size": 7894
+        },
+        "evidence_sites": [
+          {
+            "line": 9,
+            "text": "from metadata_bounds import validate, require"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/metadata_bounds.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/output_contract_v2.py -> research/worker02/inc-0012/metadata_bounds.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "previous.check_output",
+            "line": 22
+          },
+          {
+            "call": "args.installer.read_bytes",
+            "line": 43
+          },
+          {
+            "call": "args.bridge.read_bytes",
+            "line": 43
+          },
+          {
+            "call": "args.channel.read_bytes",
+            "line": 44
+          },
+          {
+            "call": "json.loads",
+            "line": 45
+          },
+          {
+            "call": "args.authorization.read_text",
+            "line": 45
+          }
+        ]
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 9,
+          "text": "from metadata_bounds import validate, require"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+        "consumer": "research/worker02/inc-0012/output_contract_v2.py",
+        "consumer_sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+        "current_consumer_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "historical_execution": false,
+        "import_candidates": [
+          {
+            "line": 9,
+            "module": "metadata_bounds",
+            "resolution": "module-name match; root and import cache require separate adjudication"
+          }
+        ],
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "ast_import_candidate"
+        ],
+        "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+        "source": "research/worker02/inc-0012/metadata_bounds.py"
+      },
+      "reason": "La topología propuesta conserva el directorio relativo de la dependencia; sus bytes y modo se verifican. Falta ejecutar el consumidor en medio autorizado.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "773258f1b63a548c3e334203d8973f122f9b4755",
+          "sha256": "4512acf6fb745f3169e67b16682f428923ebe2bab76c8b282f0c43364d3d8105",
+          "size": 7894
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "773258f1b63a548c3e334203d8973f122f9b4755",
+          "sha256": "4512acf6fb745f3169e67b16682f428923ebe2bab76c8b282f0c43364d3d8105",
+          "size": 7894
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/metadata_bounds.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/metadata_bounds.py",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "5c784634611f311412daabb922a65f0bf8e0e3f0",
+        "sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb",
+        "size": 1315
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "5c784634611f311412daabb922a65f0bf8e0e3f0",
+        "sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb",
+        "size": 1315
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 12,
+          "text": "Evidencia: ``research/worker02/inc-0006/method-coverage.json`` (archivo completo), ``research/worker02/inc-0008/method-coverage-addendum.json`` (archivo completo), ``research/worker02/inc-0011/method-gap-addendum.json`` (archivo completo), ``research/worker02/inc-0012/method-gap-resolution.json`` (archivo completo), ``research/worker02/inc-0017/native-obligations.json`` (archivo completo)"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+        "consumer_sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb",
+        "current_consumer_identity": {
+          "git_blob": "5c784634611f311412daabb922a65f0bf8e0e3f0",
+          "sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb",
+          "size": 1315
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          12
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/method-gap-resolution.json"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "d0a12ac622db9af83a889e8faf9f62d4f214d8e4",
+          "sha256": "8c14c3c6ebc003b443ca2359118623f53310ffab085dff28169e7537d96f1ef3",
+          "size": 6558
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "d0a12ac622db9af83a889e8faf9f62d4f214d8e4",
+          "sha256": "8c14c3c6ebc003b443ca2359118623f53310ffab085dff28169e7537d96f1ef3",
+          "size": 6558
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/method-gap-resolution.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/method-gap-resolution.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/native-contracts.rst",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 37,
+          "text": "la captura. Comparar identidades exactas según method-gap-resolution.json."
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/worker02/inc-0012/native-contracts.rst",
+        "consumer_sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "current_consumer_identity": {
+          "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+          "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+          "size": 3645
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/method-gap-resolution.json"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "d0a12ac622db9af83a889e8faf9f62d4f214d8e4",
+          "sha256": "8c14c3c6ebc003b443ca2359118623f53310ffab085dff28169e7537d96f1ef3",
+          "size": 6558
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "d0a12ac622db9af83a889e8faf9f62d4f214d8e4",
+          "sha256": "8c14c3c6ebc003b443ca2359118623f53310ffab085dff28169e7537d96f1ef3",
+          "size": 6558
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/method-gap-resolution.json",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/method-gap-resolution.json",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": "doc/architecture/desktop-delta.rst",
+      "decision_required": null,
+      "disposition": "ACTIVE_DOCUMENT_LOCATOR_PROPOSED",
+      "evidence_sites": [
+        {
+          "line": 308,
+          "text": "Ver ``research/worker02/inc-0012/native-contracts.rst`` y"
+        }
+      ],
+      "execution_performed": false,
+      "material_proposal": {
+        "owner_unit": "D01",
+        "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/documentation_proposal.diff",
+        "sha256": "22969a8aee7e3f89eb5157966e1ede6fd8320360253e3711b6821797d38ce919"
+      },
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "doc/architecture/desktop-delta.rst",
+        "consumer_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "current_consumer_identity": {
+          "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+          "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+          "size": 26517
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          308
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/native-contracts.rst"
+      },
+      "reason": "Referencia explícita en documentación común; conservar texto histórico y añadir localizador de candidato separado.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+          "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+          "size": 3645
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+          "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+          "size": 3645
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/native-contracts.rst",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/native-contracts.rst",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": "doc/architecture/desktop-delta.rst",
+      "decision_required": null,
+      "disposition": "ACTIVE_DOCUMENT_LOCATOR_PROPOSED",
+      "evidence_sites": [
+        {
+          "line": 272,
+          "text": "``research/worker02/inc-0012/output_contract_v2.py`` y"
+        }
+      ],
+      "execution_performed": false,
+      "material_proposal": {
+        "owner_unit": "D01",
+        "path": ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/documentation_proposal.diff",
+        "sha256": "22969a8aee7e3f89eb5157966e1ede6fd8320360253e3711b6821797d38ce919"
+      },
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "doc/architecture/desktop-delta.rst",
+        "consumer_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "current_consumer_identity": {
+          "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+          "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+          "size": 26517
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          272
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/output_contract_v2.py"
+      },
+      "reason": "Referencia explícita en documentación común; conservar texto histórico y añadir localizador de candidato separado.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/output_contract_v2.py",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+        "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+        "size": 3857
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+        "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+        "size": 3857
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_metadata_contract.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+          "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+          "size": 3857
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "evidence_sites": [
+          {
+            "line": 16,
+            "text": "import output_contract_v2 as candidate"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_metadata_contract.py -> research/worker02/inc-0012/output_contract_v2.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Carga de código y efectos transitivos no acreditados; preservar resultados y no inferir autorización de identidad.",
+        "static_effect_signals": [
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "blob",
+            "line": 29
+          },
+          {
+            "call": "blob",
+            "line": 30
+          },
+          {
+            "call": "candidate.check_output",
+            "line": 48
+          }
+        ]
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 16,
+          "text": "import output_contract_v2 as candidate"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+        "consumer": "research/worker02/inc-0012/test_metadata_contract.py",
+        "consumer_sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+        "current_consumer_identity": {
+          "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+          "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+          "size": 3857
+        },
+        "historical_execution": false,
+        "import_candidates": [
+          {
+            "line": 16,
+            "module": "output_contract_v2",
+            "resolution": "module-name match; root and import cache require separate adjudication"
+          }
+        ],
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "ast_import_candidate"
+        ],
+        "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+        "source": "research/worker02/inc-0012/output_contract_v2.py"
+      },
+      "reason": "La topología propuesta conserva el directorio relativo de la dependencia; sus bytes y modo se verifican. Falta ejecutar el consumidor en medio autorizado.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/output_contract_v2.py",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "13334e09ed1304cd7d91ea8f7ce603049f56ceed",
+        "sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+        "size": 627
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "13334e09ed1304cd7d91ea8f7ce603049f56ceed",
+        "sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+        "size": 627
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_resource_regression.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "13334e09ed1304cd7d91ea8f7ce603049f56ceed",
+          "sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+          "size": 627
+        },
+        "consumer_variant_identity": null,
+        "dependency_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "evidence_sites": [
+          {
+            "line": 8,
+            "text": "import output_contract_v2 as candidate"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_resource_regression.py -> research/worker02/inc-0012/output_contract_v2.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "unittest.TextTestRunner(verbosity=2).run",
+            "line": 15
+          },
+          {
+            "call": "unittest.TextTestRunner",
+            "line": 15
+          },
+          {
+            "call": "unittest.defaultTestLoader.loadTestsFromTestCase",
+            "line": 16
+          }
+        ]
+      },
+      "disposition": "COLOCATED_DEPENDENCY_IDENTITY_VERIFIED_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 8,
+          "text": "import output_contract_v2 as candidate"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+        "consumer": "research/worker02/inc-0012/test_resource_regression.py",
+        "consumer_sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+        "current_consumer_identity": {
+          "git_blob": "13334e09ed1304cd7d91ea8f7ce603049f56ceed",
+          "sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+          "size": 627
+        },
+        "historical_execution": false,
+        "import_candidates": [
+          {
+            "line": 8,
+            "module": "output_contract_v2",
+            "resolution": "module-name match; root and import cache require separate adjudication"
+          }
+        ],
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "ast_import_candidate"
+        ],
+        "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+        "source": "research/worker02/inc-0012/output_contract_v2.py"
+      },
+      "reason": "La topología propuesta conserva el directorio relativo de la dependencia; sus bytes y modo se verifican. Falta ejecutar el consumidor en medio autorizado.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+          "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+          "size": 1617
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/output_contract_v2.py",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+        "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+        "size": 7194
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+        "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+        "size": 7194
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+      "decision_required": null,
+      "disposition": "FROZEN_PROVENANCE_COMMENT_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 1,
+          "text": "// Sólo Windows STA y red aislada. Fuente adaptada por prepare_callbacks.py."
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+        "consumer": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+        "consumer_sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+        "current_consumer_identity": {
+          "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+          "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+          "size": 7194
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+        "source": "research/worker02/inc-0012/prepare_callbacks.py"
+      },
+      "reason": "Mención en comentario de procedencia de fuente retenida; no es import ni ejecución.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/prepare_callbacks.py",
+        "variant": true
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/native-contracts.rst",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 10,
+          "text": "archivos mediante ``prepare_callbacks.py`` contra el padre indicado en"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/worker02/inc-0012/native-contracts.rst",
+        "consumer_sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "current_consumer_identity": {
+          "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+          "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+          "size": 3645
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/prepare_callbacks.py"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/prepare_callbacks.py",
+        "variant": true
+      },
+      "variant_evidence_sites": []
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "consumer_prior_variant_identity": {
+        "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+        "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+        "size": 5277
+      },
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "decision_required": {
+        "authorization": "Coordinación/Dirección: autorización del consumidor, revisión, perfil y medio; autorización independiente para build, binarios, red o STA cuando aplique.",
+        "closure_evidence": "Registro de procedencia efectiva del módulo o archivo, entradas exactas, comando/perfil autorizado, resultados y efectos observados, controles negativos y preservación de originales.",
+        "consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "consumer_variant_identity": {
+          "git_blob": "1c2e68dd268b02cbd6ee85d482a95b9092090148",
+          "sha256": "2ea6e0049b61d933f7511eae046403293cd9093704d8f8105460d2e8e13e65a0",
+          "size": 5277
+        },
+        "dependency_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "evidence_sites": [
+          {
+            "line": 13,
+            "text": "from prepare_callbacks import prepare"
+          }
+        ],
+        "localizer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+        "operation": "Verificar en un medio autorizado el vínculo research/worker02/inc-0012/test_callback_preparation.py -> research/worker02/inc-0012/prepare_callbacks.py; observar la referencia indicada, sin sustituir los resultados históricos.",
+        "risk": "Escritura de archivos, procesos o compilación posibles según las llamadas AST registradas; requiere aislar salidas y preservar evidencia.",
+        "static_effect_signals": [
+          {
+            "call": "json.loads",
+            "line": 21
+          },
+          {
+            "call": "(ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text",
+            "line": 21
+          },
+          {
+            "call": "json.loads",
+            "line": 22
+          },
+          {
+            "call": "(HERE.parent / 'inc-0011/method-gap-addendum.json').read_text",
+            "line": 22
+          },
+          {
+            "call": "blob",
+            "line": 28
+          },
+          {
+            "call": "json.loads",
+            "line": 44
+          },
+          {
+            "call": "(HERE / 'callback-generation.json').read_text",
+            "line": 44
+          },
+          {
+            "call": "path.read_bytes",
+            "line": 47
+          },
+          {
+            "call": "(root / 'b' / path.name).read_bytes",
+            "line": 47
+          },
+          {
+            "call": "blob",
+            "line": 49
+          },
+          {
+            "call": "(root / 'a' / name).read_bytes",
+            "line": 53
+          },
+          {
+            "call": "(root / 'a' / 'XuperTvInstaller.cs').read_bytes",
+            "line": 54
+          },
+          {
+            "call": "blob(PARENT, a['products']['XuperTvInstaller.cs']['path']).split",
+            "line": 55
+          },
+          {
+            "call": "blob",
+            "line": 55
+          }
+        ]
+      },
+      "disposition": "QUALIFIED_GUARD_RUNTIME_RESERVED",
+      "evidence_sites": [
+        {
+          "line": 13,
+          "text": "from prepare_callbacks import prepare"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+        "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+        "consumer_sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "current_consumer_identity": {
+          "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+          "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+          "size": 3056
+        },
+        "historical_execution": false,
+        "import_candidates": [
+          {
+            "line": 13,
+            "module": "prepare_callbacks",
+            "resolution": "module-name match; root and import cache require separate adjudication"
+          }
+        ],
+        "literal_line_numbers": [],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "explicit_dependency",
+          "ast_import_candidate"
+        ],
+        "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+        "source": "research/worker02/inc-0012/prepare_callbacks.py"
+      },
+      "reason": "Variante anterior materializada y adjudicada; identidad del localizador verificada. No se repite su campaña ni se carga el consumidor.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "d797ce537e3b9a8409aed6b8069e4f8c62782548",
+          "sha256": "196d5597b91ed147b004e643cc5aebf014c1c7dab1c8293de7f5b6590cebb0f4",
+          "size": 4755
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+          "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+          "size": 3175
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/prepare_callbacks.py",
+        "variant": true
+      },
+      "variant_evidence_sites": [
+        {
+          "line": 69,
+          "text": "        'desktop-historical-inc-0012/prepare_callbacks.py'"
+        },
+        {
+          "line": 72,
+          "text": "from prepare_callbacks import prepare"
+        }
+      ]
+    },
+    {
+      "consumer_current_identity": {
+        "git_blob": "0f48ad9cc7e76a5b32bf4b2b72266bb982d2e293",
+        "sha256": "3099eb32513ca5606448b5e026d83026bcb433c10040444c2572534b7a98a8d9",
+        "size": 12651
+      },
+      "consumer_current_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+      "consumer_identity_changed_since_contract": false,
+      "consumer_previous_identity_verified": {
+        "git_blob": "0f48ad9cc7e76a5b32bf4b2b72266bb982d2e293",
+        "sha256": "3099eb32513ca5606448b5e026d83026bcb433c10040444c2572534b7a98a8d9",
+        "size": 12651
+      },
+      "consumer_prior_variant_identity": null,
+      "consumer_proposed_location": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/red.log",
+      "decision_required": null,
+      "disposition": "FROZEN_REFERENCE_PRESERVED",
+      "evidence_sites": [
+        {
+          "line": 24,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 78, in test_duplicate_stream"
+        },
+        {
+          "line": 27,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 36,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 53, in test_f02_exact"
+        },
+        {
+          "line": 39,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 48,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 81, in test_metadata_directory_truncated"
+        },
+        {
+          "line": 51,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 60,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 72, in test_overlap"
+        },
+        {
+          "line": 63,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 72,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 58, in test_pair_rejects_malformed_bridge"
+        },
+        {
+          "line": 81,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 85, in test_row_count_outside_stream"
+        },
+        {
+          "line": 84,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 93,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 68, in test_stream_outside_metadata"
+        },
+        {
+          "line": 96,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 105,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 94, in test_table_mask_unsupported"
+        },
+        {
+          "line": 108,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 117,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 65, in test_truncated_table_header_and_rows"
+        },
+        {
+          "line": 120,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 129,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 65, in test_truncated_table_header_and_rows"
+        },
+        {
+          "line": 132,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 141,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 65, in test_truncated_table_header_and_rows"
+        },
+        {
+          "line": 144,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 153,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 65, in test_truncated_table_header_and_rows"
+        },
+        {
+          "line": 156,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 165,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 65, in test_truncated_table_header_and_rows"
+        },
+        {
+          "line": 168,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        },
+        {
+          "line": 177,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 65, in test_truncated_table_header_and_rows"
+        },
+        {
+          "line": 180,
+          "text": "  File \"/mnt/data/xpr-worker-02/inc0011-repo/research/worker02/inc-0012/test_metadata_contract.py\", line 43, in reject"
+        }
+      ],
+      "execution_performed": false,
+      "prior": {
+        "category": "REFERENCE_REVIEW",
+        "consumer": "research/worker02/inc-0012/red.log",
+        "consumer_sha256": "3099eb32513ca5606448b5e026d83026bcb433c10040444c2572534b7a98a8d9",
+        "current_consumer_identity": {
+          "git_blob": "0f48ad9cc7e76a5b32bf4b2b72266bb982d2e293",
+          "sha256": "3099eb32513ca5606448b5e026d83026bcb433c10040444c2572534b7a98a8d9",
+          "size": 12651
+        },
+        "historical_execution": false,
+        "literal_line_numbers": [
+          24,
+          27,
+          36,
+          39,
+          48,
+          51,
+          60,
+          63,
+          72,
+          81,
+          84,
+          93,
+          96,
+          105,
+          108,
+          117,
+          120,
+          129,
+          132,
+          141,
+          144,
+          153,
+          156,
+          165,
+          168,
+          177,
+          180
+        ],
+        "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+        "reference_types": [
+          "exact_path",
+          "relative_path"
+        ],
+        "resolution": "REFERENCE_REVIEW_PENDING",
+        "source": "research/worker02/inc-0012/test_metadata_contract.py"
+      },
+      "reason": "Registro, informe, plan o propuesta histórica con mención localizada. Se conserva por revisión, no se reescribe ni se infiere ejecución actual.",
+      "source_location": {
+        "destination_identity": {
+          "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+          "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+          "size": 3857
+        },
+        "destination_mode": "100644",
+        "destination_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+        "frozen_revision": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
+        "original_identity": {
+          "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+          "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+          "size": 3857
+        },
+        "original_mode": "100644",
+        "proposed_destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_metadata_contract.py",
+        "retained": false,
+        "retirement_authorized": false,
+        "source": "research/worker02/inc-0012/test_metadata_contract.py",
+        "variant": false
+      },
+      "variant_evidence_sites": []
+    }
+  ],
+  "unit": "D02"
+}
