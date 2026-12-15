@@ -9,7 +9,7 @@ namespace XpertvPortRoku.Tests
 {
     // Las pruebas llaman a los métodos de las fuentes reales enlazadas.
     // No construyen formularios ni ejecutan las entradas Main del producto.
-    internal static class DesktopCharacterization
+    internal static partial class DesktopCharacterization
     {
         private static int failures;
 
@@ -99,6 +99,24 @@ namespace XpertvPortRoku.Tests
             Equal("-map 0:a?", Invoke(typeof(BridgeForm), "AudioMap", "", ""));
         }
 
+        private static void SixTrackPriorityPreservesIdentity()
+        {
+            const string report = "Stream #0:1(por): Audio: aac\n" +
+                "Stream #0:2(eng): Audio: aac\n" +
+                "Stream #0:3(spa): Audio: aac\n title : Latino\n" +
+                "Stream #0:4(und): Audio: aac\n" +
+                "Stream #0:5(spa): Audio: aac\n" +
+                "Stream #0:6(fra): Audio: aac\n";
+            string result = (string)Invoke(typeof(BridgeForm), "AudioMap",
+                report, "");
+            var order = new System.Collections.Generic.List<string>();
+            foreach (System.Text.RegularExpressions.Match match in
+                System.Text.RegularExpressions.Regex.Matches(result,
+                    @"-map 0:a:(\d+)\?"))
+                order.Add(match.Groups[1].Value);
+            Equal("2,4,1,3,5,0", string.Join(",", order));
+        }
+
         private static void ManifestReturnsDeclaredVersion()
         {
             byte[] bytes = Encoding.UTF8.GetBytes("title=Fixture\nbuild_version=50\n");
@@ -167,13 +185,14 @@ namespace XpertvPortRoku.Tests
             }
         }
 
-        private static int Main()
+        private static int Main(string[] args)
         {
             Run("Bridge language aliases", LanguageAliasesAreNormalized);
             Run("Bridge Latin Spanish priority", LatinSpanishPrecedesEnglish);
             Run("Bridge stable audio ordering", EqualPriorityRetainsInputOrder);
             Run("Bridge ambiguous audio", AmbiguousAudioPreservesAllTracks);
             Run("Bridge missing audio", MissingAudioUsesOptionalMap);
+            Run("Bridge six-track ordering", SixTrackPriorityPreservesIdentity);
             Run("Installer manifest version", ManifestReturnsDeclaredVersion);
             Run("Installer duplicate version", DuplicateManifestVersionIsRejected);
             Run("Installer missing version", ManifestWithoutVersionIsRejected);
@@ -182,6 +201,12 @@ namespace XpertvPortRoku.Tests
             Run("Installer download exact limit", ExactDownloadLimitPreservesBytes);
             Run("Installer download excess", ExcessDownloadBytesAreRejected);
             Run("Installer source syntax", UpdateSourceSyntaxIsRestricted);
+            if (args.Length != 1 || !Directory.Exists(args[0]))
+            {
+                Console.Error.WriteLine("NOT_RUN Installer ZIP: fixture directory required");
+                return failures == 0 ? 2 : 1;
+            }
+            RunPackageCases(args[0]);
             return failures == 0 ? 0 : 1;
         }
     }

@@ -124,3 +124,34 @@ Separar escrito, compilado, ejecutado, observado, reproducido y adjudicado.
 No usar recuentos de scripts o pruebas escritas como avance funcional.
 Las rutas históricas se preservan; la migración no obliga a mantener
 herramientas auxiliares sin utilidad demostrada. No se establece STOP general.
+
+Contratos de admisión y siguiente frontera de ejecución
+-------------------------------------------------------
+
+Coordinación revisó las once fuentes C# históricas de Desktop (inc-0016
+hasta inc-0018). Se seleccionan escenarios, no arneses copiados ni modelos.
+La suite enlazada al producto incorpora un caso adicional de orden de seis
+pistas y 16 casos ZIP por identidad. El total preparado es de 30 casos:
+seis Bridge y 24 Installer. Ninguno se declara compilado o ejecutado.
+Tres contraejemplos del lector histórico (trailing, concatenated y
+truncated-eob) conservan la expectativa de rechazo. No se incorpora el
+analizador DEFLATE experimental.
+
+El parche de bccf2044cef07fcebc29431da9dc35aee26bdb89 sobre Installer
+aplica limpiamente como propuesta, pero no se integra: una comprobación
+posterior al archivo provisional no elimina la ventana de concurrencia
+hasta la publicación. Se necesita una prueba sobre la fuente real y una
+adjudicación del punto de linealización, sin habilitar OTA.
+
+Se recuperaron desde Library/Roku los dos originales del SDK Linux
+8.0.428 y referencias net48 1.0.3, y se verificaron sus hashes, dos
+componentes del compilador y ocho referencias. No se activó el SDK ni se
+ejecutó una compilación. La compilación cruzada Linux con referencias
+net48 no acredita ejecución en Windows/.NET Framework ni STA.
+
+BLD07 conserva su política institucional. Se prepara una propuesta de
+admisión por ruta e identidad exacta de las dos fuentes C# de pruebas;
+no se abre indiscriminadamente tests/ ni se publican ZIP o binarios.
+La regularización histórica masiva permanece separada por autoridad.
+La transferencia de Worker-02 continúa independiente; no se emiten
+nuevos despachos en esta operación y se preservan las tareas originales.

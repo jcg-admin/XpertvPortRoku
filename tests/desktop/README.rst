@@ -62,3 +62,34 @@ La siguiente ampliación deberá reutilizar los arneses C# históricos y
 probar límites reales de sesión, propietario, cancelación, CRC y admisión
 ZIP. La ejecución nativa, transporte, FFmpeg, instalación, OTA y uso de
 Roku permanecen reservados hasta autorización específica.
+
+Ampliación de contratos ZIP y audio
+----------------------------------
+
+La suite añade el escenario de seis pistas de inc-0016 y 16 casos de
+``population.json`` de inc-0018 (revisión
+``d20d0d95cf3c0859026b6e542bcc14a6ad467123``). Los 16 ZIP sintéticos
+se verifican por tamaño y SHA-256 antes de invocar los métodos privados
+reales ``VerifyUpdateIdentity`` y ``ValidateUpdatePackage``, usando los
+límites reales ``UpdateLimits``. Los dos casos de identidad sólo prueban
+el método de identidad. El objeto UpdateAuthority de prueba no constituye
+una autoridad de actualización real. No se crea MainForm ni se extrae ZIP.
+
+Los casos trailing, concatenated y truncated-eob exigen rechazo. El
+arnés histórico extraído los aceptaba, pero el comportamiento de la fuente
+actual bajo .NET Framework permanece sin ejecutar. No se incorporó el
+prototipo del analizador DEFLATE. Cuatro casos válidos y doce inválidos
+constituyen expectativas, no resultados observados.
+
+El ejecutable requiere un argumento: ruta absoluta de un directorio
+privado que contenga los 16 ZIP originales de inc-0018. Sin el argumento
+la suite informa NOT_RUN para los casos ZIP y devuelve 2 si los demás
+casos pasan (1 si fallan). Los ZIP no se agregan al repositorio común ni
+se cambian de extensión; se recuperan desde la genealogía privada
+verificada de Worker-02. El código de salida cero sólo es posible si
+se ejecutan todos los casos y no hay fallas. No se habilita la ejecución
+por el simple hecho de escribir los tests.
+
+Se mantiene la revalidación de publicación provisional como propuesta
+pendiente de un contrato ejecutable de concurrencia. No se confunde la
+segunda comprobación de vigencia con una publicación atómica.
