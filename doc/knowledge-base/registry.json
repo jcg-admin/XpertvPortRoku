@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "9b23f715fe135cd814faabd688bbb394ac6a5c07",
+  "source_revision": "babc36baf4f4125a827cd0fd5265dc1ddc45dc69",
   "next_document_id": 179,
-  "next_unit_id": 493,
+  "next_unit_id": 494,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -4553,10 +4553,16 @@
           "first": 253,
           "last": 266,
           "heading": "Continuidad de caracterización y aprovisionamiento"
+        },
+        {
+          "id": "XPR-KU-00493",
+          "first": 267,
+          "last": 301,
+          "heading": "Recepción acumulativa de caracterización Desktop"
         }
       ],
       "management_id": null,
-      "version": "1.0.5"
+      "version": "1.0.6"
     }
   ]
 }
