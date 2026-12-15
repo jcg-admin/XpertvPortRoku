@@ -30,3 +30,12 @@ La autoridad histórica del tablero se conserva en :doc:`/project-management/das
      - Rama independiente; no promoción
 
 La transición se mide mediante :doc:`/engineering/document-disposition`.
+
+Control operativo de caracterización
+------------------------------------
+
+La proyección JSON conserva 108 tareas y 21 contratos. Los seis estados
+sin recepción y dos estados replanning no se convierten en aceptación.
+El campo ``effective_scope_controls`` identifica la disposición posterior
+de alcance; los títulos, criterios y rutas contractuales históricos
+permanecen intactos. Véase :doc:`/project-management/planning/product-characterization`.

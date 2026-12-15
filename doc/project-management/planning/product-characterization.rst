@@ -1,0 +1,126 @@
+.. _xpr-product-characterization:
+
+Caracterización directa del producto
+=====================================
+
+:Control: XPR-COORD-PRODUCT-CHARACTERIZATION-0001
+:Versión: 1.0.0
+:Estado: alcance operativo candidato; no constituye aceptación funcional.
+:Referencia integrada: 744379d72e03425174a27fd45dfbd7104ad1f4bb.
+
+Propósito y autoridad
+---------------------
+
+Complementa :doc:`product-value-control`. Se conserva el objetivo
+Roku-only instalable mediante Developer Mode. Bridge e Installer son
+implementaciones AS-IS que se deben comprender y caracterizar; no son
+nuevos productos objetivo. Las pruebas deben invocar las fuentes reales,
+no traducir su algoritmo a un modelo Python. Se sustituyen únicamente
+las dependencias externas indispensables y se registra el alcance de
+cada sustitución. Una expectativa sin ejecución no es un resultado.
+Los fallos de caracterización no se ocultan ni se corrigen modificando
+producción o cambiando el oráculo sin justificación.
+
+Este control dispone el alcance efectivo de las actividades existentes.
+Conserva sus identificadores, contratos originales, estados, Ownership,
+prioridades históricas, genealogías y evidencias. Autoriza preparación
+local de pruebas del producto en ``tests/`` dentro del Ownership indicado;
+no autoriza compilación, instalación, ejecución de binarios, conexión
+externa, modificación de producción, activación de BLD07 o promoción.
+Los cambios en los criterios y rutas de escritura se leen junto con
+este control; los Task Contracts históricos no se reescriben.
+
+Referencias metodológicas congeladas
+------------------------------------
+
+Se examinaron las distribuciones de Library/Roku/References:
+
+* maestro-roku-0.72.0.tar.gz: Rooibos, preparación y limpieza, sustitución
+  de dependencias de nodos. Véanse bsconfig-test.json,
+  src/source/tests/BaseTestSuite.spec.bs y docs/Node-Classes-Testing.md.
+* playlet-0.48.11.tar.gz: prueba del coordinador real de reproducción
+  VideoPlayerDevSeam.spec.bs y JobSystem.spec.bs. Separación del
+  dispositivo y control de estados, callbacks y cancelación.
+* dd-sdk-roku-1.7.0.tar.gz: test/source/tests/core/Test__WriterTask.bs,
+  verificación de efectos observables sobre recursos y archivos.
+
+Se adoptan prácticas, no dependencias ni código externo. No se incorpora
+Datadog ni se autoriza telemetría remota. Rooibos es una alternativa
+pendiente de compatibilidad y disponibilidad material.
+
+Línea base de pruebas del producto
+----------------------------------
+
+``tests/desktop/DesktopCharacterization.csproj`` enlaza los archivos
+XuperTvBridge.cs y XuperTvInstaller.cs originales. La suite preparada
+contiene cinco casos Bridge y ocho Installer; usa reflexión de métodos
+estáticos privados sin iniciar formularios ni los Main originales.
+La sintaxis C# 5 y el destino net48 se contrastan con build/profile.json.
+El resultado actual es AUTHORED_NOT_COMPILED_NOT_EXECUTED; no acredita
+los ejecutables distribuidos, audio audible, sesiones reales, STA,
+autoridad de descarga, actualización, instalación ni equivalencia nativa.
+``tests/desktop/README.rst`` contiene identidades y límites exactos.
+
+La preparación de nuevas pruebas debe reutilizar los casos históricos
+C# de audio, sesiones, arneses e Installer cuando su procedencia y
+aserciones sean aplicables. No copiar el algoritmo productivo al test.
+Cada prueba debe identificar la fuente real y revisión, entrada,
+resultado esperado y observable, efectos, dependencias, y condiciones
+de ejecución. Usar los mecanismos de pruebas existentes antes de
+incorporar otro framework, ejecutor o lenguaje auxiliar.
+
+Alcance operativo de los Workers
+--------------------------------
+
+Worker-01, ASIS-0007: conservar R01-08, R02-08 y R05-08. Sustituir
+el desarrollo obligatorio de los tres sucesores Python por pruebas
+BrightScript/BrighterScript sobre fuentes reales. R01-08: ManifestProxy
+(identificar script desde XML) y VideoPlayer, transiciones HLS y estados
+observables. R02-08: BridgeTask, sesión, SID, correlación y callbacks.
+R05-08: TsAudioProxy y CodecProbeTask, pistas, selección y capacidades.
+Preparar únicamente casos directamente ligados a R01/R02/R05 en
+``tests/roku/``; no modificar componentes productivos. R03/R04 y las
+80 remisiones permanecen bajo Coordinación. Si no existe seam seguro,
+documentar el mínimo contrato y la adaptación requerida, sin ejecutarla.
+
+Worker-02, ASIS-0008: conservar D01-09, D02-09 y D03-09. D01-09 revisa
+la suite integrada de 13 casos contra las fuentes C# reales, su
+procedencia, los arneses históricos y las expectativas; proponer pruebas
+adicionales discriminantes de equivalencia si son necesarias. D02-09:
+propiedad, sustitución de sesión, callbacks y finalización en Bridge.
+D03-09: AudioMap, clasificación, encoder reportado frente a efectivo,
+metadatos y dependencias observables de Bridge. Los cambios se limitan
+al código y proyecto de pruebas en ``tests/desktop/`` y su documentación.
+No crear el lector de localizadores ni ampliar topologías Python como
+entregables obligatorios. D04 (admisión ZIP, autoridad, publicación e
+Installer) y D05 (ciclo de recursos y STA) quedan priorizados para
+refinamiento y siguiente despacho, no para una nueva ejecución automática.
+Los 60 expedientes de decisión y 33 retiradas siguen en Coordinación.
+
+Worker-03, ASIS-0006 y complemento: Q01-07 y Q02-07 conservan replanning;
+Q03-07 conserva awaiting_review. Priorizar identificación de perfiles,
+SDK, referencias net48, compilador y toolchain BrighterScript existentes,
+condiciones de aislamiento, entradas/salidas y construcción reproducible
+de pruebas y paquete Roku. Preparar un procedimiento mínimo de ejecución
+con las herramientas ya establecidas; no crear otro sistema de build
+ni un administrador Python de suites. Q03 revisa el criterio de evidencia
+sin repetir sus 219 registros. X02 permanece bajo Coordinación. Los tres
+sucesores históricos y sus deficiencias se preservan; su normalización
+por estilo queda diferida hasta necesidad de uso demostrada.
+
+Coordinación y suficiencia
+--------------------------
+
+C01: integración local, custodia y decisiones de admisión. C02: relaciones
+SEM y NET respaldadas por contratos comprobables del producto. C03:
+documentar resultados reales y límites, mantener RST y PlantUML existentes.
+C04: adjudicar suficiencia con cobertura de responsabilidades, resultados
+ejecutados y brechas explícitas. C05/C06 siguen condicionadas a C04.
+No se acredita Modular Monolith por simple intención ni se promueve TO-BE.
+
+Medir responsabilidades caracterizadas, contratos comprobados en la
+implementación, regresiones detectadas y capacidades realmente trasladadas.
+Separar escrito, compilado, ejecutado, observado, reproducido y adjudicado.
+No usar recuentos de scripts o pruebas escritas como avance funcional.
+Las rutas históricas se preservan; la migración no obliga a mantener
+herramientas auxiliares sin utilidad demostrada. No se establece STOP general.

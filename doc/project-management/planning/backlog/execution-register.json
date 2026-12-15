@@ -9516,5 +9516,115 @@
       "observed_status": "dispatched_not_received",
       "state_evidence": null
     }
-  ]
+  ],
+  "effective_scope_controls": {
+    "XPR-COORD-PRODUCT-CHARACTERIZATION-0001": {
+      "version": "1.0.0",
+      "source": "doc/project-management/planning/product-characterization.rst",
+      "sha256": "0cc326df3d5cac97a9626cd0e780cdc6a17b9126eb400649b0e25c1f8ded8d3c",
+      "reference": "744379d72e03425174a27fd45dfbd7104ad1f4bb",
+      "precedence": "supersedes_auxiliary_deliverables_only",
+      "historical_contracts_preserved": true,
+      "entries": [
+        {
+          "task_id": "XPR-TSK-ASIS-R01-08",
+          "assignment": "XPR-W01-A0001",
+          "observed_status": "dispatched_not_received",
+          "action": "characterization_test_authoring",
+          "objective": "ManifestProxy and VideoPlayer; HLS and playback state",
+          "additional_candidate_write_scope": [
+            "tests/roku/"
+          ],
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-R02-08",
+          "assignment": "XPR-W01-A0001",
+          "observed_status": "dispatched_not_received",
+          "action": "characterization_test_authoring",
+          "objective": "BridgeTask; session, SID and callback contracts",
+          "additional_candidate_write_scope": [
+            "tests/roku/"
+          ],
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-R05-08",
+          "assignment": "XPR-W01-A0001",
+          "observed_status": "dispatched_not_received",
+          "action": "characterization_test_authoring",
+          "objective": "TsAudioProxy and CodecProbeTask; audio selection and capabilities",
+          "additional_candidate_write_scope": [
+            "tests/roku/"
+          ],
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-D01-09",
+          "assignment": "XPR-W02-A0001",
+          "observed_status": "dispatched_not_received",
+          "action": "characterization_test_authoring",
+          "objective": "Review integrated C# cases and source equivalence",
+          "additional_candidate_write_scope": [
+            "tests/desktop/"
+          ],
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-D02-09",
+          "assignment": "XPR-W02-A0001",
+          "observed_status": "dispatched_not_received",
+          "action": "characterization_test_authoring",
+          "objective": "Bridge session ownership and callbacks",
+          "additional_candidate_write_scope": [
+            "tests/desktop/"
+          ],
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-D03-09",
+          "assignment": "XPR-W02-A0001",
+          "observed_status": "dispatched_not_received",
+          "action": "characterization_test_authoring",
+          "objective": "Bridge audio mapping, encoder and metadata",
+          "additional_candidate_write_scope": [
+            "tests/desktop/"
+          ],
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-Q01-07",
+          "assignment": "XPR-W03-A0001",
+          "observed_status": "replanning",
+          "action": "toolchain_readiness",
+          "objective": "Existing toolchain and offline test prerequisites",
+          "additional_candidate_write_scope": [],
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-Q02-07",
+          "assignment": "XPR-W03-A0001",
+          "observed_status": "replanning",
+          "action": "build_reproducibility_preparation",
+          "objective": "Existing profiles, inputs and outputs; no build",
+          "additional_candidate_write_scope": [],
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-Q03-07",
+          "assignment": "XPR-W03-A0001",
+          "observed_status": "awaiting_review",
+          "action": "preserve_received_evidence",
+          "objective": "Quality review; no repeated inventory",
+          "additional_candidate_write_scope": [],
+          "execution_authorized": false
+        }
+      ],
+      "future_refinement": [
+        "XPR-PBI-ASIS-D04",
+        "XPR-PBI-ASIS-D05"
+      ],
+      "authority_granted": false
+    }
+  }
 }

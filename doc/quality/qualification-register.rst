@@ -189,3 +189,13 @@ La matriz de suficiencia relaciona las nueve vistas arquitectónicas con
 los 19 PBI existentes y sus obligaciones abiertas. No se declara N4
 integral, N5, cierre AS-IS ni admisión institucional. Las cualificaciones
 Sphinx y PlantUML requieren los perfiles exactos y transferencia X02.
+
+Caracterización directa del producto
+------------------------------------
+
+La suite de ``tests/desktop/`` quedó integrada como código de pruebas
+candidato enlazado a las fuentes C# del producto. Los trece casos están
+escritos, no compilados ni ejecutados. No se otorga nivel nativo ni
+aceptación por la existencia de pruebas. El perfil de construcción y
+las autorizaciones de ejecución siguen pendientes. Véase
+:doc:`/project-management/planning/product-characterization`.
