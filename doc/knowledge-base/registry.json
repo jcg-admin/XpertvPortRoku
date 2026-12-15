@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "e542e3e6846d73dacac0beef01a7f4014f8a032d",
+  "source_revision": "09ad514b96cee88a52a87c7705328415742190c2",
   "next_document_id": 177,
-  "next_unit_id": 424,
+  "next_unit_id": 429,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -413,10 +413,16 @@
           "first": 40,
           "last": 47,
           "heading": "Identidad del encoder: oráculo de argumentos"
+        },
+        {
+          "id": "XPR-KU-00424",
+          "first": 48,
+          "last": 60,
+          "heading": "Cualificación aislada Desktop ASIS-0003 — D03"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0023",
@@ -698,10 +704,16 @@
           "first": 144,
           "last": 151,
           "heading": "Contratos residuales de prioridad Desktop"
+        },
+        {
+          "id": "XPR-KU-00426",
+          "first": 152,
+          "last": 164,
+          "heading": "Cualificación aislada Desktop ASIS-0003 — D01"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0030",
@@ -746,10 +758,16 @@
           "first": 71,
           "last": 78,
           "heading": "Criterios residuales de cierre Windows STA"
+        },
+        {
+          "id": "XPR-KU-00427",
+          "first": 79,
+          "last": 91,
+          "heading": "Cualificación aislada Desktop ASIS-0003 — D05"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0032",
@@ -1007,10 +1025,16 @@
           "first": 94,
           "last": 101,
           "heading": "Fronteras residuales de admisión y efecto"
+        },
+        {
+          "id": "XPR-KU-00428",
+          "first": 102,
+          "last": 114,
+          "heading": "Cualificación aislada Desktop ASIS-0003 — D04"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0041",
@@ -1604,10 +1628,16 @@
           "first": 316,
           "last": 326,
           "heading": "Cualificación sintética residual R02-04"
+        },
+        {
+          "id": "XPR-KU-00425",
+          "first": 327,
+          "last": 339,
+          "heading": "Cualificación aislada Desktop ASIS-0003 — D02"
         }
       ],
       "management_id": null,
-      "version": "1.0.6"
+      "version": "1.0.7"
     },
     {
       "id": "XPR-DOC-0060",
