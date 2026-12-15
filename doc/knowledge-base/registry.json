@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "09ad514b96cee88a52a87c7705328415742190c2",
+  "source_revision": "e5ec8987a0f3f90c0d1de40d87e94c1e3f496c45",
   "next_document_id": 177,
-  "next_unit_id": 429,
+  "next_unit_id": 439,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -578,10 +578,16 @@
           "first": 399,
           "last": 405,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q01-03"
+        },
+        {
+          "id": "XPR-KU-00431",
+          "first": 406,
+          "last": 413,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q01-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0026",
@@ -1289,10 +1295,16 @@
           "first": 40,
           "last": 46,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q01-03"
+        },
+        {
+          "id": "XPR-KU-00433",
+          "first": 47,
+          "last": 54,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q01-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0051",
@@ -1421,10 +1433,16 @@
           "first": 117,
           "last": 123,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q02-03"
+        },
+        {
+          "id": "XPR-KU-00434",
+          "first": 124,
+          "last": 131,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q02-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0055",
@@ -1523,10 +1541,16 @@
           "first": 86,
           "last": 92,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q02-03"
+        },
+        {
+          "id": "XPR-KU-00435",
+          "first": 93,
+          "last": 100,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q02-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0057",
@@ -1661,10 +1685,16 @@
           "first": 78,
           "last": 84,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q03-03"
+        },
+        {
+          "id": "XPR-KU-00429",
+          "first": 85,
+          "last": 92,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q03-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0061",
@@ -1850,10 +1880,16 @@
           "first": 132,
           "last": 138,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q03-03"
+        },
+        {
+          "id": "XPR-KU-00430",
+          "first": 139,
+          "last": 146,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q03-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "id": "XPR-DOC-0064",
@@ -2117,10 +2153,16 @@
           "first": 97,
           "last": 103,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q03-03"
+        },
+        {
+          "id": "XPR-KU-00432",
+          "first": 104,
+          "last": 111,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q03-04"
         }
       ],
       "management_id": null,
-      "version": "1.1.3"
+      "version": "1.1.4"
     },
     {
       "id": "XPR-DOC-0073",
@@ -2903,10 +2945,16 @@
           "first": 124,
           "last": 130,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q01-03"
+        },
+        {
+          "id": "XPR-KU-00438",
+          "first": 131,
+          "last": 138,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q01-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.5"
+      "version": "1.0.6"
     },
     {
       "id": "XPR-DOC-0123",
@@ -3188,10 +3236,16 @@
           "first": 89,
           "last": 95,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q03-03"
+        },
+        {
+          "id": "XPR-KU-00437",
+          "first": 96,
+          "last": 103,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q03-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0128",
@@ -3293,10 +3347,16 @@
           "first": 159,
           "last": 165,
           "heading": "Cualificación residual XPR-TSK-ASIS-Q02-03"
+        },
+        {
+          "id": "XPR-KU-00436",
+          "first": 166,
+          "last": 173,
+          "heading": "Cualificación discriminante XPR-TSK-ASIS-Q02-04"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0133",
