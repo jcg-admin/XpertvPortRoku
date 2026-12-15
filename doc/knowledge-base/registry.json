@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "a9d7fc2fec23b2918b612d0d1068aa468356586b",
+  "source_revision": "4309c0d9888139cfb3dd4d761e83e0faa368fede",
   "next_document_id": 177,
-  "next_unit_id": 404,
+  "next_unit_id": 409,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -401,10 +401,16 @@
           "first": 28,
           "last": 39,
           "heading": "Conciliación documental AS-IS recibida"
+        },
+        {
+          "id": "XPR-KU-00404",
+          "first": 40,
+          "last": 47,
+          "heading": "Identidad del encoder: oráculo de argumentos"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0023",
@@ -674,10 +680,16 @@
           "first": 88,
           "last": 143,
           "heading": "Reconstrucción semántica de XPR-EXEC-04"
+        },
+        {
+          "id": "XPR-KU-00405",
+          "first": 144,
+          "last": 151,
+          "heading": "Contratos residuales de prioridad Desktop"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0030",
@@ -716,10 +728,16 @@
           "first": 59,
           "last": 70,
           "heading": "Conciliación documental AS-IS recibida"
+        },
+        {
+          "id": "XPR-KU-00406",
+          "first": 71,
+          "last": 78,
+          "heading": "Criterios residuales de cierre Windows STA"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0032",
@@ -965,10 +983,16 @@
           "first": 82,
           "last": 93,
           "heading": "Conciliación documental AS-IS recibida"
+        },
+        {
+          "id": "XPR-KU-00407",
+          "first": 94,
+          "last": 101,
+          "heading": "Fronteras residuales de admisión y efecto"
         }
       ],
       "management_id": null,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     {
       "id": "XPR-DOC-0041",
@@ -1532,10 +1556,16 @@
           "first": 271,
           "last": 307,
           "heading": "Conciliación residual XPR-TSK-ASIS-R02-03"
+        },
+        {
+          "id": "XPR-KU-00408",
+          "first": 308,
+          "last": 315,
+          "heading": "Contratos residuales de correlación Desktop y Roku"
         }
       ],
       "management_id": null,
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "id": "XPR-DOC-0060",
