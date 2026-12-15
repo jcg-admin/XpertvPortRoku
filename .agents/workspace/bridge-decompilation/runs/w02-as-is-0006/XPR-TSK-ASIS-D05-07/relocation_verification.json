@@ -1,0 +1,13 @@
+{
+  "consumer_lab_tree": "37a0bf56a75ceaee10b1a53229d8dba90c55dd57",
+  "consumer_postimages": 2,
+  "consumer_replay_tree": "37a0bf56a75ceaee10b1a53229d8dba90c55dd57",
+  "joint_reversal_tree": "9442a307ed455c1530074fb8423fe372e98290ce",
+  "joint_tree": "f889f85400973b9529409714ced802153bc83a88",
+  "map_count": 17,
+  "new_relocations": 0,
+  "precondition_tree": "10bf185d620208d63656113da5b1b79bf00ed1fe",
+  "previous_consumer_tree": "941107da2ee225a7da2544020fffd53833b66ab0",
+  "prior_215_verified": true,
+  "retained": 1
+}

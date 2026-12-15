@@ -1,0 +1,105 @@
+diff --git a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py
+index 0777e8021fdb872080fd1e74368b97d190f297c9..72ad3d8cdd6194c0fbc7faca6dc7cf4817c1fd9b 100644
+--- a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py
++++ b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py
+@@ -8,9 +8,12 @@ import stat
+ import zipfile
+ 
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
+ 
+ 
+ def inspect(path):
+diff --git a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py
+index 03de772017b7383cbb45f209444ea600a89f56b8..784fbebdb1c959b6c539e909cf77da9003b92602 100644
+--- a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py
++++ b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py
+@@ -9,9 +9,12 @@ import re
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
+ 
+ 
+ def sha(data):
+@@ -25,6 +28,8 @@ def generate(output, corpus):
+         '.agents/workspace/connection-lifecycle/runs/'
+         'bridge-contracts-inc-0003/prepare_directed.py'
+     )
++    if not old.is_file():
++        raise FileNotFoundError(old)
+     spec = importlib.util.spec_from_file_location('prior_directed', old)
+     mod = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(mod)
+diff --git a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py
+index d967a0205338c4db5b94637722c1aa21b1b9fcf8..8f625a2740ecd8f8bf44eefb413be928d9b5cebc 100644
+--- a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py
++++ b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py
+@@ -5,18 +5,51 @@ import io
+ import json
+ import struct
+ import subprocess
++import importlib.util
+ import sys
+ import zipfile
+ from pathlib import Path
+ 
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
++
++
++def require_module_origin(module_name, expected_path, allow_missing=False):
++    """Reject a cached or discoverable module from an unexpected origin."""
++    expected_path = Path(expected_path).resolve()
++    if module_name in sys.modules:
++        cached_module = sys.modules[module_name]
++        cached_file = getattr(cached_module, '__file__', None)
++        if not cached_file or Path(cached_file).resolve() != expected_path:
++            raise ImportError(f'Unexpected cached module: {module_name}')
++    try:
++        module_spec = importlib.util.find_spec(module_name)
++    except (ImportError, ValueError, AttributeError) as error:
++        raise ImportError(f'Invalid module spec: {module_name}') from error
++    if module_spec is None and allow_missing and not expected_path.exists():
++        return
++    origin = getattr(module_spec, 'origin', None)
++    if not expected_path.is_file() or not origin:
++        raise ImportError(f'Missing expected module: {module_name}')
++    if Path(origin).resolve() != expected_path:
++        raise ImportError(f'Unexpected module origin: {module_name}')
++
+ sys.path.insert(0, str(ROOT / (
+         '.agents/workspace/bridge-decompilation/runs/'
+         'desktop-historical-root'
+     )))
++require_module_origin(
++    'inspect_pe',
++    ROOT / (
++        '.agents/workspace/bridge-decompilation/runs/'
++        'desktop-historical-root/inspect_pe.py'
++    ),
++)
+ from inspect_pe import ManagedImage
+ 
+ BASE = '1c03939ffd9e06398843fd80c1218ef7a98b277f'

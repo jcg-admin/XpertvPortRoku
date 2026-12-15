@@ -1,0 +1,155 @@
+diff --git a/.agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py b/.agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py
+index 664bc1f697cc47535d45ece0c70e14ada04341ef..cffcdbd9edc7043af936158d9a65c375f9308b11 100644
+--- a/.agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py
++++ b/.agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py
+@@ -6,9 +6,12 @@ import json
+ from pathlib import Path
+ 
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
+ HERE = Path(__file__).resolve().parent
+ KEYS = ('component', 'artifact_sha256', 'token', 'signature', 'cil_sha256')
+ PLANS = {
+diff --git a/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py
+index 1a6900942bcd74d024d6c91b4fba894c6d779267..d797ce537e3b9a8409aed6b8069e4f8c62782548 100644
+--- a/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py
++++ b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py
+@@ -3,19 +3,52 @@ import argparse
+ import hashlib
+ import json
+ import subprocess
++import importlib.util
+ import sys
+ import zipfile
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
++
++
++def require_module_origin(module_name, expected_path, allow_missing=False):
++    """Reject a cached or discoverable module from an unexpected origin."""
++    expected_path = Path(expected_path).resolve()
++    if module_name in sys.modules:
++        cached_module = sys.modules[module_name]
++        cached_file = getattr(cached_module, '__file__', None)
++        if not cached_file or Path(cached_file).resolve() != expected_path:
++            raise ImportError(f'Unexpected cached module: {module_name}')
++    try:
++        module_spec = importlib.util.find_spec(module_name)
++    except (ImportError, ValueError, AttributeError) as error:
++        raise ImportError(f'Invalid module spec: {module_name}') from error
++    if module_spec is None and allow_missing and not expected_path.exists():
++        return
++    origin = getattr(module_spec, 'origin', None)
++    if not expected_path.is_file() or not origin:
++        raise ImportError(f'Missing expected module: {module_name}')
++    if Path(origin).resolve() != expected_path:
++        raise ImportError(f'Unexpected module origin: {module_name}')
++
+ sys.path.insert(0, str(ROOT / (
+         '.agents/workspace/bridge-decompilation/runs/'
+         'desktop-historical-inc-0011'
+     )))
++require_module_origin(
++    'prepare_listener',
++    ROOT / (
++        '.agents/workspace/bridge-decompilation/runs/'
++        'desktop-historical-inc-0011/prepare_listener.py'
++    ),
++)
+ from prepare_listener import SOURCE, OLD, NEW
+ 
+ INSTALLER = 'XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs'
+diff --git a/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py
+index 6ebb79d8710af05c8097bee17a24efa130ad47ea..1c2e68dd268b02cbd6ee85d482a95b9092090148 100644
+--- a/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py
++++ b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py
+@@ -4,13 +4,39 @@ import json
+ import tempfile
+ import unittest
+ from pathlib import Path
++import importlib.util
+ import sys
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
++
++
++def require_module_origin(module_name, expected_path, allow_missing=False):
++    """Reject a cached or discoverable module from an unexpected origin."""
++    expected_path = Path(expected_path).resolve()
++    if module_name in sys.modules:
++        cached_module = sys.modules[module_name]
++        cached_file = getattr(cached_module, '__file__', None)
++        if not cached_file or Path(cached_file).resolve() != expected_path:
++            raise ImportError(f'Unexpected cached module: {module_name}')
++    try:
++        module_spec = importlib.util.find_spec(module_name)
++    except (ImportError, ValueError, AttributeError) as error:
++        raise ImportError(f'Invalid module spec: {module_name}') from error
++    if module_spec is None and allow_missing and not expected_path.exists():
++        return
++    origin = getattr(module_spec, 'origin', None)
++    if not expected_path.is_file() or not origin:
++        raise ImportError(f'Missing expected module: {module_name}')
++    if Path(origin).resolve() != expected_path:
++        raise ImportError(f'Unexpected module origin: {module_name}')
++
+ sys.path.insert(0, str(ROOT / (
+         '.agents/workspace/bridge-decompilation/runs/'
+         'desktop-historical-inc-0011'
+@@ -19,8 +45,30 @@ sys.path.insert(0, str(ROOT / (
+     '.agents/workspace/audio-equivalence/runs/'
+     'desktop-historical-inc-0010'
+ )))
++sys.path.insert(0, str(HERE))
++require_module_origin(
++    'output_contract',
++    ROOT / (
++        '.agents/workspace/bridge-decompilation/runs/'
++        'desktop-historical-inc-0011/output_contract.py'
++    ),
++)
+ import output_contract  # carga el lector existente sin modificarlo
++require_module_origin(
++    'resource_contract',
++    ROOT / (
++        '.agents/workspace/audio-equivalence/runs/'
++        'desktop-historical-inc-0010/resource_contract.py'
++    ),
++)
+ from resource_contract import BASE, blob, ManagedImage
++require_module_origin(
++    'prepare_callbacks',
++    ROOT / (
++        '.agents/workspace/connection-lifecycle/runs/'
++        'desktop-historical-inc-0012/prepare_callbacks.py'
++    ),
++)
+ from prepare_callbacks import prepare
+ 
+ PARENT = 'fe17dd17306b1b713a41c9bc22fbe98eef02f1a4'

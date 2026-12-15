@@ -1,0 +1,55 @@
+{
+  "agent_id": "XPR-WORKER-02",
+  "base_revision": "cac3b494c91779248fa4b749851473254a680590",
+  "blocker_refs": [
+    "admission_readiness.json"
+  ],
+  "evidence_refs": [
+    "evidence.json",
+    "consumer_qualification.json",
+    "admission_readiness.json",
+    "documentation-impact.json"
+  ],
+  "execution_id": "XPR-TSK-ASIS-D01-07",
+  "pbi_id": "XPR-PBI-ASIS-D01",
+  "plan_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "evidence_refs": [
+        "evidence.json"
+      ],
+      "status": "completed",
+      "step_id": "preflight"
+    },
+    {
+      "evidence_refs": [
+        "relocation_verification.json"
+      ],
+      "status": "completed",
+      "step_id": "recovery"
+    },
+    {
+      "evidence_refs": [
+        "consumer_qualification.json"
+      ],
+      "status": "completed",
+      "step_id": "qualify"
+    },
+    {
+      "evidence_refs": [
+        "admission_readiness.json"
+      ],
+      "status": "completed",
+      "step_id": "admission"
+    },
+    {
+      "evidence_refs": [
+        "documentation-impact.json"
+      ],
+      "status": "completed",
+      "step_id": "documentation"
+    }
+  ],
+  "workflow_version": "0.1.0"
+}

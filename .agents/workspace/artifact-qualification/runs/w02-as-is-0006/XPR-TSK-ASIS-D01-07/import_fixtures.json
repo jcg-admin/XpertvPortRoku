@@ -1,0 +1,152 @@
+[
+  {
+    "expected": "expected_root",
+    "mode": "unguarded",
+    "scenario": "root_shallow"
+  },
+  {
+    "expected": "expected_root",
+    "mode": "guarded",
+    "scenario": "root_shallow"
+  },
+  {
+    "expected": "expected_root",
+    "mode": "unguarded",
+    "scenario": "root_deep"
+  },
+  {
+    "expected": "expected_root",
+    "mode": "guarded",
+    "scenario": "root_deep"
+  },
+  {
+    "expected": "expected_root",
+    "mode": "unguarded",
+    "scenario": "root_worktree"
+  },
+  {
+    "expected": "expected_root",
+    "mode": "guarded",
+    "scenario": "root_worktree"
+  },
+  {
+    "expected": "missing_root",
+    "mode": "unguarded",
+    "scenario": "root_absent"
+  },
+  {
+    "expected": "missing_root",
+    "mode": "guarded",
+    "scenario": "root_absent"
+  },
+  {
+    "expected": "expected",
+    "mode": "unguarded",
+    "scenario": "expected_precedence"
+  },
+  {
+    "expected": "expected",
+    "mode": "guarded",
+    "scenario": "expected_precedence"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "unguarded",
+    "scenario": "competing_precedence"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "guarded",
+    "scenario": "competing_precedence"
+  },
+  {
+    "expected": "expected",
+    "mode": "unguarded",
+    "scenario": "cached_expected"
+  },
+  {
+    "expected": "expected",
+    "mode": "guarded",
+    "scenario": "cached_expected"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "unguarded",
+    "scenario": "cached_competing"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "guarded",
+    "scenario": "cached_competing"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "unguarded",
+    "scenario": "cache_origin_invalid"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "guarded",
+    "scenario": "cache_origin_invalid"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "unguarded",
+    "scenario": "cached_none"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "guarded",
+    "scenario": "cached_none"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "unguarded",
+    "scenario": "missing_module"
+  },
+  {
+    "expected": "rejected_origin",
+    "mode": "guarded",
+    "scenario": "missing_module"
+  },
+  {
+    "expected": "expected",
+    "mode": "unguarded",
+    "scenario": "direct_exact"
+  },
+  {
+    "expected": "expected",
+    "mode": "guarded",
+    "scenario": "direct_exact"
+  },
+  {
+    "expected": "missing_source",
+    "mode": "unguarded",
+    "scenario": "direct_missing"
+  },
+  {
+    "expected": "missing_source",
+    "mode": "guarded",
+    "scenario": "direct_missing"
+  },
+  {
+    "expected": "expected_path",
+    "mode": "unguarded",
+    "scenario": "relative_exact"
+  },
+  {
+    "expected": "expected_path",
+    "mode": "guarded",
+    "scenario": "relative_exact"
+  },
+  {
+    "expected": "missing_source",
+    "mode": "unguarded",
+    "scenario": "relative_obsolete"
+  },
+  {
+    "expected": "missing_source",
+    "mode": "guarded",
+    "scenario": "relative_obsolete"
+  }
+]

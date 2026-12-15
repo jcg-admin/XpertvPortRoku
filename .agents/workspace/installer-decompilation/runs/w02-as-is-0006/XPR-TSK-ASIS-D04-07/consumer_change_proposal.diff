@@ -1,0 +1,28 @@
+diff --git a/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py
+index 22f282d76c707148b268c7176f14098ecff5b525..e6eb3fe862753cedd8234ca162ead0cc2956005d 100644
+--- a/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py
++++ b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py
+@@ -7,9 +7,12 @@ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
+ SOURCE = ROOT / 'XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs'
+ 
+ 
+@@ -22,6 +25,8 @@ def generate(out):
+         '.agents/workspace/connection-lifecycle/runs/'
+         'bridge-contracts-inc-0003/prepare_directed.py'
+     )
++    if not previous.is_file():
++        raise FileNotFoundError(previous)
+     spec = importlib.util.spec_from_file_location('directed', previous)
+     mod = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(mod)

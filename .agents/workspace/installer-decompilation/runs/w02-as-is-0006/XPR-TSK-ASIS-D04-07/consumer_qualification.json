@@ -1,0 +1,91 @@
+{
+  "changes": [
+    {
+      "consumer": "research/worker02/inc-0008/prepare_update.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+          "identity": {
+            "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+            "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+            "size": 2953
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0003/prepare_directed.py"
+        }
+      ],
+      "historical_execution": false,
+      "import_origin_checks": [],
+      "lab_path": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+      "postimage": {
+        "git_blob": "e6eb3fe862753cedd8234ca162ead0cc2956005d",
+        "sha256": "e58d7fe06781dd69fcd715dcc936199b1a47150b214beb10c7955945502c5845",
+        "size": 2391
+      },
+      "preimage": {
+        "git_blob": "22f282d76c707148b268c7176f14098ecff5b525",
+        "sha256": "2a3e0c9d10ae8d402dc701d97541031eae33aff49018f69f236ad04aeb96b74d",
+        "size": 2231
+      },
+      "previous_source_identity": {
+        "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+        "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+        "size": 2066
+      },
+      "root_missing_exception": "FileNotFoundError"
+    }
+  ],
+  "combined_consumer_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+  "combined_dependency_checks": [
+    {
+      "actual_precondition_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "consumer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+      "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+      "final_variant_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "historical_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "retained": false,
+      "variant_proposal": null
+    }
+  ],
+  "dependency_checks": [
+    {
+      "actual_precondition_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "consumer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+      "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+      "historical_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "retained": false
+    }
+  ],
+  "import_graph": [],
+  "lab_tree": "2fc102b5100db871a371a3dd6fa88e83e9e77657",
+  "limitations": [
+    "No historical modules loaded.",
+    "find_spec and cached origin checks do not attest bytes or protect against concurrent import mutation.",
+    "Root marker is not an authority check.",
+    "Existing import paths and effects remain unqualified."
+  ],
+  "replay_tree": "2fc102b5100db871a371a3dd6fa88e83e9e77657",
+  "results_sha256": "fb0db9bff6de57bb93dc4817606500c9cff8e7474670709088c2391abdd813ed",
+  "source_tree": "941107da2ee225a7da2544020fffd53833b66ab0"
+}

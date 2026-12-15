@@ -1,0 +1,156 @@
+[
+  {
+    "expected": "expected_root",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "expected_root",
+    "scenario": "root_shallow"
+  },
+  {
+    "expected": "expected_root",
+    "match": true,
+    "mode": "guarded",
+    "observed": "expected_root",
+    "scenario": "root_shallow"
+  },
+  {
+    "expected": "expected_root",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "expected_root",
+    "scenario": "root_deep"
+  },
+  {
+    "expected": "expected_root",
+    "match": true,
+    "mode": "guarded",
+    "observed": "expected_root",
+    "scenario": "root_deep"
+  },
+  {
+    "expected": "expected_root",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "expected_root",
+    "scenario": "root_worktree"
+  },
+  {
+    "expected": "expected_root",
+    "match": true,
+    "mode": "guarded",
+    "observed": "expected_root",
+    "scenario": "root_worktree"
+  },
+  {
+    "expected": "missing_root",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "missing_root",
+    "scenario": "root_absent"
+  },
+  {
+    "expected": "missing_root",
+    "match": true,
+    "mode": "guarded",
+    "observed": "missing_root",
+    "scenario": "root_absent"
+  },
+  {
+    "expected": "expected",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "expected",
+    "scenario": "direct_exact"
+  },
+  {
+    "expected": "expected",
+    "match": true,
+    "mode": "guarded",
+    "observed": "expected",
+    "scenario": "direct_exact"
+  },
+  {
+    "expected": "missing_source",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "missing_source",
+    "scenario": "direct_missing"
+  },
+  {
+    "expected": "missing_source",
+    "match": true,
+    "mode": "guarded",
+    "observed": "missing_source",
+    "scenario": "direct_missing"
+  },
+  {
+    "expected": "expected_path",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "expected_path",
+    "scenario": "relative_exact"
+  },
+  {
+    "expected": "expected_path",
+    "match": true,
+    "mode": "guarded",
+    "observed": "expected_path",
+    "scenario": "relative_exact"
+  },
+  {
+    "expected": "missing_source",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "missing_source",
+    "scenario": "relative_obsolete"
+  },
+  {
+    "expected": "missing_source",
+    "match": true,
+    "mode": "guarded",
+    "observed": "missing_source",
+    "scenario": "relative_obsolete"
+  },
+  {
+    "expected": "retained_identity_only",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "retained_identity_only",
+    "scenario": "source_retained"
+  },
+  {
+    "expected": "retained_identity_only",
+    "match": true,
+    "mode": "guarded",
+    "observed": "retained_identity_only",
+    "scenario": "source_retained"
+  },
+  {
+    "expected": "missing_source",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "missing_source",
+    "scenario": "source_missing"
+  },
+  {
+    "expected": "missing_source",
+    "match": true,
+    "mode": "guarded",
+    "observed": "missing_source",
+    "scenario": "source_missing"
+  },
+  {
+    "expected": "wrong_identity",
+    "match": true,
+    "mode": "unguarded",
+    "observed": "wrong_identity",
+    "scenario": "source_wrong_identity"
+  },
+  {
+    "expected": "wrong_identity",
+    "match": true,
+    "mode": "guarded",
+    "observed": "wrong_identity",
+    "scenario": "source_wrong_identity"
+  }
+]

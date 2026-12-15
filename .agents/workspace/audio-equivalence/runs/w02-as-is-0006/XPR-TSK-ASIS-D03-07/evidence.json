@@ -1,0 +1,14 @@
+{
+  "assignment": "XPR-W02-A0001",
+  "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+  "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "candidate_files": 3821,
+  "context_entries": 810,
+  "historical_execution": false,
+  "isolated_command": "python -I -B -c <bootstrap> <taskdir> check_import_resolution.py <fixture-file>",
+  "preflight": "PASS",
+  "preparation_incident": "Initial relocation locator corrected. D01 quality gate rejected two overlong lines; corrected without changing expectations. Individual-process execution exceeded time limit after D01; batch process per unit resets paths and synthetic module cache per case.",
+  "previous_evidence_count": 84,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "source_identities": 13
+}

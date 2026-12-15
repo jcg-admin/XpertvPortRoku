@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "id": "D04-IMPORT-ORIGIN",
+      "observation": "sys.path alone does not reject cached or shadowing modules; guard proposes explicit rejection.",
+      "scope": "synthetic and static only"
+    },
+    {
+      "count": 10,
+      "id": "D04-READINESS",
+      "observation": "No retirement authorization; historical and dynamic dependencies remain distinct."
+    }
+  ]
+}

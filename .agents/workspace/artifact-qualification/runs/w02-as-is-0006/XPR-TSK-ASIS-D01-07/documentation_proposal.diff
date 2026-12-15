@@ -1,0 +1,18 @@
+--- a/doc/engineering/decompilation-detail.rst
++++ b/doc/engineering/decompilation-detail.rst
+@@ -174,3 +174,15 @@
+ 
+ Se verificaron 36 rutas, 3 propuestas de consumidor y 49 controles puros.
+ Las propuestas no acreditan ejecución histórica ni autorización de retirada.
++
++Cualificación dirigida de consumidores D01
++==========================================
++
++Se conservaron 36 rutas, con 20 expedientes de futura
++adjudicación y 3 propuestas de consumidor verificadas.
++Los stubs sintéticos no acreditan ejecución histórica, cierre dinámico ni
++retirada autorizada. Se preservan las obligaciones y autoridades vigentes.
++
++Se prepararon veinte expedientes por identidad, modo y reversión.
++La guarda distingue precedencia y caché del módulo inspect_pe. Se mantiene
++la insuficiencia de nueve arneses, 17 reservas nativas y una aptitud parcial.

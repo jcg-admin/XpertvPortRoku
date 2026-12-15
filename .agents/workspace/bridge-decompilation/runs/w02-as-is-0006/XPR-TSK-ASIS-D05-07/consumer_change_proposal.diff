@@ -1,0 +1,87 @@
+diff --git a/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py
+index a8af2435eb39b8ef50aa5ecd1dd3176d43148ecc..aabfce072da0da090c99f17496b2955afefa17a5 100644
+--- a/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py
++++ b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py
+@@ -7,9 +7,12 @@ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
+ SOURCE = 'XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs'
+ OLD = b'new TcpListener(IPAddress.Any, DefaultPort)'
+ NEW = b'new TcpListener(IPAddress.Loopback, 0)'
+diff --git a/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py
+index a0600f5610c58b62d78982a41c9815651c378951..8530abf58c654061f58a724083b231bba7e532a8 100644
+--- a/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py
++++ b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py
+@@ -1,20 +1,61 @@
+ """Contratos de admisión de salidas PE, sin cargar ensamblados."""
+ import struct
++import importlib.util
+ import sys
+ import unittest
+ from pathlib import Path
+ 
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
++
++
++def require_module_origin(module_name, expected_path, allow_missing=False):
++    """Reject a cached or discoverable module from an unexpected origin."""
++    expected_path = Path(expected_path).resolve()
++    if module_name in sys.modules:
++        cached_module = sys.modules[module_name]
++        cached_file = getattr(cached_module, '__file__', None)
++        if not cached_file or Path(cached_file).resolve() != expected_path:
++            raise ImportError(f'Unexpected cached module: {module_name}')
++    try:
++        module_spec = importlib.util.find_spec(module_name)
++    except (ImportError, ValueError, AttributeError) as error:
++        raise ImportError(f'Invalid module spec: {module_name}') from error
++    if module_spec is None and allow_missing and not expected_path.exists():
++        return
++    origin = getattr(module_spec, 'origin', None)
++    if not expected_path.is_file() or not origin:
++        raise ImportError(f'Missing expected module: {module_name}')
++    if Path(origin).resolve() != expected_path:
++        raise ImportError(f'Unexpected module origin: {module_name}')
+ 
+ sys.path.insert(0, str(ROOT / (
+         '.agents/workspace/audio-equivalence/runs/'
+         'desktop-historical-inc-0010'
+     )))
++require_module_origin(
++    'resource_contract',
++    ROOT / (
++        '.agents/workspace/audio-equivalence/runs/'
++        'desktop-historical-inc-0010/resource_contract.py'
++    ),
++)
+ from resource_contract import BASE, ManagedImage, blob, check_output as historical_check
+ 
++require_module_origin(
++    'output_contract',
++    ROOT / (
++        '.agents/workspace/bridge-decompilation/runs/'
++        'desktop-historical-inc-0011/output_contract.py'
++    ),
++    allow_missing=True,
++)
++
+ try:
+     from output_contract import check_output, check_bridge, check_pair
+ except ModuleNotFoundError as exc:

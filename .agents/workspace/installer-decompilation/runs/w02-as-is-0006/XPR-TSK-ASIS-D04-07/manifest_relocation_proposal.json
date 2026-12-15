@@ -1,0 +1,3484 @@
+{
+  "dependency_locator_proposals": [],
+  "desktop_resource_artifact_proposals": [
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_precondition_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/Bridge-net48-compile.log",
+      "record_index": 129,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/Bridge-net48-compile.log",
+        "location": "research/worker02/inc-0014/Bridge-net48-compile.log",
+        "path": "research/worker02/inc-0014/Bridge-net48-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/Bridge-net48-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_precondition_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/Installer-net48-compile.log",
+      "record_index": 130,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/Installer-net48-compile.log",
+        "location": "research/worker02/inc-0014/Installer-net48-compile.log",
+        "path": "research/worker02/inc-0014/Installer-net48-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/Installer-net48-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "destination_identity": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "destination_precondition_identity": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/InstallerDirected-compile.log",
+      "record_index": 131,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/InstallerDirected-compile.log",
+        "location": "research/worker02/inc-0014/InstallerDirected-compile.log",
+        "path": "research/worker02/inc-0014/InstallerDirected-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/InstallerDirected-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      },
+      "destination_identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      },
+      "destination_precondition_identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": "research/worker02/inc-0014/InstallerDirected.cs",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/InstallerDirected.cs",
+      "record_index": 132,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/InstallerDirected.cs",
+        "location": "research/worker02/inc-0014/InstallerDirected.cs",
+        "path": "research/worker02/inc-0014/InstallerDirected.cs",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/InstallerDirected.cs",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569,
+        "status": "verified_local_identity",
+        "type": "cs"
+      },
+      "retained_unchanged": true,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+      "record_index": 133,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+        "location": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+        "path": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_precondition_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/MutexProbe-compile.log",
+      "record_index": 134,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/MutexProbe-compile.log",
+        "location": "research/worker02/inc-0014/MutexProbe-compile.log",
+        "path": "research/worker02/inc-0014/MutexProbe-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/MutexProbe-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401
+      },
+      "destination_identity": {
+        "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": "research/worker02/inc-0014/MutexProbe.cs",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/MutexProbe.cs",
+      "record_index": 135,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/MutexProbe.cs",
+        "location": "research/worker02/inc-0014/MutexProbe.cs",
+        "path": "research/worker02/inc-0014/MutexProbe.cs",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/MutexProbe.cs",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401,
+        "status": "verified_local_identity",
+        "type": "cs"
+      },
+      "retained_unchanged": true,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+      "record_index": 136,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+        "location": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+        "path": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      },
+      "destination_identity": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      },
+      "destination_precondition_identity": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/assembly-attributes.json",
+      "record_index": 137,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/assembly-attributes.json",
+        "location": "research/worker02/inc-0014/assembly-attributes.json",
+        "path": "research/worker02/inc-0014/assembly-attributes.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/assembly-attributes.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      },
+      "destination_identity": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      },
+      "destination_precondition_identity": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/attributes-comparison.json",
+      "record_index": 138,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/attributes-comparison.json",
+        "location": "research/worker02/inc-0014/attributes-comparison.json",
+        "path": "research/worker02/inc-0014/attributes-comparison.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/attributes-comparison.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      },
+      "destination_identity": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      },
+      "destination_precondition_identity": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/bld07.log",
+      "record_index": 139,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/bld07.log",
+        "location": "research/worker02/inc-0014/bld07.log",
+        "path": "research/worker02/inc-0014/bld07.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/bld07.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      },
+      "destination_identity": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      },
+      "destination_precondition_identity": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/build-run.log",
+      "record_index": 140,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/build-run.log",
+        "location": "research/worker02/inc-0014/build-run.log",
+        "path": "research/worker02/inc-0014/build-run.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/build-run.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      },
+      "destination_identity": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      },
+      "destination_precondition_identity": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/cil-inventory.json",
+      "record_index": 141,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/cil-inventory.json",
+        "location": "research/worker02/inc-0014/cil-inventory.json",
+        "path": "research/worker02/inc-0014/cil-inventory.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/cil-inventory.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      },
+      "destination_identity": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      },
+      "destination_precondition_identity": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/comparison.json",
+      "record_index": 142,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/comparison.json",
+        "location": "research/worker02/inc-0014/comparison.json",
+        "path": "research/worker02/inc-0014/comparison.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/comparison.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      },
+      "destination_identity": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      },
+      "destination_precondition_identity": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/coord-disposition.json",
+      "record_index": 143,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/coord-disposition.json",
+        "location": "research/worker02/inc-0014/coord-disposition.json",
+        "path": "research/worker02/inc-0014/coord-disposition.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/coord-disposition.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      },
+      "destination_identity": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      },
+      "destination_precondition_identity": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/coord-installer-admission-policy.json",
+      "record_index": 144,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/coord-installer-admission-policy.json",
+        "location": "research/worker02/inc-0014/coord-installer-admission-policy.json",
+        "path": "research/worker02/inc-0014/coord-installer-admission-policy.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/coord-installer-admission-policy.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      },
+      "destination_identity": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      },
+      "destination_precondition_identity": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/coord-mutex-disposition.json",
+      "record_index": 145,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/coord-mutex-disposition.json",
+        "location": "research/worker02/inc-0014/coord-mutex-disposition.json",
+        "path": "research/worker02/inc-0014/coord-mutex-disposition.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/coord-mutex-disposition.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      },
+      "destination_identity": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      },
+      "destination_precondition_identity": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/coord-zip-envelope-observations.json",
+      "record_index": 146,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/coord-zip-envelope-observations.json",
+        "location": "research/worker02/inc-0014/coord-zip-envelope-observations.json",
+        "path": "research/worker02/inc-0014/coord-zip-envelope-observations.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/coord-zip-envelope-observations.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      },
+      "destination_identity": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      },
+      "destination_precondition_identity": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/effective-msbuild.json",
+      "record_index": 147,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/effective-msbuild.json",
+        "location": "research/worker02/inc-0014/effective-msbuild.json",
+        "path": "research/worker02/inc-0014/effective-msbuild.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/effective-msbuild.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      },
+      "destination_identity": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      },
+      "destination_precondition_identity": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/execution-scope.json",
+      "record_index": 148,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/execution-scope.json",
+        "location": "research/worker02/inc-0014/execution-scope.json",
+        "path": "research/worker02/inc-0014/execution-scope.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/execution-scope.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      },
+      "destination_identity": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      },
+      "destination_precondition_identity": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/final-checks.json",
+      "record_index": 149,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/final-checks.json",
+        "location": "research/worker02/inc-0014/final-checks.json",
+        "path": "research/worker02/inc-0014/final-checks.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/final-checks.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "destination_identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "destination_precondition_identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/fixture-measurements.json",
+      "record_index": 150,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/fixture-measurements.json",
+        "location": "research/worker02/inc-0014/fixture-measurements.json",
+        "path": "research/worker02/inc-0014/fixture-measurements.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/fixture-measurements.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_precondition_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/BridgeDirected-compile.log",
+      "record_index": 151,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/green/BridgeDirected-compile.log",
+        "location": "research/worker02/inc-0014/green/BridgeDirected-compile.log",
+        "path": "research/worker02/inc-0014/green/BridgeDirected-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/BridgeDirected-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "destination_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "destination_precondition_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": "research/worker02/inc-0014/green/BridgeDirected.cs",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/BridgeDirected.cs",
+      "record_index": 152,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/green/BridgeDirected.cs",
+        "location": "research/worker02/inc-0014/green/BridgeDirected.cs",
+        "path": "research/worker02/inc-0014/green/BridgeDirected.cs",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/BridgeDirected.cs",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358,
+        "status": "verified_local_identity",
+        "type": "cs"
+      },
+      "retained_unchanged": true,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+      "record_index": 153,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+        "location": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+        "path": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "destination_identity": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "destination_precondition_identity": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+      "record_index": 154,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+        "location": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+        "path": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      },
+      "destination_identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      },
+      "destination_precondition_identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "record_index": 155,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+        "location": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+        "path": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564,
+        "status": "verified_local_identity",
+        "type": "cs"
+      },
+      "retained_unchanged": true,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+      "record_index": 156,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+        "location": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+        "path": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      },
+      "destination_identity": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      },
+      "destination_precondition_identity": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/results.json",
+      "record_index": 157,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/green/results.json",
+        "location": "research/worker02/inc-0014/green/results.json",
+        "path": "research/worker02/inc-0014/green/results.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/green/results.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "destination_identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "destination_precondition_identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/msbuild-results.json",
+      "record_index": 158,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/msbuild-results.json",
+        "location": "research/worker02/inc-0014/msbuild-results.json",
+        "path": "research/worker02/inc-0014/msbuild-results.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/msbuild-results.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      },
+      "destination_identity": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      },
+      "destination_precondition_identity": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/msbuild-version.log",
+      "record_index": 159,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/msbuild-version.log",
+        "location": "research/worker02/inc-0014/msbuild-version.log",
+        "path": "research/worker02/inc-0014/msbuild-version.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/msbuild-version.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      },
+      "destination_identity": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      },
+      "destination_precondition_identity": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/pe-differences.json",
+      "record_index": 160,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/pe-differences.json",
+        "location": "research/worker02/inc-0014/pe-differences.json",
+        "path": "research/worker02/inc-0014/pe-differences.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/pe-differences.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      },
+      "destination_identity": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      },
+      "destination_precondition_identity": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/policy-authority.json",
+      "record_index": 161,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/policy-authority.json",
+        "location": "research/worker02/inc-0014/policy-authority.json",
+        "path": "research/worker02/inc-0014/policy-authority.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/policy-authority.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      },
+      "destination_identity": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      },
+      "destination_precondition_identity": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/recovery.json",
+      "record_index": 162,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/recovery.json",
+        "location": "research/worker02/inc-0014/recovery.json",
+        "path": "research/worker02/inc-0014/recovery.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/recovery.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_precondition_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/BridgeDirected-compile.log",
+      "record_index": 163,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/red/BridgeDirected-compile.log",
+        "location": "research/worker02/inc-0014/red/BridgeDirected-compile.log",
+        "path": "research/worker02/inc-0014/red/BridgeDirected-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/BridgeDirected-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655
+      },
+      "destination_identity": {
+        "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655
+      },
+      "destination_precondition_identity": {
+        "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": "research/worker02/inc-0014/red/BridgeDirected.cs",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/BridgeDirected.cs",
+      "record_index": 164,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/red/BridgeDirected.cs",
+        "location": "research/worker02/inc-0014/red/BridgeDirected.cs",
+        "path": "research/worker02/inc-0014/red/BridgeDirected.cs",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/BridgeDirected.cs",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655,
+        "status": "verified_local_identity",
+        "type": "cs"
+      },
+      "retained_unchanged": true,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+      "record_index": 165,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+        "location": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+        "path": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "destination_identity": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+      "record_index": 166,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+        "location": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+        "path": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      },
+      "destination_identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      },
+      "destination_precondition_identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "record_index": 167,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+        "location": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+        "path": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109,
+        "status": "verified_local_identity",
+        "type": "cs"
+      },
+      "retained_unchanged": true,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+      "record_index": 168,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+        "location": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+        "path": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      },
+      "destination_identity": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      },
+      "destination_precondition_identity": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/results.json",
+      "record_index": 169,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/red/results.json",
+        "location": "research/worker02/inc-0014/red/results.json",
+        "path": "research/worker02/inc-0014/red/results.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/red/results.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_precondition_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+      "record_index": 170,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+        "location": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+        "path": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "destination_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "destination_precondition_identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "record_index": 171,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/refactor/BridgeDirected.cs",
+        "location": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+        "path": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/BridgeDirected.cs",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358,
+        "status": "verified_local_identity",
+        "type": "cs"
+      },
+      "retained_unchanged": true,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+      "record_index": 172,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+        "location": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+        "path": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "destination_identity": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "destination_precondition_identity": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "record_index": 173,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+        "location": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+        "path": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277,
+        "status": "verified_local_identity",
+        "type": "log"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      },
+      "destination_identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      },
+      "destination_precondition_identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "record_index": 174,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+        "location": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+        "path": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915,
+        "status": "verified_local_identity",
+        "type": "cs"
+      },
+      "retained_unchanged": true,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_precondition_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "record_index": 175,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+        "location": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+        "path": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      },
+      "destination_identity": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      },
+      "destination_precondition_identity": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/results.json",
+      "record_index": 176,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/refactor/results.json",
+        "location": "research/worker02/inc-0014/refactor/results.json",
+        "path": "research/worker02/inc-0014/refactor/results.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/refactor/results.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "destination_identity": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "destination_precondition_identity": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/replay_msbuild.py",
+      "record_index": 177,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/replay_msbuild.py",
+        "location": "research/worker02/inc-0014/replay_msbuild.py",
+        "path": "research/worker02/inc-0014/replay_msbuild.py",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/replay_msbuild.py",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584,
+        "status": "verified_local_identity",
+        "type": "py"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "destination_identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "destination_precondition_identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/run_corrections.py",
+      "record_index": 178,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/run_corrections.py",
+        "location": "research/worker02/inc-0014/run_corrections.py",
+        "path": "research/worker02/inc-0014/run_corrections.py",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/run_corrections.py",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022,
+        "status": "verified_local_identity",
+        "type": "py"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    },
+    {
+      "admission_required": true,
+      "destination_final_variant_identity": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      },
+      "destination_identity": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      },
+      "destination_precondition_identity": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      },
+      "historical_identity_verified": true,
+      "manifest_path": ".agents/workspace/desktop-build-resource/manifest.json",
+      "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "proposed_location": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json",
+      "proposed_recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/workspace-proposal.json",
+      "record_index": 179,
+      "record_original": {
+        "access": "public",
+        "disposition": "PRESERVED_AS_EVIDENCE",
+        "id": "desktop-build-resource/w02-inc-0014-candidate/research/worker02/inc-0014/workspace-proposal.json",
+        "location": "research/worker02/inc-0014/workspace-proposal.json",
+        "path": "research/worker02/inc-0014/workspace-proposal.json",
+        "provenance": "XPR-W02-BUILD-0030-01 candidate review; no active authorization",
+        "recovery": "git show 9eee7fa4432a6dbd62c1b66291c999bff1fda295:research/worker02/inc-0014/workspace-proposal.json",
+        "revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295",
+        "role": "evidence",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954,
+        "status": "verified_local_identity",
+        "type": "json"
+      },
+      "retained_unchanged": false,
+      "source_frozen_revision": "9eee7fa4432a6dbd62c1b66291c999bff1fda295"
+    }
+  ],
+  "global_manifest_modified": false,
+  "manifest_preimage_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+  "note": "Los registros históricos permanecen intactos; las propuestas se someten a Coordinación.",
+  "records": [
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "d97fa6c634bd01661484f09f06ce39602f341894",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984",
+        "size": 2791
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/continuity.rst",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/continuity.rst",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/independent-tests.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/independent-tests.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/intake.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/intake.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/integrated-recovery.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/integrated-recovery.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+        "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+        "size": 11234
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+        "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+        "size": 11234
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/method-coverage-addendum.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/method-coverage-addendum.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/package-fixtures.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/package-fixtures.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/package_contract.py",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "e6eb3fe862753cedd8234ca162ead0cc2956005d",
+        "sha256": "e58d7fe06781dd69fcd715dcc936199b1a47150b214beb10c7955945502c5845",
+        "size": 2391
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+        "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+        "size": 2066
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/prepare_update.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/prepare_update.py",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+      "variant_distinct_from_original": true
+    },
+    {
+      "destination_variant": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/profile-reconciliation.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/profile-reconciliation.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+        "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+        "size": 3647
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+        "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+        "size": 3647
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/run_update.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/run_update.py",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/runtime-precondition.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/runtime-precondition.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/runtime-zip-reference.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/runtime-zip-reference.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+        "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+        "size": 5787
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+        "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+        "size": 5787
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/test_new_contracts.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/test_new_contracts.py",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/update-contract.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/update-contract.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0008/update-generation.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/update-generation.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/Bridge-net48-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/Bridge-net48-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/Installer-net48-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/Installer-net48-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/InstallerDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/InstallerDirected-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/InstallerDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/InstallerDirected.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/MutexProbe-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/MutexProbe-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/MutexProbe.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/MutexProbe.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/assembly-attributes.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/assembly-attributes.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/attributes-comparison.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/attributes-comparison.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/bld07.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/bld07.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/build-run.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/build-run.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/cil-inventory.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/cil-inventory.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/comparison.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/comparison.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/coord-disposition.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/coord-disposition.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/coord-installer-admission-policy.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/coord-installer-admission-policy.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/coord-mutex-disposition.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/coord-mutex-disposition.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/coord-zip-envelope-observations.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/coord-zip-envelope-observations.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/effective-msbuild.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/effective-msbuild.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/execution-scope.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/execution-scope.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/final-checks.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/final-checks.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/fixture-measurements.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/fixture-measurements.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/green/BridgeDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/BridgeDirected-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/green/BridgeDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/BridgeDirected.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/green/results.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/results.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/msbuild-results.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/msbuild-results.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/msbuild-version.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/msbuild-version.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/pe-differences.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/pe-differences.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/policy-authority.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/policy-authority.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/recovery.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/recovery.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/red/BridgeDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/BridgeDirected-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/red/BridgeDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/BridgeDirected.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/red/results.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/results.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": null
+    },
+    {
+      "destination_variant": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/refactor/results.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/results.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/replay_msbuild.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/replay_msbuild.py",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/run_corrections.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/run_corrections.py",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py",
+      "variant_distinct_from_original": false
+    },
+    {
+      "destination_variant": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "global_manifest_modified": false,
+      "historical_reference_preserved": true,
+      "identity": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      },
+      "mode": "100644",
+      "source": "research/worker02/inc-0014/workspace-proposal.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/workspace-proposal.json",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "target": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json",
+      "variant_distinct_from_original": false
+    }
+  ]
+}

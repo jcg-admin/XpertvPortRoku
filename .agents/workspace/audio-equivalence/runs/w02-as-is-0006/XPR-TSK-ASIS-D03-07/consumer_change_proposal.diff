@@ -1,0 +1,125 @@
+diff --git a/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py
+index cd97fef86ddd03ec4a57a901c06f199bc57637fc..08db647af59c57f7023d4fd2f3c7e832254d4427 100644
+--- a/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py
++++ b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py
+@@ -6,6 +6,7 @@ import io
+ import json
+ import struct
+ import subprocess
++import importlib.util
+ import sys
+ import tempfile
+ import xml.etree.ElementTree as ET
+@@ -14,14 +15,53 @@ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
++
++
++def require_module_origin(module_name, expected_path, allow_missing=False):
++    """Reject a cached or discoverable module from an unexpected origin."""
++    expected_path = Path(expected_path).resolve()
++    if module_name in sys.modules:
++        cached_module = sys.modules[module_name]
++        cached_file = getattr(cached_module, '__file__', None)
++        if not cached_file or Path(cached_file).resolve() != expected_path:
++            raise ImportError(f'Unexpected cached module: {module_name}')
++    try:
++        module_spec = importlib.util.find_spec(module_name)
++    except (ImportError, ValueError, AttributeError) as error:
++        raise ImportError(f'Invalid module spec: {module_name}') from error
++    if module_spec is None and allow_missing and not expected_path.exists():
++        return
++    origin = getattr(module_spec, 'origin', None)
++    if not expected_path.is_file() or not origin:
++        raise ImportError(f'Missing expected module: {module_name}')
++    if Path(origin).resolve() != expected_path:
++        raise ImportError(f'Unexpected module origin: {module_name}')
++
+ sys.path.insert(0, str(ROOT / (
+         '.agents/workspace/artifact-qualification/runs/'
+         'desktop-historical-inc-0009'
+     )))
++require_module_origin(
++    'build_recipe',
++    ROOT / (
++        '.agents/workspace/artifact-qualification/runs/'
++        'desktop-historical-inc-0009/build_recipe.py'
++    ),
++)
+ from build_recipe import BASE, CHANNEL, ManagedImage, blob, identity, sha
++require_module_origin(
++    'stage_sdk',
++    ROOT / (
++        '.agents/workspace/artifact-qualification/runs/'
++        'desktop-historical-inc-0009/stage_sdk.py'
++    ),
++)
+ import stage_sdk
+ 
+ LOGICAL_NAME = 'XuperTV-v3-fixed.zip'
+diff --git a/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py
+index a7f96d5e6e87138adeaa45d9e4c5606db747921a..16c0b0ec807927697b40e792c593798a639c97cc 100644
+--- a/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py
++++ b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py
+@@ -2,18 +2,50 @@
+ import argparse
+ import json
+ import struct
++import importlib.util
+ import sys
+ from pathlib import Path
+ 
+ ROOT = next(
+-    parent for parent in Path(__file__).resolve().parents
+-    if (parent / ".git").exists()
++    (parent for parent in Path(__file__).resolve().parents
++     if (parent / '.git').exists()),
++    None,
+ )
++if ROOT is None:
++    raise FileNotFoundError('Repository marker absent')
++
++
++def require_module_origin(module_name, expected_path, allow_missing=False):
++    """Reject a cached or discoverable module from an unexpected origin."""
++    expected_path = Path(expected_path).resolve()
++    if module_name in sys.modules:
++        cached_module = sys.modules[module_name]
++        cached_file = getattr(cached_module, '__file__', None)
++        if not cached_file or Path(cached_file).resolve() != expected_path:
++            raise ImportError(f'Unexpected cached module: {module_name}')
++    try:
++        module_spec = importlib.util.find_spec(module_name)
++    except (ImportError, ValueError, AttributeError) as error:
++        raise ImportError(f'Invalid module spec: {module_name}') from error
++    if module_spec is None and allow_missing and not expected_path.exists():
++        return
++    origin = getattr(module_spec, 'origin', None)
++    if not expected_path.is_file() or not origin:
++        raise ImportError(f'Missing expected module: {module_name}')
++    if Path(origin).resolve() != expected_path:
++        raise ImportError(f'Unexpected module origin: {module_name}')
+ 
+ sys.path.insert(0, str(ROOT / (
+         '.agents/workspace/audio-equivalence/runs/'
+         'desktop-historical-inc-0010'
+     )))
++require_module_origin(
++    'resource_contract',
++    ROOT / (
++        '.agents/workspace/audio-equivalence/runs/'
++        'desktop-historical-inc-0010/resource_contract.py'
++    ),
++)
+ from resource_contract import ManagedImage, check_output as read_output, identity
+ 
+ 

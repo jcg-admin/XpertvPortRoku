@@ -1,0 +1,132 @@
+diff --git a/research/worker02/inc-0006/continuity.rst b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/continuity.rst
+similarity index 100%
+rename from research/worker02/inc-0006/continuity.rst
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/continuity.rst
+diff --git a/research/worker02/inc-0006/extended-generation.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extended-generation.json
+similarity index 100%
+rename from research/worker02/inc-0006/extended-generation.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extended-generation.json
+diff --git a/research/worker02/inc-0006/generation-check.log b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/generation-check.log
+similarity index 100%
+rename from research/worker02/inc-0006/generation-check.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/generation-check.log
+diff --git a/research/worker02/inc-0006/independent-initial.log b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/independent-initial.log
+similarity index 100%
+rename from research/worker02/inc-0006/independent-initial.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/independent-initial.log
+diff --git a/research/worker02/inc-0006/intake.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/intake.json
+similarity index 100%
+rename from research/worker02/inc-0006/intake.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/intake.json
+diff --git a/research/worker02/inc-0006/integrated-recovery.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/integrated-recovery.json
+similarity index 100%
+rename from research/worker02/inc-0006/integrated-recovery.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/integrated-recovery.json
+diff --git a/research/worker02/inc-0006/native-lifecycle.rst b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/native-lifecycle.rst
+similarity index 100%
+rename from research/worker02/inc-0006/native-lifecycle.rst
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/native-lifecycle.rst
+diff --git a/research/worker02/inc-0006/package-layout.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/package-layout.json
+similarity index 100%
+rename from research/worker02/inc-0006/package-layout.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/package-layout.json
+diff --git a/research/worker02/inc-0006/preconditions.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/preconditions.json
+similarity index 100%
+rename from research/worker02/inc-0006/preconditions.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/preconditions.json
+diff --git a/research/worker02/inc-0006/runtime-precondition.log b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/runtime-precondition.log
+similarity index 100%
+rename from research/worker02/inc-0006/runtime-precondition.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/runtime-precondition.log
+diff --git a/research/worker02/inc-0009/build-tool-disposition.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build-tool-disposition.json
+similarity index 100%
+rename from research/worker02/inc-0009/build-tool-disposition.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build-tool-disposition.json
+diff --git a/research/worker02/inc-0009/coord-doc-proposal.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/coord-doc-proposal.json
+similarity index 100%
+rename from research/worker02/inc-0009/coord-doc-proposal.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/coord-doc-proposal.json
+diff --git a/research/worker02/inc-0009/documentation-check.log b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/documentation-check.log
+similarity index 100%
+rename from research/worker02/inc-0009/documentation-check.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/documentation-check.log
+diff --git a/research/worker02/inc-0009/findings/build.md b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/findings/build.md
+similarity index 100%
+rename from research/worker02/inc-0009/findings/build.md
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/findings/build.md
+diff --git a/research/worker02/inc-0009/git-tests.log b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/git-tests.log
+similarity index 100%
+rename from research/worker02/inc-0009/git-tests.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/git-tests.log
+diff --git a/research/worker02/inc-0009/intake.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/intake.json
+similarity index 100%
+rename from research/worker02/inc-0009/intake.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/intake.json
+diff --git a/research/worker02/inc-0009/integrated-recovery.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/integrated-recovery.json
+similarity index 100%
+rename from research/worker02/inc-0009/integrated-recovery.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/integrated-recovery.json
+diff --git a/research/worker02/inc-0009/project-shapes.json b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/project-shapes.json
+similarity index 100%
+rename from research/worker02/inc-0009/project-shapes.json
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/project-shapes.json
+diff --git a/research/worker02/inc-0009/qualification-plan.rst b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/qualification-plan.rst
+similarity index 100%
+rename from research/worker02/inc-0009/qualification-plan.rst
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/qualification-plan.rst
+diff --git a/research/worker02/inc-0009/static-tests.log b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/static-tests.log
+similarity index 100%
+rename from research/worker02/inc-0009/static-tests.log
+rename to .agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/static-tests.log
+diff --git a/research/worker02/inc-0010/resource-conformance.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-conformance.json
+similarity index 100%
+rename from research/worker02/inc-0010/resource-conformance.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-conformance.json
+diff --git a/research/worker02/inc-0010/resource-tests.log b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-tests.log
+similarity index 100%
+rename from research/worker02/inc-0010/resource-tests.log
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-tests.log
+diff --git a/research/worker02/inc-0010/w01-intake.json b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/w01-intake.json
+similarity index 100%
+rename from research/worker02/inc-0010/w01-intake.json
+rename to .agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/w01-intake.json
+diff --git a/research/worker02/inc-0008/continuity.rst b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst
+similarity index 100%
+rename from research/worker02/inc-0008/continuity.rst
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst
+diff --git a/research/worker02/inc-0008/independent-tests.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log
+similarity index 100%
+rename from research/worker02/inc-0008/independent-tests.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log
+diff --git a/research/worker02/inc-0008/intake.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json
+similarity index 100%
+rename from research/worker02/inc-0008/intake.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json
+diff --git a/research/worker02/inc-0008/integrated-recovery.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json
+similarity index 100%
+rename from research/worker02/inc-0008/integrated-recovery.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json
+diff --git a/research/worker02/inc-0008/package-fixtures.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json
+similarity index 100%
+rename from research/worker02/inc-0008/package-fixtures.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json
+diff --git a/research/worker02/inc-0008/profile-reconciliation.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json
+similarity index 100%
+rename from research/worker02/inc-0008/profile-reconciliation.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json
+diff --git a/research/worker02/inc-0008/runtime-precondition.log b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log
+similarity index 100%
+rename from research/worker02/inc-0008/runtime-precondition.log
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log
+diff --git a/research/worker02/inc-0008/runtime-zip-reference.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json
+similarity index 100%
+rename from research/worker02/inc-0008/runtime-zip-reference.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json
+diff --git a/research/worker02/inc-0008/update-contract.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json
+similarity index 100%
+rename from research/worker02/inc-0008/update-contract.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json
+diff --git a/research/worker02/inc-0008/update-generation.json b/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json
+similarity index 100%
+rename from research/worker02/inc-0008/update-generation.json
+rename to .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json

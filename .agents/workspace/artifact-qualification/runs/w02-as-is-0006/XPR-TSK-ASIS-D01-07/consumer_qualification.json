@@ -1,0 +1,385 @@
+{
+  "changes": [
+    {
+      "consumer": "research/worker02/inc-0006/check_package_layout.py",
+      "dependencies": [
+        {
+          "destination": "XuperTV-v3-fixed.zip",
+          "identity": {
+            "git_blob": "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+            "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+            "size": 1473212
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "XuperTV-v3-fixed.zip"
+        },
+        {
+          "destination": "XuperTV-vManguangua-fixed.zip",
+          "identity": {
+            "git_blob": "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+            "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+            "size": 1480538
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "XuperTV-vManguangua-fixed.zip"
+        }
+      ],
+      "historical_execution": false,
+      "import_origin_checks": [],
+      "lab_path": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py",
+      "postimage": {
+        "git_blob": "72ad3d8cdd6194c0fbc7faca6dc7cf4817c1fd9b",
+        "sha256": "cb40edc8e144bce45079a22db5e7bc0f241e7d36583f135694be836384959c32",
+        "size": 1536
+      },
+      "preimage": {
+        "git_blob": "0777e8021fdb872080fd1e74368b97d190f297c9",
+        "sha256": "25a79ec18ade2081f60856e21dd5688a2cea9f879d705cfe1526db198284deaa",
+        "size": 1449
+      },
+      "previous_source_identity": {
+        "git_blob": "c3823abc4d8d2eea97aa37a32d312fe23413c2ce",
+        "sha256": "d3620ce65263bb52e11316ea6203a73d1e0c1d5e42f21205b5a7cd0dc9bf2116",
+        "size": 1385
+      },
+      "root_missing_exception": "FileNotFoundError"
+    },
+    {
+      "consumer": "research/worker02/inc-0006/extend_directed.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+          "identity": {
+            "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+            "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+            "size": 2953
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0003/prepare_directed.py"
+        },
+        {
+          "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0005/lexical-vectors.json",
+          "identity": {
+            "git_blob": "f8319063cc4c5e6a019bc25de9f221cf5c5eebb2",
+            "sha256": "96d1ec259122099a3d1f4ea7998a85c5cc65d8d5dd9c8fbc0d3aaa69db1e38ff",
+            "size": 1770
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0005/lexical-vectors.json"
+        },
+        {
+          "destination": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/raw_cases.cs.txt",
+          "identity": {
+            "git_blob": "0128f3595a0ae6ed1cb1ea65d14cca4846df0ec3",
+            "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1",
+            "size": 2911
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0006/raw_cases.cs.txt"
+        }
+      ],
+      "historical_execution": false,
+      "import_origin_checks": [],
+      "lab_path": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+      "postimage": {
+        "git_blob": "784fbebdb1c959b6c539e909cf77da9003b92602",
+        "sha256": "ca584e869d930903ee0935e4bed8b246bb3ca09cb53b51a5a65240c59228f607",
+        "size": 3313
+      },
+      "preimage": {
+        "git_blob": "03de772017b7383cbb45f209444ea600a89f56b8",
+        "sha256": "3c407f7563bf63e7144afc7fb371bcdc4d2e1733089b74178b8bf55ecab76890",
+        "size": 3163
+      },
+      "previous_source_identity": {
+        "git_blob": "63c1a8bddc8ca008346dd40d247740d3aa86e41e",
+        "sha256": "2f0a28a1f767c510f0fd2b95aa9176e387492bd3f1ea60dbb4a852ce0eecdcc0",
+        "size": 2890
+      },
+      "root_missing_exception": "FileNotFoundError"
+    },
+    {
+      "consumer": "research/worker02/inc-0009/build_recipe.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+          "identity": {
+            "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+            "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+            "size": 4413
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inspect_pe.py"
+        }
+      ],
+      "historical_execution": false,
+      "import_origin_checks": [
+        {
+          "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+          "module": "inspect_pe"
+        }
+      ],
+      "lab_path": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+      "postimage": {
+        "git_blob": "8f625a2740ecd8f8bf44eefb413be928d9b5cebc",
+        "sha256": "1d6de0ebb5bb855942429b55d5373c383dee6a3ff7774e75b1c6020c85bfafe8",
+        "size": 8793
+      },
+      "preimage": {
+        "git_blob": "d967a0205338c4db5b94637722c1aa21b1b9fcf8",
+        "sha256": "e0d43bd5322e90f27900895e01be2cce9ef4dca7b3928bcb572f5c4ee026d69a",
+        "size": 7429
+      },
+      "previous_source_identity": {
+        "git_blob": "84f547e05f6b42d024fc83c1b841d05501398fa8",
+        "sha256": "774065b77e3c88f8f7e650087d7161523f96c40868422809ac947cfd8c41c13a",
+        "size": 7300
+      },
+      "root_missing_exception": "FileNotFoundError"
+    }
+  ],
+  "combined_consumer_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+  "combined_dependency_checks": [
+    {
+      "actual_precondition_identity": {
+        "git_blob": "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+        "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+        "size": 1473212
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py",
+      "destination": "XuperTV-v3-fixed.zip",
+      "final_variant_identity": {
+        "git_blob": "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+        "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+        "size": 1473212
+      },
+      "historical_identity": {
+        "git_blob": "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+        "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+        "size": 1473212
+      },
+      "retained": false,
+      "variant_proposal": null
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+        "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+        "size": 1480538
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py",
+      "destination": "XuperTV-vManguangua-fixed.zip",
+      "final_variant_identity": {
+        "git_blob": "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+        "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+        "size": 1480538
+      },
+      "historical_identity": {
+        "git_blob": "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+        "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+        "size": 1480538
+      },
+      "retained": false,
+      "variant_proposal": null
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+      "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+      "final_variant_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "historical_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "retained": false,
+      "variant_proposal": null
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "f8319063cc4c5e6a019bc25de9f221cf5c5eebb2",
+        "sha256": "96d1ec259122099a3d1f4ea7998a85c5cc65d8d5dd9c8fbc0d3aaa69db1e38ff",
+        "size": 1770
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+      "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0005/lexical-vectors.json",
+      "final_variant_identity": {
+        "git_blob": "f8319063cc4c5e6a019bc25de9f221cf5c5eebb2",
+        "sha256": "96d1ec259122099a3d1f4ea7998a85c5cc65d8d5dd9c8fbc0d3aaa69db1e38ff",
+        "size": 1770
+      },
+      "historical_identity": {
+        "git_blob": "f8319063cc4c5e6a019bc25de9f221cf5c5eebb2",
+        "sha256": "96d1ec259122099a3d1f4ea7998a85c5cc65d8d5dd9c8fbc0d3aaa69db1e38ff",
+        "size": 1770
+      },
+      "retained": false,
+      "variant_proposal": null
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "0128f3595a0ae6ed1cb1ea65d14cca4846df0ec3",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1",
+        "size": 2911
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+      "destination": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/raw_cases.cs.txt",
+      "final_variant_identity": {
+        "git_blob": "0128f3595a0ae6ed1cb1ea65d14cca4846df0ec3",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1",
+        "size": 2911
+      },
+      "historical_identity": {
+        "git_blob": "0128f3595a0ae6ed1cb1ea65d14cca4846df0ec3",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1",
+        "size": 2911
+      },
+      "retained": false,
+      "variant_proposal": null
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+        "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+        "size": 4413
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+      "final_variant_identity": {
+        "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+        "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+        "size": 4413
+      },
+      "historical_identity": {
+        "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+        "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+        "size": 4413
+      },
+      "retained": false,
+      "variant_proposal": null
+    }
+  ],
+  "dependency_checks": [
+    {
+      "actual_precondition_identity": {
+        "git_blob": "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+        "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+        "size": 1473212
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py",
+      "destination": "XuperTV-v3-fixed.zip",
+      "historical_identity": {
+        "git_blob": "441cadfe34bf703926c8b4c86bb3d85e9463ed98",
+        "sha256": "7ff301318e4ae7b437b9c0012272c836c769d7677dcfc6c4b0f1b09451c9aa94",
+        "size": 1473212
+      },
+      "retained": false
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+        "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+        "size": 1480538
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py",
+      "destination": "XuperTV-vManguangua-fixed.zip",
+      "historical_identity": {
+        "git_blob": "53873ff51e2208e7e31cdb3d153a3bb4b21a3382",
+        "sha256": "6138e6d4908b95d4e532ab0a80845a31519e9118dffe7e4f7a714a7d82e0fa64",
+        "size": 1480538
+      },
+      "retained": false
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+      "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+      "historical_identity": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      },
+      "retained": false
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "f8319063cc4c5e6a019bc25de9f221cf5c5eebb2",
+        "sha256": "96d1ec259122099a3d1f4ea7998a85c5cc65d8d5dd9c8fbc0d3aaa69db1e38ff",
+        "size": 1770
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+      "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0005/lexical-vectors.json",
+      "historical_identity": {
+        "git_blob": "f8319063cc4c5e6a019bc25de9f221cf5c5eebb2",
+        "sha256": "96d1ec259122099a3d1f4ea7998a85c5cc65d8d5dd9c8fbc0d3aaa69db1e38ff",
+        "size": 1770
+      },
+      "retained": false
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "0128f3595a0ae6ed1cb1ea65d14cca4846df0ec3",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1",
+        "size": 2911
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py",
+      "destination": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/raw_cases.cs.txt",
+      "historical_identity": {
+        "git_blob": "0128f3595a0ae6ed1cb1ea65d14cca4846df0ec3",
+        "sha256": "c5c076ab3f41035c7acc545ebca794c794a619a492990945534df0abe19437f1",
+        "size": 2911
+      },
+      "retained": false
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+        "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+        "size": 4413
+      },
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+      "historical_identity": {
+        "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+        "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+        "size": 4413
+      },
+      "retained": false
+    }
+  ],
+  "import_graph": [
+    {
+      "consumer": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+      "module": "inspect_pe"
+    }
+  ],
+  "lab_tree": "6a652ac6914d5e1b9339a9554a299d4742989ddb",
+  "limitations": [
+    "No historical modules loaded.",
+    "find_spec and cached origin checks do not attest bytes or protect against concurrent import mutation.",
+    "Root marker is not an authority check.",
+    "Existing import paths and effects remain unqualified."
+  ],
+  "replay_tree": "6a652ac6914d5e1b9339a9554a299d4742989ddb",
+  "results_sha256": "a2b2325ec8155e5cebbc65293f8afc553030a0d7ea3956c5cfb9f87e510c54e3",
+  "source_tree": "941107da2ee225a7da2544020fffd53833b66ab0"
+}

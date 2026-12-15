@@ -1,0 +1,71 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/installer-flow.puml",
+      "preimage_sha256": "e6b14838b9c281ee3005da4441caec08851a5d350d52d5d436367f4c360e483d",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/installer-flow.rst",
+      "preimage_sha256": "14457ff9bb22718e08b15c5084ffd8dc36eb699b67b6a8427c7a31e01be0e6c7",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/installer.rst",
+      "preimage_sha256": "89ed0611e83497f9b0d28f8905efa31b39814090f335c6786228a151a362987d",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/ota.rst",
+      "preimage_sha256": "37edb661b49c01584db5148c582fefbb8f7a8b3f898b987454c29c95bb786d7d",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/portal-api/ota-session.rst",
+      "preimage_sha256": "a7cf326252236a6bb56a28887fc5ed2bfa8bde05e3d38cb75c2dd964cd6b14f3",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "path": "doc/requirements/installer-contracts.rst",
+      "postimage_sha256": "bee7984bf0ca5e1b2dec34ce79fb9ff1de131610021968fdeecd3d4ec02dc931",
+      "preimage_sha256": "f3bd3d324022eddb5f34381e8d1bd0bdd089bbaf29913105236e112946e6472a",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/requirements/portal-trust.rst",
+      "preimage_sha256": "3175f934ec1e13f4c5f6ebf2d37313081a57d8451fad8200c710b09e98182966",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    }
+  ]
+}

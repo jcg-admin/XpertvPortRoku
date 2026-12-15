@@ -1,0 +1,10 @@
+{
+  "cases_per_mode": 14,
+  "expected_values_unchanged": true,
+  "fixtures_sha256": "cd91e8f6eb39e702917dd962de70cad6a9143bde6e3ee41a8899c14d52b6b67e",
+  "guarded_matches": 14,
+  "historical_red_green": "preserved_not_reexecuted",
+  "reason": "No changes to successor synthetic models or historical expectations.",
+  "synthetic_only": true,
+  "unguarded_matches": 9
+}

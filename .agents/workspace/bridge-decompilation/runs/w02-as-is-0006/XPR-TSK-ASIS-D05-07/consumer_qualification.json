@@ -1,0 +1,182 @@
+{
+  "changes": [
+    {
+      "consumer": "research/worker02/inc-0011/prepare_listener.py",
+      "dependencies": [
+        {
+          "destination": "research/worker02/inc-0011/NativeListenerProbe.cs",
+          "identity": {
+            "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+            "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+            "size": 3474
+          },
+          "literal_path_or_parent_present": true,
+          "retained": true,
+          "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+        }
+      ],
+      "historical_execution": false,
+      "import_origin_checks": [],
+      "lab_path": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+      "postimage": {
+        "git_blob": "aabfce072da0da090c99f17496b2955afefa17a5",
+        "sha256": "718b8a941c4794b117f961f6d5be704426dcceec1607bb03d36014293d8e4560",
+        "size": 1814
+      },
+      "preimage": {
+        "git_blob": "a8af2435eb39b8ef50aa5ecd1dd3176d43148ecc",
+        "sha256": "16b492847cba758869bb21eee1fdc085e5054be0b90b67ac0899c18ea7c2b392",
+        "size": 1727
+      },
+      "previous_source_identity": {
+        "git_blob": "a93be7a766d96665854a7ed004cf43eb4a397589",
+        "sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+        "size": 1587
+      },
+      "root_missing_exception": "FileNotFoundError"
+    },
+    {
+      "consumer": "research/worker02/inc-0011/test_output_contract.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+          "identity": {
+            "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+            "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+            "size": 8823
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0010/resource_contract.py"
+        }
+      ],
+      "historical_execution": false,
+      "import_origin_checks": [
+        {
+          "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+          "module": "resource_contract"
+        },
+        {
+          "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+          "module": "output_contract"
+        }
+      ],
+      "lab_path": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "postimage": {
+        "git_blob": "8530abf58c654061f58a724083b231bba7e532a8",
+        "sha256": "01bff3e465438c26290cac65a06c94969fd643a4be3adf3c671f2368782d447e",
+        "size": 6000
+      },
+      "preimage": {
+        "git_blob": "a0600f5610c58b62d78982a41c9815651c378951",
+        "sha256": "49e8adb59755a974c50197361327f07542527b83447b195586d1b83c869a9ecd",
+        "size": 4417
+      },
+      "previous_source_identity": {
+        "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+        "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+        "size": 4256
+      },
+      "root_missing_exception": "FileNotFoundError"
+    }
+  ],
+  "combined_consumer_tree": "7f29a7d7871a3b2e6ca0a69b2cd908330d9612f2",
+  "combined_dependency_checks": [
+    {
+      "actual_precondition_identity": {
+        "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+        "size": 3474
+      },
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+      "destination": "research/worker02/inc-0011/NativeListenerProbe.cs",
+      "final_variant_identity": {
+        "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+        "size": 3474
+      },
+      "historical_identity": {
+        "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+        "size": 3474
+      },
+      "retained": true,
+      "variant_proposal": null
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "cd97fef86ddd03ec4a57a901c06f199bc57637fc",
+        "sha256": "f2dbe758660d390be2f81cca4e51c4eadf51b9919a8bdae88c880d9097a210a4",
+        "size": 9015
+      },
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+      "final_variant_identity": {
+        "git_blob": "08db647af59c57f7023d4fd2f3c7e832254d4427",
+        "sha256": "0f3822c0b7755811dd9af6d86e77803795453584bac16a3f8e3b4ffac6754f1b",
+        "size": 10559
+      },
+      "historical_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      },
+      "retained": false,
+      "variant_proposal": "research/worker02/inc-0010/resource_contract.py"
+    }
+  ],
+  "dependency_checks": [
+    {
+      "actual_precondition_identity": {
+        "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+        "size": 3474
+      },
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+      "destination": "research/worker02/inc-0011/NativeListenerProbe.cs",
+      "historical_identity": {
+        "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+        "size": 3474
+      },
+      "retained": true
+    },
+    {
+      "actual_precondition_identity": {
+        "git_blob": "cd97fef86ddd03ec4a57a901c06f199bc57637fc",
+        "sha256": "f2dbe758660d390be2f81cca4e51c4eadf51b9919a8bdae88c880d9097a210a4",
+        "size": 9015
+      },
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+      "historical_identity": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      },
+      "retained": false
+    }
+  ],
+  "import_graph": [
+    {
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+      "module": "resource_contract"
+    },
+    {
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+      "module": "output_contract"
+    }
+  ],
+  "lab_tree": "37a0bf56a75ceaee10b1a53229d8dba90c55dd57",
+  "limitations": [
+    "No historical modules loaded.",
+    "find_spec and cached origin checks do not attest bytes or protect against concurrent import mutation.",
+    "Root marker is not an authority check.",
+    "Existing import paths and effects remain unqualified."
+  ],
+  "replay_tree": "37a0bf56a75ceaee10b1a53229d8dba90c55dd57",
+  "results_sha256": "c8b33ee1ba4acf1c56b99dd551e833f16a7ed50e41b3166b6aadd863a9d64da3",
+  "source_tree": "941107da2ee225a7da2544020fffd53833b66ab0"
+}

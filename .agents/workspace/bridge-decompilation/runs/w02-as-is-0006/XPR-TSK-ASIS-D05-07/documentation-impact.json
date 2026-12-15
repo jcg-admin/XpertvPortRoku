@@ -1,0 +1,59 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/desktop-delta.rst",
+      "preimage_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/desktop.rst",
+      "preimage_sha256": "fb389bfeed26b958f9a446ba6eb1e102fba8c1897435b56db23f649b4069b915",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "path": "doc/quality/desktop-check.rst",
+      "postimage_sha256": "bcfd079853601db81f7f218d47d848450fee5719330688b6e8b978879f7343f1",
+      "preimage_sha256": "27b85b3a646233d5a8bbe04e45388f145f8e7d2735651beabc032015c6bc2ca9",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/diagrams/desktop-check.puml",
+      "preimage_sha256": "7ad1850653e89d761d05e57874b56582d4d450e6fbeabf617058a72d487a9eac",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    }
+  ]
+}

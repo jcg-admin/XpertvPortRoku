@@ -1,0 +1,21 @@
+{
+  "consumer_asts_valid": 1,
+  "control": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "limitations": "Historical code style preserved; no full linter or SOLID certification. Guard duplicated locally as proposal to avoid shared tool changes.",
+  "new_code": [
+    {
+      "ast_valid": true,
+      "docstrings": true,
+      "line_length_max": 76,
+      "own_identifiers_without_digits": true,
+      "path": "consumer_import_origin.py"
+    },
+    {
+      "ast_valid": true,
+      "docstrings": true,
+      "line_length_max": 75,
+      "own_identifiers_without_digits": true,
+      "path": "check_import_resolution.py"
+    }
+  ]
+}

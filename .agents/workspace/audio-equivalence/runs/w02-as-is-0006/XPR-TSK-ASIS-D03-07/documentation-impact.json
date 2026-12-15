@@ -1,0 +1,65 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/analysis/behavior-models.rst",
+      "preimage_sha256": "dd5c704948677fb690f030bd2f0fcb794490df06f19f7b49a18de4bb7c97509b",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/audio.rst",
+      "preimage_sha256": "c325cafd3d17d5ece58bb1497f40fba5e3867da2dc54bfbb8ec13da6d77f484a",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "path": "doc/architecture/bridge.rst",
+      "postimage_sha256": "691d8cda98e206b40ee307be40c12aa6986063d9f70e757825b3b10cb992d72c",
+      "preimage_sha256": "4654082436134485f82ffa4e5e0cfb5a51637018d26c6656607744af6359517b",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/groups.rst",
+      "preimage_sha256": "02c30dc055e879c89bbf8156383b2b22e01d732f9fce32598831175e9ee8268d",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/media.rst",
+      "preimage_sha256": "b1f4a4e329e195d0cf441ee3fa44333e6c8b7181463d909d982b1f8fc83e1a00",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/requirements/audio-selection.rst",
+      "preimage_sha256": "82cddd2164a9a0952ef3795ed2a2b7aef5c6bcf8062b8490a7d86ff418d4f8c3",
+      "reason": "Resultado focal de resolución, sin evidencia funcional nueva."
+    }
+  ]
+}

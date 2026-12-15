@@ -1,0 +1,1751 @@
+{
+  "dynamic_closure": false,
+  "historical_preserved_count": 634,
+  "historical_records_unchanged": true,
+  "prior_resolution_locator": "cac3b494c91779248fa4b749851473254a680590:.agents/workspace/connection-lifecycle/runs/w02-as-is-0005/XPR-TSK-ASIS-D02-06/consumer_resolution.json",
+  "prior_resolution_sha256": "edbccdd502bc6c8a7e0f573941a0b31fc776277cbb6c2ffa220f749994b0d228",
+  "residual_relations": [
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        267
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/baseline-verification.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        275
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/bootstrap.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+      "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+      "current_consumer_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/bootstrap.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/audio-equivalence/runs/w02-as-is-0001/XPR-TSK-ASIS-D03-02/qualification.rst",
+      "consumer_sha256": "b88b6c21cc818881ca6e5f34d0e38fa090f31fb1e4f4d447b73fea864dce2ec5",
+      "current_consumer_identity": {
+        "git_blob": "2fe6cc28207b3397f34e02cb31e44a3ffd5eb40b",
+        "sha256": "b88b6c21cc818881ca6e5f34d0e38fa090f31fb1e4f4d447b73fea864dce2ec5",
+        "size": 1538
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        12
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/bridge_audio_resources.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        283
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/bridge_audio_resources.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        291
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/bridge_session.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+      "consumer_sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+      "current_consumer_identity": {
+        "git_blob": "baf9efd49f7b6dbb147dd5c931e71e3e712e9b09",
+        "sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+        "size": 681
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        6
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/bridge_session.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "doc/architecture/session-race.rst",
+      "consumer_sha256": "e1e254fb22e009399ffabfbdab862790cb5b310ade36af062d1bcb52f2e17af1",
+      "current_consumer_identity": {
+        "git_blob": "394371962b53894ef399aca8020692b195f27bbf",
+        "sha256": "2e4ef28dc43dca49866acf87c9d6048038c30f1b79ccd301a56269fb31b5bad6",
+        "size": 21329
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        221
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/bridge_session.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        299
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/capabilities.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        307
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/contract-tests-red.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/verification-results.json",
+      "consumer_sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+      "current_consumer_identity": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/contract-tests-red.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        315
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/contract-tests.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/verification-results.json",
+      "consumer_sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+      "current_consumer_identity": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/contract-tests.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        323
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/desktop_lifecycle.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        331
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/dotnet.exit"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+      "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+      "current_consumer_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/dotnet.exit"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        339
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/dotnet.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+      "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+      "current_consumer_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/dotnet.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        347
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/ffmpeg-child.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/resource_ownership.json",
+      "consumer_sha256": "a5d99f4a7329aef48b93b3b09c5d1e3e9d09a7a535d63d361b6d0ad3a1cc8845",
+      "current_consumer_identity": {
+        "git_blob": "7ca90368d307cfacc9629049ab4f1c2210ed7619",
+        "sha256": "a5d99f4a7329aef48b93b3b09c5d1e3e9d09a7a535d63d361b6d0ad3a1cc8845",
+        "size": 1887
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/ffmpeg-child.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        355
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/flow_inventory.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        363
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/git-tests.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/verification-results.json",
+      "consumer_sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+      "current_consumer_identity": {
+        "git_blob": "27a424d602ce2c6d7efd12a93b239c3d0a4adb3a",
+        "sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+        "size": 1378
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/git-tests.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        371
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/installer_contracts.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-01/qualification.rst",
+      "consumer_sha256": "f18aaea41a0122a5dc79be821f15ab08508ecb5ed4ca2ba3e3c32c8357172087",
+      "current_consumer_identity": {
+        "git_blob": "368db97698d4e8f9f705991363650bed76e979c4",
+        "sha256": "f18aaea41a0122a5dc79be821f15ab08508ecb5ed4ca2ba3e3c32c8357172087",
+        "size": 1228
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        12
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/method_contracts.json"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+      "consumer_sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+      "current_consumer_identity": {
+        "git_blob": "932a76bb665c6f49ef9840508c0176a830908a7a",
+        "sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+        "size": 6813
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        55,
+        73
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path",
+        "explicit_dependency"
+      ],
+      "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+      "source": "research/runs/worker02/inc-0001/method_contracts.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        379
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/method_contracts.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "doc/architecture/desktop-delta.rst",
+      "consumer_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "current_consumer_identity": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        114
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/method_contracts.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/flow_inventory.json",
+      "consumer_sha256": "674566e98e925f8ac91ee6c262d534fe8b35155a5e85129369ad910a24fef268",
+      "current_consumer_identity": {
+        "git_blob": "119f0ea0f3f706c2f7b42367bc7cc9220d27e2e9",
+        "sha256": "674566e98e925f8ac91ee6c262d534fe8b35155a5e85129369ad910a24fef268",
+        "size": 4361
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/method_contracts.json"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "consumer_sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+      "current_consumer_identity": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        21
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path",
+        "explicit_dependency",
+        "relative_path"
+      ],
+      "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+      "source": "research/runs/worker02/inc-0001/method_contracts.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        387
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/pip.exit"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+      "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+      "current_consumer_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/pip.exit"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        395
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/pip.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+      "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+      "current_consumer_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/pip.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        403
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/resource_ownership.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        411
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/uv.exit"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+      "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+      "current_consumer_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/uv.exit"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        419
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/uv.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/capabilities.json",
+      "consumer_sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+      "current_consumer_identity": {
+        "git_blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542",
+        "size": 1498
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/runs/worker02/inc-0001/uv.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "current_consumer_identity": {
+        "git_blob": "2bcdff55fd3b7e5854c4e2081ff9a9d503a454d2",
+        "sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+        "size": 17665
+      },
+      "frozen_blob_verified": true,
+      "frozen_merge_revision": "e262c2d16dbb6a488068432383bffea800556ed3",
+      "historical_execution": false,
+      "literal_line_numbers": [
+        427
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "HISTORICAL_MERGE_RECORD_VERIFIED",
+      "source": "research/runs/worker02/inc-0001/verification-results.json"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "current_consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        31
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+      "source": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+      "consumer_sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+      "current_consumer_identity": {
+        "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+        "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "size": 1404
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        12
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        507,
+        508,
+        517,
+        518
+      ],
+      "record_index": 33,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+      "consumer_sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+      "current_consumer_identity": {
+        "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+        "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "size": 3175
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "explicit_dependency",
+        "relative_path"
+      ],
+      "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+      "source": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "current_consumer_identity": {
+        "git_blob": "b8107afd159d48d6fc22221a7127f21b71228f77",
+        "sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+        "size": 18653
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        32
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+      "source": "research/worker02/inc-0012/NativeEntryProbe.cs"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+      "consumer_sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+      "current_consumer_identity": {
+        "git_blob": "b4df8576b617e0e18c419bef9843b3f8fd9e86be",
+        "sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+        "size": 1404
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        12
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/NativeEntryProbe.cs"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        522,
+        523,
+        532,
+        533
+      ],
+      "record_index": 34,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/NativeEntryProbe.cs"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+      "consumer_sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+      "current_consumer_identity": {
+        "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+        "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "size": 3175
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "explicit_dependency",
+        "relative_path"
+      ],
+      "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+      "source": "research/worker02/inc-0012/NativeEntryProbe.cs"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        537,
+        538,
+        547,
+        548
+      ],
+      "record_index": 35,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/build-continuity.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        552,
+        553,
+        562,
+        563
+      ],
+      "record_index": 36,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/callback-generation.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/worker02/inc-0012/native-contracts.rst",
+      "consumer_sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+      "current_consumer_identity": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/callback-generation.json"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "consumer_sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+      "current_consumer_identity": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+      "source": "research/worker02/inc-0012/callback-generation.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        567,
+        568,
+        577,
+        578
+      ],
+      "record_index": 37,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/f02-replay.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        582,
+        583,
+        592,
+        593
+      ],
+      "record_index": 38,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/green.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        597,
+        598,
+        607,
+        608
+      ],
+      "record_index": 39,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/integrated-recovery.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        612,
+        613,
+        622,
+        623
+      ],
+      "record_index": 40,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/metadata_bounds.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0012/output_contract_v2.py",
+      "consumer_sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+      "current_consumer_identity": {
+        "git_blob": "39b5b34c66736fed2ed0f2aa34dac4c60de3ee97",
+        "sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+        "size": 1617
+      },
+      "historical_execution": false,
+      "import_candidates": [
+        {
+          "line": 9,
+          "module": "metadata_bounds",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+      "source": "research/worker02/inc-0012/metadata_bounds.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+      "consumer_sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb",
+      "current_consumer_identity": {
+        "git_blob": "5c784634611f311412daabb922a65f0bf8e0e3f0",
+        "sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb",
+        "size": 1315
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        12
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/method-gap-resolution.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        627,
+        628,
+        637,
+        638
+      ],
+      "record_index": 41,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/method-gap-resolution.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/worker02/inc-0012/native-contracts.rst",
+      "consumer_sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+      "current_consumer_identity": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/method-gap-resolution.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        642,
+        643,
+        652,
+        653
+      ],
+      "record_index": 42,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/native-contracts.rst"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "doc/architecture/desktop-delta.rst",
+      "consumer_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "current_consumer_identity": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        308
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/native-contracts.rst"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        657,
+        658,
+        667,
+        668
+      ],
+      "record_index": 43,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/optimized.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        672,
+        673,
+        682,
+        683
+      ],
+      "record_index": 44,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/output_contract_v2.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "doc/architecture/desktop-delta.rst",
+      "consumer_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "current_consumer_identity": {
+        "git_blob": "da072eefe473c6fd04cad5fd06c8498889b828de",
+        "sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+        "size": 26517
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        272
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/output_contract_v2.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0012/test_metadata_contract.py",
+      "consumer_sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+      "current_consumer_identity": {
+        "git_blob": "6117dc31e9d6407951bc83c114572751b0a86316",
+        "sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+        "size": 3857
+      },
+      "historical_execution": false,
+      "import_candidates": [
+        {
+          "line": 16,
+          "module": "output_contract_v2",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+      "source": "research/worker02/inc-0012/output_contract_v2.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0012/test_resource_regression.py",
+      "consumer_sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+      "current_consumer_identity": {
+        "git_blob": "13334e09ed1304cd7d91ea8f7ce603049f56ceed",
+        "sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+        "size": 627
+      },
+      "historical_execution": false,
+      "import_candidates": [
+        {
+          "line": 8,
+          "module": "output_contract_v2",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+      "source": "research/worker02/inc-0012/output_contract_v2.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        687,
+        688,
+        697,
+        698
+      ],
+      "record_index": 45,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/preparation-incidents.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        702,
+        703,
+        712,
+        713
+      ],
+      "record_index": 46,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/preparation-tests.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        717,
+        718,
+        727,
+        728
+      ],
+      "record_index": 47,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/prepare_callbacks.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+      "consumer_sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+      "current_consumer_identity": {
+        "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+        "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+        "size": 7194
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING",
+      "source": "research/worker02/inc-0012/prepare_callbacks.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/worker02/inc-0012/native-contracts.rst",
+      "consumer_sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+      "current_consumer_identity": {
+        "git_blob": "45a07daa828a479dc7ada615f05c7f72a37d7ff3",
+        "sha256": "19ec870a8d5faf9cf98a6f6d5062a0f0fa4478b81c128abc1ac7632b73e9d311",
+        "size": 3645
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/prepare_callbacks.py"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "consumer_sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+      "current_consumer_identity": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "historical_execution": false,
+      "import_candidates": [
+        {
+          "line": 13,
+          "module": "prepare_callbacks",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "literal_line_numbers": [],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "explicit_dependency",
+        "ast_import_candidate"
+      ],
+      "resolution": "SYNTHETIC_ORIGIN_GUARD_QUALIFIED_RUNTIME_PENDING",
+      "source": "research/worker02/inc-0012/prepare_callbacks.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        732,
+        733,
+        742,
+        743
+      ],
+      "record_index": 48,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/red.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        747,
+        748,
+        757,
+        758
+      ],
+      "record_index": 49,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/regression.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        762,
+        763,
+        772,
+        773
+      ],
+      "record_index": 50,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/test_callback_preparation.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        777,
+        778,
+        787,
+        788
+      ],
+      "record_index": 51,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/test_metadata_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/worker02/inc-0012/red.log",
+      "consumer_sha256": "3099eb32513ca5606448b5e026d83026bcb433c10040444c2572534b7a98a8d9",
+      "current_consumer_identity": {
+        "git_blob": "0f48ad9cc7e76a5b32bf4b2b72266bb982d2e293",
+        "sha256": "3099eb32513ca5606448b5e026d83026bcb433c10040444c2572534b7a98a8d9",
+        "size": 12651
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        24,
+        27,
+        36,
+        39,
+        48,
+        51,
+        60,
+        63,
+        72,
+        81,
+        84,
+        93,
+        96,
+        105,
+        108,
+        117,
+        120,
+        129,
+        132,
+        141,
+        144,
+        153,
+        156,
+        165,
+        168,
+        177,
+        180
+      ],
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path",
+        "relative_path"
+      ],
+      "resolution": "REFERENCE_REVIEW_PENDING",
+      "source": "research/worker02/inc-0012/test_metadata_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        792,
+        793,
+        802,
+        803
+      ],
+      "record_index": 52,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/test_resource_regression.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "current_consumer_identity": {
+        "git_blob": "8cf8dd59a13e6477e00e7d5110c83e999b5793d2",
+        "sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+        "size": 167416
+      },
+      "historical_execution": false,
+      "literal_line_numbers": [
+        807,
+        808,
+        817,
+        818
+      ],
+      "record_index": 53,
+      "reference_revision": "b3cce428402ac783b31887a0b432afdfa0031dea",
+      "reference_types": [
+        "exact_path"
+      ],
+      "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION",
+      "source": "research/worker02/inc-0012/workspace-proposal.json"
+    }
+  ]
+}

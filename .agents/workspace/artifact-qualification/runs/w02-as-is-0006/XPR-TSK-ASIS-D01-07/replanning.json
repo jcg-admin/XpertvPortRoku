@@ -1,0 +1,221 @@
+{
+  "batch_isolation": "Fresh Python process per unit; reset synthetic module cache and sys.path between cases.",
+  "batch_replay_equal": true,
+  "execution_timeout_after_d01": true,
+  "final_results_sha256": "a2b2325ec8155e5cebbc65293f8afc553030a0d7ea3956c5cfb9f87e510c54e3",
+  "first_quality_failure": "Lines 1 and 67 exceeded 79 characters.",
+  "initial_results": [
+    {
+      "expected": "expected_root",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "expected_root",
+      "scenario": "root_shallow"
+    },
+    {
+      "expected": "expected_root",
+      "match": true,
+      "mode": "guarded",
+      "observed": "expected_root",
+      "scenario": "root_shallow"
+    },
+    {
+      "expected": "expected_root",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "expected_root",
+      "scenario": "root_deep"
+    },
+    {
+      "expected": "expected_root",
+      "match": true,
+      "mode": "guarded",
+      "observed": "expected_root",
+      "scenario": "root_deep"
+    },
+    {
+      "expected": "expected_root",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "expected_root",
+      "scenario": "root_worktree"
+    },
+    {
+      "expected": "expected_root",
+      "match": true,
+      "mode": "guarded",
+      "observed": "expected_root",
+      "scenario": "root_worktree"
+    },
+    {
+      "expected": "missing_root",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "missing_root",
+      "scenario": "root_absent"
+    },
+    {
+      "expected": "missing_root",
+      "match": true,
+      "mode": "guarded",
+      "observed": "missing_root",
+      "scenario": "root_absent"
+    },
+    {
+      "expected": "expected",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "expected",
+      "scenario": "expected_precedence"
+    },
+    {
+      "expected": "expected",
+      "match": true,
+      "mode": "guarded",
+      "observed": "expected",
+      "scenario": "expected_precedence"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": false,
+      "mode": "unguarded",
+      "observed": "competing",
+      "scenario": "competing_precedence"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": true,
+      "mode": "guarded",
+      "observed": "rejected_origin",
+      "scenario": "competing_precedence"
+    },
+    {
+      "expected": "expected",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "expected",
+      "scenario": "cached_expected"
+    },
+    {
+      "expected": "expected",
+      "match": true,
+      "mode": "guarded",
+      "observed": "expected",
+      "scenario": "cached_expected"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": false,
+      "mode": "unguarded",
+      "observed": "competing",
+      "scenario": "cached_competing"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": true,
+      "mode": "guarded",
+      "observed": "rejected_origin",
+      "scenario": "cached_competing"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": false,
+      "mode": "unguarded",
+      "observed": "competing",
+      "scenario": "cache_origin_invalid"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": true,
+      "mode": "guarded",
+      "observed": "rejected_origin",
+      "scenario": "cache_origin_invalid"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": false,
+      "mode": "unguarded",
+      "observed": "missing_module",
+      "scenario": "cached_none"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": true,
+      "mode": "guarded",
+      "observed": "rejected_origin",
+      "scenario": "cached_none"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": false,
+      "mode": "unguarded",
+      "observed": "missing_module",
+      "scenario": "missing_module"
+    },
+    {
+      "expected": "rejected_origin",
+      "match": true,
+      "mode": "guarded",
+      "observed": "rejected_origin",
+      "scenario": "missing_module"
+    },
+    {
+      "expected": "expected",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "expected",
+      "scenario": "direct_exact"
+    },
+    {
+      "expected": "expected",
+      "match": true,
+      "mode": "guarded",
+      "observed": "expected",
+      "scenario": "direct_exact"
+    },
+    {
+      "expected": "missing_source",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "missing_source",
+      "scenario": "direct_missing"
+    },
+    {
+      "expected": "missing_source",
+      "match": true,
+      "mode": "guarded",
+      "observed": "missing_source",
+      "scenario": "direct_missing"
+    },
+    {
+      "expected": "expected_path",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "expected_path",
+      "scenario": "relative_exact"
+    },
+    {
+      "expected": "expected_path",
+      "match": true,
+      "mode": "guarded",
+      "observed": "expected_path",
+      "scenario": "relative_exact"
+    },
+    {
+      "expected": "missing_source",
+      "match": true,
+      "mode": "unguarded",
+      "observed": "missing_source",
+      "scenario": "relative_obsolete"
+    },
+    {
+      "expected": "missing_source",
+      "match": true,
+      "mode": "guarded",
+      "observed": "missing_source",
+      "scenario": "relative_obsolete"
+    }
+  ],
+  "initial_results_sha256": "a2b2325ec8155e5cebbc65293f8afc553030a0d7ea3956c5cfb9f87e510c54e3",
+  "initial_source_sha256": "99668759e68d475f0a03f650d94fbd2910bcc42e68602414af4df3321a28d27f"
+}

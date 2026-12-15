@@ -1,0 +1,3109 @@
+{
+  "counts": {
+    "BLOCKED_BY_SPECIFIC_CONSUMER": 49,
+    "READY_FOR_FUTURE_ADJUDICATION": 10,
+    "RETAINED_BY_BLD07": 9
+  },
+  "individual_dossiers": [
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst",
+      "destination_final_variant_identity": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      },
+      "destination_lab_identity": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      },
+      "joint_lab": {
+        "blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "source": "research/worker02/inc-0008/continuity.rst",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/continuity.rst",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/continuity.rst",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log",
+      "destination_final_variant_identity": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      },
+      "destination_lab_identity": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      },
+      "joint_lab": {
+        "blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "source": "research/worker02/inc-0008/independent-tests.log",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/independent-tests.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/independent-tests.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json",
+      "destination_final_variant_identity": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      },
+      "destination_lab_identity": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      },
+      "joint_lab": {
+        "blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "source": "research/worker02/inc-0008/intake.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/intake.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/intake.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json",
+      "destination_final_variant_identity": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      },
+      "destination_lab_identity": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      },
+      "joint_lab": {
+        "blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "source": "research/worker02/inc-0008/integrated-recovery.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/integrated-recovery.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/integrated-recovery.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json",
+      "destination_final_variant_identity": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      },
+      "destination_lab_identity": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 14,
+      "identity": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      },
+      "joint_lab": {
+        "blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "source": "research/worker02/inc-0008/package-fixtures.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/package-fixtures.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/package-fixtures.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json",
+      "destination_final_variant_identity": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      },
+      "destination_lab_identity": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      },
+      "joint_lab": {
+        "blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "source": "research/worker02/inc-0008/profile-reconciliation.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/profile-reconciliation.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/profile-reconciliation.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log",
+      "destination_final_variant_identity": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      },
+      "destination_lab_identity": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      },
+      "joint_lab": {
+        "blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "source": "research/worker02/inc-0008/runtime-precondition.log",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/runtime-precondition.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/runtime-precondition.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json",
+      "destination_final_variant_identity": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      },
+      "destination_lab_identity": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      },
+      "joint_lab": {
+        "blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "source": "research/worker02/inc-0008/runtime-zip-reference.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/runtime-zip-reference.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/runtime-zip-reference.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json",
+      "destination_final_variant_identity": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      },
+      "destination_lab_identity": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      },
+      "joint_lab": {
+        "blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "source": "research/worker02/inc-0008/update-contract.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/update-contract.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/update-contract.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+      "destination_final_variant_identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "destination_lab_identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 17,
+      "identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "joint_lab": {
+        "blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "source": "research/worker02/inc-0008/update-generation.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/update-generation.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/update-generation.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    }
+  ],
+  "new_admission_promotions": 0,
+  "retirement_authorized": false,
+  "routes": [
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 22,
+      "identity": {
+        "git_blob": "d97fa6c634bd01661484f09f06ce39602f341894",
+        "sha256": "d8d7d26c656758018e27c1f62765d1e05e42ddd0d0817b1f793f2ab3c5db4984",
+        "size": 2791
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+          "resolution": "REFERENCE_REVIEW_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/NativeOwnerProbe.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/NativeOwnerProbe.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst",
+      "destination_final_variant_identity": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      },
+      "destination_lab_identity": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      },
+      "joint_lab": {
+        "blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "source": "research/worker02/inc-0008/continuity.rst",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/continuity.rst",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/continuity.rst",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log",
+      "destination_final_variant_identity": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      },
+      "destination_lab_identity": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      },
+      "joint_lab": {
+        "blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "source": "research/worker02/inc-0008/independent-tests.log",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/independent-tests.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/independent-tests.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt",
+      "destination_final_variant_identity": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      },
+      "destination_lab_identity": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": "research/worker02/inc-0008/prepare_update.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": "research/worker02/inc-0014/run_corrections.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        "research/worker02/inc-0008/prepare_update.py",
+        "research/worker02/inc-0014/run_corrections.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/installer_update_cases.cs.txt",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json",
+      "destination_final_variant_identity": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      },
+      "destination_lab_identity": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      },
+      "joint_lab": {
+        "blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "source": "research/worker02/inc-0008/intake.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/intake.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/intake.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json",
+      "destination_final_variant_identity": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      },
+      "destination_lab_identity": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      },
+      "joint_lab": {
+        "blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "source": "research/worker02/inc-0008/integrated-recovery.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/integrated-recovery.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/integrated-recovery.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json",
+      "destination_final_variant_identity": {
+        "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+        "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+        "size": 11234
+      },
+      "destination_lab_identity": {
+        "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+        "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+        "size": 11234
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 17,
+      "identity": {
+        "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+        "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+        "size": 11234
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+          "resolution": "REFERENCE_REVIEW_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0008/method-coverage-addendum.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/method-coverage-addendum.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json",
+      "destination_final_variant_identity": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      },
+      "destination_lab_identity": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 14,
+      "identity": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      },
+      "joint_lab": {
+        "blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "source": "research/worker02/inc-0008/package-fixtures.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/package-fixtures.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/package-fixtures.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py",
+      "destination_final_variant_identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      },
+      "destination_lab_identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": "research/worker02/inc-0008/run_update.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": "research/worker02/inc-0008/test_new_contracts.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": "research/worker02/inc-0014/run_corrections.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        "research/worker02/inc-0008/run_update.py",
+        "research/worker02/inc-0008/test_new_contracts.py",
+        "research/worker02/inc-0014/run_corrections.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0008/package_contract.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/package_contract.py",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": {
+        "consumer": "research/worker02/inc-0008/prepare_update.py",
+        "dependencies": [
+          {
+            "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+            "identity": {
+              "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+              "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+              "size": 2953
+            },
+            "literal_path_or_parent_present": true,
+            "retained": false,
+            "source": "research/worker02/inc-0003/prepare_directed.py"
+          }
+        ],
+        "historical_execution": false,
+        "import_origin_checks": [],
+        "lab_path": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+        "postimage": {
+          "git_blob": "e6eb3fe862753cedd8234ca162ead0cc2956005d",
+          "sha256": "e58d7fe06781dd69fcd715dcc936199b1a47150b214beb10c7955945502c5845",
+          "size": 2391
+        },
+        "preimage": {
+          "git_blob": "22f282d76c707148b268c7176f14098ecff5b525",
+          "sha256": "2a3e0c9d10ae8d402dc701d97541031eae33aff49018f69f236ad04aeb96b74d",
+          "size": 2231
+        },
+        "previous_source_identity": {
+          "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+          "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+          "size": 2066
+        },
+        "root_missing_exception": "FileNotFoundError"
+      },
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+      "destination_final_variant_identity": {
+        "git_blob": "e6eb3fe862753cedd8234ca162ead0cc2956005d",
+        "sha256": "e58d7fe06781dd69fcd715dcc936199b1a47150b214beb10c7955945502c5845",
+        "size": 2391
+      },
+      "destination_lab_identity": {
+        "git_blob": "22f282d76c707148b268c7176f14098ecff5b525",
+        "sha256": "2a3e0c9d10ae8d402dc701d97541031eae33aff49018f69f236ad04aeb96b74d",
+        "size": 2231
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+        "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+        "size": 2066
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": "research/worker02/inc-0008/test_new_contracts.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        "research/worker02/inc-0008/test_new_contracts.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0008/prepare_update.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/prepare_update.py",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json",
+      "destination_final_variant_identity": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      },
+      "destination_lab_identity": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      },
+      "joint_lab": {
+        "blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "source": "research/worker02/inc-0008/profile-reconciliation.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/profile-reconciliation.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/profile-reconciliation.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py",
+      "destination_final_variant_identity": {
+        "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+        "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+        "size": 3647
+      },
+      "destination_lab_identity": {
+        "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+        "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+        "size": 3647
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+        "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+        "size": 3647
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [
+        "research/worker02/inc-0008/run_update.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0008/run_update.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/run_update.py",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log",
+      "destination_final_variant_identity": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      },
+      "destination_lab_identity": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      },
+      "joint_lab": {
+        "blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "source": "research/worker02/inc-0008/runtime-precondition.log",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/runtime-precondition.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/runtime-precondition.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json",
+      "destination_final_variant_identity": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      },
+      "destination_lab_identity": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      },
+      "joint_lab": {
+        "blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "source": "research/worker02/inc-0008/runtime-zip-reference.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/runtime-zip-reference.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/runtime-zip-reference.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py",
+      "destination_final_variant_identity": {
+        "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+        "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+        "size": 5787
+      },
+      "destination_lab_identity": {
+        "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+        "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+        "size": 5787
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+        "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+        "size": 5787
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [
+        "research/worker02/inc-0008/test_new_contracts.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0008/test_new_contracts.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/test_new_contracts.py",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json",
+      "destination_final_variant_identity": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      },
+      "destination_lab_identity": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      },
+      "joint_lab": {
+        "blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "source": "research/worker02/inc-0008/update-contract.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/update-contract.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/update-contract.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+      "destination_final_variant_identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "destination_lab_identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "disposition": "READY_FOR_FUTURE_ADJUDICATION",
+      "historical_reference_count": 17,
+      "identity": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      },
+      "joint_lab": {
+        "blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+        "disposition": "LAB_ONLY_PENDING_CONSUMERS_AND_BLD07",
+        "literal_references_in_new_code": [],
+        "mode": "100644",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "source": "research/worker02/inc-0008/update-generation.json",
+        "worker": "02"
+      },
+      "joint_reversal_verified": true,
+      "migration_original_identity_verified": true,
+      "obligations": [],
+      "pending_consumers": [],
+      "reason": "Identidad exacta; ninguna obligación activa identificada por los controles estáticos. No autoriza retirada; revisión de cobertura pendiente.",
+      "retirement_authorized": false,
+      "scope_note": "Preparado para decisión; ausencia de consumidores conocidos no acredita cierre dinámico.",
+      "source": "research/worker02/inc-0008/update-generation.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0008/update-generation.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_lab_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/Bridge-net48-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/Bridge-net48-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_lab_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/Installer-net48-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/Installer-net48-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "destination_lab_identity": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/InstallerDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/InstallerDirected-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 12,
+      "identity": {
+        "git_blob": "42778c45224ef0bd8920b9d0508b48cc81cb9211",
+        "sha256": "2ec5b26d71dd5d8633a012c6431daa56858cec149eab26d1c6bf96a4a0bfd29c",
+        "size": 5569
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": ".agents/tools/workspace.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": "research/worker02/inc-0014/InstallerDirected-compile.log",
+          "resolution": "REFERENCE_REVIEW_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0014/InstallerDirected-compile.log"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/InstallerDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/InstallerDirected.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json",
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_lab_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_lab_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/MutexProbe-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/MutexProbe-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 12,
+      "identity": {
+        "git_blob": "4538b05e0eb4309e6046602fad54249dfae0c7df",
+        "sha256": "2d7e6b3deab89b22687d0c690e627e25f47e1375bff52ea7d39d056e63bd5adf",
+        "size": 401
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": ".agents/tools/workspace.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/MutexProbe.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/MutexProbe.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json",
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_lab_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json",
+      "destination_final_variant_identity": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      },
+      "destination_lab_identity": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/assembly-attributes.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/assembly-attributes.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json",
+      "destination_final_variant_identity": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      },
+      "destination_lab_identity": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/attributes-comparison.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/attributes-comparison.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log",
+      "destination_final_variant_identity": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      },
+      "destination_lab_identity": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/bld07.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/bld07.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log",
+      "destination_final_variant_identity": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      },
+      "destination_lab_identity": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/build-run.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/build-run.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json",
+      "destination_final_variant_identity": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      },
+      "destination_lab_identity": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/cil-inventory.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/cil-inventory.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json",
+      "destination_final_variant_identity": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      },
+      "destination_lab_identity": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/comparison.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/comparison.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json",
+      "destination_final_variant_identity": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      },
+      "destination_lab_identity": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/coord-disposition.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/coord-disposition.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json",
+      "destination_final_variant_identity": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      },
+      "destination_lab_identity": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/coord-installer-admission-policy.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/coord-installer-admission-policy.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json",
+      "destination_final_variant_identity": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      },
+      "destination_lab_identity": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/coord-mutex-disposition.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/coord-mutex-disposition.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json",
+      "destination_final_variant_identity": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      },
+      "destination_lab_identity": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/coord-zip-envelope-observations.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/coord-zip-envelope-observations.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json",
+      "destination_final_variant_identity": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      },
+      "destination_lab_identity": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/effective-msbuild.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/effective-msbuild.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json",
+      "destination_final_variant_identity": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      },
+      "destination_lab_identity": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/execution-scope.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/execution-scope.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json",
+      "destination_final_variant_identity": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      },
+      "destination_lab_identity": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/final-checks.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/final-checks.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json",
+      "destination_final_variant_identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "destination_lab_identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": "doc/architecture/desktop-delta.rst",
+          "resolution": "REFERENCE_REVIEW_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "doc/architecture/desktop-delta.rst"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/fixture-measurements.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/fixture-measurements.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_lab_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/green/BridgeDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/BridgeDirected-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 12,
+      "identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": ".agents/tools/workspace.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/green/BridgeDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/BridgeDirected.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json",
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_lab_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "destination_lab_identity": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 12,
+      "identity": {
+        "git_blob": "0e72c0eb463c05a7f5e5de020a0a2fae8af1f16f",
+        "sha256": "ab1eb1e770c730cdee3eeede8af93ce92f7cad208fb5b00e1b478ad15b83b97f",
+        "size": 26564
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": ".agents/tools/workspace.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+          "resolution": "REFERENCE_REVIEW_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/InstallerUpdateDirected.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_lab_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json",
+      "destination_final_variant_identity": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      },
+      "destination_lab_identity": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/green/results.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/green/results.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+      "destination_final_variant_identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "destination_lab_identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        },
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": "research/worker02/inc-0014/replay_msbuild.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0014/replay_msbuild.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/msbuild-results.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/msbuild-results.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log",
+      "destination_final_variant_identity": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      },
+      "destination_lab_identity": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/msbuild-version.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/msbuild-version.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json",
+      "destination_final_variant_identity": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      },
+      "destination_lab_identity": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/pe-differences.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/pe-differences.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json",
+      "destination_final_variant_identity": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      },
+      "destination_lab_identity": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/policy-authority.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/policy-authority.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json",
+      "destination_final_variant_identity": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      },
+      "destination_lab_identity": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/recovery.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/recovery.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_lab_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/red/BridgeDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/BridgeDirected-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 12,
+      "identity": {
+        "git_blob": "6bd3bc320d780239aa7cc1a67696e218fbdb3fd6",
+        "sha256": "a4c10a82ae3013d1dcd70f246da88feb2a95965343ae2591d7428e52c4874535",
+        "size": 48655
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": ".agents/tools/workspace.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/red/BridgeDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/BridgeDirected.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json",
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_lab_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "destination_lab_identity": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 12,
+      "identity": {
+        "git_blob": "714db1709d7b6e8866f69304ebbffffcf7815412",
+        "sha256": "59c0a938906e4b9090250ba5fe20c7108dc6b059b169c02b0bf1a79b4cb31c35",
+        "size": 9109
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": ".agents/tools/workspace.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+          "resolution": "REFERENCE_REVIEW_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/InstallerUpdateDirected.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_lab_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json",
+      "destination_final_variant_identity": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      },
+      "destination_lab_identity": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/red/results.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/red/results.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "destination_lab_identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 12,
+      "identity": {
+        "git_blob": "7f28db914dd99e156a66ce18933383d52f54b86b",
+        "sha256": "14cc267c9c3c24a5e3b80a652b87b29ee41dce3dda0f92c5312cc4d50905186d",
+        "size": 49358
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": ".agents/tools/workspace.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/BridgeDirected.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_lab_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "destination_final_variant_identity": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "destination_lab_identity": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": null,
+      "destination_final_variant_identity": null,
+      "destination_lab_identity": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 12,
+      "identity": {
+        "git_blob": "9a524eb0aac42befc49a6ff2bc6ddf5dddd30606",
+        "sha256": "a31cc1f0bbe547511a12084922d19cc8fd76b4b6142a1e67350e92ab4362b57c",
+        "size": 26915
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+          "consumer": ".agents/tools/workspace.py",
+          "resolution": "ACTIVE_CONSUMER_RUNTIME_OR_AUTHORITY_PENDING"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        },
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+          "resolution": "REFERENCE_REVIEW_PENDING"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log"
+      ],
+      "reason": "material no publicable .agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.cs",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/InstallerUpdateDirected.cs",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "destination_final_variant_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "destination_lab_identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json",
+      "destination_final_variant_identity": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      },
+      "destination_lab_identity": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/refactor/results.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/refactor/results.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py",
+      "destination_final_variant_identity": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "destination_lab_identity": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 14,
+      "identity": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/replay_msbuild.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/replay_msbuild.py",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py",
+      "destination_final_variant_identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "destination_lab_identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 14,
+      "identity": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/run_corrections.py",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/run_corrections.py",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    },
+    {
+      "consumer_variant": null,
+      "destination": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json",
+      "destination_final_variant_identity": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      },
+      "destination_lab_identity": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      },
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      },
+      "migration_original_identity_verified": true,
+      "obligations": [
+        {
+          "category": "REFERENCE_REVIEW",
+          "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+          "resolution": "MANIFEST_LOCATOR_PROPOSED_PENDING_ADJUDICATION"
+        }
+      ],
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "retirement_authorized": false,
+      "source": "research/worker02/inc-0014/workspace-proposal.json",
+      "source_frozen_locator": "b3cce428402ac783b31887a0b432afdfa0031dea:research/worker02/inc-0014/workspace-proposal.json",
+      "source_mode": "100644",
+      "source_revision": "b3cce428402ac783b31887a0b432afdfa0031dea"
+    }
+  ]
+}
