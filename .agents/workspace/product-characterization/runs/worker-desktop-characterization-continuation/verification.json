@@ -1,0 +1,91 @@
+{
+  "control": "XPR-COORD-W02-CHARACTERIZATION-0002",
+  "scope": "continuation of the previously delivered candidate, not a new dispatch",
+  "common_reference": "f8b3c90a35957b892f70711ec002574de5b1b935",
+  "parent": "2408b20923969f48554849855109b2daeb2a0e4c",
+  "private_head": "e22360edf8e82e8a3baf9a22e8001a75ccc31a01",
+  "private_official": "4106156fa0772f0589d29e1e4fb412376db5fdc7",
+  "dispatch_checksums_pass": 3,
+  "authority_checksums_pass": 3,
+  "checkpoint_manifest_checksums_pass": 15,
+  "fixtures_pass": 16,
+  "tool_packages_verified": 3,
+  "net48_compilations": {
+    "count": 2,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "warnings": 0,
+    "byte_equality": true,
+    "output_size": 109568,
+    "sha256": "4ae4c843dd441e6dab151b468c3e13126ef71d533827f7894de110908b8442dc"
+  },
+  "net48": {
+    "total": 57,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 57
+  },
+  "net8_linux_harness_only": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "not_run": 0,
+    "exit_code": 0
+  },
+  "git_gate_regression": {
+    "passed": 7,
+    "total": 7
+  },
+  "source_and_test_images": [
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+      "preimage_sha256": "43824eb1ada64ae3693d588d1a1411c25d9d31a81b78decfc9058afa3c625a08",
+      "postimage_sha256": "a9abb3101f0396441a0e34d0f1c9ae68fa7a545bb661da23038572f470f4132b"
+    },
+    {
+      "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+      "preimage_sha256": "1a6bd1ddd61956c98f8e0e8961bb7e709212fd3f553a13f5d8e7d500f670c733",
+      "postimage_sha256": "3d5bafc056f12a883d69e44c0ab0f088e411ba283fe8dd2e4d02c1a7ba483c26"
+    },
+    {
+      "path": "tests/desktop/BridgeCharacterization.cs",
+      "preimage_sha256": "c1bba39ea91f0e68084325d0456e8f19f4bc0c717adc7d272561508d5621cc62",
+      "postimage_sha256": "6915c111b4094ff5f568257469bc55b758c7cafe619de9832601a6811cbf35cb"
+    },
+    {
+      "path": "tests/desktop/DesktopCharacterization.cs",
+      "preimage_sha256": "7c830a0c7c310addc1fb2c5b632c07a90538f0060b3f036ea57a20ee2b6743e4",
+      "postimage_sha256": "37627673639999e9c85a78521f8cbb5b47f0b80e684a41a7aef37d16d095145c"
+    },
+    {
+      "path": "tests/desktop/HarnessCharacterization.cs",
+      "preimage_sha256": "404fff58b538bf498faadb6cdb518e39e7ee1c1c482fc1d06fdb6b9022f0057a",
+      "postimage_sha256": "b2e2c8b91391211f9d0073713fc108c2abb2d7dc3c42fb291eb267bd4624477f"
+    },
+    {
+      "path": "tests/desktop/PackageAdmissionTests.cs",
+      "preimage_sha256": "4996c532c58c0051c092a3419404ce01935ea88392da6a1f8ccee811d7a798a5",
+      "postimage_sha256": "f4d558d13fffc4df5bc4e8ffc2dee581415bbb26de4394418fb2584732fe6306"
+    }
+  ],
+  "new_cases": [
+    "Bridge complete transcode arguments",
+    "Bridge HLS readiness boundaries",
+    "Bridge HLS replaced session identity",
+    "Installer stale provisional is discarded",
+    "Installer current provisional is retained",
+    "Installer locked stale provisional remains rejected",
+    "Installer missing provisional cleanup is idempotent",
+    "Harness failure before unavailable fixture",
+    "Harness consumer access denial is failure"
+  ],
+  "documentation_images": [
+    {
+      "path": "tests/desktop/README.rst",
+      "preimage_sha256": "7a650e101d14720355f0676fe2a6570bb65ed7a4133966fea476ca3cbabb86c7",
+      "postimage_sha256": "46edd9fad3a3f1983cba39e9d0c6f0a3e9b14c0789cf0de6f77d27ed30f80a97"
+    }
+  ]
+}

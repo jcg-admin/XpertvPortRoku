@@ -78,6 +78,32 @@ namespace XpertvPortRoku.Tests
                     Require(output.ToString().Contains("PASS later") && candidate.ExitCode == 1);
                 }
             }));
+            runner.Run("Harness failure before unavailable fixture", () =>
+            {
+                using (var output = new StringWriter())
+                using (var errors = new StringWriter())
+                {
+                    var candidate = new CaseRunner(output, errors);
+                    candidate.Run("failure", () => { throw new InvalidOperationException(); });
+                    candidate.RunWithFixture("absent", () => { throw new FileNotFoundException(); },
+                        bytes => { throw new InvalidOperationException("Must not invoke"); });
+                    Require(candidate.ExitCode == 1 && errors.ToString().Contains("NOT_RUN absent: "));
+                    candidate.Run("later", () => { });
+                    Require(candidate.ExitCode == 1 && output.ToString().Contains("PASS later"));
+                }
+            });
+            runner.Run("Harness consumer access denial is failure", () => WithFixture(root =>
+            {
+                using (var output = new StringWriter())
+                using (var errors = new StringWriter())
+                {
+                    var candidate = new CaseRunner(output, errors);
+                    candidate.RunWithFixture("consumer", () => CaseRunner.ReadFixture(root, "present", 3, Digest),
+                        bytes => { throw new UnauthorizedAccessException("Consumer denial"); });
+                    Require(candidate.ExitCode == 1 && errors.ToString().Contains("FAIL consumer: "));
+                    Require(!errors.ToString().Contains("NOT_RUN"));
+                }
+            }));
         }
 
         // Entrada independiente para verificar solamente el arnés en un runtime compatible.

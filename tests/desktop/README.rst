@@ -1,9 +1,9 @@
 Caracterización directa de Bridge e Installer
 ============================================
 
-Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 48
-casos compila contra net48 con Roslyn 4.11.0; 48 NOT_RUN en ese runtime.
-Siete casos del arnés compartido pasan por separado en .NET 8 Linux,
+Estado: ``LOCAL_COMPILED_DESKTOP_NOT_EXECUTED``. La suite actual de 57
+casos compila contra net48 con Roslyn 4.11.0; 57 NOT_RUN en ese runtime.
+Nueve casos del arnés compartido pasan por separado en .NET 8 Linux,
 sin enlazar las fuentes del producto. No constituye ejecución Desktop.
 
 Las dos fuentes C# del producto se enlazan como entradas de compilación.
@@ -148,3 +148,24 @@ pre/post, la decompilación, comandos y resultados por runtime. Los hashes
 de referencia de la primera sección corresponden al AS-IS original, no
 a la nueva versión de Bridge. No se acredita equivalencia con los EXE
 distribuidos ni ejecución de sesiones, FFmpeg, instalación u OTA.
+
+Continuación del mismo despacho
+--------------------------------
+
+Se conservan los 48 casos anteriores, incluidas las 16 invocaciones ZIP.
+Se incorporan nueve casos: tres de Bridge (argumentos completos, criterios
+HLS y SID/directorio), cuatro de Installer (vigencia y limpieza del
+provisional) y dos del arnés. La prueba de archivo bloqueado exige las
+condiciones de compartición de Windows y permanece NOT_RUN.
+
+Bridge enlaza los métodos extraídos en sus rutas reales, sin alterar la
+selección de encoder ni los bloqueos. Installer vuelve a consultar la
+vigencia después de guardar el provisional y antes de retirar el paquete
+anterior; descarta únicamente el provisional propio si perdió vigencia.
+No equivale a atomicidad ni prueba la autenticación del proveedor o el
+consumo posterior del paquete. La raíz de autoridad sigue sin admitirse.
+
+El expediente ``worker-desktop-characterization-continuation`` conserva
+los resultados individuales, hashes de pre/postimagen y compilación. Se
+mantiene la evidencia de ingeniería inversa de la oleada precedente, sin
+repetirla ni confundirla con los nuevos hashes de las fuentes.

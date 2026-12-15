@@ -193,6 +193,7 @@ namespace XpertvPortRoku.Tests
             Run("Installer download excess", ExcessDownloadBytesAreRejected);
             Run("Installer source syntax", UpdateSourceSyntaxIsRestricted);
             RunAdditionalProductCases();
+            RunProvisionalCases();
             HarnessCharacterization.RunAll(Runner);
             RunPackageCases(args.Length == 1 ? args[0] : null);
             return Runner.ExitCode;

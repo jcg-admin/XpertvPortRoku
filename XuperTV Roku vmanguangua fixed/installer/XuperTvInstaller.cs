@@ -853,6 +853,23 @@ namespace XuperTvInstaller
             downloadedZip = null;
         }
 
+        // Retira exclusivamente el archivo provisional de esta solicitud.
+        // Si el sistema impide eliminarlo, registra su ruta para diagnóstico.
+        private static void DiscardProvisional(string path, Action<string> log)
+        {
+            try { File.Delete(path); }
+            catch (IOException error) { log("No se pudo retirar el provisional: " + path + ": " + error.Message); }
+            catch (UnauthorizedAccessException error) { log("No se pudo retirar el provisional: " + path + ": " + error.Message); }
+        }
+
+        private static bool RevalidateProvisional(string path, Func<bool> isCurrent,
+            Action<string> log)
+        {
+            if (isCurrent()) return true;
+            DiscardProvisional(path, log);
+            return false;
+        }
+
         private void PostPackage(long request, long selection, UpdateAuthority authority, Action apply)
         {
             try
@@ -905,15 +922,14 @@ namespace XuperTvInstaller
                         }
                         catch (Exception error)
                         {
-                            if (created)
-                            {
-                                try { File.Delete(outZip); }
-                                catch (IOException) { }
-                                catch (UnauthorizedAccessException) { }
-                            }
+                            if (created) DiscardProvisional(outZip, Log);
                             Log("No se pudo guardar el paquete: " + error.Message);
                             return;
                         }
+                        // La escritura pudo tardar mientras cambiaba la solicitud.
+                        // Esta revalidación no equivale a una publicación atómica.
+                        if (!RevalidateProvisional(outZip,
+                            () => CurrentUpdate(request, selection, authority), Log)) return;
                         RetireDownload();
                         downloadedZip = outZip;
                         customZipPath = outZip;

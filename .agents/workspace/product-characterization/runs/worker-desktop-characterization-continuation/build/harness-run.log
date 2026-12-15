@@ -1,0 +1,9 @@
+PASS Harness missing directory
+PASS Harness missing file
+PASS Harness unreadable input
+PASS Harness wrong size
+PASS Harness wrong digest
+PASS Harness valid identity
+PASS Harness failure precedence
+PASS Harness failure before unavailable fixture
+PASS Harness consumer access denial is failure

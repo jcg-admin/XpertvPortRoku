@@ -626,9 +626,10 @@ namespace XuperTvBridge
             }
         }
 
-        private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget, string audioMap)
+        // Construye los argumentos reales sin crear procesos ni acceder al disco.
+        private static string BuildTranscodeArguments(string dir, string srcUrl,
+            Dictionary<string, string> hdrs, string enc, int startSec, string audioMap)
         {
-
             StringBuilder hdrArg = new StringBuilder();
             foreach (var kv in hdrs)
             {
@@ -642,12 +643,17 @@ namespace XuperTvBridge
             string m3u8Path = Path.Combine(dir, "index.m3u8");
             string escapedHdr = hdrArg.ToString().Replace("\"", "\\\"");
 
-            string args = string.Format(
+            return string.Format(
                 "-hide_banner -y -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 2 -headers \"{0}\" {1}-i \"{2}\" " +
                 "-map 0:v:0 {6} {3} -c:a aac -ac 2 -b:a 192k " +
                 "-f hls -hls_time 2 -hls_list_size 0 -hls_playlist_type event -hls_segment_filename \"{4}\" \"{5}\"",
                 escapedHdr, seekArg, srcUrl, vEncArgs, segTpl, m3u8Path, audioMap);
+        }
 
+        private bool LaunchTranscode(string sid, string dir, string title, string srcUrl, Dictionary<string, string> hdrs, string enc, int startSec, long owner, Stopwatch budget, string audioMap)
+        {
+            string args = BuildTranscodeArguments(dir, srcUrl, hdrs, enc, startSec, audioMap);
+            string m3u8Path = Path.Combine(dir, "index.m3u8");
             ProcessStartInfo psi = new ProcessStartInfo
             {
                 FileName = ffmpegPath,
@@ -709,7 +715,7 @@ namespace XuperTvBridge
                     string txt = ReadSharedText(m3u8Path);
                     long segLen = 0;
                     try { segLen = new FileInfo(firstSegPath).Length; } catch { }
-                    if (!string.IsNullOrEmpty(txt) && txt.IndexOf(".ts", StringComparison.OrdinalIgnoreCase) >= 0 && segLen > 2048 && txt.IndexOf("#EXTINF:0.000000", StringComparison.OrdinalIgnoreCase) < 0)
+                    if (IsHlsReady(txt, segLen))
                     {
                         return true;
                     }
@@ -724,6 +730,20 @@ namespace XuperTvBridge
 
             Log(string.Format("Timeout esperando primer segmento ({0})", enc));
             return false;
+        }
+
+        private static bool IsHlsReady(string playlist, long segmentLength)
+        {
+            return !string.IsNullOrEmpty(playlist) &&
+                playlist.IndexOf(".ts", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                segmentLength > 2048 &&
+                playlist.IndexOf("#EXTINF:0.000000", StringComparison.OrdinalIgnoreCase) < 0;
+        }
+
+        private static bool IsHlsSessionCurrent(string currentSid, string currentDir,
+            string requestedSid, string requestedDir)
+        {
+            return currentSid == requestedSid && currentDir == requestedDir;
         }
 
         private void HandleHlsFile(NetworkStream ns, string path)
@@ -755,14 +775,14 @@ namespace XuperTvBridge
             {
                 lock (procLock)
                 {
-                    if (activeSid != sid || activeDir != dirNow) break;
+                    if (!IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow)) break;
                 }
                 Thread.Sleep(40);
             }
             bool expired;
             lock (procLock)
             {
-                expired = activeSid != sid || activeDir != dirNow;
+                expired = !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
             }
             if (expired || !File.Exists(full))
             {
@@ -791,7 +811,7 @@ namespace XuperTvBridge
             // procLock across a network write to a potentially slow client.
             lock (procLock)
             {
-                expired = activeSid != sid || activeDir != dirNow;
+                expired = !IsHlsSessionCurrent(activeSid, activeDir, sid, dirNow);
             }
             if (expired)
             {

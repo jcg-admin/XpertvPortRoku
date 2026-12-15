@@ -74,6 +74,52 @@ namespace XpertvPortRoku.Tests
                 report.Append("Stream #0:32(eng): Audio: aac\n");
                 Equal("-map 0:a?", Invoke(typeof(BridgeForm), "AudioMap", report.ToString(), ""));
             });
+            Run("Bridge complete transcode arguments", () =>
+            {
+                var headers = new System.Collections.Generic.Dictionary<string, string>();
+                headers.Add("X-Synthetic", "quoted \"value\"");
+                const string root = "synthetic directory";
+                const string source = "https://example.invalid/video";
+                const string audio = "-map 0:a:1? -metadata:s:a:0 language=spa";
+                string result = (string)Invoke(typeof(BridgeForm), "BuildTranscodeArguments",
+                    root, source, headers, "h264_amf", 12, audio);
+                const string expectedPrefix = "-hide_banner -y -reconnect 1 -reconnect_streamed 1 " +
+                    "-reconnect_delay_max 2 -headers \"X-Synthetic: quoted \\\"value\\\"\r\n\" " +
+                    "-ss 12 -i \"https://example.invalid/video\" -map 0:v:0 " +
+                    "-map 0:a:1? -metadata:s:a:0 language=spa " +
+                    "-vf \"scale=-2:min(1080\\,ih),format=yuv420p\" -c:v libx264 " +
+                    "-profile:v high -level 4.1 -preset veryfast -crf 22 -maxrate 5500k -bufsize 9000k -g 48 " +
+                    "-c:a aac -ac 2 -b:a 192k -f hls -hls_time 2 -hls_list_size 0 " +
+                    "-hls_playlist_type event -hls_segment_filename \"";
+                Equal(expectedPrefix + System.IO.Path.Combine(root, "seg_%05d.ts") +
+                    "\" \"" + System.IO.Path.Combine(root, "index.m3u8") + "\"", result);
+                headers.Clear();
+                foreach (int start in new[] { 0, -1 })
+                {
+                    result = (string)Invoke(typeof(BridgeForm), "BuildTranscodeArguments",
+                        root, source, headers, "h264_qsv", start, "-map 0:a?");
+                    Equal(false, result.Contains("-ss "));
+                    Equal(true, result.Contains("-headers \"\" -i "));
+                    Equal(true, result.Contains("-c:v h264_qsv "));
+                }
+            });
+            Run("Bridge HLS readiness boundaries", () =>
+            {
+                const string ready = "#EXTM3U\n#EXTINF:2.0,\nseg_00000.TS\n";
+                Equal(true, Invoke(typeof(BridgeForm), "IsHlsReady", ready, 2049L));
+                Equal(false, Invoke(typeof(BridgeForm), "IsHlsReady", ready, 2048L));
+                Equal(false, Invoke(typeof(BridgeForm), "IsHlsReady", "#EXTM3U", 2049L));
+                Equal(false, Invoke(typeof(BridgeForm), "IsHlsReady", "", 2049L));
+                Equal(false, Invoke(typeof(BridgeForm), "IsHlsReady",
+                    "#EXTINF:0.000000,\nseg_00000.ts", 2049L));
+            });
+            Run("Bridge HLS replaced session identity", () =>
+            {
+                Equal(true, Invoke(typeof(BridgeForm), "IsHlsSessionCurrent", "sid", "dir", "sid", "dir"));
+                Equal(false, Invoke(typeof(BridgeForm), "IsHlsSessionCurrent", "new", "dir", "sid", "dir"));
+                Equal(false, Invoke(typeof(BridgeForm), "IsHlsSessionCurrent", "sid", "new", "sid", "dir"));
+                Equal(false, Invoke(typeof(BridgeForm), "IsHlsSessionCurrent", null, null, "sid", "dir"));
+            });
             Run("Installer CRC reference vector", () =>
             {
                 byte[] bytes = Encoding.ASCII.GetBytes("123456789");
