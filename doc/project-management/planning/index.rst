@@ -26,3 +26,4 @@ y referencian identificadores de planificación, sin redefinirlos.
 
    agent-engineering
    as-is-documentation
+   product-value-control
