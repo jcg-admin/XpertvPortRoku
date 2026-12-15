@@ -94,3 +94,10 @@ Nota de cualificación XPR-TSK-ASIS-Q03-02
 La cualificación Sphinx/PlantUML permanece materialmente bloqueada: 29 wheels y un JAR exacto no llegaron en el kit de procedimientos. Conservar las poblaciones de 13 y 33 fuentes separadas.
 
 Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q03-03
+------------------------------------------
+
+Se conciliaron las 30 entradas X02 prioritarias y 29 ruedas con uv.lock. Se conservan separadas 13 fuentes PlantUML históricas, 33 candidatas anteriores y los tres archivos PlantUML incluidos en el contexto actualizado. No se declara identidad actual de las restantes fuentes sin comprobación. Continúan pendientes transferencia material, licencia, autoridad de ejecución, renders y construcción Sphinx.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.

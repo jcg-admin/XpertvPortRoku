@@ -1,0 +1,66 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-03",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0002",
+  "parent": {
+    "reference": "worker-03-inc-0020-private-candidate",
+    "head": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+    "tree": "74d7e56108f634ad60c96288706c9a459f23db72"
+  },
+  "files": [
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 5891,
+      "sha256": "ee5c03502c24c637ff23dd5aab3bef2075fbd0e9edb6b17fc9fe34d8fe429a36"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 34596,
+      "sha256": "5e6fb545052c4f7ea88b06b1bb8a2eac988a4c753bb83ce9c5dcbef3b20a0912"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 1996,
+      "sha256": "5542e5dbb82043482e7ff710cf4ae8813f49f5bcc579eefd8be2388b5f7ef442"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1502,
+      "sha256": "907ac98093be9a8511d6ce109b0e4f23c2b2361909a3a648ae7b5e767ed2b97d"
+    },
+    {
+      "path": "guarded-staging.log",
+      "size_bytes": 1249,
+      "sha256": "97470a2c8a1c768160320988bf85520992b0ff993cffae4069f25a0e4faee41d"
+    },
+    {
+      "path": "guarded_checks.py",
+      "size_bytes": 3386,
+      "sha256": "83b4dcd5a512b833f598d466cc08489c684a0a6099bb514043ae2db2e4ee7e73"
+    },
+    {
+      "path": "patches/doc__engineering__build-engineering.rst.patch",
+      "size_bytes": 733,
+      "sha256": "cf9b0adc13679da2821d9fe73013c3f1810d497780085e219b1c48d5ae9bded5"
+    },
+    {
+      "path": "patches/doc__engineering__package-admission.rst.patch",
+      "size_bytes": 716,
+      "sha256": "c0f5f36598ce9a64cb1a46f6823cda84261b19e99769fe4d4798bace44db1665"
+    },
+    {
+      "path": "patches/doc__quality__recovery-verification.rst.patch",
+      "size_bytes": 694,
+      "sha256": "eecfa1ec16f5d51cbf1cb8e1ceac8c31d133bc135b5fb3999d83c06e9123e5b6"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 625,
+      "sha256": "d86b286a17531377ff573ffc414b03437981a73a928c7a9fa93c391ecd437a92"
+    }
+  ],
+  "state_schema": "urn:xpr:agents:execution-state:0.2.0",
+  "workflow_version": "0.1.0",
+  "workflow_file_version_discrepancy": "0.1.1 candidate workflow file",
+  "publication": "private custody only; BLD07 pending"
+}

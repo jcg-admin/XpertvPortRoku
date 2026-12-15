@@ -1,0 +1,99 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-03",
+  "reference": {
+    "head": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+    "tree": "e852cb3b02a53eb04851fc38848c02ee61f5a666"
+  },
+  "impacts": [
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El detalle de dependencias e identidades fijadas no cambia; los resultados residuales se localizan en los documentos especializados y evidencia de tarea."
+    },
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "preimage_sha256": "ce2c9f8420c50f4fbba2ac1b8e73d951b93110ce38ec481e2ba736b7b9aac917",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/patches/doc__engineering__build-engineering.rst.patch",
+      "patch_sha256": "cf9b0adc13679da2821d9fe73013c3f1810d497780085e219b1c48d5ae9bded5",
+      "postimage_sha256": "83152b601c7b32c0b96c21f4ecc5dee9b29901b2901d7e8084d3748685bbecee",
+      "postimage_size_bytes": 22469,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se ejecutó un build nuevo ni cambió el procedimiento autorizado; evitar duplicar la nota específica de cualificación."
+    },
+    {
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambió la identidad, disponibilidad material ni decisión de ningún original; conservar el registro vigente."
+    },
+    {
+      "path": "doc/engineering/diagrams/build.puml",
+      "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se incorporó ni activó una arquitectura nueva; conservar la vista AS-IS."
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambiaron versiones, flags ni autoridad de perfiles; los límites de recuperación se documentan en provenance/rebuild."
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "9ad3bbb4208244c50738b6fd9a3b3e61b5178422388c109eb51b70da618aac05",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/patches/doc__engineering__package-admission.rst.patch",
+      "patch_sha256": "c0f5f36598ce9a64cb1a46f6823cda84261b19e99769fe4d4798bace44db1665",
+      "postimage_sha256": "40021dd0b64ef75fef54afdb151489b8d23382e05e436c8b1e3dee69b24098dc",
+      "postimage_size_bytes": 2707,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hubo adquisición, instalación o modificación del lock ni de las versiones fijadas; la cualificación residual se registra separadamente."
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "b3c78e75b4e71ff6e686dc208e1bf7131b60506dac5cfb1936659458af638b04",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/patches/doc__quality__recovery-verification.rst.patch",
+      "patch_sha256": "eecfa1ec16f5d51cbf1cb8e1ceac8c31d133bc135b5fb3999d83c06e9123e5b6",
+      "postimage_sha256": "3f7f43badc5c89c783368906a489c506225ca15617f96381038ff5408646e927",
+      "postimage_size_bytes": 7064,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/standards/configuration-management.rst",
+      "preimage_sha256": "6b87f34ec256d052cb06f8dcc05dc566c89545fc121a0a0bddae052f802655f5",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambió la política de configuración; preservar la separación de identidades y autoridad existente."
+    },
+    {
+      "path": "doc/standards/workspace-evolution-detail.rst",
+      "preimage_sha256": "b4a214d30e7480de1839aa601c8b4acb1258534397087826d46385f1daeed4be",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se autoriza registrar prefijos o cambiar BLD07; el rechazo se conserva como disposición de custodia."
+    }
+  ],
+  "integration": "not executed; preimage-bound proposal only"
+}

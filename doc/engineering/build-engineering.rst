@@ -396,3 +396,10 @@ Nota de cualificación XPR-TSK-ASIS-Q02-02
 La comparación histórica, rama privada y referencia activa registra diferencias de fuentes por SHA-256. Las rutas de construcción existentes permanecen; la futura distribución ZIP-only no es AS-IS.
 
 Referencia: ``XPR-TSK-ASIS-Q02-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q01-03
+------------------------------------------
+
+En la revisión candidata inc-0019 se conservaron 127 ejecuciones satisfactorias reportadas. Ocho contratos representativos se reprodujeron con guard adicional de proceso, red y escritura fuera de temporales sintéticos; los ocho pasaron, sin consumo real de herramientas. La evidencia de este ensayo no modifica la referencia AS-IS ni acredita una protección integral frente a TOCTOU.
+
+Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json``. Adjudicación pendiente.

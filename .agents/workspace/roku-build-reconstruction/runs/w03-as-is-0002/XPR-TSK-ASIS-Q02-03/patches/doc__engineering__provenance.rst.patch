@@ -1,0 +1,10 @@
+--- a/doc/engineering/provenance.rst
++++ b/doc/engineering/provenance.rst
+@@ -116,0 +117,7 @@
++
++Cualificación residual XPR-TSK-ASIS-Q02-03
++------------------------------------------
++
++Para la construcción histórica 9b99313eb59e4a379f64b201be2e922e60f0bf67, los diez registros de artefactos de optimized y diagnostic corresponden a cinco SHA-256 distintos. La búsqueda residual por tamaño y hash en los objetos Git disponibles, los archivos de custodia local y las ubicaciones pertinentes de Library no recuperó los bytes exactos. La ausencia en el alcance inspeccionado no implica inexistencia ni invalida los registros de compilación anteriores.
++
++Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json``. Adjudicación pendiente.

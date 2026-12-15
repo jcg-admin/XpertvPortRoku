@@ -1,0 +1,1242 @@
+{
+  "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+  "profiles": [
+    {
+      "profile": "diagnostic",
+      "name": "Bridge.exe",
+      "size": 39424,
+      "sha256": "78f8e1c95813692fb62759f55c5908be39160b96d0e4c307014f7417559ae39c",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "diagnostic",
+      "name": "Channel.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "diagnostic",
+      "name": "Installer.exe",
+      "size": 1541120,
+      "sha256": "151eef6c47613b09d827c2852d39f147165147793510ef0a10adc2ca9b034bb7",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "diagnostic",
+      "name": "XuperTV-v3-fixed.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "diagnostic",
+      "name": "XuperTV-vManguangua-fixed.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+      "manifest_sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+      "checksums_sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+      "sbom_sha256": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+      "validation_sha256": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "Bridge.exe",
+      "size": 37376,
+      "sha256": "e8d35a41b408c2d6d20febb3ba7d74ce94596d3523ea6152f58eeea2bba75e0a",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "Channel.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "Installer.exe",
+      "size": 1539584,
+      "sha256": "96e84a949df1d354b32dd2d708e6aa06375e055092f01b5c869c754400af6a8b",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "XuperTV-v3-fixed.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    },
+    {
+      "profile": "optimized",
+      "name": "XuperTV-vManguangua-fixed.zip",
+      "size": 1498878,
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "manifest_locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+      "manifest_sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+      "checksums_sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+      "sbom_sha256": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+      "validation_sha256": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d",
+      "byte_matches": [],
+      "disposition": "not_located_in_examined_scope"
+    }
+  ],
+  "distinct_expected_sha256": 5,
+  "git_scope": [
+    {
+      "repository": "repo",
+      "objects": 2035,
+      "blobs": 1379,
+      "size_candidates": 1
+    },
+    {
+      "repository": "active/repo",
+      "objects": 3706,
+      "blobs": 2295,
+      "size_candidates": 1
+    }
+  ],
+  "custody_scope": {
+    "roots": [
+      "xpr-w03-inc0016-delivery",
+      "xpr-w03-continuity-local",
+      "xpr-w03-inc0016-verify",
+      "xpr-w03-asis-0002-intake",
+      "xpr-w03-qualification-0004",
+      "xpr-w03-asis-intake",
+      "xpr-w03-inc0017-verify",
+      "xpr-w03-inc0015-delivery",
+      "xpr-w03-inc0019-delivery",
+      "xpr-w03-inc0015-verify",
+      "xpr-w03-inc0014-library-recovery",
+      "xpr-w03-active-inputs",
+      "xpr-w03-inc0016-library-recovery",
+      "xpr-w03-inc0017-delivery",
+      "xpr-w03-inc0016-acquisition-kit",
+      "xpr-w03-inc0015-library-recovery",
+      "xpr-w03-proposal-lab",
+      "xpr-w03-inc0017-library-recovery",
+      "xpr-w03-inc0019-library-recovery",
+      "xpr-w03-asis-0020-library-recovery",
+      "xpr-w03-intake",
+      "xpr-w03-inc0018-library-recovery",
+      "xpr-w03-asis-0002-prior-dispatch"
+    ],
+    "raw_files": 53,
+    "distinct_archives": 16,
+    "regular_archive_members": 1062,
+    "archive_errors": [],
+    "nested_archives_not_recursively_scanned": true
+  },
+  "candidate_size_matches": [
+    {
+      "locator": "repo:6bfe2e27c3727cf1b772fd1659f790e8f084532b:8ff78d9b412e67444394ac7e3023f897bae8c29a:XuperTV-Puente-PC.exe",
+      "size": 39424,
+      "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "match": false
+    },
+    {
+      "locator": "repo:21c9c8415432e9fa060618cd4348eec351a61644:8ff78d9b412e67444394ac7e3023f897bae8c29a:XuperTV-Puente-PC.exe",
+      "size": 39424,
+      "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "match": false
+    },
+    {
+      "locator": "xpr-w03-active-inputs/XpertvPortRoku.7z!XpertvPortRoku/XuperTV-Puente-PC.exe",
+      "size": 39424,
+      "sha256": "14a030e9e72bcbc8c281a50ceb956c0a4e43d7baee960f98f1608801bfe82243",
+      "match": false
+    }
+  ],
+  "exact_identity_matches": [],
+  "limits": [
+    "No ejecución de binarios ni reconstrucción.",
+    "Los bundles locales ya están representados por la genealogía Git recuperada.",
+    "No se acredita inexistencia universal ni recuperación material mediante registros."
+  ],
+  "historical_source_locators": [
+    {
+      "profile": "diagnostic",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "sources": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+          "sha256": "097cca911daaad98e6b65003e0fd6ba2cb5348586c672608ff81815766c7ae21",
+          "size_bytes": 3055,
+          "git_blob": "de3547f0214f116641f26a46a3f1aa4796bc562c"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+          "sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+          "size_bytes": 186505,
+          "git_blob": "a9c478cd1093cee408fed2d8954f083227f22fa0"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+          "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+          "size_bytes": 9250,
+          "git_blob": "29e5f92e7a14ac91a62376832669335da05393c0"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+          "sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+          "size_bytes": 13852,
+          "git_blob": "666cf0ee4e9f6ac34ce00f5e67d343a3a50d187d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+          "size_bytes": 111915,
+          "git_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+          "sha256": "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57",
+          "size_bytes": 2667,
+          "git_blob": "9a5ce1158c5f5392051975ee27639056ce2900c8"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+          "sha256": "70d58445225f8f64786858dfa14bb507076da275b30016a84d33f5df4eb54ece",
+          "size_bytes": 14592,
+          "git_blob": "fe09bf713677bd73644b89200ed1681ab7b212d9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+          "sha256": "9032302ae20e96e5c2496c42abb65e9cdb74c79d562b82f79cb29f07c09e297e",
+          "size_bytes": 1222,
+          "git_blob": "03dfd8d04ae8d469de3bdc0bdeca7fbad83ed065"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+          "sha256": "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41",
+          "size_bytes": 4601,
+          "git_blob": "0d9294376a5705c61e2a84a0a51cf90923c475b1"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/SetupScreen.xml",
+          "sha256": "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc",
+          "size_bytes": 1060,
+          "git_blob": "60239f09b539346c51e875cfa4b925e9e60d0f3b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+          "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+          "size_bytes": 10012,
+          "git_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+          "sha256": "e03bd94129c3629d4886131b89806fc3b09aa4458b62eb981641a51d6d1d3707",
+          "size_bytes": 1329,
+          "git_blob": "fde3e58a297bc3659c01319997a1b04531441162"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+          "sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+          "size_bytes": 4578,
+          "git_blob": "fb1f49a50a1603a83b1b940dbcfbd305c2e2bdf6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+          "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+          "size_bytes": 2566,
+          "git_blob": "083971a1054a2e58906577c2864dee7a43dcbee0"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+          "size_bytes": 4435,
+          "git_blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+          "sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+          "size_bytes": 523,
+          "git_blob": "ff9e95359717d7c0d253fb0cbd9535441ef1f636"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+          "sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+          "size_bytes": 13804,
+          "git_blob": "09090bac84dd5f336db9bdad6d8baf3ccf6e5278"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+          "sha256": "6fdd220a3d916ab5cb18c1bf99b06ccfd3e5926bc48857c4cd3689324b938021",
+          "size_bytes": 823,
+          "git_blob": "6cc4aac69389f2ab0b7631cf2ee75338017659b4"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+          "sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87",
+          "size_bytes": 571,
+          "git_blob": "65a81d888f376cbd1885c116478f69cd692d2521"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+          "sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841",
+          "size_bytes": 3213,
+          "git_blob": "e9b2a14d46dd26018ecf3dd83e3edd92f427b8b7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+          "sha256": "0b31ec188744b81f6285dc1fed1648a2b8d5e9356ba2115394a1bfb33dcff0ee",
+          "size_bytes": 1045,
+          "git_blob": "0f8d91e5aed26e924d62b27ad2aa377bc7a17076"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml",
+          "sha256": "6866b10f5141a6eb5825208dda93a98ea424ace66eb43ddfbb50e59c01daca91",
+          "size_bytes": 437,
+          "git_blob": "1e89ea67d179759470d51bb8d23312d2e279e522"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
+          "sha256": "1794b2171b5fd27b124d5f6ddcd3b13fdb4f5e456de1d5eff1628f998288091c",
+          "size_bytes": 254,
+          "git_blob": "b455a8488c6022e3e04d756c3b9a73c52f434ea6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+          "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+          "size_bytes": 30322,
+          "git_blob": "1a505054b65a4e67c19e14666f023f4d1615f015"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+          "sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+          "size_bytes": 862,
+          "git_blob": "e695d31846e2e03233ea142d280b42d31209a658"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+          "sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+          "size_bytes": 6172,
+          "git_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+          "sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+          "size_bytes": 532,
+          "git_blob": "c05e1e12fbf533d1fb53d2ea1152c3b2627992dd"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml",
+          "sha256": "91dfc5edd522373ba27ea19cd1995abb6e7aaebbe840093e6d59cc1a8d4f0b9a",
+          "size_bytes": 490,
+          "git_blob": "55ad6c29038b791fb1511f40228117ef44107da6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+          "sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+          "size_bytes": 12680,
+          "git_blob": "f355bbc229b1f5ed16fb7963ea6e2bb2c141409b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/brand_mini.png",
+          "sha256": "c2f8c9b0c5afb5895f41ca7de49efc324794ac566e043386c6fee1683c19a81c",
+          "size_bytes": 4894,
+          "git_blob": "a78b27485a6f34eb150a92ee6b15a9038b6b066e"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/brand_rail.png",
+          "sha256": "35f34126579583006700fa1108ebff9418c4045e92ca8037edc01cc17bbaeb51",
+          "size_bytes": 16472,
+          "git_blob": "396c1cf81ecaa18395c3272ab9c552e6677631d3"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/icon_focus_hd.png",
+          "sha256": "d0e0a409280d5f4a7924f0a3c7b38a8a57c0a346732e82ff6cfe84efd840f2df",
+          "size_bytes": 56012,
+          "git_blob": "668099ad1b1fa70cfdfd660dd950b85a1dfa6a80"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/icon_side_hd.png",
+          "sha256": "fd1a9e2494c7ae26a008a577de18ef02fd1aec2da195cbd3ffb84f76c258204b",
+          "size_bytes": 7885,
+          "git_blob": "3d6a3181e16ac167199747e70f355f982e7baeb9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/jglcustoms_logo.png",
+          "sha256": "43fdbe46dca051665d87494cca6a80005a97a9bfe7442a9c7c56903bd46d43ec",
+          "size_bytes": 52697,
+          "git_blob": "be00af7ffa1e00cfe6b1f47a77dd8b8bffbe0e5f"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/anime.png",
+          "sha256": "af84d94971eee6d03e408cc8af766885b39d83c7e1a4d988e495662f413ca0c5",
+          "size_bytes": 2567,
+          "git_blob": "59a67d76085f8891e032f495de9f19e791171fea"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/favs.png",
+          "sha256": "f2054aa3c086fa1029ccf1ab943bd86112d6d8e5dfb12405b94ddef6efbdbde4",
+          "size_bytes": 2629,
+          "git_blob": "556cdc83b70946b4f5e0df5b1d86cd19a5f55c38"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/history.png",
+          "sha256": "fc9aa56c20553ef983907d89ba785083373c84c77d299798106aaca94f7b8206",
+          "size_bytes": 2665,
+          "git_blob": "394630620d23dec14b73c5924b69e703c1017d36"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/home.png",
+          "sha256": "8fa32b6d3482c020cbd879c7e200960107645f20d1e9e732916faa52e1a4aba6",
+          "size_bytes": 1690,
+          "git_blob": "200ce20d425ded1b93b1ae43efcfa6b83844c2f4"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/kids.png",
+          "sha256": "271d676d48d9becd1b291a47a17e624992bdefc25b0a10ce18d9a6328e91277b",
+          "size_bytes": 2983,
+          "git_blob": "c6d40da0ae87386679827f20e324d65b8cdd0d8e"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/live.png",
+          "sha256": "3dd8c642bf5e72c92289b4f3a80d41fd0f20020d8e553fc5582d53e355abf9d4",
+          "size_bytes": 2400,
+          "git_blob": "4886f7c2ce997d2685411b40483163f305a6bd4d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/movies.png",
+          "sha256": "d2716a190877049cf3be116f80f569bf3ed07730914f53d41d8e3be744babd5f",
+          "size_bytes": 1664,
+          "git_blob": "2c542a65d44242aa7fd2185fb5c4f622b2d4af51"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/search.png",
+          "sha256": "3bfdcaf874875776cd31e96e730955ced3741d4015fa54336debb61ddc8c3f4a",
+          "size_bytes": 2013,
+          "git_blob": "d4974cd7cce034b91705760684e5d22ca80351d9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/series.png",
+          "sha256": "ee5c2afb00089458d74a07866a1bdfc69208a3acbca9d3d0a4ae67965f4fa2ec",
+          "size_bytes": 1825,
+          "git_blob": "1c03f64fb7a130d7bdc4b6618b3a6d8417887a16"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/settings.png",
+          "sha256": "73ac329c62a62dec60987353ef2c1ebef20af125eee071e606dff3caa79aa8ce",
+          "size_bytes": 3195,
+          "git_blob": "e365ac4eef92cf2d1097ae9a05441013ac0b183d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ruco_logo.png",
+          "sha256": "35ffcceeaecfbb883b25f86c48ff9346657772477dbb461dd76e1015fd37c145",
+          "size_bytes": 90096,
+          "git_blob": "338ff00cb5d1005a2d9212ab1b38fe8a064cbf29"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/splash_fhd.jpg",
+          "sha256": "4b479685ad095a8379ba4251afa26d2bb4c8f75caf409fc0d6345f1abf1006a4",
+          "size_bytes": 343875,
+          "git_blob": "cb74df1b25b390be3465694b8d17f6304f6993c3"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/splash_hd.jpg",
+          "sha256": "4c0ad768c0e6aea04ace73e584e29a374a28b3ad5195864690c7b277832ab124",
+          "size_bytes": 198713,
+          "git_blob": "03d2e572183bbd84dc040164de2f63933b49169e"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/badge_pill.9.png",
+          "sha256": "445093eb591588fcbb1a096978ced621fcec69c55fafcbcf7c0024242970ba13",
+          "size_bytes": 438,
+          "git_blob": "0291360861b217e019326ef9035915d97fa0d03f"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/card_white.9.png",
+          "sha256": "fc763f37eae9edfa0e0b7d42cacb0c4f396b47e66a2e2d72974ceda688d1dfac",
+          "size_bytes": 722,
+          "git_blob": "f4b5fd9a129527cd821033ab50079dc9b2ae3618"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/categories.png",
+          "sha256": "7f2a2e083406ecec9609ce5d0109b5656a3f918b7ceb4e381317a6cf53574202",
+          "size_bytes": 690,
+          "git_blob": "936f40c7b53b9655eb492a831da4d8d977b865d2"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/focus_ring.9.png",
+          "sha256": "5c8b8275e9797f113a27ae40e5d9f768ef7ad2cce849c47d4ec8f6ef4c92bdc3",
+          "size_bytes": 885,
+          "git_blob": "a174c0bd23448329a4cc0b144dc7879efd892aa2"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/fullscreen.png",
+          "sha256": "54838f7c85e416a97e3995ac9c43827260c5a25f0ecc44c0aba6825804c3d47d",
+          "size_bytes": 904,
+          "git_blob": "31e226ed624629fe81596f59569a50906574277c"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/lock.png",
+          "sha256": "dd32dac86e106e9a7dc7ac570cbf2264864f4b9eeddb94ccbf67fc88a39487a0",
+          "size_bytes": 2056,
+          "git_blob": "ac366b0806f14cfdfade63456b1efa9b61b5a1a9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/pill_white.9.png",
+          "sha256": "e634c46af141712b6b627f66c33ba7b96174399d116153e032615eb6c7d4de8d",
+          "size_bytes": 656,
+          "git_blob": "c7b15cacf4eb933eeba914a12266f5326e3228ec"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/play.png",
+          "sha256": "a53084cd1a59b89ed042fa421ee32ebd0523a10c272d5cf33a7df6d5f57aee9a",
+          "size_bytes": 616,
+          "git_blob": "09880dfa3bd91d47219925cf7de81cbfd0921407"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/poster_placeholder.png",
+          "sha256": "dd5ea4157150c2f437b768db2e78c8b767944f58d7be8285cb335a0ca55ba246",
+          "size_bytes": 1781,
+          "git_blob": "37bafe75305286e4d0e212c7565635c406dcaf76"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/star_dark.png",
+          "sha256": "10510601183447365da3c7104edbc72db2a16838917b749ed2a7a79263f4b598",
+          "size_bytes": 1447,
+          "git_blob": "a715de9e5ea01c16a11ee24a8aee22a59b02d095"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/star_gold.png",
+          "sha256": "3ca344e94e41ac6c4c6bcf9456d8e24b049eac6bc43307d7ffa69f2b14c18121",
+          "size_bytes": 2005,
+          "git_blob": "bf95aeabdbf0476a3aae7d63b9b086e9a7c7bc7d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/star_outline.png",
+          "sha256": "9b1dae814b91b51af90aaf4c12b55f7727e14c5ad5b397c8c2ae78cba34a0263",
+          "size_bytes": 2539,
+          "git_blob": "2231f980ce5107fe753262ddb8895f04f55871f9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/star_white.png",
+          "sha256": "e5c054e7aadce2d1257d9f3656675f32ccd0036ba831d134aa26aefdf29fd531",
+          "size_bytes": 1298,
+          "git_blob": "80d49f18121779ef171b566947b5cfe3b9622678"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui_rail_identity_fhd.png",
+          "sha256": "087af1650bc109bb1d40de92e1d10bb3b1fa649ed49a04734422be68d56aba56",
+          "size_bytes": 22754,
+          "git_blob": "ed07a0546075369f5facc4f50c8943b2bd0ea334"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+          "size_bytes": 45405,
+          "git_blob": "42395c097a1ca4341f01c3475806e55c823e70fc"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+          "size_bytes": 50589,
+          "git_blob": "7f7ef668808b8ebbefee74a6bdbfc81a5759d43b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+          "sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "size_bytes": 4086,
+          "git_blob": "0287422ff5d0e6bc2367ac11dc099f4ef4b364d1"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/manifest",
+          "sha256": "81ae37c8097107cc4c6b0f79f677e4beb0c8fb3ef47cecaa8549edfb9600c782",
+          "size_bytes": 456,
+          "git_blob": "236ddccb87b83c8ec0be507a128d12c6d176dbe8"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/rsc/4d91.dat",
+          "sha256": "b8f6f0a7ad0019a934e4021a9540dfe0b8d6a3c4896530ed0f9895f1b6a7629c",
+          "size_bytes": 23872,
+          "git_blob": "f68c9faab2be5e3edde9787feab6e6e1c4115ddf"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/rsc/intro.mp3",
+          "sha256": "e84091ea5ddb92a013d186c2bd1a51b060c3b1b35024875922842c3c74722e73",
+          "size_bytes": 125884,
+          "git_blob": "469f952810c9d4cd19ba187bfd263b515f0b76e0"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/rsc/vod_codecs.json",
+          "sha256": "3e0bc868dbec399591af0eda92c0d1ae39354ef950eabcb4a8c05b53ff7fd31a",
+          "size_bytes": 776453,
+          "git_blob": "d3f82e40ed491c7cc4ae828d4e2aed3a6413fb4d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+          "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+          "size_bytes": 11507,
+          "git_blob": "0cee6bb20cc919ccd49c3f71c9d263051d72dbdc"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/64be0.brs",
+          "sha256": "e100a798f6de84193aa5effeff3239724314550eb973d66dc7abeaaba2d94f4f",
+          "size_bytes": 423,
+          "git_blob": "dc5666bd1b7e7d7c88a71b6f6a8256b7642dec22"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+          "sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+          "size_bytes": 10817,
+          "git_blob": "63a86770ba1834df1e5736fdb9e7601896583293"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/8ce21.brs",
+          "sha256": "a7bb40117ca105f1c4a06180f15458d9f06c734419ca7329143d9d8615957f4c",
+          "size_bytes": 398,
+          "git_blob": "f6b24f96988e3894bd9229436d66c023916589f2"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+          "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+          "size_bytes": 5631,
+          "git_blob": "bbc9e4c92690b20495ae8ef33fe8480976e3cd21"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+          "sha256": "8be09681de0ccaa9f11233360246b7d7deaacf5b66e1b426f2ea799a3907ca82",
+          "size_bytes": 2835,
+          "git_blob": "f486980592be7297c04fda552439ccf5165d8181"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/c31d8.brs",
+          "sha256": "990b53682990e0b7bdb1c7c5e21f9ceb089f3ebe7c44ddcefd285db2609968fa",
+          "size_bytes": 154,
+          "git_blob": "be77fbbd0b1493778156594ad6bfa8c1ca09a104"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+          "sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+          "size_bytes": 1997,
+          "git_blob": "9e12916a82f193d9121a652882441e5d1732991b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+          "sha256": "0c6418edc62730b0d595f5da6fe135b85762ef3886351ccd8d63307e6e75723d",
+          "size_bytes": 5187,
+          "git_blob": "319dc4e6afcb3468ade6933cf00e5ab0657d6f35"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/f08ac.brs",
+          "sha256": "1615030b6b7e256d1a9e7566365417bedd306cf25b11912ea2e011df6263de59",
+          "size_bytes": 7398,
+          "git_blob": "296c7dda9084207b4a0634d8d307fea1c0e5cdbb"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+          "sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+          "size_bytes": 398,
+          "git_blob": "bed3cfb2940a3ee5a5913afb2a5ed61e4286a1c0"
+        }
+      ],
+      "manifest": {
+        "locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json",
+        "size_bytes": 16668,
+        "sha256": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2"
+      }
+    },
+    {
+      "profile": "optimized",
+      "revision": "9b99313eb59e4a379f64b201be2e922e60f0bf67",
+      "tree": "aeea3366d253ced9d9bcaef2087ff9950f2b7a84",
+      "sources": [
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/03fa1.brs",
+          "sha256": "097cca911daaad98e6b65003e0fd6ba2cb5348586c672608ff81815766c7ae21",
+          "size_bytes": 3055,
+          "git_blob": "de3547f0214f116641f26a46a3f1aa4796bc562c"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/17c82.brs",
+          "sha256": "4f2fc11c9b057ed52135a70c26cd976deb666f82be5010a97e45d8797221d023",
+          "size_bytes": 186505,
+          "git_blob": "a9c478cd1093cee408fed2d8954f083227f22fa0"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/29bd4.brs",
+          "sha256": "2322cbfb616748aeaed3c2879c7748529b7f3f1d728c620ac15a8448bbad799d",
+          "size_bytes": 9250,
+          "git_blob": "29e5f92e7a14ac91a62376832669335da05393c0"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/41e70.brs",
+          "sha256": "9bce865042b93da29a0f50ba71366d348c771aaa55735774f4a6a28c049c2d36",
+          "size_bytes": 13852,
+          "git_blob": "666cf0ee4e9f6ac34ce00f5e67d343a3a50d187d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/5ac93.brs",
+          "sha256": "c10b0f284b807c578ee47d597d210778985d8702faaddde6bbb2f4c4139b1042",
+          "size_bytes": 111915,
+          "git_blob": "16e881c99996826c16c71b12ed1e3b20ea73e344"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/DebugScreen.xml",
+          "sha256": "4f5cfce97762cd39ee466411c5328ab314142c5043d179b90f747aa7dbdaac57",
+          "size_bytes": 2667,
+          "git_blob": "9a5ce1158c5f5392051975ee27639056ce2900c8"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/HomeScreen.xml",
+          "sha256": "70d58445225f8f64786858dfa14bb507076da275b30016a84d33f5df4eb54ece",
+          "size_bytes": 14592,
+          "git_blob": "fe09bf713677bd73644b89200ed1681ab7b212d9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/MainScene.xml",
+          "sha256": "9032302ae20e96e5c2496c42abb65e9cdb74c79d562b82f79cb29f07c09e297e",
+          "size_bytes": 1222,
+          "git_blob": "03dfd8d04ae8d469de3bdc0bdeca7fbad83ed065"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/SettingsScreen.xml",
+          "sha256": "67d2872d0f712937861f003ffaba8b83ee9423e55730ab0eb5e74d32602b0f41",
+          "size_bytes": 4601,
+          "git_blob": "0d9294376a5705c61e2a84a0a51cf90923c475b1"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/SetupScreen.xml",
+          "sha256": "2b2f99aded069ada7b2b1fe7b21e72c321dc269a69d521601668277c032732fc",
+          "size_bytes": 1060,
+          "git_blob": "60239f09b539346c51e875cfa4b925e9e60d0f3b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/68d2f.brs",
+          "sha256": "8fd470d5237c562fcfb82b2a9bce9e9cfa68e7fcc3f8e81be6b4a35b4f1ba1f6",
+          "size_bytes": 10012,
+          "git_blob": "77cd70d76da29a80cf6243556b95b8f858a91bc7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/7be14.brs",
+          "sha256": "e03bd94129c3629d4886131b89806fc3b09aa4458b62eb981641a51d6d1d3707",
+          "size_bytes": 1329,
+          "git_blob": "fde3e58a297bc3659c01319997a1b04531441162"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/8f036.brs",
+          "sha256": "99c70cca01158fc186ba3a3603772f4baae1bf5e5e32d17fe719c5a4ed9b2206",
+          "size_bytes": 4578,
+          "git_blob": "fb1f49a50a1603a83b1b940dbcfbd305c2e2bdf6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/9c751.brs",
+          "sha256": "bbec1659cdaeb659981ee9230e768407fc4b1637c8004960811bd196c38f28f6",
+          "size_bytes": 2566,
+          "git_blob": "083971a1054a2e58906577c2864dee7a43dcbee0"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.brs",
+          "sha256": "295d5c0cd23d018eacb87bee2869586e57a4a3687a79b693cb10f65ede35cea1",
+          "size_bytes": 4435,
+          "git_blob": "03d8cd818c4c59f35f099e60c9d91b8ffcd486f1"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/BridgeTask.xml",
+          "sha256": "7fa182b6c5f90816f18144fb147d90f8828eeb36cf732f992ae4155234a40a33",
+          "size_bytes": 523,
+          "git_blob": "ff9e95359717d7c0d253fb0cbd9535441ef1f636"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.brs",
+          "sha256": "bf561106a779125b8b1b2a729c5842e1f69e00e37a806560aa6a52dcef41e4fd",
+          "size_bytes": 13804,
+          "git_blob": "09090bac84dd5f336db9bdad6d8baf3ccf6e5278"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/CodecProbeTask.xml",
+          "sha256": "6fdd220a3d916ab5cb18c1bf99b06ccfd3e5926bc48857c4cd3689324b938021",
+          "size_bytes": 823,
+          "git_blob": "6cc4aac69389f2ab0b7631cf2ee75338017659b4"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ManifestProxy.xml",
+          "sha256": "4d19122d028e6d9d20fc07b3bade5de40b0b2cd93a1304bcd92f126d3f1cee87",
+          "size_bytes": 571,
+          "git_blob": "65a81d888f376cbd1885c116478f69cd692d2521"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.brs",
+          "sha256": "460e00f769f6e4762e18b0aceac5cd2d0e3d46f81dcb84a2f1090cbe43289841",
+          "size_bytes": 3213,
+          "git_blob": "e9b2a14d46dd26018ecf3dd83e3edd92f427b8b7"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/OtaKitTask.xml",
+          "sha256": "0b31ec188744b81f6285dc1fed1648a2b8d5e9356ba2115394a1bfb33dcff0ee",
+          "size_bytes": 1045,
+          "git_blob": "0f8d91e5aed26e924d62b27ad2aa377bc7a17076"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/ProbeTask.xml",
+          "sha256": "6866b10f5141a6eb5825208dda93a98ea424ace66eb43ddfbb50e59c01daca91",
+          "size_bytes": 437,
+          "git_blob": "1e89ea67d179759470d51bb8d23312d2e279e522"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/SrtTask.xml",
+          "sha256": "1794b2171b5fd27b124d5f6ddcd3b13fdb4f5e456de1d5eff1628f998288091c",
+          "size_bytes": 254,
+          "git_blob": "b455a8488c6022e3e04d756c3b9a73c52f434ea6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.brs",
+          "sha256": "491c268c02873b8e29c0dd7b194f10602b0a094b93e6aa524b5f59dad5d72603",
+          "size_bytes": 30322,
+          "git_blob": "1a505054b65a4e67c19e14666f023f4d1615f015"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/TsAudioProxy.xml",
+          "sha256": "3ce24bc5045bd179e0edc7a427dc6724e4c6025bf0ecd8c7d079513948ee6ab7",
+          "size_bytes": 862,
+          "git_blob": "e695d31846e2e03233ea142d280b42d31209a658"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.brs",
+          "sha256": "fd68e0a9da48124ecaf6e2d552500b9c5fff0beb18bf30a237233444dddda1bd",
+          "size_bytes": 6172,
+          "git_blob": "e57bc358dd9547b5e431b05c21b69f35dccff10a"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/VodDurTask.xml",
+          "sha256": "c398ec85096ee8c6adbeeb283c875e5028a4956ee9851d71b1cb5b54f719efdd",
+          "size_bytes": 532,
+          "git_blob": "c05e1e12fbf533d1fb53d2ea1152c3b2627992dd"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/Tasks/XuperTask.xml",
+          "sha256": "91dfc5edd522373ba27ea19cd1995abb6e7aaebbe840093e6d59cc1a8d4f0b9a",
+          "size_bytes": 490,
+          "git_blob": "55ad6c29038b791fb1511f40228117ef44107da6"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/components/VideoPlayer.xml",
+          "sha256": "f287a52e5880f278c18901114593ff6d463f6ad45a53111a12d3ff271e2fa014",
+          "size_bytes": 12680,
+          "git_blob": "f355bbc229b1f5ed16fb7963ea6e2bb2c141409b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/brand_mini.png",
+          "sha256": "c2f8c9b0c5afb5895f41ca7de49efc324794ac566e043386c6fee1683c19a81c",
+          "size_bytes": 4894,
+          "git_blob": "a78b27485a6f34eb150a92ee6b15a9038b6b066e"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/brand_rail.png",
+          "sha256": "35f34126579583006700fa1108ebff9418c4045e92ca8037edc01cc17bbaeb51",
+          "size_bytes": 16472,
+          "git_blob": "396c1cf81ecaa18395c3272ab9c552e6677631d3"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/icon_focus_hd.png",
+          "sha256": "d0e0a409280d5f4a7924f0a3c7b38a8a57c0a346732e82ff6cfe84efd840f2df",
+          "size_bytes": 56012,
+          "git_blob": "668099ad1b1fa70cfdfd660dd950b85a1dfa6a80"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/icon_side_hd.png",
+          "sha256": "fd1a9e2494c7ae26a008a577de18ef02fd1aec2da195cbd3ffb84f76c258204b",
+          "size_bytes": 7885,
+          "git_blob": "3d6a3181e16ac167199747e70f355f982e7baeb9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/jglcustoms_logo.png",
+          "sha256": "43fdbe46dca051665d87494cca6a80005a97a9bfe7442a9c7c56903bd46d43ec",
+          "size_bytes": 52697,
+          "git_blob": "be00af7ffa1e00cfe6b1f47a77dd8b8bffbe0e5f"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/anime.png",
+          "sha256": "af84d94971eee6d03e408cc8af766885b39d83c7e1a4d988e495662f413ca0c5",
+          "size_bytes": 2567,
+          "git_blob": "59a67d76085f8891e032f495de9f19e791171fea"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/favs.png",
+          "sha256": "f2054aa3c086fa1029ccf1ab943bd86112d6d8e5dfb12405b94ddef6efbdbde4",
+          "size_bytes": 2629,
+          "git_blob": "556cdc83b70946b4f5e0df5b1d86cd19a5f55c38"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/history.png",
+          "sha256": "fc9aa56c20553ef983907d89ba785083373c84c77d299798106aaca94f7b8206",
+          "size_bytes": 2665,
+          "git_blob": "394630620d23dec14b73c5924b69e703c1017d36"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/home.png",
+          "sha256": "8fa32b6d3482c020cbd879c7e200960107645f20d1e9e732916faa52e1a4aba6",
+          "size_bytes": 1690,
+          "git_blob": "200ce20d425ded1b93b1ae43efcfa6b83844c2f4"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/kids.png",
+          "sha256": "271d676d48d9becd1b291a47a17e624992bdefc25b0a10ce18d9a6328e91277b",
+          "size_bytes": 2983,
+          "git_blob": "c6d40da0ae87386679827f20e324d65b8cdd0d8e"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/live.png",
+          "sha256": "3dd8c642bf5e72c92289b4f3a80d41fd0f20020d8e553fc5582d53e355abf9d4",
+          "size_bytes": 2400,
+          "git_blob": "4886f7c2ce997d2685411b40483163f305a6bd4d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/movies.png",
+          "sha256": "d2716a190877049cf3be116f80f569bf3ed07730914f53d41d8e3be744babd5f",
+          "size_bytes": 1664,
+          "git_blob": "2c542a65d44242aa7fd2185fb5c4f622b2d4af51"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/search.png",
+          "sha256": "3bfdcaf874875776cd31e96e730955ced3741d4015fa54336debb61ddc8c3f4a",
+          "size_bytes": 2013,
+          "git_blob": "d4974cd7cce034b91705760684e5d22ca80351d9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/series.png",
+          "sha256": "ee5c2afb00089458d74a07866a1bdfc69208a3acbca9d3d0a4ae67965f4fa2ec",
+          "size_bytes": 1825,
+          "git_blob": "1c03f64fb7a130d7bdc4b6618b3a6d8417887a16"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/nav/settings.png",
+          "sha256": "73ac329c62a62dec60987353ef2c1ebef20af125eee071e606dff3caa79aa8ce",
+          "size_bytes": 3195,
+          "git_blob": "e365ac4eef92cf2d1097ae9a05441013ac0b183d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ruco_logo.png",
+          "sha256": "35ffcceeaecfbb883b25f86c48ff9346657772477dbb461dd76e1015fd37c145",
+          "size_bytes": 90096,
+          "git_blob": "338ff00cb5d1005a2d9212ab1b38fe8a064cbf29"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/splash_fhd.jpg",
+          "sha256": "4b479685ad095a8379ba4251afa26d2bb4c8f75caf409fc0d6345f1abf1006a4",
+          "size_bytes": 343875,
+          "git_blob": "cb74df1b25b390be3465694b8d17f6304f6993c3"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/splash_hd.jpg",
+          "sha256": "4c0ad768c0e6aea04ace73e584e29a374a28b3ad5195864690c7b277832ab124",
+          "size_bytes": 198713,
+          "git_blob": "03d2e572183bbd84dc040164de2f63933b49169e"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/badge_pill.9.png",
+          "sha256": "445093eb591588fcbb1a096978ced621fcec69c55fafcbcf7c0024242970ba13",
+          "size_bytes": 438,
+          "git_blob": "0291360861b217e019326ef9035915d97fa0d03f"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/card_white.9.png",
+          "sha256": "fc763f37eae9edfa0e0b7d42cacb0c4f396b47e66a2e2d72974ceda688d1dfac",
+          "size_bytes": 722,
+          "git_blob": "f4b5fd9a129527cd821033ab50079dc9b2ae3618"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/categories.png",
+          "sha256": "7f2a2e083406ecec9609ce5d0109b5656a3f918b7ceb4e381317a6cf53574202",
+          "size_bytes": 690,
+          "git_blob": "936f40c7b53b9655eb492a831da4d8d977b865d2"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/focus_ring.9.png",
+          "sha256": "5c8b8275e9797f113a27ae40e5d9f768ef7ad2cce849c47d4ec8f6ef4c92bdc3",
+          "size_bytes": 885,
+          "git_blob": "a174c0bd23448329a4cc0b144dc7879efd892aa2"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/fullscreen.png",
+          "sha256": "54838f7c85e416a97e3995ac9c43827260c5a25f0ecc44c0aba6825804c3d47d",
+          "size_bytes": 904,
+          "git_blob": "31e226ed624629fe81596f59569a50906574277c"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/lock.png",
+          "sha256": "dd32dac86e106e9a7dc7ac570cbf2264864f4b9eeddb94ccbf67fc88a39487a0",
+          "size_bytes": 2056,
+          "git_blob": "ac366b0806f14cfdfade63456b1efa9b61b5a1a9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/pill_white.9.png",
+          "sha256": "e634c46af141712b6b627f66c33ba7b96174399d116153e032615eb6c7d4de8d",
+          "size_bytes": 656,
+          "git_blob": "c7b15cacf4eb933eeba914a12266f5326e3228ec"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/play.png",
+          "sha256": "a53084cd1a59b89ed042fa421ee32ebd0523a10c272d5cf33a7df6d5f57aee9a",
+          "size_bytes": 616,
+          "git_blob": "09880dfa3bd91d47219925cf7de81cbfd0921407"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/poster_placeholder.png",
+          "sha256": "dd5ea4157150c2f437b768db2e78c8b767944f58d7be8285cb335a0ca55ba246",
+          "size_bytes": 1781,
+          "git_blob": "37bafe75305286e4d0e212c7565635c406dcaf76"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/star_dark.png",
+          "sha256": "10510601183447365da3c7104edbc72db2a16838917b749ed2a7a79263f4b598",
+          "size_bytes": 1447,
+          "git_blob": "a715de9e5ea01c16a11ee24a8aee22a59b02d095"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/star_gold.png",
+          "sha256": "3ca344e94e41ac6c4c6bcf9456d8e24b049eac6bc43307d7ffa69f2b14c18121",
+          "size_bytes": 2005,
+          "git_blob": "bf95aeabdbf0476a3aae7d63b9b086e9a7c7bc7d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/star_outline.png",
+          "sha256": "9b1dae814b91b51af90aaf4c12b55f7727e14c5ad5b397c8c2ae78cba34a0263",
+          "size_bytes": 2539,
+          "git_blob": "2231f980ce5107fe753262ddb8895f04f55871f9"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui/star_white.png",
+          "sha256": "e5c054e7aadce2d1257d9f3656675f32ccd0036ba831d134aa26aefdf29fd531",
+          "size_bytes": 1298,
+          "git_blob": "80d49f18121779ef171b566947b5cfe3b9622678"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/images/ui_rail_identity_fhd.png",
+          "sha256": "087af1650bc109bb1d40de92e1d10bb3b1fa649ed49a04734422be68d56aba56",
+          "size_bytes": 22754,
+          "git_blob": "ed07a0546075369f5facc4f50c8943b2bd0ea334"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvBridge.cs",
+          "sha256": "85b9ffe605b63ace44c5e1afe59597712eced7eb425b88f71e53bc4446261c0a",
+          "size_bytes": 45405,
+          "git_blob": "42395c097a1ca4341f01c3475806e55c823e70fc"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs",
+          "sha256": "328bf7d77b48807b536e76b0c118135df6dce6aef21be6de0563e143ff073a95",
+          "size_bytes": 50589,
+          "git_blob": "7f7ef668808b8ebbefee74a6bdbfc81a5759d43b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/installer/publicar_ota.py",
+          "sha256": "9d785911d13dd157c80e7cb075b3c2ef018a944137b96ec77c80f73b11dcda7c",
+          "size_bytes": 4086,
+          "git_blob": "0287422ff5d0e6bc2367ac11dc099f4ef4b364d1"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/manifest",
+          "sha256": "81ae37c8097107cc4c6b0f79f677e4beb0c8fb3ef47cecaa8549edfb9600c782",
+          "size_bytes": 456,
+          "git_blob": "236ddccb87b83c8ec0be507a128d12c6d176dbe8"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/rsc/4d91.dat",
+          "sha256": "b8f6f0a7ad0019a934e4021a9540dfe0b8d6a3c4896530ed0f9895f1b6a7629c",
+          "size_bytes": 23872,
+          "git_blob": "f68c9faab2be5e3edde9787feab6e6e1c4115ddf"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/rsc/intro.mp3",
+          "sha256": "e84091ea5ddb92a013d186c2bd1a51b060c3b1b35024875922842c3c74722e73",
+          "size_bytes": 125884,
+          "git_blob": "469f952810c9d4cd19ba187bfd263b515f0b76e0"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/rsc/vod_codecs.json",
+          "sha256": "3e0bc868dbec399591af0eda92c0d1ae39354ef950eabcb4a8c05b53ff7fd31a",
+          "size_bytes": 776453,
+          "git_blob": "d3f82e40ed491c7cc4ae828d4e2aed3a6413fb4d"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/19d6e.brs",
+          "sha256": "1ed7ae87c44c881be147e6c7a473203b6c2d2c0d079c27b2d77de71e0f7ff44b",
+          "size_bytes": 11507,
+          "git_blob": "0cee6bb20cc919ccd49c3f71c9d263051d72dbdc"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/64be0.brs",
+          "sha256": "e100a798f6de84193aa5effeff3239724314550eb973d66dc7abeaaba2d94f4f",
+          "size_bytes": 423,
+          "git_blob": "dc5666bd1b7e7d7c88a71b6f6a8256b7642dec22"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/72ab4.brs",
+          "sha256": "3735dc035667ede8545dd3aca642c087a1ef97c2ffa8a80510a6de753015bedb",
+          "size_bytes": 10817,
+          "git_blob": "63a86770ba1834df1e5736fdb9e7601896583293"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/8ce21.brs",
+          "sha256": "a7bb40117ca105f1c4a06180f15458d9f06c734419ca7329143d9d8615957f4c",
+          "size_bytes": 398,
+          "git_blob": "f6b24f96988e3894bd9229436d66c023916589f2"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/a7f19.brs",
+          "sha256": "479ff922c7783d4b8e9223ac51a08b65cab5421597e1357e2956ad711883ee54",
+          "size_bytes": 5631,
+          "git_blob": "bbc9e4c92690b20495ae8ef33fe8480976e3cd21"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/b540f.brs",
+          "sha256": "8be09681de0ccaa9f11233360246b7d7deaacf5b66e1b426f2ea799a3907ca82",
+          "size_bytes": 2835,
+          "git_blob": "f486980592be7297c04fda552439ccf5165d8181"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/c31d8.brs",
+          "sha256": "990b53682990e0b7bdb1c7c5e21f9ceb089f3ebe7c44ddcefd285db2609968fa",
+          "size_bytes": 154,
+          "git_blob": "be77fbbd0b1493778156594ad6bfa8c1ca09a104"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/d29a3.brs",
+          "sha256": "6927e73ba20edce12746c40f24b2084cba70abfb6c3f93a1b5113ec84f389481",
+          "size_bytes": 1997,
+          "git_blob": "9e12916a82f193d9121a652882441e5d1732991b"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/e4b72.brs",
+          "sha256": "0c6418edc62730b0d595f5da6fe135b85762ef3886351ccd8d63307e6e75723d",
+          "size_bytes": 5187,
+          "git_blob": "319dc4e6afcb3468ade6933cf00e5ab0657d6f35"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/f08ac.brs",
+          "sha256": "1615030b6b7e256d1a9e7566365417bedd306cf25b11912ea2e011df6263de59",
+          "size_bytes": 7398,
+          "git_blob": "296c7dda9084207b4a0634d8d307fea1c0e5cdbb"
+        },
+        {
+          "path": "XuperTV Roku vmanguangua fixed/source/main.brs",
+          "sha256": "76aa94be0750bf1adbdfb94c6bc16ca141d941c6a447c54258508134cabad871",
+          "size_bytes": 398,
+          "git_blob": "bed3cfb2940a3ee5a5913afb2a5ed61e4286a1c0"
+        }
+      ],
+      "manifest": {
+        "locator": "prior-context/candidate/build/manifests/9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json",
+        "size_bytes": 16666,
+        "sha256": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920"
+      }
+    }
+  ],
+  "library_scope": {
+    "Roku": {
+      "entries": 304,
+      "size_or_name_candidates": [
+        {
+          "path": "/Roku/XpertvPortRoku.7z",
+          "size": 6114635,
+          "checked_local_copy": true
+        }
+      ]
+    },
+    "XPR-Private-Custody": {
+      "entries": 39,
+      "size_or_name_candidates": []
+    },
+    "title_search": "not reliable as absence proof; unrelated results excluded",
+    "global_absence_not_claimed": true
+  },
+  "prior_evidence": [
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-01/findings.json",
+      "size_bytes": 1673,
+      "sha256": "931eb724b3d283b5704d2cf78b3623ebe0e9e49d17acd586efb0787c6db8f6ac"
+    },
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0001/XPR-TSK-ASIS-Q02-02/findings.json",
+      "size_bytes": 1678,
+      "sha256": "73ec9e45e6d0ad9dfdfc781adcd173de5d44efc3a4c0dd35f9f1528fdf1ada41"
+    }
+  ],
+  "preflight_ref": "delivery/preflight.json",
+  "execution_parent": {
+    "reference": "worker-03-inc-0020-private-candidate",
+    "head": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+    "tree": "74d7e56108f634ad60c96288706c9a459f23db72"
+  },
+  "candidate_reference": {
+    "head": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+    "tree": "e852cb3b02a53eb04851fc38848c02ee61f5a666"
+  }
+}

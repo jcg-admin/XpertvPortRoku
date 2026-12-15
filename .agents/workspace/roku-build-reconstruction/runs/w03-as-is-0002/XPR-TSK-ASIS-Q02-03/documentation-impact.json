@@ -1,0 +1,106 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-03",
+  "reference": {
+    "head": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+    "tree": "e852cb3b02a53eb04851fc38848c02ee61f5a666"
+  },
+  "impacts": [
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hay cambio de componentes ni topología AS-IS; sólo evidencia de cualificación de una revisión delimitada."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-build-install.puml",
+      "preimage_sha256": "7eb93d4672d8c3d4a5ab6316e04e7fb6f57dd43cd6557bcb8b594769e723d120",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se ejecutó instalación ni cambió la relación entre construcción y consumo; no alterar el diagrama."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-packages.puml",
+      "preimage_sha256": "975e0fdedc8813134768bb9eee075bfc5d094e7b7acd375ea2e331772d0acfae",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La relación de alias y productos históricos permanece; ausencia local de bytes no modifica la topología."
+    },
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El detalle de dependencias e identidades fijadas no cambia; los resultados residuales se localizan en los documentos especializados y evidencia de tarea."
+    },
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "preimage_sha256": "ce2c9f8420c50f4fbba2ac1b8e73d951b93110ce38ec481e2ba736b7b9aac917",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La evidencia de identidad de artefactos se propone en provenance y rebuild; no se duplica ni se cambia el proceso de construcción."
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se ejecutó un build nuevo ni cambió el procedimiento autorizado; evitar duplicar la nota específica de cualificación."
+    },
+    {
+      "path": "doc/engineering/managed-build-admission.rst",
+      "preimage_sha256": "cc49a7e1d5de399d20a34c39d220d38658913bb7dffe1c81d8fec4351dac73cd",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se ejecutó admisión material ni se cambió la autoridad de construcción."
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No cambiaron versiones, flags ni autoridad de perfiles; los límites de recuperación se documentan en provenance/rebuild."
+    },
+    {
+      "path": "doc/engineering/provenance.rst",
+      "preimage_sha256": "337b7c5c67012e18ce1cdc0191e910233454f5dae3590584153497f5c526624d",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/patches/doc__engineering__provenance.rst.patch",
+      "patch_sha256": "904f65ec68f8279f5870921c4e3995a88787413fc422cd3bdfcff4be6db27364",
+      "postimage_sha256": "09f1c93e402b34dc92a20f36f43182599c63af98f929b0383798efa5a33af4f7",
+      "postimage_size_bytes": 6583,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/engineering/rebuild.rst",
+      "preimage_sha256": "6aa0e6ee85f1d5f078d97b10c6aa609044df4213b00d7cdb4c12e51b03640c65",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/patches/doc__engineering__rebuild.rst.patch",
+      "patch_sha256": "6c410e3352603568c0f070127eb9cb6491ad0c119c28c5b213e5c36a652ab9f5",
+      "postimage_sha256": "e73f04fd620cb842754ce8c6a5f231688ec6d0a604f398c40e59cfd458f53419",
+      "postimage_size_bytes": 4964,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/patches/doc__quality__qualification-register.rst.patch",
+      "patch_sha256": "509927ae591c1059541bc7c4634289f6e166c8d9fb3e7be50e09018ed94105d0",
+      "postimage_sha256": "70a310a92d850b1de9afaa9254f58f6ca901d30b6bd887f1128211572b20c122",
+      "postimage_size_bytes": 7372,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Se conserva el modelo de niveles; las nuevas observaciones no justifican un nuevo nivel."
+    }
+  ],
+  "integration": "not executed; preimage-bound proposal only"
+}

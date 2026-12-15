@@ -156,3 +156,10 @@ Nota de cualificación XPR-TSK-ASIS-Q03-01
 Conservar las cuatro discrepancias: inventario estructural, catálogo de transportes y dos contratos legacy; los logs originales tienen seis PASS y dos FAIL por revisión legacy.
 
 Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q02-03
+------------------------------------------
+
+Para Q02 se mantienen por separado la identidad de los manifiestos históricos, la disponibilidad de los objetos fuente y la disponibilidad material de los resultados. Los diez registros fueron conciliados; ninguna de las cinco identidades de contenido se recuperó en la búsqueda dirigida. No procede declarar un nuevo nivel de cualificación.
+
+Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json``. Adjudicación pendiente.

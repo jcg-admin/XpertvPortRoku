@@ -86,3 +86,10 @@ Nota de cualificación XPR-TSK-ASIS-Q03-02
 Los controles documentales pendientes incluyen navegación, referencias, advertencias y reproducibilidad. Se registran cero renders y cero construcciones Sphinx.
 
 Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q03-03
+------------------------------------------
+
+Las dos fallas legacy históricas se preservan. Tres ensayos mínimos del guard de entorno sobre coord-0031 demostraron que NODE_PATH o NODE_OPTIONS heredados producen el rechazo previo de entorno; con entorno sintético limpio se alcanza el rechazo de resolución PATH. No se ejecutaron los contratos completos de activación, no se aplicaron exportaciones ni se alteraron los oráculos.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.

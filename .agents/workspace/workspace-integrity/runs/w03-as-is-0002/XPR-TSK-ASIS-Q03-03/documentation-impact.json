@@ -1,0 +1,117 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-03",
+  "reference": {
+    "head": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+    "tree": "e852cb3b02a53eb04851fc38848c02ee61f5a666"
+  },
+  "impacts": [
+    {
+      "path": "doc/architecture/as-is-views.rst",
+      "preimage_sha256": "6d13e4953ba1dabf5440ff3178b42c2286900ad0aab5e72b22c43ed543bdce9a",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hay cambio de componentes ni topología AS-IS; sólo evidencia de cualificación de una revisión delimitada."
+    },
+    {
+      "path": "doc/architecture/structure-detail.rst",
+      "preimage_sha256": "756919192261c3c1bf8291292e84ac9b72ffb41fc8151274cc2311cb80be31cd",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/patches/doc__architecture__structure-detail.rst.patch",
+      "patch_sha256": "6fc038b89fc7fd94e5acc80fdb0e64beadf3049061a1a4cc7fd28634e46c0454",
+      "postimage_sha256": "b34012926121215d886a90796e09c462554c1edfa38504086a34df7cc700ccff",
+      "postimage_size_bytes": 4468,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/architecture/transports.rst",
+      "preimage_sha256": "6c843323b54296ce53f4973ff6ae510769f072b2deca3ae23ec1ff9f6b5ce020",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/patches/doc__architecture__transports.rst.patch",
+      "patch_sha256": "854ae690d709a3d989da79666578e64014841125352559380154e7cd5f8ef448",
+      "postimage_sha256": "55949e433eee47f32e16912d85cfb4f7af8a256f379cc21ae6abce5776288d75",
+      "postimage_size_bytes": 8704,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/engineering/documentation-strategy.rst",
+      "preimage_sha256": "a95c42d4360c5dea107912270f82fa01ea47334ccc54de2689fbe2084d6b9092",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/patches/doc__engineering__documentation-strategy.rst.patch",
+      "patch_sha256": "73eeab8fb84170b8d5ad76fa6774a63c0a2efeb3e9ed4156000ccd0fd133445b",
+      "postimage_sha256": "54c40cd6c76a8545b91a26024163c04231338fbf31fe18a482ff0c61271ca259",
+      "postimage_size_bytes": 5882,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No hubo adquisición, instalación o modificación del lock ni de las versiones fijadas; la cualificación residual se registra separadamente."
+    },
+    {
+      "path": "doc/project-management/planning/as-is-documentation.rst",
+      "preimage_sha256": "827c6930d78df5f9da3398c1c08b3ecd7e4e82bc4e25ce850d204ba6831c4fcc",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El backlog y la planificación compartida son responsabilidad de Coordinación; se entregan impactos y resultados de tarea sin cambiar aceptación."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "449d704a5163d022ec1f67b86f1db523dba936842157c9d8ef73d8d3067e4dec",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La cualificación de las discrepancias y de X02 sigue abierta; no se actualiza el estado institucional mediante una prueba parcial."
+    },
+    {
+      "path": "doc/quality/quality-detail.rst",
+      "preimage_sha256": "ff373690ded2d31f01de9d4b1bf0787241276f889b6bd55d23a5287b373d6614",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/patches/doc__quality__quality-detail.rst.patch",
+      "patch_sha256": "7368bc85c5fd05f3e714feaa91b769a90ceadc6644e45ba2b520dcc828a40f32",
+      "postimage_sha256": "483b4ccf988e5f0810eeee28f337597722f1cbf11a27ce7e7c22f2e629ce1e6a",
+      "postimage_size_bytes": 5100,
+      "verification": "git apply --check --unidiff-zero plus byte comparison on isolated exact preimage; never apply to other preimage"
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "b3c78e75b4e71ff6e686dc208e1bf7131b60506dac5cfb1936659458af638b04",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "La disposición y los registros de custodia específicos se entregan con el delta; no se altera el procedimiento institucional."
+    },
+    {
+      "path": "doc/quality/verification-model.rst",
+      "preimage_sha256": "3b049bb29b043e86ab699cf5d58740ec7f0d959f5422fbc57b6748e9f9a5c747",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Se conserva el modelo de niveles; las nuevas observaciones no justifican un nuevo nivel."
+    },
+    {
+      "path": "doc/requirements/traceability.rst",
+      "preimage_sha256": "064256d95ce430fc89991853c815d831a8c8268ac307cccc04be9283655ec9aa",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No se cambian CC08, CC19 ni CC34, su cobertura institucional o trazabilidad de requisitos."
+    },
+    {
+      "path": "doc/standards/rst-representation.rst",
+      "preimage_sha256": "bf24565dcb832ec9844c8b39a236197d05677ec0eb1d53d39ec8dc9bc7e6616d",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "El formato RST existente no cambia; las notas propuestas son textuales y no constituyen render."
+    },
+    {
+      "path": "doc/standards/verification-and-evidence.rst",
+      "preimage_sha256": "f8e4757e08060bd2164d218022fc8dc08ac4006c27a2d7c8fbc154bd156375fa",
+      "preimage_reference": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Los controles nuevos son instancias de evidencia, no una modificación de las reglas generales de verificación."
+    }
+  ],
+  "integration": "not executed; preimage-bound proposal only"
+}

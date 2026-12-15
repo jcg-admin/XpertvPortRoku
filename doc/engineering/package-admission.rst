@@ -37,3 +37,10 @@ Nota de cualificación XPR-TSK-ASIS-Q01-02
 La identidad de una copia y la selección de lote no confieren autoridad ni garantizan una operación atómica. La verificación posterior a sonda sigue siendo parcial.
 
 Referencia: ``XPR-TSK-ASIS-Q01-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q01-03
+------------------------------------------
+
+La cualificación residual distinguió CLI, API directa y check-only. La propuesta de staging único conserva limpieza ante fallo de sonda, rechazo de licencia pendiente y destino parcial sin profile.json. La API directa mantiene pendiente la procedencia independiente del dict de adjudicación. Las copias verificadas y la identidad del inventario no confieren permisos.
+
+Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json``. Adjudicación pendiente.

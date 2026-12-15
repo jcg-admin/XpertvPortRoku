@@ -1,0 +1,33 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-03",
+  "perspective": "AS_IS and separate candidate evidence",
+  "findings": [
+    {
+      "id": "XPR-TSK-ASIS-Q01-03-F01",
+      "classification": "fact",
+      "statement": "127 registros satisfactorios históricos conciliados en once logs; 14 métodos clasificados con ruta y efectos.",
+      "evidence": ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json",
+      "disposition": "pending_independent_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-03-F02",
+      "classification": "fact",
+      "statement": "8/8 contratos reproducidos con guard adicional; tres controles negativos del guard, sin eventos prohibidos observados ni residuos temporales.",
+      "evidence": ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json",
+      "disposition": "pending_independent_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q01-03-F03",
+      "classification": "limit",
+      "statement": "Dict de aprobación directa no acredita procedencia independiente; sin garantía TOCTOU o rollback; CST01–CST07 sin definiciones originales.",
+      "evidence": ".agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json",
+      "disposition": "pending_independent_review"
+    }
+  ],
+  "blockers": [
+    "CST01–CST07 original definitions unavailable",
+    "direct approval provenance pending adjudication",
+    "BLD07 registration pending"
+  ],
+  "proposals_only": true
+}

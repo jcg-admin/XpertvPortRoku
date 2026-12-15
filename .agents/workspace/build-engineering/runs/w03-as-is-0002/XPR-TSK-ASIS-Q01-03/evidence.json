@@ -1,0 +1,879 @@
+{
+  "preflight": "passed for guarded synthetic cases; no real process/network or writes outside synthetic temporary directory observed",
+  "proposal_sources": {
+    "offline_provision.py": "e543d6b51ac5611ae4566b9d9b9f9c7219d9f6a1a1e2b3c51742a2181f47f3e5",
+    "acquire_x02.py": "3aa085ff04d080baedaa610cb709f02dc1836eb19ca654225dc9786d05893a04",
+    "native_activation.py": "1e358e9c9ac912faa51153cb927d6d0473c0fcf037fa7976279d8254199c799b"
+  },
+  "patch_chain": [
+    {
+      "path": "research/worker03/inc-0013/negative-controls-proposal.patch",
+      "size_bytes": 3846,
+      "sha256": "2b9438f845721f841a6e4ddd28236152cfd04d62f097db855b98578f21b12327"
+    },
+    {
+      "path": "research/worker03/inc-0014/receiver-membership-proposal.patch",
+      "size_bytes": 1452,
+      "sha256": "84212da4e8f9956286e216a489c3995f2afe452a9069879b5d56ac15132afc37"
+    },
+    {
+      "path": "research/worker03/inc-0015/receipt-snapshot-proposal.patch",
+      "size_bytes": 1329,
+      "sha256": "4530640dd09f9b8b607f144cf6d1d41d48f340073838730c2f372ab163f25f1b"
+    },
+    {
+      "path": "research/worker03/inc-0016/strict-json-proposal.patch",
+      "size_bytes": 2789,
+      "sha256": "c96f2d3ffdfcbb1e044c1155c574281b77739d4b66c073a060fbb6e25e678ca5"
+    },
+    {
+      "path": "research/worker03/inc-0017/shared-inventory-snapshot-proposal.patch",
+      "size_bytes": 7342,
+      "sha256": "119a02e4af916e6c1ecf2ff22f108de73c52a41eb35b96694a152221c783a2c4"
+    },
+    {
+      "path": "research/worker03/inc-0018/direct-payload-custody-proposal.patch",
+      "size_bytes": 1435,
+      "sha256": "7edc8a363b70358579baf5f833bf7891ddb76541a2b5393b7f94dc22e9607684"
+    },
+    {
+      "path": "research/worker03/inc-0019/single-staging-proposal.patch",
+      "size_bytes": 14245,
+      "sha256": "f686b7c4c1e6bcb5a95375c4dee2ce7c92a8bdfa75844eb0049067667d359350"
+    }
+  ],
+  "prior_matrix": [
+    {
+      "path": "research/worker03/inc-0019/logs/historical.log",
+      "size_bytes": 6023,
+      "sha256": "a45d6b7718f82bebc7d40a15a9ba967de259bb16b57a8b64da44ff953a1453ad",
+      "count": 54,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_env_inert_defaults (test_legacy_interfaces.Legacy.test_env_inert_defaults) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_legacy_provision_guidance (test_legacy_interfaces.Legacy.test_legacy_provision_guidance) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_no_prepare_activation (test_legacy_interfaces.Legacy.test_no_prepare_activation) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_node_legacy_guidance (test_legacy_interfaces.Legacy.test_node_legacy_guidance) ... ok"
+        },
+        {
+          "line": 5,
+          "record": "test_node_path_substitution (test_legacy_interfaces.Legacy.test_node_path_substitution) ... ok"
+        },
+        {
+          "line": 6,
+          "record": "test_real_path_activation_and_stale_variables (test_legacy_interfaces.Legacy.test_real_path_activation_and_stale_variables) ... ok"
+        },
+        {
+          "line": 7,
+          "record": "test_recovery_build_requires_activation (test_legacy_interfaces.Legacy.test_recovery_build_requires_activation) ... ok"
+        },
+        {
+          "line": 8,
+          "record": "test_selected_python_group (test_legacy_interfaces.Legacy.test_selected_python_group) ... ok"
+        },
+        {
+          "line": 9,
+          "record": "test_node_activation_rejects_inherited_options_before_execution (test_node_environment.NodeEnvironmentTests.test_node_activation_rejects_inherited_options_before_execution) ... ok"
+        },
+        {
+          "line": 10,
+          "record": "test_version_probe_strips_node_and_npm_settings (test_node_environment.NodeEnvironmentTests.test_version_probe_strips_node_and_npm_settings) ... ok"
+        },
+        {
+          "line": 11,
+          "record": "test_activation_rejects_changed_dependency_before_execution (test_node_restore.NodeRestoreTests.test_activation_rejects_changed_dependency_before_execution) ... ok"
+        },
+        {
+          "line": 12,
+          "record": "test_activation_rejects_missing_tree_before_cli (test_node_restore.NodeRestoreTests.test_activation_rejects_missing_tree_before_cli) ... ok"
+        },
+        {
+          "line": 13,
+          "record": "test_installed_graph_excludes_only_other_platform (test_node_restore.NodeRestoreTests.test_installed_graph_excludes_only_other_platform) ... ok"
+        },
+        {
+          "line": 14,
+          "record": "test_installed_graph_missing_required (test_node_restore.NodeRestoreTests.test_installed_graph_missing_required) ... ok"
+        },
+        {
+          "line": 15,
+          "record": "test_manifest_covers_dependency_bytes (test_node_restore.NodeRestoreTests.test_manifest_covers_dependency_bytes) ... ok"
+        },
+        {
+          "line": 16,
+          "record": "test_manifest_rejects_escape (test_node_restore.NodeRestoreTests.test_manifest_rejects_escape) ... ok"
+        },
+        {
+          "line": 17,
+          "record": "test_manifest_rejects_symlink_root (test_node_restore.NodeRestoreTests.test_manifest_rejects_symlink_root) ... ok"
+        },
+        {
+          "line": 18,
+          "record": "test_npm_configurations_are_distinct_and_private (test_node_restore.NodeRestoreTests.test_npm_configurations_are_distinct_and_private) ... ok"
+        },
+        {
+          "line": 19,
+          "record": "test_receipt_scope_rejects_other_lot (test_node_restore.NodeRestoreTests.test_receipt_scope_rejects_other_lot) ... ok"
+        },
+        {
+          "line": 20,
+          "record": "test_receipt_scope_rejects_unadjudicated_digest (test_node_restore.NodeRestoreTests.test_receipt_scope_rejects_unadjudicated_digest) ... ok"
+        },
+        {
+          "line": 21,
+          "record": "test_restore_rejects_existing_destination (test_node_restore.NodeRestoreTests.test_restore_rejects_existing_destination) ... ok"
+        },
+        {
+          "line": 22,
+          "record": "test_exact_external_approval_identity (test_offline_custody.CustodyTests.test_exact_external_approval_identity) ... ok"
+        },
+        {
+          "line": 23,
+          "record": "test_net48_reference_present (test_offline_custody.CustodyTests.test_net48_reference_present) ... ok"
+        },
+        {
+          "line": 24,
+          "record": "test_net48_reference_required (test_offline_custody.CustodyTests.test_net48_reference_required) ... ok"
+        },
+        {
+          "line": 25,
+          "record": "test_stage_independent_of_original (test_offline_custody.CustodyTests.test_stage_independent_of_original) ... ok"
+        },
+        {
+          "line": 26,
+          "record": "test_stage_rejects_changed_original (test_offline_custody.CustodyTests.test_stage_rejects_changed_original) ... ok"
+        },
+        {
+          "line": 27,
+          "record": "test_wrong_external_approval_identity (test_offline_custody.CustodyTests.test_wrong_external_approval_identity) ... ok"
+        },
+        {
+          "line": 28,
+          "record": "test_ancestor_above_root_rejected (test_x02_ancestry.AncestryTests.test_ancestor_above_root_rejected) ... ok"
+        },
+        {
+          "line": 29,
+          "record": "test_dangling_ancestor_rejected (test_x02_ancestry.AncestryTests.test_dangling_ancestor_rejected) ... ok"
+        },
+        {
+          "line": 30,
+          "record": "test_nested_symlink_rejected (test_x02_ancestry.AncestryTests.test_nested_symlink_rejected) ... ok"
+        },
+        {
+          "line": 31,
+          "record": "test_noncanonical_file_path_rejected (test_x02_ancestry.AncestryTests.test_noncanonical_file_path_rejected) ... ok"
+        },
+        {
+          "line": 32,
+          "record": "test_real_path_accepted (test_x02_ancestry.AncestryTests.test_real_path_accepted) ... ok"
+        },
+        {
+          "line": 33,
+          "record": "test_root_symlink_rejected (test_x02_ancestry.AncestryTests.test_root_symlink_rejected) ... ok"
+        },
+        {
+          "line": 34,
+          "record": "test_root_traversal_rejected (test_x02_ancestry.AncestryTests.test_root_traversal_rejected) ... ok"
+        },
+        {
+          "line": 35,
+          "record": "test_special_file_rejected (test_x02_ancestry.AncestryTests.test_special_file_rejected) ... ok"
+        },
+        {
+          "line": 36,
+          "record": "test_stage_contains_only_selected_originals (test_x02_ancestry.AncestryTests.test_stage_contains_only_selected_originals) ... ok"
+        },
+        {
+          "line": 37,
+          "record": "test_stage_rejects_ancestral_alias (test_x02_ancestry.AncestryTests.test_stage_rejects_ancestral_alias) ... ok"
+        },
+        {
+          "line": 38,
+          "record": "test_approved_matching_host (test_x02_host_gate.HostGateTests.test_approved_matching_host) ... ok"
+        },
+        {
+          "line": 39,
+          "record": "test_changed_executable_rejected (test_x02_host_gate.HostGateTests.test_changed_executable_rejected) ... ok"
+        },
+        {
+          "line": 40,
+          "record": "test_incompatible_libc (test_x02_host_gate.HostGateTests.test_incompatible_libc) ... ok"
+        },
+        {
+          "line": 41,
+          "record": "test_installation_gate_precedes_consumer (test_x02_host_gate.HostGateTests.test_installation_gate_precedes_consumer) ... ok"
+        },
+        {
+          "line": 42,
+          "record": "test_missing_executable_rejected (test_x02_host_gate.HostGateTests.test_missing_executable_rejected) ... ok"
+        },
+        {
+          "line": 43,
+          "record": "test_missing_host_approval (test_x02_host_gate.HostGateTests.test_missing_host_approval) ... ok"
+        },
+        {
+          "line": 44,
+          "record": "test_missing_provenance_identity (test_x02_host_gate.HostGateTests.test_missing_provenance_identity) ... ok"
+        },
+        {
+          "line": 45,
+          "record": "test_pending_abi_disposition (test_x02_host_gate.HostGateTests.test_pending_abi_disposition) ... ok"
+        },
+        {
+          "line": 46,
+          "record": "test_actual_plan_union (test_x02_lots.LotTests.test_actual_plan_union) ... ok"
+        },
+        {
+          "line": 47,
+          "record": "test_aggregate_population_preserved (test_x02_lots.LotTests.test_aggregate_population_preserved) ... ok"
+        },
+        {
+          "line": 48,
+          "record": "test_bad_hash_rejected (test_x02_lots.LotTests.test_bad_hash_rejected) ... ok"
+        },
+        {
+          "line": 49,
+          "record": "test_complete_consumer_without_global_completion (test_x02_lots.LotTests.test_complete_consumer_without_global_completion) ... ok"
+        },
+        {
+          "line": 50,
+          "record": "test_license_not_approved (test_x02_lots.LotTests.test_license_not_approved) ... ok"
+        },
+        {
+          "line": 51,
+          "record": "test_missing_consumer_rejected (test_x02_lots.LotTests.test_missing_consumer_rejected) ... ok"
+        },
+        {
+          "line": 52,
+          "record": "test_symlink_rejected (test_x02_lots.LotTests.test_symlink_rejected) ... ok"
+        },
+        {
+          "line": 53,
+          "record": "test_wrong_approval_hash (test_x02_lots.LotTests.test_wrong_approval_hash) ... ok"
+        },
+        {
+          "line": 54,
+          "record": "test_wrong_plan_identity (test_x02_lots.LotTests.test_wrong_plan_identity) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/consumer-green.log",
+      "size_bytes": 106,
+      "sha256": "8642a1ac72c63530bbaa2c1f2526767cc3b14a928c117e4bff18cd4c4a88ad42",
+      "count": 8,
+      "named_records": [],
+      "compact_records": [
+        {
+          "line": 1,
+          "count": 8
+        }
+      ],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/operation.log",
+      "size_bytes": 718,
+      "sha256": "328b8bc3c6b5c5d4f2d81934f4d8954acc6cd28e20f895ec8d5535941b3b8c00",
+      "count": 5,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_approval_bound_to_exact_lot_bytes (__main__.OperationBoundaries.test_approval_bound_to_exact_lot_bytes) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_check_only_does_not_grant_host_installation (__main__.OperationBoundaries.test_check_only_does_not_grant_host_installation) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_internal_license_not_activation (__main__.OperationBoundaries.test_internal_license_not_activation) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_mutation_during_profile_probe_no_destination (__main__.OperationBoundaries.test_mutation_during_profile_probe_no_destination) ... ok"
+        },
+        {
+          "line": 5,
+          "record": "test_stage_mutation_before_private_copy (__main__.OperationBoundaries.test_stage_mutation_before_private_copy) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/payload-regression.log",
+      "size_bytes": 1000,
+      "sha256": "44696f3b2c0062effae076bed6e27015eb0e7e07eff77861d1265af18f6892ed",
+      "count": 7,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_inventory_change_during_probe (__main__.PayloadCustodyTests.test_inventory_change_during_probe) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_license_failure_precedes_probe (__main__.PayloadCustodyTests.test_license_failure_precedes_probe) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_missing_source_precedes_probe (__main__.PayloadCustodyTests.test_missing_source_precedes_probe) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_replacement_after_verification (__main__.PayloadCustodyTests.test_replacement_after_verification) ... ok"
+        },
+        {
+          "line": 5,
+          "record": "test_source_replacement_during_profile_probe (__main__.PayloadCustodyTests.test_source_replacement_during_profile_probe) ... ok"
+        },
+        {
+          "line": 6,
+          "record": "test_stable_payload (__main__.PayloadCustodyTests.test_stable_payload) ... ok"
+        },
+        {
+          "line": 7,
+          "record": "test_stage_replacement_during_profile_probe (__main__.PayloadCustodyTests.test_stage_replacement_during_profile_probe) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_json_contract-regression.log",
+      "size_bytes": 1212,
+      "sha256": "ebb3cd7997c3c8d79e82d5c2d8098879299a5be8524ebf204662b3227b09be0f",
+      "count": 15,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_count_boolean (__main__.JsonContract.test_count_boolean) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_count_inconsistent (__main__.JsonContract.test_count_inconsistent) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_duplicate_file_entries (__main__.JsonContract.test_duplicate_file_entries) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_duplicate_nested (__main__.JsonContract.test_duplicate_nested) ... ok"
+        },
+        {
+          "line": 5,
+          "record": "test_duplicate_root (__main__.JsonContract.test_duplicate_root) ... ok"
+        },
+        {
+          "line": 6,
+          "record": "test_entries_not_list (__main__.JsonContract.test_entries_not_list) ... ok"
+        },
+        {
+          "line": 7,
+          "record": "test_file_not_string (__main__.JsonContract.test_file_not_string) ... ok"
+        },
+        {
+          "line": 8,
+          "record": "test_hashes_not_object (__main__.JsonContract.test_hashes_not_object) ... ok"
+        },
+        {
+          "line": 9,
+          "record": "test_inconsistent_membership (__main__.JsonContract.test_inconsistent_membership) ... ok"
+        },
+        {
+          "line": 10,
+          "record": "test_lot_files_not_list (__main__.JsonContract.test_lot_files_not_list) ... ok"
+        },
+        {
+          "line": 11,
+          "record": "test_lots_not_object (__main__.JsonContract.test_lots_not_object) ... ok"
+        },
+        {
+          "line": 12,
+          "record": "test_nominal (__main__.JsonContract.test_nominal) ... ok"
+        },
+        {
+          "line": 13,
+          "record": "test_nonfinite_json (__main__.JsonContract.test_nonfinite_json) ... ok"
+        },
+        {
+          "line": 14,
+          "record": "test_required_boolean (__main__.JsonContract.test_required_boolean) ... ok"
+        },
+        {
+          "line": 15,
+          "record": "test_root_types (__main__.JsonContract.test_root_types) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_receiver_contract-regression.log",
+      "size_bytes": 733,
+      "sha256": "82edb6e0b04566ffaa50a23c050a283c1db40fc0924561ab7d21d82512ba81d6",
+      "count": 6,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_proposed_gate_before_double (__main__.CompositionContract.test_proposed_gate_before_double) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_no_positive_receipt_for_inconsistent_count (__main__.ReceiverContract.test_no_positive_receipt_for_inconsistent_count) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_nominal_fixture_and_real_inventory (__main__.ReceiverContract.test_nominal_fixture_and_real_inventory) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_reject_count (__main__.ReceiverContract.test_reject_count) ... ok"
+        },
+        {
+          "line": 5,
+          "record": "test_reject_duplicate_reverse_membership (__main__.ReceiverContract.test_reject_duplicate_reverse_membership) ... ok"
+        },
+        {
+          "line": 6,
+          "record": "test_reject_inverse_membership (__main__.ReceiverContract.test_reject_inverse_membership) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_receipt_identity-regression.log",
+      "size_bytes": 394,
+      "sha256": "2f8bcf645aa15605003a6d8083963900b56aa6d913803d40b2758a7498bc56ca",
+      "count": 3,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_changed_plan_no_positive_receipt (__main__.ReceiptIdentity.test_changed_plan_no_positive_receipt) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_removed_plan_no_positive_receipt (__main__.ReceiptIdentity.test_removed_plan_no_positive_receipt) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_stable_snapshot (__main__.ReceiptIdentity.test_stable_snapshot) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/legacy-regression.log",
+      "size_bytes": 626,
+      "sha256": "19d70e7118bc1b759687f7b05a0b159f9b99b8c33316a86109b7417f939a9667",
+      "count": 7,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_duplicate_keys (__main__.MigrationContract.test_duplicate_keys) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_duplicate_membership (__main__.MigrationContract.test_duplicate_membership) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_historical_fixture (__main__.MigrationContract.test_historical_fixture) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_mixed_schema (__main__.MigrationContract.test_mixed_schema) ... ok"
+        },
+        {
+          "line": 5,
+          "record": "test_orphan (__main__.MigrationContract.test_orphan) ... ok"
+        },
+        {
+          "line": 6,
+          "record": "test_unknown_member (__main__.MigrationContract.test_unknown_member) ... ok"
+        },
+        {
+          "line": 7,
+          "record": "test_wrong_digest (__main__.MigrationContract.test_wrong_digest) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_migration_provenance-regression.log",
+      "size_bytes": 504,
+      "sha256": "bd485522eb25b5f3a1ee17b975afa213260a530fd0037251c9fead4271fad292",
+      "count": 4,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_changed_original_rejected (__main__.ProvenanceTests.test_changed_original_rejected) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_changed_source_rejected (__main__.ProvenanceTests.test_changed_source_rejected) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_exact_lineage_and_reproducible_derivation (__main__.ProvenanceTests.test_exact_lineage_and_reproducible_derivation) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_wrong_purpose_rejected (__main__.ProvenanceTests.test_wrong_purpose_rejected) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/test_operation_scope-regression.log",
+      "size_bytes": 468,
+      "sha256": "80b5670123adc086ad92e96edd09773670c341f601fc3017f1971b4fb009cf8f",
+      "count": 4,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_changed_destination_remains_rejected (__main__.ScopeContract.test_changed_destination_remains_rejected) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_cross_operation_replay (__main__.ScopeContract.test_cross_operation_replay) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_exact_operation (__main__.ScopeContract.test_exact_operation) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_pending_remains_rejected (__main__.ScopeContract.test_pending_remains_rejected) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/snapshot-green.log",
+      "size_bytes": 1652,
+      "sha256": "e52f8a096d7f05e53951e886f8c4798ebcdd1f9275f8d5fe5a9ca60713324575",
+      "count": 14,
+      "named_records": [
+        {
+          "line": 1,
+          "record": "test_bad_approval_identity_zero_stage (__main__.SingleStagingTests.test_bad_approval_identity_zero_stage) ... ok"
+        },
+        {
+          "line": 2,
+          "record": "test_caller_supplied_snapshot_protocol_rejected (__main__.SingleStagingTests.test_caller_supplied_snapshot_protocol_rejected) ... ok"
+        },
+        {
+          "line": 3,
+          "record": "test_check_only_zero_stage (__main__.SingleStagingTests.test_check_only_zero_stage) ... ok"
+        },
+        {
+          "line": 4,
+          "record": "test_cli_probe_failure_cleanup (__main__.SingleStagingTests.test_cli_probe_failure_cleanup) ... ok"
+        },
+        {
+          "line": 5,
+          "record": "test_cli_single_stage (__main__.SingleStagingTests.test_cli_single_stage) ... ok"
+        },
+        {
+          "line": 6,
+          "record": "test_direct_single_stage (__main__.SingleStagingTests.test_direct_single_stage) ... ok"
+        },
+        {
+          "line": 7,
+          "record": "test_existing_destination_preserved (__main__.SingleStagingTests.test_existing_destination_preserved) ... ok"
+        },
+        {
+          "line": 8,
+          "record": "test_host_denial_zero_stage (__main__.SingleStagingTests.test_host_denial_zero_stage) ... ok"
+        },
+        {
+          "line": 9,
+          "record": "test_license_pending_after_probe (__main__.SingleStagingTests.test_license_pending_after_probe) ... ok"
+        },
+        {
+          "line": 10,
+          "record": "test_license_pending_zero_stage (__main__.SingleStagingTests.test_license_pending_zero_stage) ... ok"
+        },
+        {
+          "line": 11,
+          "record": "test_mismatched_inventory_approval_zero_stage (__main__.SingleStagingTests.test_mismatched_inventory_approval_zero_stage) ... ok"
+        },
+        {
+          "line": 12,
+          "record": "test_no_standalone_internal_admission (__main__.SingleStagingTests.test_no_standalone_internal_admission) ... ok"
+        },
+        {
+          "line": 13,
+          "record": "test_partial_destination_not_reported_as_completed (__main__.SingleStagingTests.test_partial_destination_not_reported_as_completed) ... ok"
+        },
+        {
+          "line": 14,
+          "record": "test_stale_snapshot_rejected (__main__.SingleStagingTests.test_stale_snapshot_rejected) ... ok"
+        }
+      ],
+      "compact_records": [],
+      "result": "reported_PASS_not_reexecuted"
+    }
+  ],
+  "prior_total": 127,
+  "new_contracts": [
+    {
+      "test": "test_cli_single_stage",
+      "source_line": 50,
+      "end_line": 54,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "CLI",
+      "effects": "one temporary stage, synthetic destination, runner mocked",
+      "prior_reported": "PASS",
+      "new_replay": "PASS_guarded",
+      "real_execution": false
+    },
+    {
+      "test": "test_direct_single_stage",
+      "source_line": 56,
+      "end_line": 59,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "API",
+      "effects": "one temporary stage, synthetic destination, runner mocked",
+      "prior_reported": "PASS",
+      "new_replay": "PASS_guarded",
+      "real_execution": false
+    },
+    {
+      "test": "test_cli_probe_failure_cleanup",
+      "source_line": 61,
+      "end_line": 67,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "CLI",
+      "effects": "injected probe failure; no destination or runner",
+      "prior_reported": "PASS",
+      "new_replay": "PASS_guarded",
+      "real_execution": false
+    },
+    {
+      "test": "test_check_only_zero_stage",
+      "source_line": 69,
+      "end_line": 76,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "check-only",
+      "effects": "zero stage, zero probe, zero destination",
+      "prior_reported": "PASS",
+      "new_replay": "PASS_guarded",
+      "real_execution": false
+    },
+    {
+      "test": "test_bad_approval_identity_zero_stage",
+      "source_line": 78,
+      "end_line": 83,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "CLI",
+      "effects": "invalid approval digest before stage",
+      "prior_reported": "PASS",
+      "new_replay": "not_repeated_no_new_discriminant",
+      "real_execution": false
+    },
+    {
+      "test": "test_host_denial_zero_stage",
+      "source_line": 85,
+      "end_line": 91,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "CLI",
+      "effects": "synthetic host denial before stage",
+      "prior_reported": "PASS",
+      "new_replay": "PASS_guarded",
+      "real_execution": false
+    },
+    {
+      "test": "test_no_standalone_internal_admission",
+      "source_line": 93,
+      "end_line": 96,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "module",
+      "effects": "structural absence of module-level consumer, not security boundary",
+      "prior_reported": "PASS",
+      "new_replay": "not_repeated_no_new_discriminant",
+      "real_execution": false
+    },
+    {
+      "test": "test_partial_destination_not_reported_as_completed",
+      "source_line": 98,
+      "end_line": 112,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "API",
+      "effects": "partial synthetic destination preserved, no profile, retry rejected",
+      "prior_reported": "PASS",
+      "new_replay": "PASS_guarded",
+      "real_execution": false
+    },
+    {
+      "test": "test_existing_destination_preserved",
+      "source_line": 114,
+      "end_line": 123,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "API",
+      "effects": "preexisting synthetic marker preserved",
+      "prior_reported": "PASS",
+      "new_replay": "not_repeated_no_new_discriminant",
+      "real_execution": false
+    },
+    {
+      "test": "test_license_pending_zero_stage",
+      "source_line": 125,
+      "end_line": 131,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "CLI",
+      "effects": "license pending; no stage or probe",
+      "prior_reported": "PASS",
+      "new_replay": "not_repeated_no_new_discriminant",
+      "real_execution": false
+    },
+    {
+      "test": "test_caller_supplied_snapshot_protocol_rejected",
+      "source_line": 134,
+      "end_line": 155,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "API",
+      "effects": "interface-compatible synthetic snapshot rejected",
+      "prior_reported": "PASS",
+      "new_replay": "PASS_guarded",
+      "real_execution": false
+    },
+    {
+      "test": "test_stale_snapshot_rejected",
+      "source_line": 157,
+      "end_line": 166,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "API",
+      "effects": "stale snapshot rejected before stage",
+      "prior_reported": "PASS",
+      "new_replay": "not_repeated_no_new_discriminant",
+      "real_execution": false
+    },
+    {
+      "test": "test_mismatched_inventory_approval_zero_stage",
+      "source_line": 168,
+      "end_line": 175,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "API",
+      "effects": "approval bound to other inventory rejected",
+      "prior_reported": "PASS",
+      "new_replay": "not_repeated_no_new_discriminant",
+      "real_execution": false
+    },
+    {
+      "test": "test_license_pending_after_probe",
+      "source_line": 177,
+      "end_line": 186,
+      "source_sha256": "7479bf3c61afe49fd4de0c973a370c12611eba3221de25dd5d3c88e97a4bae5a",
+      "route": "API",
+      "effects": "license changed during mocked probe; reject and clean",
+      "prior_reported": "PASS",
+      "new_replay": "PASS_guarded",
+      "real_execution": false
+    }
+  ],
+  "guard_negative_controls": 3,
+  "new_replays": 8,
+  "new_replay_log": {
+    "size_bytes": 1249,
+    "sha256": "97470a2c8a1c768160320988bf85520992b0ff993cffae4069f25a0e4faee41d"
+  },
+  "red_logs": [
+    {
+      "path": "research/worker03/inc-0019/logs/red.log",
+      "size_bytes": 3646,
+      "sha256": "6a788491b2e0050965e48a71722b1485d7bd060cf5462ebbbbf2010f7d1e5625"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/snapshot-red.log",
+      "size_bytes": 2290,
+      "sha256": "ebe5d218357e4fb4bfa212ff355f7c133651b9780540d1b333e4011a227325d5"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/consumer-before-migration.log",
+      "size_bytes": 2395,
+      "sha256": "d753e736d7cc0c64f3d298f97bd95d6f7ae2c6ce9d6da3e5762c5f397a73283f"
+    }
+  ],
+  "cost_records": [
+    {
+      "path": "research/worker03/inc-0019/logs/cost-before.json",
+      "size_bytes": 3045,
+      "sha256": "1ff501506029e0d08c41b236eefa88264bb553e662cc4a64b7a93ad5f67eb49b"
+    },
+    {
+      "path": "research/worker03/inc-0019/logs/cost-after.json",
+      "size_bytes": 3041,
+      "sha256": "73155341c5a83e52ea05f5c9f7417a5f5625abaff1edd90fb14aaaeb0ff55242"
+    }
+  ],
+  "oracle_reconciliation": {
+    "original_path": "research/worker03/inc-0017/test_consumer_snapshot.py",
+    "original_sha256": "c9ab354c190d27f95339e0036b7dffdf98ac58c0157977459466d2b7d0e54f14",
+    "candidate_sha256": "70647d6ebc888b5439283354e4609d92835cb8b218377c086bacbe8e8b513197",
+    "unchanged_ast": [
+      "test_duplicate_root_check",
+      "test_duplicate_nested_stage",
+      "test_same_rejection_as_receiver",
+      "test_change_before_check",
+      "test_direct_provision_checks_before_profile_probe",
+      "test_stable_check"
+    ],
+    "changed_instrumentation": {
+      "test_change_after_stage": "Same rejection and no destination/output; profile and runner doubles now mark consumption after real staging; no profile or runner reached.",
+      "test_stable_stage_uses_private_copy": "Same different path, identical bytes, one consumer observation and no destination; spy observes real stage at profile boundary and stops before real consumption; additionally verifies cleanup."
+    },
+    "before_migration_failures": 2,
+    "after_migration_pass": 8,
+    "original_test_preserved": true
+  },
+  "authority_limits": [
+    "No admission from identity alone",
+    "Caller approval dict lacks independent external expected digest for direct API",
+    "No CST01–CST07 definitions located; keep open",
+    "No general TOCTOU or rollback",
+    "No actual installation or shared activation"
+  ],
+  "new_hypothesis": "representative existing contracts retain oracles under extra independent guard; not full OS sandbox proof",
+  "prior_evidence": [
+    {
+      "path": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-01/findings.json",
+      "size_bytes": 1477,
+      "sha256": "29851925eb218be400c66760dcc38e58342da753c8223afd37128b0ca9e1d5b1"
+    },
+    {
+      "path": ".agents/workspace/build-engineering/runs/w03-as-is-0001/XPR-TSK-ASIS-Q01-02/findings.json",
+      "size_bytes": 1902,
+      "sha256": "2fe2d7408fd295b58d04aef454e2bb51b2d02411329535fd4f41fe9df98e2a3d"
+    }
+  ],
+  "preflight_ref": "delivery/preflight.json",
+  "execution_parent": {
+    "reference": "worker-03-inc-0020-private-candidate",
+    "head": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+    "tree": "74d7e56108f634ad60c96288706c9a459f23db72"
+  },
+  "candidate_reference": {
+    "head": "4cd676bf8add2fcda3320fa808d35d31ed35869c",
+    "tree": "e852cb3b02a53eb04851fc38848c02ee61f5a666"
+  }
+}

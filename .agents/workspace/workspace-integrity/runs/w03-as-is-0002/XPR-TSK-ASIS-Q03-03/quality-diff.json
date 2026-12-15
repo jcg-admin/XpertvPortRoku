@@ -1,0 +1,165 @@
+{
+  "inventory_comparison": [
+    {
+      "revision": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+      "tool_path": "research/structure.py",
+      "tool_sha256": "b969cc1473c909064f029e63d13d72e17f8593f1b61fe209b2c316cdd0675bdf",
+      "snapshot": "research/runs/structure.tsv",
+      "snapshot_sha256": "f08812ba5896b44e541285bb2065d49928a706abbeb0a8a71b678f49e0cc4721",
+      "generated_sha256": "f08812ba5896b44e541285bb2065d49928a706abbeb0a8a71b678f49e0cc4721",
+      "recorded_rows": 8701,
+      "observed_rows": 8701,
+      "added_rows": 0,
+      "removed_rows": 0,
+      "byte_equal": true,
+      "row_order_or_format_only": false,
+      "per_path": {},
+      "missing_reference_rows": 0,
+      "sample_new": [],
+      "sample_missing": []
+    },
+    {
+      "revision": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+      "tool_path": "research/transports.py",
+      "tool_sha256": "e5b2f5f072bd08b6dbb4808f534ec777622bab2c631641e67ee70cabe52a977b",
+      "snapshot": "research/runs/transports.tsv",
+      "snapshot_sha256": "04e6fae5ba7aa4e052d13146d4d7e00dfb0f34ef3853507cbdacde5eb87cc28d",
+      "generated_sha256": "04e6fae5ba7aa4e052d13146d4d7e00dfb0f34ef3853507cbdacde5eb87cc28d",
+      "recorded_rows": 428,
+      "observed_rows": 428,
+      "added_rows": 0,
+      "removed_rows": 0,
+      "byte_equal": true,
+      "row_order_or_format_only": false,
+      "per_path": {},
+      "missing_reference_rows": 0,
+      "sample_new": [],
+      "sample_missing": []
+    },
+    {
+      "revision": "21c9c8415432e9fa060618cd4348eec351a61644",
+      "tool_path": "research/structure.py",
+      "tool_sha256": "b969cc1473c909064f029e63d13d72e17f8593f1b61fe209b2c316cdd0675bdf",
+      "snapshot": "research/runs/structure.tsv",
+      "snapshot_sha256": "52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d",
+      "generated_sha256": "ddc1444cc8447db350490201a37038f106e79b351eb86b84c3331ee1c6a78df3",
+      "recorded_rows": 8704,
+      "observed_rows": 8755,
+      "added_rows": 2069,
+      "removed_rows": 2018,
+      "byte_equal": false,
+      "row_order_or_format_only": false,
+      "per_path": {
+        "components/5ac93.brs": {
+          "new_rows": 1934,
+          "missing_rows": 1888
+        },
+        "components/Tasks/TsAudioProxy.brs": {
+          "new_rows": 86,
+          "missing_rows": 83
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "new_rows": 46,
+          "missing_rows": 44
+        },
+        "components/VideoPlayer.xml": {
+          "new_rows": 3,
+          "missing_rows": 3
+        }
+      },
+      "missing_reference_rows": 0,
+      "sample_new": [
+        "components/5ac93.brs\t71\tinit.fire\tcallback\tUpdateClock@components/5ac93.brs:1741",
+        "components/5ac93.brs\t95\tinit\tstate\tmenuaudiokey",
+        "components/5ac93.brs\t96\tinit\tstate\tmenuaudiodirty",
+        "components/5ac93.brs\t97\tinit\tstate\taudiomenuplaybackserial",
+        "components/5ac93.brs\t98\tinit\tcall\tLoadPlayerPrefInt@components/5ac93.brs:2080",
+        "components/5ac93.brs\t98\tinit\tstate\tscreenmodeidx",
+        "components/5ac93.brs\t99\tinit\tcall\tLoadPlayerPrefInt@components/5ac93.brs:2080",
+        "components/5ac93.brs\t99\tinit\tstate\tsubsizeidx"
+      ],
+      "sample_missing": [
+        "components/5ac93.brs\t71\tinit.fire\tcallback\tUpdateClock@components/5ac93.brs:1729",
+        "components/5ac93.brs\t95\tinit\tcall\tLoadPlayerPrefInt@components/5ac93.brs:2068",
+        "components/5ac93.brs\t95\tinit\tstate\tscreenmodeidx",
+        "components/5ac93.brs\t96\tinit\tcall\tLoadPlayerPrefInt@components/5ac93.brs:2068",
+        "components/5ac93.brs\t96\tinit\tstate\tsubsizeidx",
+        "components/5ac93.brs\t97\tinit\tcall\tHardware_Detect@source/19d6e.brs:51",
+        "components/5ac93.brs\t97\tinit\tstate\thardwareinfo",
+        "components/5ac93.brs\t98\tinit\tstate\tvideo.observefield"
+      ]
+    },
+    {
+      "revision": "21c9c8415432e9fa060618cd4348eec351a61644",
+      "tool_path": "research/transports.py",
+      "tool_sha256": "e5b2f5f072bd08b6dbb4808f534ec777622bab2c631641e67ee70cabe52a977b",
+      "snapshot": "research/runs/transports.tsv",
+      "snapshot_sha256": "dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03",
+      "generated_sha256": "2d74d21d4082f180b0e4dc433839972623c91e67d39513943bad59d8d884d584",
+      "recorded_rows": 428,
+      "observed_rows": 428,
+      "added_rows": 75,
+      "removed_rows": 75,
+      "byte_equal": false,
+      "row_order_or_format_only": false,
+      "per_path": {
+        "components/5ac93.brs": {
+          "new_rows": 67,
+          "missing_rows": 67
+        },
+        "components/Tasks/VodDurTask.brs": {
+          "new_rows": 8,
+          "missing_rows": 8
+        }
+      },
+      "missing_reference_rows": 0,
+      "sample_new": [
+        "components/5ac93.brs\tOnTransport\t206\tcontrol\tm.video.RESUME",
+        "components/5ac93.brs\tOnTransport\t210\tcontrol\tm.video.PAUSE",
+        "components/5ac93.brs\tOnVodContentSet\t294\tcontrol\tm.video.STOP",
+        "components/5ac93.brs\tOnVodContentSet\t369\tcontrol\tm.slbTask.STOP",
+        "components/5ac93.brs\tOnVodContentSet\t373\tcontrol\tm.slbTask.RUN",
+        "components/5ac93.brs\tOnVodContentSet\t381\tcontrol\tm.licTask.STOP",
+        "components/5ac93.brs\tOnVodContentSet\t385\tcontrol\tm.licTask.RUN",
+        "components/5ac93.brs\tExtractVodLicense\t445\ttiempo\tduration=0"
+      ],
+      "sample_missing": [
+        "components/5ac93.brs\tOnTransport\t203\tcontrol\tm.video.RESUME",
+        "components/5ac93.brs\tOnTransport\t207\tcontrol\tm.video.PAUSE",
+        "components/5ac93.brs\tOnVodContentSet\t291\tcontrol\tm.video.STOP",
+        "components/5ac93.brs\tOnVodContentSet\t366\tcontrol\tm.slbTask.STOP",
+        "components/5ac93.brs\tOnVodContentSet\t370\tcontrol\tm.slbTask.RUN",
+        "components/5ac93.brs\tOnVodContentSet\t378\tcontrol\tm.licTask.STOP",
+        "components/5ac93.brs\tOnVodContentSet\t382\tcontrol\tm.licTask.RUN",
+        "components/5ac93.brs\tExtractVodLicense\t442\ttiempo\tduration=0"
+      ]
+    }
+  ],
+  "legacy_guard": [
+    {
+      "variant": "NODE_PATH",
+      "observed": "Entorno Node heredado no autorizado",
+      "expected_fragment": "Entorno Node heredado no autorizado",
+      "subprocess_calls": 0,
+      "result": "PASS"
+    },
+    {
+      "variant": "NODE_OPTIONS",
+      "observed": "Entorno Node heredado no autorizado",
+      "expected_fragment": "Entorno Node heredado no autorizado",
+      "subprocess_calls": 0,
+      "result": "PASS"
+    },
+    {
+      "variant": "clean",
+      "observed": "Node no corresponde a la resolución PATH",
+      "expected_fragment": "resolución PATH",
+      "subprocess_calls": 0,
+      "result": "PASS"
+    }
+  ],
+  "native_activation_sha256": "d1cb59db9f8e064cbf618d866d2c6025453db1c6cd1408b2e4858072dbc1fd7c",
+  "legacy_tests_sha256": "de484085de8843389e581872c43147e1beb880066772d8520ef964c7a4cfaf80",
+  "legacy_full_contracts_executed": 0,
+  "scope": "static lexical inventories and pure rejection path, no export applied, no subprocess/red, no catalog modification"
+}

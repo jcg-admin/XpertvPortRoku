@@ -129,3 +129,10 @@ Nota de cualificación XPR-TSK-ASIS-Q03-01
 El catálogo de transportes pasó en inc-0019 (428 operaciones) y falló en coord-0031. Se mantiene la discrepancia histórica; el resultado no prueba transporte nativo.
 
 Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q03-03
+------------------------------------------
+
+En coord-0031 la captura y la observación tienen 428 operaciones cada una, pero 75 filas nuevas y 75 retiradas afectan components/5ac93.brs y components/Tasks/VodDurTask.brs. La comparación de contenido rechaza la discrepancia pese a conservar el total. La rama privada coincide con su propia captura; no se regeneró el catálogo.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.

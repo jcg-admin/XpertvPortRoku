@@ -1,0 +1,10 @@
+--- a/doc/engineering/documentation-strategy.rst
++++ b/doc/engineering/documentation-strategy.rst
+@@ -96,0 +97,7 @@
++
++Cualificación residual XPR-TSK-ASIS-Q03-03
++------------------------------------------
++
++Se conciliaron las 30 entradas X02 prioritarias y 29 ruedas con uv.lock. Se conservan separadas 13 fuentes PlantUML históricas, 33 candidatas anteriores y los tres archivos PlantUML incluidos en el contexto actualizado. No se declara identidad actual de las restantes fuentes sin comprobación. Continúan pendientes transferencia material, licencia, autoridad de ejecución, renders y construcción Sphinx.
++
++Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.

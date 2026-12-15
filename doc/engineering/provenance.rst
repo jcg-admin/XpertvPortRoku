@@ -114,3 +114,10 @@ Nota de cualificación XPR-TSK-ASIS-Q02-01
 Las ocho huellas por perfil corresponden a cinco artefactos y tres documentos; SBOM y validación se verificaron como documentos. No declarar recuperados bytes de artefactos faltantes.
 
 Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q02-03
+------------------------------------------
+
+Para la construcción histórica 9b99313eb59e4a379f64b201be2e922e60f0bf67, los diez registros de artefactos de optimized y diagnostic corresponden a cinco SHA-256 distintos. La búsqueda residual por tamaño y hash en los objetos Git disponibles, los archivos de custodia local y las ubicaciones pertinentes de Library no recuperó los bytes exactos. La ausencia en el alcance inspeccionado no implica inexistencia ni invalida los registros de compilación anteriores.
+
+Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json``. Adjudicación pendiente.

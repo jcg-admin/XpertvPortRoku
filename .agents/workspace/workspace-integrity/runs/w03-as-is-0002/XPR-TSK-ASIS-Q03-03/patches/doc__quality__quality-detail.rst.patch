@@ -1,0 +1,10 @@
+--- a/doc/quality/quality-detail.rst
++++ b/doc/quality/quality-detail.rst
+@@ -88,0 +89,7 @@
++
++Cualificación residual XPR-TSK-ASIS-Q03-03
++------------------------------------------
++
++Las dos fallas legacy históricas se preservan. Tres ensayos mínimos del guard de entorno sobre coord-0031 demostraron que NODE_PATH o NODE_OPTIONS heredados producen el rechazo previo de entorno; con entorno sintético limpio se alcanza el rechazo de resolución PATH. No se ejecutaron los contratos completos de activación, no se aplicaron exportaciones ni se alteraron los oráculos.
++
++Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.

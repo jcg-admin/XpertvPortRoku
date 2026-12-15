@@ -1,0 +1,10 @@
+--- a/doc/engineering/package-admission.rst
++++ b/doc/engineering/package-admission.rst
+@@ -39,0 +40,7 @@
++
++Cualificación residual XPR-TSK-ASIS-Q01-03
++------------------------------------------
++
++La cualificación residual distinguió CLI, API directa y check-only. La propuesta de staging único conserva limpieza ante fallo de sonda, rechazo de licencia pendiente y destino parcial sin profile.json. La API directa mantiene pendiente la procedencia independiente del dict de adjudicación. Las copias verificadas y la identidad del inventario no confieren permisos.
++
++Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json``. Adjudicación pendiente.

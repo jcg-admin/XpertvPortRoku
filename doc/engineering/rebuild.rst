@@ -83,3 +83,10 @@ Nota de cualificación XPR-TSK-ASIS-Q02-01
 La revisión 9b99313eb59e4a379f64b201be2e922e60f0bf67 conserva 79 fuentes verificadas por perfil. La recuperación de blobs y manifiestos no equivale a reconstruir ejecutables.
 
 Referencia: ``XPR-TSK-ASIS-Q02-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q02-03
+------------------------------------------
+
+Se verificaron 79 localizadores de fuente por perfil contra los blobs del commit histórico y los registros de los cinco artefactos por perfil. No se regeneraron ZIP ni PE y no se ejecutaron los EXE. El siguiente paso material es localizar o transferir los cinco contenidos exactos sin sustituir hashes ni versiones.
+
+Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json``. Adjudicación pendiente.

@@ -1,0 +1,66 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-03",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0002",
+  "parent": {
+    "reference": "worker-03-inc-0020-private-candidate",
+    "head": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+    "tree": "74d7e56108f634ad60c96288706c9a459f23db72"
+  },
+  "files": [
+    {
+      "path": "artifact-search.json",
+      "size_bytes": 11445,
+      "sha256": "e3f5ca32c12757e5f891436c89ff1e5a0a1128c0e366495493841fa9894bbb81"
+    },
+    {
+      "path": "artifact_search.py",
+      "size_bytes": 6474,
+      "sha256": "ba04f648bb151e8094b220a7c027fa2f89fef2f23b3aba9cb62f967a32584a0e"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 6274,
+      "sha256": "d7bbfb2dc8a9e95d02f18a347f9539a1facbad1d1b47296d62bbeb715ea5872f"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 58053,
+      "sha256": "9be5292352be2c5454d2f9e955e097dc216e31dcf3c8b4926aa3afa00076e425"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 1975,
+      "sha256": "35addd3e9211e9330618087989c33781545f695d03ba37effb5b1a8343288eb3"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1518,
+      "sha256": "59640c66dad86d2f807c9fcf8a842fe1a054c33af37a85c40f08265b3c4b6a3c"
+    },
+    {
+      "path": "patches/doc__engineering__provenance.rst.patch",
+      "size_bytes": 809,
+      "sha256": "904f65ec68f8279f5870921c4e3995a88787413fc422cd3bdfcff4be6db27364"
+    },
+    {
+      "path": "patches/doc__engineering__rebuild.rst.patch",
+      "size_bytes": 649,
+      "sha256": "6c410e3352603568c0f070127eb9cb6491ad0c119c28c5b213e5c36a652ab9f5"
+    },
+    {
+      "path": "patches/doc__quality__qualification-register.rst.patch",
+      "size_bytes": 702,
+      "sha256": "509927ae591c1059541bc7c4634289f6e166c8d9fb3e7be50e09018ed94105d0"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 664,
+      "sha256": "88861c7acfaeda6eff679ab26dbdbe3a3be369a4f7c1ded7967d03e5666f8813"
+    }
+  ],
+  "state_schema": "urn:xpr:agents:execution-state:0.2.0",
+  "workflow_version": "0.1.0",
+  "workflow_file_version_discrepancy": "0.1.1 candidate workflow file",
+  "publication": "private custody only; BLD07 pending"
+}

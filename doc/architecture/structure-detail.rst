@@ -75,3 +75,10 @@ Nota de cualificación XPR-TSK-ASIS-Q03-01
 El inventario estructural pasó en la rama privada y falló en coord-0031 durante una comprobación estática dirigida. Conservar la discrepancia de Coordinación y no modificar el oráculo.
 
 Referencia: ``XPR-TSK-ASIS-Q03-01``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q03-03
+------------------------------------------
+
+En coord-0031 (21c9c8415432e9fa060618cd4348eec351a61644), la captura estructural versionada tiene 8704 filas y la observación de sólo lectura 8755; 2069 filas nuevas y 2018 retiradas afectan cuatro rutas. Se conserva el rechazo del oráculo. En el padre privado 6bfe2e27 las 8701 filas coinciden. No se atribuye el resultado al baseline 561b6bd no materializado.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json``. Adjudicación pendiente.

@@ -1,0 +1,74 @@
+[
+  {
+    "revision": "a5b8efded65348ec329f081439936238978c515d",
+    "scope": "worker",
+    "tool": "structure",
+    "recorded_rows": 8701,
+    "observed_rows": 8701,
+    "added_rows": 0,
+    "removed_rows": 0,
+    "equal": true,
+    "recorded_sha256": "f08812ba5896b44e541285bb2065d49928a706abbeb0a8a71b678f49e0cc4721",
+    "observed_sha256": "f08812ba5896b44e541285bb2065d49928a706abbeb0a8a71b678f49e0cc4721"
+  },
+  {
+    "revision": "a5b8efded65348ec329f081439936238978c515d",
+    "scope": "worker",
+    "tool": "transports",
+    "recorded_rows": 428,
+    "observed_rows": 428,
+    "added_rows": 0,
+    "removed_rows": 0,
+    "equal": true,
+    "recorded_sha256": "04e6fae5ba7aa4e052d13146d4d7e00dfb0f34ef3853507cbdacde5eb87cc28d",
+    "observed_sha256": "04e6fae5ba7aa4e052d13146d4d7e00dfb0f34ef3853507cbdacde5eb87cc28d"
+  },
+  {
+    "revision": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "scope": "active",
+    "tool": "structure",
+    "recorded_rows": 8704,
+    "observed_rows": 8755,
+    "added_rows": 2069,
+    "removed_rows": 2018,
+    "equal": false,
+    "recorded_sha256": "52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d",
+    "observed_sha256": "ddc1444cc8447db350490201a37038f106e79b351eb86b84c3331ee1c6a78df3"
+  },
+  {
+    "revision": "21c9c8415432e9fa060618cd4348eec351a61644",
+    "scope": "active",
+    "tool": "transports",
+    "recorded_rows": 428,
+    "observed_rows": 428,
+    "added_rows": 75,
+    "removed_rows": 75,
+    "equal": false,
+    "recorded_sha256": "dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03",
+    "observed_sha256": "2d74d21d4082f180b0e4dc433839972623c91e67d39513943bad59d8d884d584"
+  },
+  {
+    "revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+    "scope": "baseline",
+    "tool": "structure",
+    "recorded_rows": 8704,
+    "observed_rows": 8875,
+    "added_rows": 2457,
+    "removed_rows": 2286,
+    "equal": false,
+    "recorded_sha256": "52379afd02167d0f63ebded2b55bcade4ec445a53d01775d7e58fd5344d6692d",
+    "observed_sha256": "7c414d37fe1d5d82ea14cdb08103ada38b539599b07962bc0d42d6a7ce735b20"
+  },
+  {
+    "revision": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+    "scope": "baseline",
+    "tool": "transports",
+    "recorded_rows": 428,
+    "observed_rows": 426,
+    "added_rows": 171,
+    "removed_rows": 173,
+    "equal": false,
+    "recorded_sha256": "dc7ae60412e4a52aa5dc98388f051a22afdbbc1396738fea2c35d43cfde57b03",
+    "observed_sha256": "02b9215163bf0ffb7709a337bd7ef0c701cb200ccb39233e6c3172b26fe00ff4"
+  }
+]

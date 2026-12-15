@@ -1,0 +1,16 @@
+GUARD_CONTROL_PASS ["subprocess.Popen", "socket.connect", "open"]
+test_cli_single_stage (test_single_staging.SingleStagingTests.test_cli_single_stage) ... ok
+test_direct_single_stage (test_single_staging.SingleStagingTests.test_direct_single_stage) ... ok
+test_check_only_zero_stage (test_single_staging.SingleStagingTests.test_check_only_zero_stage) ... ok
+test_cli_probe_failure_cleanup (test_single_staging.SingleStagingTests.test_cli_probe_failure_cleanup) ... ok
+test_host_denial_zero_stage (test_single_staging.SingleStagingTests.test_host_denial_zero_stage) ... ok
+test_partial_destination_not_reported_as_completed (test_single_staging.SingleStagingTests.test_partial_destination_not_reported_as_completed) ... ok
+test_caller_supplied_snapshot_protocol_rejected (test_single_staging.SingleStagingTests.test_caller_supplied_snapshot_protocol_rejected) ... ok
+test_license_pending_after_probe (test_single_staging.SingleStagingTests.test_license_pending_after_probe) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.025s
+
+OK
+Lote instalado; cualificación funcional y cierre global separados
+STAGING_RESULT {"tests": 8, "failures": 0, "errors": 0, "blocked_events": [], "temporary_children": []}

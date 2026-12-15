@@ -1,0 +1,71 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-03",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0002",
+  "parent": {
+    "reference": "worker-03-inc-0020-private-candidate",
+    "head": "6bfe2e27c3727cf1b772fd1659f790e8f084532b",
+    "tree": "74d7e56108f634ad60c96288706c9a459f23db72"
+  },
+  "files": [
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 7059,
+      "sha256": "19f2bff0e12e549c6e1e01ea22e7e2945eb62838cd00c61090b9a8542450615e"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 74726,
+      "sha256": "78413778579f5d92c0cc072d351f84e31804047a7a1057d06a57fb05a988e147"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 2131,
+      "sha256": "51065d32bde7dca4da3f071e683c7bd3c977cd7980ac87cda1be49a6fe7a2d35"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 2090,
+      "sha256": "c853e2884bd550a2ee505f11ee591d812b8ef31f180ec8f1d4fdbe7e89e603e3"
+    },
+    {
+      "path": "patches/doc__architecture__structure-detail.rst.patch",
+      "size_bytes": 711,
+      "sha256": "6fc038b89fc7fd94e5acc80fdb0e64beadf3049061a1a4cc7fd28634e46c0454"
+    },
+    {
+      "path": "patches/doc__architecture__transports.rst.patch",
+      "size_bytes": 670,
+      "sha256": "854ae690d709a3d989da79666578e64014841125352559380154e7cd5f8ef448"
+    },
+    {
+      "path": "patches/doc__engineering__documentation-strategy.rst.patch",
+      "size_bytes": 765,
+      "sha256": "73eeab8fb84170b8d5ad76fa6774a63c0a2efeb3e9ed4156000ccd0fd133445b"
+    },
+    {
+      "path": "patches/doc__quality__quality-detail.rst.patch",
+      "size_bytes": 721,
+      "sha256": "7368bc85c5fd05f3e714feaa91b769a90ceadc6644e45ba2b520dcc828a40f32"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 833,
+      "sha256": "11c2b796de7d41f7c2b50115fb03b79c27cc2355182f6f9acd6f0de1add9d8b9"
+    },
+    {
+      "path": "quality-diff.json",
+      "size_bytes": 7109,
+      "sha256": "afe6a06456fa681ff4f925c413a3c81c715e0ed88bd3c69f2ba916b1bcea9c9f"
+    },
+    {
+      "path": "quality_diff.py",
+      "size_bytes": 5059,
+      "sha256": "719fe40279309186835d6d5d8ebe4e8d46ba5a49c4dbdb0e43f97acd6074e0a9"
+    }
+  ],
+  "state_schema": "urn:xpr:agents:execution-state:0.2.0",
+  "workflow_version": "0.1.0",
+  "workflow_file_version_discrepancy": "0.1.1 candidate workflow file",
+  "publication": "private custody only; BLD07 pending"
+}

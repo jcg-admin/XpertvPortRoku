@@ -1,0 +1,32 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-03",
+  "perspective": "AS_IS and separate candidate evidence",
+  "findings": [
+    {
+      "id": "XPR-TSK-ASIS-Q02-03-F01",
+      "classification": "fact",
+      "statement": "Cinco identidades SHA-256 distintas para diez registros de optimized y diagnostic; 79 fuentes por perfil verificadas contra los blobs.",
+      "evidence": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json",
+      "disposition": "pending_independent_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-03-F02",
+      "classification": "fact",
+      "statement": "Cero coincidencias exactas en búsqueda dirigida Git, archivos de custodia y candidatos por tamaño; tres verificaciones de tamaño coincidente.",
+      "evidence": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json",
+      "disposition": "pending_independent_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-03-F03",
+      "classification": "limit",
+      "statement": "Ausencia circunscrita a ubicaciones examinadas; no se inspeccionaron recursivamente todos los archivos anidados ni se ejecutaron/reconstruyeron artefactos.",
+      "evidence": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json",
+      "disposition": "pending_independent_review"
+    }
+  ],
+  "blockers": [
+    "five exact historical content identities not recovered",
+    "BLD07 registration pending"
+  ],
+  "proposals_only": true
+}

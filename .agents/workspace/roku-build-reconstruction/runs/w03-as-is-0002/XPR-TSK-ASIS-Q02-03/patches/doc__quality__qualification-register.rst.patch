@@ -1,0 +1,10 @@
+--- a/doc/quality/qualification-register.rst
++++ b/doc/quality/qualification-register.rst
+@@ -158,0 +159,7 @@
++
++Cualificación residual XPR-TSK-ASIS-Q02-03
++------------------------------------------
++
++Para Q02 se mantienen por separado la identidad de los manifiestos históricos, la disponibilidad de los objetos fuente y la disponibilidad material de los resultados. Los diez registros fueron conciliados; ninguna de las cinco identidades de contenido se recuperó en la búsqueda dirigida. No procede declarar un nuevo nivel de cualificación.
++
++Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0002/XPR-TSK-ASIS-Q02-03/evidence.json``. Adjudicación pendiente.

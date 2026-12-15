@@ -1,0 +1,41 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-03",
+  "perspective": "AS_IS and separate candidate evidence",
+  "findings": [
+    {
+      "id": "XPR-TSK-ASIS-Q03-03-F01",
+      "classification": "fact",
+      "statement": "Coord-0031: estructura 8704/8755, +2069/-2018 en cuatro rutas; transportes 428/428, +75/-75 en dos rutas; padre privado coincide con sus capturas.",
+      "evidence": ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json",
+      "disposition": "pending_independent_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-03-F02",
+      "classification": "fact",
+      "statement": "Tres variantes mínimas del guard Node reproducen precedencia del rechazo de entorno frente a resolución PATH, sin subprocesos. Los dos contratos legacy completos no se ejecutaron.",
+      "evidence": ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json",
+      "disposition": "pending_independent_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-03-F03",
+      "classification": "fact",
+      "statement": "30 originales documentales conciliados, 29 wheels coincidentes con lock; 13 y 33 fuentes previas verificadas separadamente.",
+      "evidence": ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json",
+      "disposition": "pending_independent_review"
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q03-03-F04",
+      "classification": "limit",
+      "statement": "Baseline AS-IS y candidato documental completos no materializados; 37 originales y seis avisos pendientes; sin renders, instalación o build Sphinx.",
+      "evidence": ".agents/workspace/workspace-integrity/runs/w03-as-is-0002/XPR-TSK-ASIS-Q03-03/evidence.json",
+      "disposition": "pending_independent_review"
+    }
+  ],
+  "blockers": [
+    "full exact AS-IS and documentation candidate Git objects unavailable",
+    "full legacy activation trials outside pure preflight",
+    "30 documentary originals under coordination transfer; six notices pending",
+    "BLD07 registration pending"
+  ],
+  "proposals_only": true
+}

@@ -1,0 +1,10 @@
+--- a/doc/engineering/build-engineering.rst
++++ b/doc/engineering/build-engineering.rst
+@@ -398,0 +399,7 @@
++
++Cualificación residual XPR-TSK-ASIS-Q01-03
++------------------------------------------
++
++En la revisión candidata inc-0019 se conservaron 127 ejecuciones satisfactorias reportadas. Ocho contratos representativos se reprodujeron con guard adicional de proceso, red y escritura fuera de temporales sintéticos; los ocho pasaron, sin consumo real de herramientas. La evidencia de este ensayo no modifica la referencia AS-IS ni acredita una protección integral frente a TOCTOU.
++
++Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json``. Adjudicación pendiente.

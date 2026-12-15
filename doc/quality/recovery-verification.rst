@@ -121,3 +121,10 @@ Nota de cualificación XPR-TSK-ASIS-Q03-02
 El kit X02 tiene cinco miembros incluido checksums.sha256 y no contiene originales. La recepción futura requiere hashes, integridad, avisos y custodia verificable.
 
 Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+Cualificación residual XPR-TSK-ASIS-Q01-03
+------------------------------------------
+
+La custodia experimental del payload se comprobó con archivos sintéticos, ejecutor doble y control adicional de efectos. No se observó ejecución externa ni residuo temporal; el destino parcial sólo se conservó dentro del fixture y no recibió registro de finalización. El guard Python no es una frontera de seguridad general del anfitrión.
+
+Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0002/XPR-TSK-ASIS-Q01-03/evidence.json``. Adjudicación pendiente.
