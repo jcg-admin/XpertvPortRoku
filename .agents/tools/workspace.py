@@ -149,7 +149,8 @@ def relocation_path(root, name, policy):
         "target", name))
 
 
-def validate_relocations(root, history, relocations, *, workspace=False):
+def validate_relocations(root, history, relocations, *, workspace=False,
+                         publication=True):
     targets = set()
     for source, record in relocations.items():
         target = record["target"]
@@ -165,7 +166,7 @@ def validate_relocations(root, history, relocations, *, workspace=False):
                     "traslado documental inválido")
         require(not (root / source).exists() and
                 not (root / source).is_symlink(), "ruta anterior aún presente")
-        if workspace:
+        if workspace and publication:
             publishable(source)
             publishable(target)
         revision = record["source_revision"]
@@ -180,7 +181,8 @@ def validate_relocations(root, history, relocations, *, workspace=False):
         targets.add(target)
 
 
-def evolution_policy(root, history, expected_sha256=None):
+def evolution_policy(root, history, expected_sha256=None, *,
+                     publication=True):
     # Los fixtures legados no representan un repositorio Git.
     if not (root / ".git").exists():
         return {}
@@ -209,7 +211,8 @@ def evolution_policy(root, history, expected_sha256=None):
     require(len(targets) == len(set(targets)) and not set(targets) & set(combined),
             "destino duplicado o cadena de traslados")
     validate_relocations(root, history, relocations)
-    validate_relocations(root, history, workspace_moves, workspace=True)
+    validate_relocations(root, history, workspace_moves, workspace=True,
+                         publication=publication)
     return EvolutionPolicy({r["id"]: r for r in records}, combined)
 
 
@@ -250,7 +253,7 @@ def verify_artifact_bytes(root, path, item, history, policy=None):
     require(path.read_bytes() == current, f"{rel}: bytes activos difieren de HEAD")
 
 
-def inspect(root, folder, history, policy=None):
+def inspect(root, folder, history, policy=None, *, publication=True):
     name = folder.name
     manifest = folder / "manifest.json"
     require(manifest.is_file(), f"{name}: falta manifest.json")
@@ -265,7 +268,7 @@ def inspect(root, folder, history, policy=None):
     require(integration["status"] in STATES, f"{name}: integration.status")
     require(integration["commit"] in history, f"{name}: integration.commit")
     if policy is None:
-        policy = evolution_policy(root, history)
+        policy = evolution_policy(root, history, publication=publication)
     for key in LINKS:
         for ref in data[key]:
             relocation_path(root, ref, policy)
@@ -278,16 +281,18 @@ def inspect(root, folder, history, policy=None):
         rel = item["path"]
         path = relocation_path(root, rel, policy)
         require(path.is_file() and path != manifest, f"{name}: ruta {rel}")
-        publishable(rel)
+        if publication:
+            publishable(rel)
         version = (rel, item["revision"], item["sha256"])
         require(version not in versions and item["id"] not in ids,
                 f"{name}: identidad duplicada {rel}")
         versions.add(version)
         paths.add(path.relative_to(root).as_posix())
         ids.add(item["id"])
-        if rel in REVIEWED:
+        if publication and rel in REVIEWED:
             require(item["sha256"] == REVIEWED[rel], f"{rel}: revisar publicación")
-        require(item["access"] == "public", f"{rel}: access")
+        allowed_access = {"public"} if publication else {"public", "private"}
+        require(item["access"] in allowed_access, f"{rel}: access")
         require(item["revision"] in history, f"{rel}: revision")
         require(item["disposition"] in STATES, f"{rel}: disposition")
         verify_artifact_bytes(root, path, item, history, policy)
@@ -299,20 +304,27 @@ def inspect(root, folder, history, policy=None):
     return data
 
 
-def verify(root=ROOT, baseline=None, evolution_sha256=None):
+def verify(root=ROOT, baseline=None, evolution_sha256=None, *,
+           publication=True):
+    """Audita custodia; aplica restricciones de publicación sólo en ese ámbito."""
     root = root.resolve()
     history = set(git(root, "rev-list", "HEAD").splitlines())
-    for name in filter(None, git(root, "diff", "--cached", "--no-renames", "--name-only",
-                                 "--diff-filter=ACMRT", "-z").split("\0")):
-        publishable(name)
-        if name in REVIEWED:
-            blob = subprocess.check_output(["git", "show", ":" + name], cwd=root)
-            require(hashlib.sha256(blob).hexdigest() == REVIEWED[name], f"{name}: revisar publicación")
-    if (root / ".git").exists():
+    if publication:
+        staged = git(root, "diff", "--cached", "--no-renames", "--name-only",
+                     "--diff-filter=ACMRT", "-z")
+        for name in filter(None, staged.split("\0")):
+            publishable(name)
+            if name in REVIEWED:
+                blob = subprocess.check_output(
+                    ["git", "show", ":" + name], cwd=root)
+                require(hashlib.sha256(blob).hexdigest() == REVIEWED[name],
+                        f"{name}: revisar publicación")
+    if publication and (root / ".git").exists():
         require(isinstance(evolution_sha256, str) and
                 re.fullmatch("[0-9a-f]{64}", evolution_sha256),
                 "se requiere SHA-256 independiente de autorización")
-    policy = evolution_policy(root, history, evolution_sha256)
+    policy = evolution_policy(root, history, evolution_sha256,
+                              publication=publication)
     old = snapshot(root, baseline, history)
     floor = snapshot(root, EVOLUTION_BASE, history) if policy else {}
     base = local(root, BASE)
@@ -326,7 +338,8 @@ def verify(root=ROOT, baseline=None, evolution_sha256=None):
     count = 0
     seen_ids = set()
     for name in expected:
-        data = inspect(root, local(root, BASE+"/"+name), history, policy)
+        data = inspect(root, local(root, BASE+"/"+name), history, policy,
+                       publication=publication)
         if name in floor:
             preserved(data, floor[name], name)
             current = {r["id"]: r for r in data["artifacts"]}
@@ -357,10 +370,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline")
     parser.add_argument("--evolution-sha256")
+    parser.add_argument("--scope", choices=("local", "publication"),
+                        default="publication")
     args = parser.parse_args()
     try:
-        activities, artifacts = verify(baseline=args.baseline, evolution_sha256=args.evolution_sha256)
+        activities, artifacts = verify(
+            baseline=args.baseline, evolution_sha256=args.evolution_sha256,
+            publication=args.scope == "publication")
     except (ValueError, TypeError, KeyError, OSError, subprocess.CalledProcessError) as error:
         sys.exit(f"Error del workspace: {error}")
-    print(f"Local: {activities} actividades, {artifacts} registros de artefactos.")
+    print(f"Ámbito {args.scope}: {activities} actividades, "
+          f"{artifacts} registros de artefactos.")
+    if args.scope == "local":
+        print("Auditoría de custodia local; no acredita publicación.")
     print("Custodia externa y disponibilidad remota no comprobadas por este control.")

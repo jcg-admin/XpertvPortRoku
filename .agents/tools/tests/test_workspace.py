@@ -130,6 +130,57 @@ class WorkspaceTest(unittest.TestCase):
         with patch.object(ws.subprocess, "check_output", return_value=b"changed"):
             self.reject("publicaci")
 
+    def test_local_staged_engineering_material(self):
+        """Las extensiones no impiden la auditoría local de custodia."""
+        self.staged = "\0".join((
+            "tests/desktop/NewTests.cs",
+            "research/ilspy/Fixture.cs",
+            "tests/fixtures/package.zip",
+            "research/decompiled/Bridge.cs",
+            "tests/bin/Runner.exe",
+        )) + "\0"
+        self.assertEqual(ws.verify(self.root, SHA, publication=False), (1, 2))
+        self.reject("public")
+
+    def test_local_private_material(self):
+        """La custodia privada no obliga a declarar publicación pública."""
+        path = self.folder / "findings" / "fixture.zip"
+        raw = b"fixture identity only"
+        path.write_bytes(raw)
+        item = dict(self.record["artifacts"][0], id="private-fixture",
+                    path=path.relative_to(self.root).as_posix(),
+                    size=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+                    access="private")
+        self.record["artifacts"].append(item)
+        self.manifest.write_text(json.dumps(self.record))
+        self.assertEqual(ws.verify(self.root, publication=False), (1, 3))
+        self.reject("public")
+        path.write_bytes(b"changed bytes, same id")
+        with self.assertRaisesRegex(ValueError, "sha256|size"):
+            ws.verify(self.root, publication=False)
+
+    def test_local_revised_source(self):
+        """Una nueva identidad de fuente no necesita revisión de publicación."""
+        path = self.folder / "findings" / "Revised.cs"
+        raw = b"class Revised {}"
+        path.write_bytes(raw)
+        rel = path.relative_to(self.root).as_posix()
+        item = dict(self.record["artifacts"][0], id="revised-source",
+                    path=rel, size=len(raw),
+                    sha256=hashlib.sha256(raw).hexdigest(), access="private")
+        self.record["artifacts"].append(item)
+        self.manifest.write_text(json.dumps(self.record))
+        with patch.dict(ws.REVIEWED, {rel: "0" * 64}):
+            self.assertEqual(ws.verify(self.root, publication=False), (1, 3))
+            self.reject("publicaci")
+
+    def test_local_access_remains_explicit(self):
+        """La ausencia de revisión externa no permite falsear el acceso."""
+        self.record["artifacts"][0]["access"] = "unknown"
+        self.manifest.write_text(json.dumps(self.record))
+        with self.assertRaisesRegex(ValueError, "access"):
+            ws.verify(self.root, publication=False)
+
     def test_baseline_lost_activity(self):
         self.folder.rename(self.root / "displaced")
         (self.base / "README.md").write_text("# Vacío")

@@ -173,3 +173,49 @@ reconstruyen las herramientas perdidas. D04/D05 y las decisiones de
 publicación permanecen bajo Coordinación. No se habilita compilación
 ni ejecución; no se introduce nuevo código Python o producto paralelo.
 Referencia congelada: daee21fd0301a126835cde746323053053bb65f4.
+
+Separación de ingeniería local y publicación
+--------------------------------------------
+
+:Control: XPR-COORD-LOCAL-ENGINEERING-0001 v1.0.0.
+:Disposición: instrucción de Dirección sobre ingeniería inversa y pruebas.
+
+Se sustituye el alcance restrictivo anterior para el trabajo local del
+proyecto. Los controles de publicación BLD07 no son precondiciones para
+investigar, decompilar, editar fuentes, compilar, ejecutar pruebas o
+versionar resultados en repositorios locales de custodia controlada.
+Esta disposición complementa los despachos vigentes sin alterar sus
+Assignment, Ownership, objetivos, genealogías ni evidencias históricas.
+
+* Se admite C#, BrightScript y demás fuentes necesarias, incluidas las
+  variantes no revisadas todavía, para desarrollo y pruebas locales.
+* Las fuentes modificadas generan identidades nuevas; se conservan las
+  preimágenes y se registra su procedencia. Una huella anterior no limita
+  nuevas versiones, pero no se atribuye su identidad a otros bytes.
+* Se admite la recuperación, extracción, análisis y uso local de ZIP,
+  EXE, DLL, PDB, NUPKG, IL y material decompilado necesario. Los originales
+  permanecen intactos. Las salidas generadas, SDK y cachés pueden quedar
+  fuera del árbol versionado, con identidad y recuperación verificables.
+* La compilación y ejecución local de pruebas del producto y herramientas
+  verificadas se autorizan dentro del alcance asignado y un entorno
+  aislado, con fixtures controlados, sin requerir una aprobación externa
+  por cada cambio de fuente o iteración. Registrar efectos, salidas,
+  fallas y restricciones reales; no ejecutar binarios de procedencia
+  desconocida ni operar sobre dispositivos o servicios ajenos.
+* BLD07 conserva un ámbito de publicación separado. No se requiere su
+  admisión para trabajar localmente ni se deduce que un resultado local
+  sea publicable, distribuible o institucionalmente aceptado. G02, push,
+  OTA real, credenciales, derechos de terceros y conexiones externas no
+  se amplían por esta disposición. X02 mantiene su Ownership.
+
+El verificador existente admite ``--scope local`` para auditar custodia
+sin filtros de extensión, lista de fuentes revisadas, acceso público
+obligatorio ni digest independiente de autorización. La comprobación de
+manifiestos, rutas, historia y bytes declarados sigue vigente. Los
+resultados todavía no registrados no impiden desarrollar ni compilar;
+se regularizan al consolidar la custodia. La auditoría local no es una
+admisión BLD07 y no modifica sus manifiestos o autoridades.
+``--scope publication`` conserva el comportamiento de publicación anterior.
+La propuesta anterior de admitir dos fuentes C# por hash queda desplazada
+como requisito de trabajo local. No se justifica crear más infraestructura
+auxiliar; se priorizan las pruebas que ejercen el código real.
