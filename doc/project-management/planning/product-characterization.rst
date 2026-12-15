@@ -155,3 +155,21 @@ no se abre indiscriminadamente tests/ ni se publican ZIP o binarios.
 La regularización histórica masiva permanece separada por autoridad.
 La transferencia de Worker-02 continúa independiente; no se emiten
 nuevos despachos en esta operación y se preservan las tareas originales.
+
+Transferencia Desktop y alcance dirigido
+----------------------------------------
+
+XPR-COORD-HANDOVER-W02-0002: custodia aceptada con condiciones.
+El padre oficial inc-0025 y la rama documental e22360edf8e82e8a3baf9a22e8001a75ccc31a01
+son recuperables. Los productos técnicos de ASIS-0008 no están disponibles;
+no se reconoce inc-0026. El alcance auxiliar se dispone como
+SUPERSEDED_BY_PRODUCT_CHARACTERIZATION_OUTPUTS_UNAVAILABLE.
+Los estados históricos no se convierten en aceptación.
+
+XPR-COORD-W02-CHARACTERIZATION-0001 v1.0.0 dirige las tres tareas
+existentes a la revisión concreta de las 30 pruebas C# preparadas,
+preflight de compilación, fronteras reales de sesión y audio. No se
+reconstruyen las herramientas perdidas. D04/D05 y las decisiones de
+publicación permanecen bajo Coordinación. No se habilita compilación
+ni ejecución; no se introduce nuevo código Python o producto paralelo.
+Referencia congelada: daee21fd0301a126835cde746323053053bb65f4.

@@ -9625,6 +9625,37 @@
         "XPR-PBI-ASIS-D05"
       ],
       "authority_granted": false
+    },
+    "XPR-COORD-W02-CHARACTERIZATION-0001": {
+      "version": "1.0.0",
+      "reference": "daee21fd0301a126835cde746323053053bb65f4",
+      "precedence": "supersedes_auxiliary_scope_and_narrows_desktop_review",
+      "historical_contracts_preserved": true,
+      "custody_verdict": "CUSTODY_ACCEPTED_WITH_CONDITIONS",
+      "auxiliary_disposition": "SUPERSEDED_BY_PRODUCT_CHARACTERIZATION_OUTPUTS_UNAVAILABLE",
+      "authority_granted": false,
+      "source": "doc/project-management/planning/product-characterization.rst",
+      "sha256": "93e70b87259f0fd055f5762a1bd7d3756e608b6b181cf21b1fe97578556f6626",
+      "entries": [
+        {
+          "task_id": "XPR-TSK-ASIS-D01-09",
+          "assignment": "XPR-W02-A0001",
+          "action": "review_existing_suite_and_compile_preflight",
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-D02-09",
+          "assignment": "XPR-W02-A0001",
+          "action": "session_contract_test_boundary",
+          "execution_authorized": false
+        },
+        {
+          "task_id": "XPR-TSK-ASIS-D03-09",
+          "assignment": "XPR-W02-A0001",
+          "action": "review_audio_mapping_contracts",
+          "execution_authorized": false
+        }
+      ]
     }
   }
 }
