@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "source_revision": "a9b97e296d65ac6551760f6322248af13a70c58d",
-  "next_document_id": 177,
-  "next_unit_id": 472,
+  "source_revision": "7bab22ebc918333250796b3dfda74a00286ab4d0",
+  "next_document_id": 178,
+  "next_unit_id": 480,
   "documents": [
     {
       "id": "XPR-DOC-0001",
@@ -4215,12 +4215,12 @@
         {
           "id": "XPR-KU-00325",
           "first": 1,
-          "last": 28,
+          "last": 29,
           "heading": "Planificación Agile"
         }
       ],
       "management_id": null,
-      "version": "0.3.0"
+      "version": "0.3.1"
     },
     {
       "id": "XPR-DOC-0173",
@@ -4413,6 +4413,63 @@
       ],
       "management_id": null,
       "version": "1.0.1"
+    },
+    {
+      "id": "XPR-DOC-0177",
+      "path": "doc/project-management/planning/product-value-control.rst",
+      "title": "XPR-COORD-PRODUCT-VALUE-0001",
+      "units": [
+        {
+          "id": "XPR-KU-00472",
+          "first": 1,
+          "last": 10,
+          "heading": "XPR-COORD-PRODUCT-VALUE-0001"
+        },
+        {
+          "id": "XPR-KU-00473",
+          "first": 11,
+          "last": 30,
+          "heading": "Propósito"
+        },
+        {
+          "id": "XPR-KU-00474",
+          "first": 31,
+          "last": 46,
+          "heading": "Criterio de decisión"
+        },
+        {
+          "id": "XPR-KU-00475",
+          "first": 47,
+          "last": 83,
+          "heading": "Worker-01: corrección de ASIS-0007"
+        },
+        {
+          "id": "XPR-KU-00476",
+          "first": 84,
+          "last": 99,
+          "heading": "Worker-02: ajuste de ASIS-0008"
+        },
+        {
+          "id": "XPR-KU-00477",
+          "first": 100,
+          "last": 116,
+          "heading": "Worker-03: ajuste del complemento ASIS-0006"
+        },
+        {
+          "id": "XPR-KU-00478",
+          "first": 117,
+          "last": 135,
+          "heading": "Coordinación"
+        },
+        {
+          "id": "XPR-KU-00479",
+          "first": 136,
+          "last": 146,
+          "heading": "Entrega mínima"
+        }
+      ],
+      "management_id": null,
+      "version": "1.0.0"
     }
   ]
 }
