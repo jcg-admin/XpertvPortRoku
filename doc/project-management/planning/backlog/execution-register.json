@@ -664,6 +664,37 @@
         "XPR-TSK-ASIS-D02-09",
         "XPR-TSK-ASIS-D03-09"
       ]
+    },
+    "XPR-COORD-W01-ASIS-0007": {
+      "contract_path": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W01-ASIS-0007-task-contract.json",
+      "contract_sha256": "d862312497eabc0272542fb0c19c6e7a843326d620e1d13c24bee4268200bbb0",
+      "assignment": "XPR-W01-A0001",
+      "recipient": "XPR-WORKER-01",
+      "version": "1.0.0",
+      "originals": [
+        {
+          "name": "XPR-COORD-W01-ASIS-0007-context.zip",
+          "size": 21117135,
+          "sha256": "228cd21fdd57b425216f9a9ec612a88c0b3d6c640cd59826677dd5c223c4454c"
+        },
+        {
+          "name": "XPR-COORD-W01-ASIS-0007-task-contract.json",
+          "size": 69363,
+          "sha256": "d862312497eabc0272542fb0c19c6e7a843326d620e1d13c24bee4268200bbb0"
+        },
+        {
+          "name": "XPR-COORD-W01-ASIS-0007-v1.0.0.md",
+          "size": 8992,
+          "sha256": "3d32be01f76759f05d015b860ef0ca27cad436e5e2a221a71e1e52c3fb6b5b09"
+        }
+      ],
+      "checksums_sha256": "ab4e7207a54cfd71b39bfc69866ac794b20f6c648619782144a3f9887ca68496",
+      "library_path": "/Roku/workers/worker-01/dispatches/ASIS-0007/",
+      "task_ids": [
+        "XPR-TSK-ASIS-R01-08",
+        "XPR-TSK-ASIS-R02-08",
+        "XPR-TSK-ASIS-R05-08"
+      ]
     }
   },
   "tasks": [
@@ -9382,6 +9413,102 @@
       ],
       "write_scope": [
         ".agents/workspace/audio-equivalence/runs/w02-as-is-0008/XPR-TSK-ASIS-D03-09/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
+      "id": "XPR-TSK-ASIS-R01-08",
+      "pbi_id": "XPR-PBI-ASIS-R01",
+      "title": "Preparar resolución explícita de entradas multimedia",
+      "agent_id": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "dispatch": "XPR-COORD-W01-ASIS-0007",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R01-01",
+        "XPR-TSK-ASIS-R01-02",
+        "XPR-TSK-ASIS-R01-03",
+        "XPR-TSK-ASIS-R01-04",
+        "XPR-TSK-ASIS-R01-05",
+        "XPR-TSK-ASIS-R01-06",
+        "XPR-TSK-ASIS-R01-07"
+      ],
+      "acceptance": [
+        "Implementa media_input_resolution.py para resolver entradas declaradas por raíz, ruta canónica, identidad y relación contextual. Separa resolución pura de la generación y análisis multimedia; presenta una propuesta material de adaptación de media_characterize.py sólo donde la resolución requiera un cambio, sin procesar medios. Conserva las 14 identidades del manifiesto y los localizadores distintos de las dos playlists. No modifica fixture_probe.py sin necesidad demostrada; documenta su stdout y la relación con fixture-probe.json. No reagrupa el expediente R01-B.",
+        "Verifica todas las entradas por revisión, ruta, SHA-256, blob y modo. Entrega sucesores nuevos como propuestas privadas, no cambies originales, consumidores comunes o rutas históricas. Materializa una composición de laboratorio y su reversión exacta; la inspección AST no demuestra comportamiento dinámico.",
+        "Sólo se permite ejecutar comprobaciones nuevas, puras y aisladas de datos de localización; no cargar o ejecutar consumidores históricos o sucesores operativos, ni acceder al contenido de medios con herramientas de procesamiento. Rechaza rutas no canónicas, ausentes o indirectas, raíces implícitas, identidades incorrectas y basename fallback. No concede autoridad de consumo.",
+        "Aplica XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Conserva aserciones, resultados esperados, datos e identidades externas. Verifica diferencias AST y contratos explícitos, calidad, Documentation Impact, Execution State 0.2.0, manifiestos y recuperación. No repetir los cinco catálogos ni la campaña de 57 casos."
+      ],
+      "write_scope": [
+        ".agents/workspace/hls-characterization/runs/w01-as-is-0007/XPR-TSK-ASIS-R01-08/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
+      "id": "XPR-TSK-ASIS-R02-08",
+      "pbi_id": "XPR-PBI-ASIS-R02",
+      "title": "Preparar sucesor de sesión con raíz explícita",
+      "agent_id": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "dispatch": "XPR-COORD-W01-ASIS-0007",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R02-01",
+        "XPR-TSK-ASIS-R02-02",
+        "XPR-TSK-ASIS-R02-03",
+        "XPR-TSK-ASIS-R02-04",
+        "XPR-TSK-ASIS-R02-05",
+        "XPR-TSK-ASIS-R02-06",
+        "XPR-TSK-ASIS-R02-07"
+      ],
+      "acceptance": [
+        "Prepara prepare_runtime_at_explicit_root.py, sin cálculo de raíz por profundidad ni búsqueda implícita. Identifica por ruta y revisión bridge_runtime.py y test_contracts.py; preserva extracción de MOCK, rutinas y expectativas. Materializa sucesores adicionales sólo si el análisis demuestra dependencia implícita que impida la topología, siempre en este prefijo; conserva los originales. No ejecutes prepare, execute, brs ni arneses.",
+        "Verifica todas las entradas por revisión, ruta, SHA-256, blob y modo. Entrega sucesores nuevos como propuestas privadas, no cambies originales, consumidores comunes o rutas históricas. Materializa una composición de laboratorio y su reversión exacta; la inspección AST no demuestra comportamiento dinámico.",
+        "Sólo se permite ejecutar comprobaciones nuevas, puras y aisladas de datos de localización; no cargar o ejecutar consumidores históricos o sucesores operativos, ni acceder al contenido de medios con herramientas de procesamiento. Rechaza rutas no canónicas, ausentes o indirectas, raíces implícitas, identidades incorrectas y basename fallback. No concede autoridad de consumo.",
+        "Aplica XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Conserva aserciones, resultados esperados, datos e identidades externas. Verifica diferencias AST y contratos explícitos, calidad, Documentation Impact, Execution State 0.2.0, manifiestos y recuperación. No repetir los cinco catálogos ni la campaña de 57 casos."
+      ],
+      "write_scope": [
+        ".agents/workspace/connection-lifecycle/runs/w01-as-is-0007/XPR-TSK-ASIS-R02-08/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
+      "id": "XPR-TSK-ASIS-R05-08",
+      "pbi_id": "XPR-PBI-ASIS-R05",
+      "title": "Preparar sucesor de audio con entradas explícitas",
+      "agent_id": "XPR-WORKER-01",
+      "assignment": "XPR-W01-A0001",
+      "dispatch": "XPR-COORD-W01-ASIS-0007",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-R05-01",
+        "XPR-TSK-ASIS-R05-02",
+        "XPR-TSK-ASIS-R05-03",
+        "XPR-TSK-ASIS-R05-04",
+        "XPR-TSK-ASIS-R05-05",
+        "XPR-TSK-ASIS-R05-06",
+        "XPR-TSK-ASIS-R05-07"
+      ],
+      "acceptance": [
+        "Prepara inspect_audio_transition_with_explicit_inputs.py, con reporte, herramienta multimedia y entradas explícitas. No ejecutar SPEC.loader.exec_module ni otros imports históricos; separar la preparación de datos de la carga y los efectos reservados. Conserva las aserciones y oráculos, y documenta cualquier diferencia estructural autorizada de inicialización. Reutiliza la identidad de media_characterize.py sin editarla ni duplicar el trabajo R01. No procesar muestras, FFmpeg o FFprobe.",
+        "Verifica todas las entradas por revisión, ruta, SHA-256, blob y modo. Entrega sucesores nuevos como propuestas privadas, no cambies originales, consumidores comunes o rutas históricas. Materializa una composición de laboratorio y su reversión exacta; la inspección AST no demuestra comportamiento dinámico.",
+        "Sólo se permite ejecutar comprobaciones nuevas, puras y aisladas de datos de localización; no cargar o ejecutar consumidores históricos o sucesores operativos, ni acceder al contenido de medios con herramientas de procesamiento. Rechaza rutas no canónicas, ausentes o indirectas, raíces implícitas, identidades incorrectas y basename fallback. No concede autoridad de consumo.",
+        "Aplica XPR-PROJECT-CODE-QUALITY-0001 v1.0.0. Conserva aserciones, resultados esperados, datos e identidades externas. Verifica diferencias AST y contratos explícitos, calidad, Documentation Impact, Execution State 0.2.0, manifiestos y recuperación. No repetir los cinco catálogos ni la campaña de 57 casos."
+      ],
+      "write_scope": [
+        ".agents/workspace/audio-equivalence/runs/w01-as-is-0007/XPR-TSK-ASIS-R05-08/"
       ],
       "priority": "P0",
       "authority": "existing_dispatch_conditional_not_new",

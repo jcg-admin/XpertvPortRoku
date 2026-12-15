@@ -1,0 +1,88 @@
+[
+  {
+    "control": "XPR-COORD-W01-ASIS-0007",
+    "library_path": "/Roku/workers/worker-01/dispatches/ASIS-0007/",
+    "library_url": "https://chatgpt.com/library/d/6b20f166a19081918110c577c38ded81",
+    "originals": [
+      {
+        "name": "XPR-COORD-W01-ASIS-0007-context.zip",
+        "size": 21117135,
+        "sha256": "228cd21fdd57b425216f9a9ec612a88c0b3d6c640cd59826677dd5c223c4454c"
+      },
+      {
+        "name": "XPR-COORD-W01-ASIS-0007-task-contract.json",
+        "size": 69363,
+        "sha256": "d862312497eabc0272542fb0c19c6e7a843326d620e1d13c24bee4268200bbb0"
+      },
+      {
+        "name": "XPR-COORD-W01-ASIS-0007-v1.0.0.md",
+        "size": 8992,
+        "sha256": "3d32be01f76759f05d015b860ef0ca27cad436e5e2a221a71e1e52c3fb6b5b09"
+      },
+      {
+        "name": "checksums.sha256",
+        "size": 311,
+        "sha256": "ab4e7207a54cfd71b39bfc69866ac794b20f6c648619782144a3f9887ca68496"
+      }
+    ],
+    "binary_equal": true,
+    "external_checksums": 3,
+    "context_entries": 619,
+    "task_ids": [
+      "XPR-TSK-ASIS-R01-08",
+      "XPR-TSK-ASIS-R02-08",
+      "XPR-TSK-ASIS-R05-08"
+    ],
+    "reference": {
+      "head": "7b8eeed7ab236c0d724a17eb89a8375c39fdffae",
+      "tree": "d42b8829e8739d4a39b216403373f109b250955c"
+    },
+    "execution_authority_granted": false
+  },
+  {
+    "control": "XPR-COORD-W03-ASIS-0006-COMPLEMENT-0001",
+    "library_path": "/Roku/workers/worker-03/dispatches/ASIS-0006-COMPLEMENT-0001/",
+    "library_url": "https://chatgpt.com/library/d/6b20f16b9eec8191b00edb795dbca0c3",
+    "originals": [
+      {
+        "name": "XPR-COORD-W03-ASIS-0006-COMPLEMENT-0001-completion-contract.json",
+        "size": 10811,
+        "sha256": "35eb7494dd5ef1d427eb55dd074bbcd0cb799f8ff19624e3495a0ed620dcb3ed"
+      },
+      {
+        "name": "XPR-COORD-W03-ASIS-0006-COMPLEMENT-0001-context.zip",
+        "size": 204265,
+        "sha256": "bca03b917f59c6e2ff68de7e0f7817caba0da4f315abcb168ac1d0ba1eb4db6a"
+      },
+      {
+        "name": "XPR-COORD-W03-ASIS-0006-COMPLEMENT-0001-v1.0.0.md",
+        "size": 6561,
+        "sha256": "083ee907b6a1b9102cb96a064d0dca12fd58b21771ab325f613dd46c5d860d40"
+      },
+      {
+        "name": "checksums.sha256",
+        "size": 365,
+        "sha256": "c2b2d14c936baa16d849f182649773a8ef42db4ff67a03ba38e007c325a290ec"
+      }
+    ],
+    "binary_equal": true,
+    "external_checksums": 3,
+    "context_entries": 66,
+    "task_ids": [
+      "XPR-TSK-ASIS-Q01-07",
+      "XPR-TSK-ASIS-Q02-07"
+    ],
+    "reference": {
+      "head": "bac21b782497c1abcad1388e3d27883581d91582",
+      "tree": "a52847e30dfe67aa3191c1559b28ce6ddc48d1c8"
+    },
+    "execution_authority_granted": false,
+    "original_contract_preserved": true,
+    "new_tasks": 0,
+    "original_task_states_preserved": {
+      "XPR-TSK-ASIS-Q01-07": "replanning",
+      "XPR-TSK-ASIS-Q02-07": "replanning",
+      "XPR-TSK-ASIS-Q03-07": "awaiting_review"
+    }
+  }
+]

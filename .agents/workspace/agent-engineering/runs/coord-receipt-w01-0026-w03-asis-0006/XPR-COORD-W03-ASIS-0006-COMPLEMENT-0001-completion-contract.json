@@ -1,0 +1,206 @@
+{
+  "id": "XPR-COORD-W03-ASIS-0006-COMPLEMENT-0001",
+  "version": "1.0.0",
+  "recipient": "XPR-WORKER-03",
+  "assignment": "XPR-W03-A0001",
+  "assignment_sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a",
+  "authority_base_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+  "original_control": "XPR-COORD-W03-ASIS-0006",
+  "original_contract_sha256": "5d498d6ca7ac5736e5b5c548e0024797135c9cc62c2b155ddfcac687b3705b57",
+  "receipt_control": "XPR-COORD-RECEIPT-W03-ASIS-0006",
+  "original_contract_unchanged": true,
+  "no_new_tasks": true,
+  "execution_parent": {
+    "reference": "worker-03-as-is-0006-private-candidate",
+    "head": "1f85c5d94991b1ecf504f6b09853d13f88839d3d",
+    "tree": "3986e61ae46a318e985611e9f70c86471a44bebd",
+    "files": 1400,
+    "commits": 90
+  },
+  "candidate_reference": {
+    "head": "bac21b782497c1abcad1388e3d27883581d91582",
+    "tree": "a52847e30dfe67aa3191c1559b28ce6ddc48d1c8"
+  },
+  "official_checkpoint": "worker-03-inc-0019",
+  "next_private_candidate_conditional": "worker-03-as-is-0006-completion-private-candidate",
+  "partial_custody": {
+    "library_path": "/XPR-Private-Custody/worker-03/as-is-0006-private-candidate/",
+    "bundle": "xpr-worker-03-asis-0006-partial-recovery.bundle",
+    "size": 7573872,
+    "sha256": "927dc7aa77dd89d10afaa64ef05a8e912cfe8e967c87029560bb394bff992aeb",
+    "self_contained": true
+  },
+  "original_dispatch_library": "/Roku/workers/worker-03/dispatches/ASIS-0006/",
+  "completed_for_receipt": [
+    "XPR-TSK-ASIS-Q03-07"
+  ],
+  "tasks": [
+    {
+      "id": "XPR-TSK-ASIS-Q01-07",
+      "unit": "Q01",
+      "state": "replanning",
+      "scope": ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/completion/",
+      "original_scope": [
+        ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/"
+      ],
+      "normalizations": [
+        {
+          "source": ".agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/successors/provisioning_at_explicit_root.py",
+          "preimage": {
+            "size_bytes": 16588,
+            "sha256": "b9dc8182e0681cabd5d5c13b96dc3581065d8f35d97415371c998287291d92ce"
+          },
+          "postimage": {
+            "size_bytes": 17590,
+            "sha256": "3775456cfbf832cd498addf0a8df86a606c146df13a12b9ec9181cb7f824fa95"
+          },
+          "candidate_path": ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/successors/provisioning_at_explicit_root.py",
+          "ast_excluding_docstrings_equal": true,
+          "patch_apply_reverse": "PASS",
+          "executed": false,
+          "remaining_lines_over_79": [
+            65,
+            131,
+            210,
+            212,
+            236,
+            244,
+            250,
+            259,
+            264,
+            271,
+            273,
+            278,
+            293,
+            297,
+            302,
+            304,
+            329,
+            330,
+            379,
+            382,
+            384
+          ],
+          "names": "Existing names retained to avoid changing external call signatures and historical test names; full naming review pending.",
+          "independent_ast_equal": true
+        },
+        {
+          "source": ".agents/workspace/build-engineering/runs/w03-as-is-0005/XPR-TSK-ASIS-Q01-06/successors/test_offline_inventory_at_explicit_root.py",
+          "preimage": {
+            "size_bytes": 5057,
+            "sha256": "06dbbeff91faa05167ce26d5f89a097e842467eba369b8dbbdd0f206a20fa486"
+          },
+          "postimage": {
+            "size_bytes": 5762,
+            "sha256": "516ff57af1d78c95a346c73a847dcf38656a5fd47c7f80815b9987e35d236d18"
+          },
+          "candidate_path": ".agents/workspace/build-engineering/runs/w03-as-is-0006/XPR-TSK-ASIS-Q01-07/successors/test_offline_inventory_at_explicit_root.py",
+          "ast_excluding_docstrings_equal": true,
+          "patch_apply_reverse": "PASS",
+          "executed": false,
+          "remaining_lines_over_79": [
+            81,
+            82
+          ],
+          "names": "Existing names retained to avoid changing external call signatures and historical test names; full naming review pending.",
+          "independent_ast_equal": true
+        }
+      ],
+      "remaining_long_lines": 23,
+      "acceptance": [
+        "Concluir la normalización de los sucesores indicados; revisión semántica de nombres y responsabilidades, justificación precisa de identificadores externos o contractuales que deban conservarse. Corregir todas las líneas largas detectadas sin cambiar el valor de cadenas, aserciones o datos.",
+        "Comparar AST sin docstrings y, si se renombra un identificador propio, acreditar un mapa de renombres y la equivalencia estructural después de aplicar sólo ese mapa; preservar firmas públicas e interfaces. No afirmar equivalencia funcional por AST.",
+        "Materializar propuestas reversibles y nuevos sucesores en completion/successors/; originales, estados y manifiestos parciales inmutables. No ejecutar ni importar consumidores o sucesores. No repetir registros ya verificados.",
+        "Emitir estado complementario de la misma tarea, manifiesto incremental, revisión de calidad, diferencias y prueba de preservación. No usar un nuevo identificador de tarea. Dejar explícita toda obligación reservada."
+      ],
+      "products": [
+        "execution-state.json",
+        "manifest.json",
+        "code_quality_review.json",
+        "behavior_preservation.json",
+        "source_traceability.json",
+        "documentation-impact.json",
+        "evidence.json",
+        "findings.json",
+        "qualification.rst",
+        "successor_proposal.diff",
+        "successors/"
+      ]
+    },
+    {
+      "id": "XPR-TSK-ASIS-Q02-07",
+      "unit": "Q02",
+      "state": "replanning",
+      "scope": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/completion/",
+      "original_scope": [
+        ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/"
+      ],
+      "normalizations": [
+        {
+          "source": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0005/XPR-TSK-ASIS-Q02-06/successors/test_recovery_at_explicit_root.py",
+          "preimage": {
+            "size_bytes": 2107,
+            "sha256": "405881a59b36f3f83a68af68f869caa69996cc8750ccb969d9951c767b00cc93"
+          },
+          "postimage": {
+            "size_bytes": 2848,
+            "sha256": "567b48c3b9be968258e06a8b1d084e66aecfb2492bcba9b586b633799d180b28"
+          },
+          "candidate_path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0006/XPR-TSK-ASIS-Q02-07/successors/test_recovery_at_explicit_root.py",
+          "ast_excluding_docstrings_equal": true,
+          "patch_apply_reverse": "PASS",
+          "executed": false,
+          "remaining_lines_over_79": [],
+          "names": "Existing names retained to avoid changing external call signatures and historical test names; full naming review pending.",
+          "independent_ast_equal": true
+        }
+      ],
+      "remaining_long_lines": 0,
+      "acceptance": [
+        "Concluir la normalización de los sucesores indicados; revisión semántica de nombres y responsabilidades, justificación precisa de identificadores externos o contractuales que deban conservarse. Corregir todas las líneas largas detectadas sin cambiar el valor de cadenas, aserciones o datos.",
+        "Comparar AST sin docstrings y, si se renombra un identificador propio, acreditar un mapa de renombres y la equivalencia estructural después de aplicar sólo ese mapa; preservar firmas públicas e interfaces. No afirmar equivalencia funcional por AST.",
+        "Materializar propuestas reversibles y nuevos sucesores en completion/successors/; originales, estados y manifiestos parciales inmutables. No ejecutar ni importar consumidores o sucesores. No repetir registros ya verificados.",
+        "Emitir estado complementario de la misma tarea, manifiesto incremental, revisión de calidad, diferencias y prueba de preservación. No usar un nuevo identificador de tarea. Dejar explícita toda obligación reservada."
+      ],
+      "products": [
+        "execution-state.json",
+        "manifest.json",
+        "code_quality_review.json",
+        "behavior_preservation.json",
+        "source_traceability.json",
+        "documentation-impact.json",
+        "evidence.json",
+        "findings.json",
+        "qualification.rst",
+        "successor_proposal.diff",
+        "successors/"
+      ]
+    }
+  ],
+  "reserved_obligations": 8,
+  "coordination_prepared_routes": 34,
+  "prohibitions": [
+    "No Datadog remoto; no servicios reales ni credenciales.",
+    "No modificación de código productivo, protocolo, contratos originales, políticas globales, oráculos históricos ni referencias canónicas.",
+    "No publicación, distribución, OTA real, instalación o pruebas físicas.",
+    "No subagentes nuevos.",
+    "No lock or toolchain changes, activation, real host installation, policy edits, or arbitrary version replacement.",
+    "No execution of proprietary original binaries; no repeated DNS probes without new capability; no external transfer assumed.",
+    "No direct edits to shared RST, PlantUML, indexes, or workspace manifests.",
+    "No eliminación de rutas en referencias privadas, comunes o institucionales. Reubicación material sólo en laboratorios Git separados de la referencia común; propuestas verificables en los prefijos privados autorizados. No incorporación de los 42 privados pendientes ni duplicación de los 507 reubicados.",
+    "No retirar rutas de referencias auténticas. No convertir un resultado de laboratorio en admisión BLD07. No ejecutar consumidores históricos ni cambiar material retenido.",
+    "No repetition of 42 relocations, 17 location cases or general artifact search as a goal.",
+    "No execution of historical consumers or derived variants; no new native or external operations.",
+    "No new official checkpoint, reassignment, merge or promotion by handover.",
+    "No repetir 219 registros, ocho obligaciones, 42 renombres o cinco búsquedas; no modificar los 45 productos parciales ni sus Execution States; no nuevo checkpoint oficial; ninguna autoridad de ejecución o consumo adicional."
+  ],
+  "policy": "BLD07 unchanged; X02 material transfer remains coordination only; no production changes",
+  "authority_granted": false,
+  "publication": "PRIVATE_CUSTODY_ONLY; original partial candidate preserved",
+  "context_manifest": {
+    "file": "XPR-COORD-W03-ASIS-0006-COMPLEMENT-0001-context.zip",
+    "entries": 66,
+    "size": 204265,
+    "sha256": "bca03b917f59c6e2ff68de7e0f7817caba0da4f315abcb168ac1d0ba1eb4db6a"
+  }
+}
