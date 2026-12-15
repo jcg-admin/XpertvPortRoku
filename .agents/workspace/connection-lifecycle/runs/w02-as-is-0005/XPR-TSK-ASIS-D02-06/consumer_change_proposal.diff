@@ -1,0 +1,103 @@
+diff --git a/.agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py b/.agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py
+index 932a76b..664bc1f 100644
+--- a/.agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py
++++ b/.agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py
+@@ -5,7 +5,10 @@ import hashlib
+ import json
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).resolve().parents[3]
++ROOT = next(
++    parent for parent in Path(__file__).resolve().parents
++    if (parent / ".git").exists()
++)
+ HERE = Path(__file__).resolve().parent
+ KEYS = ('component', 'artifact_sha256', 'token', 'signature', 'cil_sha256')
+ PLANS = {
+@@ -52,7 +55,10 @@ def main():
+     args = parser.parse_args()
+     a = json.loads(args.assignment.read_bytes())
+     c = json.loads(args.disposition.read_bytes())
+-    p = json.loads((ROOT/'research/runs/worker02/inc-0001/method_contracts.json').read_bytes())
++    p = json.loads((ROOT / (
++        '.agents/workspace/artifact-qualification/runs/'
++        'desktop-baseline-inc-0001/method_contracts.json'
++    )).read_bytes())
+     def key(row): return tuple(row[k] for k in KEYS)
+     def index(rows):
+         result = {key(r): r for r in rows}
+diff --git a/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py
+index 55cd065..1a69009 100644
+--- a/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py
++++ b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py
+@@ -8,8 +8,14 @@ import zipfile
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+-ROOT = HERE.parents[2]
+-sys.path.insert(0, str(HERE.parent / 'inc-0011'))
++ROOT = next(
++    parent for parent in Path(__file__).resolve().parents
++    if (parent / ".git").exists()
++)
++sys.path.insert(0, str(ROOT / (
++        '.agents/workspace/bridge-decompilation/runs/'
++        'desktop-historical-inc-0011'
++    )))
+ from prepare_listener import SOURCE, OLD, NEW
+ 
+ INSTALLER = 'XuperTV Roku vmanguangua fixed/installer/XuperTvInstaller.cs'
+@@ -42,7 +48,7 @@ def prepare(revision, dest):
+                 raise ValueError('Preimagen no coincide: '+path)
+             adapted = adapted.replace(old,new)
+         (dest/filename).write_bytes(adapted)
+-        harness_raw = (HERE/harness).read_bytes()
++        harness_raw = (ROOT / 'research/worker02/inc-0012' / harness).read_bytes()
+         (dest/harness).write_bytes(harness_raw)
+         result['products'][filename] = {'path':path, 'preimage_sha256':sha(raw),
+             'adapted_sha256':sha(adapted),'harness':harness,'harness_sha256':sha(harness_raw),
+diff --git a/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py
+index ea139b9..6ebb79d 100644
+--- a/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py
++++ b/.agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py
+@@ -7,19 +7,36 @@ from pathlib import Path
+ import sys
+ 
+ HERE = Path(__file__).resolve().parent
+-sys.path.insert(0, str(HERE.parent / 'inc-0011'))
++ROOT = next(
++    parent for parent in Path(__file__).resolve().parents
++    if (parent / ".git").exists()
++)
++sys.path.insert(0, str(ROOT / (
++        '.agents/workspace/bridge-decompilation/runs/'
++        'desktop-historical-inc-0011'
++    )))
++sys.path.insert(0, str(ROOT / (
++    '.agents/workspace/audio-equivalence/runs/'
++    'desktop-historical-inc-0010'
++)))
+ import output_contract  # carga el lector existente sin modificarlo
+ from resource_contract import BASE, blob, ManagedImage
+ from prepare_callbacks import prepare
+ 
+ PARENT = 'fe17dd17306b1b713a41c9bc22fbe98eef02f1a4'
+-ROOT = HERE.parents[2]
+ 
+ 
+ class CallbackPreparation(unittest.TestCase):
+     def test_three_exact_identities_and_accept_loop(self):
+-        rows = json.loads((ROOT / 'research/runs/worker02/inc-0001/method_contracts.json').read_text())['rows']
+-        gaps = json.loads((HERE.parent/'inc-0011/method-gap-addendum.json').read_text())
++        rows = json.loads((ROOT / (
++        '.agents/workspace/artifact-qualification/runs/'
++        'desktop-baseline-inc-0001/method_contracts.json'
++    )).read_text())['rows']
++        gaps = json.loads((ROOT / (
++        '.agents/workspace/bridge-decompilation/runs/'
++        'desktop-historical-inc-0011/'
++        'method-gap-addendum.json'
++    )).read_text())
+         # Las identidades se seleccionan por componente y token, no por nombre.
+         keys = [('Bridge','0600002b'), ('Bridge','0600002c'),
+                 ('Installer','06000033'), ('Bridge','06000009')]

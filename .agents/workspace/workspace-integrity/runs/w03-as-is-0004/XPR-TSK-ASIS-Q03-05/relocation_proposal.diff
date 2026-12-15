@@ -1,0 +1,32 @@
+diff --git a/research/runs/worker-03/inc-0001/findings.md b/.agents/workspace/workspace-integrity/runs/historical-quality-baseline/findings.md
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/findings.md
+rename to .agents/workspace/workspace-integrity/runs/historical-quality-baseline/findings.md
+diff --git a/research/runs/worker-03/inc-0001/git-tests.log b/.agents/workspace/workspace-integrity/runs/historical-quality-baseline/git-tests.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/git-tests.log
+rename to .agents/workspace/workspace-integrity/runs/historical-quality-baseline/git-tests.log
+diff --git a/research/runs/worker-03/inc-0001/isolation.log b/.agents/workspace/workspace-integrity/runs/historical-quality-baseline/isolation.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/isolation.log
+rename to .agents/workspace/workspace-integrity/runs/historical-quality-baseline/isolation.log
+diff --git a/research/runs/worker-03/inc-0001/resources.log b/.agents/workspace/workspace-integrity/runs/historical-quality-baseline/resources.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/resources.log
+rename to .agents/workspace/workspace-integrity/runs/historical-quality-baseline/resources.log
+diff --git a/research/runs/worker-03/inc-0001/structure.log b/.agents/workspace/workspace-integrity/runs/historical-quality-baseline/structure.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/structure.log
+rename to .agents/workspace/workspace-integrity/runs/historical-quality-baseline/structure.log
+diff --git a/research/runs/worker-03/inc-0001/workspace-tests.log b/.agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace-tests.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/workspace-tests.log
+rename to .agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace-tests.log
+diff --git a/research/runs/worker-03/inc-0001/workspace.log b/.agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/workspace.log
+rename to .agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace.log
+diff --git a/research/runs/worker-03/inc-0001/xml.log b/.agents/workspace/workspace-integrity/runs/historical-quality-baseline/xml.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/xml.log
+rename to .agents/workspace/workspace-integrity/runs/historical-quality-baseline/xml.log

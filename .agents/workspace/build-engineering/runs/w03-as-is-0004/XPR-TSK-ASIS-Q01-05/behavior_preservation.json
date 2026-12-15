@@ -1,0 +1,52 @@
+{
+  "guarded_staging": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "negative_controls": [
+      "subprocess.Popen",
+      "socket.connect",
+      "open"
+    ],
+    "blocked_events": [],
+    "temporary_children": []
+  },
+  "contracts_exact": [
+    "test_bad_approval_identity_zero_stage",
+    "test_no_standalone_internal_admission",
+    "test_existing_destination_preserved",
+    "test_license_pending_zero_stage",
+    "test_stale_snapshot_rejected",
+    "test_mismatched_inventory_approval_zero_stage"
+  ],
+  "approval_oracles_ast_equal": 5,
+  "approval_red_failures": [
+    "test_ambiguous_document",
+    "test_missing_independent_digest",
+    "test_substituted_approval"
+  ],
+  "approval_red_tests": 5,
+  "approval_green_tests": 5,
+  "approval_green_failures": 0,
+  "original_candidate_module_hashes": "3aa085ff04d080baedaa610cb709f02dc1836eb19ca654225dc9786d05893a04  /mnt/data/xpr-w03-asis-0004-work/staging-lab/build/toolchain/acquire_x02.py\ne543d6b51ac5611ae4566b9d9b9f9c7219d9f6a1a1e2b3c51742a2181f47f3e5  /mnt/data/xpr-w03-asis-0004-work/staging-lab/build/toolchain/offline_provision.py\n1e358e9c9ac912faa51153cb927d6d0473c0fcf037fa7976279d8254199c799b  /mnt/data/xpr-w03-asis-0004-work/staging-lab/build/toolchain/native_activation.py\n",
+  "limits": "No independent authentic authority for direct provision. CST01-CST07 undefined; TOCTOU, atomicity and rollback not established.",
+  "final_source_review": "Bounded replay after style corrections; original and interim logs retained in delivery.",
+  "logs": [
+    {
+      "path": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/approval-green.log",
+      "sha256": "39b55bf71fb8f1797210a4b45a9c4bec908c2b3d9af8428f757d8d92fa9cf5c2"
+    },
+    {
+      "path": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/approval-red.log",
+      "sha256": "3cc35b8044e9f3c88623e8989b491816a445b95ba52820e29d5f59320d2a45c0"
+    },
+    {
+      "path": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/guarded-staging-replay.log",
+      "sha256": "55afe7167887292aca13e87e58b93adf84bc8cf2b8f4e7fad64bed324435fe04"
+    },
+    {
+      "path": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/module-identities.log",
+      "sha256": "74c8ede1bcdd05ede7701823790efbc34047bf16ac87e2a45e6bb72360fa981b"
+    }
+  ]
+}

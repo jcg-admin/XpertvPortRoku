@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-05",
+  "source_tree": "de6427403a47be37823abce09a7cc51f0b73e4bb",
+  "lab_tree": "8e251d371ddb05fdf152c5e850753db24b7f581d",
+  "renames": [
+    "R100\tresearch/runs/worker-03/inc-0001/baseline-verification.json\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json",
+    "R100\tresearch/runs/worker-03/inc-0001/check_historical_zip.py\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py",
+    "R100\tresearch/runs/worker-03/inc-0001/historical-diagnostic.err\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err",
+    "R100\tresearch/runs/worker-03/inc-0001/historical-diagnostic.json\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json",
+    "R100\tresearch/runs/worker-03/inc-0001/historical-optimized.err\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err",
+    "R100\tresearch/runs/worker-03/inc-0001/historical-optimized.json\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json",
+    "R100\tresearch/runs/worker-03/inc-0001/recover-build.log\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log",
+    "R100\tresearch/runs/worker-03/inc-0001/recover-diagnostic.log\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log",
+    "R100\tresearch/runs/worker-03/inc-0001/recover-optimized.log\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log",
+    "R100\tresearch/runs/worker-03/inc-0001/recover-red.log\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log",
+    "R100\tresearch/runs/worker-03/inc-0001/recover-tests.log\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log",
+    "R100\tresearch/runs/worker-03/inc-0001/test_recover.py\t.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py"
+  ],
+  "count": 12,
+  "identity_and_mode": "PASS",
+  "negative_controls": [
+    {
+      "control": "collision",
+      "result": "PASS",
+      "reason": "destination_collision"
+    },
+    {
+      "control": "loss",
+      "result": "PASS",
+      "reason": "missing_or_extra_destination"
+    },
+    {
+      "control": "identity",
+      "result": "PASS",
+      "reason": "identity_mismatch"
+    }
+  ],
+  "proposal_sha256": "b9b4efd4b1a7d24e869399c921e9c783f36bb661adb824591188c736a1dc90dd",
+  "independent_application": "PASS",
+  "reverse_restoration": "PASS",
+  "inverse_map": {
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json": "research/runs/worker-03/inc-0001/baseline-verification.json",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py": "research/runs/worker-03/inc-0001/check_historical_zip.py",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err": "research/runs/worker-03/inc-0001/historical-diagnostic.err",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json": "research/runs/worker-03/inc-0001/historical-diagnostic.json",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err": "research/runs/worker-03/inc-0001/historical-optimized.err",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json": "research/runs/worker-03/inc-0001/historical-optimized.json",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log": "research/runs/worker-03/inc-0001/recover-build.log",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log": "research/runs/worker-03/inc-0001/recover-diagnostic.log",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log": "research/runs/worker-03/inc-0001/recover-optimized.log",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log": "research/runs/worker-03/inc-0001/recover-red.log",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log": "research/runs/worker-03/inc-0001/recover-tests.log",
+    ".agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py": "research/runs/worker-03/inc-0001/test_recover.py"
+  },
+  "originals_unchanged": true,
+  "combined_application": {
+    "renames": 42,
+    "tree": "ba09827296f3a2a39f9c665e14f02fc5758c3a47",
+    "reverse_restoration": "PASS",
+    "source_tree": "de6427403a47be37823abce09a7cc51f0b73e4bb"
+  }
+}

@@ -1,0 +1,3219 @@
+{
+  "ast_scan_parse_errors": [],
+  "changes": [
+    {
+      "consumer": "research/worker02/inc-0011/prepare_listener.py",
+      "dependencies": [
+        {
+          "destination": "research/worker02/inc-0011/NativeListenerProbe.cs",
+          "identity": {
+            "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+            "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+            "size": 3474
+          },
+          "literal_path_or_parent_present": true,
+          "retained": true,
+          "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+        }
+      ],
+      "lab_path": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+      "limitation": "Fuente C# retenida; ninguna ejecución nativa.",
+      "postimage": {
+        "git_blob": "a8af2435eb39b8ef50aa5ecd1dd3176d43148ecc",
+        "sha256": "16b492847cba758869bb21eee1fdc085e5054be0b90b67ac0899c18ea7c2b392",
+        "size": 1727
+      },
+      "preimage": {
+        "git_blob": "a93be7a766d96665854a7ed004cf43eb4a397589",
+        "sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+        "size": 1587
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    },
+    {
+      "consumer": "research/worker02/inc-0011/test_output_contract.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+          "identity": {
+            "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+            "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+            "size": 8823
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0010/resource_contract.py"
+        }
+      ],
+      "lab_path": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "limitation": "No ejecución de pruebas históricas.",
+      "postimage": {
+        "git_blob": "a0600f5610c58b62d78982a41c9815651c378951",
+        "sha256": "49e8adb59755a974c50197361327f07542527b83447b195586d1b83c869a9ecd",
+        "size": 4417
+      },
+      "preimage": {
+        "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+        "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+        "size": 4256
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    }
+  ],
+  "cross_unit_resource_reference": {
+    "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+    "identity": {
+      "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+      "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+      "size": 8823
+    },
+    "no_duplicate": true,
+    "proposal_task": "XPR-TSK-ASIS-D03-06",
+    "source": "research/worker02/inc-0010/resource_contract.py"
+  },
+  "deduplication": "consumer/source; ocurrencias textuales e imports candidatos consolidados",
+  "relations": [
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/consumer_resolution.json",
+      "consumer_sha256": "7e735d83efe16185e58b6996e496c27ffee5975c955e8f262a8227ac56078780",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/verification-results.json",
+      "consumer_sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+      "reference_types": [
+        "exact_path",
+        "relative_path"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/test_contracts.py",
+      "consumer_sha256": "41fa6620a8c10b76c72e321c7efba781419c78cd6c81a0b93c6b392313af54d1",
+      "import_candidates": [
+        {
+          "line": 17,
+          "module": "audit",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/desktop_lifecycle.json",
+      "consumer_sha256": "705802a9c47cccf2e4a7fc2208dbd1f77604b7642017b0ca6e53df689bf57605",
+      "reference_types": [
+        "exact_path",
+        "relative_path"
+      ],
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": ".agents/tools/workspace.py",
+      "consumer_sha256": "42739ff295ff58ac09f7aea5e83bdf6276d895d7e5cfd95e16974aced0435e8b",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+      "consumer_sha256": "5bad4c18b7d7ca57092a97c81bf10556c222cce78c63626fc03e941b9c602d09",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0003/XPR-TSK-ASIS-D01-04/evidence.json",
+      "consumer_sha256": "42bc53809bdcb1fb4ba0e82e15e01515e192778cb2ec67ef318f902e0894ecf6",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0003/XPR-TSK-ASIS-D01-04/synthetic-cases.json",
+      "consumer_sha256": "40237d7baf9c0bedce759578c5b2b4c612f1aaabd51a2b86c319ba8cf531142b",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/findings.json",
+      "consumer_sha256": "3e071d06806173feb208dfcbbb84a44e193f9a62644711f46928322e0ab31915",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/manifest.json",
+      "consumer_sha256": "d2c3344bd2420a223eba515d52b12820cd61a36a40f29df537723f3b10a1ca28",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/native-profile-identities.json",
+      "consumer_sha256": "206a76ab3e731828e02ccd081390d8ff01bdb1950d37aec80a806dfd9581b037",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+      "consumer_sha256": "503167f67034f9d72f0e6ad847515f9a0ba03fdd3b8ad9ecc9a94ac7b087e40e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0002/XPR-TSK-ASIS-D05-03/sta-qualification-matrix.json",
+      "consumer_sha256": "9f3b2173c7b3a8d84b3ed658e67b62109342e3c26743ee39a6a8f3ebb0cc3809",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/evidence.json",
+      "consumer_sha256": "987385bec0ba439be93d51c4dec4ae74474e150a70e39e0bf4cda5ee1a960249",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0003/XPR-TSK-ASIS-D05-04/synthetic-cases.json",
+      "consumer_sha256": "75b9262184a56d13d8e4a55f1aca75e34cc0b9ab6d1351b174468c974f5a9dab",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/findings.json",
+      "consumer_sha256": "9a57fa9e488806d08592ec666e666c5cf3770ed85fa2e4aee1770633c8ffeda5",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/workspace-integrity/runs/coord-0021/workspace-current.json",
+      "consumer_sha256": "e7db4292a408557ff0b0dc1699f41664e5a385019ee3d2aaac369f164d82046a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": "research/worker02/inc-0011/method-gap-addendum.json",
+      "consumer_sha256": "23f0d27aa9832a23ee61c44129404e378377a2f774891dd5cc39b68b6304a107",
+      "reference_types": [
+        "relative_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0011/prepare_listener.py",
+      "consumer_sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+      "reference_types": [
+        "explicit_dependency",
+        "relative_path"
+      ],
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0004/XPR-TSK-ASIS-D01-05/consumer_resolution.json",
+      "consumer_sha256": "f526345d00f57d42909529ca4ccf2a6561c173f2a2649834790b333ed64745b5",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/findings.json",
+      "consumer_sha256": "ca294ed751a04292c759597725bfeb32e1078616c0046d02a0114919b2d6e9f6",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/manifest.json",
+      "consumer_sha256": "56f9da4c00bb8888ab1e8f1a5b2d3f2cad24c21820d565ff7cc0fcc5d093aa4e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+      "consumer_sha256": "1677b89ab7efff835ef6bc5bed0a0420143f99f9e7f013e6786e8eb9f8ceecbb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/residual-methods.json",
+      "consumer_sha256": "fa8eecaa10c05fecb576c7b5d9806f8088023e60d31034e3cba384344e2f0a2d",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/artifact-qualification/runs/w02-as-is-0002/XPR-TSK-ASIS-D01-03/residual-priority-matrix.json",
+      "consumer_sha256": "5bad4c18b7d7ca57092a97c81bf10556c222cce78c63626fc03e941b9c602d09",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/consumer_resolution.json",
+      "consumer_sha256": "7e735d83efe16185e58b6996e496c27ffee5975c955e8f262a8227ac56078780",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/source_traceability.json",
+      "consumer_sha256": "f7075ec8cea4b731410c4056029f42eb469a4040722ebe9a67d9b9b8a8924793",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "consumer_sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+      "reference_types": [
+        "explicit_dependency",
+        "relative_path"
+      ],
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/make_units.py",
+      "consumer_sha256": "0c79805ebd8e121cf0a70107cd97b8aaafd1988e658fb8461360616b8d0cdd7a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/pe-without-pe-transition.log",
+      "consumer_sha256": "1e4e9809510b1a34147a387fe8a0c820ab42c5b395f66a781cd3b63ca2142e35",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/units/BLD03-BLD05.json",
+      "consumer_sha256": "a35c44fbee91f0d2866178b93105860a5d7113ae6a2b108201cad995fe7a1bf7",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/units/BLD03-BLD05.patch",
+      "consumer_sha256": "35f3b18ceaeac9800bc8dc443d383fc9ab807e937e6b052e1cd60713116345d8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/units/PE-transition.json",
+      "consumer_sha256": "a6eff5bad2e40c02114c935cb0bc3d568d5f9a2e7506bbe3da011bcf28b0361d",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/units/PE-transition.patch",
+      "consumer_sha256": "e78f57844eeafdd2f2348715457f056ca3e6145b1ab79ddc54d0feab289d8f81",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/units/combined-policy.json",
+      "consumer_sha256": "a98b6af64d0f8c3963bc9c6666fef267bf240c4f72684e7d453e69e05aad740b",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0011/XPR-W03-BUILD-0025-01.md",
+      "consumer_sha256": "03cebe351a698e86b0cc24dbec55c26210449c7ebbdb49c92a4e1a133fa71544",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/consumer_resolution.json",
+      "consumer_sha256": "7e735d83efe16185e58b6996e496c27ffee5975c955e8f262a8227ac56078780",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/source_traceability.json",
+      "consumer_sha256": "f7075ec8cea4b731410c4056029f42eb469a4040722ebe9a67d9b9b8a8924793",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py",
+      "consumer_sha256": "e6f1caf6d451a4a3b57a7bff109cf78193696f1cabc91f0cb6055d8fa614239f",
+      "import_candidates": [
+        {
+          "line": 4,
+          "module": "output_contract",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "doc/architecture/desktop-delta.rst",
+      "consumer_sha256": "d41e66e5314df94276f4a129142b5fdbb3132ea2f5b81a1430f86d20091cbf55",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": "research/worker02/inc-0011/build-continuity.json",
+      "consumer_sha256": "05839f142bea3f57206f62ff5f7cba7fb33db82e790b5533016b9a0738206617",
+      "reference_types": [
+        "relative_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/worker02/inc-0011/red.log",
+      "consumer_sha256": "b96cc7ee5014173c2a777539e7df40e847965fe882e1857b2a802da26ca386f4",
+      "reference_types": [
+        "relative_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0011/test_output_contract.py",
+      "consumer_sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+      "import_candidates": [
+        {
+          "line": 11,
+          "module": "output_contract",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": "research/worker02/inc-0012/build-continuity.json",
+      "consumer_sha256": "5eb4f6c72f0df0ba60c5b789f818c68269998701566d22ef0a9c8a125bb91605",
+      "reference_types": [
+        "exact_path",
+        "relative_path"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0012/output_contract_v2.py",
+      "consumer_sha256": "4ec245224e3ee02ecc77fb56032276253d6fa89a13c2faa8f673d45d02b4926a",
+      "import_candidates": [
+        {
+          "line": 8,
+          "module": "output_contract",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "consumer_sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+      "import_candidates": [
+        {
+          "line": 11,
+          "module": "output_contract",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "explicit_dependency",
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0012/test_metadata_contract.py",
+      "consumer_sha256": "f09810391f087ee7874f87fb84e44e815577d8c3090ac4c6b066d869acb69d7d",
+      "import_candidates": [
+        {
+          "line": 10,
+          "module": "output_contract",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/consumer_resolution.json",
+      "consumer_sha256": "7e735d83efe16185e58b6996e496c27ffee5975c955e8f262a8227ac56078780",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+      "consumer_sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+      "import_candidates": [
+        {
+          "line": 13,
+          "module": "prepare_listener",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "explicit_dependency",
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": ".agents/workspace/build-engineering/runs/provisioning-inc-0010/verify_units.py",
+      "consumer_sha256": "d154b4d427ecdedb1600d828dedd05f47b67c251fa3f75e11376e2f0d5c7562b",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/worker02/inc-0011/red.log",
+      "consumer_sha256": "b96cc7ee5014173c2a777539e7df40e847965fe882e1857b2a802da26ca386f4",
+      "reference_types": [
+        "exact_path",
+        "relative_path"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/inc-0012/test_resource_regression.py",
+      "consumer_sha256": "c67bedee0aaedc1c6bad1ba9982c3f8cc82b89a20b607256c1c2bbb50fb806e3",
+      "import_candidates": [
+        {
+          "line": 7,
+          "module": "test_output_contract",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/desktop-build-resource/manifest.json",
+      "consumer_sha256": "82cfa8c564f31d056262595f96b4dc26cc682e756d3ff02f2f38911c1911391e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/w02-inc0011-receipt.json",
+      "consumer_sha256": "ccd6f538084d7bb1368d7f1e5b699dc761bf8bff8b28b09d98efbd5264a9842a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/desktop-build-resource/runs/coord-0019/worker-result-contract.json",
+      "consumer_sha256": "c0d94156ed23110b8585a206e180ff3eb1bf6e09db7c124a398ceadaba94f5e8",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/audit.py",
+      "consumer_sha256": "39d814a5cc53d20ec37afeddf2ab39ebedee53adb36f29b5381612efc0a3a134",
+      "import_candidates": [
+        {
+          "line": 8,
+          "module": "inspect_pe",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "PROPOSED_LOCATOR_PENDING_RUNTIME",
+      "consumer": "research/worker02/inc-0009/build_recipe.py",
+      "consumer_sha256": "774065b77e3c88f8f7e650087d7161523f96c40868422809ac947cfd8c41c13a",
+      "import_candidates": [
+        {
+          "line": 14,
+          "module": "inspect_pe",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "explicit_dependency",
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "ACTIVE_OR_DYNAMIC_REVIEW",
+      "consumer": "research/worker02/test_contracts.py",
+      "consumer_sha256": "41fa6620a8c10b76c72e321c7efba781419c78cd6c81a0b93c6b392313af54d1",
+      "import_candidates": [
+        {
+          "line": 16,
+          "module": "inspect_pe",
+          "resolution": "module-name match; root and import cache require separate adjudication"
+        }
+      ],
+      "reference_types": [
+        "ast_import_candidate"
+      ],
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0001/XPR-TSK-ASIS-R02-01/patch-02.diff",
+      "consumer_sha256": "f1878f0da1042e7617aad7f1b7d93e0c0375eb1c71e40f371756020624ac976a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+      "consumer_sha256": "d9a770e9b10dcbf2188f23fa177521f3c4f7074e1d2d9881c7beedd94e0a4ffd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "doc/architecture/session-race.rst",
+      "consumer_sha256": "e1e254fb22e009399ffabfbdab862790cb5b310ade36af062d1bcb52f2e17af1",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/w02-as-is-0004/XPR-TSK-ASIS-D02-05/consumer_resolution.json",
+      "consumer_sha256": "7e735d83efe16185e58b6996e496c27ffee5975c955e8f262a8227ac56078780",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/contract-tests-red.log",
+      "consumer_sha256": "3eb4ad29c8624d382b73bd9044b001e61ff71923c1f20a5924d5e2a9fc7e922f",
+      "reference_types": [
+        "exact_path",
+        "relative_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/verification-results.json",
+      "consumer_sha256": "76934190705fb05644b5ae56ec0db8e876ab0a0aa1a456ee1d7cca1a0dd55cd4",
+      "reference_types": [
+        "exact_path",
+        "relative_path"
+      ],
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "consumer_sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/desktop_migration_map.json",
+      "consumer_sha256": "f03cc4baabb584a70323ee02ee15f0b3ce8d4063d76edab3d610d826b2e377fb",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w01-0024-w02-0022/receipt_worker_02.json",
+      "consumer_sha256": "248a15b1a59dd9f071fb129a1822c95faac8d09e08038f039b5961d1d9d17820",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-receipt-w02-0021/research_migration_inventory.json",
+      "consumer_sha256": "b5bfd608541585e4e85125cf8b9eb2db7394435b3b73467141236a17b8165c56",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "consumer_sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "consumer_sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "consumer_sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/consumer_resolution.json",
+      "consumer_sha256": "58a7bb5157a5e0b03b3c7417abfb20ccf56faa07d0957e28923424f535e69cd9",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/manifest_relocation_proposal.json",
+      "consumer_sha256": "ddc678ed958f8461e26a522771d42a7d0d0591f9fdfb781882642b0c4511274e",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/migration_inventory.json",
+      "consumer_sha256": "fcb5e21aabb50ef8af9d11a8be606ed18acdf0157b30ea79bcd11b4bcfbaa97a",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "classification_basis": "Parche histórico fijado a la revisión anterior; no es un consumidor ejecutado.",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_proposal.diff",
+      "consumer_sha256": "efaa19f877dd82244666b9ce2856537119ad32ce2afcec94e60f4c204bad4244",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/relocation_verification.json",
+      "consumer_sha256": "2c4cb4cda92b5b00991c1eaa4c1649616be6d1212e1477dca139f19c9238a9af",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "HISTORICAL_RECORD_PRESERVE",
+      "consumer": ".agents/workspace/bridge-decompilation/runs/w02-as-is-0004/XPR-TSK-ASIS-D05-05/source_traceability.json",
+      "consumer_sha256": "ac3afcf59b4aface0b52081ad5e28cc67a03f674c0562219adc25bcb1e34946c",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+      "consumer_sha256": "95432dd1b679167bed4d4cbcee1b7a71f6510d58500fb52b7bf1033abc1cc148",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/patches/doc__requirements__installer-contracts.rst.patch",
+      "consumer_sha256": "b0142497217bb6a9d964d9e47e50fec263f286063c1fea0b2bd85e1f6a5d2a13",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "doc/requirements/installer-contracts.rst",
+      "consumer_sha256": "1e099fca05b9322b4a6e0a18a08265c3c0894f50a2380ea21b8072e01904cf39",
+      "reference_types": [
+        "exact_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    },
+    {
+      "category": "REFERENCE_REVIEW",
+      "consumer": "research/runs/worker02/inc-0001/desktop_lifecycle.json",
+      "consumer_sha256": "705802a9c47cccf2e4a7fc2208dbd1f77604b7642017b0ca6e53df689bf57605",
+      "reference_types": [
+        "exact_path",
+        "relative_path"
+      ],
+      "source": "research/worker02/windows-native.rst"
+    }
+  ],
+  "scope": "read-only textual scan; no runtime closure",
+  "skipped_count": 58
+}

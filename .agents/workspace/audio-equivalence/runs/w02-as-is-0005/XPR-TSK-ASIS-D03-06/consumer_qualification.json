@@ -1,0 +1,107 @@
+{
+  "actual_lab_static_checks": [
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py"
+    }
+  ],
+  "changes": [
+    {
+      "consumer": "research/worker02/inc-0011/output_contract.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+          "identity": {
+            "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+            "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+            "size": 8823
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0010/resource_contract.py"
+        }
+      ],
+      "lab_path": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+      "limitation": "Import transitivo y lectura de recursos históricos no ejecutados.",
+      "postimage": {
+        "git_blob": "a7f96d5e6e87138adeaa45d9e4c5606db747921a",
+        "sha256": "579deb0119354bbbaf93af925babc99263b800d32151385b263eee23a085066d",
+        "size": 3359
+      },
+      "preimage": {
+        "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+        "size": 3198
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    },
+    {
+      "consumer": "research/worker02/inc-0010/resource_contract.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+          "identity": {
+            "git_blob": "84f547e05f6b42d024fc83c1b841d05501398fa8",
+            "sha256": "774065b77e3c88f8f7e650087d7161523f96c40868422809ac947cfd8c41c13a",
+            "size": 7300
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0009/build_recipe.py"
+        },
+        {
+          "destination": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+          "identity": {
+            "git_blob": "e5537742a4734c9e06e4d167ae39b1687676707f",
+            "sha256": "331cbd70a5d07f04df12ace3b267e990aa4627e250cdaf8e33e673ccc362191d",
+            "size": 8577
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0009/stage_sdk.py"
+        }
+      ],
+      "lab_path": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+      "limitation": "Import transitivo no ejecutado; blob por revisión se conserva.",
+      "postimage": {
+        "git_blob": "cd97fef86ddd03ec4a57a901c06f199bc57637fc",
+        "sha256": "f2dbe758660d390be2f81cca4e51c4eadf51b9919a8bdae88c880d9097a210a4",
+        "size": 9015
+      },
+      "preimage": {
+        "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+        "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+        "size": 8823
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    }
+  ],
+  "controls_sha256": "e28035aa39b3768cd21d7f6bda24fbd4ce524657aa8e05d1ce12a79922d2e90f",
+  "limitations": [
+    "No se importaron o ejecutaron consumidores originales ni propuestas.",
+    "Los imports y dependencias dinámicas requieren autorización y cierre independientes.",
+    "Los localizadores explícitos y la raíz se comprobaron sobre inventario y fixtures puros."
+  ],
+  "replay_tree": "375ef6bae81a09c6f8471795c873281699d5120b",
+  "root_marker_verified_on_actual_lab": true,
+  "scope_note": "Las pruebas puras validan el criterio de resolución; no ejecutan las expresiones de los consumidores ni acreditan las mismas excepciones o efectos.",
+  "source_tree": "ec1476352ef0406700504ce0091e53a9ad41de12",
+  "tests": 75
+}

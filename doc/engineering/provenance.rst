@@ -129,3 +129,11 @@ Cualificación discriminante XPR-TSK-ASIS-Q02-04
 La referencia Git adicional permite acotar la búsqueda a 2,531 objetos nuevos, de los cuales 1,526 son blobs. Se inspeccionaron 797 miembros y no se obtuvieron candidatos por tamaño. Las cinco identidades históricas siguen sin localizarse dentro del alcance; no se concluye inexistencia universal.
 
 Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0003/XPR-TSK-ASIS-Q02-04/evidence.json``. Adjudicación pendiente.
+
+
+Custodia de registros de construcción histórica
+-----------------------------------------------
+
+Se propone reubicar 12 rutas de procedencia, incluidos los cuatro registros historical-* del piloto R100. Los registros conservan sus bytes, modo y blob. Los dos perfiles históricos conservan diez registros y cinco identidades distintas sin coincidencias materiales dentro de la búsqueda ya acreditada. Los sucesores sólo concilian el inventario congelado y fixtures pequeños; no se regeneran artefactos ni se ejecutan los arneses históricos.
+
+Evidencia candidata: ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/migration_inventory.json`` y ``.agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/consumer_resolution.json``. Adjudicación pendiente.

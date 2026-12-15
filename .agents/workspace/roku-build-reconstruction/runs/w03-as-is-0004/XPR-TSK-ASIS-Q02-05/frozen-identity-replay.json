@@ -1,0 +1,99 @@
+{
+  "historical_records": 10,
+  "identities": [
+    {
+      "sha256": "151eef6c47613b09d827c2852d39f147165147793510ef0a10adc2ca9b034bb7",
+      "size": 1541120,
+      "records": [
+        {
+          "profile": "diagnostic",
+          "name": "Installer.exe"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    },
+    {
+      "sha256": "53dde0c89874dfa130e76f5e6bccc9f34d86371d8450b2962f208064a2a543ca",
+      "size": 1498878,
+      "records": [
+        {
+          "profile": "diagnostic",
+          "name": "Channel.zip"
+        },
+        {
+          "profile": "diagnostic",
+          "name": "XuperTV-v3-fixed.zip"
+        },
+        {
+          "profile": "diagnostic",
+          "name": "XuperTV-vManguangua-fixed.zip"
+        },
+        {
+          "profile": "optimized",
+          "name": "Channel.zip"
+        },
+        {
+          "profile": "optimized",
+          "name": "XuperTV-v3-fixed.zip"
+        },
+        {
+          "profile": "optimized",
+          "name": "XuperTV-vManguangua-fixed.zip"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    },
+    {
+      "sha256": "78f8e1c95813692fb62759f55c5908be39160b96d0e4c307014f7417559ae39c",
+      "size": 39424,
+      "records": [
+        {
+          "profile": "diagnostic",
+          "name": "Bridge.exe"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    },
+    {
+      "sha256": "96e84a949df1d354b32dd2d708e6aa06375e055092f01b5c869c754400af6a8b",
+      "size": 1539584,
+      "records": [
+        {
+          "profile": "optimized",
+          "name": "Installer.exe"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    },
+    {
+      "sha256": "e8d35a41b408c2d6d20febb3ba7d74ce94596d3523ea6152f58eeea2bba75e0a",
+      "size": 37376,
+      "records": [
+        {
+          "profile": "optimized",
+          "name": "Bridge.exe"
+        }
+      ],
+      "disposition": "not_located_in_examined_scope",
+      "matches": []
+    }
+  ],
+  "historical_documents": {
+    "9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/build-manifest.json": "3e662711055d532414fd96e695600678a2efdcf1096cf5eaa968580eb960e2b2",
+    "9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/checksums.sha256": "7243282b877257a416b17f87eba4eed1f2f6b462cac9214a9df77dc410a4ad96",
+    "9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/sbom.cdx.json": "838682debbbaf158e37af8d13d303551da3215edebed5a421cc9c3faf7ab31f4",
+    "9b99313eb59e4a379f64b201be2e922e60f0bf67-diagnostic/validation-report.json": "3885e55da780f488555808bf61d81797f082fcf4a7a6b313d8502470fe85444e",
+    "9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/build-manifest.json": "6a5e3348ffd9fa305cd89f408cd0e9ebb9eb4dda47b3fc3aa4911a0220db4920",
+    "9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/checksums.sha256": "3d7951e96f0774d4cfbe4048c0f7ac257f458c37c50451216085439c6533fe48",
+    "9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/sbom.cdx.json": "a8eddbcd6622de80049d1c66857675f6632e71f1286abb9d80fa994fb86b1d5f",
+    "9b99313eb59e4a379f64b201be2e922e60f0bf67-optimized/validation-report.json": "a8f664582a8e96cf1d627e05083155769a27cf360e9524bf993a88939c749e6d"
+  },
+  "frozen_inventory_preserved": true,
+  "new_historical_search": false,
+  "fixture_tests": 5,
+  "fixture_failures": 0
+}

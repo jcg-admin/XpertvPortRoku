@@ -1,0 +1,192 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-05",
+  "inventory_control": "XPR-COORD-RESEARCH-MIGRATION-0002",
+  "rows": [
+    {
+      "source": "research/runs/worker-03/inc-0001/findings.md",
+      "destination": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/findings.md",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "6f51091ababb1c69c6d5c68d64b51ff6c05b7c2e",
+        "size_bytes": 1598,
+        "sha256": "7a8566a6a2048cde5a128299691d3d788b5dcb5915525e985838a9e9c0174065"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q03",
+      "purpose": "historical quality and integrity evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "not_authorized",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "6f51091ababb1c69c6d5c68d64b51ff6c05b7c2e",
+        "size_bytes": 1598,
+        "sha256": "7a8566a6a2048cde5a128299691d3d788b5dcb5915525e985838a9e9c0174065"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/git-tests.log",
+      "destination": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/git-tests.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "e422f4bb357184990377389a3569aebe857cb07c",
+        "size_bytes": 357,
+        "sha256": "3c80de2400a6e3473b3e09fd76c3b6001bd73398b53afc649e09204a9b2d2954"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q03",
+      "purpose": "historical quality and integrity evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "e422f4bb357184990377389a3569aebe857cb07c",
+        "size_bytes": 357,
+        "sha256": "3c80de2400a6e3473b3e09fd76c3b6001bd73398b53afc649e09204a9b2d2954"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/isolation.log",
+      "destination": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/isolation.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "5eeaf5e07075a5c904a032022d2d55a2ed7c6e51",
+        "size_bytes": 272,
+        "sha256": "3d744ab50c69f40c490ba8fdfc2876235a7b734db7e7774feff8ec3f7ddd662d"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q03",
+      "purpose": "historical quality and integrity evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "5eeaf5e07075a5c904a032022d2d55a2ed7c6e51",
+        "size_bytes": 272,
+        "sha256": "3d744ab50c69f40c490ba8fdfc2876235a7b734db7e7774feff8ec3f7ddd662d"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/resources.log",
+      "destination": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/resources.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "1279eb489312e55a266c18c924e99f05b81c0f75",
+        "size_bytes": 61,
+        "sha256": "1a7cd1da914c3d0f23fa52b2018345703ce89f09f315761266960e26720dc5bc"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q03",
+      "purpose": "historical quality and integrity evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "1279eb489312e55a266c18c924e99f05b81c0f75",
+        "size_bytes": 61,
+        "sha256": "1a7cd1da914c3d0f23fa52b2018345703ce89f09f315761266960e26720dc5bc"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/structure.log",
+      "destination": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/structure.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "bb619a8b5ff2843f422a133665df3e12836bd8bf",
+        "size_bytes": 20,
+        "sha256": "c628d3309e03f1855c79442b37f14cc445ccff603b9f911207631b7f80f6a984"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q03",
+      "purpose": "historical quality and integrity evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "bb619a8b5ff2843f422a133665df3e12836bd8bf",
+        "size_bytes": 20,
+        "sha256": "c628d3309e03f1855c79442b37f14cc445ccff603b9f911207631b7f80f6a984"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace-tests.log",
+      "destination": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace-tests.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "3ff09a766366f0558ae9659ff315ba87f5d553be",
+        "size_bytes": 110,
+        "sha256": "3540ca20d9933daedd9a1998ac57eb1ebc98ed7c7619ecb761e1249c401a9525"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q03",
+      "purpose": "historical quality and integrity evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "3ff09a766366f0558ae9659ff315ba87f5d553be",
+        "size_bytes": 110,
+        "sha256": "3540ca20d9933daedd9a1998ac57eb1ebc98ed7c7619ecb761e1249c401a9525"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/workspace.log",
+      "destination": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "60de5ec2655b80212c9933191c657ed113b96cf8",
+        "size_bytes": 125,
+        "sha256": "453860043c5075d28b21e6ff560c939e5fb6b313633cb7131bf497b4a1e8f8ad"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q03",
+      "purpose": "historical quality and integrity evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "60de5ec2655b80212c9933191c657ed113b96cf8",
+        "size_bytes": 125,
+        "sha256": "453860043c5075d28b21e6ff560c939e5fb6b313633cb7131bf497b4a1e8f8ad"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/xml.log",
+      "destination": ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/xml.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "f78d589d2ac47cd37b4ef57bd418cf509e940e23",
+        "size_bytes": 15,
+        "sha256": "bb2e8cb04f326b8025dafdd78e546bead3195b0cabfa40de1d622a90f41dc71d"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q03",
+      "purpose": "historical quality and integrity evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "f78d589d2ac47cd37b4ef57bd418cf509e940e23",
+        "size_bytes": 15,
+        "sha256": "bb2e8cb04f326b8025dafdd78e546bead3195b0cabfa40de1d622a90f41dc71d"
+      }
+    }
+  ],
+  "excluded_already_relocated": 507,
+  "excluded_private_only": 42
+}

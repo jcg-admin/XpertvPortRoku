@@ -1,0 +1,88 @@
+diff --git a/research/runs/worker-03/inc-0001/environment.log b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/environment.log
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log
+diff --git a/research/runs/worker-03/inc-0001/network-probe.log b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/network-probe.log
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log
+diff --git a/research/runs/worker-03/inc-0001/provision.log b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/provision.log
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log
+diff --git a/research/runs/worker-03/inc-0001/provisioning.md b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/provisioning.md
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md
+diff --git a/research/runs/worker-03/inc-0001/toolchain-verify.log b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/toolchain-verify.log
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log
+diff --git a/research/runs/worker-03/inc-0001/uv-offline.log b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/uv-offline.log
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log
+diff --git a/research/runs/worker-03/inc-0001/uv-online.log b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/uv-online.log
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json
+diff --git a/research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json b/.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json
+rename to .agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json

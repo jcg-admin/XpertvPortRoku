@@ -1,0 +1,8 @@
+{
+  "fixtures": 55,
+  "historical_expectations_modified": false,
+  "historical_red_green_not_repeated": "No successor model modified; 136 GREEN and 82 RED historical results preserved.",
+  "original_consumers_executed": false,
+  "pass": 55,
+  "scope": "bounded pure resolver only"
+}

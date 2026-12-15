@@ -1,0 +1,1370 @@
+[
+  {
+    "case": "research/worker02/inc-0008/prepare_update.py:root",
+    "expected": "/synthetic/repo",
+    "kind": "root",
+    "markers": [
+      "/synthetic/repo"
+    ],
+    "script": "/synthetic/repo/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py"
+  },
+  {
+    "case": "research/worker02/inc-0008/prepare_update.py:missing_root",
+    "expected": "missing_root",
+    "kind": "root",
+    "markers": [],
+    "script": "/synthetic/repo/.agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py"
+  },
+  {
+    "case": "research/worker02/inc-0003/prepare_directed.py",
+    "expected": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+    "forward": {
+      "research/worker02/inc-0003/prepare_directed.py": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py"
+    },
+    "identity": {
+      "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+      "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+      "size": 2953
+    },
+    "inventory": {
+      ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0003/prepare_directed.py"
+  },
+  {
+    "case": "research/worker02/inc-0008/continuity.rst",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst",
+    "forward": {
+      "research/worker02/inc-0008/continuity.rst": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst"
+    },
+    "identity": {
+      "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+      "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+      "size": 1766
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst": {
+        "git_blob": "41ec8c6fde2556c28cbe060a957ee6e74c3c18e9",
+        "sha256": "4cec91ca2115929c0f5c7e542d660e41d2e057c21e9102fd43e81b81f3c3fcdc",
+        "size": 1766
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/continuity.rst"
+  },
+  {
+    "case": "research/worker02/inc-0008/independent-tests.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log",
+    "forward": {
+      "research/worker02/inc-0008/independent-tests.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log"
+    },
+    "identity": {
+      "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+      "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+      "size": 519
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log": {
+        "git_blob": "63e8e0d313c70ac734d1c4f24acf9498c341877f",
+        "sha256": "80b5f59c7bbf1278eb2f59764c1f8a910b55c48615e7f152b41a1b43480a8ab9",
+        "size": 519
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/independent-tests.log"
+  },
+  {
+    "case": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt",
+    "forward": {
+      "research/worker02/inc-0008/installer_update_cases.cs.txt": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt"
+    },
+    "identity": {
+      "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+      "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+      "size": 2725
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt": {
+        "git_blob": "d962d29f260215ba560ea4d7bfff2e16d1d17ace",
+        "sha256": "353223eef364e4b8d8062025377d1727521f5b97e6baa5bcd42d9093b398468e",
+        "size": 2725
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/installer_update_cases.cs.txt"
+  },
+  {
+    "case": "research/worker02/inc-0008/intake.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json",
+    "forward": {
+      "research/worker02/inc-0008/intake.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json"
+    },
+    "identity": {
+      "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+      "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+      "size": 686
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json": {
+        "git_blob": "8e29697b3e700429b2b7b794d5632aacd636bda1",
+        "sha256": "29257e0ebe0d53ae19c72eebbb2b0fd0ca7cc9b6d1dd530f5edb7d2e2c00085d",
+        "size": 686
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/intake.json"
+  },
+  {
+    "case": "research/worker02/inc-0008/integrated-recovery.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json",
+    "forward": {
+      "research/worker02/inc-0008/integrated-recovery.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json"
+    },
+    "identity": {
+      "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+      "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+      "size": 477
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json": {
+        "git_blob": "a91657af5b684b81ca739654717ad058b8c17fb4",
+        "sha256": "2196c1b6d1a3d16e06f3dfb836e27b82e90e30174798b9a42566666cde7c5c04",
+        "size": 477
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/integrated-recovery.json"
+  },
+  {
+    "case": "research/worker02/inc-0008/method-coverage-addendum.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json",
+    "forward": {
+      "research/worker02/inc-0008/method-coverage-addendum.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json"
+    },
+    "identity": {
+      "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+      "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+      "size": 11234
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json": {
+        "git_blob": "f0130699aff80ba869307d400b5c82465d5f9e3c",
+        "sha256": "2ccfd29ed8bb67029c287256f81becd2e682e6e8bf4e155e323492ee86813f12",
+        "size": 11234
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/method-coverage-addendum.json"
+  },
+  {
+    "case": "research/worker02/inc-0008/package-fixtures.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json",
+    "forward": {
+      "research/worker02/inc-0008/package-fixtures.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json"
+    },
+    "identity": {
+      "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+      "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+      "size": 2504
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json": {
+        "git_blob": "63942c570e300f76ff257064139fc29b5a754fe8",
+        "sha256": "128dc19c83cac5eaf1d90fc0110c9a68b5834693e40eb0acb557eca035b21d68",
+        "size": 2504
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/package-fixtures.json"
+  },
+  {
+    "case": "research/worker02/inc-0008/package_contract.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py",
+    "forward": {
+      "research/worker02/inc-0008/package_contract.py": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py"
+    },
+    "identity": {
+      "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+      "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+      "size": 4895
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py": {
+        "git_blob": "6f046e175aee923dc188acc82d88d4fe0a8433b0",
+        "sha256": "78fd4ec2b009244590c60e97872c9c5f7a35893baf9d59e502b00bfcca0b91a6",
+        "size": 4895
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/package_contract.py"
+  },
+  {
+    "case": "research/worker02/inc-0008/prepare_update.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+    "forward": {
+      "research/worker02/inc-0008/prepare_update.py": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py"
+    },
+    "identity": {
+      "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+      "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+      "size": 2066
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py": {
+        "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+        "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+        "size": 2066
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/prepare_update.py"
+  },
+  {
+    "case": "research/worker02/inc-0008/profile-reconciliation.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json",
+    "forward": {
+      "research/worker02/inc-0008/profile-reconciliation.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json"
+    },
+    "identity": {
+      "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+      "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+      "size": 2282
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json": {
+        "git_blob": "87ef1bf991321b135ec8f07a8cf217da9c35b4bd",
+        "sha256": "2235988264a2e35db0d4b0dc7018391ac98ee22751a9851d8cca0fe5ae6c1627",
+        "size": 2282
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/profile-reconciliation.json"
+  },
+  {
+    "case": "research/worker02/inc-0008/run_update.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py",
+    "forward": {
+      "research/worker02/inc-0008/run_update.py": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py"
+    },
+    "identity": {
+      "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+      "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+      "size": 3647
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py": {
+        "git_blob": "65b21b9d648a11ddf6ac01f390dc74e98aae2a06",
+        "sha256": "8d7de0115a5af240f21c81be3db3f27aac8175fbb664b320ae900df4fd31938d",
+        "size": 3647
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/run_update.py"
+  },
+  {
+    "case": "research/worker02/inc-0008/runtime-precondition.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log",
+    "forward": {
+      "research/worker02/inc-0008/runtime-precondition.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log"
+    },
+    "identity": {
+      "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+      "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+      "size": 69
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log": {
+        "git_blob": "b8b7a330a4d2158d1465f8fd3fe34b49181fdc18",
+        "sha256": "55a38cd0edac8e9659d4fd74e2796565b4976c67d5ea286aa1bb300a411c5736",
+        "size": 69
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/runtime-precondition.log"
+  },
+  {
+    "case": "research/worker02/inc-0008/runtime-zip-reference.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json",
+    "forward": {
+      "research/worker02/inc-0008/runtime-zip-reference.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json"
+    },
+    "identity": {
+      "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+      "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+      "size": 3272
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json": {
+        "git_blob": "80930a5117fe435efd2166aef068a200d300d675",
+        "sha256": "d5205c48ba8516ba2ab7902e1e4f4a3a6560b19890f2fe82989bd18ae065c720",
+        "size": 3272
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/runtime-zip-reference.json"
+  },
+  {
+    "case": "research/worker02/inc-0008/test_new_contracts.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py",
+    "forward": {
+      "research/worker02/inc-0008/test_new_contracts.py": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py"
+    },
+    "identity": {
+      "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+      "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+      "size": 5787
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py": {
+        "git_blob": "81aa2e0039f58f81b1a54cfd61c8967acee583b7",
+        "sha256": "e218a664da2ac360730eb2f1e26b8198faad95f1cb0740dfed3ded6a29dd1909",
+        "size": 5787
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/test_new_contracts.py"
+  },
+  {
+    "case": "research/worker02/inc-0008/update-contract.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json",
+    "forward": {
+      "research/worker02/inc-0008/update-contract.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json"
+    },
+    "identity": {
+      "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+      "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+      "size": 1492
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json": {
+        "git_blob": "6c32f7349eb0d352678bd65c2bec394394c89bde",
+        "sha256": "986bd7051abebd5f8b521dacd7e4430e5c6afe57f5518087942e10675b8088b6",
+        "size": 1492
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/update-contract.json"
+  },
+  {
+    "case": "research/worker02/inc-0008/update-generation.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+    "forward": {
+      "research/worker02/inc-0008/update-generation.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json"
+    },
+    "identity": {
+      "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+      "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+      "size": 1563
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json": {
+        "git_blob": "b9e06345990e6f7d21e2eee9eed72d195840ce86",
+        "sha256": "9bfdd5577fa6ebbca39a97833c6e256f516cbe455650bc6ba84bf12e6d1d170a",
+        "size": 1563
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0008/update-generation.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/Bridge-net48-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/Bridge-net48-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log"
+    },
+    "identity": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/Bridge-net48-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/Installer-net48-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/Installer-net48-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log"
+    },
+    "identity": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/Installer-net48-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/InstallerDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/InstallerDirected-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log"
+    },
+    "identity": {
+      "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+      "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+      "size": 275
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log": {
+        "git_blob": "ae24130c9fb9f3afccb2dd9e92643057f45e4e27",
+        "sha256": "c25ca0e32c18cbee8ec1281372fba00669dfb565f24e10cdbeb8ba9f23653efa",
+        "size": 275
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/InstallerDirected-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json",
+    "forward": {
+      "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json"
+    },
+    "identity": {
+      "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+      "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "size": 105
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/MutexProbe-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/MutexProbe-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log"
+    },
+    "identity": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/MutexProbe-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json",
+    "forward": {
+      "research/worker02/inc-0014/MutexProbe.runtimeconfig.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json"
+    },
+    "identity": {
+      "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+      "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "size": 105
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/assembly-attributes.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json",
+    "forward": {
+      "research/worker02/inc-0014/assembly-attributes.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json"
+    },
+    "identity": {
+      "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+      "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+      "size": 14779
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json": {
+        "git_blob": "5973421455b9f914adb9ada65202c5223f304d7e",
+        "sha256": "1295c6adfbfa9b2b8f23896844fc9dc8de9bfa3ad1958d5f5efb97199f08a7cd",
+        "size": 14779
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/assembly-attributes.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/attributes-comparison.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json",
+    "forward": {
+      "research/worker02/inc-0014/attributes-comparison.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json"
+    },
+    "identity": {
+      "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+      "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+      "size": 6811
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json": {
+        "git_blob": "a8ff631d890d52be0259af5974616bf9dff1dd1a",
+        "sha256": "7048321b826537352dda6e663d89b2360d1a7759eeea9ed9e6db1e2618dad552",
+        "size": 6811
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/attributes-comparison.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/bld07.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log",
+    "forward": {
+      "research/worker02/inc-0014/bld07.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log"
+    },
+    "identity": {
+      "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+      "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+      "size": 126
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log": {
+        "git_blob": "2d511f7ea71a7d306f71436a9306de40a4c5998e",
+        "sha256": "97bd3c4b210160705b78216b25bccfc3c1cee303e0893ddeb7ac3afaef583611",
+        "size": 126
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/bld07.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/build-run.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log",
+    "forward": {
+      "research/worker02/inc-0014/build-run.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log"
+    },
+    "identity": {
+      "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+      "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+      "size": 792
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log": {
+        "git_blob": "1d4932e569de841473d1a9c077504fb3cf28eee5",
+        "sha256": "81cbf4ff4ac535f996af27977aa29f02c4738ce1fe8d83d76d7ca9e86623c53f",
+        "size": 792
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/build-run.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/cil-inventory.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json",
+    "forward": {
+      "research/worker02/inc-0014/cil-inventory.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json"
+    },
+    "identity": {
+      "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+      "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+      "size": 148115
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json": {
+        "git_blob": "f3334ee178381edc05d8ec14e0e259c012a7395b",
+        "sha256": "1fdc4faaed71fcdd5353fd21f6128311197491a269a7b42f51dfa0093ff558d7",
+        "size": 148115
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/cil-inventory.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/comparison.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json",
+    "forward": {
+      "research/worker02/inc-0014/comparison.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json"
+    },
+    "identity": {
+      "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+      "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+      "size": 35353
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json": {
+        "git_blob": "632fb91661940b8a4783b3154f1b4c8aa1e21b6a",
+        "sha256": "2590db0d376b06860d4b0e9f7123f9653c5a82b95f26af1080e4f7db3194df2c",
+        "size": 35353
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/comparison.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/coord-disposition.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json",
+    "forward": {
+      "research/worker02/inc-0014/coord-disposition.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json"
+    },
+    "identity": {
+      "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+      "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+      "size": 1831
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json": {
+        "git_blob": "7211330babd5d3b9d1d84cdf13d450ed834289d4",
+        "sha256": "43f76e65827bfd96b65996f160d940aed65e48b541cd0c21878977bf1fc388ce",
+        "size": 1831
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/coord-disposition.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/coord-installer-admission-policy.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json",
+    "forward": {
+      "research/worker02/inc-0014/coord-installer-admission-policy.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json"
+    },
+    "identity": {
+      "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+      "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+      "size": 3347
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json": {
+        "git_blob": "7031f1945d58e1250cb93bf593bdcc639229e5e0",
+        "sha256": "84d111890ce7afe02a7af33bb9a7137785d9358e8342114178b367711e922e9a",
+        "size": 3347
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/coord-installer-admission-policy.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/coord-mutex-disposition.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json",
+    "forward": {
+      "research/worker02/inc-0014/coord-mutex-disposition.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json"
+    },
+    "identity": {
+      "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+      "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+      "size": 1532
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json": {
+        "git_blob": "26cf39e9f258762418cb5222f8487da864aa1ea5",
+        "sha256": "ba4539443f4e2a33a164c248088d9dfd094a003f1fb6547aa7e2295b854899e2",
+        "size": 1532
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/coord-mutex-disposition.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/coord-zip-envelope-observations.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json",
+    "forward": {
+      "research/worker02/inc-0014/coord-zip-envelope-observations.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json"
+    },
+    "identity": {
+      "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+      "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+      "size": 2504
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json": {
+        "git_blob": "03b76567d94ea0039d85a9b23c854ce4e56d4713",
+        "sha256": "f87adb1345bc7f229d7e7a8e53aa78b87f76c23de849ce2755390608eaa9769d",
+        "size": 2504
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/coord-zip-envelope-observations.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/effective-msbuild.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json",
+    "forward": {
+      "research/worker02/inc-0014/effective-msbuild.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json"
+    },
+    "identity": {
+      "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+      "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+      "size": 22093
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json": {
+        "git_blob": "1990b48ad8e1ee60a911d106238aa57a66b857e3",
+        "sha256": "5318c00f3d78919988615d81629d85ebe642b0f339b1cfa54b98f8cf3414a18a",
+        "size": 22093
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/effective-msbuild.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/execution-scope.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json",
+    "forward": {
+      "research/worker02/inc-0014/execution-scope.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json"
+    },
+    "identity": {
+      "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+      "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+      "size": 2964
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json": {
+        "git_blob": "b8384217a4738ed310287a23e3a0f7c72ea80547",
+        "sha256": "7d81495f9271f0b9654680b9e83a7501540ed555e7df71949e9f2814b3737f57",
+        "size": 2964
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/execution-scope.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/final-checks.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json",
+    "forward": {
+      "research/worker02/inc-0014/final-checks.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json"
+    },
+    "identity": {
+      "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+      "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+      "size": 47626
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json": {
+        "git_blob": "965994c68dbbd52b1f27f9045f18bda715213c1d",
+        "sha256": "09aab407d7aaaab07c56852aee1307131b87f287af54dec6c88b6af86614f681",
+        "size": 47626
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/final-checks.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/fixture-measurements.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json",
+    "forward": {
+      "research/worker02/inc-0014/fixture-measurements.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json"
+    },
+    "identity": {
+      "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+      "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+      "size": 24365
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json": {
+        "git_blob": "512919b17d972ec31dd58f44cfe1ab165f74196a",
+        "sha256": "87401c32f90d0cc366b19af6aefa0595173aa0c803f6a042948f89f1a5548969",
+        "size": 24365
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/fixture-measurements.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/green/BridgeDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/green/BridgeDirected-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log"
+    },
+    "identity": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/green/BridgeDirected-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json",
+    "forward": {
+      "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json"
+    },
+    "identity": {
+      "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+      "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "size": 105
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log"
+    },
+    "identity": {
+      "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+      "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+      "size": 274
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log": {
+        "git_blob": "53105475bd17234a9fa4c0b93b318a928b48a8ff",
+        "sha256": "16511fccb0252893e66a2296744ef80916ffadc6c434770525b0e7fdd1e65e0e",
+        "size": 274
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+    "forward": {
+      "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json"
+    },
+    "identity": {
+      "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+      "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "size": 105
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/green/results.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json",
+    "forward": {
+      "research/worker02/inc-0014/green/results.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json"
+    },
+    "identity": {
+      "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+      "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+      "size": 72584
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json": {
+        "git_blob": "bf2ff768acfbcae862eaba75f0bc6db75c414e89",
+        "sha256": "d240431e8f93f0f7f07a739862fb27a8be298545719ced51a2e0f6d8ae4ecbfd",
+        "size": 72584
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/green/results.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/msbuild-results.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+    "forward": {
+      "research/worker02/inc-0014/msbuild-results.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json"
+    },
+    "identity": {
+      "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+      "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+      "size": 41303
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json": {
+        "git_blob": "3cd0ab2bc71addcf76dde213744f87452d3fe3b9",
+        "sha256": "612e848adedf83b1e1fd8ca276c5e6e8fccf86bde51f7cdfebdc04dfdbcf329d",
+        "size": 41303
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/msbuild-results.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/msbuild-version.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log",
+    "forward": {
+      "research/worker02/inc-0014/msbuild-version.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log"
+    },
+    "identity": {
+      "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+      "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+      "size": 59
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log": {
+        "git_blob": "964de9139b666fa8d2a5c2b3d04b956fc240cdef",
+        "sha256": "2d8b86c9f3c6a0ceb5df3f03ca97fe1c5d1787a0549504d10c8159814d025d9d",
+        "size": 59
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/msbuild-version.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/pe-differences.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json",
+    "forward": {
+      "research/worker02/inc-0014/pe-differences.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json"
+    },
+    "identity": {
+      "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+      "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+      "size": 4342
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json": {
+        "git_blob": "ed9b6c7150eb5a998e8686e6d5770911a9437ca2",
+        "sha256": "5390c8aa6306dcef8a3fecd3e01b693b3c2f2b4b49607b4d86885b16f874902b",
+        "size": 4342
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/pe-differences.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/policy-authority.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json",
+    "forward": {
+      "research/worker02/inc-0014/policy-authority.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json"
+    },
+    "identity": {
+      "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+      "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+      "size": 367
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json": {
+        "git_blob": "c37e233081b0fe102e9b52cc78d6cea34d8f2887",
+        "sha256": "6caafd8cdae3533230e9bc42817c1576076bb8b03f07c313972ced212f6668fe",
+        "size": 367
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/policy-authority.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/recovery.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json",
+    "forward": {
+      "research/worker02/inc-0014/recovery.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json"
+    },
+    "identity": {
+      "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+      "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+      "size": 478
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json": {
+        "git_blob": "92eb23e8ec5ecbb30a3adcfad34686c3e1172aed",
+        "sha256": "c2c4b5c3b70820bdea81af5e8cf34134a77e263ed6e87e51ec62eb0a218cb8cb",
+        "size": 478
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/recovery.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/red/BridgeDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/red/BridgeDirected-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log"
+    },
+    "identity": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/red/BridgeDirected-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json",
+    "forward": {
+      "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json"
+    },
+    "identity": {
+      "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+      "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "size": 105
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log"
+    },
+    "identity": {
+      "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+      "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+      "size": 657
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log": {
+        "git_blob": "4ad6d30899d085af3c9af728bd22e21ff3d41cae",
+        "sha256": "ee5cb371629a86107f9ffda4fc587c485a7bc7e1b8304c10e2ae1fef958c692b",
+        "size": 657
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+    "forward": {
+      "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json"
+    },
+    "identity": {
+      "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+      "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "size": 105
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/red/results.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json",
+    "forward": {
+      "research/worker02/inc-0014/red/results.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json"
+    },
+    "identity": {
+      "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+      "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+      "size": 49592
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json": {
+        "git_blob": "2609bf6faa25c9ee39c91955bcdbcbf9576c72a4",
+        "sha256": "2a56431c1c3bae6b86a24f8c9a3d4307372ead7177eea35d132f138a953f5749",
+        "size": 49592
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/red/results.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/refactor/BridgeDirected-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log"
+    },
+    "identity": {
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+    "forward": {
+      "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json"
+    },
+    "identity": {
+      "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+      "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "size": 105
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log",
+    "forward": {
+      "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log"
+    },
+    "identity": {
+      "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+      "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+      "size": 277
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log": {
+        "git_blob": "f6d8b018212194ec8dd23540f27182294518c63e",
+        "sha256": "4f5050947527ef17b8d0ee50e3b475ea1a1090333bf565ca6627b1ba6b6f6590",
+        "size": 277
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log"
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+    "forward": {
+      "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json"
+    },
+    "identity": {
+      "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+      "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+      "size": 105
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json": {
+        "git_blob": "4f1990883c211068d24d139e5339a4fcdb486c35",
+        "sha256": "80e8c7b58970e8d88f9e435007d90f28f707c9012eeb1dc4d5ad57800d7476be",
+        "size": 105
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/results.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json",
+    "forward": {
+      "research/worker02/inc-0014/refactor/results.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json"
+    },
+    "identity": {
+      "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+      "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+      "size": 76006
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json": {
+        "git_blob": "efee890a883389ad2da78970f2472e7a306cce32",
+        "sha256": "6a5cbbd2e437a81191435e65731ce5042eb31e5268e9955dda277802dc199728",
+        "size": 76006
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/refactor/results.json"
+  },
+  {
+    "case": "research/worker02/inc-0014/replay_msbuild.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py",
+    "forward": {
+      "research/worker02/inc-0014/replay_msbuild.py": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py"
+    },
+    "identity": {
+      "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+      "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+      "size": 3584
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py": {
+        "git_blob": "25da87448012e013561bf21b3920e4b998138283",
+        "sha256": "56e381ae32ef5234c177611a366efc68f6ed1a3eb1f289ad01449950f82fa236",
+        "size": 3584
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/replay_msbuild.py"
+  },
+  {
+    "case": "research/worker02/inc-0014/run_corrections.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py",
+    "forward": {
+      "research/worker02/inc-0014/run_corrections.py": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py"
+    },
+    "identity": {
+      "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+      "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+      "size": 22022
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py": {
+        "git_blob": "92822c1406f32f2c1e4929e5ee3b1ed7e5f90727",
+        "sha256": "e035905fe0e9e1b0766f31af15bb2a875781df07b69480a949228b5efd964669",
+        "size": 22022
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/run_corrections.py"
+  },
+  {
+    "case": "research/worker02/inc-0014/workspace-proposal.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json",
+    "forward": {
+      "research/worker02/inc-0014/workspace-proposal.json": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json"
+    },
+    "identity": {
+      "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+      "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+      "size": 2954
+    },
+    "inventory": {
+      ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json": {
+        "git_blob": "0bd3d564024bd850736a366448e4d2a43336b73f",
+        "sha256": "329e6466d29e75ecf963b5439f91988c10c748e27d90a858bb32342c5a409f4c",
+        "size": 2954
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0014/workspace-proposal.json"
+  },
+  {
+    "case": "missing",
+    "expected": "missing_destination",
+    "forward": {
+      "research/worker02/inc-0003/prepare_directed.py": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py"
+    },
+    "identity": {
+      "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+      "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+      "size": 2953
+    },
+    "inventory": {},
+    "kind": "identity",
+    "source": "research/worker02/inc-0003/prepare_directed.py"
+  },
+  {
+    "case": "collision",
+    "expected": "collision",
+    "forward": {
+      "other": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+      "research/worker02/inc-0003/prepare_directed.py": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py"
+    },
+    "identity": {
+      "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+      "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+      "size": 2953
+    },
+    "inventory": {
+      ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0003/prepare_directed.py"
+  },
+  {
+    "case": "hash",
+    "expected": "identity_mismatch",
+    "forward": {
+      "research/worker02/inc-0003/prepare_directed.py": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py"
+    },
+    "identity": {
+      "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+      "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+      "size": 2953
+    },
+    "inventory": {
+      ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "incorrect",
+        "size": 2953
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0003/prepare_directed.py"
+  },
+  {
+    "case": "obsolete",
+    "expected": "obsolete_or_unsafe_path",
+    "forward": {
+      "research/worker02/inc-0003/prepare_directed.py": "research/worker02/inc-0003/prepare_directed.py"
+    },
+    "identity": {
+      "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+      "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+      "size": 2953
+    },
+    "inventory": {
+      "research/worker02/inc-0003/prepare_directed.py": {
+        "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+        "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+        "size": 2953
+      }
+    },
+    "kind": "identity",
+    "source": "research/worker02/inc-0003/prepare_directed.py"
+  },
+  {
+    "case": "unknown",
+    "expected": "unknown_source",
+    "forward": {},
+    "identity": {
+      "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+      "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+      "size": 2953
+    },
+    "inventory": {},
+    "kind": "identity",
+    "source": "research/worker02/inc-0003/prepare_directed.py"
+  }
+]

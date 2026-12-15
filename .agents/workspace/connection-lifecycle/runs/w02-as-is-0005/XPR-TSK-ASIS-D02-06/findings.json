@@ -1,0 +1,34 @@
+{
+  "previously_relocated": 60,
+  "private_not_admitted": 132,
+  "replanning": {
+    "historical_patch_records_reclassified": 62,
+    "initial_counts": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 40,
+      "RETAINED_BY_BLD07": 2
+    },
+    "method": "Separar parches históricos fijados por revisión de dependencias activas; conservar referencias."
+  },
+  "retained_historical": 43,
+  "specific_limitations": [
+    "Se conserva parent_evidence histórico en el resultado; sólo se corrige la lectura activa.",
+    "Dos fuentes C# retenidas; no se ejecuta prepare ni se generan fuentes.",
+    "Import transitivo de resource_contract y callbacks retenidos; no se ejecuta unittest."
+  ],
+  "summary": {
+    "consumer_changes": 3,
+    "dispositions": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 40,
+      "RETAINED_BY_BLD07": 2
+    },
+    "documentation": 10,
+    "lab_tree": "14e2b4cd1e54965d5fae296d9b903e6fd850cff7",
+    "manifest_entries": 20,
+    "patch_sha256": "87a1376c00ce2468cdb7d7ac22ad073df86381feef3573bf62f1000429b9a4a2",
+    "reclassified": 62,
+    "relationships": 714,
+    "routes": 42,
+    "tests": 55,
+    "unique_consumers": 70
+  }
+}

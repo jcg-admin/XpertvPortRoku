@@ -101,3 +101,11 @@ Cualificación discriminante XPR-TSK-ASIS-Q03-04
 La comparación de catálogos sobre baseline auténtico y candidato recuperado produce las mismas filas observadas y discrepancias. Se verificaron controles negativos de cardinalidad igual y contenido distinto, desplazamiento y ambigüedad. Cuatro casos de un modelo puro legacy conservan precedencia de rechazo sin exportaciones ni ejecución de contratos completos.
 
 Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/evidence.json``. Adjudicación pendiente.
+
+
+Custodia de evidencia histórica de calidad
+------------------------------------------
+
+Se propone reubicar ocho rutas de calidad mediante renombres exactos. Los registros históricos conservan revisión, identidad y significado; las referencias a los resultados no implican una ejecución nueva. Los módulos sucesores reproducen con igualdad binaria los informes de clasificación de catálogos y procedencia de líneas sobre las revisiones exactas de ASIS-0003. Los oráculos y cuatro discrepancias se conservan; no se regeneran catálogos ni se acredita equivalencia funcional.
+
+Evidencia candidata: ``.agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/migration_inventory.json`` y ``.agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/consumer_resolution.json``. Adjudicación pendiente.

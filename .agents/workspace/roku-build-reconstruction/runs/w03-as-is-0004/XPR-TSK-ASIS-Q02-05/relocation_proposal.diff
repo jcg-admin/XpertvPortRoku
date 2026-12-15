@@ -1,0 +1,48 @@
+diff --git a/research/runs/worker-03/inc-0001/baseline-verification.json b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/baseline-verification.json
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/baseline-verification.json
+diff --git a/research/runs/worker-03/inc-0001/check_historical_zip.py b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/check_historical_zip.py
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/check_historical_zip.py
+diff --git a/research/runs/worker-03/inc-0001/historical-diagnostic.err b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/historical-diagnostic.err
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err
+diff --git a/research/runs/worker-03/inc-0001/historical-diagnostic.json b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/historical-diagnostic.json
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json
+diff --git a/research/runs/worker-03/inc-0001/historical-optimized.err b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/historical-optimized.err
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err
+diff --git a/research/runs/worker-03/inc-0001/historical-optimized.json b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/historical-optimized.json
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json
+diff --git a/research/runs/worker-03/inc-0001/recover-build.log b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/recover-build.log
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-build.log
+diff --git a/research/runs/worker-03/inc-0001/recover-diagnostic.log b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/recover-diagnostic.log
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-diagnostic.log
+diff --git a/research/runs/worker-03/inc-0001/recover-optimized.log b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/recover-optimized.log
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-optimized.log
+diff --git a/research/runs/worker-03/inc-0001/recover-red.log b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/recover-red.log
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-red.log
+diff --git a/research/runs/worker-03/inc-0001/recover-tests.log b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/recover-tests.log
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/recover-tests.log
+diff --git a/research/runs/worker-03/inc-0001/test_recover.py b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/test_recover.py
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/test_recover.py

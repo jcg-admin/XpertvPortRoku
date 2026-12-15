@@ -1,0 +1,57 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-05",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0004",
+  "private_parent": {
+    "reference": "worker-03-as-is-0003-private-candidate",
+    "head": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+    "tree": "735ee42ba7cc7c5ab07a17abe7c3ed71e1662a92"
+  },
+  "reference": {
+    "head": "03789bf00507758be0c8cf94eb0709434363c72f",
+    "tree": "de6427403a47be37823abce09a7cc51f0b73e4bb"
+  },
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "workflow": {
+    "control": "XPR-COORD-SCHEMA-WORKFLOW-0001",
+    "schema_version": "0.2.0",
+    "schema_sha256": "40709efd7301cdf0a269bc214671f4abbaa384a224e44debfcf68705d0e9d7b0",
+    "serialized_workflow_version": "0.1.0",
+    "definition_workflow_version": "0.1.1",
+    "workflow_sha256": "ed453d8419b14b6a096142298b8839b5c0260ab03dc4dfb26e6d66bd59f66ab9",
+    "disposition": "open; preserve both identities"
+  },
+  "scope": "AS_IS_EXACT_RELOCATION_AND_BOUNDED_SUCCESSOR_QUALIFICATION",
+  "preflight": "PASS before migration and bounded tests",
+  "migration_count": 12,
+  "proposal_sha256": "b9b4efd4b1a7d24e869399c921e9c783f36bb661adb824591188c736a1dc90dd",
+  "relocation_lab_tree": "8e251d371ddb05fdf152c5e850753db24b7f581d",
+  "combined_relocation_tree": "ba09827296f3a2a39f9c665e14f02fc5758c3a47",
+  "behavior": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/behavior_preservation.json",
+  "consumer_count": 56,
+  "blockers": [
+    "BLD07 admission pending; private custody only",
+    "Consumer reference adjudication pending; historical scripts with path-dependent roots not executed or modified",
+    "X02 transfer remains Coordination only; no tool or artifact execution",
+    "Five historical identities not located in previously examined scope"
+  ],
+  "negative_controls": [
+    {
+      "control": "collision",
+      "result": "PASS",
+      "reason": "destination_collision"
+    },
+    {
+      "control": "loss",
+      "result": "PASS",
+      "reason": "missing_or_extra_destination"
+    },
+    {
+      "control": "identity",
+      "result": "PASS",
+      "reason": "identity_mismatch"
+    }
+  ],
+  "runtime": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "no_authority_change": true
+}

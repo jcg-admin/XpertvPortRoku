@@ -1,0 +1,234 @@
+{
+  "actual_lab_static_checks": [
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+      "locator_static_verified": true,
+      "retained": true,
+      "target": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+      "locator_static_verified": true,
+      "retained": true,
+      "target": "research/worker02/inc-0012/NativeEntryProbe.cs"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json"
+    }
+  ],
+  "changes": [
+    {
+      "consumer": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+          "identity": {
+            "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+            "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+            "size": 473595
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/runs/worker02/inc-0001/method_contracts.json"
+        }
+      ],
+      "lab_path": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py",
+      "limitation": "Se conserva parent_evidence histórico en el resultado; sólo se corrige la lectura activa.",
+      "postimage": {
+        "git_blob": "664bc1f697cc47535d45ece0c70e14ada04341ef",
+        "sha256": "5553b709771e56c35d6ddfc104644743f9b5ac4c94314097f64d98dfdbc3cc1c",
+        "size": 6946
+      },
+      "preimage": {
+        "git_blob": "932a76bb665c6f49ef9840508c0176a830908a7a",
+        "sha256": "6da4504bed37cbdee5a5e957be9ee159e3bbe8f5652f1c6233e5299a0c96f75b",
+        "size": 6813
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    },
+    {
+      "consumer": "research/worker02/inc-0012/prepare_callbacks.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+          "identity": {
+            "git_blob": "a93be7a766d96665854a7ed004cf43eb4a397589",
+            "sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+            "size": 1587
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0011/prepare_listener.py"
+        },
+        {
+          "destination": "research/worker02/inc-0012/NativeCallbackProbe.cs",
+          "identity": {
+            "git_blob": "a52da980ae4cd1b73afb462f0f661c9e23675fa6",
+            "sha256": "256504c4397b53760544c3030d3b343746a936865e9776c7c80f51f6869f8062",
+            "size": 7194
+          },
+          "literal_path_or_parent_present": true,
+          "retained": true,
+          "source": "research/worker02/inc-0012/NativeCallbackProbe.cs"
+        },
+        {
+          "destination": "research/worker02/inc-0012/NativeEntryProbe.cs",
+          "identity": {
+            "git_blob": "f926d6e987e390916ffbc21f9f7ecbe37a8dd01a",
+            "sha256": "e4363deb98e332202a8b9d8ebc8a50037bbe3a3349309d08244fb7e98695f9ed",
+            "size": 2031
+          },
+          "literal_path_or_parent_present": true,
+          "retained": true,
+          "source": "research/worker02/inc-0012/NativeEntryProbe.cs"
+        }
+      ],
+      "lab_path": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+      "limitation": "Dos fuentes C# retenidas; no se ejecuta prepare ni se generan fuentes.",
+      "postimage": {
+        "git_blob": "1a6900942bcd74d024d6c91b4fba894c6d779267",
+        "sha256": "42691fc35ccb0853d5fb253f9fe36d4da2c9f3ce24efd46256f9fd9d3bbdb7a1",
+        "size": 3375
+      },
+      "preimage": {
+        "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+        "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+        "size": 3175
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    },
+    {
+      "consumer": "research/worker02/inc-0012/test_callback_preparation.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+          "identity": {
+            "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+            "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+            "size": 3198
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0011/output_contract.py"
+        },
+        {
+          "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+          "identity": {
+            "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+            "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+            "size": 8823
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0010/resource_contract.py"
+        },
+        {
+          "destination": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+          "identity": {
+            "git_blob": "55cd065bc4ed5a0369f2a98d433b22c7c720db66",
+            "sha256": "a790a8afc2cc331c9c95fb855503a96f1d1fb7a18a9291a44ffaea17aa307ae9",
+            "size": 3175
+          },
+          "literal_path_or_parent_present": false,
+          "retained": false,
+          "same_directory_module_import": true,
+          "source": "research/worker02/inc-0012/prepare_callbacks.py"
+        },
+        {
+          "destination": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+          "identity": {
+            "git_blob": "db8dd9d5c76a753425e8a44f5de4b3d315c2cf72",
+            "sha256": "844f74820dd7b2868d83497f0cce0adcbb717524384326165466998e32383cec",
+            "size": 473595
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/runs/worker02/inc-0001/method_contracts.json"
+        },
+        {
+          "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json",
+          "identity": {
+            "git_blob": "794178d693b4579b6f5afc429f39d8f435e02571",
+            "sha256": "23f0d27aa9832a23ee61c44129404e378377a2f774891dd5cc39b68b6304a107",
+            "size": 7997
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0011/method-gap-addendum.json"
+        }
+      ],
+      "lab_path": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+      "limitation": "Import explícito de resource_contract y output_contract; módulos históricos y colisiones de caché no ejecutados; callbacks retenidos.",
+      "postimage": {
+        "git_blob": "6ebb79d8710af05c8097bee17a24efa130ad47ea",
+        "sha256": "6d78156b8cd7bc87c1a70854c4cc43caba35f46520c44e7225cf630e54dc2340",
+        "size": 3504
+      },
+      "preimage": {
+        "git_blob": "ea139b92c3181cbfdf4046b152e703d13b4b4443",
+        "sha256": "487a6dc2b1dc01810269685d2488ff15693474d362bbeb4d5d210ce332b18640",
+        "size": 3056
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    }
+  ],
+  "controls_sha256": "9ddd3b46913a3956490681f965a067665a6f7935473afea916a5e991e8010d43",
+  "limitations": [
+    "No se importaron o ejecutaron consumidores originales ni propuestas.",
+    "Los imports y dependencias dinámicas requieren autorización y cierre independientes.",
+    "Los localizadores explícitos y la raíz se comprobaron sobre inventario y fixtures puros."
+  ],
+  "replay_tree": "14e2b4cd1e54965d5fae296d9b903e6fd850cff7",
+  "root_marker_verified_on_actual_lab": true,
+  "scope_note": "Las pruebas puras validan el criterio de resolución; no ejecutan las expresiones de los consumidores ni acreditan las mismas excepciones o efectos.",
+  "source_tree": "ec1476352ef0406700504ce0091e53a9ad41de12",
+  "tests": 55
+}

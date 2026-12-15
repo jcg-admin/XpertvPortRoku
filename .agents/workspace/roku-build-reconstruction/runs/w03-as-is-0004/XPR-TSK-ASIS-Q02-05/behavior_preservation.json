@@ -1,0 +1,35 @@
+{
+  "historical_records": 10,
+  "distinct_identities": 5,
+  "documents_verified": 8,
+  "identities_exact": true,
+  "fixture_tests": 5,
+  "fixture_failures": 0,
+  "previous_search_scope_preserved": {
+    "members": 797,
+    "declared_bytes": 32422710,
+    "max_members": 10000,
+    "max_bytes": 268435456,
+    "max_archive_levels": 2,
+    "exhausted": false
+  },
+  "previous_search_omissions": [
+    {
+      "locator": "/mnt/data/xpr-w03-active-inputs/XpertvPortRoku.7z",
+      "reason": "prior 7z direct scan preserved; nested content not scanned with standard library"
+    },
+    {
+      "locator": "/mnt/data/xpr-w03-asis-0002-library-recovery/xpr-worker-03-asis-0002-private-candidate-delta.tar.xz!./dispatch/ASIS-0001/XPR-COORD-W03-ASIS-0001-context.zip!acquisition/xpr-x02-docs-acquisition-kit.zip",
+      "reason": "depth limit (two archive levels)"
+    }
+  ],
+  "new_historical_search": false,
+  "limits": "Five identities not located in examined scope; no search or execution of historical originals.",
+  "final_source_review": "Bounded replay after style corrections; original and interim logs retained in delivery.",
+  "logs": [
+    {
+      "path": ".agents/workspace/roku-build-reconstruction/runs/w03-as-is-0004/XPR-TSK-ASIS-Q02-05/identity-fixtures.log",
+      "sha256": "66adffccabc7d3e53a65220df9891b481d14bca498826d139ca4d5e29e45f345"
+    }
+  ]
+}

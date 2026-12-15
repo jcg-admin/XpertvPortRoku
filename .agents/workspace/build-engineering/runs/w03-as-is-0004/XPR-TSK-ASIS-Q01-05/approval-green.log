@@ -1,0 +1,15 @@
+test_ambiguous_document (__main__.ApprovalProvenanceTests.test_ambiguous_document)
+Rechaza la interpretación de claves duplicadas. ... ok
+test_matching_identity (__main__.ApprovalProvenanceTests.test_matching_identity)
+Acepta únicamente la identidad correspondiente del modelo. ... ok
+test_missing_independent_digest (__main__.ApprovalProvenanceTests.test_missing_independent_digest)
+Rechaza una identidad esperada ausente. ... ok
+test_substituted_approval (__main__.ApprovalProvenanceTests.test_substituted_approval)
+Rechaza los bytes sustituidos con el mismo inventario. ... ok
+test_wrong_inventory (__main__.ApprovalProvenanceTests.test_wrong_inventory)
+Rechaza otra vinculación de inventario. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

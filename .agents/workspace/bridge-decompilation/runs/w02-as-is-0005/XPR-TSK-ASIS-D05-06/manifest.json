@@ -1,0 +1,106 @@
+{
+  "base_revision": "c61da7577bc4dbee643cd61b6392279f06f3f1f9",
+  "entries": [
+    {
+      "path": "admission_readiness.json",
+      "sha256": "3a970f94072c2862f3787616014ed21f4c47bcabe39e9e3ca8410b71cee067dd",
+      "size": 15738
+    },
+    {
+      "path": "behavior_preservation.json",
+      "sha256": "0cf276904b412b1dbc134972aaac09855a53bc5a149d59cb6fdd41b63e57f56d",
+      "size": 283
+    },
+    {
+      "path": "check_consumer_resolution.py",
+      "sha256": "528ce6d39713431c1d06435e4e5d1f2a6f8ac9368c5b676b7e05440c8b6a5b8b",
+      "size": 1219
+    },
+    {
+      "path": "code_quality_review.json",
+      "sha256": "03391618e20d73bfcf19282675ee343b9efb2e9582e00b46f651f2202f4acdf4",
+      "size": 945
+    },
+    {
+      "path": "consumer_change_proposal.diff",
+      "sha256": "b9c75765cb1da0bdf89f12d29b52bb83820bdb4ed74c8c6fd0db97da01fa23e8",
+      "size": 2309
+    },
+    {
+      "path": "consumer_controls.json",
+      "sha256": "feb039ad8beb2adb1dad98e87d976dc1a4245ad582e61edf4848787390da8421",
+      "size": 6685
+    },
+    {
+      "path": "consumer_fixtures.json",
+      "sha256": "1be0dec673d3616b3e159782a048c31a877be52718140bde0dad1ca1ecb180d5",
+      "size": 20803
+    },
+    {
+      "path": "consumer_identity_resolution.py",
+      "sha256": "292305a792b673424fba577254f0f393e8910ccb30dbdfb47b166741ac4f7aab",
+      "size": 1056
+    },
+    {
+      "path": "consumer_qualification.json",
+      "sha256": "d5b0d1846d6347307e7740868904bed9b24f2a8994b928f7eee52806be047611",
+      "size": 3896
+    },
+    {
+      "path": "consumer_resolution.json",
+      "sha256": "2f05c9d9c52856910179e7420f47c8b1737a3c6a1024df3d256f2a2c532fd89d",
+      "size": 137352
+    },
+    {
+      "path": "documentation-impact.json",
+      "sha256": "19b391b22c4371150b8d97fd5e55eacb24e05b0a9430f0d00e150bd4863ccb39",
+      "size": 2880
+    },
+    {
+      "path": "documentation_proposal.diff",
+      "sha256": "7ff3103d63cbcf52164cfce3dc89ea5730f4ad8e7f1804752ba104139f6c6917",
+      "size": 747
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "6613ba799e12aa5a972e9bb32ea10449ff9072d287458ccd462d548ce6341423",
+      "size": 1224
+    },
+    {
+      "path": "execution-state.json",
+      "sha256": "1d9dee1ac6266dbefe6a8150d9663102ceee41196ba07dd9f1e167b4de5b73ef",
+      "size": 1499
+    },
+    {
+      "path": "findings.json",
+      "sha256": "adefaa66a50998a7f9fbb9c5f154805de6d64e49300acb2fdc8c1cb2424eae24",
+      "size": 971
+    },
+    {
+      "path": "manifest_relocation_proposal.json",
+      "sha256": "5036851b23815a2ba4e4714d054dce4a882d9eb2d7c9643ebea9d6f53e402c3e",
+      "size": 13495
+    },
+    {
+      "path": "migration_inventory.json",
+      "sha256": "b6a53aa1393004830078ab2b4760f7cf9d0af50795faa2887ccdf7c7fafa0c2c",
+      "size": 21123
+    },
+    {
+      "path": "qualification.rst",
+      "sha256": "3711198f2053c9e3c89a243b743d373f7a41d8acb41f852b203408a0af14a14b",
+      "size": 223
+    },
+    {
+      "path": "relocation_verification.json",
+      "sha256": "12b0b3801422a1e69875892e5cd9bbef53f45fcc3c1833e47916ed99f7cdaea1",
+      "size": 430
+    },
+    {
+      "path": "source_traceability.json",
+      "sha256": "d7ac543b5c0138df34039c84cd5ca4686d18b22c27cddc0cbfc12967db539215",
+      "size": 10232
+    }
+  ],
+  "task": "XPR-TSK-ASIS-D05-06"
+}

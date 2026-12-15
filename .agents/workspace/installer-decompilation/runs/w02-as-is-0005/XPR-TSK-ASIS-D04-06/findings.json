@@ -1,0 +1,33 @@
+{
+  "previously_relocated": 60,
+  "private_not_admitted": 132,
+  "replanning": {
+    "historical_patch_records_reclassified": 59,
+    "initial_counts": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 59,
+      "RETAINED_BY_BLD07": 9
+    },
+    "method": "Separar parches históricos fijados por revisión de dependencias activas; conservar referencias."
+  },
+  "retained_historical": 43,
+  "specific_limitations": [
+    "Generación Installer reservada; sin proveedor ni OTA."
+  ],
+  "summary": {
+    "consumer_changes": 1,
+    "dispositions": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 49,
+      "READY_FOR_FUTURE_ADJUDICATION": 10,
+      "RETAINED_BY_BLD07": 9
+    },
+    "documentation": 11,
+    "lab_tree": "6bfda655c7999a7752330070191d8d8e886f7e0f",
+    "manifest_entries": 20,
+    "patch_sha256": "02b354e888f0a9f4e19a97cbf37e94d19caa13b6827901ecd9fd3059cfaf955f",
+    "reclassified": 59,
+    "relationships": 973,
+    "routes": 68,
+    "tests": 67,
+    "unique_consumers": 54
+  }
+}

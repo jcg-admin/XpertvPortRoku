@@ -1,0 +1,74 @@
+diff --git a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py
+index c3823ab..0777e80 100644
+--- a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py
++++ b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/check_package_layout.py
+@@ -7,7 +7,10 @@ import re
+ import stat
+ import zipfile
+ 
+-ROOT = Path(__file__).resolve().parents[3]
++ROOT = next(
++    parent for parent in Path(__file__).resolve().parents
++    if (parent / ".git").exists()
++)
+ 
+ 
+ def inspect(path):
+diff --git a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py
+index 63c1a8b..03de772 100644
+--- a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py
++++ b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0006/extend_directed.py
+@@ -8,6 +8,10 @@ from pathlib import Path
+ import re
+ 
+ HERE = Path(__file__).resolve().parent
++ROOT = next(
++    parent for parent in Path(__file__).resolve().parents
++    if (parent / ".git").exists()
++)
+ 
+ 
+ def sha(data):
+@@ -17,13 +21,19 @@ def sha(data):
+ def generate(output, corpus):
+     raw_corpus = corpus.read_bytes()
+     assert sha(raw_corpus) == '23ed1e98338c14338e7b0359bed555c68a7663306da8422a0a547b343f3e61b8'
+-    old = HERE.parent/'inc-0003/prepare_directed.py'
++    old = ROOT / (
++        '.agents/workspace/connection-lifecycle/runs/'
++        'bridge-contracts-inc-0003/prepare_directed.py'
++    )
+     spec = importlib.util.spec_from_file_location('prior_directed', old)
+     mod = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(mod)
+     result = mod.generate(output)
+     source = json.loads(raw_corpus)['canonicalization'][0]['raw_json']
+-    cases = json.loads((HERE.parent/'inc-0005/lexical-vectors.json').read_text())['cases']
++    cases = json.loads((ROOT / (
++        '.agents/workspace/connection-lifecycle/runs/'
++        'bridge-contracts-inc-0005/lexical-vectors.json'
++    )).read_text())['cases']
+     inputs = []
+     for c in cases:
+         value = re.sub(r'("startSec"\s*:\s*)0(?=\s*[,}])',lambda m:m[1]+c['token'],source,count=1)
+diff --git a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py
+index 84f547e..d967a02 100644
+--- a/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py
++++ b/.agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py
+@@ -9,8 +9,14 @@ import sys
+ import zipfile
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).resolve().parents[3]
+-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++ROOT = next(
++    parent for parent in Path(__file__).resolve().parents
++    if (parent / ".git").exists()
++)
++sys.path.insert(0, str(ROOT / (
++        '.agents/workspace/bridge-decompilation/runs/'
++        'desktop-historical-root'
++    )))
+ from inspect_pe import ManagedImage
+ 
+ BASE = '1c03939ffd9e06398843fd80c1218ef7a98b277f'

@@ -1,0 +1,514 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-05",
+  "inventory_control": "XPR-COORD-RESEARCH-MIGRATION-0002",
+  "rows": [
+    {
+      "source": "research/runs/worker-03/inc-0001/environment.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "e5f8414af32157f59110bd989e80cd3883296697",
+        "size_bytes": 774,
+        "sha256": "014080a189357921efb415502032b72991b90a47b0ad81215814fb47ba5ea6e7"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "e5f8414af32157f59110bd989e80cd3883296697",
+        "size_bytes": 774,
+        "sha256": "014080a189357921efb415502032b72991b90a47b0ad81215814fb47ba5ea6e7"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/network-probe.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "6ad6cd2dcf8cdc3e8e96957b6d30df23836388b1",
+        "size_bytes": 623,
+        "sha256": "39262421e5424ca0fb8ae4c67435e325389a2a7c84f4b8d08dca5ffc62742542"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "6ad6cd2dcf8cdc3e8e96957b6d30df23836388b1",
+        "size_bytes": 623,
+        "sha256": "39262421e5424ca0fb8ae4c67435e325389a2a7c84f4b8d08dca5ffc62742542"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provision.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "ba55fb6101f8ee5b8d15679d55254480a3356098",
+        "size_bytes": 13,
+        "sha256": "a331ef3923565f0f00b428fe8d7bba4a13f55b25a233b054540cde8678683432"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "ba55fb6101f8ee5b8d15679d55254480a3356098",
+        "size_bytes": 13,
+        "sha256": "a331ef3923565f0f00b428fe8d7bba4a13f55b25a233b054540cde8678683432"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provisioning.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "9bfb0a378502d1e7889ddcc1721736f111f03738",
+        "size_bytes": 3278,
+        "sha256": "da00ac4094205dea7e8f092314baead944396291278a4ed9c805034de012ada1"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "not_authorized",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "9bfb0a378502d1e7889ddcc1721736f111f03738",
+        "size_bytes": 3278,
+        "sha256": "da00ac4094205dea7e8f092314baead944396291278a4ed9c805034de012ada1"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "0a09a33967016c50f811a6c8b114fb7df7e4d597",
+        "size_bytes": 175,
+        "sha256": "a71d3001f978d371641bceb09cf62d77ac36102b3205471c70da860611514b27"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "0a09a33967016c50f811a6c8b114fb7df7e4d597",
+        "size_bytes": 175,
+        "sha256": "a71d3001f978d371641bceb09cf62d77ac36102b3205471c70da860611514b27"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "bedc2a9c6ce9a881f084bad4648b457f87e8ef00",
+        "size_bytes": 177,
+        "sha256": "f60e6b621ec392329f511ff650daadb85c4aeb743e37980951fdd33ea8ea534e"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "bedc2a9c6ce9a881f084bad4648b457f87e8ef00",
+        "size_bytes": 177,
+        "sha256": "f60e6b621ec392329f511ff650daadb85c4aeb743e37980951fdd33ea8ea534e"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-online.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "ee9dbb4b91a5fb6c069d32bb831d7a1b3c8437ed",
+        "size_bytes": 540,
+        "sha256": "b1211599f6f44029d531715f5a64b06b1e640017b6ab5e0256a4ad8582df075b"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "ee9dbb4b91a5fb6c069d32bb831d7a1b3c8437ed",
+        "size_bytes": 540,
+        "sha256": "b1211599f6f44029d531715f5a64b06b1e640017b6ab5e0256a4ad8582df075b"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "5a75dd39f67a5e991062d15b657912eb16ba7457",
+        "size_bytes": 157258,
+        "sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "5a75dd39f67a5e991062d15b657912eb16ba7457",
+        "size_bytes": 157258,
+        "sha256": "166094ff310abd8f7852468d04152e073d62a26412e499d5c8d5d037711585e0"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "0c8ccad23c11a44cf04a91828e7da7dcfd05dde0",
+        "size_bytes": 2171,
+        "sha256": "d1359c492943e1809ab47220b5e9e504427ce3f55a60cede5941c412bbb03f0a"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "not_authorized",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "0c8ccad23c11a44cf04a91828e7da7dcfd05dde0",
+        "size_bytes": 2171,
+        "sha256": "d1359c492943e1809ab47220b5e9e504427ce3f55a60cede5941c412bbb03f0a"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "7cf82b527cdda618ca694c139c95025518720c9f",
+        "size_bytes": 3085,
+        "sha256": "dd2af18ff209c745f45ef4ec8783623c4c7b805e78b5230ecae46bbaf170b723"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "7cf82b527cdda618ca694c139c95025518720c9f",
+        "size_bytes": 3085,
+        "sha256": "dd2af18ff209c745f45ef4ec8783623c4c7b805e78b5230ecae46bbaf170b723"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+        "size_bytes": 2,
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "0cfbf08886fca9a91cb753ec8734c84fcbe52c9f",
+        "size_bytes": 2,
+        "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "bd4e6a3a2c4502e54bce3a186460c5b87aced2f2",
+        "size_bytes": 33662,
+        "sha256": "e9f128a4f57e0c55b3f9fbbdd77078a678d04b53790694b50833e06547577431"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "bd4e6a3a2c4502e54bce3a186460c5b87aced2f2",
+        "size_bytes": 33662,
+        "sha256": "e9f128a4f57e0c55b3f9fbbdd77078a678d04b53790694b50833e06547577431"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "825319ed6e9ce92eb4640a8145135f85acf01954",
+        "size_bytes": 5596,
+        "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "not_authorized",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "825319ed6e9ce92eb4640a8145135f85acf01954",
+        "size_bytes": 5596,
+        "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "0efb4a35f0fee99135f1963850852090056c0d39",
+        "size_bytes": 7189,
+        "sha256": "b4270d86b45ea1c7e658929a538bef1c1ebc36a29a370eb95e5a9652df0fc220"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "not_authorized",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "0efb4a35f0fee99135f1963850852090056c0d39",
+        "size_bytes": 7189,
+        "sha256": "b4270d86b45ea1c7e658929a538bef1c1ebc36a29a370eb95e5a9652df0fc220"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "1d26b5f8ccbb021cf5953151657db6780c22a014",
+        "size_bytes": 3855,
+        "sha256": "cb2bfea43a56dd483ceeb1d025c01e27a18342c6ec853d0f42453852b18b3594"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "not_authorized",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "1d26b5f8ccbb021cf5953151657db6780c22a014",
+        "size_bytes": 3855,
+        "sha256": "cb2bfea43a56dd483ceeb1d025c01e27a18342c6ec853d0f42453852b18b3594"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "0ec2f82847a6c1d92d36329c2ee709fd398dccc7",
+        "size_bytes": 662,
+        "sha256": "51fb81b199b5dad695e2dab5fc4c35f3bed53e56f7000130ef7d165cd01eb623"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "0ec2f82847a6c1d92d36329c2ee709fd398dccc7",
+        "size_bytes": 662,
+        "sha256": "51fb81b199b5dad695e2dab5fc4c35f3bed53e56f7000130ef7d165cd01eb623"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "32609b0182b6e17222e9ad04720c8c326ad8e335",
+        "size_bytes": 4709,
+        "sha256": "db382883480d4268b02236b3744f4089ef70afcce4b64bd8032c18d4864f1450"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "32609b0182b6e17222e9ad04720c8c326ad8e335",
+        "size_bytes": 4709,
+        "sha256": "db382883480d4268b02236b3744f4089ef70afcce4b64bd8032c18d4864f1450"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "0a7f0df23d334fbd9de77601a6f0cf58f64fed46",
+        "size_bytes": 3471,
+        "sha256": "ea9944638a2005f3e0fa00f6e255598d9a6c3ae8377c5ba1922891bea675db7e"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "not_authorized",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "0a7f0df23d334fbd9de77601a6f0cf58f64fed46",
+        "size_bytes": 3471,
+        "sha256": "ea9944638a2005f3e0fa00f6e255598d9a6c3ae8377c5ba1922891bea675db7e"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "a20061a27390514a22431663f883bf2dede42a56",
+        "size_bytes": 2042,
+        "sha256": "3be0dbcd16858fbb42266cc8155af4709ac0cd1c8bed3992265b2fa0ba37fd2e"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "a20061a27390514a22431663f883bf2dede42a56",
+        "size_bytes": 2042,
+        "sha256": "3be0dbcd16858fbb42266cc8155af4709ac0cd1c8bed3992265b2fa0ba37fd2e"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "84ea8898ed8e21b2fa1ba7b1aae380b426f13313",
+        "size_bytes": 2681,
+        "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "not_authorized",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "84ea8898ed8e21b2fa1ba7b1aae380b426f13313",
+        "size_bytes": 2681,
+        "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "3841a10e471064c87f709fd16197398a128a2fca",
+        "size_bytes": 832,
+        "sha256": "3074eb853f075cf20c87dc4d29aa134c38747f8afaba9d92126ce435623dbbdc"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "3841a10e471064c87f709fd16197398a128a2fca",
+        "size_bytes": 832,
+        "sha256": "3074eb853f075cf20c87dc4d29aa134c38747f8afaba9d92126ce435623dbbdc"
+      }
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json",
+      "source_identity": {
+        "mode": "100644",
+        "blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "size_bytes": 1498,
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542"
+      },
+      "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "private_revision": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+      "unit": "Q01",
+      "purpose": "historical provisioning and X02 admission evidence",
+      "disposition": "EXACT_RELOCATION_LAB_ONLY",
+      "runtime_qualification": "historical_record_only",
+      "original_retained": true,
+      "destination_identity": {
+        "mode": "100644",
+        "blob": "42f4b9707a75e5f2bfd74b4d26a08c845b3846a9",
+        "size_bytes": 1498,
+        "sha256": "af74779913b47672761ab3e42594e6f7d98701064cc49145b5960a3fc8bed542"
+      }
+    }
+  ],
+  "excluded_already_relocated": 507,
+  "excluded_private_only": 42
+}

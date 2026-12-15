@@ -1,0 +1,16 @@
+diff --git a/research/runs/worker-03/inc-0001/historical-diagnostic.err b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/historical-diagnostic.err
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.err
+diff --git a/research/runs/worker-03/inc-0001/historical-diagnostic.json b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/historical-diagnostic.json
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-diagnostic.json
+diff --git a/research/runs/worker-03/inc-0001/historical-optimized.err b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/historical-optimized.err
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.err
+diff --git a/research/runs/worker-03/inc-0001/historical-optimized.json b/.agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json
+similarity index 100%
+rename from research/runs/worker-03/inc-0001/historical-optimized.json
+rename to .agents/workspace/roku-build-reconstruction/runs/historical-build-baseline/historical-optimized.json

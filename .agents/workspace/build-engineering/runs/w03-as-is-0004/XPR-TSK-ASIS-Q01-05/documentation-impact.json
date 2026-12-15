@@ -1,0 +1,90 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-05",
+  "reference": {
+    "head": "03789bf00507758be0c8cf94eb0709434363c72f",
+    "tree": "de6427403a47be37823abce09a7cc51f0b73e4bb"
+  },
+  "impacts": [
+    {
+      "path": "doc/engineering/build-dependencies-detail.rst",
+      "preimage_sha256": "ea899a6aff1c965cbed1e28ce543690766761dc92b5bdaa7af68d6f8e8d8ab71",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to build, package, profile or authority; specialized document proposal records relocation without changing the process."
+    },
+    {
+      "path": "doc/engineering/build-engineering.rst",
+      "preimage_sha256": "3239e4fd7624c624718205418b5cc7b34a9d7f70d1652b50fd3769d80d777020",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to build, package, profile or authority; specialized document proposal records relocation without changing the process."
+    },
+    {
+      "path": "doc/engineering/build.rst",
+      "preimage_sha256": "7bc0e7801b7ae7b500530ed47b30a3b3b198822b50cb3a2e11b78caf752e403b",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to build, package, profile or authority; specialized document proposal records relocation without changing the process."
+    },
+    {
+      "path": "doc/engineering/dependency-register.rst",
+      "preimage_sha256": "d9bfba322e20571a3bb0b5c5bc0f0efe9ff5628f69e142ec19cd592b0c878f94",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to build, package, profile or authority; specialized document proposal records relocation without changing the process."
+    },
+    {
+      "path": "doc/engineering/diagrams/build.puml",
+      "preimage_sha256": "6a3f6469888f36d09076a995a07993cf6241445788436f8992ec14cdc1f664af",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to AS-IS topology; relocation concerns historical evidence, not runtime architecture or rendered diagram."
+    },
+    {
+      "path": "doc/engineering/operational-profiles.rst",
+      "preimage_sha256": "47e5555cb3636da4e24dfc3618fade5e622f6ce650923dda53b6170a4799b5f1",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to build, package, profile or authority; specialized document proposal records relocation without changing the process."
+    },
+    {
+      "path": "doc/engineering/package-admission.rst",
+      "preimage_sha256": "47d2667699e4584644b7de9f82981cc17282c903c1dda7a8d0dbe52ac4b53f61",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to build, package, profile or authority; specialized document proposal records relocation without changing the process."
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "preimage_sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "PATCH_PROPOSED",
+      "patch": ".agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/consumer_reference_proposal.diff",
+      "patch_sha256": "3e9adcb29f51349326d9933cc27089053e6ea2cce82be9fd8f737fa7ce906061",
+      "postimage_sha256": "60922b94bb050d23221242d5bb1b1b5c49ee44023c4873e0be2405fbb47bd818",
+      "postimage_size_bytes": 22678,
+      "verification": "exact preimage, git apply and byte equality"
+    },
+    {
+      "path": "doc/quality/recovery-verification.rst",
+      "preimage_sha256": "6f088f4dce51d978fe2ed9bbda447e964c3c037b59e7445a991533ff1c140dfb",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No new functional qualification or criterion closure; exact relocation and bounded replay reported in specialized evidence and consumer proposal."
+    },
+    {
+      "path": "doc/standards/configuration-management.rst",
+      "preimage_sha256": "6b87f34ec256d052cb06f8dcc05dc566c89545fc121a0a0bddae052f802655f5",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to shared standards, workflow, manifest or BLD07; task records retain the new control."
+    },
+    {
+      "path": "doc/standards/workspace-evolution-detail.rst",
+      "preimage_sha256": "b4a214d30e7480de1839aa601c8b4acb1258534397087826d46385f1daeed4be",
+      "preimage_reference": "03789bf00507758be0c8cf94eb0709434363c72f",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "No change to shared standards, workflow, manifest or BLD07; task records retain the new control."
+    }
+  ]
+}

@@ -1,0 +1,1602 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-05",
+  "source_revision": "03789bf00507758be0c8cf94eb0709434363c72f",
+  "per_route": [
+    {
+      "source": "research/runs/worker-03/inc-0001/environment.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            55
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12709
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5179,
+            5180
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            990
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/network-probe.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            195
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12717
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5235,
+            5236
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            998
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provision.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            212
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12718
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5242,
+            5243
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            999
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/provisioning.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            229
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12719
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5249,
+            5250
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1000
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": "research/runs/worker-03/inc-0001/findings.md",
+          "kind": "historical_local_name",
+          "lines": [
+            4
+          ],
+          "sha256": "7a8566a6a2048cde5a128299691d3d788b5dcb5915525e985838a9e9c0174065",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "private",
+          "path": "research/runs/worker-03/inc-0001/findings.md",
+          "kind": "historical_local_name",
+          "lines": [
+            4
+          ],
+          "sha256": "7a8566a6a2048cde5a128299691d3d788b5dcb5915525e985838a9e9c0174065",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            382
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12728
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5312,
+            5313
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1009
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            399
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12729
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5319,
+            5320
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1010
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/uv-online.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            416
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12730
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5326,
+            5327
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1011
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            467
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12733
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5347,
+            5348
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1014
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/build-engineering/runs/provisioning-inc-0016/local-originals-search.json",
+          "kind": "literal_path",
+          "lines": [
+            29
+          ],
+          "sha256": "607d46e0e20718295aa2130bdcfd3c08dee0aa16e1c00baadeb5566e26c277b7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0004/x02-lot-readiness.json",
+          "kind": "literal_path",
+          "lines": [
+            8
+          ],
+          "sha256": "7500ec5895ef71cbfec64b36daebb01cbd38f29880a40a97b7a4a9543235ca16",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+          "kind": "historical_local_name",
+          "lines": [
+            67
+          ],
+          "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "private",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+          "kind": "historical_local_name",
+          "lines": [
+            67
+          ],
+          "sha256": "be1a089c4e83cb2dd73ee841907b1f2c6bff2396d8c841cba81642a68674d18d",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "private",
+          "path": "research/worker03/inc-0016/local-originals-search.json",
+          "kind": "literal_path",
+          "lines": [
+            29
+          ],
+          "sha256": "607d46e0e20718295aa2130bdcfd3c08dee0aa16e1c00baadeb5566e26c277b7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            10387
+          ],
+          "sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            484
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12734
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5354,
+            5355
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1015
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            10388
+          ],
+          "sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            501
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12735
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5361,
+            5362
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1016
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            518
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12736
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5368,
+            5369
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1017
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            535
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12737
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5375,
+            5376
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1018
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/receipt.json",
+          "kind": "literal_path",
+          "lines": [
+            1171,
+            1185
+          ],
+          "sha256": "4ea1bfef038d6412428176788b61ec180fc3f8c0a766de0317e9799d4750472a",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            552,
+            9921,
+            9935
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12738
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5382,
+            5383
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1019
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            569
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12739
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5389,
+            5390
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1020
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+          "kind": "historical_local_name",
+          "lines": [
+            31
+          ],
+          "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "private",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+          "kind": "historical_local_name",
+          "lines": [
+            31
+          ],
+          "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            586
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12740
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5396,
+            5397
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1021
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            603
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12741
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5403,
+            5404
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1022
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            620
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12742
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5410,
+            5411
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1023
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            637
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12743
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5417,
+            5418
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1024
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+          "kind": "historical_local_name",
+          "lines": [
+            45
+          ],
+          "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "private",
+          "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+          "kind": "historical_local_name",
+          "lines": [
+            45
+          ],
+          "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            654
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12744
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5424,
+            5425
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1025
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            671
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12745
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5431,
+            5432
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1026
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            688
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12746
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5438,
+            5439
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1027
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    },
+    {
+      "source": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json",
+      "destination": ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json",
+      "literal_and_local_consumers": [
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            705
+          ],
+          "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            12747
+          ],
+          "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+          "kind": "literal_path",
+          "lines": [
+            5445,
+            5446
+          ],
+          "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        },
+        {
+          "scope": "common",
+          "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+          "kind": "literal_path",
+          "lines": [
+            1028
+          ],
+          "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99",
+          "disposition": "retain historical bytes and original locator; resolve candidate via verified inverse map only"
+        }
+      ],
+      "resolution": "exact old revision for historical consumers; candidate destination only through verified map, pending shared consumer adjudication"
+    }
+  ],
+  "prefix_consumers": [
+    {
+      "scope": "common",
+      "path": ".agents/workspace/agent-engineering/runs/coord-agent-planning/research-inventory.json",
+      "lines": [
+        10387,
+        10388
+      ],
+      "sha256": "b82e8aaefe6646f108f34243927f0d3b03c89ca45caf4c5c093c8929b1a6fe95"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/historical_build_relocation.diff",
+      "lines": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "sha256": "f8cdfd31f9af350c86811e2d0d4dc0a18e9353c678686dc5b1cf3944ff4bcfe0"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/receipt.json",
+      "lines": [
+        1157,
+        1158,
+        1159,
+        1160,
+        1171,
+        1175,
+        1185,
+        1189,
+        1197,
+        1205,
+        1213
+      ],
+      "sha256": "4ea1bfef038d6412428176788b61ec180fc3f8c0a766de0317e9799d4750472a"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/agent-engineering/runs/coord-receipt-w03-asis-0003/research_migration_inventory.json",
+      "lines": [
+        21,
+        38,
+        55,
+        72,
+        89,
+        106,
+        124,
+        142,
+        160,
+        178,
+        195,
+        212,
+        229,
+        246,
+        263,
+        280,
+        297,
+        314,
+        331,
+        348,
+        365,
+        382,
+        399,
+        416,
+        433,
+        450,
+        467,
+        484,
+        501,
+        518,
+        535,
+        552,
+        569,
+        586,
+        603,
+        620,
+        637,
+        654,
+        671,
+        688,
+        705,
+        722,
+        9907,
+        9908,
+        9909,
+        9910,
+        9921,
+        9925,
+        9935,
+        9939,
+        9947,
+        9955,
+        9963
+      ],
+      "sha256": "63f03d8dccdb35c36df4ae16dc3bf8df6c4a392a9edd82171faa4baad778a1d7"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/archive-relocation.json",
+      "lines": [
+        12707,
+        12708,
+        12709,
+        12710,
+        12711,
+        12712,
+        12713,
+        12714,
+        12715,
+        12716,
+        12717,
+        12718,
+        12719,
+        12720,
+        12721,
+        12722,
+        12723,
+        12724,
+        12725,
+        12726,
+        12727,
+        12728,
+        12729,
+        12730,
+        12731,
+        12732,
+        12733,
+        12734,
+        12735,
+        12736,
+        12737,
+        12738,
+        12739,
+        12740,
+        12741,
+        12742,
+        12743,
+        12744,
+        12745,
+        12746,
+        12747,
+        12748
+      ],
+      "sha256": "9784689e118ca68924e091954e125530cd48bd14eca0aefe422603fdc7b2f821"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/inventory.json",
+      "lines": [
+        5165,
+        5166,
+        5172,
+        5173,
+        5179,
+        5180,
+        5186,
+        5187,
+        5193,
+        5194,
+        5200,
+        5201,
+        5207,
+        5208,
+        5214,
+        5215,
+        5221,
+        5222,
+        5228,
+        5229,
+        5235,
+        5236,
+        5242,
+        5243,
+        5249,
+        5250,
+        5256,
+        5257,
+        5263,
+        5264,
+        5270,
+        5271,
+        5277,
+        5278,
+        5284,
+        5285,
+        5291,
+        5292,
+        5298,
+        5299,
+        5305,
+        5306,
+        5312,
+        5313,
+        5319,
+        5320,
+        5326,
+        5327,
+        5333,
+        5334,
+        5340,
+        5341,
+        5347,
+        5348,
+        5354,
+        5355,
+        5361,
+        5362,
+        5368,
+        5369,
+        5375,
+        5376,
+        5382,
+        5383,
+        5389,
+        5390,
+        5396,
+        5397,
+        5403,
+        5404,
+        5410,
+        5411,
+        5417,
+        5418,
+        5424,
+        5425,
+        5431,
+        5432,
+        5438,
+        5439,
+        5445,
+        5446,
+        5452,
+        5453
+      ],
+      "sha256": "4a4a134af68081db4ccff29a89af8320e38b4b371a4733b68d0c3c46bcad41dd"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/agent-engineering/runs/coord-workspace-migration/tool-relocation.json",
+      "lines": [
+        988,
+        989,
+        990,
+        991,
+        992,
+        993,
+        994,
+        995,
+        996,
+        997,
+        998,
+        999,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022,
+        1023,
+        1024,
+        1025,
+        1026,
+        1027,
+        1028,
+        1029
+      ],
+      "sha256": "05a3229610fa61d2583409924d2deaabb71105f12bd68ffa575d5d086d723f99"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning.py",
+      "lines": [
+        17
+      ],
+      "sha256": "c6cfc1533c015ea68848dc1622b76cc4cd0c024cacf802f22381b2c16b409233"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/build-engineering/runs/provisioning-inc-0016/local-originals-search.json",
+      "lines": [
+        29
+      ],
+      "sha256": "607d46e0e20718295aa2130bdcfd3c08dee0aa16e1c00baadeb5566e26c277b7"
+    },
+    {
+      "scope": "common",
+      "path": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0004/x02-lot-readiness.json",
+      "lines": [
+        8
+      ],
+      "sha256": "7500ec5895ef71cbfec64b36daebb01cbd38f29880a40a97b7a4a9543235ca16"
+    },
+    {
+      "scope": "common",
+      "path": "doc/engineering/toolchain.rst",
+      "lines": [
+        153
+      ],
+      "sha256": "35b2a0d4f6dc4aa6b754311adcbbcfcfc779b735d437a9b616279ddc377461c2"
+    },
+    {
+      "scope": "common",
+      "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "lines": [
+        30
+      ],
+      "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf"
+    },
+    {
+      "scope": "private",
+      "path": "doc/channel/toolchain.rst",
+      "lines": [
+        150
+      ],
+      "sha256": "c022cb47b9df4fb04c84e1a9200259be3af3ca70bb3d18cda9deb70dce19c994"
+    },
+    {
+      "scope": "private",
+      "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "lines": [
+        30
+      ],
+      "sha256": "718dada6759c662589642d1cbbfe33ae722a64de773a9ca0bc3f7b4f89440caf"
+    },
+    {
+      "scope": "private",
+      "path": "research/worker03/inc-0003/provisioning.py",
+      "lines": [
+        17
+      ],
+      "sha256": "c6cfc1533c015ea68848dc1622b76cc4cd0c024cacf802f22381b2c16b409233"
+    },
+    {
+      "scope": "private",
+      "path": "research/worker03/inc-0016/local-originals-search.json",
+      "lines": [
+        29
+      ],
+      "sha256": "607d46e0e20718295aa2130bdcfd3c08dee0aa16e1c00baadeb5566e26c277b7"
+    },
+    {
+      "scope": "private",
+      "path": "research/worker03/inc-0019/authority/XPR-W03-A0001-assignment.json",
+      "lines": [
+        49
+      ],
+      "sha256": "4359f97e10258e0f193bca07bede7fdb4066b2922339af0bae1faaed3238e05a"
+    }
+  ],
+  "manual_semantic_dependencies": [
+    {
+      "path": ".agents/workspace/build-engineering/runs/provisioning-inc-0003/provisioning.py",
+      "condition": "INVENTORY constructed from historical path",
+      "proposal": "Resolve via exact reverse map for the historical input; separate successor requires authority and regression. Do not rewrite original."
+    },
+    {
+      "path": "doc/engineering/toolchain.rst",
+      "condition": "historical directory citation",
+      "proposal": "Retain historical revision citation; add migration map link as candidate documentation."
+    },
+    {
+      "path": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+      "condition": "shell path and historical procedures",
+      "proposal": "Use original revision for historical replay; no execution or authorization."
+    },
+    {
+      "path": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+      "condition": "parents[5] and sibling inventory; new depth changes root",
+      "proposal": "Preserve original executable contract; future explicit root injection and sibling fixture verification requires adjudication; do not run."
+    }
+  ],
+  "limits": "Literal and local-name scan does not prove absence of dynamically constructed references; historical scripts and logs remain immutable. Cross-task consumers require coordinated resolution. No shared consumers changed.",
+  "common_consumer_policy": "Exact path translation uses source revision, digest and map; no basename fallback. Preserve shared historical evidence and original references until adjudication."
+}

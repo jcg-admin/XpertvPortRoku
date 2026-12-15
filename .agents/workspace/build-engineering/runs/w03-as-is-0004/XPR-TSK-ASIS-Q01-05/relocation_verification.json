@@ -1,0 +1,82 @@
+{
+  "task": "XPR-TSK-ASIS-Q01-05",
+  "source_tree": "de6427403a47be37823abce09a7cc51f0b73e4bb",
+  "lab_tree": "6d40d9517e1444f28e55823c75b64565219cae0e",
+  "renames": [
+    "R100\tresearch/runs/worker-03/inc-0001/environment.log\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log",
+    "R100\tresearch/runs/worker-03/inc-0001/network-probe.log\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log",
+    "R100\tresearch/runs/worker-03/inc-0001/provision.log\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log",
+    "R100\tresearch/runs/worker-03/inc-0001/provisioning.md\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md",
+    "R100\tresearch/runs/worker-03/inc-0001/toolchain-verify.log\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log",
+    "R100\tresearch/runs/worker-03/inc-0001/uv-offline.log\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log",
+    "R100\tresearch/runs/worker-03/inc-0001/uv-online.log\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json",
+    "R100\tresearch/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json\t.agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json"
+  ],
+  "count": 22,
+  "identity_and_mode": "PASS",
+  "negative_controls": [
+    {
+      "control": "collision",
+      "result": "PASS",
+      "reason": "destination_collision"
+    },
+    {
+      "control": "loss",
+      "result": "PASS",
+      "reason": "missing_or_extra_destination"
+    },
+    {
+      "control": "identity",
+      "result": "PASS",
+      "reason": "identity_mismatch"
+    }
+  ],
+  "proposal_sha256": "4ef6f08a388ec96d914834611c33704e469f94f56ca5cce72d0dc290916a2efe",
+  "independent_application": "PASS",
+  "reverse_restoration": "PASS",
+  "inverse_map": {
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/environment.log": "research/runs/worker-03/inc-0001/environment.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/network-probe.log": "research/runs/worker-03/inc-0001/network-probe.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provision.log": "research/runs/worker-03/inc-0001/provision.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/provisioning.md": "research/runs/worker-03/inc-0001/provisioning.md",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/toolchain-verify.log": "research/runs/worker-03/inc-0001/toolchain-verify.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-offline.log": "research/runs/worker-03/inc-0001/uv-offline.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/uv-online.log": "research/runs/worker-03/inc-0001/uv-online.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/acquisition-inventory.json": "research/runs/worker-03/inc-0001/x02-1.0.1/acquisition-inventory.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/communication-1.0.1.md": "research/runs/worker-03/inc-0001/x02-1.0.1/communication-1.0.1.md",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/directed-regression-gate.json": "research/runs/worker-03/inc-0001/x02-1.0.1/directed-regression-gate.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.exit": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.exit",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/empty-receipt.json": "research/runs/worker-03/inc-0001/x02-1.0.1/empty-receipt.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline-procedure.md": "research/runs/worker-03/inc-0001/x02-1.0.1/offline-procedure.md",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/offline_inventory.py": "research/runs/worker-03/inc-0001/x02-1.0.1/offline_inventory.py",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/probe_offline.py": "research/runs/worker-03/inc-0001/x02-1.0.1/probe_offline.py",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/receipt-tests.log": "research/runs/worker-03/inc-0001/x02-1.0.1/receipt-tests.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/reconciliation.json": "research/runs/worker-03/inc-0001/x02-1.0.1/reconciliation.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/requirements-linux-cp312.txt": "research/runs/worker-03/inc-0001/x02-1.0.1/requirements-linux-cp312.txt",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/synthetic-offline.log": "research/runs/worker-03/inc-0001/x02-1.0.1/synthetic-offline.log",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/test_offline_inventory.py": "research/runs/worker-03/inc-0001/x02-1.0.1/test_offline_inventory.py",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-01-capabilities.json": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-01-capabilities.json",
+    ".agents/workspace/build-engineering/runs/historical-x02-provisioning/x02-1.0.1/worker-02-capabilities.json": "research/runs/worker-03/inc-0001/x02-1.0.1/worker-02-capabilities.json"
+  },
+  "originals_unchanged": true,
+  "combined_application": {
+    "renames": 42,
+    "tree": "ba09827296f3a2a39f9c665e14f02fc5758c3a47",
+    "reverse_restoration": "PASS",
+    "source_tree": "de6427403a47be37823abce09a7cc51f0b73e4bb"
+  }
+}

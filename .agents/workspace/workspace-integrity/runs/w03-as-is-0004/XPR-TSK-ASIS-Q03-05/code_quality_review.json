@@ -1,0 +1,275 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-05",
+  "standard": {
+    "id": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md"
+  },
+  "modules": [
+    {
+      "module": "catalog_difference_classification.py",
+      "sha256": "085e3c96cc0ac944f920c7ec6b6cb80e9dc1d25bed1a8422b48ee41a024ad84a",
+      "ast_parse": "PASS",
+      "definitions": [
+        {
+          "name": "digest",
+          "line": 29,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "signature",
+          "line": 34,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "group_rows",
+          "line": 43,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "classify",
+          "line": 51,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_discriminants",
+          "line": 95,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "legacy_guard",
+          "line": 116,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "verify_legacy",
+          "line": 125,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "git_read",
+          "line": 143,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "capture_inputs",
+          "line": 148,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "install_read_only_guard",
+          "line": 172,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "reproduce",
+          "line": 189,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 239,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "audit",
+          "line": 174,
+          "docstring": true,
+          "kind": "FunctionDef"
+        }
+      ],
+      "own_identifier_count": 85,
+      "digit_in_owned_identifiers": [],
+      "maximum_line_length": 79,
+      "line_limit": 79,
+      "tab_indentation": false,
+      "module_and_definition_docstrings": "PASS",
+      "imports": [
+        {
+          "line": 3,
+          "source": "import argparse"
+        },
+        {
+          "line": 4,
+          "source": "from collections import Counter, defaultdict"
+        },
+        {
+          "line": 5,
+          "source": "import hashlib"
+        },
+        {
+          "line": 6,
+          "source": "import importlib.util"
+        },
+        {
+          "line": 7,
+          "source": "import json"
+        },
+        {
+          "line": 8,
+          "source": "import os"
+        },
+        {
+          "line": 9,
+          "source": "from pathlib import Path"
+        },
+        {
+          "line": 10,
+          "source": "import re"
+        },
+        {
+          "line": 11,
+          "source": "import subprocess"
+        },
+        {
+          "line": 12,
+          "source": "import sys"
+        }
+      ],
+      "semantic_review": "Descriptive responsibility-specific names; main separates argument parsing and reporting; preserved historical fields and tests. No claim of comprehensive automated PEP/SOLID certification."
+    },
+    {
+      "module": "source_line_provenance.py",
+      "sha256": "3e1e924f05ebc34e05571fbc0628d6520ffacdea7f48e287e521ec87035a0d90",
+      "ast_parse": "PASS",
+      "definitions": [
+        {
+          "name": "digest",
+          "line": 17,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "read_git_source",
+          "line": 22,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "matching_lines",
+          "line": 31,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "SourceCorrespondence",
+          "line": 43,
+          "docstring": true,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "classify_observation",
+          "line": 85,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "reproduce",
+          "line": 133,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "main",
+          "line": 142,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "__init__",
+          "line": 46,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "load",
+          "line": 54,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "target_status",
+          "line": 67,
+          "docstring": true,
+          "kind": "FunctionDef"
+        }
+      ],
+      "own_identifier_count": 48,
+      "digit_in_owned_identifiers": [],
+      "maximum_line_length": 78,
+      "line_limit": 79,
+      "tab_indentation": false,
+      "module_and_definition_docstrings": "PASS",
+      "imports": [
+        {
+          "line": 3,
+          "source": "import argparse"
+        },
+        {
+          "line": 4,
+          "source": "from collections import Counter"
+        },
+        {
+          "line": 5,
+          "source": "from difflib import SequenceMatcher"
+        },
+        {
+          "line": 6,
+          "source": "import hashlib"
+        },
+        {
+          "line": 7,
+          "source": "import json"
+        },
+        {
+          "line": 8,
+          "source": "from pathlib import Path"
+        },
+        {
+          "line": 9,
+          "source": "import re"
+        },
+        {
+          "line": 10,
+          "source": "import subprocess"
+        }
+      ],
+      "semantic_review": "Descriptive responsibility-specific names; main separates argument parsing and reporting; preserved historical fields and tests. No claim of comprehensive automated PEP/SOLID certification."
+    }
+  ],
+  "style_corrections": [
+    {
+      "file": "catalog_difference_classification.py",
+      "before_sha256": "60ba048860333e35f40f0be6e518eaafde35651f143fd85835c81be2c9c817e3",
+      "after_sha256": "085e3c96cc0ac944f920c7ec6b6cb80e9dc1d25bed1a8422b48ee41a024ad84a",
+      "disposition": "style and docstring corrections; final bounded regressions required"
+    },
+    {
+      "file": "source_line_provenance.py",
+      "before_sha256": "4961b0d773e057618ce1c6d81af898ab4c20435858248576c46ad816100fae1c",
+      "after_sha256": "3e1e924f05ebc34e05571fbc0628d6520ffacdea7f48e287e521ec87035a0d90",
+      "disposition": "style and docstring corrections; final bounded regressions required"
+    }
+  ],
+  "quality_disposition": "PEP 8/257 targeted checks and responsibility review; behavior preserved by bounded replay; independent review pending",
+  "principles": {
+    "separation": "Input, pure classification, effect guard and reporting separated as appropriate",
+    "DRY": "Common responsibility extracted locally, no unnecessary cross-module dependency",
+    "KISS_YAGNI": "No global rewrite or modular monolith implementation",
+    "SOLID": "Cohesive boundaries; no claim of full SOLID certification"
+  },
+  "exceptions": "External JSON field names, existing test method names and historical path/identifiers preserved. A runtime import inside staging is intentional to set verified sys.path first. No full automated semantic code quality certification."
+}

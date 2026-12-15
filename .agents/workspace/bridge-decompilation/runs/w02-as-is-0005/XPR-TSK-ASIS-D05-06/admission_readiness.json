@@ -1,0 +1,320 @@
+{
+  "classification_replan": {
+    "historical_patch_records_reclassified": 18,
+    "initial_counts": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 17,
+      "RETAINED_BY_BLD07": 1
+    },
+    "method": "Separar parches históricos fijados por revisión de dependencias activas; conservar referencias."
+  },
+  "counts": {
+    "BLOCKED_BY_SPECIFIC_CONSUMER": 17,
+    "RETAINED_BY_BLD07": 1
+  },
+  "no_retirement_authorized": true,
+  "routes": [
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/audit.py",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 14,
+      "identity": {
+        "git_blob": "e01e98a6f2b956626d0e098e476480389c5833d5",
+        "sha256": "39d814a5cc53d20ec37afeddf2ab39ebedee53adb36f29b5381612efc0a3a134",
+        "size": 6186
+      },
+      "pending_consumers": [
+        ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+        "research/runs/worker02/inc-0001/verification-results.json",
+        "research/worker02/test_contracts.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/audit.py"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/desktop_lifecycle.puml",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "5ee578b29efb3024a8f7983501ea76dd92b3fa69",
+        "sha256": "6d65fa2140c945e5a236e85f1d6db2ce07b8e2faf3acc1e1011514f2a2922405",
+        "size": 863
+      },
+      "pending_consumers": [
+        ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+        "research/runs/worker02/inc-0001/desktop_lifecycle.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/desktop_lifecycle.puml"
+    },
+    {
+      "destination": null,
+      "disposition": "RETAINED_BY_BLD07",
+      "historical_reference_count": 24,
+      "identity": {
+        "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+        "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+        "size": 3474
+      },
+      "pending_consumers": [
+        ".agents/tools/workspace.py",
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D05-02/qualification.rst",
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0011/prepare_listener.py"
+      ],
+      "reason": "material no publicable .agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/NativeListenerProbe.cs",
+      "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/build-continuity.json",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 16,
+      "identity": {
+        "git_blob": "57f5a8f0049fc157708a2fb182b2d924aa2f606e",
+        "sha256": "05839f142bea3f57206f62ff5f7cba7fb33db82e790b5533016b9a0738206617",
+        "size": 1232
+      },
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/build-continuity.json"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/final-tests.log",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "e2e8bcc9808386e24a91a0f9c1869355af1b5323",
+        "sha256": "d91b8948b3a0ae96e454205cb79031060b4bda5fd92ee7abf707057f4f0df031",
+        "size": 809
+      },
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/final-tests.log"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/green.log",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "ae325f38692cd20be7e828c3a44606f0ba782fd7",
+        "sha256": "17dbd0ca8ec99fbe554ebafa5f74c671be252be1f8496e3659c5663f6049843a",
+        "size": 727
+      },
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/green.log"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/integrated-recovery.json",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "98b6e80269f0ec3777b7f7e7fa70b4a3e48e53d2",
+        "sha256": "838af840ea6e7dd0582d5f96d61ace918389676b297d64e4874b98e661035ff3",
+        "size": 477
+      },
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/integrated-recovery.json"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/listener-generation.json",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "bfa20bc52c6ad66a43a8fa079d81d586ad3a4798",
+        "sha256": "1eaeace6a66dda7494d4638c86457edea9ef5bab87e7b2d816936dd01ec51968",
+        "size": 649
+      },
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/listener-generation.json"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 21,
+      "identity": {
+        "git_blob": "794178d693b4579b6f5afc429f39d8f435e02571",
+        "sha256": "23f0d27aa9832a23ee61c44129404e378377a2f774891dd5cc39b68b6304a107",
+        "size": 7997
+      },
+      "pending_consumers": [
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0001/XPR-TSK-ASIS-D01-02/qualification.rst",
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0012/test_callback_preparation.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/method-gap-addendum.json"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 23,
+      "identity": {
+        "git_blob": "2380faaae9c2dcd67cb54920b41f7745cc338db6",
+        "sha256": "d3369498c47855084bba29ec9683de066e5bf3a0e91439a59a805c56a17c3fc3",
+        "size": 3198
+      },
+      "pending_consumers": [
+        ".agents/workspace/build-engineering/runs/provisioning-inc-0010/make_units.py",
+        ".agents/workspace/build-engineering/runs/provisioning-inc-0010/pe-without-pe-transition.log",
+        ".agents/workspace/build-engineering/runs/provisioning-inc-0010/units/BLD03-BLD05.patch",
+        ".agents/workspace/build-engineering/runs/provisioning-inc-0010/units/PE-transition.patch",
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        ".agents/workspace/desktop-build-resource/runs/coord-0019/bridge-metadata-probe.py",
+        "doc/architecture/desktop-delta.rst",
+        "research/worker02/inc-0011/red.log",
+        "research/worker02/inc-0011/test_output_contract.py",
+        "research/worker02/inc-0012/output_contract_v2.py",
+        "research/worker02/inc-0012/test_callback_preparation.py",
+        "research/worker02/inc-0012/test_metadata_contract.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/output_contract.py"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 16,
+      "identity": {
+        "git_blob": "a93be7a766d96665854a7ed004cf43eb4a397589",
+        "sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+        "size": 1587
+      },
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0012/prepare_callbacks.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/prepare_listener.py"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/red.log",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "de4c274b4f7d8fe342ea1835171d9f82b9552291",
+        "sha256": "b96cc7ee5014173c2a777539e7df40e847965fe882e1857b2a802da26ca386f4",
+        "size": 5697
+      },
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/red.log"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+        "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+        "size": 4256
+      },
+      "pending_consumers": [
+        ".agents/workspace/build-engineering/runs/provisioning-inc-0010/verify_units.py",
+        ".agents/workspace/desktop-build-resource/manifest.json",
+        "research/worker02/inc-0011/red.log",
+        "research/worker02/inc-0012/test_resource_regression.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/test_output_contract.py"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/workspace-proposal.json",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 15,
+      "identity": {
+        "git_blob": "6653a4b3de2a14080f2c4bae6a9e1bfc2d21ce15",
+        "sha256": "dfee3af4dd67e47f8b37eccd8c168a1a025f54cdf39b2899b414d612743de992",
+        "size": 838
+      },
+      "pending_consumers": [
+        ".agents/workspace/desktop-build-resource/manifest.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inc-0011/workspace-proposal.json"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/inspect_pe.py",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "16521da417f13279475cc69be69b6171579bdba3",
+        "sha256": "ca83eba29017b7b683ee2ee34137a5a52ed3b4410e9d4d4b9512e9cd8acc8ea9",
+        "size": 4413
+      },
+      "pending_consumers": [
+        ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+        "research/worker02/audit.py",
+        "research/worker02/inc-0009/build_recipe.py",
+        "research/worker02/test_contracts.py"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/inspect_pe.py"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/pending_sid.puml",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 14,
+      "identity": {
+        "git_blob": "6a67437f8c052830f8f0b920be3cdf4fef60246f",
+        "sha256": "13440b6df7337a5a72ed5c326f3be3af3cae639f357dbe407b35b750398cf11b",
+        "size": 786
+      },
+      "pending_consumers": [
+        ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0001/XPR-TSK-ASIS-D02-01/patches/doc__architecture__session-race.rst.patch",
+        "doc/architecture/session-race.rst"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/pending_sid.puml"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/test_contracts.py",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 14,
+      "identity": {
+        "git_blob": "4687e214187bc0fd1106fa076684a2615de2731e",
+        "sha256": "41fa6620a8c10b76c72e321c7efba781419c78cd6c81a0b93c6b392313af54d1",
+        "size": 12969
+      },
+      "pending_consumers": [
+        ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+        "research/runs/worker02/inc-0001/contract-tests-red.log",
+        "research/runs/worker02/inc-0001/verification-results.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/test_contracts.py"
+    },
+    {
+      "destination": ".agents/workspace/bridge-decompilation/runs/desktop-historical-root/windows-native.rst",
+      "disposition": "BLOCKED_BY_SPECIFIC_CONSUMER",
+      "historical_reference_count": 13,
+      "identity": {
+        "git_blob": "da38a413bad1bfa6e0b34f273f244163652e4795",
+        "sha256": "0165734d3e00a32760bc0998650a12ba5de6723f945b905cfdb22941c48f0dae",
+        "size": 3090
+      },
+      "pending_consumers": [
+        ".agents/workspace/connection-lifecycle/runs/coord-0003/worker-merge.json",
+        ".agents/workspace/installer-decompilation/runs/w02-as-is-0001/XPR-TSK-ASIS-D04-01/patches/doc__requirements__installer-contracts.rst.patch",
+        "doc/requirements/installer-contracts.rst",
+        "research/runs/worker02/inc-0001/desktop_lifecycle.json"
+      ],
+      "reason": "Referencias no congeladas o consumidor ejecutable pendiente de cualificación; consultar consumer_resolution.json.",
+      "source": "research/worker02/windows-native.rst"
+    }
+  ]
+}

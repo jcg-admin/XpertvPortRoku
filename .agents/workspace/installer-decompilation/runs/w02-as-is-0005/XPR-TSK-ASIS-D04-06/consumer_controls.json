@@ -1,0 +1,404 @@
+[
+  {
+    "case": "research/worker02/inc-0008/prepare_update.py:root",
+    "expected": "/synthetic/repo",
+    "observed": "/synthetic/repo",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/prepare_update.py:missing_root",
+    "expected": "missing_root",
+    "observed": "missing_root",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0003/prepare_directed.py",
+    "expected": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+    "observed": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/continuity.rst",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/continuity.rst",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/independent-tests.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/independent-tests.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/installer_update_cases.cs.txt",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/installer_update_cases.cs.txt",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/intake.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/intake.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/integrated-recovery.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/integrated-recovery.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/method-coverage-addendum.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/method-coverage-addendum.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/package-fixtures.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package-fixtures.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/package_contract.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/package_contract.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/prepare_update.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/profile-reconciliation.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/profile-reconciliation.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/run_update.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/run_update.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/runtime-precondition.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-precondition.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/runtime-zip-reference.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/runtime-zip-reference.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/test_new_contracts.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/test_new_contracts.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/update-contract.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-contract.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0008/update-generation.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/update-generation.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/Bridge-net48-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Bridge-net48-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/Installer-net48-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/Installer-net48-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/InstallerDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/InstallerDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/InstallerDirected.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/MutexProbe-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/MutexProbe.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/MutexProbe.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/assembly-attributes.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/assembly-attributes.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/attributes-comparison.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/attributes-comparison.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/bld07.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/bld07.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/build-run.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/build-run.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/cil-inventory.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/cil-inventory.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/comparison.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/comparison.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/coord-disposition.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-disposition.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/coord-installer-admission-policy.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-installer-admission-policy.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/coord-mutex-disposition.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-mutex-disposition.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/coord-zip-envelope-observations.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/coord-zip-envelope-observations.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/effective-msbuild.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/effective-msbuild.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/execution-scope.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/execution-scope.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/final-checks.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/final-checks.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/fixture-measurements.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/fixture-measurements.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/green/BridgeDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/green/BridgeDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/BridgeDirected.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/green/InstallerUpdateDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/InstallerUpdateDirected.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/green/results.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/green/results.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/msbuild-results.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-results.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/msbuild-version.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/msbuild-version.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/pe-differences.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/pe-differences.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/policy-authority.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/policy-authority.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/recovery.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/recovery.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/red/BridgeDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/red/BridgeDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/BridgeDirected.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/red/InstallerUpdateDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/InstallerUpdateDirected.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/red/results.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/red/results.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/BridgeDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/BridgeDirected.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/InstallerUpdateDirected-compile.log",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/InstallerUpdateDirected.runtimeconfig.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/refactor/results.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/refactor/results.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/replay_msbuild.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/replay_msbuild.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/run_corrections.py",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/run_corrections.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0014/workspace-proposal.json",
+    "expected": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json",
+    "observed": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0014/workspace-proposal.json",
+    "pass": true
+  },
+  {
+    "case": "missing",
+    "expected": "missing_destination",
+    "observed": "missing_destination",
+    "pass": true
+  },
+  {
+    "case": "collision",
+    "expected": "collision",
+    "observed": "collision",
+    "pass": true
+  },
+  {
+    "case": "hash",
+    "expected": "identity_mismatch",
+    "observed": "identity_mismatch",
+    "pass": true
+  },
+  {
+    "case": "obsolete",
+    "expected": "obsolete_or_unsafe_path",
+    "observed": "obsolete_or_unsafe_path",
+    "pass": true
+  },
+  {
+    "case": "unknown",
+    "expected": "unknown_source",
+    "observed": "unknown_source",
+    "pass": true
+  }
+]

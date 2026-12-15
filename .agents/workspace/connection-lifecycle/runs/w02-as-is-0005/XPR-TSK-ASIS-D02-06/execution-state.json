@@ -1,0 +1,69 @@
+{
+  "agent_id": "XPR-WORKER-02",
+  "base_revision": "c61da7577bc4dbee643cd61b6392279f06f3f1f9",
+  "blocker_refs": [
+    "admission_readiness.json"
+  ],
+  "evidence_refs": [
+    "evidence.json",
+    "consumer_qualification.json",
+    "admission_readiness.json",
+    "documentation-impact.json"
+  ],
+  "execution_id": "XPR-TSK-ASIS-D02-06",
+  "pbi_id": "XPR-PBI-ASIS-D02",
+  "plan_revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "evidence_refs": [
+        "evidence.json"
+      ],
+      "status": "completed",
+      "step_id": "preflight"
+    },
+    {
+      "evidence_refs": [
+        "relocation_verification.json"
+      ],
+      "status": "completed",
+      "step_id": "recovery"
+    },
+    {
+      "evidence_refs": [
+        "consumer_qualification.json"
+      ],
+      "status": "completed",
+      "step_id": "consumer-proposals"
+    },
+    {
+      "evidence_refs": [
+        "consumer_controls.json"
+      ],
+      "status": "completed",
+      "step_id": "resolution"
+    },
+    {
+      "evidence_refs": [
+        "admission_readiness.json"
+      ],
+      "status": "completed",
+      "step_id": "admission"
+    },
+    {
+      "evidence_refs": [
+        "code_quality_review.json"
+      ],
+      "status": "completed",
+      "step_id": "quality"
+    },
+    {
+      "evidence_refs": [
+        "documentation-impact.json"
+      ],
+      "status": "completed",
+      "step_id": "documentation"
+    }
+  ],
+  "workflow_version": "0.1.0"
+}

@@ -1,0 +1,41 @@
+diff --git a/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py
+index 48bcd47..cd97fef 100644
+--- a/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py
++++ b/.agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py
+@@ -13,7 +13,14 @@ import zipfile
+ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+-sys.path.insert(0, str(HERE.parent / 'inc-0009'))
++ROOT = next(
++    parent for parent in Path(__file__).resolve().parents
++    if (parent / ".git").exists()
++)
++sys.path.insert(0, str(ROOT / (
++        '.agents/workspace/artifact-qualification/runs/'
++        'desktop-historical-inc-0009'
++    )))
+ from build_recipe import BASE, CHANNEL, ManagedImage, blob, identity, sha
+ import stage_sdk
+ 
+diff --git a/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py
+index 2380faa..a7f96d5 100644
+--- a/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py
++++ b/.agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py
+@@ -5,7 +5,15 @@ import struct
+ import sys
+ from pathlib import Path
+ 
+-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'inc-0010'))
++ROOT = next(
++    parent for parent in Path(__file__).resolve().parents
++    if (parent / ".git").exists()
++)
++
++sys.path.insert(0, str(ROOT / (
++        '.agents/workspace/audio-equivalence/runs/'
++        'desktop-historical-inc-0010'
++    )))
+ from resource_contract import ManagedImage, check_output as read_output, identity
+ 
+ 

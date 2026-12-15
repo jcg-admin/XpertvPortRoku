@@ -1,0 +1,40 @@
+{
+  "commands": [
+    "git apply --index <previous_delta>",
+    "git apply --check consumer_change_proposal.diff",
+    "git apply --index consumer_change_proposal.diff",
+    "python -B check_consumer_resolution.py",
+    "git fsck --strict"
+  ],
+  "control": "XPR-COORD-W02-ASIS-0005",
+  "preflight": {
+    "assignment_sha256": "22d51396372691b5cc5bab60d9794544be12189f2acc906e6439a8548d9a1979",
+    "authority_sha256": "18504e7ecfc69b359b990c5b1e175f2cb1b31869c8079dd70ae26684be742326",
+    "candidate_files": 3658,
+    "context_entries": 702,
+    "previous_originals": 8,
+    "source_identities": 13,
+    "workflow_definition": "0.1.1",
+    "workflow_version": "0.1.0"
+  },
+  "python": "3.13.5",
+  "restrictions_preserved": true,
+  "summary": {
+    "consumer_changes": 3,
+    "dispositions": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 15,
+      "READY_FOR_FUTURE_ADJUDICATION": 20,
+      "RETAINED_BY_BLD07": 1
+    },
+    "documentation": 9,
+    "lab_tree": "1b087d293938a68e093d4048ea2ff6fb808e1941",
+    "manifest_entries": 20,
+    "patch_sha256": "92e23f53cda11f4fe8e00bc2c04798c0072e7073cdd32a3c411a53e8d745cdc6",
+    "reclassified": 35,
+    "relationships": 546,
+    "routes": 36,
+    "tests": 49,
+    "unique_consumers": 52
+  },
+  "task": "XPR-TSK-ASIS-D01-06"
+}

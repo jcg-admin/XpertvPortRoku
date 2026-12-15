@@ -1,0 +1,54 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-05",
+  "source_tree": "de6427403a47be37823abce09a7cc51f0b73e4bb",
+  "lab_tree": "2b9e4e8136d2f20be67f2de640ce41eb10c2e926",
+  "renames": [
+    "R100\tresearch/runs/worker-03/inc-0001/findings.md\t.agents/workspace/workspace-integrity/runs/historical-quality-baseline/findings.md",
+    "R100\tresearch/runs/worker-03/inc-0001/git-tests.log\t.agents/workspace/workspace-integrity/runs/historical-quality-baseline/git-tests.log",
+    "R100\tresearch/runs/worker-03/inc-0001/isolation.log\t.agents/workspace/workspace-integrity/runs/historical-quality-baseline/isolation.log",
+    "R100\tresearch/runs/worker-03/inc-0001/resources.log\t.agents/workspace/workspace-integrity/runs/historical-quality-baseline/resources.log",
+    "R100\tresearch/runs/worker-03/inc-0001/structure.log\t.agents/workspace/workspace-integrity/runs/historical-quality-baseline/structure.log",
+    "R100\tresearch/runs/worker-03/inc-0001/workspace-tests.log\t.agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace-tests.log",
+    "R100\tresearch/runs/worker-03/inc-0001/workspace.log\t.agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace.log",
+    "R100\tresearch/runs/worker-03/inc-0001/xml.log\t.agents/workspace/workspace-integrity/runs/historical-quality-baseline/xml.log"
+  ],
+  "count": 8,
+  "identity_and_mode": "PASS",
+  "negative_controls": [
+    {
+      "control": "collision",
+      "result": "PASS",
+      "reason": "destination_collision"
+    },
+    {
+      "control": "loss",
+      "result": "PASS",
+      "reason": "missing_or_extra_destination"
+    },
+    {
+      "control": "identity",
+      "result": "PASS",
+      "reason": "identity_mismatch"
+    }
+  ],
+  "proposal_sha256": "f8afe890a99a032966670a5f600a99c748690c5a8cd11e75f92f2d5ef4f57ef2",
+  "independent_application": "PASS",
+  "reverse_restoration": "PASS",
+  "inverse_map": {
+    ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/findings.md": "research/runs/worker-03/inc-0001/findings.md",
+    ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/git-tests.log": "research/runs/worker-03/inc-0001/git-tests.log",
+    ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/isolation.log": "research/runs/worker-03/inc-0001/isolation.log",
+    ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/resources.log": "research/runs/worker-03/inc-0001/resources.log",
+    ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/structure.log": "research/runs/worker-03/inc-0001/structure.log",
+    ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace-tests.log": "research/runs/worker-03/inc-0001/workspace-tests.log",
+    ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/workspace.log": "research/runs/worker-03/inc-0001/workspace.log",
+    ".agents/workspace/workspace-integrity/runs/historical-quality-baseline/xml.log": "research/runs/worker-03/inc-0001/xml.log"
+  },
+  "originals_unchanged": true,
+  "combined_application": {
+    "renames": 42,
+    "tree": "ba09827296f3a2a39f9c665e14f02fc5758c3a47",
+    "reverse_restoration": "PASS",
+    "source_tree": "de6427403a47be37823abce09a7cc51f0b73e4bb"
+  }
+}

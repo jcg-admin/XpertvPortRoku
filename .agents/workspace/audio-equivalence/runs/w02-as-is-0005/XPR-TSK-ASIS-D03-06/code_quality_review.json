@@ -1,0 +1,29 @@
+{
+  "consumer_patch_ast_count": 2,
+  "control": "XPR-PROJECT-CODE-QUALITY-0001 v1.0.0",
+  "full_linter_not_run": true,
+  "historical_patch_scope": "localizer substitutions only; existing style unchanged",
+  "limits": "No se acredita conformidad PEP completa de consumidores históricos; sólo cambios de localizadores y nuevos resolvers.",
+  "new_modules": [
+    {
+      "ast": true,
+      "docstrings": true,
+      "line_length": true,
+      "no_new_identifier_digits": true,
+      "path": "consumer_identity_resolution.py",
+      "sha256": "292305a792b673424fba577254f0f393e8910ccb30dbdfb47b166741ac4f7aab"
+    },
+    {
+      "ast": true,
+      "docstrings": true,
+      "line_length": true,
+      "no_new_identifier_digits": true,
+      "path": "check_consumer_resolution.py",
+      "sha256": "528ce6d39713431c1d06435e4e5d1f2a6f8ac9368c5b676b7e05440c8b6a5b8b"
+    }
+  ],
+  "reviewed_new_locator_identifiers": [
+    "ROOT",
+    "parent"
+  ]
+}

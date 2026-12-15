@@ -1,0 +1,65 @@
+{
+  "entries": [
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/bridge-flow.rst",
+      "preimage_sha256": "9b8978f7b0c54bafb5ae85476ab3edd2057fd43147e21f8cbca407afa49b2c79",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/bridge.rst",
+      "preimage_sha256": "85c90a49e04984ea1c7096625e463e84495ce2994bd61f33c72a5fa2d0481cbc",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/as-is-process-boundaries.puml",
+      "preimage_sha256": "48be003884541fa6091bce9fb944ee93bd5f6690a598e9c2e1c725c774d1da5e",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/diagrams/bridge-flow.puml",
+      "preimage_sha256": "4fb104fadeae3e24188eefaf6f8542d3e04421ab7d39451b20ab9b842a248adf",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/network.rst",
+      "preimage_sha256": "af48217a7114d4d553ef03409e0a076829b8295a8a92549a6bb13033f657c6fa",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/architecture/pipes.rst",
+      "preimage_sha256": "4df6dd65b77ec0246abad213ecd98e3bf72d27e9178cad921fefe7ae27318444",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "PATCH_PROPOSED",
+      "path": "doc/architecture/session-race.rst",
+      "postimage_sha256": "2e4ef28dc43dca49866acf87c9d6048038c30f1b79ccd301a56269fb31b5bad6",
+      "preimage_sha256": "e1e254fb22e009399ffabfbdab862790cb5b310ade36af062d1bcb52f2e17af1",
+      "reason": "Registrar la cualificación limitada de consumidores."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    },
+    {
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "reason": "Concentrar el resultado en doc/architecture/session-race.rst; sin evidencia funcional nueva."
+    }
+  ]
+}

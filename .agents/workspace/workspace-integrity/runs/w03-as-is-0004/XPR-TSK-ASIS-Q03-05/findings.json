@@ -1,0 +1,28 @@
+{
+  "task": "XPR-TSK-ASIS-Q03-05",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "type": "material_relocation",
+      "summary": "8 exact Git R100 renames, independent apply and reverse recovery",
+      "evidence": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/relocation_verification.json"
+    },
+    {
+      "type": "bounded_successor",
+      "summary": "Behavior preservation verified within specified contracts",
+      "evidence": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/behavior_preservation.json"
+    },
+    {
+      "type": "consumer_boundary",
+      "summary": "Historical relative paths and constructed references require separate adjudication",
+      "evidence": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/consumer_resolution.json"
+    }
+  ],
+  "blockers": [
+    "BLD07 admission pending; private custody only",
+    "Consumer reference adjudication pending; historical scripts with path-dependent roots not executed or modified",
+    "X02 transfer remains Coordination only; no tool or artifact execution",
+    "Four historical quality discrepancies preserved; no functional/native qualification"
+  ],
+  "replanning": "Perform material lab relocation and bounded contracts independently; preserve rejected BLD07 admission and task scope."
+}

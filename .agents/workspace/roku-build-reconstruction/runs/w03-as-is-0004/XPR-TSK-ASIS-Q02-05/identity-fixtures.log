@@ -1,0 +1,15 @@
+test_alias_grouping (__main__.FrozenIdentityTests.test_alias_grouping)
+Conserva registros múltiples para una misma identidad. ... ok
+test_depth_limit (__main__.FrozenIdentityTests.test_depth_limit)
+No inspecciona un tercer nivel de archivo. ... ok
+test_equal_size_different_digest (__main__.FrozenIdentityTests.test_equal_size_different_digest)
+El mismo tamaño no demuestra identidad. ... ok
+test_member_budget (__main__.FrozenIdentityTests.test_member_budget)
+Conserva el límite de población antes de leer otro miembro. ... ok
+test_nested_exact_identity (__main__.FrozenIdentityTests.test_nested_exact_identity)
+Encuentra bytes sintéticos exactos dentro del segundo nivel. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

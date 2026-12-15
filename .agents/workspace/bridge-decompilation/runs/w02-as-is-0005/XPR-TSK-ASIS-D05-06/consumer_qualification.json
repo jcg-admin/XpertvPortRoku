@@ -1,0 +1,89 @@
+{
+  "actual_lab_static_checks": [
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+      "locator_static_verified": true,
+      "retained": true,
+      "target": "research/worker02/inc-0011/NativeListenerProbe.cs"
+    },
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py"
+    }
+  ],
+  "changes": [
+    {
+      "consumer": "research/worker02/inc-0011/prepare_listener.py",
+      "dependencies": [
+        {
+          "destination": "research/worker02/inc-0011/NativeListenerProbe.cs",
+          "identity": {
+            "git_blob": "8bc9c8b657d23e3ddf30c601be90edf489929144",
+            "sha256": "9770e3b95750b7967c35aef9fa0b2bffac2855a9a2e7b6a5587700e7736397de",
+            "size": 3474
+          },
+          "literal_path_or_parent_present": true,
+          "retained": true,
+          "source": "research/worker02/inc-0011/NativeListenerProbe.cs"
+        }
+      ],
+      "lab_path": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+      "limitation": "Fuente C# retenida; ninguna ejecución nativa.",
+      "postimage": {
+        "git_blob": "a8af2435eb39b8ef50aa5ecd1dd3176d43148ecc",
+        "sha256": "16b492847cba758869bb21eee1fdc085e5054be0b90b67ac0899c18ea7c2b392",
+        "size": 1727
+      },
+      "preimage": {
+        "git_blob": "a93be7a766d96665854a7ed004cf43eb4a397589",
+        "sha256": "131e059cda6d0b16fe3601a8a8acb85223a33fac9420418e714cb866b7d6835d",
+        "size": 1587
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    },
+    {
+      "consumer": "research/worker02/inc-0011/test_output_contract.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+          "identity": {
+            "git_blob": "48bcd477980407ecd041f30d77560ef7e856d3c6",
+            "sha256": "c263c23cfbc1375ae92ba247b1d973aa4bdfb2b699a5417bcd24ce2f621601b4",
+            "size": 8823
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0010/resource_contract.py"
+        }
+      ],
+      "lab_path": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/test_output_contract.py",
+      "limitation": "No ejecución de pruebas históricas.",
+      "postimage": {
+        "git_blob": "a0600f5610c58b62d78982a41c9815651c378951",
+        "sha256": "49e8adb59755a974c50197361327f07542527b83447b195586d1b83c869a9ecd",
+        "size": 4417
+      },
+      "preimage": {
+        "git_blob": "3721925679960d7c883cea2656d1d7f747d71c26",
+        "sha256": "f446cb78aceb153eab5a61e83cf37708fe15a84c358459308d3f1cb53e0032e8",
+        "size": 4256
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    }
+  ],
+  "controls_sha256": "feb039ad8beb2adb1dad98e87d976dc1a4245ad582e61edf4848787390da8421",
+  "limitations": [
+    "No se importaron o ejecutaron consumidores originales ni propuestas.",
+    "Los imports y dependencias dinámicas requieren autorización y cierre independientes.",
+    "Los localizadores explícitos y la raíz se comprobaron sobre inventario y fixtures puros."
+  ],
+  "replay_tree": "5fb9893342c07da93b60adb26f3c803039a9bc7d",
+  "root_marker_verified_on_actual_lab": true,
+  "scope_note": "Las pruebas puras validan el criterio de resolución; no ejecutan las expresiones de los consumidores ni acreditan las mismas excepciones o efectos.",
+  "source_tree": "ec1476352ef0406700504ce0091e53a9ad41de12",
+  "tests": 27
+}

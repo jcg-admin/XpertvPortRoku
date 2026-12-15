@@ -1,0 +1,14 @@
+{
+  "base_reference": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+  "combined_consumer_changes": 11,
+  "combined_consumer_proposal_tree": "527d709633bea605bd2fd40349a9f185874265b1",
+  "combined_disjoint_paths": true,
+  "independent_patch_replay": true,
+  "lab_postimage_tree": "14e2b4cd1e54965d5fae296d9b903e6fd850cff7",
+  "original_identity_preserved_in_base": true,
+  "previous_delta_sha256": "1c719dc81a5b562250888205027515441939cbccf176398c883778c3efee9638",
+  "relocated_base_tree": "ec1476352ef0406700504ce0091e53a9ad41de12",
+  "retained": 2,
+  "shared_reference_untouched": true,
+  "verified_destinations": 40
+}

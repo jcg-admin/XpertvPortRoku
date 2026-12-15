@@ -1,0 +1,53 @@
+{
+  "actual_lab_static_checks": [
+    {
+      "base_identity_verified": true,
+      "consumer": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+      "locator_static_verified": true,
+      "retained": false,
+      "target": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py"
+    }
+  ],
+  "changes": [
+    {
+      "consumer": "research/worker02/inc-0008/prepare_update.py",
+      "dependencies": [
+        {
+          "destination": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0003/prepare_directed.py",
+          "identity": {
+            "git_blob": "c5c4f7b80d93a1cbe99d7890a83a159460b32e3e",
+            "sha256": "e8d3c05ad4b3eaee61515c2be3fa8adfd904c78a8afac1abc7a1bb5bd9f76b37",
+            "size": 2953
+          },
+          "literal_path_or_parent_present": true,
+          "retained": false,
+          "source": "research/worker02/inc-0003/prepare_directed.py"
+        }
+      ],
+      "lab_path": ".agents/workspace/installer-decompilation/runs/desktop-historical-inc-0008/prepare_update.py",
+      "limitation": "Generación Installer reservada; sin proveedor ni OTA.",
+      "postimage": {
+        "git_blob": "22f282d76c707148b268c7176f14098ecff5b525",
+        "sha256": "2a3e0c9d10ae8d402dc701d97541031eae33aff49018f69f236ad04aeb96b74d",
+        "size": 2231
+      },
+      "preimage": {
+        "git_blob": "1894388b23698f5e37463e8ba45a1dce18619f11",
+        "sha256": "68343e97c363697ddcef12abdb8de307bd6cdd716d1f0ae21cfdbe05274082b5",
+        "size": 2066
+      },
+      "validation": "AST_AND_STATIC_LOCATORS_ONLY"
+    }
+  ],
+  "controls_sha256": "62b6cea5bbff64d227df94e7cf4f600672a40d639c07469232fb04c2a0e52b9e",
+  "limitations": [
+    "No se importaron o ejecutaron consumidores originales ni propuestas.",
+    "Los imports y dependencias dinámicas requieren autorización y cierre independientes.",
+    "Los localizadores explícitos y la raíz se comprobaron sobre inventario y fixtures puros."
+  ],
+  "replay_tree": "6bfda655c7999a7752330070191d8d8e886f7e0f",
+  "root_marker_verified_on_actual_lab": true,
+  "scope_note": "Las pruebas puras validan el criterio de resolución; no ejecutan las expresiones de los consumidores ni acreditan las mismas excepciones o efectos.",
+  "source_tree": "ec1476352ef0406700504ce0091e53a9ad41de12",
+  "tests": 67
+}

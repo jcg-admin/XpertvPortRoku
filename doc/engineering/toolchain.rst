@@ -389,3 +389,11 @@ Nota de cualificación XPR-TSK-ASIS-Q03-02
 Los perfiles históricos son Sphinx 8.2.3, Furo 2025.9.25, Docutils 0.21.2 y PlantUML 1.2025.4. El cierre de lote y las autoridades siguen independientes de X02 global.
 
 Referencia: ``XPR-TSK-ASIS-Q03-02``, candidato privado ``6bfe2e27c3727cf1b772fd1659f790e8f084532b``. Observación documental candidata, sin aceptación técnica ni cualificación nativa.
+
+
+Custodia histórica de X02
+-------------------------
+
+Se propone reubicar 22 rutas históricas del expediente X02-1.0.1 mediante renombres exactos, sin conceder admisión, instalación ni activación. La cita histórica conserva revisión y ruta originales. Las rutas candidatas y su mapa inverso se encuentran en el inventario de migración. Los consumidores que calculan rutas relativas deben conciliarse por separado; no se ejecutan los arneses originales. Los sucesores preservan seis contratos de staging, tres controles del guard y cinco oráculos del modelo de aprobación; la identidad esperada sintética no es autoridad.
+
+Evidencia candidata: ``.agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/migration_inventory.json`` y ``.agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/consumer_resolution.json``. Adjudicación pendiente.

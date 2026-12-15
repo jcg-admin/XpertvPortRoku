@@ -1,0 +1,34 @@
+{
+  "previously_relocated": 60,
+  "private_not_admitted": 132,
+  "replanning": {
+    "historical_patch_records_reclassified": 64,
+    "initial_counts": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 64,
+      "RETAINED_BY_BLD07": 1
+    },
+    "method": "Separar parches históricos fijados por revisión de dependencias activas; conservar referencias."
+  },
+  "retained_historical": 43,
+  "specific_limitations": [
+    "Import transitivo y lectura de recursos históricos no ejecutados.",
+    "Import transitivo no ejecutado; blob por revisión se conserva."
+  ],
+  "summary": {
+    "consumer_changes": 2,
+    "dispositions": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 61,
+      "READY_FOR_FUTURE_ADJUDICATION": 3,
+      "RETAINED_BY_BLD07": 1
+    },
+    "documentation": 10,
+    "lab_tree": "375ef6bae81a09c6f8471795c873281699d5120b",
+    "manifest_entries": 20,
+    "patch_sha256": "1b80f5fd6259618f63fa69c7d977f3e698c15948ca110205113983fb284a92c3",
+    "reclassified": 64,
+    "relationships": 932,
+    "routes": 65,
+    "tests": 75,
+    "unique_consumers": 37
+  }
+}

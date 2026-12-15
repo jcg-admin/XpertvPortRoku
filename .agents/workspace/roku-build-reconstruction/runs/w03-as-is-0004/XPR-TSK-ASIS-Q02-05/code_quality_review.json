@@ -1,0 +1,159 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-05",
+  "standard": {
+    "id": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md"
+  },
+  "modules": [
+    {
+      "module": "historical_artifact_identity_search.py",
+      "sha256": "96b98c712e892d54f0647387eade6b5e407b808d2491b01ec33578cae085d923",
+      "ast_parse": "PASS",
+      "definitions": [
+        {
+          "name": "digest",
+          "line": 18,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "identity_matches",
+          "line": 23,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "reconcile_frozen_inventory",
+          "line": 52,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "archive_entries",
+          "line": 92,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "inspect_fixture",
+          "line": 115,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "zip_fixture",
+          "line": 172,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "FrozenIdentityTests",
+          "line": 181,
+          "docstring": true,
+          "kind": "ClassDef"
+        },
+        {
+          "name": "main",
+          "line": 231,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "visit",
+          "line": 125,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_equal_size_different_digest",
+          "line": 189,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_nested_exact_identity",
+          "line": 198,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_depth_limit",
+          "line": 207,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_member_budget",
+          "line": 216,
+          "docstring": true,
+          "kind": "FunctionDef"
+        },
+        {
+          "name": "test_alias_grouping",
+          "line": 223,
+          "docstring": true,
+          "kind": "FunctionDef"
+        }
+      ],
+      "own_identifier_count": 68,
+      "digit_in_owned_identifiers": [],
+      "maximum_line_length": 79,
+      "line_limit": 79,
+      "tab_indentation": false,
+      "module_and_definition_docstrings": "PASS",
+      "imports": [
+        {
+          "line": 3,
+          "source": "import argparse"
+        },
+        {
+          "line": 4,
+          "source": "import hashlib"
+        },
+        {
+          "line": 5,
+          "source": "import io"
+        },
+        {
+          "line": 6,
+          "source": "import json"
+        },
+        {
+          "line": 7,
+          "source": "from pathlib import Path"
+        },
+        {
+          "line": 8,
+          "source": "import tarfile"
+        },
+        {
+          "line": 9,
+          "source": "import unittest"
+        },
+        {
+          "line": 10,
+          "source": "import zipfile"
+        }
+      ],
+      "semantic_review": "Descriptive responsibility-specific names; main separates argument parsing and reporting; preserved historical fields and tests. No claim of comprehensive automated PEP/SOLID certification."
+    }
+  ],
+  "style_corrections": [
+    {
+      "file": "historical_artifact_identity_search.py",
+      "before_sha256": "9707062c25113bf31e634a067face5ebd3301cddd9436c56b114a119cbc33974",
+      "after_sha256": "96b98c712e892d54f0647387eade6b5e407b808d2491b01ec33578cae085d923",
+      "disposition": "style and docstring corrections; final bounded regressions required"
+    }
+  ],
+  "quality_disposition": "PEP 8/257 targeted checks and responsibility review; behavior preserved by bounded replay; independent review pending",
+  "principles": {
+    "separation": "Input, pure classification, effect guard and reporting separated as appropriate",
+    "DRY": "Common responsibility extracted locally, no unnecessary cross-module dependency",
+    "KISS_YAGNI": "No global rewrite or modular monolith implementation",
+    "SOLID": "Cohesive boundaries; no claim of full SOLID certification"
+  },
+  "exceptions": "External JSON field names, existing test method names and historical path/identifiers preserved. A runtime import inside staging is intentional to set verified sys.path first. No full automated semantic code quality certification."
+}

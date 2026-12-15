@@ -1,0 +1,35 @@
+{
+  "previously_relocated": 60,
+  "private_not_admitted": 132,
+  "replanning": {
+    "historical_patch_records_reclassified": 35,
+    "initial_counts": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 35,
+      "RETAINED_BY_BLD07": 1
+    },
+    "method": "Separar parches históricos fijados por revisión de dependencias activas; conservar referencias."
+  },
+  "retained_historical": 43,
+  "specific_limitations": [
+    "Sólo raíz; no inspección ZIP ejecutada.",
+    "Carga dinámica y generación histórica no autorizadas; insuficiencias del arnés preservadas.",
+    "Import y git show de revisiones congeladas no ejecutados."
+  ],
+  "summary": {
+    "consumer_changes": 3,
+    "dispositions": {
+      "BLOCKED_BY_SPECIFIC_CONSUMER": 15,
+      "READY_FOR_FUTURE_ADJUDICATION": 20,
+      "RETAINED_BY_BLD07": 1
+    },
+    "documentation": 9,
+    "lab_tree": "1b087d293938a68e093d4048ea2ff6fb808e1941",
+    "manifest_entries": 20,
+    "patch_sha256": "92e23f53cda11f4fe8e00bc2c04798c0072e7073cdd32a3c411a53e8d745cdc6",
+    "reclassified": 35,
+    "relationships": 546,
+    "routes": 36,
+    "tests": 49,
+    "unique_consumers": 52
+  }
+}

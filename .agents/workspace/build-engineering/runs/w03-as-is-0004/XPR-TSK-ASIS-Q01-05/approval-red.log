@@ -1,0 +1,45 @@
+test_ambiguous_document (__main__.ApprovalProvenanceTests.test_ambiguous_document)
+Rechaza la interpretación de claves duplicadas. ... FAIL
+test_matching_identity (__main__.ApprovalProvenanceTests.test_matching_identity)
+Acepta únicamente la identidad correspondiente del modelo. ... ok
+test_missing_independent_digest (__main__.ApprovalProvenanceTests.test_missing_independent_digest)
+Rechaza una identidad esperada ausente. ... FAIL
+test_substituted_approval (__main__.ApprovalProvenanceTests.test_substituted_approval)
+Rechaza los bytes sustituidos con el mismo inventario. ... FAIL
+test_wrong_inventory (__main__.ApprovalProvenanceTests.test_wrong_inventory)
+Rechaza otra vinculación de inventario. ... ok
+
+======================================================================
+FAIL: test_ambiguous_document (__main__.ApprovalProvenanceTests.test_ambiguous_document)
+Rechaza la interpretación de claves duplicadas.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0004-work/private/.agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/test_approval_provenance.py", line 78, in test_ambiguous_document
+    self.assertFalse(self.model(raw, digest(raw), PLAN))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_independent_digest (__main__.ApprovalProvenanceTests.test_missing_independent_digest)
+Rechaza una identidad esperada ausente.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0004-work/private/.agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/test_approval_provenance.py", line 73, in test_missing_independent_digest
+    self.assertFalse(self.model(RAW, None, PLAN))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_substituted_approval (__main__.ApprovalProvenanceTests.test_substituted_approval)
+Rechaza los bytes sustituidos con el mismo inventario.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xpr-w03-asis-0004-work/private/.agents/workspace/build-engineering/runs/w03-as-is-0004/XPR-TSK-ASIS-Q01-05/test_approval_provenance.py", line 65, in test_substituted_approval
+    self.assertFalse(self.model(REPLACED, EXPECTED, PLAN))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=3)

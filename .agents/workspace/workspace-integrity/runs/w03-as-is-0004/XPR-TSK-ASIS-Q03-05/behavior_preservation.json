@@ -1,0 +1,59 @@
+{
+  "reports": [
+    {
+      "original": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog-discriminant.json",
+      "successor": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/catalog-replay.json",
+      "bytes": 3323730,
+      "sha256": "ed267e5ef25c8eee3992d5dc2968e6d37b9c2366268c5e5e87983b04a457da7d",
+      "binary_equal": true
+    },
+    {
+      "original": ".agents/workspace/workspace-integrity/runs/w03-as-is-0003/XPR-TSK-ASIS-Q03-04/catalog-line-provenance.json",
+      "successor": ".agents/workspace/workspace-integrity/runs/w03-as-is-0004/XPR-TSK-ASIS-Q03-05/line-provenance-replay.json",
+      "bytes": 596306,
+      "sha256": "099ed98840ec3fc0b2fc3178c041de6df3a9e83209205aecfb872d56793a17f1",
+      "binary_equal": true
+    }
+  ],
+  "negative_controls": {
+    "equal_count_different_content": "PASS",
+    "unique_shift": "PASS",
+    "ambiguous_pairing": "PASS"
+  },
+  "legacy_cases": [
+    {
+      "env": {
+        "NODE_PATH": "synthetic"
+      },
+      "path_match": false,
+      "expected": "environment_denial",
+      "observed": "environment_denial"
+    },
+    {
+      "env": {
+        "NODE_OPTIONS": "synthetic"
+      },
+      "path_match": false,
+      "expected": "environment_denial",
+      "observed": "environment_denial"
+    },
+    {
+      "env": {},
+      "path_match": false,
+      "expected": "path_denial",
+      "observed": "path_denial"
+    },
+    {
+      "env": {},
+      "path_match": true,
+      "expected": "model_pass_only",
+      "observed": "model_pass_only"
+    }
+  ],
+  "blocked_events": [],
+  "baseline": "561b6bd691d7fafb275bccfa312793b8e2d51726",
+  "documentary_revision": "c41db008411e9629eee6d1ce3624edd62e02b49b",
+  "limits": "Lexical and line correspondence only; four discrepancies and all original oracles preserved, no catalog regeneration or legacy native activation.",
+  "final_source_review": "Bounded replay after style corrections; original and interim logs retained in delivery.",
+  "logs": []
+}

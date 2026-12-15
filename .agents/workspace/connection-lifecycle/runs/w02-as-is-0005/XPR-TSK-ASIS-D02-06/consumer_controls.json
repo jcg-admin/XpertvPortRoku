@@ -1,0 +1,332 @@
+[
+  {
+    "case": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py:root",
+    "expected": "/synthetic/repo",
+    "observed": "/synthetic/repo",
+    "pass": true
+  },
+  {
+    "case": ".agents/workspace/connection-lifecycle/runs/bridge-contracts-inc-0002/reconcile.py:missing_root",
+    "expected": "missing_root",
+    "observed": "missing_root",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/prepare_callbacks.py:root",
+    "expected": "/synthetic/repo",
+    "observed": "/synthetic/repo",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/prepare_callbacks.py:missing_root",
+    "expected": "missing_root",
+    "observed": "missing_root",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/test_callback_preparation.py:root",
+    "expected": "/synthetic/repo",
+    "observed": "/synthetic/repo",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/test_callback_preparation.py:missing_root",
+    "expected": "missing_root",
+    "observed": "missing_root",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/baseline-verification.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/baseline-verification.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/baseline-verification.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/bootstrap.log",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bootstrap.log",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bootstrap.log",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/bridge_audio_resources.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_audio_resources.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_audio_resources.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/bridge_session.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/bridge_session.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/capabilities.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/capabilities.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/contract-tests-red.log",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests-red.log",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests-red.log",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/contract-tests.log",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests.log",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/contract-tests.log",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/desktop_lifecycle.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/desktop_lifecycle.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/desktop_lifecycle.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/dotnet.exit",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.exit",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.exit",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/dotnet.log",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.log",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/dotnet.log",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/ffmpeg-child.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/ffmpeg-child.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/ffmpeg-child.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/flow_inventory.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/flow_inventory.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/flow_inventory.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/git-tests.log",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/git-tests.log",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/git-tests.log",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/installer_contracts.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/installer_contracts.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/installer_contracts.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/method_contracts.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/method_contracts.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/pip.exit",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.exit",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.exit",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/pip.log",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.log",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/pip.log",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/resource_ownership.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/resource_ownership.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/resource_ownership.json",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/uv.exit",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.exit",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.exit",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/uv.log",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.log",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/uv.log",
+    "pass": true
+  },
+  {
+    "case": "research/runs/worker02/inc-0001/verification-results.json",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-baseline-inc-0001/verification-results.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0010/resource_contract.py",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0011/method-gap-addendum.json",
+    "expected": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json",
+    "observed": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/method-gap-addendum.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0011/output_contract.py",
+    "expected": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+    "observed": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/output_contract.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0011/prepare_listener.py",
+    "expected": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+    "observed": ".agents/workspace/bridge-decompilation/runs/desktop-historical-inc-0011/prepare_listener.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/build-continuity.json",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/build-continuity.json",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/build-continuity.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/callback-generation.json",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/callback-generation.json",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/callback-generation.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/f02-replay.json",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/f02-replay.json",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/f02-replay.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/green.log",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/green.log",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/green.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/integrated-recovery.json",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/integrated-recovery.json",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/integrated-recovery.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/metadata_bounds.py",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/metadata_bounds.py",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/metadata_bounds.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/method-gap-resolution.json",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/method-gap-resolution.json",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/method-gap-resolution.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/native-contracts.rst",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/native-contracts.rst",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/native-contracts.rst",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/optimized.log",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/optimized.log",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/optimized.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/output_contract_v2.py",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/output_contract_v2.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/preparation-incidents.json",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/preparation-incidents.json",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/preparation-incidents.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/preparation-tests.log",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/preparation-tests.log",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/preparation-tests.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/prepare_callbacks.py",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/prepare_callbacks.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/red.log",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/red.log",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/red.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/regression.log",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/regression.log",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/regression.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/test_callback_preparation.py",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_callback_preparation.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/test_metadata_contract.py",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_metadata_contract.py",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_metadata_contract.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/test_resource_regression.py",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_resource_regression.py",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/test_resource_regression.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0012/workspace-proposal.json",
+    "expected": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/workspace-proposal.json",
+    "observed": ".agents/workspace/connection-lifecycle/runs/desktop-historical-inc-0012/workspace-proposal.json",
+    "pass": true
+  },
+  {
+    "case": "missing",
+    "expected": "missing_destination",
+    "observed": "missing_destination",
+    "pass": true
+  },
+  {
+    "case": "collision",
+    "expected": "collision",
+    "observed": "collision",
+    "pass": true
+  },
+  {
+    "case": "hash",
+    "expected": "identity_mismatch",
+    "observed": "identity_mismatch",
+    "pass": true
+  },
+  {
+    "case": "obsolete",
+    "expected": "obsolete_or_unsafe_path",
+    "observed": "obsolete_or_unsafe_path",
+    "pass": true
+  },
+  {
+    "case": "unknown",
+    "expected": "unknown_source",
+    "observed": "unknown_source",
+    "pass": true
+  }
+]

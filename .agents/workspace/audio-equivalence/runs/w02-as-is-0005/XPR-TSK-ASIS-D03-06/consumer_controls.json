@@ -1,0 +1,452 @@
+[
+  {
+    "case": "research/worker02/inc-0011/output_contract.py:root",
+    "expected": "/synthetic/repo",
+    "observed": "/synthetic/repo",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0011/output_contract.py:missing_root",
+    "expected": "missing_root",
+    "observed": "missing_root",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0010/resource_contract.py:root",
+    "expected": "/synthetic/repo",
+    "observed": "/synthetic/repo",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0010/resource_contract.py:missing_root",
+    "expected": "missing_root",
+    "observed": "missing_root",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0009/build_recipe.py",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/build_recipe.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0009/stage_sdk.py",
+    "expected": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+    "observed": ".agents/workspace/artifact-qualification/runs/desktop-historical-inc-0009/stage_sdk.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0010/resource-conformance.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-conformance.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-conformance.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0010/resource-tests.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-tests.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource-tests.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0010/resource_contract.py",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/resource_contract.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0010/test_resource_contract.py",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/test_resource_contract.py",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/test_resource_contract.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0010/w01-intake.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/w01-intake.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0010/w01-intake.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-diagnostic-1-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-diagnostic-1-evaluation.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-evaluation.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-evaluation.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-diagnostic-1-restore.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-restore.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-1-restore.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-diagnostic-2-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-diagnostic-2-restore.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-restore.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-diagnostic-2-restore.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-optimized-1-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-optimized-1-evaluation.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-evaluation.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-evaluation.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-optimized-1-restore.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-restore.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-1-restore.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-optimized-2-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Bridge-optimized-2-restore.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-restore.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Bridge-optimized-2-restore.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-diagnostic-1-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-diagnostic-1-evaluation.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-evaluation.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-evaluation.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-diagnostic-1-restore.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-restore.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-1-restore.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-diagnostic-2-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-diagnostic-2-restore.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-restore.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-diagnostic-2-restore.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-optimized-1-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-optimized-1-evaluation.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-evaluation.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-evaluation.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-optimized-1-restore.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-restore.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-1-restore.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-optimized-2-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/Installer-optimized-2-restore.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-restore.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/Installer-optimized-2-restore.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/NativeCallbackProbe-compile.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeCallbackProbe-compile.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeCallbackProbe-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/NativeEntryProbe-compile.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeEntryProbe-compile.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeEntryProbe-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/NativeLifecycleProbe-compile.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeLifecycleProbe-compile.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeLifecycleProbe-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/NativeListenerProbe-compile.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeListenerProbe-compile.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeListenerProbe-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/NativeOwnerProbe-compile.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeOwnerProbe-compile.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/NativeOwnerProbe-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/abi.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/abi.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/abi.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/assembly-attributes.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/assembly-attributes.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/assembly-attributes.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/attributes-compile.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/attributes-compile.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/attributes-compile.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/bld07.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/bld07.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/bld07.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/build-reproduction.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-reproduction.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-reproduction.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/build-results.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-results.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-results.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/build-run.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-run.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/build-run.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/cil-inventory.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/cil-inventory.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/cil-inventory.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/compiler-checksums.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/compiler-checksums.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/compiler-checksums.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/consumer-results.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/consumer-results.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/consumer-results.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/coord-dotnet-receipt.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/coord-dotnet-receipt.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/coord-dotnet-receipt.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/directed.exit",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.exit",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.exit",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/directed.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/directed.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/dotnet-info.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/dotnet-info.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/dotnet-info.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/evidence-normalization.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/evidence-normalization.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/evidence-normalization.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/execution-scope.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/execution-scope.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/execution-scope.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/extended.exit",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.exit",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.exit",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/extended.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/extended.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/integrated-recovery.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/integrated-recovery.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/integrated-recovery.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/native-callback-generation.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-callback-generation.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-callback-generation.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/native-compile.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-compile.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-compile.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/native-listener-generation.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-listener-generation.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/native-listener-generation.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/policy-authority.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/policy-authority.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/policy-authority.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/private-admission.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/private-admission.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/private-admission.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/probe-build-replay.py",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/probe-build-replay.py",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/probe-build-replay.py",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/update-csc.exit",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.exit",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.exit",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/update-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/update-generation.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-generation.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/update-initial-csc.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-initial-csc.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-initial-csc.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/update-invocation-incident.txt",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-invocation-incident.txt",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-invocation-incident.txt",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/update-results.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-results.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-results.json",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/update-stderr.log",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-stderr.log",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update-stderr.log",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/update.exit",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update.exit",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/update.exit",
+    "pass": true
+  },
+  {
+    "case": "research/worker02/inc-0013/workspace-proposal.json",
+    "expected": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/workspace-proposal.json",
+    "observed": ".agents/workspace/audio-equivalence/runs/desktop-historical-inc-0013/workspace-proposal.json",
+    "pass": true
+  },
+  {
+    "case": "missing",
+    "expected": "missing_destination",
+    "observed": "missing_destination",
+    "pass": true
+  },
+  {
+    "case": "collision",
+    "expected": "collision",
+    "observed": "collision",
+    "pass": true
+  },
+  {
+    "case": "hash",
+    "expected": "identity_mismatch",
+    "observed": "identity_mismatch",
+    "pass": true
+  },
+  {
+    "case": "obsolete",
+    "expected": "obsolete_or_unsafe_path",
+    "observed": "obsolete_or_unsafe_path",
+    "pass": true
+  },
+  {
+    "case": "unknown",
+    "expected": "unknown_source",
+    "observed": "unknown_source",
+    "pass": true
+  }
+]

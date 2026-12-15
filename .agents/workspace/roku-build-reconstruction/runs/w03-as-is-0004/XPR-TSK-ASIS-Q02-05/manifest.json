@@ -1,0 +1,97 @@
+{
+  "task": "XPR-TSK-ASIS-Q02-05",
+  "assignment": "XPR-W03-A0001",
+  "control": "XPR-COORD-W03-ASIS-0004",
+  "parent": {
+    "reference": "worker-03-as-is-0003-private-candidate",
+    "head": "7aea6847e9617ccf3f0dbc1f65a616959488cfdd",
+    "tree": "735ee42ba7cc7c5ab07a17abe7c3ed71e1662a92"
+  },
+  "files": [
+    {
+      "path": "behavior_preservation.json",
+      "size_bytes": 1363,
+      "sha256": "b7231bbc14cbf0f702bd8f559c12688166f34c093e8baade9f1ba7b23b278f0d"
+    },
+    {
+      "path": "code_quality_review.json",
+      "size_bytes": 4726,
+      "sha256": "7add2ba2d31292f7cbb8a8adbd48e8e23b56d1bf58f5107b014adfb0064f7ecb"
+    },
+    {
+      "path": "consumer_reference_proposal.diff",
+      "size_bytes": 927,
+      "sha256": "5a6be803a493fb5a29f51c311dedf9056141bc893b5c43f3d4690a8b1444de54"
+    },
+    {
+      "path": "consumer_resolution.json",
+      "size_bytes": 39612,
+      "sha256": "ac95b7628fd349faad6ab9f0cdee1ee2a8f0cd3edae942d30ea3ccb6ba9ddc36"
+    },
+    {
+      "path": "documentation-impact.json",
+      "size_bytes": 5564,
+      "sha256": "5ac10ff73790558c793d1ba02d163ddd6177498fcef296b076e9b2685a74371c"
+    },
+    {
+      "path": "evidence.json",
+      "size_bytes": 2245,
+      "sha256": "1cdabd470234ec1dbf0315ab2997d1637d4a7cd96098cf01d7bdafc54ead295a"
+    },
+    {
+      "path": "execution-state.json",
+      "size_bytes": 3386,
+      "sha256": "bb2ec41540bc0d23e9885cf3863494eca34748953f7914cbc7ed39effe9551c3"
+    },
+    {
+      "path": "findings.json",
+      "size_bytes": 1373,
+      "sha256": "b6940b78c1b27bc44a8f844619273ed35edb3013e815eb81df4aa593c3113c44"
+    },
+    {
+      "path": "frozen-identity-replay.json",
+      "size_bytes": 3396,
+      "sha256": "b03c5faa49523a81ce78954f012aada6db4dc95aca1bd1e800fb7aba0c1934f5"
+    },
+    {
+      "path": "historical_artifact_identity_search.py",
+      "size_bytes": 9933,
+      "sha256": "96b98c712e892d54f0647387eade6b5e407b808d2491b01ec33578cae085d923"
+    },
+    {
+      "path": "identity-fixtures.log",
+      "size_bytes": 784,
+      "sha256": "66adffccabc7d3e53a65220df9891b481d14bca498826d139ca4d5e29e45f345"
+    },
+    {
+      "path": "migration_inventory.json",
+      "size_bytes": 12768,
+      "sha256": "f6a98cddb9f82778ff87c66d1812506481c2be4e68a9b18b836d45e4097a9bb7"
+    },
+    {
+      "path": "pilot-reproduction.diff",
+      "size_bytes": 1516,
+      "sha256": "f8cdfd31f9af350c86811e2d0d4dc0a18e9353c678686dc5b1cf3944ff4bcfe0"
+    },
+    {
+      "path": "qualification.rst",
+      "size_bytes": 964,
+      "sha256": "0883a08ead2aacefeb4bb84804517758a8b16a77463ff8650adb00e332fa5f8e"
+    },
+    {
+      "path": "relocation_proposal.diff",
+      "size_bytes": 4372,
+      "sha256": "b9b4efd4b1a7d24e869399c921e9c783f36bb661adb824591188c736a1dc90dd"
+    },
+    {
+      "path": "relocation_verification.json",
+      "size_bytes": 4937,
+      "sha256": "05909f92986c6271a9e9cd3fc49228b31fdb0731bc234ae55bfb74c8e2c95b50"
+    },
+    {
+      "path": "source_traceability.json",
+      "size_bytes": 9317,
+      "sha256": "32e1935bdc92cdd43aba413f319c918ab576a5b8815de4a7c4949bd445943f43"
+    }
+  ]
+}

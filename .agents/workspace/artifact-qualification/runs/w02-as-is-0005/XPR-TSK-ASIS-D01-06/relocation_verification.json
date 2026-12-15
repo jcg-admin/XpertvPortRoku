@@ -1,0 +1,10 @@
+{
+  "base_reference": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+  "independent_patch_replay": true,
+  "lab_postimage_tree": "1b087d293938a68e093d4048ea2ff6fb808e1941",
+  "original_identity_preserved_in_base": true,
+  "previous_delta_sha256": "bb9b11795fe444fbc09fecd2c81f22901c2d8d0c40d655ed09279c2873e0d472",
+  "relocated_base_tree": "ec1476352ef0406700504ce0091e53a9ad41de12",
+  "retained": 1,
+  "verified_destinations": 35
+}
