@@ -1,7 +1,7 @@
 {
   "control": "XPR-COORD-OPERATIONAL-REVIEW-0001",
   "version": "1.0.0",
-  "reference": "4c67b32b77dc5a2adfbefd1288cf2b5d36caac62",
+  "reference": "834cea8d4d8fbff54b003aa70f5ff6a936b6bcae",
   "scope": "candidate_operational_projection",
   "refinement_registry_unchanged": true,
   "authority_granted": false,
@@ -535,6 +535,39 @@
         "XPR-TSK-ASIS-Q01-06",
         "XPR-TSK-ASIS-Q02-06",
         "XPR-TSK-ASIS-Q03-06"
+      ]
+    },
+    "XPR-COORD-W02-ASIS-0007": {
+      "contract_path": ".agents/workspace/agent-engineering/runs/coord-operational-review/dispatch_contracts/XPR-COORD-W02-ASIS-0007-task-contract.json",
+      "contract_sha256": "60fc8b651e55e090bd1bf2472027d4bba671a4b3940d5ddced00b4d52715711a",
+      "assignment": "XPR-W02-A0001",
+      "recipient": "XPR-WORKER-02",
+      "version": "1.0.0",
+      "originals": [
+        {
+          "name": "XPR-COORD-W02-ASIS-0007-context.zip",
+          "size": 6875299,
+          "sha256": "3a14f631b6f4680efdae33cdda2d475ce0d80d43c9972c27d90ac5a54e23d8cc"
+        },
+        {
+          "name": "XPR-COORD-W02-ASIS-0007-task-contract.json",
+          "size": 580849,
+          "sha256": "60fc8b651e55e090bd1bf2472027d4bba671a4b3940d5ddced00b4d52715711a"
+        },
+        {
+          "name": "XPR-COORD-W02-ASIS-0007-v1.0.0.md",
+          "size": 13148,
+          "sha256": "94fd7f6c0f77557376d36e7ef4df7a1c2f9947fad4629401c54882325c07b50c"
+        }
+      ],
+      "checksums_sha256": "5809ebd075fd04500e655a75bb528942eb59689b9bcf00b449007957a7413d35",
+      "library_path": "/Roku/workers/worker-02/dispatches/ASIS-0007/",
+      "task_ids": [
+        "XPR-TSK-ASIS-D01-08",
+        "XPR-TSK-ASIS-D02-08",
+        "XPR-TSK-ASIS-D03-08",
+        "XPR-TSK-ASIS-D04-08",
+        "XPR-TSK-ASIS-D05-08"
       ]
     }
   },
@@ -1098,6 +1131,38 @@
       }
     },
     {
+      "id": "XPR-TSK-ASIS-D01-08",
+      "pbi_id": "XPR-PBI-ASIS-D01",
+      "title": "Adjudicar relaciones residuales y localizadores D01",
+      "agent_id": "XPR-WORKER-02",
+      "assignment": "XPR-W02-A0001",
+      "dispatch": "XPR-COORD-W02-ASIS-0007",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D01-01",
+        "XPR-TSK-ASIS-D01-02",
+        "XPR-TSK-ASIS-D01-03",
+        "XPR-TSK-ASIS-D01-04",
+        "XPR-TSK-ASIS-D01-05",
+        "XPR-TSK-ASIS-D01-06",
+        "XPR-TSK-ASIS-D01-07"
+      ],
+      "acceptance": [
+        "Cierra la clasificación de nueve referencias pendientes y siete activas; tres localizadores tienen ejecución reservada. Separa cobertura del arnés, ubicación y procedencia. Preserva las nueve insuficiencias, 17 reservas nativas y una aptitud parcial de las 27 prioridades.",
+        "Para cada relación exacta del residual_scope, emitir disposición fundada: referencia congelada, referencia documental activa, dependencia ejecutable resuelta por identidad, o impedimento que requiere autorización/ejecución reservada. Registrar revisión, bytes, localizador y justificación. Materializar cambios de localizadores que sean posibles en laboratorio separado y verificar preimagen, postimagen y reversión.",
+        "Para cada propuesta de manifiesto de la unidad, preservar el registro histórico exacto y proponer localizador activo separado; distinguir destino retenido y variante de código. Verificar que no se pierda recuperación por revisión ni se duplique identidad. No modificar manifiestos agregados: entregar propuesta reversible. Los 33 expedientes de retirada ya se adjudican en Coordinación, no repetirlos.",
+        "No volver a ejecutar los 71 casos de imports ni los 136 GREEN/82 RED salvo modificación concreta que cambie su contrato. No afirmar cierre dinámico ni autenticidad de código. Para impedimentos reservados, producir expediente mínimo de decisión con operación, identidad, riesgo y autorización requerida; no ejecutar ni reiterar modelos como sustituto. Aplicar el estándar permanente y conservar evidencia original."
+      ],
+      "write_scope": [
+        ".agents/workspace/artifact-qualification/runs/w02-as-is-0007/XPR-TSK-ASIS-D01-08/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
       "id": "XPR-TSK-ASIS-D02-01",
       "pbi_id": "XPR-PBI-ASIS-D02",
       "title": "Mapear contrato Bridge de solicitud y retiro",
@@ -1648,6 +1713,38 @@
           }
         ]
       }
+    },
+    {
+      "id": "XPR-TSK-ASIS-D02-08",
+      "pbi_id": "XPR-PBI-ASIS-D02",
+      "title": "Adjudicar relaciones residuales y localizadores D02",
+      "agent_id": "XPR-WORKER-02",
+      "assignment": "XPR-W02-A0001",
+      "dispatch": "XPR-COORD-W02-ASIS-0007",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D02-01",
+        "XPR-TSK-ASIS-D02-02",
+        "XPR-TSK-ASIS-D02-03",
+        "XPR-TSK-ASIS-D02-04",
+        "XPR-TSK-ASIS-D02-05",
+        "XPR-TSK-ASIS-D02-06",
+        "XPR-TSK-ASIS-D02-07"
+      ],
+      "acceptance": [
+        "Clasifica 26 referencias pendientes y siete activas; cinco localizadores tienen ejecución reservada. Verifica el grafo real de dependencias por AST sin cargar módulos. Prepara propuesta de localizadores para 21 registros del manifiesto, sin reescribir historia ni duplicar las variantes.",
+        "Para cada relación exacta del residual_scope, emitir disposición fundada: referencia congelada, referencia documental activa, dependencia ejecutable resuelta por identidad, o impedimento que requiere autorización/ejecución reservada. Registrar revisión, bytes, localizador y justificación. Materializar cambios de localizadores que sean posibles en laboratorio separado y verificar preimagen, postimagen y reversión.",
+        "Para cada propuesta de manifiesto de la unidad, preservar el registro histórico exacto y proponer localizador activo separado; distinguir destino retenido y variante de código. Verificar que no se pierda recuperación por revisión ni se duplique identidad. No modificar manifiestos agregados: entregar propuesta reversible. Los 33 expedientes de retirada ya se adjudican en Coordinación, no repetirlos.",
+        "No volver a ejecutar los 71 casos de imports ni los 136 GREEN/82 RED salvo modificación concreta que cambie su contrato. No afirmar cierre dinámico ni autenticidad de código. Para impedimentos reservados, producir expediente mínimo de decisión con operación, identidad, riesgo y autorización requerida; no ejecutar ni reiterar modelos como sustituto. Aplicar el estándar permanente y conservar evidencia original."
+      ],
+      "write_scope": [
+        ".agents/workspace/connection-lifecycle/runs/w02-as-is-0007/XPR-TSK-ASIS-D02-08/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
     },
     {
       "id": "XPR-TSK-ASIS-D03-01",
@@ -2202,6 +2299,38 @@
       }
     },
     {
+      "id": "XPR-TSK-ASIS-D03-08",
+      "pbi_id": "XPR-PBI-ASIS-D03",
+      "title": "Adjudicar relaciones residuales y localizadores D03",
+      "agent_id": "XPR-WORKER-02",
+      "assignment": "XPR-W02-A0001",
+      "dispatch": "XPR-COORD-W02-ASIS-0007",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D03-01",
+        "XPR-TSK-ASIS-D03-02",
+        "XPR-TSK-ASIS-D03-03",
+        "XPR-TSK-ASIS-D03-04",
+        "XPR-TSK-ASIS-D03-05",
+        "XPR-TSK-ASIS-D03-06",
+        "XPR-TSK-ASIS-D03-07"
+      ],
+      "acceptance": [
+        "Clasifica dos referencias pendientes y cinco activas; tres localizadores tienen ejecución reservada. Separa 60 registros del manifiesto y la dependencia /dependencies/0 de resource_contract.py. Propón su representación reversible conservando el registro original y la variante final. Spike reservado; no FFmpeg.",
+        "Para cada relación exacta del residual_scope, emitir disposición fundada: referencia congelada, referencia documental activa, dependencia ejecutable resuelta por identidad, o impedimento que requiere autorización/ejecución reservada. Registrar revisión, bytes, localizador y justificación. Materializar cambios de localizadores que sean posibles en laboratorio separado y verificar preimagen, postimagen y reversión.",
+        "Para cada propuesta de manifiesto de la unidad, preservar el registro histórico exacto y proponer localizador activo separado; distinguir destino retenido y variante de código. Verificar que no se pierda recuperación por revisión ni se duplique identidad. No modificar manifiestos agregados: entregar propuesta reversible. Los 33 expedientes de retirada ya se adjudican en Coordinación, no repetirlos.",
+        "No volver a ejecutar los 71 casos de imports ni los 136 GREEN/82 RED salvo modificación concreta que cambie su contrato. No afirmar cierre dinámico ni autenticidad de código. Para impedimentos reservados, producir expediente mínimo de decisión con operación, identidad, riesgo y autorización requerida; no ejecutar ni reiterar modelos como sustituto. Aplicar el estándar permanente y conservar evidencia original."
+      ],
+      "write_scope": [
+        ".agents/workspace/audio-equivalence/runs/w02-as-is-0007/XPR-TSK-ASIS-D03-08/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
       "id": "XPR-TSK-ASIS-D04-01",
       "pbi_id": "XPR-PBI-ASIS-D04",
       "title": "Documentar autoridad y admisión del Installer",
@@ -2754,6 +2883,38 @@
       }
     },
     {
+      "id": "XPR-TSK-ASIS-D04-08",
+      "pbi_id": "XPR-PBI-ASIS-D04",
+      "title": "Adjudicar relaciones residuales y localizadores D04",
+      "agent_id": "XPR-WORKER-02",
+      "assignment": "XPR-W02-A0001",
+      "dispatch": "XPR-COORD-W02-ASIS-0007",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D04-01",
+        "XPR-TSK-ASIS-D04-02",
+        "XPR-TSK-ASIS-D04-03",
+        "XPR-TSK-ASIS-D04-04",
+        "XPR-TSK-ASIS-D04-05",
+        "XPR-TSK-ASIS-D04-06",
+        "XPR-TSK-ASIS-D04-07"
+      ],
+      "acceptance": [
+        "Clasifica siete referencias pendientes y 15 activas. Prepara disposición de 51 registros del manifiesto; conserva las nueve retenciones C# de esta unidad y D04 fail-closed. No autoriza OTA ni presupuestos.",
+        "Para cada relación exacta del residual_scope, emitir disposición fundada: referencia congelada, referencia documental activa, dependencia ejecutable resuelta por identidad, o impedimento que requiere autorización/ejecución reservada. Registrar revisión, bytes, localizador y justificación. Materializar cambios de localizadores que sean posibles en laboratorio separado y verificar preimagen, postimagen y reversión.",
+        "Para cada propuesta de manifiesto de la unidad, preservar el registro histórico exacto y proponer localizador activo separado; distinguir destino retenido y variante de código. Verificar que no se pierda recuperación por revisión ni se duplique identidad. No modificar manifiestos agregados: entregar propuesta reversible. Los 33 expedientes de retirada ya se adjudican en Coordinación, no repetirlos.",
+        "No volver a ejecutar los 71 casos de imports ni los 136 GREEN/82 RED salvo modificación concreta que cambie su contrato. No afirmar cierre dinámico ni autenticidad de código. Para impedimentos reservados, producir expediente mínimo de decisión con operación, identidad, riesgo y autorización requerida; no ejecutar ni reiterar modelos como sustituto. Aplicar el estándar permanente y conservar evidencia original."
+      ],
+      "write_scope": [
+        ".agents/workspace/installer-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D04-08/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
+    },
+    {
       "id": "XPR-TSK-ASIS-D05-01",
       "pbi_id": "XPR-PBI-ASIS-D05",
       "title": "Mapear propiedad STA y ciclo de formularios",
@@ -3304,6 +3465,38 @@
           }
         ]
       }
+    },
+    {
+      "id": "XPR-TSK-ASIS-D05-08",
+      "pbi_id": "XPR-PBI-ASIS-D05",
+      "title": "Adjudicar relaciones residuales y localizadores D05",
+      "agent_id": "XPR-WORKER-02",
+      "assignment": "XPR-W02-A0001",
+      "dispatch": "XPR-COORD-W02-ASIS-0007",
+      "dependencies": [],
+      "prior_evidence_tasks": [
+        "XPR-TSK-ASIS-D05-01",
+        "XPR-TSK-ASIS-D05-02",
+        "XPR-TSK-ASIS-D05-03",
+        "XPR-TSK-ASIS-D05-04",
+        "XPR-TSK-ASIS-D05-05",
+        "XPR-TSK-ASIS-D05-06",
+        "XPR-TSK-ASIS-D05-07"
+      ],
+      "acceptance": [
+        "Clasifica 17 referencias pendientes y 11 activas; cinco localizadores tienen ejecución reservada. Prepara disposición de 12 registros del manifiesto, conservando las fuentes retenidas, N01–N08 y 16 obligaciones por perfil.",
+        "Para cada relación exacta del residual_scope, emitir disposición fundada: referencia congelada, referencia documental activa, dependencia ejecutable resuelta por identidad, o impedimento que requiere autorización/ejecución reservada. Registrar revisión, bytes, localizador y justificación. Materializar cambios de localizadores que sean posibles en laboratorio separado y verificar preimagen, postimagen y reversión.",
+        "Para cada propuesta de manifiesto de la unidad, preservar el registro histórico exacto y proponer localizador activo separado; distinguir destino retenido y variante de código. Verificar que no se pierda recuperación por revisión ni se duplique identidad. No modificar manifiestos agregados: entregar propuesta reversible. Los 33 expedientes de retirada ya se adjudican en Coordinación, no repetirlos.",
+        "No volver a ejecutar los 71 casos de imports ni los 136 GREEN/82 RED salvo modificación concreta que cambie su contrato. No afirmar cierre dinámico ni autenticidad de código. Para impedimentos reservados, producir expediente mínimo de decisión con operación, identidad, riesgo y autorización requerida; no ejecutar ni reiterar modelos como sustituto. Aplicar el estándar permanente y conservar evidencia original."
+      ],
+      "write_scope": [
+        ".agents/workspace/bridge-decompilation/runs/w02-as-is-0007/XPR-TSK-ASIS-D05-08/"
+      ],
+      "priority": "P0",
+      "authority": "existing_dispatch_conditional_not_new",
+      "acceptance_granted": false,
+      "observed_status": "dispatched_not_received",
+      "state_evidence": null
     },
     {
       "id": "XPR-TSK-ASIS-Q01-01",

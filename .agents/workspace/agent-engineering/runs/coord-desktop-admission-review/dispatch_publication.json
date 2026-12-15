@@ -1,0 +1,29 @@
+{
+  "control": "XPR-COORD-W02-ASIS-0007",
+  "folder": "/Roku/workers/worker-02/dispatches/ASIS-0007",
+  "folder_url": "https://chatgpt.com/library/d/6b20e6a8330c8191a71bf92a45e56704",
+  "binary_equal": true,
+  "context_entries": 930,
+  "originals": [
+    {
+      "path": "XPR-COORD-W02-ASIS-0007-context.zip",
+      "size": 6875299,
+      "sha256": "3a14f631b6f4680efdae33cdda2d475ce0d80d43c9972c27d90ac5a54e23d8cc"
+    },
+    {
+      "path": "XPR-COORD-W02-ASIS-0007-task-contract.json",
+      "size": 580849,
+      "sha256": "60fc8b651e55e090bd1bf2472027d4bba671a4b3940d5ddced00b4d52715711a"
+    },
+    {
+      "path": "XPR-COORD-W02-ASIS-0007-v1.0.0.md",
+      "size": 13148,
+      "sha256": "94fd7f6c0f77557376d36e7ef4df7a1c2f9947fad4629401c54882325c07b50c"
+    },
+    {
+      "path": "checksums.sha256",
+      "size": 311,
+      "sha256": "5809ebd075fd04500e655a75bb528942eb59689b9bcf00b449007957a7413d35"
+    }
+  ]
+}
