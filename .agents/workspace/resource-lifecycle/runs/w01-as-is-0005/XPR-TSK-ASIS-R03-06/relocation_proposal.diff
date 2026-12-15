@@ -1,0 +1,4 @@
+diff --git a/research/runs/worker01/inc-0001/resource_ownership.json b/.agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json
+similarity index 100%
+rename from research/runs/worker01/inc-0001/resource_ownership.json
+rename to .agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json

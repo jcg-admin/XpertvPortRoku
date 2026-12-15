@@ -1,0 +1,8 @@
+diff --git a/research/runs/worker01/inc-0001/bridge-runtime-blocked.log b/.agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log
+similarity index 100%
+rename from research/runs/worker01/inc-0001/bridge-runtime-blocked.log
+rename to .agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log
+diff --git a/research/runs/worker01/inc-0001/pending_sid.json b/.agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json
+similarity index 100%
+rename from research/runs/worker01/inc-0001/pending_sid.json
+rename to .agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json

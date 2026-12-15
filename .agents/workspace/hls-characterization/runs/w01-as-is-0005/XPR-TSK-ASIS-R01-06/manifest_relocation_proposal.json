@@ -1,0 +1,19 @@
+{
+  "task": "XPR-TSK-ASIS-R01-06",
+  "status": "PROPOSED_NOT_ADMITTED",
+  "records": [
+    {
+      "before": "research/runs/worker01/inc-0001/hls_restart.json",
+      "after": ".agents/workspace/hls-characterization/runs/historical-roku-baseline/hls_restart.json",
+      "mode": "100644",
+      "blob": "06aa757cbb64cc898c1d0545cd648b7cf2c5a16b",
+      "sha256": "ccef5680e51ea04db747dc6943f31b1b7370c8357e600093a78782bbff597ccc",
+      "size": 638,
+      "source_revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198"
+    }
+  ],
+  "global_manifests_modified": false,
+  "inverse_map": {
+    ".agents/workspace/hls-characterization/runs/historical-roku-baseline/hls_restart.json": "research/runs/worker01/inc-0001/hls_restart.json"
+  }
+}

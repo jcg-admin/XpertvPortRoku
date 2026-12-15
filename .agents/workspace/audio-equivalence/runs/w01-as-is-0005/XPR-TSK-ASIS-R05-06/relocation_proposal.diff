@@ -1,0 +1,4 @@
+diff --git a/research/runs/worker01/inc-0001/audio_selection.json b/.agents/workspace/audio-equivalence/runs/historical-roku-baseline/audio_selection.json
+similarity index 100%
+rename from research/runs/worker01/inc-0001/audio_selection.json
+rename to .agents/workspace/audio-equivalence/runs/historical-roku-baseline/audio_selection.json

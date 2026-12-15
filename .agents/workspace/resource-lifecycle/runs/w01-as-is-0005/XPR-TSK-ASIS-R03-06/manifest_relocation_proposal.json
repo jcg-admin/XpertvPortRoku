@@ -1,0 +1,19 @@
+{
+  "task": "XPR-TSK-ASIS-R03-06",
+  "status": "PROPOSED_NOT_ADMITTED",
+  "records": [
+    {
+      "before": "research/runs/worker01/inc-0001/resource_ownership.json",
+      "after": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json",
+      "mode": "100644",
+      "blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+      "sha256": "58b8692a018da4d125eb798cff1a345a9689ce83af5f328209423bed6b26ffb4",
+      "size": 2171,
+      "source_revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198"
+    }
+  ],
+  "global_manifests_modified": false,
+  "inverse_map": {
+    ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json": "research/runs/worker01/inc-0001/resource_ownership.json"
+  }
+}

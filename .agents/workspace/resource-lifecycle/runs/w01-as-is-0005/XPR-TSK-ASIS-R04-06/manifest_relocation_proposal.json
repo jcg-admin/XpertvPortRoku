@@ -1,0 +1,19 @@
+{
+  "task": "XPR-TSK-ASIS-R04-06",
+  "status": "PROPOSED_NOT_ADMITTED",
+  "records": [
+    {
+      "before": "research/runs/worker01/inc-0001/vod_duration.json",
+      "after": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/vod_duration.json",
+      "mode": "100644",
+      "blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+      "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d",
+      "size": 850,
+      "source_revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198"
+    }
+  ],
+  "global_manifests_modified": false,
+  "inverse_map": {
+    ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/vod_duration.json": "research/runs/worker01/inc-0001/vod_duration.json"
+  }
+}

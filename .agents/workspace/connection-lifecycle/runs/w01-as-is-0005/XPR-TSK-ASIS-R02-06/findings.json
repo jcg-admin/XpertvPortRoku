@@ -1,0 +1,120 @@
+{
+  "task": "XPR-TSK-ASIS-R02-06",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+      "disposition": "LAB_R100",
+      "reason": "Registro histórico de unidad; referencias congeladas por revisión y mapa futuro sujeto a adjudicación.",
+      "proposed_owner": "XPR-WORKER-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/flow_inventory.json",
+      "disposition": "REFER_SHARED",
+      "reason": "Inventario transversal de rutinas/interfaces R01–R05; destino compartido pendiente.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/pending_sid.json",
+      "disposition": "LAB_R100",
+      "reason": "Registro histórico de unidad; referencias congeladas por revisión y mapa futuro sujeto a adjudicación.",
+      "proposed_owner": "XPR-WORKER-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/xml-interfaces.json",
+      "disposition": "REFER_SHARED",
+      "reason": "Inventario transversal de rutinas/interfaces R01–R05; destino compartido pendiente.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/bridge_runtime.py",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "prepare_runtime.py referencia herramienta histórica.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/flows.puml",
+      "disposition": "REFER_SHARED",
+      "reason": "Diagrama transversal histórico; destino arquitectónico reservado.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0009/build-reference-verification.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/git-gate.log",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/green.log",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/intake.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/package-results.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/package_characterize.py",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/qualification.rst",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/red.log",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/shared-authority-preimages.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/shared-authority-proposal.patch",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/test_package_gate.py",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0009/workspace-record.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de empaquetado/reconstrucción; perfiles, contratos, herramientas y registros sujetos a Q01/Q02/D04.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/test_contracts.py",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "Herramienta histórica de prueba/fixture con rutas de salida fijas; no ejecutar ni modificar.",
+      "proposed_owner": "XPR-COORD-01"
+    }
+  ]
+}

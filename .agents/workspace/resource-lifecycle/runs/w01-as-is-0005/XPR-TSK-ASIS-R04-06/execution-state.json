@@ -1,0 +1,57 @@
+{
+  "execution_id": "XPR-TSK-ASIS-R04-06",
+  "pbi_id": "XPR-PBI-ASIS-R04",
+  "plan_revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+  "base_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+  "agent_id": "XPR-WORKER-01",
+  "workflow_version": "0.1.0",
+  "state": "awaiting_review",
+  "steps": [
+    {
+      "step_id": "preflight",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/evidence.json"
+      ]
+    },
+    {
+      "step_id": "inventory",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/migration_inventory.json"
+      ]
+    },
+    {
+      "step_id": "execute",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/relocation_proposal.diff"
+      ]
+    },
+    {
+      "step_id": "verify",
+      "status": "completed",
+      "evidence_refs": [
+        ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/relocation_verification.json"
+      ]
+    }
+  ],
+  "evidence_refs": [
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/behavior_preservation.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/code_quality_review.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/consumer_resolution.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/documentation-impact.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/evidence.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/findings.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/manifest_relocation_proposal.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/migration_inventory.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/qualification.rst",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/relocation_proposal.diff",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/relocation_verification.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/source_traceability.json"
+  ],
+  "blocker_refs": [
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/consumer_resolution.json",
+    ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R04-06/findings.json"
+  ]
+}

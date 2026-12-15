@@ -1,0 +1,97 @@
+{
+  "task": "XPR-TSK-ASIS-R04-06",
+  "sources": [
+    {
+      "path": "research/runs/worker01/inc-0001/baseline-verification.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "3d18cbdca7ab2a2686039efa143a0cddc0ecdb62",
+      "sha256": "cd0c4071d66c1e129b61fe0969e35603a8d91350375d7a1e84218ba75e50ac8a",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/capabilities.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "3841a10e471064c87f709fd16197398a128a2fca",
+      "sha256": "3074eb853f075cf20c87dc4d29aa134c38747f8afaba9d92126ce435623dbbdc",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/git-gate-tests.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "15c8d6544543e69ff63edfb6cfcb45d65bcfc9c2",
+      "sha256": "71aeb5e2b19e983027272b0f46e319c05ceeda2e93a6e7a1943be4a669bed882",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/green.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "aa4d59cc74b18eb65b824304ef41aed36d50a5be",
+      "sha256": "00310cb8c41b8241a37420b9fffb57d54b2f5ecf36d7f517e1766f21f0c65f65",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/npm-brs-offline.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "ac5e48b2729f3a6311e5cd2eaadf38b73e2179f9",
+      "sha256": "b835a3dbf408b4caf492ed5fe62122e022543f90fac1b6c0fbad434a5832a352",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/npm-bsc-offline.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "b62f648a0d5bb20fd84913c7c6ac0862ff809228",
+      "sha256": "d9c320deab81ef892c0a91f2b6305cdc1c78a81ff6f65ef379de1d45207f5af7",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/red.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "82c0a3e2a7a915abd47c8eea19f249b5cfda69b3",
+      "sha256": "e881f4e271d34ed25673fa8ba02291608c6bac2eb13f5dd341c189b2dd334885",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/verification-results.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "05610f4f53bcbb4b8439b4a2c0727c664f09112b",
+      "sha256": "798d6c2a378e678cf2c3f99918730d0f5086c04a205b2aabe4ba20da7a0ab2b9",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/vod_duration.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "0ebfc6ef285c35c49fff70904ea8fc7d36dd40a3",
+      "sha256": "cfec8e5afbfcfc9ace1acc3ec9e759414292cb7b245d33a4b8d3c5dea3d1451d",
+      "mode": "100644",
+      "disposition": "LAB_R100",
+      "destination": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/vod_duration.json"
+    }
+  ],
+  "contract": "XPR-COORD-W01-ASIS-0005",
+  "context_manifest_sha256": "75be0985cf5ac43134c031f02dc201151954a3bb534c0e413b5b5d2955b722ca"
+}

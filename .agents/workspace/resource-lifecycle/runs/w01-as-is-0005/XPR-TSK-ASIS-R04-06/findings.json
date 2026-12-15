@@ -1,0 +1,60 @@
+{
+  "task": "XPR-TSK-ASIS-R04-06",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/baseline-verification.json",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro basal transversal de capacidad, verificación o toolchain; preservar verification-results.json y logs.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/capabilities.json",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro basal transversal de capacidad, verificación o toolchain; preservar verification-results.json y logs.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/git-gate-tests.log",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro basal transversal de capacidad, verificación o toolchain; preservar verification-results.json y logs.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/green.log",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro basal transversal de capacidad, verificación o toolchain; preservar verification-results.json y logs.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/npm-brs-offline.log",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro basal transversal de capacidad, verificación o toolchain; preservar verification-results.json y logs.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/npm-bsc-offline.log",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro basal transversal de capacidad, verificación o toolchain; preservar verification-results.json y logs.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/red.log",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro basal transversal de capacidad, verificación o toolchain; preservar verification-results.json y logs.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/verification-results.json",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro basal transversal de capacidad, verificación o toolchain; preservar verification-results.json y logs.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/vod_duration.json",
+      "disposition": "LAB_R100",
+      "reason": "Registro histórico de unidad; referencias congeladas por revisión y mapa futuro sujeto a adjudicación.",
+      "proposed_owner": "XPR-WORKER-01"
+    }
+  ]
+}

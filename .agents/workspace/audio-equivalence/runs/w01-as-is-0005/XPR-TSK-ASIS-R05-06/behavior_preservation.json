@@ -1,0 +1,22 @@
+{
+  "task": "XPR-TSK-ASIS-R05-06",
+  "preserved": [
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/fixtures.json",
+      "blob": "bf6eba9bcb497dd27e1397f90c62645cfbdde29a",
+      "sha256": "f1c1bb103b73d156e89381cf45c5f951b9f4e9b75b35af96dcf5a737721f0d6c"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test-results.json",
+      "blob": "64317a3bc68cf149d62bc0113b88e960b627b61f",
+      "sha256": "66e8c9376a07d006512046bbe904e3c956d4e4ea32d93e42eb7beafc1a85cc98"
+    },
+    {
+      "path": ".agents/workspace/audio-equivalence/runs/w01-as-is-0004/XPR-TSK-ASIS-R05-05/test_audio_track_selection.py",
+      "blob": "0cbe8bc7b49d94f678022354fd10de51b328af8c",
+      "sha256": "6827dfe5ca962892c6a9ea9191d3a8b02cc94d17ffdf682dc9dca0afe0c9f0de"
+    }
+  ],
+  "regression_executed": false,
+  "reason": "No successor or resolver modified; exact blob preservation; historical outcomes not rerun."
+}

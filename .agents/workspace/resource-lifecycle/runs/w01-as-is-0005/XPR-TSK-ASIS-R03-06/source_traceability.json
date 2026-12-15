@@ -1,0 +1,227 @@
+{
+  "task": "XPR-TSK-ASIS-R03-06",
+  "sources": [
+    {
+      "path": "research/runs/worker01/inc-0001/resource_ownership.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "7748e7ab4550cc6e4e684c75fb861eae0678f581",
+      "sha256": "58b8692a018da4d125eb798cff1a345a9689ce83af5f328209423bed6b26ffb4",
+      "mode": "100644",
+      "disposition": "LAB_R100",
+      "destination": ".agents/workspace/resource-lifecycle/runs/historical-roku-baseline/resource_ownership.json"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/ts_lifecycle.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "30c754c52d10f57ad6217831e9a6e89942e4f1e8",
+      "sha256": "c4eed4a264233d6447b6a8fe4f86b3250eea9ab759e9bd93e317c905e997e2fb",
+      "mode": "100644",
+      "disposition": "RETAIN_CONSUMER",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/autonomous-results.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "023c40e75bda2dca3bf2bcbdc2ff8ab3a01b3b23",
+      "sha256": "55ecb1c93edf47c5fb3d38a856a14f21cb81976607db3405f78fbb92bcd786dc",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/extract_profiles.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "47fc05851d3fa5bd211456fea5d2e03a817c528d",
+      "sha256": "1982a7f704b2034b1c9b4cbfc0ff6bdc59eb7d50039bfe6719fb05ae4df26d76",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/git-gate.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "a26fee201a833da0c357f74b304237155666fb46",
+      "sha256": "e807e558c073501890ba176cc6ba3db38a000017e17716fcc8c9c0d69567423a",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/green.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "98ca4227c9cd58fa75030d4f930655a6dd086c23",
+      "sha256": "cbf27bdb7914c36f3e61ab6be8e76d22ba202a06e19d592593aff5e9633ac66b",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/historical_builder.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "72d17a63c192156fb1bfeabd0d45556fb1e8779d",
+      "sha256": "37b1b32406823a894962de92aea9a45f79a1169fbd7c2186b9057054303fecc3",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/intake.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "b1cc07a80878650ca8d6a846cc2477223851fc41",
+      "sha256": "d6039961eaea1cb1dc9e2df7054ea680e31c14ae9fcae5a1cfd9a75212f382be",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/integration-contract.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "3749ef8094149797f9996164f60929ef70923473",
+      "sha256": "01974ab351e0e2d00b54acae87d621b3b16de114cadb55e713ccf9821eb46498",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/media-probe-manifest.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "661d7b3cba53a188f8a17f7f5546a9a7c60e1e75",
+      "sha256": "d55db75696116877a21d010a68dadbb38c99b0ee013202a7694d2ee179aa5077",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/prepare_media_probes.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "7d698a75b490b66c0d93894d8c8c1f620046f900",
+      "sha256": "87e4c759bb23ca30e0a5c4ae1ffa8fe3bb206b13e376fd65fec67f55054a8985",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/profiles/ART-003.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "1e20032e1beeb9ff3e4b6cee488b8cb5a42f9d31",
+      "sha256": "f27158ed1ccae38b27748b2bab98e9bfe1f2a7b56febc5348f16256aaa224b7a",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/profiles/ART-004.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "2588cae90ab55d2fb64e94d34bd019ada1083fa4",
+      "sha256": "f09eb6e68a02fd39404050ec5757b0872f429582dd6707550b10eac056eb976c",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/profiles/acceptance-oracle.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "5ffe4e82acb1173c19367137940bbc4dfd86a333",
+      "sha256": "67b4a69412e612a735d59579fc7a3fc4314bb0f80b43e972cec16f70d7128064",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/qualification.rst",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "66e94d16a78d53f46d93b8fe60c8e4c64743009e",
+      "sha256": "5abc4c6e424ea8e81d617efa478bdfb3caff4109a717e30771383c724890543c",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/red.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "1f1eceb69860510a3cd3ea235531ddcb0312c4eb",
+      "sha256": "6c52298fef567e682db66b1f9b8da016a0cfcdff26b65892768f80fcf0c86706",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/regression.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "2d8580d79cca7b047d0e0f76b7bc82018b3bc605",
+      "sha256": "0d6653413f55f7cf64dbfab59b6b29c640ade8e63585414ab2a44a0892a5ed0a",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/replay_autonomous.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "c6171926bf60e657f0737a32b474530ba8f2e9db",
+      "sha256": "caf5baae1d00b37a1f06fc8f3f0d0541e052a5a1f046778cf4e9f8ecfc5546cf",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/shared-authority-preimages.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "7dd4feb5b0e53bf48367a0ca48d54fbb127fad18",
+      "sha256": "11a9b8d30f6ae876264a27284caf8315ec60814e21711eda13689c5bbc79d1ff",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/shared-authority-proposal.patch",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "5e25c1fc574698c3baeb3c8d3f6e7afe93431009",
+      "sha256": "e9a0cadbb6730165918074f2a4117605e59ebe27fa05e0dd312ea18b2e91f181",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/test_historical_builder.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "e5d9d542f2ac7386d3c123d6e7f467775946da11",
+      "sha256": "3f0eea630fecac11a2366beab35a25b737dc4db8d9c2e186a54d8c00396d9596",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0010/workspace-record.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "e3fc15383d5ad08b043ac9da7f2fca069be9b993",
+      "sha256": "a5ce7fb3b0831c77078c3156e03fcdc179e0ade1dde07532e5c2aa0a4ec46d04",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    }
+  ],
+  "contract": "XPR-COORD-W01-ASIS-0005",
+  "context_manifest_sha256": "75be0985cf5ac43134c031f02dc201151954a3bb534c0e413b5b5d2955b722ca"
+}

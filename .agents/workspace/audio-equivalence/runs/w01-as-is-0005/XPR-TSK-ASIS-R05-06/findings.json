@@ -1,0 +1,150 @@
+{
+  "task": "XPR-TSK-ASIS-R05-06",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/audio_selection.json",
+      "disposition": "LAB_R100",
+      "reason": "Registro histórico de unidad; referencias congeladas por revisión y mapa futuro sujeto a adjudicación.",
+      "proposed_owner": "XPR-WORKER-01"
+    },
+    {
+      "path": "research/worker01/inc-0011/admission-policy.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/admission-results.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/audio-order-results.json",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "inspect_audio_transition.py lee PREVIOUS / audio-order-results.json.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0011/audio-originals/forward.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio original de admisión; filtro auténtico pendiente y relación con audio-order-results.json.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0011/audio-originals/reverse.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio original de admisión; filtro auténtico pendiente y relación con audio-order-results.json.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0011/audio_order.py",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "Herramienta de remux dependiente de rutas relativas y medios históricos.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0011/git-gate.log",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/green.log",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/historical_admission.py",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/intake.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/integration-contract.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/qualification.rst",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/red-implementation.py.txt",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/red.log",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/regression.log",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/replay_admission.py",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/resource-candidate.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/resource_candidate.py",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/shared-authority-preimages.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/shared-authority-proposal.patch",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/target-results.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/test_admission.py",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    },
+    {
+      "path": "research/worker01/inc-0011/workspace-record.json",
+      "disposition": "REFER_OWNERSHIP",
+      "reason": "Expediente de admisión inc-0011; política, perfiles, oráculos y build reservados a Coordinación/Q02.",
+      "proposed_owner": "XPR-COORD-01 / Q02"
+    }
+  ]
+}

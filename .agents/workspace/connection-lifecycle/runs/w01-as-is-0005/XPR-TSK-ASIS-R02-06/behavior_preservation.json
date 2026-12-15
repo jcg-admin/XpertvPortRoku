@@ -1,0 +1,22 @@
+{
+  "task": "XPR-TSK-ASIS-R02-06",
+  "preserved": [
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/fixtures.json",
+      "blob": "86c9eb43b601cd058ec78b8449cdecb7c6ee4cd9",
+      "sha256": "2dcd5f0c5a966555272df1bd3c3b05493617a61110715d2461bfd294bb78aee5"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test-results.json",
+      "blob": "4c15d27f7d90606bebbaa20fd984a90f3e52bcbd",
+      "sha256": "54de22d4ae9e8f654626d90f3fc359db6acc31ef9fd94a474357d222c1609d39"
+    },
+    {
+      "path": ".agents/workspace/connection-lifecycle/runs/w01-as-is-0004/XPR-TSK-ASIS-R02-05/test_playback_session_correlation.py",
+      "blob": "d9467390b118ee46071b611bdc4f517cb589442c",
+      "sha256": "32e0b77fb800757136829a3b4aadf98b0ef0e8de2369910c5d2de4739709c506"
+    }
+  ],
+  "regression_executed": false,
+  "reason": "No successor or resolver modified; exact blob preservation; historical outcomes not rerun."
+}

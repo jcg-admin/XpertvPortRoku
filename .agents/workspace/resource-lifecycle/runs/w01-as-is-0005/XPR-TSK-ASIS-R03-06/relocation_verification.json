@@ -1,0 +1,39 @@
+{
+  "task": "XPR-TSK-ASIS-R03-06",
+  "reference": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+  "reference_tree": "fb83c1310381daa13da22f49c8af921f317844ab",
+  "laboratory_tree": "dba7477e5bede16f81f5292d5e4b5bd8e6d7de5c",
+  "r100": 1,
+  "patch_sha256": "9905566db3f343d2c5d02c4355cc62ad4a6970a70fbac5cae0873f0f7900231c",
+  "negative_checks": [
+    {
+      "case": "loss",
+      "expected": "REJECTED",
+      "observed": "loss",
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "case": "collision",
+      "expected": "REJECTED",
+      "observed": "collision",
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "case": "identity",
+      "expected": "REJECTED",
+      "observed": "identity",
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "case": "obsolete_path",
+      "expected": "REJECTED",
+      "observed": "obsolete_path",
+      "verdict": "NEGATIVE_REJECTED"
+    }
+  ],
+  "all_unmoved_paths_identical": true,
+  "independent_apply": "PASS",
+  "reverse_apply": "PASS",
+  "git_fsck": "PASS",
+  "originals_preserved": true
+}

@@ -1,0 +1,197 @@
+{
+  "task": "XPR-TSK-ASIS-R02-06",
+  "sources": [
+    {
+      "path": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+      "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682",
+      "mode": "100644",
+      "disposition": "LAB_R100",
+      "destination": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/flow_inventory.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "dcb11b4a54e19c3a721f0008959074282ea7610f",
+      "sha256": "4d7e41d7bf756c3e79229bf63e0280f84b58c97af4836b1cffb4c99e08488702",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/pending_sid.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
+      "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a",
+      "mode": "100644",
+      "disposition": "LAB_R100",
+      "destination": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/xml-interfaces.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "9fb9c2df6a6c1baca646e910e420c761a54e1510",
+      "sha256": "4cbbfb2fd315e877da6842daa85749b2f6daf4179ddb89510f110272a8c22e61",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/bridge_runtime.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "4a32479297745cd7ba9190e199d753d64e68f668",
+      "sha256": "7cc8d1e3c42f00df014282b78bd65ef043cc8ed98bc691e9e8047084bb15f49a",
+      "mode": "100644",
+      "disposition": "RETAIN_CONSUMER",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/flows.puml",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "b0269cd755f189aa65bd5e10083df1d568d8df24",
+      "sha256": "e6484ff6712223b56e0749f739d16335f13144837cee9b0ac26c3493407719b4",
+      "mode": "100644",
+      "disposition": "REFER_SHARED",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/build-reference-verification.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "1a29ce419a6c72f7bac9cdd7fb1f90711791b6b6",
+      "sha256": "2b955fd3722d58fb4e0eae786a93a9959b71f27b7eea6f083029b272a46d8f8a",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/git-gate.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "a26fee201a833da0c357f74b304237155666fb46",
+      "sha256": "e807e558c073501890ba176cc6ba3db38a000017e17716fcc8c9c0d69567423a",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/green.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "47e691e0858e9bfeb141d079b851a89d7313c755",
+      "sha256": "15ff3302ed9bdacaab8d9fe5e4cf596a2863201dc80144ed9a70b86543c31d1e",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/intake.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "9160b53bf0d48a1f913a913c381c7735bf0cdcab",
+      "sha256": "7bc6d0e4b2681861d477c70a253f8dda10dc78808bdc9e93e429222dff58456f",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/package-results.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "dc02f25c1206e99a118dda14a5ba3e1eb05ad5b3",
+      "sha256": "c4e74e8ee725c818861c33f87627f47f46645167c18166ee970903f840825a2d",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/package_characterize.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "f5f0a02c4d28d76a3c8bf434bc29e674de5da980",
+      "sha256": "ddf19e0fe5c6b9a01eaba2c33d243e5138392216e3c5537bcd74b3a4ef648ae9",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/qualification.rst",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "1df5eb7a2979e088dcc827ca96e461fc1e27bb83",
+      "sha256": "a80104e017fcf87c356a0a8e83c021c6bddc6237214af9f10f249f4f867ea6c9",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/red.log",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "3c9756bdd2173c8a9f380df317a41323c7973bf6",
+      "sha256": "ddc6849b00886ce742bff30a87c397fd532463d983c87c22b4ef637003f216ed",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/shared-authority-preimages.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "5421af5e8bfc332bed569790f144dedfdc94799d",
+      "sha256": "ea5c7804eb22667b459bbdeeec763906e1351a780143df8a5a8216f59d0c1a32",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/shared-authority-proposal.patch",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "7569830c4cc9faa0742d3b1adc63bcde848e9946",
+      "sha256": "990eaf96771a17641313270e760e4e7566bac9c37e8cdb768952bf819338612b",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/test_package_gate.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "48a1f227ecbda9df6d422dc66a650c2ed99e4c6e",
+      "sha256": "fc392679341025b7eac8caf4247be7f34893684ee87e230aba512aac6ef93c74",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/inc-0009/workspace-record.json",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "0e752c0a2188721047982215ea0dcce0c51da10d",
+      "sha256": "b726c6a7b1b3112e954af6dc7957b981d3ea9d17736f551136ca10ef4ff82c54",
+      "mode": "100644",
+      "disposition": "REFER_OWNERSHIP",
+      "destination": null
+    },
+    {
+      "path": "research/worker01/test_contracts.py",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "private_revision": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+      "blob": "406ff98fd65c8fb4f8126f7951cd60995f05159f",
+      "sha256": "39d0a2afca2163cb4b492fdab7460917a30ebf6f679f3071262c0532d775776c",
+      "mode": "100644",
+      "disposition": "RETAIN_CONSUMER",
+      "destination": null
+    }
+  ],
+  "contract": "XPR-COORD-W01-ASIS-0005",
+  "context_manifest_sha256": "75be0985cf5ac43134c031f02dc201151954a3bb534c0e413b5b5d2955b722ca"
+}

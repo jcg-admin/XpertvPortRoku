@@ -1,0 +1,19 @@
+{
+  "task": "XPR-TSK-ASIS-R05-06",
+  "status": "PROPOSED_NOT_ADMITTED",
+  "records": [
+    {
+      "before": "research/runs/worker01/inc-0001/audio_selection.json",
+      "after": ".agents/workspace/audio-equivalence/runs/historical-roku-baseline/audio_selection.json",
+      "mode": "100644",
+      "blob": "304c5d4ff4db9c5ab77d7fc75bd15af932739f45",
+      "sha256": "eb73dd4ed5f7d5a1a54324a3b817639d97a91aa2e46914015c6e364967785181",
+      "size": 726,
+      "source_revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198"
+    }
+  ],
+  "global_manifests_modified": false,
+  "inverse_map": {
+    ".agents/workspace/audio-equivalence/runs/historical-roku-baseline/audio_selection.json": "research/runs/worker01/inc-0001/audio_selection.json"
+  }
+}

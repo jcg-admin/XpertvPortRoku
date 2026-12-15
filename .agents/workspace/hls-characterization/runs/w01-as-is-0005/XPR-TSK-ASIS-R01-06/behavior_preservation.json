@@ -1,0 +1,22 @@
+{
+  "task": "XPR-TSK-ASIS-R01-06",
+  "preserved": [
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/fixtures.json",
+      "blob": "f594ea14c919f447866548caca4deacee8e08bca",
+      "sha256": "44794cc0dfcc1c5a6bc0e48f1e7e90b6e5ef815556af31cec62a6fefbf9684b9"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test-results.json",
+      "blob": "157481c8a2242a584cd2c16406127a625c7b22a0",
+      "sha256": "e782b8fb8f4609fed30a237360c79209127b70ebf1e5f9686708d924568cdf4b"
+    },
+    {
+      "path": ".agents/workspace/hls-characterization/runs/w01-as-is-0004/XPR-TSK-ASIS-R01-05/test_hls_instance_identity.py",
+      "blob": "c2f2606bb44191688b35147a767d7fd2eaa2e420",
+      "sha256": "7f2972140bec7ade5fed0e704317cb5d117e30e6df28484db7216e536d3d8bf2"
+    }
+  ],
+  "regression_executed": false,
+  "reason": "No successor or resolver modified; exact blob preservation; historical outcomes not rerun."
+}

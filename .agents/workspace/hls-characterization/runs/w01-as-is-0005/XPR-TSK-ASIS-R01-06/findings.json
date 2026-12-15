@@ -1,0 +1,150 @@
+{
+  "task": "XPR-TSK-ASIS-R01-06",
+  "state": "awaiting_review",
+  "findings": [
+    {
+      "path": "research/runs/worker01/inc-0001/fixture-probe.json",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "ts_lifecycle.json refiere fixture-probe.json por nombre relativo; mantener relación con verification-results.json.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/runs/worker01/inc-0001/hls_restart.json",
+      "disposition": "LAB_R100",
+      "reason": "Registro histórico de unidad; referencias congeladas por revisión y mapa futuro sujeto a adjudicación.",
+      "proposed_owner": "XPR-WORKER-01"
+    },
+    {
+      "path": "research/worker01/fixture_probe.py",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "Herramienta histórica de prueba/fixture con rutas de salida fijas; no ejecutar ni modificar.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/git-gate.log",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro transversal X02, procedencia o cualificación inc-0007; conservar expediente congelado.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/media-results.json",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "Expediente multimedia R01/R03/R05 y consumidor inspect_audio_transition.py; no separar.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/media_characterize.py",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "Expediente multimedia R01/R03/R05 y consumidor inspect_audio_transition.py; no separar.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/native-discovery.json",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro transversal X02, procedencia o cualificación inc-0007; conservar expediente congelado.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/a.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/b.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/gap.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/originals.json",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "Playlist/manifiesto de medios retenidos; preservar rutas de media_characterize.py.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run1/index.m3u8",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "Playlist/manifiesto de medios retenidos; preservar rutas de media_characterize.py.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run1/s090.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run1/s091.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run1/s092.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run1/s093.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run2/index.m3u8",
+      "disposition": "RETAIN_CONSUMER",
+      "reason": "Playlist/manifiesto de medios retenidos; preservar rutas de media_characterize.py.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run2/s090.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run2/s091.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run2/s092.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/run2/s093.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/originals/wide-pmt.ts",
+      "disposition": "RETAIN_PUBLICATION",
+      "reason": "Medio TS histórico; filtro auténtico y relación playlist/segmento no adjudicados.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/qualification.rst",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro transversal X02, procedencia o cualificación inc-0007; conservar expediente congelado.",
+      "proposed_owner": "XPR-COORD-01"
+    },
+    {
+      "path": "research/worker01/inc-0007/source-identities.json",
+      "disposition": "REFER_SHARED",
+      "reason": "Registro transversal X02, procedencia o cualificación inc-0007; conservar expediente congelado.",
+      "proposed_owner": "XPR-COORD-01"
+    }
+  ]
+}

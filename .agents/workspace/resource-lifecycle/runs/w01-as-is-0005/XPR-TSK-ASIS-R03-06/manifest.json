@@ -1,0 +1,73 @@
+{
+  "task": "XPR-TSK-ASIS-R03-06",
+  "scope": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/",
+  "parent": "e01d0fae2eabad12e27673e2dda3e9b43737b2a8",
+  "context_reference": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+  "entries": [
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/behavior_preservation.json",
+      "size_bytes": 1010,
+      "sha256": "0f37fdb15e006582423346b4ed62324d30974bbc797c977ee4154426c6ade092"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/code_quality_review.json",
+      "size_bytes": 1199,
+      "sha256": "b2cc275be31b77aa44cb5ff6dcc176d7c0a814d43854db3d1c6a8d2df8dab384"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/consumer_resolution.json",
+      "size_bytes": 1617273,
+      "sha256": "ed63544388bdfba7404f5c040c5390cbf78ba9ee183c326924a7d433dfb27172"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/documentation-impact.json",
+      "size_bytes": 3624,
+      "sha256": "b0fc70344b868b247153b521d95fef975a4a233c641d8396335dba8795a01943"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/evidence.json",
+      "size_bytes": 11778,
+      "sha256": "507486d8d53dc310c28cf9a973c77982971e3a8c3d8d36a58c3222d15cf41b3e"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/execution-state.json",
+      "size_bytes": 2718,
+      "sha256": "7e70acf199871c88547300922112e7d4d55292a99857a7db8aa6296a7afaef0b"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/findings.json",
+      "size_bytes": 6552,
+      "sha256": "3bae0e321657062a412bd50adc856356d5d55257c2850481532523b0770dde0c"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/manifest_relocation_proposal.json",
+      "size_bytes": 761,
+      "sha256": "652550e8f9b9d82740128861b2fc9608a7a396770b49fc0fb7ef46d2ba8570e5"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/migration_inventory.json",
+      "size_bytes": 20262,
+      "sha256": "547269881274c30195ddf2d662e5d88159cc2fed9dfa22f1f117e14f8dfc0e21"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/qualification.rst",
+      "size_bytes": 406,
+      "sha256": "b0f3b46f473fcbf4c295268794a84b6c88208e3a21e3a718b3b7d9b2d8d8d216"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/relocation_proposal.diff",
+      "size_bytes": 353,
+      "sha256": "9905566db3f343d2c5d02c4355cc62ad4a6970a70fbac5cae0873f0f7900231c"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/relocation_verification.json",
+      "size_bytes": 1048,
+      "sha256": "32e3f5ce6d5720b10e8cd7f9e817fca43e8c9af1d4524a472125b40624ab28a5"
+    },
+    {
+      "path": ".agents/workspace/resource-lifecycle/runs/w01-as-is-0005/XPR-TSK-ASIS-R03-06/source_traceability.json",
+      "size_bytes": 10016,
+      "sha256": "5f950908ace4135e8c1193d7c05d7a1af6f6cf32b6f1bb31082a58ebe8f9d406"
+    }
+  ]
+}

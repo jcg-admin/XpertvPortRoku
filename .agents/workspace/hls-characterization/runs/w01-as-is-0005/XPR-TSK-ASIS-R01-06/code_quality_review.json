@@ -1,0 +1,41 @@
+{
+  "task": "XPR-TSK-ASIS-R01-06",
+  "standard": {
+    "control": "XPR-PROJECT-CODE-QUALITY-0001",
+    "version": "1.0.0",
+    "path": "authority/XPR-PROJECT-CODE-QUALITY-0001-v1.0.0.md",
+    "sha256": "32d4c167a715e70b8fe02b64ea407cd5e26b032385d55f259198e24762a4d690",
+    "scope": "new authored code; preserve historical/contractual identifiers and evidence"
+  },
+  "new_executable_code_in_delivery": false,
+  "ast": "NOT_APPLICABLE",
+  "historical_names_preserved": true,
+  "semantic_review": "Inventario, consumidores, mapa y verificación separados; no se declara Clean Code integral.",
+  "human_review": "pending",
+  "negative_controls": [
+    {
+      "case": "loss",
+      "expected": "REJECTED",
+      "observed": "loss",
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "case": "collision",
+      "expected": "REJECTED",
+      "observed": "collision",
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "case": "identity",
+      "expected": "REJECTED",
+      "observed": "identity",
+      "verdict": "NEGATIVE_REJECTED"
+    },
+    {
+      "case": "obsolete_path",
+      "expected": "REJECTED",
+      "observed": "obsolete_path",
+      "verdict": "NEGATIVE_REJECTED"
+    }
+  ]
+}

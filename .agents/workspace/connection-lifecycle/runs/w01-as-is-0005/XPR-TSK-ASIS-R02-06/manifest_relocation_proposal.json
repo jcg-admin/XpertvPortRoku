@@ -1,0 +1,29 @@
+{
+  "task": "XPR-TSK-ASIS-R02-06",
+  "status": "PROPOSED_NOT_ADMITTED",
+  "records": [
+    {
+      "before": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+      "after": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log",
+      "mode": "100644",
+      "blob": "2c98395b173f54e6383ac1b098bfcfa7c8f40676",
+      "sha256": "4c2228ae480053dba3d35ce3b0ac57e54c30a4f4c104da77fb3c65a00389a682",
+      "size": 2029,
+      "source_revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198"
+    },
+    {
+      "before": "research/runs/worker01/inc-0001/pending_sid.json",
+      "after": ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json",
+      "mode": "100644",
+      "blob": "953fea3fd3b5273720b759383de0d6a154f9b646",
+      "sha256": "3d55d7ae7e8733f4e7ca34bcbc8906e77bafe345173cb10af2512a56fb85a72a",
+      "size": 1364,
+      "source_revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198"
+    }
+  ],
+  "global_manifests_modified": false,
+  "inverse_map": {
+    ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/bridge-runtime-blocked.log": "research/runs/worker01/inc-0001/bridge-runtime-blocked.log",
+    ".agents/workspace/connection-lifecycle/runs/historical-roku-baseline/pending_sid.json": "research/runs/worker01/inc-0001/pending_sid.json"
+  }
+}

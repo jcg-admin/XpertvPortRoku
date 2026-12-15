@@ -1,0 +1,62 @@
+{
+  "task": "XPR-TSK-ASIS-R02-06",
+  "destinations": [
+    {
+      "path": "doc/analysis/epochs-detail.rst",
+      "preimage_sha256": "c6eec64e67b732f420f8d61db384ff8a77e1b55d6a0d404630dda90c3f8f569d",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Reubicación propuesta solamente en laboratorio, sin cambio funcional ni retiro de rutas compartidas. Mapa y consumidores requieren conciliación antes de integración."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-playback-sequence.puml",
+      "preimage_sha256": "bf98b3f5dcb6ae7f1caf0774e943ce9b2ccfc5200ebeb600750ac2feaddf5cef",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Reubicación propuesta solamente en laboratorio, sin cambio funcional ni retiro de rutas compartidas. Mapa y consumidores requieren conciliación antes de integración."
+    },
+    {
+      "path": "doc/architecture/diagrams/as-is-vod-state.puml",
+      "preimage_sha256": "7f5def09817acffe152a19c6acdab5e55a2ce4a3cede329bb21df7c29a759ea0",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Reubicación propuesta solamente en laboratorio, sin cambio funcional ni retiro de rutas compartidas. Mapa y consumidores requieren conciliación antes de integración."
+    },
+    {
+      "path": "doc/architecture/player-integration.rst",
+      "preimage_sha256": "5020931277262d2c6f749f7cbe5e57820cdc78c6a724f28dff0df8f5724450c4",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Reubicación propuesta solamente en laboratorio, sin cambio funcional ni retiro de rutas compartidas. Mapa y consumidores requieren conciliación antes de integración."
+    },
+    {
+      "path": "doc/architecture/session-race.rst",
+      "preimage_sha256": "e1e254fb22e009399ffabfbdab862790cb5b310ade36af062d1bcb52f2e17af1",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Reubicación propuesta solamente en laboratorio, sin cambio funcional ni retiro de rutas compartidas. Mapa y consumidores requieren conciliación antes de integración."
+    },
+    {
+      "path": "doc/quality/qualification-register.rst",
+      "preimage_sha256": "69db954691ecb5c8de9f334b7f8e29ce4ae2e3dcf57147ff8d8a6c57b5aa5cc1",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Reubicación propuesta solamente en laboratorio, sin cambio funcional ni retiro de rutas compartidas. Mapa y consumidores requieren conciliación antes de integración."
+    },
+    {
+      "path": "doc/requirements/failure-conditions.rst",
+      "preimage_sha256": "73a51729b2bc6d51d06dfad6351ef11bf52d6028ceeea3de408ced07000aa5d2",
+      "mode": "proposal_or_justified_no_change",
+      "revision": "32bc7f70c931d5f94cf65561566b7d6cc4a5a198",
+      "disposition": "NO_CHANGE_JUSTIFIED",
+      "reason": "Reubicación propuesta solamente en laboratorio, sin cambio funcional ni retiro de rutas compartidas. Mapa y consumidores requieren conciliación antes de integración."
+    }
+  ],
+  "shared_documents_modified": false
+}
